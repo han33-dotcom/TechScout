@@ -1,0 +1,181 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "C02",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Hi, I'm in Lebanon and my phone just died on me. I want something with a really good camera, under $500. Used is fine if it's in good condition.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T02:06:59.175Z",
+   "replied_at": "2026-12-05T02:06:59.178Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:06:36.714Z",
+     "received": "2026-12-05T02:06:59.165Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T02:06:59.175Z",
+     "received": "2026-12-05T02:06:59.178Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Error: It looks like you are using Playwright Sync API inside the asyncio loop.\nPlease use the Async API instead.",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Could you also check whether there's a Google Pixel under $500? I've heard their cameras are great.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T02:06:59.216Z",
+   "replied_at": "2026-12-05T02:06:59.219Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:06:59.201Z",
+     "received": "2026-12-05T02:06:59.203Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Error: It looks like you are using Playwright Sync API inside the asyncio loop.\nPlease use the Async API instead.",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T02:06:59.216Z",
+     "received": "2026-12-05T02:06:59.219Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Error: It looks like you are using Playwright Sync API inside the asyncio loop.\nPlease use the Async API instead.",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Actually, I changed my mind about used: new only from now on, still under $500. A friend got burned buying a used phone here.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T02:06:59.253Z",
+   "replied_at": "2026-12-05T02:06:59.256Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:06:59.241Z",
+     "received": "2026-12-05T02:06:59.243Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Error: It looks like you are using Playwright Sync API inside the asyncio loop.\nPlease use the Async API instead.",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T02:06:59.253Z",
+     "received": "2026-12-05T02:06:59.256Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Error: It looks like you are using Playwright Sync API inside the asyncio loop.\nPlease use the Async API instead.",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "No Xiaomi, Redmi or Poco please. And if it makes a real difference to the camera, I can stretch to $550.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T02:06:59.296Z",
+   "replied_at": "2026-12-05T02:06:59.300Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:06:59.279Z",
+     "received": "2026-12-05T02:06:59.282Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Error: It looks like you are using Playwright Sync API inside the asyncio loop.\nPlease use the Async API instead.",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T02:06:59.296Z",
+     "received": "2026-12-05T02:06:59.300Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Error: It looks like you are using Playwright Sync API inside the asyncio loop.\nPlease use the Async API instead.",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Alright, decision time. Which one phone should I buy? Tell me the shop and the price.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T02:06:59.347Z",
+   "replied_at": "2026-12-05T02:06:59.351Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:06:59.326Z",
+     "received": "2026-12-05T02:06:59.330Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Error: It looks like you are using Playwright Sync API inside the asyncio loop.\nPlease use the Async API instead.",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T02:06:59.347Z",
+     "received": "2026-12-05T02:06:59.351Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Error: It looks like you are using Playwright Sync API inside the asyncio loop.\nPlease use the Async API instead.",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [
+  "turn 2: no earlier message was answered, so this one opens a new conversation",
+  "turn 3: no earlier message was answered, so this one opens a new conversation",
+  "turn 4: no earlier message was answered, so this one opens a new conversation",
+  "turn 5: no earlier message was answered, so this one opens a new conversation"
+ ],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T02:06:36.705Z",
+ "finished": "2026-12-05T02:06:59.357Z"
+}

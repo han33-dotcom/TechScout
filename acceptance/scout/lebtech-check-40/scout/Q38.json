@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S38",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "badde screen lal PS5, 27 inch, ma badde edfa3 aktar men 300$. shu fi bi lebnen?",
+   "reply": "La PS5, ana bekhtar Samsung Odyssey G5 G50F 27″ men ITWorks Lebanon — $235.20. Flat QHD (1440p), fi HDMI, w el listing bi2oul jdid.\nIza badak twaffir, AOC 27B30H 27″ men OutGeeked — $114.33. Full HD (1080p) ma3 HDMI, bas el soura mish bi nafs de2et el Samsung.\nNafs el Samsung mawjoud kamen 3and Mediatech — $255.00. Ma 2dert et2akkad iza el AOC w Samsung taba3 Mediatech jded, la2anno el listings ma bi2oulo.\nShelt jez2 ma 2deret akkdo men safa7at el mahallet.\nMesh m2akkad men safhet el mahal: OutGeeked: Ma yetkhata $300 | Mediatech: Ma yetkhata $300.\nHayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.\nBadayel 2aribe\n(1) [**AOC 27B30H 27\"**](https://outgeeked.net/products/aoc-27b30h-27?variant=50967944364290): USD 114.33 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · El 7ale mesh mazkoura · Efta7 3and OutGeeked\n   Mla7aza men Scout, mesh m2akkade: Full HD ma3 HDMI iza badak twaffir\n   mesh m2akkad: Ma yetkhata $300\n(2) [**Samsung 27\" Odyssey G5 (G50F) QHD 180Hz Gaming Monitor - Samsung 27\" Odyssey G5 (G50F) QHD 180Hz Gaming Monitor - LS27FG502EMXUE**](https://shop.itworkslb.net/products/samsung-27-odyssey-g5-g50f-qhd-180hz-gaming-monitor-ls27fg502emxue-789591): USD 235.20 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · Jdid · Efta7 3and ITWorks Lebanon\n   Mla7aza men Scout, mesh m2akkade: QHD ma3 HDMI la soura awda7 3al PS5\n(3) [**Samsung 27″ Odyssey G5 G50F QHD 180Hz Gaming Monitor Flat Black IPS Technology 1ms Response Time Epic Screen Epic Play**](https://mediatechlb.com/product/samsung-27-odyssey-g5-ls27fg502emxue-v/): USD 255.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · El 7ale mesh mazkoura · Efta7 3and Mediatech\n   Mla7aza men Scout, mesh m2akkade: Nafs el Samsung QHD ma3 HDMI men ma7al tene\n   mesh m2akkad: Ma yetkhata $300",
+   "links": [
+    "https://outgeeked.net/products/aoc-27b30h-27?variant=50967944364290",
+    "https://shop.itworkslb.net/products/samsung-27-odyssey-g5-g50f-qhd-180hz-gaming-monitor-ls27fg502emxue-789591",
+    "https://mediatechlb.com/product/samsung-27-odyssey-g5-ls27fg502emxue-v/"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T16:31:40.297Z",
+   "replied_at": "2026-12-04T16:32:34.330Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T16:32:34.339Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "alternative",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:32:33Z",
+      "shop": "OutGeeked",
+      "title": "AOC 27B30H 27\"",
+      "variant": "Default Title",
+      "price": "114.33",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://outgeeked.net/products/aoc-27b30h-27?variant=50967944364290",
+      "identity": "near"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "alternative",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:32:33Z",
+      "shop": "ITWorks Lebanon",
+      "title": "Samsung 27\" Odyssey G5 (G50F) QHD 180Hz Gaming Monitor",
+      "variant": "Samsung 27\" Odyssey G5 (G50F) QHD 180Hz Gaming Monitor - LS27FG502EMXUE",
+      "price": "235.20",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://shop.itworkslb.net/products/samsung-27-odyssey-g5-g50f-qhd-180hz-gaming-monitor-ls27fg502emxue-789591",
+      "identity": "near"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "alternative",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:32:33Z",
+      "shop": "Mediatech",
+      "title": "Samsung 27″ Odyssey G5 G50F QHD 180Hz Gaming Monitor Flat Black IPS Technology 1ms Response Time Epic Screen Epic Play",
+      "variant": "Samsung 27″ Odyssey G5 G50F QHD 180Hz Gaming Monitor Flat Black IPS Technology 1ms Response Time Epic Screen Epic Play",
+      "price": "255.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://mediatechlb.com/product/samsung-27-odyssey-g5-ls27fg502emxue-v/",
+      "identity": "near"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "arabizi"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T16:31:40.297Z",
+     "received": "2026-12-04T16:32:34.330Z",
+     "status": "ok",
+     "seconds": 54.029,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T16:31:40.293Z",
+ "finished": "2026-12-04T16:32:34.339Z",
+ "cost_usd": "0.0615136"
+}

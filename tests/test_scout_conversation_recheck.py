@@ -265,7 +265,7 @@ class ChooseTests(unittest.TestCase):
         text = out['messages'][0]['text']
         self.assertEqual(out['brief']['chosen'], 'o2')
         self.assertIn('USD 89', text)
-        self.assertIn('before delivery and VAT', text)
+        self.assertIn('VAT and delivery not checked', text)
         self.assertTrue(out['messages'][0]['card']['url'].startswith('https://shop.example/products/p2'))
         self.assertNotIn(READ_AT, text)   # #658: Beirut time for the buyer, UTC in the data
         self.assertEqual(out['messages'][0]['card']['read_at'], READ_AT)

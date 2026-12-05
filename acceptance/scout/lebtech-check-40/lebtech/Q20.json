@@ -1,0 +1,51 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S20",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "I want brand-new Apple AirPods Max with USB-C for under $300 in Lebanon. Who sells them?",
+   "reply": "No genuine Apple AirPods Max under $300 in Lebanon right now — the only sub-$300 hits are lookalike Porodo copies. The real Apple AirPods Max (USB‑C) typically costs well above $500.\n\nWant me to check the actual in-stock prices for the genuine AirPods Max?\nCheck real AirPods Max\nShow budget alternatives\nBrowse all audio\nBrowse all headphones & speakers\n→\nAirpod Max Wireless Headphones with S…\n$20Mr Cell\nPorodo Soundtec AirPodMax ANC Headpho…\n$50Rano's Cell\nPorodo Soundtec Airpodmax ANC Headph…\n$55Prince Tel",
+   "links": [
+    "https://lebtechlb.com/audio",
+    "https://lebtechlb.com/product/d20b54f8-5aee-4386-9c25-f739e8d35edd",
+    "https://lebtechlb.com/product/7003c090-1f1a-4a40-ba78-6dcdebe7de45",
+    "https://lebtechlb.com/product/6fe91feb-8d98-4173-8d83-140942859456"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:43:27.803Z",
+   "replied_at": "2026-12-04T15:43:38.386Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nI want brand-new Apple AirPods Max with USB-C for under $300 in Lebanon. Who sells them?\nNo genuine Apple AirPods Max under $300 in Lebanon right now — the only sub-$300 hits are lookalike Porodo copies. The real Apple AirPods Max (USB‑C) typically costs well above $500.\n\nWant me to check the actual in-stock prices for the genuine AirPods Max?\nCheck real AirPods Max\nShow budget alternatives\nBrowse all audio\nBrowse all headphones & speakers\n→\nAirpod Max Wireless Headphones with S…\n$20Mr Cell\nPorodo Soundtec AirPodMax ANC Headpho…\n$50Rano's Cell\nPorodo Soundtec Airpodmax ANC Headph…\n$55Prince Tel\nMode\nGuide me\nMarket options\nCheaper\nMore powerful\nMore RAM\nLighter\nBetter battery\nA different brand\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/audio",
+    "text": "Browse all headphones & speakers\n→"
+   },
+   {
+    "href": "https://lebtechlb.com/product/d20b54f8-5aee-4386-9c25-f739e8d35edd",
+    "text": "Airpod Max Wireless Headphones with S…\n$20Mr Cell"
+   },
+   {
+    "href": "https://lebtechlb.com/product/7003c090-1f1a-4a40-ba78-6dcdebe7de45",
+    "text": "Porodo Soundtec AirPodMax ANC Headpho…\n$50Rano's Cell"
+   },
+   {
+    "href": "https://lebtechlb.com/product/6fe91feb-8d98-4173-8d83-140942859456",
+    "text": "Porodo Soundtec Airpodmax ANC Headph…\n$55Prince Tel"
+   }
+  ]
+ }
+}

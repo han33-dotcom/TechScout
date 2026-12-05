@@ -21,6 +21,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from decimal import Decimal
+import functools
 import hashlib
 import json
 import os
@@ -52,7 +53,9 @@ EXPECTED_OUTPUT_TOKENS = 1500          # the pilot's calls used 150 to 2,200, wi
 UNSETTLED_SHARE = Decimal('0.05')      # calls that time out keep their whole reservation; 1 of the pilot's 42 did
 MAX_INPUT_BYTES = 80_000
 MAX_OUTPUT_TOKENS = 6_000
-TIMEOUT_SECONDS = 50
+TIMEOUT_SECONDS = 60                   # the provider's cap; 50 s timed out every Grok 4.7 call on 4 Dec (#614)
+LONGEST_SECONDS = 75                   # --timeout-seconds: a recorded departure for dossiers too long for 60 s;
+#                                        a grading call is a buyer job, which the ledger holds for under 90 s from its opening
 RETRIES = 1
 
 
@@ -199,24 +202,40 @@ def hand_sample(rows: list[dict], seed: int = c610.SEED) -> list[str]:
 
 # ---------------------------------------------------------------- live graders --------------------
 
-def live_graders(tag: str) -> dict[str, gb.Grader]:
-    """OpenRouter graders, each call in its own buyer job in the shared ledger (reserve, then settle)."""
+def live_graders(tag: str, seconds: float = TIMEOUT_SECONDS, max_output_tokens: int = MAX_OUTPUT_TOKENS) -> dict[str, gb.Grader]:
+    """OpenRouter graders, each call in its own buyer job in the shared ledger (reserve, then settle). ``seconds``
+    above the provider's 60 s cap lifts that cap in this process only: Scout's own calls are not affected."""
     from app.accounting import Ledger
     from app.inference import load_env_file
     from app.model_provider import JobBudget
+    from app import openrouter
     from app.openrouter import OpenRouterProvider, _bound
+    if not 0 < seconds <= LONGEST_SECONDS:
+        raise SystemExit(f'--timeout-seconds must be at most {LONGEST_SECONDS}')
+    if seconds > openrouter.CALL_SECONDS_CAP:
+        openrouter.CALL_SECONDS_CAP = float(seconds)
     load_env_file(names=('OPENROUTER_API_KEY',))
     ledger, out = Ledger.configured(), {}
+    from app.provider_http import post_json
+    key = os.environ.get('OPENROUTER_API_KEY')
+
+    def client(payload, read_seconds=None, *, endpoint):
+        # The provider's own client reads for its configured 30 s whatever the call's limit (#614): this one reads
+        # for the limit given to the call.
+        return post_json(endpoint, key, payload, seconds=read_seconds or seconds,
+                         headers={'X-OpenRouter-Metadata': 'enabled'}, parse_float=Decimal)
     for name, spec in GRADERS.items():
-        settings = route_settings(spec)
-        provider = OpenRouterProvider(settings, api_key=os.environ.get('OPENROUTER_API_KEY'))
+        settings = route_settings(spec, max_output_tokens)
+        timed = functools.partial(client, endpoint=settings.endpoint)
+        timed.accepts_read_seconds = True
+        provider = OpenRouterProvider(settings, client=timed)
 
         def call(instructions, case, text, *, provider=provider, name=name):
             job = ledger.open_job(f'grade612-{tag}-{name}-{secrets.token_hex(6)}', 'buyer')
             started = time.monotonic()
             result = provider.generate(instructions, dict(case=case, dossier=text), gm.Marks,
-                                       budget=JobBudget(job, seconds=TIMEOUT_SECONDS + 10),
-                                       timeout_seconds=TIMEOUT_SECONDS)
+                                       budget=JobBudget(job, seconds=seconds + 10),
+                                       timeout_seconds=seconds)
             u = result.usage or {}
             usd = Decimal(u['actual_usd']) if u.get('actual_usd') is not None else None
             if u.get('billing') == 'not_sent':
@@ -229,7 +248,7 @@ def live_graders(tag: str) -> dict[str, gb.Grader]:
     return out
 
 
-def route_settings(spec: dict):
+def route_settings(spec: dict, max_output_tokens: int = MAX_OUTPUT_TOKENS):
     from app.openrouter import OpenRouterConfig
     families = {s['model'].split('/')[0] for s in GRADERS.values()}
     if len(families) != 3 or {'openai', 'anthropic'} & families:
@@ -237,7 +256,7 @@ def route_settings(spec: dict):
     route = dict(model=spec['model'], provider=spec['provider'], rates=dict(spec['rates'], request='0'),
                  supported_parameters=['max_tokens', 'response_format', 'structured_outputs', 'reasoning'])
     return OpenRouterConfig(enabled=True, purpose='buyer', routes=(route,), data_collection='deny', effort=spec['effort'],
-                            max_input_tokens=MAX_INPUT_BYTES, max_output_tokens=MAX_OUTPUT_TOKENS,
+                            max_input_tokens=MAX_INPUT_BYTES, max_output_tokens=max_output_tokens,
                             prompt_version='rubric-comparison', pricing_checked_on=PRICING_CHECKED_ON)
 
 
@@ -309,6 +328,10 @@ def main(argv=None) -> int:
             s.add_argument('--max-usd', type=Decimal, required=True)
             s.add_argument('--already-usd', type=Decimal, required=True)
             s.add_argument('--live', action='store_true', help='really pay the graders (needs a yes first)')
+            s.add_argument('--max-output-tokens', type=int, default=MAX_OUTPUT_TOKENS, choices=range(MAX_OUTPUT_TOKENS, 16001),
+                           metavar=f'{MAX_OUTPUT_TOKENS}..16000', help='per grader call; more is a recorded departure')
+            s.add_argument('--timeout-seconds', type=float, default=TIMEOUT_SECONDS,
+                           help=f'per grader call (default {TIMEOUT_SECONDS}; more is a recorded departure, at most {LONGEST_SECONDS})')
     args = ap.parse_args(argv)
     transcripts, items = gl.load(args.transcripts), gm.load_items(args.items)
     for problem in gm.check_items(transcripts, items):
@@ -343,7 +366,7 @@ def main(argv=None) -> int:
         print('Nothing was graded: --live was not given.')
         return 0
     spend = Spend(limit, out / 'spend.jsonl')
-    rows = run(dossiers, live_graders(secrets.token_hex(3)), instructions=instructions, cache=Cache(out / 'cache.jsonl'),
+    rows = run(dossiers, live_graders(secrets.token_hex(3), args.timeout_seconds, args.max_output_tokens), instructions=instructions, cache=Cache(out / 'cache.jsonl'),
                spend=spend)
     save(out, rows, spend)
     print(dict(Counter(r['decided_by'] for r in rows)), f'known ${spend.known}, uncertain ${spend.uncertain}',

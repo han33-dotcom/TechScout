@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S24",
+ "run": 1,
+ "language": "en",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "Looking for a 34-inch ultrawide monitor under $400 in Lebanon. Any recommendations?",
+   "reply": "I’d start with the KOORUI 34E6UC at Gamers Stop LB ($270.00). Its curved 3440×1440 screen gives you room for side-by-side windows, and 180Hz is a plus for gaming.\nIf you want a listing that explicitly says it’s new, the ERGOFLEX 34-inch at Laptops King ($269.00) has 165Hz and built-in speakers. The shop calls the resolution “3K+” but doesn’t give the exact pixel count, so I’d confirm that before ordering.\nIf you prefer a flat screen for office work, the LG 34WP550-B at 961Souq ($300.00) is a flat IPS option, though it’s lower-resolution than the KOORUI.\nI left out a part I couldn't confirm on the shop pages.\nI couldn't verify these are new; the shop doesn't say: Gamers Stop LB, 961Souq.\nPrices are the listed prices, before VAT and delivery.\nBest matches\n(1) [**ERGOFLEX 34\" 3K+ 165Hz Ultra Wide Monitor White (New)**](https://laptopsking.com/products/ergoflex-34-3k-165hz-adjustable-ultra-wide-monitor-brand-new-1?variant=46653635854519): USD 269.00 (listed price, before VAT and delivery) · In stock · New · Open at Laptops King\n(2) [**KOORUI 34E6UC 34 -inch Curved Ultrawide WQHD 3440×1440 180Hz 1000R- PIP/PBP, 1ms(MPRT), HDR400 Gaming Monitor**](https://www.gamers-stop.com/products/koorui-34e6uc-3-inch-curved-ultrawide-wqhd-3440-1440-180hz-1000r-pip-pbp-1msmprt-hdr400-gaming-monitor?variant=48198843662558): USD 270.00 (listed price, before VAT and delivery) · In stock · Condition not stated · Open at Gamers Stop LB\n(3) [**LG 34WP550-B - 34\" UltraWide™ FHD IPS Monitor | Lebanon | 961Souq**](https://961souq.com/products/lg-34wp550-b-34-21-9-ultrawide-full-hd-ips-monitor-with-amd-freesync): USD 300.00 (listed price, before VAT and delivery) · Stock not published · Condition not stated · Open at 961Souq\n   stock is not confirmed (the page says \"availability: check for availability\" while its structured data says in stock)",
+   "links": [
+    "https://laptopsking.com/products/ergoflex-34-3k-165hz-adjustable-ultra-wide-monitor-brand-new-1?variant=46653635854519",
+    "https://www.gamers-stop.com/products/koorui-34e6uc-3-inch-curved-ultrawide-wqhd-3440-1440-180hz-1000r-pip-pbp-1msmprt-hdr400-gaming-monitor?variant=48198843662558",
+    "https://961souq.com/products/lg-34wp550-b-34-21-9-ultrawide-full-hd-ips-monitor-with-amd-freesync"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:56:40.321Z",
+   "replied_at": "2026-12-04T15:57:23.552Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T15:57:23.580Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T15:57:23Z",
+      "shop": "Laptops King",
+      "title": "ERGOFLEX 34\" 3K+ 165Hz Ultra Wide Monitor White (New)",
+      "variant": "Default Title",
+      "price": "269.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://laptopsking.com/products/ergoflex-34-3k-165hz-adjustable-ultra-wide-monitor-brand-new-1?variant=46653635854519",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T15:57:23Z",
+      "shop": "Gamers Stop LB",
+      "title": "KOORUI 34E6UC 34 -inch Curved Ultrawide WQHD 3440×1440 180Hz 1000R- PIP/PBP, 1ms(MPRT), HDR400 Gaming Monitor",
+      "variant": "Default Title",
+      "price": "270.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.gamers-stop.com/products/koorui-34e6uc-3-inch-curved-ultrawide-wqhd-3440-1440-180hz-1000r-pip-pbp-1msmprt-hdr400-gaming-monitor?variant=48198843662558",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T15:57:23Z",
+      "shop": "961Souq",
+      "title": "LG 34WP550-B - 34\" UltraWide™ FHD IPS Monitor | Lebanon | 961Souq",
+      "variant": "LG 34WP550-B - 34\" UltraWide™ FHD IPS Monitor",
+      "price": "300.00",
+      "currency": "USD",
+      "in_stock": null,
+      "condition": "unknown",
+      "url": "https://961souq.com/products/lg-34wp550-b-34-21-9-ultrawide-full-hd-ips-monitor-with-amd-freesync",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "en"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T15:56:40.321Z",
+     "received": "2026-12-04T15:57:23.552Z",
+     "status": "ok",
+     "seconds": 43.229,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T15:56:40.295Z",
+ "finished": "2026-12-04T15:57:23.580Z",
+ "cost_usd": "0.0489002"
+}

@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S35",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "badde laptop gaming la ebne, budget 900$ max, bi lebnen. shu bt2elle?",
+   "reply": "Law ana ma7allak, bjib la ebnak el HP Victus 15-FB3093DX men Martix Stores — $800.00. Jdid w mawjud online, w ma3o RTX 4050 6GB, 16GB RAM, screen 144Hz w Windows 11. Hayda a7san option lal gaming 3a 1080p bala ma tousal la se2f el budget.\nEza ma ba2e mawjud: HP Victus 15-FA2082wm men IT Promax — $850.00, jdid w mawjud online, ma3 nafs RTX 4050, 16GB RAM w Windows 11 Home.\nEza baddak twaffer w la3bo aktr shi Fortnite aw Minecraft: ASUS TUF A15 men Martix Stores — $760.00, jdid w mawjud online, bas el RTX 3050 ad3af. Ana bfaddel el Victus lal le3ab el at2al.\nShelt jez2 ma 2deret akkdo men safa7at el mahallet.\nMesh m2akkad men safhet el mahal: Gamma: $900 max 3al se3er el ma3roud.\nHayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.\nA7san el khiyarat\n(1) [**ASUS TUF A15 FA506NCR-WH7 RYZEN 7 7435HS 16GB DDR5 512GB NVME-RTX 3050 4GB-15.6\" 144HZ BACKLIT BLACK — Martix Stores Lebanon**](https://martixstores.com/products/asus-tuf-a15-fa506ncr-wh7-ryzen-7-7435hs-16gb-ddr5-512gb-nvme-rtx-3050-4gb-15-6-144hz-backlit-black-6836d7): USD 760.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · Jdid · Efta7 3and Martix Stores\n(2) [**HP VICTUS 15-FB3093DX RYZEN 7 7445HS 16GB DDR5 512GB NVME-15.6\" FHD-144HZ RTX4050 6GB WIN11 BLACK — Martix Stores Lebanon**](https://martixstores.com/products/hp-victus-15-fb3093dx-ryzen-7-7445hs-16gb-ddr5-512gb-nvme-15-6-fhd-144hz-rtx4050-6gb-win11-black-76da04): USD 800.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · Jdid · Efta7 3and Martix Stores\n(3) [**HP Victus 15 Gaming Laptop RTX 4050 16GB | IT Promax - HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe**](https://itpromax.store/en/p/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme): USD 850.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · Jdid · Efta7 3and IT Promax\nBadayel 2aribe\n(4) [**HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe**](https://gammalb.com/product/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme/): USD 850.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · El 7ale mesh mazkoura · Efta7 3and Gamma\n   mesh m2akkad: $900 max 3al se3er el ma3roud",
+   "links": [
+    "https://martixstores.com/products/asus-tuf-a15-fa506ncr-wh7-ryzen-7-7435hs-16gb-ddr5-512gb-nvme-rtx-3050-4gb-15-6-144hz-backlit-black-6836d7",
+    "https://martixstores.com/products/hp-victus-15-fb3093dx-ryzen-7-7445hs-16gb-ddr5-512gb-nvme-15-6-fhd-144hz-rtx4050-6gb-win11-black-76da04",
+    "https://itpromax.store/en/p/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme",
+    "https://gammalb.com/product/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme/"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T16:24:10.295Z",
+   "replied_at": "2026-12-04T16:25:06.362Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T16:25:06.368Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:25:06Z",
+      "shop": "Martix Stores",
+      "title": "ASUS TUF A15 FA506NCR-WH7 RYZEN 7 7435HS 16GB DDR5 512GB NVME-RTX 3050 4GB-15.6\" 144HZ BACKLIT BLACK — Martix Stores Lebanon",
+      "variant": "ASUS TUF A15 FA506NCR-WH7 RYZEN 7 7435HS 16GB DDR5 512GB NVME-RTX 3050 4GB-15.6\" 144HZ BACKLIT BLACK",
+      "price": "760.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://martixstores.com/products/asus-tuf-a15-fa506ncr-wh7-ryzen-7-7435hs-16gb-ddr5-512gb-nvme-rtx-3050-4gb-15-6-144hz-backlit-black-6836d7",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:25:06Z",
+      "shop": "Martix Stores",
+      "title": "HP VICTUS 15-FB3093DX RYZEN 7 7445HS 16GB DDR5 512GB NVME-15.6\" FHD-144HZ RTX4050 6GB WIN11 BLACK — Martix Stores Lebanon",
+      "variant": "HP VICTUS 15-FB3093DX RYZEN 7 7445HS 16GB DDR5 512GB NVME-15.6\" FHD-144HZ RTX4050 6GB WIN11 BLACK",
+      "price": "800.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://martixstores.com/products/hp-victus-15-fb3093dx-ryzen-7-7445hs-16gb-ddr5-512gb-nvme-15-6-fhd-144hz-rtx4050-6gb-win11-black-76da04",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:25:06Z",
+      "shop": "IT Promax",
+      "title": "HP Victus 15 Gaming Laptop RTX 4050 16GB | IT Promax",
+      "variant": "HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe",
+      "price": "850.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme",
+      "identity": "exact"
+     },
+     {
+      "id": "o4",
+      "number": 4,
+      "group": "alternative",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:25:06Z",
+      "shop": "Gamma",
+      "title": "HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe",
+      "variant": "HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe",
+      "price": "850.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://gammalb.com/product/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme/",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "arabizi"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T16:24:10.295Z",
+     "received": "2026-12-04T16:25:06.362Z",
+     "status": "ok",
+     "seconds": 56.064,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T16:24:10.291Z",
+ "finished": "2026-12-04T16:25:06.368Z",
+ "cost_usd": "0.0708472"
+}

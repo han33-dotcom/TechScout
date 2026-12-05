@@ -1,0 +1,708 @@
+{
+ "id": "G06",
+ "language": "en",
+ "category": "laptop",
+ "behaviours": [
+  "lowers the maximum"
+ ],
+ "status": "done",
+ "spend_usd": "0.0370271",
+ "spend_upper_usd": "0.0370271",
+ "buyer_usd": "0.0001054",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "I need a laptop for programming, at least 16 GB RAM and a 512 GB SSD, under $800"
+   },
+   "seconds": 35.9,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:02:59Z",
+     "changes": [
+      {
+       "after": "laptop",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "Product: Laptop",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "800",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "Max $800",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": [
+        {
+         "hard": true,
+         "text": "at least 16 GB RAM"
+        },
+        {
+         "hard": true,
+         "text": "512 GB SSD"
+        }
+       ],
+       "before": [],
+       "before_sources": {},
+       "field": "requirements",
+       "id": "u1.3",
+       "op": "set",
+       "text": "Needs: at least 16 GB RAM, 512 GB SSD",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "use",
+       "id": "u1.4",
+       "item": "programming",
+       "op": "add",
+       "source": null,
+       "text": "Use: programming",
+       "undo": {
+        "change": "u1.4",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Laptop · Max $800 · New only · programming · at least 16 GB RAM · 512 GB SSD",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o1",
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T140231-e67a9d",
+     "text": "I’d pick the ASUS Vivobook 15 from Cedar Tech at $589.00.\nThe Lenovo IdeaPad Slim 5 from Jabal Computers at $649.00 is my pick if you carry your laptop often: its 14-inch format is more compact, and it has a Ryzen 7.\nThe HP Pavilion 14 from Jabal Computers at $759.00 is another compact option if you prefer Intel. I wouldn’t pay extra for the Core i7 label alone without checking the exact processor model.\nAll three are listed as brand new and in stock online, with 16 GB RAM and a 512 GB SSD. These are listed prices before delivery and VAT.\nI left out a part I couldn't confirm on the shop pages.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best",
+      "o3": "best"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "800",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "800",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "at least 16 GB RAM"
+     },
+     {
+      "hard": true,
+      "text": "512 GB SSD"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.031924"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "Actually make it $650 at most"
+   },
+   "seconds": 7.2,
+   "error": null,
+   "plan": "refine",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:03:06Z",
+     "changes": [
+      {
+       "after": "650",
+       "before": "800",
+       "before_source": {
+        "quote": "under $800",
+        "turn": 1
+       },
+       "field": "max_usd",
+       "id": "u2.1",
+       "op": "set",
+       "text": "Max $650 (was $800)",
+       "undo": {
+        "change": "u2.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Laptop · Max $650 · New only · programming · at least 16 GB RAM · 512 GB SSD",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "These still fit your list. I re-checked them at 16:03.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "650",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "650",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "at least 16 GB RAM"
+     },
+     {
+      "hard": true,
+      "text": "512 GB SSD"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0345566"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "I'll take number 1"
+   },
+   "seconds": 7.3,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:03:24Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "the shop states it is new (\"NewCondition\")",
+       "stock": "the shop shows it in stock"
+      },
+      "in_stock": true,
+      "number": 1,
+      "offer": "o1",
+      "price": "589.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:03:24Z",
+      "shop": "Cedar Tech",
+      "title": "ASUS Vivobook 15 Laptop Core i5 16GB RAM 512GB SSD",
+      "url": "https://cedartech.example/p/l02"
+     },
+     "changes": [],
+     "got_it": "Got it: Laptop · Max $650 · New only · programming · at least 16 GB RAM · 512 GB SSD",
+     "kind": "answer",
+     "lang": "en",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Good choice. I re-checked it at 16:03: USD 589, before delivery and VAT. Buy it on the shop's site with the link on the card; nothing is ordered here.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "650",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "650",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "at least 16 GB RAM"
+     },
+     {
+      "hard": true,
+      "text": "512 GB SSD"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0370271"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "a2b8e8327e1c4cc5ac4c3f42b9cd4fe0",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "l01",
+   "l02"
+  ],
+  "on_screen": [
+   "l02"
+  ],
+  "chosen": "l02",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 60.5,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:02:23Z",
+    "role": "buyer",
+    "text": "I need a laptop for programming, at least 16 GB RAM and a 512 GB SSD, under $800",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:02:59Z",
+    "changes": [
+     {
+      "after": "laptop",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "Product: Laptop",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "800",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "Max $800",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "at least 16 GB RAM"
+       },
+       {
+        "hard": true,
+        "text": "512 GB SSD"
+       }
+      ],
+      "before": [],
+      "before_sources": {},
+      "field": "requirements",
+      "id": "u1.3",
+      "op": "set",
+      "text": "Needs: at least 16 GB RAM, 512 GB SSD",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "use",
+      "id": "u1.4",
+      "item": "programming",
+      "op": "add",
+      "source": null,
+      "text": "Use: programming",
+      "undo": {
+       "change": "u1.4",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Laptop · Max $800 · New only · programming · at least 16 GB RAM · 512 GB SSD",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T140231-e67a9d",
+    "text": "I’d pick the ASUS Vivobook 15 from Cedar Tech at $589.00.\nThe Lenovo IdeaPad Slim 5 from Jabal Computers at $649.00 is my pick if you carry your laptop often: its 14-inch format is more compact, and it has a Ryzen 7.\nThe HP Pavilion 14 from Jabal Computers at $759.00 is another compact option if you prefer Intel. I wouldn’t pay extra for the Core i7 label alone without checking the exact processor model.\nAll three are listed as brand new and in stock online, with 16 GB RAM and a 512 GB SSD. These are listed prices before delivery and VAT.\nI left out a part I couldn't confirm on the shop pages.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best",
+     "o3": "best"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:02:59Z",
+    "role": "buyer",
+    "text": "Actually make it $650 at most",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:03:06Z",
+    "changes": [
+     {
+      "after": "650",
+      "before": "800",
+      "before_source": {
+       "quote": "under $800",
+       "turn": 1
+      },
+      "field": "max_usd",
+      "id": "u2.1",
+      "op": "set",
+      "text": "Max $650 (was $800)",
+      "undo": {
+       "change": "u2.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Laptop · Max $650 · New only · programming · at least 16 GB RAM · 512 GB SSD",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "These still fit your list. I re-checked them at 16:03.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:03:16Z",
+    "role": "buyer",
+    "text": "I'll take number 1",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:03:24Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "the shop states it is new (\"NewCondition\")",
+      "stock": "the shop shows it in stock"
+     },
+     "in_stock": true,
+     "number": 1,
+     "offer": "o1",
+     "price": "589.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:03:24Z",
+     "shop": "Cedar Tech",
+     "title": "ASUS Vivobook 15 Laptop Core i5 16GB RAM 512GB SSD",
+     "url": "https://cedartech.example/p/l02"
+    },
+    "changes": [],
+    "got_it": "Got it: Laptop · Max $650 · New only · programming · at least 16 GB RAM · 512 GB SSD",
+    "kind": "answer",
+    "lang": "en",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Good choice. I re-checked it at 16:03: USD 589, before delivery and VAT. Buy it on the shop's site with the link on the card; nothing is ordered here.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"laptop\", \"\", [\"programming\"], [\"512 gb ssd\", \"at least 16 gb ram\"]]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:03:24+00:00",
+       "read": "https://cedartech.example/p/l02",
+       "sha256": "429daddc3ad5833d13d7ea916a8d67bbf3d071bd56ad2d055b97737fc852ffe1",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/l02"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "589.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "16GB RAM",
+       "requirement": "At least 16 GB RAM",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "512GB SSD",
+       "requirement": "At least 512 GB SSD storage",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Listed price under $800",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "best",
+     "title": "ASUS Vivobook 15 Laptop Core i5 16GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/l02",
+     "variant": "ASUS Vivobook 15 Laptop Core i5 16GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-04T14:03:24Z",
+    "recheck": {
+     "at": "2026-12-04T14:03:24Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"laptop\", \"\", [\"programming\"], [\"512 gb ssd\", \"at least 16 gb ram\"]]",
+    "number": 2,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-04T14:03:06+00:00",
+       "read": "https://jabalcomputers.example/p/l01",
+       "sha256": "ec96669f7d8af15eaac21ae7ce14cc9691ab782c764e38442654d761e6838fa9",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/l01"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "649.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "16GB RAM",
+       "requirement": "At least 16 GB RAM",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "512GB SSD",
+       "requirement": "At least 512 GB SSD storage",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Listed price under $800",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "best",
+     "title": "Lenovo IdeaPad Slim 5 14 inch Laptop Ryzen 7 16GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/l01",
+     "variant": "Lenovo IdeaPad Slim 5 14 inch Laptop Ryzen 7 16GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-04T14:03:06Z",
+    "recheck": {
+     "at": "2026-12-04T14:03:06Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o3": {
+    "need": "[\"laptop\", \"\", [\"programming\"], [\"512 gb ssd\", \"at least 16 gb ram\"]]",
+    "number": 3,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P5",
+       "observed_at": "2026-12-04T14:02:41+00:00",
+       "read": "https://jabalcomputers.example/p/l03",
+       "sha256": "3ad9fc98a3b7da97bd1bd3e54459aad15816f723c5e37300be4760c006d090cf",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/l03"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "A compact Intel option for a portable programming setup.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "759.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P5",
+       "quote": "16GB RAM",
+       "requirement": "At least 16 GB RAM",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P5",
+       "quote": "512GB SSD",
+       "requirement": "At least 512 GB SSD storage",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Listed price under $800",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "best",
+     "title": "HP Pavilion 14 Laptop Core i7 16GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/l03",
+     "variant": "HP Pavilion 14 Laptop Core i7 16GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-04T14:02:59Z",
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

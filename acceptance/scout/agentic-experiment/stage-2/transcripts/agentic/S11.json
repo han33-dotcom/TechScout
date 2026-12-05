@@ -1,0 +1,40 @@
+{
+ "format": 1,
+ "arm": "agentic",
+ "item": "S11",
+ "run": 1,
+ "language": "ar",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "مرحبا، بدي تلفون كاميرته كتير منيحة، خصوصاً بالليل. ميزانيتي حوالي 500 دولار، وما عندي مشكلة إذا مستعمل بس نضيف. شو في بلبنان؟",
+   "reply": "أول خيار إلي للتصوير بالليل هو الـ iPhone 13 Pro. وإذا بدك توفّر، الـ iPhone 12 Pro خيار منيح بس بفضّل الـ13 Pro إذا الكاميرا هي الأولوية. المحلّين واصفين الجهازين إنهن مستعملين بحالة «متل الجديد». قبل ما تشتري، تأكّد من صحّة بطارية القطعة نفسها، وإذا فيك جرّب الكاميرا الأساسية بإضاءة خفيفة.\n\nتمّ التحقق على صفحات المتاجر (14:24 UTC):\n(1) [Apple iPhone 13 Pro – Used – Fully Tested](https://shop.itworkslb.net/products/apple-iphone-13-pro-used-fully-tested-729717): USD 480.00 (السعر المعروض) · متوفر · مستعمل · ITWorks Lebanon\n(2) [Apple iPhone 12 Pro – Used – Fully Tested](https://itpromax.store/en/p/apple-iphone-12-pro-used-fully-tested): USD 350.00 (السعر المعروض) · متوفر · مستعمل · IT Promax\n\nطلبك: تلفون · حوالي $500 · مستعمل أو مجدّد مقبول · الشروط: كاميرا قوية بالتصوير الليلي (تغيّر هلّق: subject, needs, target_usd, condition; قول «رجّع» لتلغي التغيير)",
+   "links": [
+    "https://shop.itworkslb.net/products/apple-iphone-13-pro-used-fully-tested-729717",
+    "https://itpromax.store/en/p/apple-iphone-12-pro-used-fully-tested"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:23:21.917Z",
+   "replied_at": "2026-12-05T14:24:19.520Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-05T14:24:19.527Z"
+   },
+   "cost_usd": "0.0737194",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:23:21.917Z",
+     "received": "2026-12-05T14:24:19.520Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 1
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "started": "2026-12-05T14:23:21.917Z",
+ "finished": "2026-12-05T14:24:19.527Z"
+}

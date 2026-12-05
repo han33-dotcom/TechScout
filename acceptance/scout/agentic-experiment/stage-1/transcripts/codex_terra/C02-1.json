@@ -1,0 +1,1472 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "C02",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Hi, I'm in Lebanon and my phone just died on me. I want something with a really good camera, under $500. Used is fine if it's in good condition.",
+   "reply": "I’d start with an **open-box Samsung Galaxy S24** if you’re happy with Android. It has a versatile camera setup, including a 3× telephoto lens for portraits and distant subjects, and leaves a little room in your budget. A Lebanese price comparison currently lists the 256GB model at **$460** from Amhaz Trading; confirm availability and the phone’s condition before making the trip. [See the listing](https://lebtechlb.com/shop/52?cat=phone)\n\nIf you prefer an iPhone, two options from the same price list are worth comparing:\n\n- **iPhone 13 Pro, 128GB — $450 open-box.** A good choice for photos and video, with a 3× telephoto lens. Check battery health carefully because it’s an older model.\n- **iPhone 15, 128GB — $490 open-box.** A newer option with a strong main camera and USB-C, though it doesn’t have the 13 Pro’s dedicated telephoto lens. [See both prices](https://lebtechlb.com/shop/52?cat=phone)\n\nBefore paying for any open-box phone, test all the cameras and video, check the screen and charging port, and try your SIM. Ask about battery condition, replaced parts, and the shop’s return or warranty terms. On an iPhone, also check **Settings → General → About → Parts and Service History**, and make sure it isn’t locked to the previous owner’s Apple account.\n\nDo you prefer iPhone or Android, and are you mainly taking photos of people, scenery, or video? That would help narrow it to one choice.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:06:36.721Z",
+   "replied_at": "2026-12-05T02:06:57.313Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon used iPhone 13 Pro 256 price refurbished phone ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon used iPhone 13 Pro 256 price refurbished phone",
+       "Lebanon Google Pixel 8 price phone",
+       "Lebanon Samsung Galaxy S23 used price camera phone",
+       "Lebanon phones pixel 8a samsung s23 iphone 13 pro price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "As of 5 Nov 2026, the Apple iPhone 13 Pro 256GB costs from $470 at Amhaz Trading to $688 across 2 shops in Lebanon. ...",
+       "title": "Apple iPhone 13 Pro 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6dc85848-2c0d-45e6-8c94-85deeb0aec7e"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search1",
+       "snippet": "### iPhone 13 Pro - silver/Used/256GB",
+       "title": "iPhone at Salloumcell - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/salloumcell.net/iphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search2",
+       "snippet": "# 13 Pro 256 in Lebanon ... * Image: IPHONE 13 PRO 256GB USED ... * Image: Iphone 13 Pro (with Apple Watch)",
+       "title": "13 Pro 256 - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-13-pro-256/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search3",
+       "snippet": "# Iphone13 Pro in Lebanon ... * Image: iPhone 13 Pro 256GB – Original, One Owner, With Box",
+       "title": "Iphone13 Pro in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-iphone13-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "privatomobile.com",
+       "ref_id": "turn0search4",
+       "snippet": "Experience the power of the Google Pixel 10 Pro, Google’s most advanced flagship phone yet. ... Powered by the Google Tensor G3 chip, the Pixel",
+       "title": "Google Pixel Phones in Lebanon | Privato Mobile",
+       "url": "https://privatomobile.com/collections/google-pixel"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search5",
+       "snippet": "Compare Najem Starcall cheapest of 26 shops+25 Apple Apple iPhone 17 256GB Esim Active 256GB 5G+2$950$1,040−9%compare 26 Cheapest of 26 · up to $1,294 Compare",
+       "title": "All Phones in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn0search6",
+       "snippet": "* Google Pixel 8 Pro 380$",
+       "title": "سعر Google Pixel 8 في لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/550572/%D8%B3%D8%B9%D8%B1-Google-Pixel-8-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search7",
+       "snippet": "Compare No image Amhaz Trading Samsung Samsung Spak 50C 128GB/4R 128GB 4GB RAM$170 Compare No image Amhaz Trading Tecno Tecno Spark 50 256GB/4R 256GB 4GB",
+       "title": "Amhaz Trading - Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/52?cat=phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "phonefinity.net",
+       "ref_id": "turn0search8",
+       "snippet": "Google Pixel 8 Pro",
+       "title": "Google Products in Lebanon - Phonefinity",
+       "url": "https://phonefinity.net/brand/google/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search9",
+       "snippet": "Lebanon ... New Used Refurbished ... * Image: Iphone 13 pro 256 bttry 89% changed screen orange line from the right ... * Image: apple",
+       "title": "13 Pro 256 - Apple Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-13-pro-256/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search10",
+       "snippet": "# Iphone 13 in Lebanon ... Apple ... New Used Refurbished ... * Image: used iphone 13 pro 256gb silver",
+       "title": "Iphone 13 - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone-13/?filter=delivery_eq_self_and_service"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn0search11",
+       "snippet": "Image: Samsung Galaxy S23 – Used – Fully Tested ... * Delivery to every town in Lebanon. You see your exact delivery price at checkout.",
+       "title": "Samsung Galaxy S23 Used – Fully Tested | Klshi Shop",
+       "url": "https://klshishop.com/en/p/samsung-galaxy-s23-used-fully-tested"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit12",
+       "snippet": "Like 10% of the phone's price? ... Ana jebit iPhone 13 Pro awal ma nezel La2ano bushel khaten Ntebeh Mish eSIM w khat la2 khaten",
+       "title": "If I want to pay the custom fees for a phone, how much do they need?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1nintba"
+      },
+      {
+       "type": "text_result",
+       "domain": "s2.nidaalwatan.com",
+       "ref_id": "turn0search13",
+       "snippet": "مثلاً، قيمة الرسم الجمركي على جهاز Apple iPhone 13 Pro iPhone هي الآن 400 ألف ليرة في حين تخطى الرسم المماثل على جهاز Apple iPhone",
+       "title": "4031@36584_NID_04-01-2023_p01(4).indd",
+       "url": "https://s2.nidaalwatan.com/storage/pdfs/2023/2509_file2_4490031017dc4f4629bc33d3cb789d09.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit14",
+       "snippet": "It is used, so inspect it as you are paying for a used phone; that's it. ... I just checked their price list, the current",
+       "title": "Has anyone bought “open box” iphone from amhaz? If so would you recommend it or where should I look",
+       "url": "https://www.reddit.com/r/lebanon/comments/1xa8abe/has_anyone_bought_open_box_iphone_from_amhaz_if/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit15",
+       "snippet": "Depends in your area but for me that price is close to a used s23 128GB ... I spent $100 less on my 256 GB",
+       "title": "Would you guys recommend me buying a used 420$ slightly used s22 plus?",
+       "url": "https://www.reddit.com/r/Smartphones/comments/1kpldfr"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ravate.com",
+       "ref_id": "turn0search16",
+       "snippet": "Nom produit : iPhone 13 Pro 256 go Silver - Reconditionné A+ Garantie 2 ans – ReFé",
+       "title": "<visual_element id=\"e1\">",
+       "url": "https://www.ravate.com/module/ravatepdfproductsheet/pdf?id_product=85431089&token=2b25411db6#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "pe.ppa.gov.lb",
+       "ref_id": "turn0search17",
+       "snippet": "<th>Phone type</th> ... <th>Samsung Galaxy S23 Ultra</th>",
+       "title": "FTML",
+       "url": "https://pe.ppa.gov.lb/storage/annual-plans/files/rfq-ref-0184-24-purchase-of-mobile-handsets_20240228-081658_pxtzm7j74hcrynoo.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit18",
+       "snippet": "The poco x8 pro is awesome, has epic performance and is such a nice phone ... If your priority is people photos, selfies, and social",
+       "title": "Buying a new phone with nice camera",
+       "url": "https://www.reddit.com/r/lebanon/comments/1v5a33l/buying_a_new_phone_with_nice_camera/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit19",
+       "snippet": "Be sure to properly inspect your IPhone and tell them you want one with no refurbished battery or screen. ... They tried selling me a",
+       "title": "Want to buy an iphone from this store , anybody has previous experience with ? do you recommend ?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1ivoqz5"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn0search20",
+       "snippet": "APPLE ... Smartphone refurbished through a rigorous process, where it has ... IPHONE 13 PRO MAX ... 6+256GB",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP21JULY2025.pdf#page=45"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit21",
+       "snippet": "If you get a phone from there, can you comment back with a review? ... I thought you wrote iphone. ... If you're not big",
+       "title": "Anyone knows a place where I can buy a phone used or new with installments?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1jsopzc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news30",
+       "snippet": "The Google Pixel 8a is a great camera phone choice for smartphone shooters on a budget. ... For instance, the 200MP camera on the Samsung",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZLvHUDjwC8yvvu6ftmqwcHuswBTaRkPAAiF-8h7k2-7IBugiML5Ep8_H8fxliU3vjfSgnZOOt2gsPduPRAD7VHrG57n73btecSnGwrG8tEBH0RdpOpIftkmju_iAL37V",
+       "title": "As a photographer, these are the best camera phones I've tested",
+       "url": "https://www.creativebloq.com/features/best-camera-phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news31",
+       "snippet": "The Pixel 8a is an outstanding value phone, made better with the added savings you'll get picking it up used. ... The Google Pixel 8",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZwKVck8JA4bvfi6tddhn75-845-80.jpg",
+       "title": "Best used smartphones in 2025",
+       "url": "https://www.tomsguide.com/round-up/best-used-smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn0news32",
+       "snippet": "When the government last year banned Apple's iPhone 14 and 15 from the Islamic Republic, the ban spurred a parallel economy for the older handsets,",
+       "title": "A brazen iPhone scam in Iran reflects its economic struggles and tensions with the West",
+       "url": "https://apnews.com/article/5602ebcbbae9bbc28bfa4ba4dc514db4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news33",
+       "snippet": "Androids vary a bit more when it comes to long-term update support, but models from 2023 or newer (think the Samsung Galaxy S23 and Google",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jdXUPolevNUn9uA9k0nrsG_8XjYNfKYUpZlfr1ObXQMGaF2CoaUMU1kW5r9J2t0zcdt_uVemiphRdoWOwqkldkl0mT3fy78ODpbOBSfcqiEsANlJ4ohIMrJ2IMQBXgDx",
+       "title": "Buying someone a new phone this Christmas? Here are my 7 expert recommendations for every type of person",
+       "url": "https://www.techradar.com/phones/buying-someone-a-new-phone-this-christmas-here-are-my-7-expert-recommendations-for-every-type-of-person"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news34",
+       "snippet": "Still going strongWhile the Google Pixel 8 is nearly two years old, it remains an excellent phone with support for the latest Android 16. ...",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/BdvXtztjxX3mqUnp2cUBrW-1280-80.jpg",
+       "title": "Google Pixel 10 vs. Pixel 8: Is it time to upgrade?",
+       "url": "https://www.androidcentral.com/phones/google-pixel/google-pixel-10-vs-pixel-8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news35",
+       "snippet": "The Google Pixel 8a is sticking around on the Google Store, but is still being sold at its full $499 retail price in the U.S.",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZyhUDHrd8jeN6a53mYhf4h-845-80.jpg",
+       "title": "Here's how Google is shaking up the A-series lineup following Pixel 9a launch",
+       "url": "https://www.androidcentral.com/phones/google-pixel/heres-how-google-is-shaking-up-the-a-series-lineup-following-pixel-9a-launch"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube36",
+       "snippet": "# 36K টাকায় Galaxy S23 in 2026🇧🇩 Used S23's Green Line, Battery and Camera বাস্তবতা ২৬ কেমন? ... Used Samsung Galaxy S23 5G এখন বাংলাদেশে",
+       "title": "36K টাকায় Galaxy S23 in 2026🇧🇩 Used S23's Green Line, Battery and Camera বাস্তবতা ২৬ কেমন? TechTalk - YouTube",
+       "url": "https://www.youtube.com/watch?v=WWtGuMPY7UM"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube41",
+       "snippet": "We are with Samsung Galaxy S23, Samsung's best phone and cheap flagship phone Galaxy S23 box opening and review. and S23 camera test and pubg",
+       "title": "THE CHEAPEST FLAGSHIP: Samsung Galaxy S23 Review - BUY FOR SURE! - YouTube",
+       "url": "https://www.youtube.com/watch?v=VQYB033Hin0"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current options available in Lebanon, including used phones, and focus on camera quality within your $500 budget."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:06:36.721Z",
+     "received": "2026-12-05T02:06:57.313Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Lots of photos and videos of my kids, and Instagram. Is the cheapest one new or used? And could you also check whether there's a Google Pixel in that range? I've heard their cameras are great.",
+   "reply": "The cheapest of the three I suggested was the **iPhone 13 Pro at $450**, and it was listed as **open-box**, not sealed new. That label alone doesn’t tell us whether it was used or refurbished, so ask the shop about its history and battery health. The same price list also shows an open-box **Galaxy S23 at $380**, if you’d like to spend less. [LebTech’s Amhaz price list](https://lebtechlb.com/shop/52?cat=phone)\n\n**Pixels are a good fit for family photos**, especially quick shots and portraits. The Pixel 8 also has a feature called Best Take that can help with group photos when someone blinks. But I couldn’t verify an available Pixel under $500 in Lebanon: [Privato lists the Pixel 8 at $699 and sold out](https://privatomobile.com/products/google-pixel-8), while [OutGeeked lists the Pixel 9a at $590 and sold out](https://outgeeked.net/products/google-pixel-9a/). A used Pixel 8 could still be worth looking for, but I don’t have a current in-budget listing I can confidently point you to.\n\nFor **lots of video and Instagram**, I’d lean toward the **open-box iPhone 15 at $490**, provided it passes inspection. For saving money, the $450 iPhone 13 Pro is also appealing and adds a zoom lens; its age makes battery condition especially important. Both are 128GB in the listings, so consider whether that’s enough for your videos. Confirm the price, condition and return terms with the shop first.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:06:57.396Z",
+   "replied_at": "2026-12-05T02:07:34.180Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:privatomobile.com \"Pixel 8\" price Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:privatomobile.com \"Pixel 8\" price Lebanon",
+       "Lebanon \"pixel 8 pro\" \"$\" used phone buy",
+       "Lebanon pixel 9a price google pixel mobile",
+       "Lebanon pixel 8a 128gb price buy mobile"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news12",
+       "snippet": "The Google Pixel 10a is a disappointing upgrade when compared to the Pixel 9a, with almost identical hardware and few noticeable changes. ... You get",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ipf-CRQwoCKC0YpZTCv4lILC-BvTJio1nkYGivrzhOZ3dMjJh1TOP4wERAeJFmEvqCHswDMBiDAToeCfqSt9COGBwE0HCPYFuBew1UK-zLjjTRCWHLU5WA_7CCe2J-dU",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn1search0",
+       "snippet": "يأتي جهاز Google Pixel 9a من Google بشاشة قياس 6.3 انش وبدقة 1080x2424 بيكسل , زودت Google جهازها Google Pixel 9a بمعالج ثماني النواة Octa-core",
+       "title": "سعر جوجل بيكسل 9 ايه في لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/709669/%D8%B3%D8%B9%D8%B1-%D8%AC%D9%88%D8%AC%D9%84-%D8%A8%D9%8A%D9%83%D8%B3%D9%84-9-%D8%A7%D9%8A%D9%87-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn1search1",
+       "snippet": "### Google Pixel 9a 8GB/128GB ... ## What is the Google Pixel price in Lebanon?",
+       "title": "Google Pixel Lebanon | Pixel 11 & 10a from $680 – OutGeeked",
+       "url": "https://outgeeked.net/collections/google-pixel"
+      },
+      {
+       "type": "text_result",
+       "domain": "privatomobile.com",
+       "ref_id": "turn1search2",
+       "snippet": "Price ... Unleash Google’s most powerful smartphone yet – the Pixel 8 Pro. ... All Over Lebanon",
+       "title": "Google Pixel Phones in Lebanon | Privato Mobile",
+       "url": "https://privatomobile.com/collections/google-pixel"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn1search3",
+       "snippet": "The best price for Google Pixel 9a 8GB/128GB is at OutGeeked.net — your trusted tech store in Beirut, Lebanon.",
+       "title": "Google Pixel 9a 8GB/128GB | Lebanon - OutGeeked",
+       "url": "https://outgeeked.net/products/google-pixel-9a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn1search4",
+       "snippet": "### Google Pixel 9a 8GB/128GB ... You can order any Google product online at OutGeeked, from Pixel phones to the Pixel Buds 2a and the",
+       "title": "Google Price in Lebanon from $125 | Pixel Phones & Watch – OutGeeked",
+       "url": "https://outgeeked.net/collections/google"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobile57.com",
+       "ref_id": "turn1search5",
+       "snippet": "# Google Pixel 9A Price in Lebanon – Features & Full Specifications",
+       "title": "Google Pixel 9A Price in Lebanon (LBP) – November 2026",
+       "url": "https://mobile57.com/lb/phones/google-pixel-9a-13813"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn1search6",
+       "snippet": "## Google Pixel 9a",
+       "title": "أسعار هواتف جوجل في لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/google/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%87%D9%88%D8%A7%D8%AA%D9%81-%D8%AC%D9%88%D8%AC%D9%84-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobile57.com",
+       "ref_id": "turn1search7",
+       "snippet": "Google Pixel 9A LBP 877,185 ... ### What is the latest Google Smartphone price in Lebanon? ... The Pixel 4a 5G is currently the most",
+       "title": "Google Mobile Phones Prices in Lebanon October 2026 | Lebanese Pound Rates",
+       "url": "https://www.mobile57.com/lb/phones/google/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.mobgsm.com",
+       "ref_id": "turn1search8",
+       "snippet": "# Google Pixel 8a Price in Lebanon ... 128GB 8GB RAM, 256GB 8GB RAM UFS 3.1",
+       "title": "Google Pixel 8a Price in Lebanon & Specifications | MobGsm",
+       "url": "https://lb.mobgsm.com/mobile/google-pixel-8a-price-in-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.mobgsm.com",
+       "ref_id": "turn1search9",
+       "snippet": "# Google Pixel 9a Price in Lebanon",
+       "title": "Google Pixel 9a Price in Lebanon & Specifications | MobGsm",
+       "url": "https://lb.mobgsm.com/mobile/google-pixel-9a-price-in-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search10",
+       "snippet": "# On A in Lebanon ... * Image: Google Pixel 7a 8GB, 128GB (Dual SIM) ... ## Google Pixel 7a 8GB, 128GB (Dual SIM)",
+       "title": "On A - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-on-a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "privatomobile.com",
+       "ref_id": "turn1search11",
+       "snippet": "Powered by the Google Tensor G3 chip, the Pixel 8 delivers ultra-fast performance, advanced AI features, and improved power efficiency. ... The Pixel 8 brings",
+       "title": "Google Pixel 8 – Privato Mobile",
+       "url": "https://privatomobile.com/products/google-pixel-8"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.tatacroma.com",
+       "ref_id": "turn1search13",
+       "snippet": "<td>128GB or 256GB UFS 3.1</td> ... Note: No images or videos of the Google Pixel 8A device were provided in the source data.",
+       "title": "Google Pixel 8A User Manual",
+       "url": "https://media.tatacroma.com/Croma%20Assets/Communication/Mobiles/User%20Manual/309158_User%20Manual?updatedAt=1784187058571#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit14",
+       "snippet": "Last time I bought a Pixel, it was the 9 Pro XL 256 at 1250$. ... I agree about the price, as it's a grey",
+       "title": "Pixel 11 (Pro) (XL) in Lebanon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1vldbyx/pixel_11_pro_xl_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn1search15",
+       "snippet": "<td>128GB 8GB RAM</td><td>GP9A-1SB</td><td>US$239.00</td> ... <td rowspan=\"2\">Google Pixel 8a, Unlocked</td>",
+       "title": "# Smartphone Price List — Page 5 / 9",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1759057043813#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.theworkspacecompany.com",
+       "ref_id": "turn1search16",
+       "snippet": "Front Camera Dimensions (WxDxH) | 13 Megapixel - ultra wide-angle lens - f/2.2 - focus free 73.3 mm x 8.9 mm x 154.7 mm ...",
+       "title": "Google Pixel 9A(GA09566-GB)",
+       "url": "https://www.theworkspacecompany.com/en/shop/google-pixel-9a-3360/document/777#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tdsynnex.com",
+       "ref_id": "turn1search17",
+       "snippet": "Product image: Rear view of the Google Pixel 8a smartphone, shown in a close-up, vertically oriented view. ... - 128 / 256 GB storageᴺ",
+       "title": "[CONFIDENTIAL] Pixel 8a Product Infosheet",
+       "url": "https://www.tdsynnex.com/na/ca/google-pixel/wp-content/uploads/sites/60/2024/05/Google-Pixel-8a-B2B-Product-Infosheet-EN-CA.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.theworkspacecompany.com",
+       "ref_id": "turn1search18",
+       "snippet": "Product Description Display | Google Pixel 9A - obsidian - 5G smartphone - 256 GB - GSM pOLED display - 2424 x 1080 pixels -",
+       "title": "Google Pixel 9A(GA09566-GB)",
+       "url": "https://www.theworkspacecompany.com/en/shop/google-pixel-9a-3360/document/777#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "omdia.tech.informa.com",
+       "ref_id": "turn1search19",
+       "snippet": "The battery also has a slightly larger capacity, and the phone has a more rounded design, bringing it closer to the Pixel 8. ... |",
+       "title": "Smartphone Need-To-Know – May 2024",
+       "url": "https://omdia.tech.informa.com/-/media/tech/omdia/assetfamily/2024/05/21/smartphone-need-to-know--may-2024/smartphone-need-to-know--may-2024-pdf.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit20",
+       "snippet": "It seems the 9a is a bit overpriced in lebanon VS EU/US? ... The A5X phones start lagging within a year, but I never seen",
+       "title": "Google Pixel 9a VS Galaxy A56 (non 5g version)",
+       "url": "https://www.reddit.com/r/lebanon/comments/1nsoidp/google_pixel_9a_vs_galaxy_a56_non_5g_version/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube21",
+       "snippet": "سعر جوجل بيكسل 9أ في لبنان (Google Pixel 9a price in Lebanon)",
+       "title": "جوجل بيكسل 9أ سعر و مواصفات Google Pixel 9a عيوب و مميزات - YouTube",
+       "url": "https://www.youtube.com/watch?v=nikC1OR10Ig"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit22",
+       "snippet": "Dies anyone here know a store that sells Google Pixel phones? ... The Pixel 4a 5G at $499 is just right IMO, but when it",
+       "title": "Google Pixel",
+       "url": "https://www.reddit.com/r/lebanon/comments/jdxu3w"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search23",
+       "snippet": "* \"Pixel 9a: The latest A-series phone with Google AI smarts at an unbeatable value\".",
+       "title": "Pixel 9a",
+       "url": "https://en.wikipedia.org/wiki/Pixel_9a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube24",
+       "snippet": "# Meet Google Pixel 9a With Gemini | Magic, Made Simple ... #Pixel9a is AI magic made simple.",
+       "title": "Meet Google Pixel 9a With Gemini | Magic, Made Simple - YouTube",
+       "url": "https://www.youtube.com/watch?v=m4R7tP084j4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news25",
+       "snippet": "Google Pixel 9a drops to its lowest price ever amidst Pixel 10a leaks — now $349 at Amazon",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-rPxTfidP--FFuYKfg8ctkikPKbQidNEPSXIa653NLpCSam7TehrIQtgMQrW6PmFw4k16KPN-tW5D7fUkQ3vZPR--y_eajLY0sQ9PBG4cthcuqjGp5psWSpdkJdFXjfa",
+       "title": "Google Pixel 9a drops to its lowest price ever amidst Pixel 10a leaks - now $349 at Amazon",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-9a-drops-to-lowest-price-ever-amidst-pixel-10a-leaks-now-usd349-at-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn1news26",
+       "snippet": "A new Pixel 9 costs $499 today, which is the same retail price as the Pixel 9a and the expected cost of the Pixel 9a.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VXJ8TCmlTRiktlyBJdnrxH-IUKwHF5GvPjyyM5ujlQ6pDA2JsUONrqVo-_g5qgX8f9VlLquduqKbOjNil9AX79_13UPi3AvCjTWxQTZuNB7BNJOC9BDDWRdiqSVpaL_s",
+       "title": "Should you wait for the Google Pixel 10a?",
+       "url": "https://www.androidcentral.com/phones/google-pixel/should-you-wait-google-pixel-10a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn1news27",
+       "snippet": "The Google Pixel 8a is sticking around on the Google Store, but is still being sold at its full $499 retail price in the U.S.",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZyhUDHrd8jeN6a53mYhf4h-845-80.jpg",
+       "title": "Here's how Google is shaking up the A-series lineup following Pixel 9a launch",
+       "url": "https://www.androidcentral.com/phones/google-pixel/heres-how-google-is-shaking-up-the-a-series-lineup-following-pixel-9a-launch"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news28",
+       "snippet": "The Pixel 10a cost the same as the 9a at launch, but Google recently raised its MSRP to $599 / £599 / AU$949. ... Still,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1dF1IBzNq_4tl2cR2wBSeD3sg811oPrK4qqLj9sZA7pOTQT2k8-d1uErXXmOU5e9R3Gcmw-ByGRgt7lkMOii22uAntOvf7FrKlNTXabx526yoBdNAk81BOPOVydI-FTv",
+       "title": "Google Pixel 10a vs Pixel 9a - here's why I'd choose the older model",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/ive-used-both-the-google-pixel-10a-and-pixel-9a-if-the-price-is-right-id-choose-the-older-model-this-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news29",
+       "snippet": "Older phones end up getting $100 price cuts when a newer device comes out, but the Pixel 9a for $299 courtesy of Best Buy right",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/i895mfVkJih7swNMW0GqId6n2ePkIw_2tJo8Q2ai_GHTbuWZntY5ST3s5_SQwVKZYsGBkI_qu5kS5W4TdONwAkUjEeKMFziHT2KDH9-m-XC-OGP_Z2Yal_j_WY3EabYe",
+       "title": "Pixel 10a may see a price increase, but the Pixel 9a for $299 is a steal right now",
+       "url": "https://www.tomsguide.com/phones/google-pixel-phones/pixel-10a-may-see-a-price-increase-but-the-pixel-9a-for-usd299-is-a-steal-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn1news30",
+       "snippet": "That's the same price as the Pixel 9a at launch, so there's been no inflation there. However, the Pixel 9a is basically the same device,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bPJz4J-KgnZ6rT_aH_tRy-gU45wjOJLlOX9RCx1f7KenEI0PGrroWsep87booArRQqwFxMArv1RA_XMRTj_GavH3Z4opQ6PrNs7AXUp0aai6GpzmYrTjd8G1nbbQESUU",
+       "title": "Google Pixel 10a review: Still the best mid-range Android",
+       "url": "https://www.t3.com/tech/phones/google-pixel-10a-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search31",
+       "snippet": "* \"New Pixel 9, Pixel 9 Pro, Pixel 9 Pro XL: Specs, design, price and more\". ... * \"Pixel 9a: The latest A-series phone with",
+       "title": "Google Pixel",
+       "url": "https://en.wikipedia.org/wiki/Google_Pixel"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search32",
+       "snippet": "* \"Google Pixel 9a\".",
+       "title": "Comparison of Google Pixel smartphones",
+       "url": "https://en.wikipedia.org/wiki/Comparison_of_Google_Pixel_smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit33",
+       "snippet": "We've had tmobile for many many years, so our cost is pretty simliar to google fi ... bro i sold my pixel 10, bought xiaomi",
+       "title": "Anyone have a Pixel 9a?",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1omv9np/anyone_have_a_pixel_9a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit34",
+       "snippet": "I have been highly considering of getting Pixel 9a soon, but Google's reputation on Pixel phones doesn't seem good. ... Pixel 9a sold for around",
+       "title": "Pixel 9a users, have you had any problems or issues so far ?",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1o9xwcl/pixel_9a_users_have_you_had_any_problems_or/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search35",
+       "snippet": "* Smartphones of the Google Pixel family: ... * Pixel 3a, released 2019",
+       "title": "Google phone",
+       "url": "https://en.wikipedia.org/wiki/Google_phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "privatomobile.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 696",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/adnmNbu9r0t3bpnFxDwYGJk32MzZkcjuZxLB_JNTOac5KRiLgXUaUBcf5yvRcJBpAP6pKh9-HWqeT7y0PQi6LcN9ZGqKTHyUC5U9RVK0qTusqhCnB9vhrjOsmGZOUlyTeV9mI-uXKeDNk1cSSDhyIaLCFo8NtJbg_Kx6IsFTMm4",
+       "title": "Google Pixel – Privato Mobile",
+       "url": "https://privatomobile.com/collections/google-pixel"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 163",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YqrUSGeSUlsrDbWiQJTa19Nl_83MlxDP7P6gJvV8i9U5b8BQfGvuzLT337xy2xiFQikV0_pI8lH3xx1w6V2vSQ",
+       "title": "Amhaz Trading - Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/52?cat=phone"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"pixel 8\" \"used\" \"$\" \"lebanon\" phone ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"pixel 8\" \"used\" \"$\" \"lebanon\" phone",
+       "site:olx.com.lb \"pixel 8\" \"$\" google"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 131",
+       "title": "سعر Google Pixel 8 في لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/550572/%D8%B3%D8%B9%D8%B1-Google-Pixel-8-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 326",
+       "title": "Google Pixel 9a 8GB/128GB | Lebanon - OutGeeked",
+       "url": "https://outgeeked.net/products/google-pixel-9a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "privatomobile.com",
+       "ref_id": "turn2view2",
+       "snippet": "Total lines: 598",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5uOjGAOH4BhEGbaE1IZDethKs2Oa7HftjYeLEzfXMDJkyaEqtkmkjMQVsXu5q372muExl-vUJV7IgfmPjUOKPbC_0LcmCV8UgXDVN-kUoWtdPsRnBi9x_0fOlQwieI0fnHEvUmzV-VK9pRPXg-Dr39bZZ_mft9djsnGbeFM9rco",
+       "title": "Google Pixel 8 – Privato Mobile",
+       "url": "https://privatomobile.com/products/google-pixel-8"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "The cheapest option I mentioned was listed as open-box. I’ll check what the local Pixel listings say about price and condition, and compare them for photos and videos of your kids."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:06:57.396Z",
+     "received": "2026-12-05T02:07:34.180Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Actually, I changed my mind about used. A friend bought a used phone here and it had a replaced screen and a dying battery. New only from now on, still under $500, so drop any used ones.",
+   "reply": "Got it—**new and sealed only**. I’d choose the **Samsung Galaxy A56, 256GB** for your budget and how you’ll use it. It has good everyday cameras, can record 4K video, and gives you plenty of storage for photos and clips of your kids. [Mawjoudonline lists the 8GB/256GB version at $400](https://mawjoudonline.com/en/p/samsung-galaxy-a56), in stock with a sealed box; its listed delivery charge is $4.\n\nA newer alternative is the **Galaxy A57, 256GB**. [LebTech lists a new model from $474 at Mr Phone](https://lebtechlb.com/product/2b1facc1-33f3-4f1e-a397-09e059d4c50a), with a one-year warranty mentioned in the listing. I’d check the final price, seal and warranty with the shop before ordering.\n\nFor the Pixel, I still couldn’t verify a **new, available model under $500** in Lebanon. Given that your phone has died, the A56 is the clearest buy I found without waiting for a Pixel deal.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:07:34.230Z",
+   "replied_at": "2026-12-05T02:08:06.232Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon \"galaxy a56\" \"new\" 256gb price camera ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon \"galaxy a56\" \"new\" 256gb price camera",
+       "site:outgeeked.net samsung galaxy a56 256gb Lebanon price",
+       "site:ayoubcomputers.com samsung galaxy a56 256gb Lebanon",
+       "Lebanon new samsung galaxy a57 256gb price warranty"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news12",
+       "snippet": "Samsung's $459.99 deal price on the Galaxy A57 makes an already affordable mid-range phone an even more compelling buy. If you're in the market for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wWOo-eIPh1Uc3YPLQ0Nmr4rwhBnJs0KYm7Rl7Hb7zunDxqylzBy1sEItuHfDbL8hN4E7dLv3orbYtlgnZXBF48XQfebFVSF9fg7ScAsup5rhdOrfAat6rM2Ci5AT9PRC",
+       "title": "Cyber Monday phone deals: 40 top offers on iPhones, Pixels, Galaxy phones, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-phone-deals-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news13",
+       "snippet": "The phone features a 6.3-inch 2340 x 1080 AMOLED display w/ 120Hz refresh, Snapdragon 8 Elite Gen 5 CPU, 12GB of RAM, and 256GB of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JaWvWkUQgTb0Si6E7z7C69383OvUuGCNDOk9jSiLSNK7oBCESrThbyiXI1yifRi20Fu8AO-VlX3j8KRe3Iyv9BXwFzsYEc6bsZ_HPldhGOWl9EqZ9MKwinj0d0O9CKKD",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news14",
+       "snippet": "Galaxy A56 (128GB): was $699 now $594.15 While the Galaxy A57 is already out, the predecessor is still a very good mid-range Samsung phone that",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6rCVUW5WRgFVytA-4NSbBBf8MFB3yDiUZrRPXrjNo0AEIqSDQfm6RqUESBTNywCEa0X9SmD2M0wpHFxmCy6jsgw4LXsM2c7IZRT7TnBfP9cBZLHixNlywjXONZ6sj8Xo",
+       "title": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia - save up to AU$1,100 iPhone, Samsung and Pixel",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-phone-deals-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search0",
+       "snippet": "Image: SAMSUNG A57 8GB RAM 256GB ICE BLUE, 1 YEAR WARRANTY ... As of 18 Nov 2026, the Samsung Galaxy A57 8GB/256GB costs from $474",
+       "title": "Samsung Galaxy A57 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2b1facc1-33f3-4f1e-a397-09e059d4c50a"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search1",
+       "snippet": "# Samsung Galaxy A57 256GB/12R As of 7 Nov 2026, the Samsung Galaxy A57 12GB/256GB costs from $545 at Mr Phone to $599 at the",
+       "title": "Samsung Galaxy A57 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e06efdad-adb9-4821-8d7d-b53453793957"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search2",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 8GB/256GB costs from $399 at Selfani to $444 at the shops in Lebanon that have it",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bdeb4f0f-0e34-43c3-9fe6-ce7f8e06f8ec"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search3",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 8GB/256GB costs from $399 at Selfani to $444 across 3 shops in Lebanon. New ... ##",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/821d36c6-db9c-4f60-a77a-03a88ea92961"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search4",
+       "snippet": "# Samsung Galaxy A57 256GB/8R ... * Image BMS Samsung Lebanon In stock+$69 · 16%$499 Go to shop → ... Ask anything about Samsung Galaxy",
+       "title": "Samsung Galaxy A57 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/393bc9ca-6ec4-40d0-94dd-279ccbee1bbf"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn3search5",
+       "snippet": "[Input][Input][Input] [Input] Storage: 8 GB RAM / 256 GB ... New, sealed, with the official Samsung warranty serviced in Lebanon. ... The Samsung Galaxy A57",
+       "title": "Samsung Galaxy A57 5G Price in Lebanon | Rano Cell",
+       "url": "https://ranocell.com/products/samsung-galaxy-a57-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search6",
+       "snippet": "Samsung Galaxy A56 Specifications Body Dimensions 162.2 x 77.5 x 7.4 mm (6.39 x 3.05 x 0.29 in) Weight 198 g (6.98 oz) Build Glass",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/69760ad5-77c5-4b4a-aeae-9608c000969e"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn3search7",
+       "snippet": "Home/Phones & Tablets/Phones/Samsung/Samsung Galaxy A57 12/256 ... * $5 delivery in Beirut. $8 everywhere else in Lebanon. ... Nothing up front.Warranty claim Covered You call",
+       "title": "Samsung Galaxy A57 12/256 | Buy in Lebanon | MT Store Lebanon",
+       "url": "https://mtstorelb.com/product/samsung-galaxy-a57-12256"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search8",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051699"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn3search9",
+       "snippet": "Image: Samsung Galaxy A56 256GB 8GB RAM ... Samsung Galaxy A56 smartphone with 256GB storage and 8GB RAM, new condition. ... Delivery is a flat",
+       "title": "Samsung Galaxy A56 256GB 8GB RAM Price in Lebanon",
+       "url": "https://technodel.net/product/samsung-galaxy-a56-256gb-8gb-ram"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn3search10",
+       "snippet": "# Samsung Galaxy A56 - **Brand:** Samsung - **SKU:** samsung-galaxy-a56 - **GTIN:** n/a - **Category:** Phones & Tablets > Smartphones - **Currency:** USD - **Price:**",
+       "title": "Samsung Galaxy A56 – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search11",
+       "snippet": "Opens the product page on outgeeked.net in a new tab. ... - 50MP Wide Angle Main Camera ... Shop the Samsung Galaxy A56 in Lebanon",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051700"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube15",
+       "snippet": "# Samsung Galaxy A57 5G 12GB 256GB ... #najemstarcall #starcall #lebanonlatest #beirut #lebanon #numberonechannel #viral #صباحو_يلي_عندو_صباح #ستاركول ##phone #artphone #smasung #samsunggalaxy #galaxy",
+       "title": "Samsung Galaxy A57 5G 12GB 256GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=jfmXYbcezQ8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube16",
+       "snippet": "# Samsung Galaxy A57 5G 8GB 256GB ... #najemstarcall #starcall #lebanonlatest #beirut #lebanon #numberonechannel #viral #صباحو_يلي_عندو_صباح #ستاركول #phone #samsung #samsunggalaxy #a57 #smartphone #a",
+       "title": "Samsung Galaxy A57 5G 8GB 256GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=Xjv3_Swyd3I"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search17",
+       "snippet": "<th>Warranty</th> ... <tr><td>SM-A576UDBFXAA</td><td>Samsung</td><td>Galaxy A57 5G 8+256GB (Unlocked) Navy</td><td>Price Change</td><td>$679.99</td><td>365</td><td>0.68</td><td>198957285615</td></tr>",
+       "title": "# SAMSUNG\n\n## SAMSUNG HHP MSRP Price List - EFFECT",
+       "url": "https://images.samsung.com/is/content/samsung/assets/us/business/solutions/industries/government/msrp-price-sheets/Samsung-HHP-MSRP-Price-File-November-2026.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search18",
+       "snippet": "If the device with the card was proven to be untitled for the offer (not an original Samsung product or not from Samsung authorized distributors",
+       "title": "2. This Promotion is provided by Samsung and designed for its customers (“Customer(s)”) purchasing the Device from the Lebanese market.",
+       "url": "https://images.samsung.com/is/content/samsung/assets/lb/offer/samsung-care-adh/terms-and-conditions/deals/ADH_TC_LB_202507.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search19",
+       "snippet": "| SM-A075FZKIXME | Galaxy A07 LTE | 8GB | 256GB | Black | Mobile | 1,299 | ... | SM-A576BDBUXME | Galaxy A57 5G |",
+       "title": "# Appendix 1",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/tnc/clean-20261027-samsung-mx-november-2026-double-digit-sales-campaign.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn3search20",
+       "snippet": "| SM-A566UZKCXAA | Samsung | Galaxy A56 5G 256GB (Unlocked) Awesome Graphite | New | $549.99 | 365 | 0.67 | 198957211867 | ... |",
+       "title": "SAMSUNG\n\n# SAMSUNG HHP MSRP Price List - EFFECTIVE",
+       "url": "https://manuals.plus/m/1539b25ee0f99002eea2c117eb3deeb5b677d896689c2552d48565b1b0f5baea.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search21",
+       "snippet": "| SM-A576BDBTXME | Galaxy A57 5G | 12GB | 256GB | Awesome Navy | Mobile | 2,799 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/tnc/clean-20261119-samsung-mx-december-2026-holiday-campaign.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn3search22",
+       "snippet": "<tr><td>94429</td><td>8806099052614</td><td>SAMSUNG GALAXY A57 5G DUAL SIM 8GB+256GB AWESOME GRAY</td><td>5.00</td><td>580.00</td><td></td></tr>",
+       "title": "P:\\PROFIT\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/1b617279-d372-4187-aad2-f549859fbc4a/CHAGUARAMOS%20TECNO%2015-07-2026.pdf?ver=1784125617381#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit23",
+       "snippet": "Your budget is in Galaxy A57 territory. ... It seems like a good deal especially when it's new, with warranty, and comes with accessories. ...",
+       "title": "[Removed]",
+       "url": "https://www.reddit.com/r/lebanon/comments/1w73ihm/removed/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit24",
+       "snippet": "You don't need a phone warranty now anymore, just slap a case on it. ... Talaco are a service provider for Samsung in Lebanon, but",
+       "title": "Amhaz Warranty",
+       "url": "https://www.reddit.com/r/lebanon/comments/1lx965q"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn3search25",
+       "snippet": "Storage | 128 GB / 256 GB; no SD slot ... The camera system on the Samsung Galaxy A56 has AI capabilities including enhanced subject",
+       "title": "Samsung Galaxy A56 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A56_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit26",
+       "snippet": "I bought my Samsung Galaxy A57 5G from shopee straight from the official flagship store to make sure I got the full 1-year local warranty.",
+       "title": "Samsung Galaxy A57 5G honest camera review after my weekend beach trip",
+       "url": "https://www.reddit.com/r/SamsungPH/comments/1vkd3n7/samsung_galaxy_a57_5g_honest_camera_review_after/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news27",
+       "snippet": "The only model everyone gets costs $609 / £529 / AU$849, and that's for 8GB RAM and 256GB storage. ... No matter where you live,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/om14KOCwN1WZpeQAhYXUHlySkBknLjBXyuCdFNP5MnWK4djr5W3vb_c_lKKtrCfPrA_aV5ZbsIsiEzdmDrnMCpn8p8dbziWxwXXxGbbqK9QO7u1OpG1crGlvW9qC_2MG",
+       "title": "'A phone that just works' - I tested the Samsung Galaxy A57, and it's a competent all-rounder with no wow factor",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a57-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news28",
+       "snippet": "Display: 6.7-inch AMOLED (1080 x 2340) | Cameras: 50MP main, 12MP ultrawide, 5MP macro lens, 12MP selfie | Chipset: Exynos 1680 | RAM / Storage:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XAlzwMSkW2qodOfrs5MIyDl8fdE9ug9kqlzHlWTstpK89jAF43MpJs4O_ODvRfB4jQwUC5YX1LB3mWih4BEq_pMri4m9FYt47eByUytT9rGAGYkZWlqfVrXxtgrgfdg4",
+       "title": "The best Samsung phone might not be the best for you - take our quiz to find out which you should buy",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/the-best-samsung-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn3news29",
+       "snippet": "Screen Size: 6.77-inch AMOLED, 1080x2392 | Rear Cameras: 50MP wide, 8MP ultrawide (f/2.2), 50MP telephoto (f/1.9) | Front Camera: 16MP | Weight: 185 g |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UWW6uDUNs-2QD4R0K6SAw7b3E0p_zh0G8Vm6G0MphgAdXmYvGkctp1xjxj_ejlmoOnJgtiTgcG6X-Uj8v00dzmRkJI1pPUPJALsRC3DVIwvQzoep2_DIHaktBCCJ461C",
+       "title": "Best budget camera phone in 2026: take great pictures without spending a fortune",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-budget-camera-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn3news30",
+       "snippet": "Samsung's new A-series phones cost $50 more – but there's a way to get them for cheap ... If you've been waiting for the Galaxy",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3DCrIKyfuSd_e4JQXHFHgip_TwlroM2YPHJL3xqx4VXU-cBk_gSPPo-KHwWkw5M5EgBr0HpR7eGFFgJVLNLt2GUu09HIg6QhsS6xjWFsYWF9q1k77stVp2Ge4hPBy8GX",
+       "title": "Samsung's new A-series phones cost $50 more - but there's a way to get them for cheap",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsungs-new-a-series-phones-cost-usd50-more-but-theres-a-way-to-get-them-for-cheap"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news31",
+       "snippet": "The new front camera's a lower-res sensor than the 32MP one previous Galaxy A models featured, but one which Samsung promises offers improved low-light performance,",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/qk5cMSHz3YibbB863t5Vj8-200-80.jpg",
+       "title": "Samsung Galaxy A56 review: Great value but low-powered",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-a56-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn3search33",
+       "snippet": "\"Samsung's 2 New Midrange Phones Get Price Hikes and Small Updates\". ... The Galaxy A57 is available in three memory configurations with LPDDR5X / UFS",
+       "title": "Samsung Galaxy A57 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A57_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit34",
+       "snippet": "Tbh, I can't speak for every region in the world of course, but it's really only a $500 phone for suckers who have FOMO and",
+       "title": "Samsung Galaxy A56 review",
+       "url": "https://www.reddit.com/r/Android/comments/1jgorin/samsung_galaxy_a56_review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit35",
+       "snippet": "both phones have the same UFS storage type and LPDDR5 memory, basically the same build quality with that brushed metal frame and gorilla glass victus",
+       "title": "to anyone thinking of upgrading to the new a56 - its not worth it",
+       "url": "https://www.reddit.com/r/GalaxyA55/comments/1j1ikee"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll narrow the search to phones explicitly sold new in Lebanon and check which camera options fit under $500."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:07:34.230Z",
+     "received": "2026-12-05T02:08:06.232Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "No Xiaomi, Redmi or Poco please. Of the rest, which has the better camera, the first or the second? I can stretch to $550 if the camera is clearly better.",
+   "reply": "Between the two, **I’d buy the Galaxy A56**. The A57 doesn’t offer a clearly better camera for the extra money: reviewers report that it uses the same front and rear camera setup as the A56. Processing may make individual shots look a little different, but I wouldn’t expect a major improvement in photos or video of your kids. [SamMobile’s A57 review](https://www.sammobile.com/samsung/galaxy-a57/review), [TechRadar’s camera assessment](https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a57-review)\n\nThe **new, sealed A56 with 256GB** was listed at **$400** by [Mawjoudonline](https://mawjoudonline.com/en/p/samsung-galaxy-a56), versus **$474** for the new A57 listing I found. I wouldn’t stretch to $550 for the A57 *for its camera*. The A56 should serve well for everyday family photos and Instagram, though fast-moving kids indoors may still come out blurry.\n\nI haven’t found a verified new Pixel within your revised budget, so I’d go with the A56 if you need a phone now. Confirm the sealed condition, stock and warranty before ordering.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:08:06.312Z",
+   "replied_at": "2026-12-05T02:08:31.902Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Samsung galaxy A57 vs A56 camera comparison review photo video 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Samsung galaxy A57 vs A56 camera comparison review photo video 2026",
+       "galaxy a57 vs a56 camera same sensors camera improvement video review",
+       "Lebanon new pixel 9a price 550 new sealed 2026"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news12",
+       "snippet": "Release date: September 2026 | Main camera resolution: 48MP | Main sensor size: 1/1.28 inches | Main lens: 24mm, ƒ/1.48, ƒ/1.8, ƒ/2.8, ƒ/4.0 | Telephoto",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wyGjJ6NVITl2cJT3Y4eJ96hY3n9KTnZbstPEQ2TpSn96oBm-8jLz29nsbX0OKIpMKOgVPK_S6vwmaLSv4xWyH1x4wLqt-LU9hTqyQTyNLj_i9hVYAOWkHdTxeH6CMYEj",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news13",
+       "snippet": "Display: 6.9-inch Dynamic AMOLED (3120x1440; 1-120Hz) | SoC: Snapdragon 8 Elite Gen 5 for Galaxy | RAM: 12GB / 16GB | Storage / Expandable: 256GB,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/00HVqQzIqulhjGvpeLedz-d8245Sa5VXPcpNhcXZNzZdl4teDYY2iIEKyDsC42AkiDK5L_KXbuowxZ7_qJWY625ity-XNDG2-pcB_NXDpJktbWleAChfXP_Locyzoe-n",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news14",
+       "snippet": "Cyber Monday 2026 phone sales: Best outright budget and mid-range deals ... Galaxy A56 (128GB): was $699 now $594.15 While the Galaxy A57 is already",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hG1OA1njOiryMMpzwxEuhxSbAe1UYKICxc3A9BmDAJrKYdxd2Ix05__uTSWIW7FMStkfmSUxa5kBqKkcY7PBAdca73jHwo4pP7pPw7dTeAfmge8SiDoMYynUmYdT1W9O",
+       "title": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia - save up to AU$1,100 iPhone, Samsung and Pixel",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-phone-deals-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news15",
+       "snippet": "Samsung Galaxy Z Fold 8 Ultra: up to $800 off w/ trade-in @ Samsung The Galaxy Z Fold 8 Ultra features an 8-inch main display,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-CgnaywMKnTYoCPsdoWx5lIJn9TazYYSTfO84tQe_2nGETYgFzxSd9V-WOS2iUX5yKeEvmWWyGzOtHVbXpRe2DZQmGKeYcEUVws3uWdL1Rx1chbLR3yGZYxabKOhOHX_",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hardwarezone.com.sg",
+       "ref_id": "turn4search0",
+       "snippet": "Image: Samsung Galaxy A57 5G review The Galaxy A57 uses the same camera configuration as the A56, with a main, ultrawide and macro lens.",
+       "title": "Samsung Galaxy A57 5G review: Is “decent” decent enough? | HardwareZone Singapore",
+       "url": "https://www.hardwarezone.com.sg/mobile/smartphones/samsung-galaxy-a57-5g-review-camera-display-battery-singapore-price-specs"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.phonearena.com",
+       "ref_id": "turn4search1",
+       "snippet": "Image: Samsung Galaxy A57 and Galaxy A56 side by side in a comparison graphic. ... Image: Same camera system | Image by PhoneArena - Samsung",
+       "title": "Samsung Galaxy A57 vs A56: All the differences explained - PhoneArena",
+       "url": "https://www.phonearena.com/reviews/samsung-galaxy-a57-vs-a56_id7779"
+      },
+      {
+       "type": "text_result",
+       "domain": "nanoreview.net",
+       "ref_id": "turn4search2",
+       "snippet": "# Samsung Galaxy A57 5G vs A56 5G ... Here we compared two mid-range smartphones: the 6.7-inch Samsung Galaxy A57 5G (with Exynos 1680) that",
+       "title": "Compare Samsung Galaxy A57 5G vs A56 5G: which is better? | NR",
+       "url": "https://nanoreview.net/en/phone-compare/samsung-galaxy-a57-5g-vs-samsung-galaxy-a56-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn4search3",
+       "snippet": "The Galaxy A57 is Samsung's most recent budget offering boasting of better waterproofing, a slimmer and lighter design, and newer AI features than the Galaxy",
+       "title": "Samsung Galaxy A57 vs. Galaxy A56 | Android Central",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a57-vs-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sammobile.com",
+       "ref_id": "turn4search4",
+       "snippet": "The Galaxy A57 uses the same rear camera setup as its predecessor: a 50MP primary camera, a 12MP ultrawide camera, and a 5MP macro camera.",
+       "title": "Samsung Galaxy A57 review - SamMobile",
+       "url": "https://www.sammobile.com/samsung/galaxy-a57/review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube16",
+       "snippet": "# Same Camera?! ... In this real world camera comparison, I put the Samsung Galaxy A57 vs Samsung Galaxy A56 to the test in a",
+       "title": "Same Camera?! Samsung A57 vs A56… I Was Shocked 😳 - YouTube",
+       "url": "https://www.youtube.com/watch?v=12oDsAT9ygc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.expertreviews.co.uk",
+       "ref_id": "turn4search5",
+       "snippet": "To quote myself from last year: “I was disappointed to see no camera improvements in the Galaxy A55 last year, so it’s even more of",
+       "title": "Samsung Galaxy A57 review: good phone, poor cameras",
+       "url": "https://www.expertreviews.co.uk/technology/phones/samsung-galaxy-a57-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "amateurphotographer.com",
+       "ref_id": "turn4search6",
+       "snippet": "### Samsung Galaxy A57 vs Samsung Galaxy A56: What’s new? ... However, if you’re looking at phones in the $600/£500 price range, there are other",
+       "title": "Samsung Galaxy A57 Review - The A57's had a glow-up, but it still disappoints for photographers | Amateur Photographer",
+       "url": "https://amateurphotographer.com/review/samsung-galaxy-a57-review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4search7",
+       "snippet": "## Samsung Galaxy A57 review: cameras Image: The Samsung Galaxy A57&#039;s camera bump. ... Samsung has been using the same camera setup on its A50-series",
+       "title": "Samsung Galaxy A57 review: a competent all-rounder that lacks wow factor | TechRadar",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a57-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube17",
+       "snippet": "Is the Samsung Galaxy A57 worth buying in 2026, or is it practically the same phone as the Galaxy A56 and Galaxy A55? ... In",
+       "title": "Galaxy A57 after 6 months: Is it FINALLY worth buying? - YouTube",
+       "url": "https://www.youtube.com/watch?v=klD-Z4W3pqM"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.01net.com",
+       "ref_id": "turn4search8",
+       "snippet": "# Samsung Galaxy A57 contre Samsung Galaxy A56 ... Le Samsung Galaxy A57 est un smartphone de milieu de gamme qui s'offre quelques éléments premium",
+       "title": "Comparatif Samsung Galaxy A57 contre Samsung Galaxy A56 - 01net.com",
+       "url": "https://www.01net.com/tests/comparateur/samsung-galaxy-a57-samsung-galaxy-a56-69229-68773.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsungphotographyacademy.com",
+       "ref_id": "turn4search9",
+       "snippet": "Galaxy A57 and A37 settings side by side: the shared 50MP main camera, the different ultrawides, what changed from the A56 and A36, and which",
+       "title": "Galaxy A57 and A37 Camera: Settings, Differences and Limits",
+       "url": "https://www.samsungphotographyacademy.com/blog/samsung-galaxy-a57-a37-camera"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn4search10",
+       "snippet": "* Eligibility: To maintain the integrity of our inventory, unsealed or opened items are not eligible for returns. ... The best price for Google Pixel",
+       "title": "Google Pixel 9a 8GB/128GB | Lebanon - OutGeeked",
+       "url": "https://outgeeked.net/products/google-pixel-9a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.stuff.tv",
+       "ref_id": "turn4search11",
+       "snippet": "Image: Samsung Galaxy A57 review front camera Image: Samsung Galaxy A57 review front camera ... That’s certainly the case here: the Galaxy A57’s rear trio",
+       "title": "Samsung Galaxy A57 review: this unexciting mid-range phone has barely changed from last year | Stuff",
+       "url": "https://www.stuff.tv/review/samsung-galaxy-a57-review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit18",
+       "snippet": "[Friday March 20 2026] [+117 votes] ... Samsung A56 vs Samsung A57 display and camera comparison. 1st photo: Samsung A56 (bottom), Samsung A57 (top) ...",
+       "title": "Samsung A56 vs Samsung A57",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1rypthl/samsung_a56_vs_samsung_a57/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.kyodonewsprwire.jp",
+       "ref_id": "turn4search19",
+       "snippet": "※2 性能は「Samsung Galaxy A56 5G」との比較によるものです。 ... ほかにも、「Samsung Galaxy A57 5G」はIP68※6の防水・防塵性能に対応し、日常のさまざまなシーンでも安心して使用できます。",
+       "title": "■デザインはスリム。画面はワイド。電池持ちはロング。ストリーミングやマルチタスクも快適にこなす高性能",
+       "url": "https://cdn.kyodonewsprwire.jp/prwfile/release/M108544/202604157490/_prw_PR1fl_l5jdjjmW.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn4search20",
+       "snippet": "Camera and Gallery ... a picture or video.",
+       "title": "Samsung Galaxy A57 5G A576 User Guide",
+       "url": "https://cdn.cs.1worldsync.com/5a/75/5a752fd3-f5ae-4206-ae69-58ac3e87875c.pdf#page=35"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn4search21",
+       "snippet": "Camera, swipe right or left to change the shooting mode to Video. ... Record to begin recording a video.",
+       "title": "Samsung Galaxy A57 5G A576 User Guide",
+       "url": "https://cdn.cs.1worldsync.com/5a/75/5a752fd3-f5ae-4206-ae69-58ac3e87875c.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn4search22",
+       "snippet": "• Video: Allow the camera to determine the ideal settings for videos. ... – Hyperlapse: Create a time lapse video by recording at various frame",
+       "title": "Samsung Galaxy A57 5G A576 User Guide",
+       "url": "https://cdn.cs.1worldsync.com/5a/75/5a752fd3-f5ae-4206-ae69-58ac3e87875c.pdf#page=33"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn4search23",
+       "snippet": "You can capture high-quality pictures and videos using the Camera app. ... • To zoom at a precise level, tap a zoom magnification number.",
+       "title": "Samsung Galaxy A57 5G A576 User Guide",
+       "url": "https://cdn.cs.1worldsync.com/5a/75/5a752fd3-f5ae-4206-ae69-58ac3e87875c.pdf#page=32"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search24",
+       "snippet": "Predecessor | Samsung Galaxy A56 5G ... The Samsung Galaxy A57 5G is an upper-mid-range Android-based smartphone manufactured and developed by Samsung Electronics, as part",
+       "title": "Samsung Galaxy A57 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A57_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit25",
+       "snippet": "yes i just noticed it's haptic is little more refined and premium felling then a56... and even though the camera is the same the a57",
+       "title": "A56 vs A57 speakers 🔊 difference",
+       "url": "https://www.reddit.com/r/GalaxyA57/comments/1xknfko/a56_vs_a57_speakers_difference/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit26",
+       "snippet": "conclusion: THE SAME CAMERAS, pretty disappointing, this doesnt necessarily mean the results will be the exact same as on the a56 but since the camera",
+       "title": "Samsung Galaxy A57 vs A56 differences",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1sjsgrs/samsung_galaxy_a57_vs_a56_differences/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.bueromarkt-ag.de",
+       "ref_id": "turn4search27",
+       "snippet": "# Galaxy A57 5G ... <tr><td>Weitwinkelobjektiv</td><td>50 Megapixel, 1/1.56“ Sensor, F1.8 Blende, Autofokus, OIS, Quad Pixel, 10x Digitalzoom</td></tr> ... Auto HDR, HEIF-Bilder, Videos mit hoher Effi",
+       "title": "# Galaxy A57 5G",
+       "url": "https://cdn.bueromarkt-ag.de/downloads/produktdatenblaetter/a576blbb.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit28",
+       "snippet": "[Friday August 28 2026] [+154 votes] ... Overpriced without a telephoto camera but is still well worth considering below MSRP. ... I wouldn't say this",
+       "title": "Impressed with the A57",
+       "url": "https://www.reddit.com/r/GalaxyA57/comments/1w0fc7s/impressed_with_the_a57/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search29",
+       "snippet": "The Samsung Galaxy A56 5G (sold in South Korea as the Galaxy Quantum6) is an upper mid-range Android-based smartphone manufactured and developed by Samsung Electronics,",
+       "title": "Samsung Galaxy A56 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A56_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit30",
+       "snippet": "Camera improvements are very minor. 13mp on the A57 vs 12 on the A56. The sensor is a slight improvement, but it's mainly the software",
+       "title": "Galaxy A57 photos",
+       "url": "https://www.reddit.com/r/samsunggalaxy/comments/1rogagv/galaxy_a57_photos/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit31",
+       "snippet": "OVERALL: slightly lower stability on the a57 but significantly higher overall score, nice improvement ... | Sensor | GalaxyCore GC5035 | GalaxyCore GC5035 | ...",
+       "title": "Samsung Galaxy A57 vs A55 (differences + my opinion)",
+       "url": "https://www.reddit.com/r/GalaxyA55/comments/1sjrk6l/samsung_galaxy_a57_vs_a55_differences_my_opinion/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit32",
+       "snippet": "As a A56 user since july 5th 26, previously owned pixel 6a for 4 yrs, it is a big , but not a heavy one,",
+       "title": "I'm not sure what to buy",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1vgsoxo/im_not_sure_what_to_buy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit33",
+       "snippet": "Also noticed that transition between cameras is really fast now in video mode, but I think is due to the fact that uw and wide",
+       "title": "Camera got worse",
+       "url": "https://www.reddit.com/r/GalaxyA55/comments/1ksvnbc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit34",
+       "snippet": "[Friday March 27 2026] [+8 votes] ... The camera upgrade on the A57 looks tempting though since I take tons of pics of delivery confirmations",
+       "title": "Now that A57 is officially out, is it actually a good upgrade over A56?",
+       "url": "https://www.reddit.com/r/samsunggalaxy/comments/1s50rk5/now_that_a57_is_officially_out_is_it_actually_a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit35",
+       "snippet": "[Wednesday October 28 2026] [+12 votes] ... Stabilization and 3x optical zoom is the camera difference between fe and a56 ... Better video, 3x zoom",
+       "title": "Planning to get A56",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1xhd7v8/planning_to_get_a56/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit36",
+       "snippet": "[Sunday May 17 2026] [+47 votes] ... I find the camera very good at night; when I take a photo, I can see everything pretty",
+       "title": "Camera is way better then i thought",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1tfwacw/camera_is_way_better_then_i_thought/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit37",
+       "snippet": "[Monday February 23 2026] [+16 votes] ... You can watch the camera comparison videos. The only real struggle it has compared to iPhones is that",
+       "title": "Samsung galaxy a56",
+       "url": "https://www.reddit.com/r/Tech_Philippines/comments/1rc2oxu/samsung_galaxy_a56/"
+      },
+      {
+       "type": "text_result",
+       "domain": "es.wikipedia.org",
+       "ref_id": "turn4search38",
+       "snippet": "Samsung Galaxy A56 5G | ... El Samsung Galaxy A57 5G es un smartphone de gama media basado en Android, fabricado y desarrollado por Samsung",
+       "title": "Samsung Galaxy A57 5G",
+       "url": "https://es.wikipedia.org/wiki/Samsung_Galaxy_A57_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news39",
+       "snippet": "[Image 3: In-hand photo of the Samsung Galaxy A57] ... Display: 6.7-inch Super AMOLED+ (2340x1080; 120Hz) | CPU: Exynos 1680 (4 nm) | RAM: 8GB-12GB",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/evwYTAUeArDxgk3vLS5xpkrJGVavuo4GHQsjzzsZFX5I_JQXEz9zmX-kMAirqFMQPWu52Eq6JmHOzOTbSr9tbMvidwlthxhVMj7QorFTySULrJhqA-lVmRMor5pSOIUL",
+       "title": "We've tested the best Android phones available in Australia right now from Samsung, Google and more",
+       "url": "https://www.tomsguide.com/best-picks/best-android-phones-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn4news40",
+       "snippet": "The Samsung Galaxy A57 was announced in March 2026 and is available now. ... [Image 0: Samsung Galaxy A57 review] ... Top of the list",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4rgVr52pgBI1rqDNAa4dmI_-u2COfm-kkMK0H7g9I5CtOgghV0F672vZRcIvZZOQrplKjHKqFxqWSe162KX1BaakvO3C41_di0MQVvbmGnQG8sbYKixxufK-8Rrep6ez",
+       "title": "Samsung Galaxy A57 review",
+       "url": "https://www.t3.com/tech/phones/samsung-galaxy-a57-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn4news41",
+       "snippet": "Best mid-rangeThe Samsung Galaxy A57 is good upgrade over the A56 as you get a faster processor, more RAM, and a slimmer and more refined",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Atzl7azP6gCDPWUOMVTA-ptILHpbKshbTOJ3eAYjju5r3Bjd51S8YxJgfBApCGoMFIknlStJhEI_swTErjTSpgEtpm9dHhW60JAq92dcCyQJFUf0sDzm3uxOImVDsc24",
+       "title": "Best cheap Samsung phones 2026",
+       "url": "https://www.androidcentral.com/cheapest-samsung-phones-you-can-buy-today"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn4news42",
+       "snippet": "Samsung Galaxy A57 vs Galaxy S25 FE: cuál de estos móviles es el mejor para ti Date: Thu Mar 26 19:00:00 2026 UTC ... El",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Us9T5hhl6w36RPydrqZIZgPAypk9j2PBu8_kfHWPp8ItiXffoBWdNkrrudBtyes_FHm0CdNGB7NUaIDXkqeoF_BhbtMFuLX2IsN-XohpJkjtot9IhytQoyCMnA-4BwSZrsQlalt723kdEDgMW5lA5QWT3UIAO2rTvgP7QReugRY2ykRl9nbowwgWWYWCEUE8je_F6Wn6yZL15rZ9lE1QMA0Z9NYW4XX-no0b1IijGQA",
+       "title": "Samsung Galaxy A57 vs Galaxy S25 FE: cuál de estos móviles es el mejor para ti",
+       "url": "https://cincodias.elpais.com/smartlife/smartphones/2026-03-26/samsung-galaxy-a57-vs-galaxy-s25-fe.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "fr.wikipedia.org",
+       "ref_id": "turn4search43",
+       "snippet": "Téléphone d'entrée de gamme, le Galaxy A15 a un dos en plastique, avec une finition brillante. ... Les modèles du millésime 2025, A26, A36 et",
+       "title": "Samsung Galaxy A",
+       "url": "https://fr.wikipedia.org/wiki/Samsung_Galaxy_A"
+      },
+      {
+       "type": "text_result",
+       "domain": "de.wikipedia.org",
+       "ref_id": "turn4search44",
+       "snippet": "Das Galaxy A57 5G wird vom 4-nm-Exynos 1680 Chipsatz angetrieben, der über die Xclipse 550 Grafikverarbeitungseinheit verfügt. Der Exynos 1680 verfügt über eine neuronale Verarbeitungseinheit",
+       "title": "Samsung Galaxy A57 5G",
+       "url": "https://de.wikipedia.org/wiki/Samsung_Galaxy_A57_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search45",
+       "snippet": "The high-end mid-range model, Samsung Galaxy A57 5G ... This marked a major expansion for the lineup and introduces many high-end features for the first",
+       "title": "Samsung Galaxy A series",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A_series"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll compare the Galaxy A56 and A57 cameras specifically for moving kids, video and Instagram, and check whether the price difference buys a noticeable improvement."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:08:06.312Z",
+     "received": "2026-12-05T02:08:31.902Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Alright, decision time. Which one phone should I buy? Tell me the shop and the price.",
+   "reply": "Buy the **new, sealed Samsung Galaxy A56, 256GB** from [Mawjoudonline for $400](https://mawjoudonline.com/en/p/samsung-galaxy-a56). Delivery is listed at $4, for a **$404 total**.\n\nIt’s the better value for your family photos and videos: the A57 costs more without a clearly better camera. Confirm the price, stock, seal and warranty with the shop before ordering.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:08:31.969Z",
+   "replied_at": "2026-12-05T02:08:42.847Z",
+   "searches": 0,
+   "events": [],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:08:31.969Z",
+     "received": "2026-12-05T02:08:42.847Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T02:06:36.705Z",
+ "finished": "2026-12-05T02:08:42.882Z"
+}

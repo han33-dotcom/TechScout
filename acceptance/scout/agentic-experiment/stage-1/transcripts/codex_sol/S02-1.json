@@ -1,0 +1,2816 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S02",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "I'm an architecture student in Lebanon and I need a new laptop that can handle AutoCAD, SketchUp and some rendering. It needs a dedicated NVIDIA card (RTX 3050 or better), 16GB of RAM and at least a 512GB SSD. My hard limit is $1,000.",
+   "reply": "I’d buy the **Acer Nitro V 15 with the RTX 5050** if BladeTech confirms it’s in stock and the total is **$1,000 or less**. If that deal falls through, I’d get the **HP Victus 15 with the RTX 4050**. Both configurations meet your 16GB RAM and 512GB SSD requirements.\n\n| Laptop | Configuration | Price in Lebanon |\n|---|---|---|\n| **Acer Nitro V 15 (ANV15-52-57BB)** | Core i5-13420H, RTX 5050 **8GB**, 16GB RAM, 512GB SSD | **$899** on BladeTech’s storefront. I couldn’t verify live stock or the total with VAT and delivery. [BladeTech listing](https://bladetechlb.com/) · [Exact model specs](https://multitech-lb.com/product/acer-nitro-anv15-52-57bb-intel-core-i5-13420h-rtx-5050-8gb/) |\n| **HP Victus 15 (15-fa2082wm)** | Core i5-13420H, RTX 4050 **6GB**, 16GB RAM, 512GB SSD | **$850** at Mawjoudonline, listed in stock with $4 delivery or free Beirut pickup. MediaTech also lists it in stock at **$899** with a one-year warranty. [Mawjoudonline](https://mawjoudonline.com/en/p/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme) · [MediaTech](https://mediatechlb.com/product/hp-victus-15-fa2082-intel-core-i5-13420h-512gb-ssd-16gb-ddr5-15-6-inch-1920x1080-nvidia-geforce-rtx-4050-6gb-w11h-silver-1-year-warranty-laptops-in-lebanon/) |\n\nThe **Victus is a good fit for AutoCAD drafting, typical SketchUp models, and occasional small renders**. The Acer’s extra graphics memory is worth the $49 difference at the listed prices if you work with detailed textures or plan to use Lumion ray tracing. SketchUp recommends 8GB of graphics memory for models using advanced materials and lighting, and Lumion requires 8GB for 1080p ray tracing. [SketchUp requirements](https://help.sketchup.com/en/sketchup/system-requirements) · [Lumion requirements](https://lumion.com/product/system-requirements)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:03:18.721Z",
+   "replied_at": "2026-12-05T01:05:27.716Z",
+   "searches": 15,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon laptop RTX 4050 16GB 512GB $899 laptop Lenovo LOQ HP Victus Acer Nitro Lebanon buy ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon laptop RTX 4050 16GB 512GB $899 laptop Lenovo LOQ HP Victus Acer Nitro Lebanon buy",
+       "Lebanon RTX 3050 16GB 512 laptop $750 Lebanon PCandParts ayoub computers mojitech 2026 RTX 4050",
+       "gaming laptop RTX 4050 16GB under $1000 Lebanon pcandparts ayoub amhaz gomobile 2026 Lebanon",
+       "Lebanon laptop RTX 5060 16GB $999 RTX 5050 $899 Lenovo LOQ Acer Nitro laptop Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news12",
+       "snippet": "Key specs: RTX 5050 (70 W) | Core i5 13420H | 15.6-inch | 1080p | 144 Hz | 16 GB DDR5 | 512 GB SSD",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wJri53EZfWEfclXPWvYSUt7f48fpmWf0FOuvcwoDZtQkKUY-mbchFn5TnAKwK4ji0xy8bfAdjz9fdkUkPwOdwKOYXUD0J07AEPNUIl74NrZiTKyqZYOIK-30F76rlicq",
+       "title": "Here's every gaming laptop deal under $1500 that we'd recommend this Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/heres-every-gaming-laptop-deal-under-usd1500-that-wed-recommend-this-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news13",
+       "snippet": "💻 RTX 5050 - MSI Cyborg | $943 at Walmart (save $356)💻 RTX 5060 - Lenovo LOQ | $1,150 @ Best Buy (save $475)💻 RTX",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/u5GIH-fLRGMdJtjwi5FDwpVX_6etzzrghBSbn0cFxZ6TeCbckqPCYqu0TQ1cN_S8ghBE47Us91ADqw-SFLAG0AhNN_OQOPSjcYJ-BB5jFLEmh0MlCOqQTZoOiz7jGu90",
+       "title": "Best deals on gaming laptops",
+       "url": "https://www.pcgamer.com/gaming-laptop-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "✅ Buy the Acer Nitro V 17 if...you want a 17.3-inch gaming laptop with an RTX 5060, a 180Hz Full HD screen and 16GB of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wG4_pljZMk2hheNyEKaHQJABWbQaW6XkYxe68jDmwXkdnKQZpESAOSodRKYmq6Ct53CQq20asPg-lMwNoBE7cykVR5j6FbrD0a3ip3e5e1plzPcsWs8lZ-BPMpfQ6Wla",
+       "title": "Is this the cheapest laptop with an RTX 5060? Acer's Nitro V 17 puts the card behind a 17.3-inch 180Hz screen for $1,049.99",
+       "url": "https://www.techradar.com/pro/cheapest-laptop-with-an-rtx-5060-in-the-us-acers-nitro-v-17-puts-the-card-behind-a-17-3-inch-180hz-screen-for-usd1-049-99"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news15",
+       "snippet": "From Lenovo's signature high-end build quality to the dazzling OLED touchscreen that works in tandem with its included stylus, this creator-centric laptop is built with",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DJcV1SJfd4PNfKRO15WVbgP5WSFP1hZikPPMysENaY_H1oXGFTO2yVqA9cl8phaDCcY1VbdpBQOv8G0_fWH4lCZAp5Xyb5wfxZSxKBiLazYFZw0FQh69IvzEX3mn5SSd",
+       "title": "I tested the Lenovo Yoga Pro 9i Gen 11 Aura Edition for 2 weeks and it's the most premium laptop I've used in years",
+       "url": "https://www.tomsguide.com/computing/laptops/lenovo-yoga-pro-9i-gen-11-aura-edition-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "While the 16GB of RAM is a little weak at this price point, you'll still get better performance from this machine versus similarly priced RTX",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wsAWMJxoDHzuOao3GpCvBkESxkse91Z6osYf7SvrsH-sRFyelu5tDdPns_Nb1q2mkans2g5R4DZQpW9IRDDpUYIMEGBNCp7Fs2eZqjPxmqUKW4wN46n3f_XtjE_nQJ5v",
+       "title": "Walmart's Cyber Monday event is live - I've found the 20+ best deals on TVs, laptops, Apple products, headphones, appliances, and much more",
+       "url": "https://www.techradar.com/seasonal-sales/walmarts-cyber-monday-event-is-live-ive-found-the-20-best-deals-on-tvs-laptops-apple-products-headphones-appliances-and-much-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn0news17",
+       "snippet": "Antonline's Cyber Week sale includes deals on HP, Surface, ASUS, and Lenovo PCs, covering everything from inexpensive everyday laptops to higher-end gaming machines. ... Vivobook",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Z_7ei76wC36yXugVpw7RdTwtcaDeVNlW7uNuJYvPqFkgiZWOvUfFz5H98NipGFO1MdrJ3Dgp6G2dsEstr-DuOB9irz9IZkAseFWGi_Z452oqngY0K6_VIjKjwM19t8wv",
+       "title": "6 Windows laptop deals still worth buying after Black Friday",
+       "url": "https://www.windowscentral.com/hardware/antonline-cyber-week-pc-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Compare Ayoub Computers cheapest of 19 shops+18 HP+11% VAT HP Victus 15 Ryzen 7 RTX 4050 16GB RAM$999 compare 19 Cheapest of 19 · up",
+       "title": "RTX 4050 Laptop Prices in Lebanon | Compare Shops | LebTech",
+       "url": "https://lebtechlb.com/laptops/rtx-4050"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "# Best Gaming Laptops in Lebanon (December 2026): Prices by GPU ... Entry pick HP Victus 15 Core i5 · 16GB/512GB · RTX 4050$850 at",
+       "title": "Best Gaming Laptops in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/best-gaming-laptop-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "HP Victus Gaming 15-fa2082wm Laptop Intel Core i5-13420H NVIDIA GeForce RTX 4050 6GB GDDR6 15.6\" FHD IPS 144Hz (New OB) | Laptops King | $899$1,099",
+       "title": "HP Victus Fa2082wm 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/3902f835-9f35-4284-92b8-73815f9e4833"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "### LENOVO LOQ 15 RYZEN 7 7445HS 16GB RAM 512GB SSD 15.6″ FHD 144HZ NVIDIA RTX 3050 6GB ... ### ACER NITRO 15 CORE 7",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/best-selection-of-laptops-in-lebanon-msi-asus-acer-hp-lenovo/gaming-laptops/?max_price=1150&min_price=820&orderby=price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "As of 16 Nov 2026, the HP Victus FB3093DX 512GB costs from $1,039 at Mojitech to $1,232 at the shops in Lebanon that have it",
+       "title": "HP Victus FB3093DX RTX 4050, 512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/hp-victus-fb3093dx-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn0search5",
+       "snippet": "# Gigabyte G6 MF Gaming Laptop, 16\" FHD 165Hz, Core i7-13620H, 16GB RAM, 1TB NVMe, RTX 4050 6GB ... Fast Delivery in Lebanon ... *",
+       "title": "Gigabyte G6 MF Laptop 16\" i7-13620H 16GB/1TB RTX4050 Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/gigabyte/products/gigabyte-g6-mf-gaming-laptop-core-i7-13620h-rtx-4050-6gb-16gb-1tb-fhd-165hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "Image: Lenovo LOQ 15IAX9E 83LK003TPS | Core i7-12650HX – RTX 4050 – 16GB – 512GB NVMe – 15.6″ FHD (1920×1080) IPS 144Hz | 1 Year",
+       "title": "Lenovo LOQ 15IAX9E RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a7e1d9d3-43ea-4066-9b51-7f9ff3e29d0b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search7",
+       "snippet": "# HP Victus 15.6″ FHD Gaming Laptop ... ## Two shops share the lowest price in Lebanon: $750 ... RTX 4050 6GB ... 512GB SSD",
+       "title": "HP Victus 15 RTX 4050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a683f6b3-ca26-48b7-a778-60ea11520711"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "Lenovo LOQ 15ARP9 83JC00LYUS Gaming Laptop AMD Ryzen 5 7235HS 16GB DDR5 512GB SSD 15.6-inch FHD RTX 4050 6GB 144Hz (New)you're viewing this | Laptops",
+       "title": "Lenovo LOQ 15ARP9 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/ce9b402a-fe88-45e3-899c-9f4281007cbc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search9",
+       "snippet": "LENOVO LOQ 15IRX9 GAMING LAPTOP – I5-13TH -16GB – 512GB – RTX3050 – 15.6″. ... Lenovo LOQ 15IRX9 83DV010SDP Core I7 13650HX 24GB RAM 512GB",
+       "title": "Lenovo LOQ 15IRX9 RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/32b4ecfc-d10c-4cd2-9642-7d3b458ac538"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "Lenovo LOQ 15 15.6\" FHD Gaming Laptop - AMD Ryzen 5 7235HS - RAM 16GB - SSD 512GB - NVIDIA GeForce RTX 4050 6GB |",
+       "title": "Lenovo LOQ 15ARP9 Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/5d521197-e77d-4d84-a0f3-55291eba1762"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search11",
+       "snippet": "›What is the cheapest price for the Lenovo LOQ 15AHP10 16GB / 512GB in Lebanon? ... Compare Lenovo LENOVO LOQ 15ARP9 83JG000JUS AMD RYZEN 5",
+       "title": "Lenovo LOQ 15AHP10 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/laptop/lenovo-loq-15ahp10-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "simonian.store",
+       "ref_id": "turn0search18",
+       "snippet": "# Lenovo LOQ 15 Gaming Laptop Ryzen 7 250, 16GB, 512GB SSD, 15.3\", RTX 5050, Surge Green, Windows 11 ... Scan for the price, every",
+       "title": "Lenovo LOQ 15 Gaming Laptop",
+       "url": "https://simonian.store/img/1794819415187-lenovo-loq-15-83tn006bpb-spec-sheet.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit19",
+       "snippet": "Gigabyte Gaming Laptop Model Nb: A16 GA6H CMHI2US893SH ... \\-RTX 4050 6GB Dedicated ... (Still Under Warranty 7 Months)",
+       "title": "Gaming Laptop rtx 4050 i7 13th 900 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1x890f0/gaming_laptop_rtx_4050_i7_13th_900_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mkt-content.jarir.com",
+       "ref_id": "turn0search20",
+       "snippet": "Lenovo LOQ Gaming Laptop SKU# 669067 Windows 11 Home 3.3GHz AMD Ryzen 5 7535HS جلاعم 16GB RAM ةركاذ 512GB SSD بلص صرق 6GB NVIDIA GeForce",
+       "title": "20th May - 03th Jun, 2026 ، يونيو3  -   مايو20",
+       "url": "https://mkt-content.jarir.com/pdf/jarir-Eid-offers-IT-flyer-ksa-may20-june03-2026.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "files.bbystatic.com",
+       "ref_id": "turn0search21",
+       "snippet": "- NVIDIA® GeForce RTX™ 5060 Laptop GPU / 8GB GDDR7 / 128-bit / 65W incl. ... - NVIDIA® GeForce RTX™ 5050 Laptop GPU / 8GB",
+       "title": "Lenovo LOQ Essential 15IRX11 Datasheet",
+       "url": "https://files.bbystatic.com/5bk%2FokgeWwb%2FKb%2BpioyoJQ%3D%3D/0807d719-ccd6-49e4-9712-e49ff2056e8d.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube23",
+       "snippet": "# 🔥 ASUS TUF F16 RTX 5060 Gaming Laptop in Lebanon 🇱🇧 | i7-14650HX | #beirutlebanon #Mediatechlb",
+       "title": "🔥 ASUS TUF F16 RTX 5060 Gaming Laptop in Lebanon 🇱🇧 | i7-14650HX |   #beirutlebanon  #Mediatechlb - YouTube",
+       "url": "https://www.youtube.com/watch?v=UKJhFYVyJQE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube37",
+       "snippet": "Acer Nitro ANV15-52 Intel Core i5 13420H 16GB 1TB SSD RTX5050 75w 15.6'' 165HZ Portable Computer NH.QZ7EY.004 ... Asus V16 V3607VH-RP049W/INTEL Core 5 210H Processor/16",
+       "title": "Gaming LAPTOP RECOMMENDATIONS OCTOBER 2026 // Don't Buy a Laptop Without Watching This !!! - YouTube",
+       "url": "https://www.youtube.com/watch?v=Bn2rRA2-iy8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news38",
+       "snippet": "If you're looking to save some cash, though, Lenovo's LOQ range has matured to the point now where it's my pick as the best budget",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qir5KO-dtRsbBYJ1Uit_H_4JSwR1ZKZR87LZeRFXwAjgDenVyX1Paewl4DSEgqt2yVW9bm_gw3cLR1Kqdb1yept9yGkZSg3Ymw3a5qCTKkrXJbGZwfvauukn3ThmWWmJ",
+       "title": "Best gaming laptops 2026: We've reviewed the best gaming laptops of this generation and these are our favorites",
+       "url": "https://www.pcgamer.com/best-gaming-laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news39",
+       "snippet": "Snap up this powerful Asus TUF F16 Gaming Laptop with an RTX 4050 for under $1,000 at Amazon ... It offers a reasonable set of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AM_o0q6rpNOQde0o20VPxZuyD9ndN3igYQXvJMlm7QsF8f3fe6gestRnLv6oOhK7VtvSREhYNqkCz07yGo2aqnYAQLndzSfYU9OWChoAjZQ5e69ZpNLo8g84Yj1iyIVn",
+       "title": "Snap up this powerful Asus TUF F16 Gaming Laptop with an RTX 4050 for under $1,000 at Amazon",
+       "url": "https://www.techradar.com/computing/gaming-laptops/snap-up-this-powerful-asus-tuf-f16-gaming-laptop-with-an-rtx-4050-for-under-usd1-000-at-amazon"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:autodesk.com AutoCAD 2026 system requirements 8 GB GPU 32 GB ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:autodesk.com AutoCAD 2026 system requirements 8 GB GPU 32 GB",
+       "site:help.sketchup.com SketchUp hardware software requirements 8GB VRAM Windows 11",
+       "site:lumion.com system requirements lumion minimum 6GB VRAM 8GB enscape 4GB recommended 8GB chaos"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn1search0",
+       "snippet": "# System requirements for AutoCAD 2026 including Specialized Toolsets ... Recommended: 8 GB GPU with 106 GB/s Bandwidth and DirectX 12 compliant ... Memory |",
+       "title": "System requirements for AutoCAD 2026 including Specialized Toolsets",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-AutoCAD-2026-including-Specialized-Toolsets.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.sketchup.com",
+       "ref_id": "turn1search1",
+       "snippet": "# SketchUp Hardware and Software Requirements ... SketchUp 2027.0 and any future releases will require Windows 11. ... * A modern GPU with at least",
+       "title": "SketchUp Hardware and Software Requirements",
+       "url": "https://help.sketchup.com/en/sketchup/system-requirements"
+      },
+      {
+       "type": "text_result",
+       "domain": "lumion.com",
+       "ref_id": "turn1search2",
+       "snippet": "*Rendering in 4K rasterization required a graphics card with at least 8GB of memory ... * Lumion 2026 requires a Windows operating system, using Windows",
+       "title": "Lumion 3D Rendering Software: System Requirements for Optimal Performance",
+       "url": "https://lumion.com/product/system-requirements"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.sketchup.com",
+       "ref_id": "turn1search3",
+       "snippet": "SketchUp’s recommended hardware requirements state you need at least 8GB of RAM.",
+       "title": "RAM Issues",
+       "url": "https://help.sketchup.com/en/ram-issues"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn1search4",
+       "snippet": "2026-06-11 ... When trying to decide hardware components to run AutoCAD and AutoCAD specialized toolsets, it's best to refer to the System requirements for AutoCAD.",
+       "title": "AutoCAD 2026 Help | Which hardware components are important for the use of AutoCAD and AutoCAD specialized toolsets? | Autodesk",
+       "url": "https://help.autodesk.com/view/ACD/2026/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FWhich-hardware-components-are-significant-for-the-use-of-AutoCAD.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.lumion.com",
+       "ref_id": "turn1search5",
+       "snippet": "There are no changes in hardware requirements for Lumion 2025 from those for Lumion 2024/2023. ... 6+GB ... Rendering movies in 4K resolution requires a",
+       "title": "Which graphics card do you need for Lumion 2024 and newer?",
+       "url": "https://support.lumion.com/knowledge-base/api/v2/help_center/en-us/articles/12614095715868.json"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn1search6",
+       "snippet": "Recomendado: 32 GB ... Recomendado: GPU de 8 GB con un ancho de banda de 106 GB/s y compatible con DirectX 12 ... NET 8.0",
+       "title": "Requisitos del sistema de AutoCAD 2026 including Specialized Toolsets",
+       "url": "https://www.autodesk.com/es/support/technical/article/caas/sfdcarticles/sfdcarticles/ESP/System-requirements-for-AutoCAD-2026-including-Specialized-Toolsets.html?msockid=02340145ded46c4b0ba114c3dfec6d13"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.lumion.com",
+       "ref_id": "turn1search7",
+       "snippet": "In certain cases, when the available video memory (VRAM) on the graphics card is less than 6GB it may result in rendering artifacts or crashes.",
+       "title": "What does the message 'Low VRAM detected' mean?",
+       "url": "https://support.lumion.com/knowledge-base/api/v2/help_center/en-us/articles/8111188742684.json"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn1search8",
+       "snippet": "Recommandé : 32 Go ... NET 8.0 est nécessaire pour les versions d’AutoCAD 2026 à AutoCAD 2026.1.1 .",
+       "title": "Configuration requise pour AutoCAD 2026 including specialized toolsets",
+       "url": "https://www.autodesk.com/fr/support/technical/article/caas/sfdcarticles/sfdcarticles/FRA/System-requirements-for-AutoCAD-2026-including-Specialized-Toolsets.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.sketchup.com",
+       "ref_id": "turn1search9",
+       "snippet": "RAM | Minimum 8 GB RAM, recommended 16 GB RAM ... Operating System | Windows 11 ... Users with a SketchUp Studio subscription can choose",
+       "title": "Installing V-Ray for SketchUp",
+       "url": "https://help.sketchup.com/en/vray-sketchup/installing-vray-sketchup"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.sketchup.com",
+       "ref_id": "turn1search10",
+       "snippet": "During the installation process, some Windows users may encounter a Windows Defender notification stating that the SketchUp application is unrecognized. ... Image: image sketchup windows",
+       "title": "Installing SketchUp",
+       "url": "https://help.sketchup.com/en/installing-sketchup"
+      },
+      {
+       "type": "text_result",
+       "domain": "lumion.com",
+       "ref_id": "turn1search11",
+       "snippet": "For adequate performance, the minimum is G3DMark 8,000 with 6 GB of memory; 1080p ray tracing requires 8 GB. ... Lumion recommends 14,000 with 10",
+       "title": "3D architectural visualization software | Lumion - Lumion 3D Rendering Software for Architects",
+       "url": "https://lumion.com/product/architectural-rendering-software"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.lumion.com",
+       "ref_id": "turn1search12",
+       "snippet": "What kind of computer does Lumion 2024 and newer need? If the PC meets or exceeds hardware requirements then here are some easy, quick steps",
+       "title": "My Getting Started checklist for Lumion",
+       "url": "https://support.lumion.com/hubfs/Knowledge%20Base%20Import/ResourcesKB/My%20Getting%20Started%20checklist%20for%20Lumion.pdf?hsLang=en-us#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "static.au-uw2-prd.autodesk.com",
+       "ref_id": "turn1search13",
+       "snippet": "AutoCAD ... - Moderate GPU usage ... - Moderate RAM (8 GB+) Req.",
+       "title": "Main title can go on  multiple Lines",
+       "url": "https://static.au-uw2-prd.autodesk.com/Class_Presentation_AS227167_4_Years_of_GPUAccelerated_VDI_for_AEC_Jeremy_Stroebel.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "download.autodesk.com",
+       "ref_id": "turn1search14",
+       "snippet": "| System component | Recommended | ... | Main memory (RAM) | 2 GB or higher for 32-bit machines | ... The graphic requirements listed",
+       "title": "Untitled",
+       "url": "https://download.autodesk.com/us/support/files/system_requirements.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn1search15",
+       "snippet": "Many high-end computers have two graphics cards; an integrated Intel card and a dedicated graphics processor (GPU). ... The screenshot shows Autodesk AutoCAD selected as",
+       "title": "AUTODESK\n\n- Autodesk AutoCAD Performance Feedback",
+       "url": "https://www.autodesk.com/akn-aknsite-article-attachments/101ce55c-e707-42f3-89ff-5fca7fbaff49.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "forums.autodesk.com",
+       "ref_id": "turn1search16",
+       "snippet": "## 1.1 System Requirements ... **RAM:** 16 GB RAM (recommended: 32 GB for 3D) ... **3D Application (PERI CAD, Navisworks, Revit, Rhino): with 4, 6",
+       "title": "Manual Part 1 - Prodecure in PERI CAD",
+       "url": "https://forums.autodesk.com/autodesk/attachments/autodesk/autocad-architecture-forum-en/2561/2/inst.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "forums.autodesk.com",
+       "ref_id": "turn1search17",
+       "snippet": "But before we discuss about starting AutoCAD Electrical, Please check the system requirements to run AutoCAD Electrical 2023 properly. ... Basic : 8 GB (16",
+       "title": "AutoCAD_Electrical_2023_Black_Book.indb",
+       "url": "https://forums.autodesk.com/autodesk/attachments/autodesk/autocad-electrical-forum-en/7010/1/Sample_acad_e_2023.pdf#page=22"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 69",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/C-IgaF63CZypOmB19mJ4ikWYYmpl8tOH0CedkS7P-_J82WyIqhz6P2B7TicRszhwRNjHEIj5qie9rkmGLYBjWKStre4hhzcfEFRDLKv-TGU",
+       "title": "HP Victus 15 RTX 4050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a683f6b3-ca26-48b7-a778-60ea11520711"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 223",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Uq9XCWQutFsAIGUTkj7Nzcr74EKhStkrybpCNwv_APNHeloIiATWQ8hI0CHSf2FNCOkx53ao5P5mhd1WjanQ7HRHnLUlJNfxHuxhAcdUI-8",
+       "title": "HP Victus 15 RTX 4050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/3902f835-9f35-4284-92b8-73815f9e4833"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 214",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_6d1-OigbpyeqqEPfl_hKhtnSBy6YMyODubgNfF5LoQQWLYWHbNnDMnGzdC5ryr2UGJYlnsf40k5SMO5WmP2Zg",
+       "title": "Best Gaming Laptops in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/best-gaming-laptop-lebanon"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Gamma LB HP Victus 15-fa2082wm $850 Lebanon Gamma 16GB RTX 4050 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Gamma LB HP Victus 15-fa2082wm $850 Lebanon Gamma 16GB RTX 4050",
+       "Multitech Lebanon 83JG000JUS RTX 5050 $970 laptop",
+       "ITWorks Lebanon 83DV010SDP $999 Lenovo LOQ RTX 4050",
+       "Lebanon RTX 5050 laptop $950 $999 RTX 5050 Lebtech 16gb retail in stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn2news12",
+       "snippet": "💻 RTX 5050 - MSI Cyborg | $943 at Walmart (save $356)💻 RTX 5060 - Lenovo LOQ | $1,150 @ Best Buy (save $475)💻 RTX",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rl3SnGbXE9vjeuYcUuAPz2QHRBHB8E53k3zmOFHS71d-CEjVgPqb-O6qWd7l8db6hEMA8FPuGVxXdCCLAtO2zjoG_fYZnbsdBZ3aho8XsQYxIjgLP1j8ItvmBxBEvq98",
+       "title": "Best deals on gaming laptops",
+       "url": "https://www.pcgamer.com/gaming-laptop-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn2news13",
+       "snippet": "Here's every gaming laptop deal under $1500 that we'd recommend this Cyber Monday ... Key specs: RTX 5050 (70 W) | Core i5 13420H |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2UPenZLPNAYdEWaE_BsC-BihQjTYOQyQu8eUIdhegeYyN88YjoTkNwi20PcyxpTHhn_aup1cFJaKFoMSkbeLCqGW6CoLFYMAwNQB4pNrxzRE5WI11Jxhy_KUkaHvqbD1",
+       "title": "Here's every gaming laptop deal under $1500 that we'd recommend this Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/heres-every-gaming-laptop-deal-under-usd1500-that-wed-recommend-this-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn2news14",
+       "snippet": "💻 RTX 5050 - $943 at Walmart💻 RTX 5060 - $1,150 @ Best Buy💻 RTX 5070 - $1,449 @ Amazon💻 RTX 5070 Ti - $1,729",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AwE9wwn9X5VqL7X5ycuC0uB6V3-7plmVnTIvKt2WNNgTjrPmIPUuawfkbGeO3j1Vr4btqHyKcywC-x-4imnLe1_4juu2JwSSGWvWeh8L5XqJDpFTAWuZcJ6eBBF1IdM8",
+       "title": "I'm chasing down all the best Cyber Monday gaming laptop deals live!",
+       "url": "https://www.pcgamer.com/hardware/live/news/cyber-monday-gaming-laptops-live-2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn2news15",
+       "snippet": "🕹️ RTX 5090: $6,500 @ Newegg🕹️ RTX 5080: $2,120 @ Walmart🕹️ RTX 5070 Ti: $1,399 @ Amazon🕹️ RTX 5070: $950 @ Walmart🕹️ RTX 5060 Ti",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PRMNwP2_oA_6ymwG58c32tIn1dsGbaMO1nDr1BxUG2e5ElVi1dGJdSQ0EPiTn-KJFwz9t8v2twxG7qGs9glRgrboMNx1Cy81h71TIswGYX8beT7kMyX1Mwrvcie9bZTN",
+       "title": "Cheap graphics card deals this week",
+       "url": "https://www.pcgamer.com/hardware/graphics-cards/graphics-card-price-watch-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news16",
+       "snippet": "Victus: was £999.97 now £869.99 Graphics card: RTX 5060Processor: Intel Core 5 210HRAM: 16GBStorage: 1TB ... While you're not getting the latest graphics tech (the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fwb-j57icg6ZYefnE2GHowmYMTfe7-Zxv0npPwtnxZITNTVxeONxx-Ta4rDmbiLxneOI31nMrXmW1DhYLXjZD0oNoJFuJALqlXRDJWowo_Dq-4ioGTd_yyjZ6qPr2H91",
+       "title": "Cyber Monday 2026 gaming laptop deals still live: last chance to save on Alienware, Acer, Asus and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-gaming-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news17",
+       "snippet": "Cyborg 15.6: was $1299 now $943 Graphics card: RTX 5050Processor: Intel Core i5-13420HRAM: 16GBStorage: 512GB It's tough to find a good, cheap gaming laptop these",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pkzvW9DoxVY4Jnj8rdZsTVFiVNh9DlIspshj0g9tWSER2GZ__1GjKNTEMYfyxjSA5jtAlNUXeZNVWTdS5cnaJWf8r_1b3c92U1b2UqPYkDUIpYTFcfkg--1AqC-le6Xk",
+       "title": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more!",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-laptop-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search0",
+       "snippet": "HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe you're viewing this | Gamma LB | $850+VAT ≈ $944 | - ... 15-FA2082WM VICTUS HP",
+       "title": "HP Victus Fa2082wm 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/3902f835-9f35-4284-92b8-73815f9e4833"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn2search1",
+       "snippet": "# HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe - **Brand:** n/a - **SKU:** KS-023987 - **GTIN:** n/a - **Category:** Computers & Office Tech",
+       "title": "HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe – Price in | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search2",
+       "snippet": "Compare Ayoub Computers cheapest of 19 shops+18 HP+11% VAT HP Victus 15 Ryzen 7 RTX 4050 16GB RAM$999 compare 19 Cheapest of 19 · up",
+       "title": "RTX 4050 Laptop Prices in Lebanon | Compare Shops | LebTech",
+       "url": "https://lebtechlb.com/laptops/rtx-4050"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search3",
+       "snippet": "As of 18 Nov 2026, the HP Victus 15 16GB/512GB costs from $914 at GCS Computers Pro to $1,039 at the shops in Lebanon that",
+       "title": "HP Victus 15 RTX 4050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/afe62c0a-c61e-4257-aa31-86b0fbd05812"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn2search4",
+       "snippet": "# Lenovo in Lebanon — Page 24 250+ products in stock at ITWorks ... Out of stock Lenovo LOQ 15IRX9 83DV010SDP Core I7 13650HX 24GB",
+       "title": "Lenovo in Lebanon — Page 24 | ITWorks",
+       "url": "https://shop.itworkslb.net/brands/lenovo?page=24"
+      },
+      {
+       "type": "text_result",
+       "domain": "gammalb.com",
+       "ref_id": "turn2search5",
+       "snippet": "Image: HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe ... ### HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe",
+       "title": "Laptop 15\" - 16\" , Gamma Computers",
+       "url": "https://gammalb.com/product-category/laptops-lebanon/laptop-15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn2search6",
+       "snippet": "# HP VICTUS 15- FA2082WM ... NVIDIA GEFORCE RTX 4050 6GB DEDICATED ... We offer cash on delivery all over Lebanon with a flat fee",
+       "title": "HP VICTUS 15- FA2082WM – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/hp-victus-15-fa2082wm"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn2search7",
+       "snippet": "Image: HP Victus 15-FA2082WM Intel Core i5-13420H 16GB RAM, 512GB SSD NVME NVIDIA GEFORCE RTX4050 6GB 15.6\"FHD 144HZ, WIN 11 Original",
+       "title": "HP Victus 15-FA2082WM Intel Core i5-13420H 16GB RAM, 512GB SSD NVME NVIDIA GEFORCE RTX4050 6GB 15.6\"FHD 144HZ, WIN 11 Original | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/hp-victus-15-fa2082wm-intel-core-i5-13420h-16gb-ram-512gb-ssd-nvme-nvidia-geforce-rtx4050-6gb-156fhd-144hz-win-11-original-777908"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search8",
+       "snippet": "Image: Lenovo LOQ 15 i7-13650HX 24GB 1TB 15.6″ RTX 5050 8GB ... New Lenovo LOQ 15.6\" Gaming Laptop | Core i5-12450HX | 16GB RAM |",
+       "title": "Lenovo LOQ 15 RTX 5050, i7, 24GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/803b8916-53ff-40db-b76a-9248debb6bd7"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search9",
+       "snippet": "Image: LENOVO LOQ 15AHP10 83JG000JUS, Ryzen 5 220, 16GB, 512GB Nvme, 15.6-inch FHD 144Hz, RTX5050 8GB, Windows 11 ... Written by LebTech members who own",
+       "title": "Lenovo LOQ 15AHP10 RTX 5050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/9551ae43-80fe-4840-b96a-e42550225d92"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search10",
+       "snippet": "Acer Nitro V15 Gaming Laptop 165Hz - Core i5 13420H, 16GB, RTX 5050 RTX 5050 Core i5 | Options Megastore | $899 | View →",
+       "title": "Acer Nitro V15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d34c278a-bfc7-4fb1-b632-e8fcdea8da26"
+      },
+      {
+       "type": "text_result",
+       "domain": "ncslb.com",
+       "ref_id": "turn2search11",
+       "snippet": "The Lenovo LOQ 15AHP10 83JG000JUS is an entry gaming laptop with an AMD Ryzen 5 220 processor, an NVIDIA GeForce RTX 5050 8GB GPU, 16GB",
+       "title": "Lenovo LOQ 15AHP10 Ryzen 5 RTX 5050 144Hz | NCS Lebanon",
+       "url": "https://ncslb.com/products/lenovo-loq-15ahp10-83jg000jus-gaming-laptop-amd-ryzen-5-220-16gb-ddr5-512gb-ssd"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn2search18",
+       "snippet": "LOQ 15IRX9 83DV00LFTA ... NVIDIA® GeForce RTX™ 4050 6GB GDDR6, Boost Clock ... 1x USB-C® (USB 10Gbps / USB 3.2 Gen 2), with Lenovo® ...",
+       "title": "LOQ 15IRX9 83DV00LFTA",
+       "url": "https://psref.lenovo.com/syspool/TempFile/cache/15A6176B-74D8-4B02-9F87-D902324DC808/LOQ_15IRX9_83DV00LFTA.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn2search19",
+       "snippet": "# Victus by HP 15.6 inch Gaming Laptop PC 15-fb2082wm ... | Processor cache | 16 MB L3 cache | ... | Video graphics |",
+       "title": "# Victus by HP 15.6 inch Gaming Laptop PC 15-fb2082wm",
+       "url": "https://cdn.cs.1worldsync.com/syndication/mediaserverredirect/76ad314fc86858f048c0090b9cd5b5e7/original.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gomicrocity.com",
+       "ref_id": "turn2search20",
+       "snippet": "Lenovo Lenovo | LOQ-83 DV00U LPS LOQ-83 DV00Y PAX | 83DV0 0ULPS 83DV0 0YPAX | CORE I 7-1365 0HX CORE I 7-1365 0HX | 24GB",
+       "title": "MICROCITY\nMICROCITY\nLaptops List\nLaptops List\ngomi",
+       "url": "https://www.gomicrocity.com/create_pdf.php?viewState=#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "simonian.store",
+       "ref_id": "turn2search21",
+       "snippet": "# Lenovo LOQ 15 Gaming Laptop Ryzen 7 250, 16GB, 512GB SSD, 15.3\", RTX 5050, Surge Green, Windows 11 ... Scan for the price, every",
+       "title": "Lenovo LOQ 15 Gaming Laptop",
+       "url": "https://simonian.store/img/1794819415187-lenovo-loq-15-83tn006bpb-spec-sheet.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "eauction.armeps.am",
+       "ref_id": "turn2search22",
+       "snippet": "| 8 | Victus | Victus | 15-fa2082wm | HP | Պրոցեսոր (CPU)` Intel Core i5 13420H Up to 4.6GHz | ... | | |",
+       "title": "# ՆԿԱՐԱԳԻՐ\n\n## Առաջարկվող ապրանքի ամբողջական նկարա",
+       "url": "https://eauction.armeps.am/ru/dms/specification/bid_id/920414#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "bornarayaneh.com",
+       "ref_id": "turn2search23",
+       "snippet": "<tr><td>i5</td><td>136</td><td>Victus-FA2082WM<br>i5-</td><td>88,000</td><td>خاکستری</td><td>i5<br>13420H</td><td>3.4</td><td>12</td><td>16G</td><td>512</td><td>GEFORCE<br>6G RTX 4050</td><td>15.6\"</t",
+       "title": "فروشگاه رایانه اردبیل",
+       "url": "https://bornarayaneh.com/laptop.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search24",
+       "snippet": "Later in the same month, it was reported that Nvidia had begun stockpiling GeForce RTX 50 series units in U.S. warehouses due to a threatened",
+       "title": "GeForce RTX 50 series",
+       "url": "https://en.wikipedia.org/wiki/GeForce_RTX_50_series"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news25",
+       "snippet": "Right now, the 2025 MSI Katana 15 with the RTX 5050 is $999 at Walmart, and it makes a strong case for itself as one",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vF5KofKQzTQIvXfKA3V-OY9yMtvUiKOZrCbvX8U8patZ4rQdko58V1OdDVQCySgoY7d6nw_vK0Sd8DkCOmSLtw7cPbmE8H4pf3P-_QmZqrKO7QqMsFYCgKC5iFHDlnhr",
+       "title": "What is the fastest laptop under $1000 right now? The MSI Katana 15 with a Core i7-14650HX and RTX 5050",
+       "url": "https://www.techradar.com/pro/fastest-laptop-under-1000"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn2news26",
+       "snippet": "This is about as cheap as gaming laptops go right now, with the older RTX 4050 configuration of the HP Victus sinking to $799.99 on",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6Q-8na_dX6DCtYfjPkNtZNAn0Rrf7cAQR0gi_AxUTwFF-LSop6-8MTQU1odaoKIHvwyMIr6G-8i9kWlfPk9829mlaJ1eYDk_DcZidIebgT2DmPVKLB-eDVrfF3xx25Jb",
+       "title": "Upgrading to a gaming laptop for college? I've tested over 60 rigs to find the best options",
+       "url": "https://www.gamesradar.com/hardware/laptops/upgrading-to-a-gaming-laptop-for-college-ive-tested-over-60-rigs-to-find-the-best-options/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news27",
+       "snippet": "LOQ 15.6-inch 2K Gaming Laptop: was $1499.99 now $999.99 AMD Ryzen 7 170 processor, NVIDIA GeForce RTX 5050 with 8GB of dedicated GDDR7 memory, 16GB",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/GggqnWVGEbfBxnqoBi9484SPzzQ2ChFwdTivJsQfshtF2eiBsO3ewh6rlglEPt5GzZIXMUJWLe8YdHzn9yVIeFBw8o5n9uHb0LlvyQRB2IXetPYTNvIj8qqEXFU8i4Cp",
+       "title": "The Lenovo LOQ 15 laptop just dropped to $1000 - and it's our top budget pick for engineering students who need real GPU power",
+       "url": "https://www.techradar.com/pro/the-lenovo-loq-15-laptop-just-dropped-to-usd1000-and-its-our-top-budget-pick-for-engineering-students-who-need-real-gpu-power"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search30",
+       "snippet": "Lenovo LOQ ... It primarily competed with Acer's Nitro, Dell's G Series, and HP's Victus. ... This review cited its good keyboard and the performance",
+       "title": "Lenovo LOQ",
+       "url": "https://en.wikipedia.org/wiki/Lenovo_LOQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube31",
+       "snippet": "# What Does the RTX 5050 Laptop Offer? ... Memory: TwinMOS VOLTX 32GB (2x16) 4800 MHz DDR5 CL40",
+       "title": "What Does the RTX 5050 Laptop Offer? | Game Garage Slayer X5T-5050 Review - YouTube",
+       "url": "https://www.youtube.com/watch?v=_rbHyDlO9hc"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Acer Nitro V15 Gaming Laptop 165Hz\" \"5050\" Options Megastore ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Acer Nitro V15 Gaming Laptop 165Hz\" \"5050\" Options Megastore",
+       "\"ANV15-52-57BB\" \"5050\" M2 Megastore Lebanon acer",
+       "\"83JG000JUS\" Lebanon Multitech \"$970\"",
+       "\"LOQ\" \"7445HS\" \"3050\" Ayoub Computers 815 Lenovo 16gb 512"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn3search0",
+       "snippet": "ACER NITRO ANV15-52-57BB i5-13420H 16GB Ram 512GBNVMe RTX5050 15.6 Windows 11 Specification Details Product Type Gaming Laptop Operating System Windows 11 Home Processor Intel Core",
+       "title": "Acer Nitro Anv15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/a268b79e-048f-4e8b-8950-91d58f6f0fab"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn3search1",
+       "snippet": "# Lenovo LOQ 15AHP9 15.6\" FHD IPS 144Hz - 16GB - 512GB SSD - AMD Ryzen 7 7445HS - RTX 3050 6GB | 83DX00F1PB ...",
+       "title": "Lenovo LOQ 15AHP9 15.6\" FHD IPS 144Hz - 16GB - 512GB SSD - AMD Ryzen 7 7445HS - RTX 3050 6GB | 83DX00F1PB | Ayoub Computers | Lebanon",
+       "url": "https://ayoubcomputers.com/lenovo-loq-15ahp9-15-6-fhd-ips-144hz-16gb-512gb-ssd-amd-ryzen-7-83dx00f1pb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "optionsmegastore.com",
+       "ref_id": "turn3search2",
+       "snippet": "* * * * * * Image: Acer Nitro V15 Gaming Laptop 165Hz - Core i5 13420H, 16GB, RTX 5050",
+       "title": "Acer Nitro V Gaming Laptop - i5‑13420H, RTX 5050, 165Hz",
+       "url": "https://optionsmegastore.com/gaming-laptops/2354-acer-nitro-v15-i5-13420h-rtx-5050"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search3",
+       "snippet": "Image: Lenovo LOQ 15AHP9 15.6\" FHD IPS 144Hz - 16GB - 512GB SSD - AMD Ryzen 7 7445HS - RTX 3050 6GB | 83DX00F1PB ...",
+       "title": "Lenovo LOQ 15AHP9 RTX 3050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0168bbb8-c6d9-4922-8b4f-0055e4da64e0"
+      },
+      {
+       "type": "text_result",
+       "domain": "multitech-lb.com",
+       "ref_id": "turn3search4",
+       "snippet": "Image: ACER NITRO ANV15-52-57BB Intel Core I5-13420H RTX 5050 8GB",
+       "title": "ACER NITRO ANV15-52-57BB Intel Core I5-13420H RTX 5050 8GB - Multitech Computers Lebanon",
+       "url": "https://multitech-lb.com/product/acer-nitro-anv15-52-57bb-intel-core-i5-13420h-rtx-5050-8gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search5",
+       "snippet": "M2 Megastore Core i5 · RTX 5050 · 16GB RAM · 512GB SSD | $950 | In stock | Visit shop →details ... Compare Acer",
+       "title": "Acer Nitro Anv15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/acer-nitro-anv15-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "kamkam.derbani.com",
+       "ref_id": "turn3search6",
+       "snippet": "### Is the current price of Lenovo LOQ Ryzen 7 7445HS RTX 3050 15.6\" 512GB / 16GB RAM a real deal?",
+       "title": "Lenovo LOQ Ryzen 7 7445HS RTX 3050 15.6\" 512GB / 16GB RAM price in Jordan | Kamkam",
+       "url": "https://kamkam.derbani.com/en/p/106982-lenovo-loq-ryzen-7-7445hs-rtx-3050-15-6-512gb-16gb-ram"
+      },
+      {
+       "type": "text_result",
+       "domain": "store.arriadagroup.com",
+       "ref_id": "turn3search7",
+       "snippet": "Acer Nitro V15 - ANV15-52-57BB ... ● Display: FHD | IPS Panel ● CPU: Intel® Core™ i5-13420H | Up to 4.6GHz | 8 Cores &",
+       "title": "Arriada Group",
+       "url": "https://store.arriadagroup.com/en/brands/acer/acer-nitro-v15-anv15-52-57bb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.akakce.com",
+       "ref_id": "turn3search8",
+       "snippet": "* Kargo Dahil En Ucuz 63.599,00 TL Ücretsiz kargo Satıcıya Git LENOVO LOQ/ AMD Ryzen 7 7445HS İşlemci/ 16 GB Ram/ 512 GB SSD/ RTX",
+       "title": "LENOVO LOQ/ AMD Ryzen 7 7445HS İşlemci/ 16 GB Ram/ 512 GB SSD/ RTX 3050 Ekran Kartı/ 15.6\"/ W11/ Gam Fiyatları, Özellikleri ve Yorumları | En Ucuzu Akakçe",
+       "url": "https://www.akakce.com/oyun-bilgisayari/en-ucuz-lenovo-loq-amd-ryzen-7-7445hs-islemci-16-gb-ram-512-gb-ssd-rtx-3050-ekran-karti-15-6-w11-gam-fiyati%2C1829099158.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn3search9",
+       "snippet": "Acer Nitro V - Core i5-13420H - 16GB RAM GeForce RTX 5050 8GB -ANV15-52-57BB",
+       "title": "Acer Nitro V - Core i5-13420H - 16GB RAM GeForce RTX 5050 8GB -ANV15-52-57BB | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/acer-nitro-156-gaming-laptop-intel-core-i5-13420h-ram-16gb-nvme-512gb-nvidia-geforce-rtx-5050-windows-11-724747"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn3search10",
+       "snippet": "Acer Nitro V ANV15-52-57BB | Core i5-13420H | 16GB RAM | RTX 5050 8GB — Best Price in Lebanon | Technodel Lebanon ... Image: Acer",
+       "title": "Acer Nitro V ANV15-52-57BB | Core i5-13420H | 16GB RAM | RTX 5050 8GB — Best Price in Lebanon",
+       "url": "https://technodel.net/product/acer-nitro-v-anv15-52"
+      },
+      {
+       "type": "text_result",
+       "domain": "addtocartlb.com",
+       "ref_id": "turn3search11",
+       "snippet": "Image: Acer Nitro V 15 Gaming Laptop15.6\" FHD IPS 165Hz Intel Core i5-13420H 16GB RAM 512 SSD NVIDIA RTX 5050 8GB Win 11 sold -",
+       "title": "Acer Nitro V 15 ANV15-52-57BB LAPTOPS IN LEBANON",
+       "url": "https://addtocartlb.com/product/acer-nitro-v-15-gaming-laptop15-6-fhd-ips-165hz-intel-core-i5-13420h-16gb-ram-512-ssd-nvidia-geforce-rtx-5050-8gb-win-11/"
+      },
+      {
+       "type": "text_result",
+       "domain": "psrefstuff.lenovo.com",
+       "ref_id": "turn3search12",
+       "snippet": "LOQ 15AHP9 ... | AMD Ryzen™ 7 7445HS | 6 | 12 | 3.55GHz | 4.7GHz | 6MB L2 / 16MB L3 | AMD Radeon™",
+       "title": "LOQ 15AHP9\n\nLenovo PSREF  \nProduct Specifications",
+       "url": "https://psrefstuff.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15AHP9/LOQ_15AHP9_Spec.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn3search13",
+       "snippet": "LOQ 15AHP9 ... <td>AMD Ryzen™ AI, up to 16 TOPS</td> ... <td>AMD Ryzen™ 7 7445HS</td> ... [1] AI-Powered Gaming PCs feature Lenovo® AI Engine+ and",
+       "title": "LOQ 15AHP9\n\nLenovo PSREF Product Specifications Re",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15AHP9/LOQ_15AHP9_Spec.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn3search14",
+       "snippet": "Processor Name AMD Ryzen™ 5 8645HS | Cores 6 | Threads 12 | Base Frequency 4.3GHz | Max Frequency 5.0GHz | Cache 6MB L2 /",
+       "title": "PSREF\nProduct Specifications\nReference\nLOQ 15AHP9",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15AHP9/LOQ_15AHP9_Spec.PDF?v=50ae0a46-7eae-45dc-a3ef-579942c175f8#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdnc.heyzine.com",
+       "ref_id": "turn3search15",
+       "snippet": "- Almacenamiento: 512GB SSD M.2 ... - NP: 90NR0MZ6-M00B80 ... - Procesador: AMD RYZEN 7 7445HS ... **Producto 76 – Lenovo LOQ 15IAX9:** Fotografía de",
+       "title": "CATÁLOGO 2026",
+       "url": "https://cdnc.heyzine.com/files/uploaded/v3/4c6e3913f8fd23e31eeb43e85d5f38015a225ded.pdf#page=33"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.datacom.bg",
+       "ref_id": "turn3search16",
+       "snippet": "LOQ 15AHP9 83DX00FEBM ... AMD Ryzen™ 7 7445HS (6C / 12T, 3.55 / 4.7GHz, 6MB L2 / 16MB L3) ... NVIDIA GeForce RTX™ 3050 6GB",
+       "title": "Document",
+       "url": "https://shop.datacom.bg/images/products/originals/lenovo/add/LOQ_15AHP9-83DX00FEBM.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "elpinguino.com",
+       "ref_id": "turn3search17",
+       "snippet": "ACER NITRO V 15 ANV15-52-57BB ... -T.VIDEO: NVIDIA RTX 5050 8GB DEDICADOS",
+       "title": "Estrategia sectorial Balance regional Los cuatro pilares que Entre la alegría del Plan marcaron el mensaje Alerta Oncológica y la del Presidente Kast en tristeza del recorte de su Cuenta Pública presupuesto en salud PINGÜINO P. 17, 18 y 19 P. 20 y 21 EL None | Exija Hoy None | | --- | --- | --- | ---Punta Arenas, domingo 7 de junio de 2026",
+       "url": "https://elpinguino.com/papeldigital/php/services/view.php?doc=07-06-2026.pdf&format=pdf&subfolder=%2F2026%2FJUNIO%2F#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit18",
+       "snippet": "lenovo loq 15IRX9 rtx 3050 6gb-intel i7-13650HX-16gb ram ddr5 4800hz-512ssd ... rtx 3050 4gb-ryzen 7 7445hs-16gb ram ddr5 4800-512 ssd ... neither, don't get a",
+       "title": "i need your help guys",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1qpo5bu/i_need_your_help_guys/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news19",
+       "snippet": "Another really superb budget gaming laptop deal from Amazon, this Acer Nitro V15 is one of the cheapest machines I've seen with the latest RTX",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/OKk7pfjIXtiJp2U60X1We5f6kEVpeiy7M64Bbw6V7iZqU1mTanoVkK0dUHxdvp2qp0m3QSxPYO96XnoaFJOKs_ehK8n9IAshsWXie43dwH26zdbF5cgFMrArQIzJgWjE",
+       "title": "The best cheap gaming laptop deals from under £1,000 for January 2026",
+       "url": "https://www.techradar.com/deals/best-cheap-gaming-laptops-under-1000"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit20",
+       "snippet": "> Is it true that Acer Nitro V15 RTX5050 is not worth it? ... https://www.amazon.com/ASUS-TUF-Gaming-Laptop-165Hz/dp/B0FFDDFW47",
+       "title": "Is it true that Acer Nitro V15 RTX5050 is not worth it? Alternative suggestions?",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1tgbwpt/is_it_true_that_acer_nitro_v15_rtx5050_is_not/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news21",
+       "snippet": "The Acer Nitro V 15 gaming laptop is an excellent system for gamers on a budget who are more than happy to tackle triple-A games",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QGtYd6RxDUUR_v7rrxfoHe5difRhHd_D-E-ZbnmRdmhyyjaU32rH43nh0-Xpr1uZG9sYEPuYjosb7DlKrT4DkkNJwwY1NK1_RtRPLBwpESL_iIddVHGn7RrahZ5-DkJz",
+       "title": "These Black Friday laptop deals are still live, but you'll need to move fast before they're gone for good",
+       "url": "https://www.techradar.com/live/news/best-black-friday-laptop-deals-2025"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit22",
+       "snippet": "I bought a Acer nitro V15, 3050 in September. ... You could replace the display for 1440p 100% srgb with 165hz and its aight. ...",
+       "title": "Personally, I’m never buy from Acer again.",
+       "url": "https://www.reddit.com/r/AcerNitro/comments/1y1hf90/personally_im_never_buy_from_acer_again/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:mediatechlb.com HP Victus 15-FA2082WM RTX 4050 $899",
+     "action": {
+      "type": "search",
+      "query": "site:mediatechlb.com HP Victus 15-FA2082WM RTX 4050 $899"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn4search0",
+       "snippet": "### HP Victus Gaming Laptop AMD Ryzen 7 7445HS 512GB SSD 16GB 15.6 Inch NVIDIA RTX 4050 6GB ... ### HP Victus 15 Intel Core",
+       "title": "Shop laptops and accessories in Lebanon - Mediatech Lb",
+       "url": "https://mediatechlb.com/biggest-selection-of-laptops-and-accessories-in-lebanon/?perpage=48&shop_view=grid_view&stock_status=instock"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn4search1",
+       "snippet": "### HP Victus Gaming Laptop AMD Ryzen 7 7445HS 512GB SSD 16GB 15.6 Inch NVIDIA RTX 4050 6GB ... ### HP Victus 15 Intel Core",
+       "title": "Best Laptop Store and Accessories in Lebanon cheapest prices",
+       "url": "https://mediatechlb.com/page/2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn4search2",
+       "snippet": "### HP Victus Gaming Laptop AMD Ryzen 7 7445HS 512GB SSD 16GB 15.6 Inch NVIDIA RTX 4050 6GB ... ### HP Victus 15 Intel Core",
+       "title": "Shop laptops and accessories in Lebanon - Page 2 of 353 - Mediatech Lb",
+       "url": "https://mediatechlb.com/biggest-selection-of-laptops-and-accessories-in-lebanon/page/2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn4search3",
+       "snippet": "### HP Victus Gaming Laptop AMD Ryzen 7 7445HS 512GB SSD 16GB 15.6 Inch NVIDIA RTX 4050 6GB ... ### HP Victus 15 Intel Core",
+       "title": "Shop laptops and accessories in Lebanon - Page 2 of 353 - Mediatech Lb",
+       "url": "https://mediatechlb.com/page/2/?post_type=product&shop_view=grid_view"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn4search4",
+       "snippet": "### HP Victus Gaming Laptop AMD Ryzen 7 7445HS 512GB SSD 16GB 15.6 Inch NVIDIA RTX 4050 6GB ... ### HP Victus 15 Intel Core",
+       "title": "Shop laptops and accessories in Lebanon - Mediatech Lb",
+       "url": "https://mediatechlb.com/biggest-selection-of-laptops-and-accessories-in-lebanon/?perpage=48&shop_view=grid_view"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn4search5",
+       "snippet": "### HP Victus 15 Intel Core I5-13420H 512GB SSD 16GB 15.6 Inch Nvidia RTX 4050 6GB Silver ... ### HP Victus Gaming Laptop AMD Ryzen",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/best-selection-of-laptops-in-lebanon-msi-asus-acer-hp-lenovo/gaming-laptops/?max_price=1150&min_price=820&orderby=price"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn4search6",
+       "snippet": "### HP Victus Gaming Laptop AMD Ryzen 7 7445HS 512GB SSD 16GB 15.6 Inch NVIDIA RTX 4050 6GB ... ### HP Victus 15 Intel Core",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/best-selection-of-laptops-in-lebanon-mski-asus-acer-hp-lenov/gaming-laptops/?shop_view=list_view"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn4search7",
+       "snippet": "### HP Victus Gaming Laptop AMD Ryzen 7 7445HS 512GB SSD 16GB 15.6 Inch NVIDIA RTX 4050 6GB ... ### HP Victus 15 Intel Core",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/msi-lenovo-asus-hp-acer-laptops/gaming-laptops/?shop_view=list_view&stock_status=instock"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn4search8",
+       "snippet": "### HP Victus Gaming Laptop AMD Ryzen 7 7445HS 512GB SSD 16GB 15.6 Inch NVIDIA RTX 4050 6GB ... ### HP Victus 15 Intel Core",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/gaming-laptops/?shop_view=grid_view"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn4search9",
+       "snippet": "### HP Victus Gaming Laptop AMD Ryzen 7 7445HS 512GB SSD 16GB 15.6 Inch NVIDIA RTX 4050 6GB ... ### HP Victus 15 Intel Core",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/msi-lenovo-asus-hp-acer-laptops/gaming-laptops/?shop_view=grid_view"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn4search10",
+       "snippet": "### HP Victus Gaming Laptop AMD Ryzen 7 7445HS 512GB SSD 16GB 15.6 Inch NVIDIA RTX 4050 6GB ... ### HP Victus 15 Intel Core",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/gaming-laptops/?shop_view=list_view"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn4search11",
+       "snippet": "###### HP Victus 15 Intel Core I5-13420H 512GB SSD 16GB 15.6 Inch Nvidia RTX 4050 6GB Silver ... SKU FA2082WM6DDKKN Categories Laptop Brands, Gaming Laptops",
+       "title": "HP Victus 15 Intel Core I5-13420H 512GB SSD 16GB 15.6 Inch Nvidia RTX 4050 6GB Silver",
+       "url": "https://mediatechlb.com/product/hp-victus-15-fa2082-intel-core-i5-13420h-512gb-ssd-16gb-ddr5-15-6-inch-1920x1080-nvidia-geforce-rtx-4050-6gb-w11h-silver-1-year-warranty-laptops-in-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 223",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/R6DxFgN95XlIJcguabjyLyikJtfo3FoeMn8nbztn41fV6NNoDfqlZtc_mPJR_D1xE305VbET_zISMi2SjD9VsWHKnomBk0CckH68qusIlMY",
+       "title": "HP Victus 15 RTX 4050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/3902f835-9f35-4284-92b8-73815f9e4833"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 126",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/I8I4Vd59IeIv3d0YAhZC8adxCty-LXgUCIiiVa1OngacGSWRfeyjUPQvn_EOgJYQpnvsCTrndorWatulaMWzaZkvPsKKahMqxFTcJeUImzhGfZEbC1rowFRU3zyPAA6HsNGRjGnfbel9A4hd1r5jz-E1ozkioslH5BTDzvfEVhuFrqA__7R7h1Pt1a0ggbpF_Isqnjh0UXNRZQ8JLWfNnF5Fcw-Pi6ZI99po_goNrdo",
+       "title": "HP Victus 15-FA2082WM Intel Core i5-13420H 16GB RAM, 512GB SSD NVME NVIDIA GEFORCE RTX4050 6GB 15.6\"FHD 144HZ, WIN 11 Original | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/hp-victus-15-fa2082wm-intel-core-i5-13420h-16gb-ram-512gb-ssd-nvme-nvidia-geforce-rtx4050-6gb-156fhd-144hz-win-11-original-777908"
+      },
+      {
+       "type": "text_result",
+       "domain": "ncslb.com",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 216",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zSid7p-SwQ0rYemI_hbxF0wvAQUVOnolJZerNhiPblbre0nsqLLvzZs7a7wuy0NS3SLQvyu1mwP9vToIbcNm-Uu_FfoFILDvKZ_qrCmPRM1yRgLRhFgDNMdZVmnOejzA",
+       "title": "Lenovo LOQ 15AHP10 Ryzen 5 RTX 5050 144Hz | NCS Lebanon",
+       "url": "https://ncslb.com/products/lenovo-loq-15ahp10-83jg000jus-gaming-laptop-amd-ryzen-5-220-16gb-ddr5-512gb-ssd"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn5view2",
+       "snippet": "Total lines: 229",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/P8flwakbdtvzqJMezp6dwPkTzdTzfz-_MN1GZEgUw3qoJ4zTte8sOO2BczL184xbthhYd1eRxprZdiVJ_49HkwGDs_S_zikB_3yqiGz7nPU",
+       "title": "HP VICTUS 15- FA2082WM – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/hp-victus-15-fa2082wm"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5view3",
+       "snippet": "Total lines: 179",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UYbZbxlQD7FQv5weFbF9rj--L8UpMM_XIrm51FoVAc-aCY2CBsdhRrFj1SRMTkyq8HqCNXxtuo1Na6lVdQrNIrkpj6FIRN4G9Kp2rs3SknoqOGxD8Yi7Gct1Mx6c2LgH5HKV_E_uo2-lGWxMd7x4ew",
+       "title": "Acer Nitro V15 RTX 5060, i9, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d34c278a-bfc7-4fb1-b632-e8fcdea8da26"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "optionsmegastore.com",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 540",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/a2U1wiZlrbThNtj_JDxZLq-J_SqdIKAFo_3fiwlmQ_xf4oWyuAcgJJaAU2kQYl1ktxyPZUL9522EDFPMXrZ6PqWVa9f0grnWhh4sxLjfDNmD7Z8VHyI6CXmdsxJ0GKJuVOAq2JOo20UFUtQqqrk-Ig",
+       "title": "Acer Nitro V Gaming Laptop - i5‑13420H, RTX 5050, 165Hz",
+       "url": "https://optionsmegastore.com/gaming-laptops/2354-acer-nitro-v15-i5-13420h-rtx-5050"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn6view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn6view2",
+       "snippet": "Total lines: 129",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DIe7Gc2Bf020YjVa-POY-pX_baGdm_YO1VtNq35cvHdP1C6AqBK_QnWndhvfxHy4T_s1Tik1ST_AxVx6fPw4v8cXhnlsLHPBWHUIz2geueOfRYCVmS6Y6kSxuQs5K8cROQI-SmrJQOpKSOk_g8mxrdPjNvKpCGEbGreqntkWMaJkjk4R77mkhgHmYTIHbtLPU6yab-pFrEqCEo9j_9yJixcG1RkVXCgYi82g_FpUPJ2uAddc5Hiqh343-KBcxFkW",
+       "title": "Acer Nitro V - Core i5-13420H - 16GB RAM GeForce RTX 5050 8GB -ANV15-52-57BB | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/acer-nitro-156-gaming-laptop-intel-core-i5-13420h-ram-16gb-nvme-512gb-nvidia-geforce-rtx-5050-windows-11-724747"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn6view3",
+       "snippet": "Total lines: 221",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gYww1smLl1nqru7e8B9wb86IRQNnjhyIkPhlf2-ypwSIB8-qsMs28lFgYg1Ao--O3KDM9mZgYy_cW9oAJHmymZSYV1csUpuK3ybBIJe_Qu4eYTaK0DhM_WEQpYcI3GHfuUYr2smLMnfREe5lPTQ0mkcrut3WB7xXOEWqm_sfoueIBnOUUX3TIj-Sj0XgJE8SGjkocPlzsXPoox88GdxQ2Wqr-lhMnF-j_BSTpVB4BnI5p3xBlKtD3cJtQ6oEFB3_sh6qvV56qX7893nvcwgGwg",
+       "title": "Acer Nitro V ANV15-52-57BB | Core i5-13420H (13th Gen) | 16GB RAM | RTX 5050 8GB",
+       "url": "https://technodel.net/product/acer-nitro-v-anv15-52"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn6view4",
+       "snippet": "Total lines: 6414",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3pxMqVHPFEb4mrZmKmfqHvFpd3INDb5Hmy-95ijP7fovLqvCwgs6B5sQSzYqmAl1jRseOi8isIiS9qaz8V3IFZYKgo6OZTDN7k0wmXlSSpBheFy38NCYE2QsU6nlOJMQJ8qBP7A2kqTDYXBQJPEzqyhtGs-0EBNGLvTxxa5hjq-4UI9pzbaEqJRjEiK-5nVN",
+       "title": "Lenovo LOQ 15AHP9 15.6\" FHD IPS 144Hz - 16GB - 512GB SSD - AMD Ryzen 7 7445HS - RTX 3050 6GB | 83DX00F1PB | Ayoub Computers | Lebanon",
+       "url": "https://ayoubcomputers.com/lenovo-loq-15ahp9-15-6-fhd-ips-144hz-16gb-512gb-ssd-amd-ryzen-7-83dx00f1pb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn6view5",
+       "snippet": "Total lines: 377",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WXkFaOOO-O9253hFyArOmZTEcmrf2Ey74a1ngM68W0-Ihb87LeNtd5X8MacPJMEq36mdAEZH_HkErpTia8tkxFbVCXnB5WFpcZSxw4bnPI7JdUFIre2mm-faMeYFkjtS",
+       "title": "HP Victus 15-FA2082, Intel Core I5",
+       "url": "https://mediatechlb.com/product/hp-victus-15-fa2082-intel-core-i5-13420h-512gb-ssd-16gb-ddr5-15-6-inch-1920x1080-nvidia-geforce-rtx-4050-6gb-w11h-silver-1-year-warranty-laptops-in-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view6",
+       "snippet": "Total lines: 210",
+       "title": "Acer Nitro ANV15 RTX 5050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/acer-nitro-anv15-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view7",
+       "snippet": "Total lines: 212",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Hmj2-1lRmq171M-ArvVQjYEqchYg7TH6aDbY-td_1qlquV5vmkvh44YP5e0KZntgQ5r9YnvLeH6qQjS8BR8hyqqIQzy_TiQ-HuTM74yqr8lbcW56WF0PGel8MVuoQ0ZeJAstytKECKSNA3zDVwcPPWIIDRE7lcw88ODTJLPpap0al7RB_dhJsgpVjS8abdXbx6WhsBLEP19YEFgfYt9Pxg",
+       "title": "Acer Nitro V15 RTX 5050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/36a970c5-6165-488f-90ea-208ee18f447e"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view8",
+       "snippet": "Total lines: 193",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZpJu7--6d1G-AGVacohuC52iV269nhncs0J6dqOven_y-Gg-UuMIX4HmR3Fi43ElGgcTUMmVFKDNGdlqcM644A",
+       "title": "Acer Nitro V15 RTX 5050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b74abfc4-bdfd-459c-960f-650de8c5ae6d"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view9",
+       "snippet": "Total lines: 68",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qEa5gZVt5RC1FNmpaAPMKVeOZsJGWq2WzTBeM4stxloTprug-Gyq7LCTTFbb3kh7yva36H6LFlBBRVtrhNvbx5dGYVy23Ej4jNhhlpXJFV54R5jvmNmqgXZsmB6IXxk3",
+       "title": "Acer Nitro V15 RTX 5050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a268b79e-048f-4e8b-8950-91d58f6f0fab"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view10",
+       "snippet": "Total lines: 213",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XRsdj7fWEYYTlUnL5InAvNfENi53dlYnF_rkZHFQwrOwPR2sYGcLD6MwY0avaBKMgorpEcsG1lW_920wBSqnwwQhCPliRDg8B2BWGFTBx9chJ4R00tSwIuL80SKLW5U1HHVPsMz0-qAFjbBd-5uaEOs5UjNPBrWwgwOeKvGbpbB1XB-boroHJLgKSv6WEpZmtygslIkD3Desh4oyDSs0eI_s-ohYeb726q4bnJ3odEVzwIX6zV8gVOgn3fduO1PX",
+       "title": "Acer Nitro V15 RTX 5050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0c2bb538-755c-4fdd-ae22-a16fb0089109"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:help.sketchup.com/en/sketchup/system-requirements SketchUp 8 GB VRAM Windows hardware software requirements ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:help.sketchup.com/en/sketchup/system-requirements SketchUp 8 GB VRAM Windows hardware software requirements",
+       "site:ayoubcomputers.com RTX 5050 16gb laptop \"$999\" OR \"$950\" Lebanon",
+       "Lebanon laptop \"RTX 5050\" \"in stock\" \"$999\" laptop 16GB December 2026 Lebanon -Ubuy -desertcart"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "help.sketchup.com",
+       "ref_id": "turn7search0",
+       "snippet": "# SketchUp Hardware and Software Requirements ... SketchUp 2027.0 and any future releases will require Windows 11. ... * A modern GPU with at least",
+       "title": "SketchUp Hardware and Software Requirements",
+       "url": "https://help.sketchup.com/en/sketchup/system-requirements"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.sketchup.com",
+       "ref_id": "turn7search1",
+       "snippet": "SketchUp’s recommended hardware requirements state you need at least 8GB of RAM. ... If you have an older GPU and have less RAM available, switching",
+       "title": "RAM Issues",
+       "url": "https://help.sketchup.com/en/ram-issues"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search2",
+       "snippet": "Image: MSI Cyborg 15 B2RWFKG-295US | Core i5-13420H – RTX 5050 – 16GB – 512GB NVMe – 15.6″ (1920×1080) | 1 Year Warranty ... As",
+       "title": "MSI Cyborg B2RWFKG RTX 5050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0ded18f9-4e4d-488f-9adf-c04faf7f9ef4"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search3",
+       "snippet": "# Best Gaming Laptops in Lebanon (December 2026): Prices by GPU ... Entry pick HP Victus 15 Core i5 · 16GB/512GB · RTX 4050$850 at",
+       "title": "Best Gaming Laptops in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/best-gaming-laptop-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn7search4",
+       "snippet": "ACER NITRO ANV15-52-57BB i5-13420H 16GB Ram 512GBNVMe RTX5050 15.6 Windows 11 Specification Details Product Type Gaming Laptop Operating System Windows 11 Home Processor Intel Core",
+       "title": "Acer Nitro Anv15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/a268b79e-048f-4e8b-8950-91d58f6f0fab"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.sketchup.com",
+       "ref_id": "turn7search5",
+       "snippet": "On launch, SketchUp and LayOut check that your machine meets the minimum system requirements. ... If you see this error, updating your graphics card driver",
+       "title": "Launch Errors",
+       "url": "https://help.sketchup.com/en/context-initialization"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search6",
+       "snippet": "* Image JAK Computer Cheapest In stock · checked today Lowest price$1,127 Go to shop → ... Acer Nitro 15.6\" Gaming Laptop - Intel Core",
+       "title": "Acer Nitro 15 RTX 5050, i9, 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a9755655-8602-4b71-a853-f3e09670a72d"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.sketchup.com",
+       "ref_id": "turn7search7",
+       "snippet": "After downloading the installation file for your operating system, you are ready to install SketchUp on your device. ... During the installation process, some Windows",
+       "title": "Installing SketchUp",
+       "url": "https://help.sketchup.com/en/installing-sketchup"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.sketchup.com",
+       "ref_id": "turn7search8",
+       "snippet": "When SketchUp crashes there are a few things to take a look at that may help: ... System Requirements & Compatibility | Hardware Requirements Not",
+       "title": "Crash Messages in SketchUp",
+       "url": "https://help.sketchup.com/en/sketchup/bugsplat-crash-message-sketchup"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.sketchup.com",
+       "ref_id": "turn7search9",
+       "snippet": "SketchUp 2026.1 – With the release of SketchUp 2026.1, we have removed support for Windows 10. ... ## Other Hardware/Software Considerations ... Older hardware can",
+       "title": "SketchUp Compatibility Considerations",
+       "url": "https://help.sketchup.com/en/sketchup-requirements-compatibility-considerations"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.sketchup.com",
+       "ref_id": "turn7search10",
+       "snippet": "OpenGL is a set of instructions for how your computer's graphics components work with the rest of your computer and your software. ... If you",
+       "title": "Recommended Graphics Card",
+       "url": "https://help.sketchup.com/en/sketchup/which-graphics-cards-are-recommended-sketchup"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.sketchup.com",
+       "ref_id": "turn7search11",
+       "snippet": "Most Microsoft Windows and Apple OS X operating systems come with a software-based OpenGL driver. ... Therefore, we cannot guarantee that SketchUp will work with",
+       "title": "SketchUp and OpenGL",
+       "url": "https://help.sketchup.com/en/sketchup/sketchup-and-opengl"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn7news12",
+       "snippet": "Nitro V 15 | RTX 5050 (75 W): was $999.99 now $849.99 Sub-$1,000 gaming laptops are becoming near impossible to find right now, but this",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Rw3GrSs8BVjWUZmn51EJWNewXa1LqqmsOkf3Vl9k6D_-SFLz_GNbS4Y-bxG1wDHxBGMd7Ua3AwvPkuKRDJWzfaNHlaadRvoCrZYJSe1F3_--xr4JoB15ufx_1mBB6hzA",
+       "title": "Labor Day PC gaming deals 2026: the best bargains available today",
+       "url": "https://www.pcgamer.com/labor-day-pc-gaming-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn7news13",
+       "snippet": "🕹️ RTX 5090: $6,500 @ Newegg🕹️ RTX 5080: $2,095 @ Walmart🕹️ RTX 5070 Ti: $1,450 @ Walmart🕹️ RTX 5070: $900 @ Amazon🕹️ RTX 5060 Ti",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Wi1ZPoFcG7nongCZ7oyhN9hBRTykCt-_4epORBWk1ak5yXQq4UtqTfsrBYeqxsDfdtnGwt9LDNGWBy-H3Kdt76D8EK0Gwr1BowOq8drBvLrSvElAePLxwaGBH-5Q5g4u",
+       "title": "Black Friday live: I won't stop looking for the best Black Friday PC gaming deals until I'm a withered husk. At least that's what my boss said",
+       "url": "https://www.pcgamer.com/hardware/live/news/black-friday-the-big-day-live-2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.sketchup.com",
+       "ref_id": "turn7search14",
+       "snippet": "Name of Product/Version: Sketchup Pro 2022 (Windows) ... SketchUp Pro 2022 is 3D modeling software for designers working on architecture,",
+       "title": "Trimble, Inc. Accessibility Conformance Report",
+       "url": "https://help.sketchup.com/sites/help.sketchup.com/files/images/Sketchup_Pro-Section_508_Accessibility_Conformance_Report-v2.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn7news15",
+       "snippet": "Best Memorial Day PC gaming deals in 2026 ... This is the cheapest we've found an RTX 5050 gaming laptop we'd actually buy for quite",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zfpgbqMt2mhU7snOWilUHodQdVFVq2dHb6c8Y4lpEH9i9k7AOTbw3hpsXAU4CUMaKc2gH4ltjmdx-Phtv-uuhTpIe8cXqZqRPMsSPd04UmQBvziuZchJTKeOkxPpAOD_",
+       "title": "Best Memorial Day PC gaming deals in 2026",
+       "url": "https://www.pcgamer.com/memorial-day-pc-gaming-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news16",
+       "snippet": "Cyborg 15.6: was $1299 now $943 Graphics card: RTX 5050Processor: Intel Core i5-13420HRAM: 16GBStorage: 512GB ... With a Core i5 and RTX 5050, it's good",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HzVcPWyXnK3LNNZB9Lm1My6mQG8lL0-szyEatPsivPCmHArCTzuaDDdkapaaESZVoRE0XWprMOBAHT1_3jY9iZJ5a35Eh3nuB4xFkK8fG-7OI3SMarDTSxe6AbaA30Ul",
+       "title": "Thousands of Black Friday deals are live right now. These are the 175 best",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-deals-25-november-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 6414",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vNvvEkjkwRwIjYbBauOcSN1x3whdnEa8c3eZj84C5-vyNu5BnE-zW6fcwZHWFsYTPm_TAAqqPB9NpIGzPnPTHq7iM4Mf5-cdDt8DR8lrk5BlNVM0cRoos3I4GbRSh0yzSTmTqjjjvxZS8y55AFT1cDnSr9KSLJ5fn6hQ9C3p5o2JXji9FPUjDJC-5smptXv-",
+       "title": "Lenovo LOQ 15AHP9 15.6\" FHD IPS 144Hz - 16GB - 512GB SSD - AMD Ryzen 7 7445HS - RTX 3050 6GB | 83DX00F1PB | Ayoub Computers | Lebanon",
+       "url": "https://ayoubcomputers.com/lenovo-loq-15ahp9-15-6-fhd-ips-144hz-16gb-512gb-ssd-amd-ryzen-7-83dx00f1pb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn7view1",
+       "snippet": "Total lines: 377",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xtRnMWtzbp0mvpUKAs1jjpve5hnGFfjhFLOyJV9ufz4OZM37YvUfl80vGiDXUkeLRh3grE7TNR8q2vhiEUkmp58k7uQqb3XINhLzl-jW-cmbokvqR3s_dq8VRJngizRV",
+       "title": "HP Victus 15-FA2082, Intel Core I5",
+       "url": "https://mediatechlb.com/product/hp-victus-15-fa2082-intel-core-i5-13420h-512gb-ssd-16gb-ddr5-15-6-inch-1920x1080-nvidia-geforce-rtx-4050-6gb-w11h-silver-1-year-warranty-laptops-in-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7view2",
+       "snippet": "Total lines: 212",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2CYnhY-stR5KiO4O3gus6mKvLdWdiRK5tB6fV5qg-0HzdyxFkdB3vJP3W1F5c-ap9DA9mVoRA7_GyZokVyDeaZGab3Isa1R8AXuE-PtqFHlSWdyr9qE5eVu7FULuUoyby6jKxvBMQqnjAgDraYkNfdytOAiKk2XJOdp2hA5ZBGdtIduclEeagfy1h_TV5UesKWqA--ni2zj_qvGDZKkHfg",
+       "title": "Acer Nitro V15 RTX 5050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/36a970c5-6165-488f-90ea-208ee18f447e"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7view3",
+       "snippet": "Total lines: 193",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nNs98AZhJHmirwnKuELIBwjw_8HVaVMj4sEjbh3FLJmTasUtVOobBj3y39zmZ0kcqmSi_BVoBEYqgE7Zjozbvw",
+       "title": "Acer Nitro V15 RTX 5050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b74abfc4-bdfd-459c-960f-650de8c5ae6d"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7view4",
+       "snippet": "Total lines: 70",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vtKpYvys1QYAPiNXgEpIZWPiuKTOwC2humhmiQl__WE6vMNeAO20xigNnRtCV-vCvn3QgpqoX8nbB8trQkVBQsEz1daJao-8f-LB8EhuzuOFUVpZvBGtpySVWE9difYflYpmB8gGqrGMpvLZHVa41jlN8XnZLkc8QCkohvkEITmeO4l1kaRu1WDKmdIAB_RAWsrYBHQAaFHtbrcc6KzZX5keVxOkbS5P66QorD-72O4IuEG4UtEfXQnCVUxO7N28",
+       "title": "Acer Nitro V15 RTX 5050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0c2bb538-755c-4fdd-ae22-a16fb0089109"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7view5",
+       "snippet": "Total lines: 247",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DD3RrePOWDJ7x6OZzmV-f-dE31khVutkhEdB3dW9gbS7bLTB_EXm-gl1RQvdxkuipT2Xs5nEravYvaonT-j5Em1FuvHv-0N-GwU8H6aHjZ8LfOzwKB1tAxs6Ufd4j4zh",
+       "title": "Lenovo LOQ 15AHP10 RTX 5050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/9551ae43-80fe-4840-b96a-e42550225d92"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn7view6",
+       "snippet": "Total lines: 1156",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bpaeLrYfngnOH3BDCCKsK6GK3AnE8KC9z06HqKUkuenaIXo2I60raWifqwPTczvx_63xuQcPUYvXY1alvDDuf87e2IBMazT-qg8NR7PHxAO28MK40lq1nV2ifaXd2MmdfA5KEohYzNk29PbhLT7apDIUn9lnVVHSjwoTmC_70EE",
+       "title": "HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe – Price in | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:mojitech.net \"B2RWFKG-295US\" RTX 5050 16GB ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:mojitech.net \"B2RWFKG-295US\" RTX 5050 16GB",
+       "site:961souq.com \"ANV15-52-52JD\" \"4050\"",
+       "site:lumion.com \"System Requirements\" \"8GB\" minimum 6GB"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn8search0",
+       "snippet": "# Acer Nitro V15 ANV15-52-52JD - 15.6\" - Core 5 210H - 16GB Ram - 512GB SSD - RTX 4050 6GB ... * SKU: ACER",
+       "title": "Acer Nitro V15 ANV15-52-52JD | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/acer-nitro-v15-anv15-52-52jd"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn8search1",
+       "snippet": "Acer Nitro V15 ANV15-52-52JD - 15.6\" - Core 5 210H - 16GB Ram - 512GB SSD - RTX 4050 6GB$875.00$920.00",
+       "title": "Buy Gaming Products | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/gaming"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn8search2",
+       "snippet": "Acer Nitro V15 ANV15-52-52JD - 15.6\" - Core 5 210H - 16GB Ram - 512GB SSD - RTX 4050 6GB$875.00$920.00",
+       "title": "Buy Gaming Laptops | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/gaming-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn8search3",
+       "snippet": "Acer Nitro V15 ANV15-52-52JD - 15.6\" - Core 5 210H - 16GB Ram - 512GB SSD - RTX 4050 6GB$875.00$920.00",
+       "title": "Buy Acer Gaming Laptops | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/acer-gaming-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "lumion.com",
+       "ref_id": "turn8search4",
+       "snippet": "Example: RTX 2060 (6GB) ... *Rendering in 4K rasterization required a graphics card with at least 8GB of memory ... If you have a low",
+       "title": "Lumion 3D Rendering Software: System Requirements for Optimal Performance",
+       "url": "https://lumion.com/product/system-requirements"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.lumion.com",
+       "ref_id": "turn8search5",
+       "snippet": "* Lumion website: Lumion System Requirements ... #### Minimum Requirements: 6GB+ ... * RTX 2060/2070/2080 Max-Q (6-8GB)",
+       "title": "Which laptop PCs do you recommend for Lumion 2023 and earlier versions?",
+       "url": "https://support.lumion.com/knowledge-base/api/v2/help_center/en-us/articles/360003476813.json"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.lumion.com",
+       "ref_id": "turn8search6",
+       "snippet": "#### Minimum Requirements: 6GB+ ... Note: Check if the system memory configuration is 64GB RAM or higher to meet the Requirements of High-End Projects. ...",
+       "title": "Which laptop PCs do you recommend for Lumion 2024 and newer?",
+       "url": "https://support.lumion.com/knowledge-base/api/v2/help_center/en-us/articles/12614098782876.json"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.lumion.com",
+       "ref_id": "turn8search7",
+       "snippet": "#### Minimum Requirements: 6GB to 8GB VRAM ... Note: Check if the system memory configuration is 64GB RAM or higher to meet the Requirements of",
+       "title": "Which laptop PCs do you recommend for Lumion 2026?",
+       "url": "https://support.lumion.com/knowledge-base/api/v2/help-center/en-us/articles/which-laptop-pcs-do-you-recommend-for-lumion-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.lumion.com",
+       "ref_id": "turn8search8",
+       "snippet": "In certain cases, when the available video memory (VRAM) on the graphics card is less than 6GB it may result in rendering artifacts or crashes.",
+       "title": "What does the message 'Low VRAM detected' mean?",
+       "url": "https://support.lumion.com/knowledge-base/api/v2/help_center/en-us/articles/8111188742684.json"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.lumion.com",
+       "ref_id": "turn8search9",
+       "snippet": "* Lumion website: Lumion System Requirements ... * 8 GB+ graphics card memory. ... * Rendering movies in 4K resolution (3840x2160 pixels) requires a minimum",
+       "title": "Which graphics card do you need for Lumion 12?",
+       "url": "https://support.lumion.com/knowledge-base/api/v2/help_center/en-us/articles/360003476753.json"
+      },
+      {
+       "type": "text_result",
+       "domain": "support-staging.lumion.com",
+       "ref_id": "turn8search10",
+       "snippet": "15.6\", 16GB RAM, AMD Ryzen 7, AMD RX 6700M 8GB, 1TB SSD",
+       "title": "Which laptop PCs do you recommend for Lumion 2023 and earlier versions?",
+       "url": "https://support-staging.lumion.com/knowledge-base/api/v2/help_center/en-us/articles/360003476813.json"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 6414",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RjiZdKtY3QE4kYRQigEvXRo2RK8QRIHhUXH5F3eXS0KTvVhAVjPGGya14MLVNADshXy3BZnpHNcMOVRloMk5IOX8j1F-NAZcDvxFLgLR0aTgfIytyuigJR349g38m4VNSj0NSZP64zSRuL8VGr8_-pgqySL7Ymx-5mozzLwqupmcwoyn4ZG9nyyr0dMvWKNr",
+       "title": "Lenovo LOQ 15AHP9 15.6\" FHD IPS 144Hz - 16GB - 512GB SSD - AMD Ryzen 7 7445HS - RTX 3050 6GB | 83DX00F1PB | Ayoub Computers | Lebanon",
+       "url": "https://ayoubcomputers.com/lenovo-loq-15ahp9-15-6-fhd-ips-144hz-16gb-512gb-ssd-amd-ryzen-7-83dx00f1pb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn8view1",
+       "snippet": "Total lines: 1156",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KlVwV7aZ2cJTmCfjHDWYq0wY5FCRWJgVGAi67v5S0cvGcb2JRaujyqKPOBTKbL8dl477Ui8QL1ujnfThqSx_zF5apYY95tOUeBY7yNFYfosAPN7rtTKaj_74N4ZYVMy6GkuK6hKUwHirjeTclpWzUjv6QodIZId0-bgRxEOhzE8",
+       "title": "HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe – Price in | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn8view2",
+       "snippet": "Total lines: 377",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QpkJmQhBkwsuE0diEjydNOeIGXDnOL6Fn0CaV1GlkpRfF_K8I0h78pO5b60z4Uan59bUHeKqci3RFZ7nw1qitpNU38IFv0rmL_BUi074VoIOR7NEadthiJD2IaOntuAd",
+       "title": "HP Victus 15-FA2082, Intel Core I5",
+       "url": "https://mediatechlb.com/product/hp-victus-15-fa2082-intel-core-i5-13420h-512gb-ssd-16gb-ddr5-15-6-inch-1920x1080-nvidia-geforce-rtx-4050-6gb-w11h-silver-1-year-warranty-laptops-in-lebanon/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lebtechlb.com/laptops/rtx-5050 RTX 5050 Lebanon $975 December Lenovo MSI ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lebtechlb.com/laptops/rtx-5050 RTX 5050 Lebanon $975 December Lenovo MSI",
+       "site:lebtechlb.com \"RTX 4060\" \"16GB RAM\" \"$950\" Lebanon laptop new",
+       "\"83LK003TPS\" Lebanon Lenovo LOQ $950 4050",
+       "\"83DX00F1PB\" \"815\" Lebanon new 3050 Ayoub"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search0",
+       "snippet": "Image: Lenovo LOQ 15IAX9E 83LK003TPS | Core i7-12650HX – RTX 4050 – 16GB – 512GB NVMe – 15.6″ FHD (1920×1080) IPS 144Hz | 1 Year",
+       "title": "Lenovo LOQ 15IAX9E RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a7e1d9d3-43ea-4066-9b51-7f9ff3e29d0b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search1",
+       "snippet": "Lenovo LOQ 15IAX9E 83LK003TPS Laptop Luna Grey - Intel Core i7-12650HX 16GB DDR5 512GB NVMe SSD 15.6\" FHD 144Hz Nvidia RTX 4050 6GB EN Keyboard",
+       "title": "Lenovo LOQ 16GB/512GB Price in Lebanon - 5 Shops | LebTech",
+       "url": "https://lebtechlb.com/product/914c1cf1-4eef-4e8c-93be-70fe7fa30f6a"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search2",
+       "snippet": "# Best Gaming Laptops in Lebanon (December 2026): Prices by GPU ... Entry pick HP Victus 15 Core i5 · 16GB/512GB · RTX 4050$850 at",
+       "title": "Best Gaming Laptops in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/best-gaming-laptop-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn9search3",
+       "snippet": "# Lenovo LOQ 15IAX9E 83LK003TPS - 15.6\" - Core I7-12650HX - 16GB Ram - 512GB SSD - RTX 4050 6GB",
+       "title": "Lenovo LOQ 15IAX9E 83LK003TPS - 15.6\" | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/lenovo-loq-15iax9e-83lk003tps"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn9search4",
+       "snippet": "Lenovo LOQ 15IAX9E 15.6\" IPS 144Hz Gaming Laptop - Intel Core i7-12650HX - 16GB RAM - 512GB SSD - RTX 4050 6GB | 83LK003TPS -",
+       "title": "سعر Lenovo LOQ 83LK003TPS – i7 16GB 512GB SSD RTX 4050 15.6″ (TAX included) في لبنان: $721.50، قارن 5 متاجر | SoukCompare",
+       "url": "https://soukcompare.com/ar/p/157111-lenovo-loq-83lk003tps-i7-16gb-512gb-ssd-rtx-4050-15-6-tax-included"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn9search5",
+       "snippet": "Image: Lenovo LOQ 83LK003TPS – i7 16GB 512GB SSD RTX 4050 15.6″ (TAX included) ... Lenovo LOQ 15IAX9E 83LK003TPS Laptop Luna Grey – Intel Core",
+       "title": "Lenovo LOQ 83LK003TPS — $1,005 | IT Promax Store",
+       "url": "https://itpromax.store/product/lenovo-loq-83lk003tps-i7-16gb-512gb-ssd-rtx-4050-156-tax-included"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn9search6",
+       "snippet": "Lenovo LOQ 15IAX9E 83LK003TPS - 15.6\" - Core I7-12650HX - 16GB Ram - 512GB SSD - RTX 4050 6GB$970.00$980.00",
+       "title": "Buy Lenovo Gaming Laptops | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/lenovo-gaming-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn9search7",
+       "snippet": "Gaming New ... Processor : AMD Ryzen 7 7435HS RAM : 16GB DDR5 Storage : 512GB SSD Display : 15.6″ FHD (1920×1080), 144Hz Graphics :",
+       "title": "Lenovo LOQ 15ARP9 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/8ec49e42-d3c9-4e52-8a51-f355f8dac1d6"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search8",
+       "snippet": "Image: Lenovo LOQ 15 i7-13650HX 24GB 1TB 15.6″ RTX 5050 8GB ... LENOVO LOQ 15 RYZEN 7 7445HS 16GB RAM 512GB SSD 15.6″ FHD 144HZ",
+       "title": "Lenovo LOQ 15 RTX 5050, i7, 24GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/803b8916-53ff-40db-b76a-9248debb6bd7"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search9",
+       "snippet": "VAT Lenovo Thinkpad E14 Core Ultra 7 16GB RAM 512GB SSD$1,195 compare 16 Cheapest of 16 · up to $1,456】Compare 961Souq cheapest of 15 shops+14",
+       "title": "Lenovo Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops?brand=Lenovo"
+      },
+      {
+       "type": "text_result",
+       "domain": "samikotob.com",
+       "ref_id": "turn9search10",
+       "snippet": "[Input] Lenovo LOQ 15IAX9E 15.6\" Laptop - Intel Core i7-12650HX - RAM 16GB - SSD 512GB - Nvidia RTX 4050 6GB, 83LK003TPS quantity [Input: ]",
+       "title": "Lenovo LOQ 15IAX9E 15.6\" Laptop - Intel Core I7-12650HX - RAM 16GB - SSD 512GB - Nvidia RTX 4050 6GB, 83LK003TPS - Kotob City",
+       "url": "https://samikotob.com/lenovo-loq-15iax9e-15-6-laptop-intel-core-i7-12650hx-ram-16gb-ssd-512gb-nvidia-rtx-4050-6gb-83lk003tps/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gomicrocity.com",
+       "ref_id": "turn9search11",
+       "snippet": "* 83LK003TPS ... LENOVO LOQ 15ARP9 Processor AMD Ryzen5 7235HS, Ram 16GB DDR5, HDD 512GB SSD, KB EN, Screen 15.6\" FHD 144HZ, VGA RTX 4050",
+       "title": "Laptops In Lebanon | Apple | lenovo|msi| asus| dell | HP laptop",
+       "url": "https://www.gomicrocity.com/pricelist-category/laptop"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.regard.ru",
+       "ref_id": "turn9search12",
+       "snippet": "LOQ 15IAX9E 83LK003TPS ... NVIDIA GeForce RTX™ 4050 6GB GDDR6, Boost Clock 2145MHz, ... Lenovo storage offerings.",
+       "title": "Document",
+       "url": "https://www.regard.ru/api/site/files/goodspdf/download/25230#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search13",
+       "snippet": "PriceTeq compares laptop, phone and tablet prices across Saudi shops, refreshed daily. ... **$0 • free during launch**",
+       "title": "PriceTeq Plans for Shops - Saudi Arabia",
+       "url": "https://lebtechlb.com/priceteq-plans-sa.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search14",
+       "snippet": "**$0** ... Founding shops pay SAR 99 per month, no minimum - even for one month (list price SAR 249, +15% VAT). ... hello@lebtechlb.com",
+       "title": "PriceTeq Plans for Shops - Saudi Arabia",
+       "url": "https://lebtechlb.com/priceteq-plans-sa.pdf#page=3"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"295US\" \"Cyborg\" \"Mojitech\" 5050 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"295US\" \"Cyborg\" \"Mojitech\" 5050",
+       "site:mojitech.net \"RTX 5050\" \"13420H\" 16gb 512 cyborg",
+       "\"5050\" \"laptop\" \"Mojitech\" \"$999\" RTX Lebanon Cyborg"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search0",
+       "snippet": "Image: MSI Cyborg 15 B2RWFKG-295US | Core i5-13420H – RTX 5050 – 16GB – 512GB NVMe – 15.6″ (1920×1080) | 1 Year Warranty ... As",
+       "title": "MSI Cyborg B2RWFKG RTX 5050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0ded18f9-4e4d-488f-9adf-c04faf7f9ef4"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search1",
+       "snippet": "Entry pick HP Victus 15 Core i5 · 16GB/512GB · RTX 4050$850 at Gamma LB 5 shops stock it · 90-day low $810 Why: The",
+       "title": "Best Gaming Laptops in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/best-gaming-laptop-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search2",
+       "snippet": "Lenovo LOQ 15ARP9 83JC00LYUS | Ryzen 5 7235HS – RTX 4050 – 16GB – 512GB SSD – 15.6″ FHD 144HZ | 1 Year Warranty↑ 16GB",
+       "title": "Lenovo LOQ 15ARP9 RTX 3050, 12GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/f9c71df4-347f-41bd-a803-c9ebc074fcf6"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search3",
+       "snippet": "Lenovo LOQ 15ARP9 83JC00LYUS | Ryzen 5 7235HS – RTX 4050 – 16GB – 512GB SSD – 15.6″ FHD 144HZ | 1 Year Warranty RTX",
+       "title": "Lenovo LOQ 15ARP9 RTX 4060, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a2e8ae4b-7936-43c8-8765-f867628918aa"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search4",
+       "snippet": "MSI CYBORG 15 CORE I5 8GB 512GB 15.6″ A12VE-046US | Tax Included↓ 8GB RAM↓ 512GB↑ 12th Gen RTX 4050 Core i5 | Mojitech | $841",
+       "title": "MSI Cyborg 15 RTX 5060, 16GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/368b4f47-6a8c-4cc6-91ca-77c709d86307"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn10search5",
+       "snippet": "Lebanon StoresCheapest$990 Mojitech this page+$9$999 ... ACER NITRO V 15 Gaming Laptop – Core 7 240H, RTX 4050 6GB, 16GB DDR5, 512GB NVMe SSD, 15.6\"",
+       "title": "Acer Nitro Anv15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/b9c62394-763e-4574-a5f2-e4af95d568b7"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search6",
+       "snippet": "## The lowest price in Lebanon is $949, at Mojitech ... Lenovo Loq 15ARP9 83JG000JUS Ryzen 7 with RTX 5050 15.6-inch Gaming Laptop RTX 5050",
+       "title": "Lenovo LOQ 15ARP9 RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/56074acd-fc95-4ddd-9736-3437c471c486"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search7",
+       "snippet": "Lenovo LOQ 15ARP9 83JC00LYUS | Ryzen 5 7235HS – RTX 4050 – 16GB – 512GB SSD – 15.6″ FHD 144HZ | 1 Year Warranty↑ 16GB",
+       "title": "Lenovo LOQ 15ARP9 RTX 3050, 12GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/8a4bad61-52a1-4fd9-bc51-3a27945f3b24"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search8",
+       "snippet": "Image: Brand New Acer Nitro V 15 ANV15-52-778V Gaming Laptop | Intel Core i7-13620H | 16GB DDR4 | 512GB NVMe SSD | NVIDIA GeForce RTX",
+       "title": "Acer Nitro Anv15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2cc2c5ad-e449-4c5f-afde-721949c3ec1c"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search9",
+       "snippet": "Acer Nitro 15.6\" Gaming Laptop - Intel Core i5-13420H - RAM 16GB - NVMe 512GB - Nvidia GeForce RTX 5050 - Windows 11 Core i5",
+       "title": "Acer Nitro 15 RTX 5050, i9, 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a9755655-8602-4b71-a853-f3e09670a72d"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search10",
+       "snippet": "## The lowest price in Lebanon is $949, at Mojitech ... Lenovo Loq 15ARP9 83JG000JUS Ryzen 7 with RTX 5050 15.6-inch Gaming Laptop RTX 5050",
+       "title": "Lenovo LOQ 15ARP9 RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ba5ed122-214b-4f23-a062-53693e5bdfbc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search11",
+       "snippet": "Image: Lenovo Loq 15ARP9 83JG000JUS Ryzen 7 with RTX 5050 15.6-inch Gaming Laptop ... * Image ITWorks Lebanon viewing Out of stock · checked 5",
+       "title": "Lenovo LOQ 15ARP9 RTX 5050, Ryzen 7 in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b7847d01-7b97-45cc-a049-59233c52f171"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn10view0",
+       "snippet": "Total lines: 6414",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/M39BjDjfXdAktEqhJSdxe6CiTaXgk85nXfJd7NoVzV1IyEKWslWNTEdYF9PVb994T0gbo9-uNZxlNEpmXqqeEqlxR3yUzOCA_heCe31pfrpbbeAklIjk6lVJMyX5hruKQ1ik7e1B-gRwxf7xx74kpNz-14ROyNT3JdJCecFLw-wbb4SixMenSXyAwYVT0q3x",
+       "title": "Lenovo LOQ 15AHP9 15.6\" FHD IPS 144Hz - 16GB - 512GB SSD - AMD Ryzen 7 7445HS - RTX 3050 6GB | 83DX00F1PB | Ayoub Computers | Lebanon",
+       "url": "https://ayoubcomputers.com/lenovo-loq-15ahp9-15-6-fhd-ips-144hz-16gb-512gb-ssd-amd-ryzen-7-83dx00f1pb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10view1",
+       "snippet": "Total lines: 211",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kgs45VDNrTLFch4ImVi-G8LSua4iSFscfd31Uw3ay_zq_qHzzUoWJxwGfP2h9Fx-UnhjOmt8fq2-MZpb8ldNnzof0MkzAvxj5_JFWRHfmzLEE5pMv97vyvjPPWB18K0X92q_FLcsOaZ0oVydKWqKVbZWoWDniWb_jTvpkRuDgeJw6TuLAmWmwQa8OBLlDHqgzsljhX88dKKXGoGkm0MBfPtqZCTAIalO311sYWV4VtyjEWxAsGXpM5HVHVNiGVA3",
+       "title": "MSI Cyborg B2RWFKG RTX 5050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0ded18f9-4e4d-488f-9adf-c04faf7f9ef4"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10view2",
+       "snippet": "Total lines: 247",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zbuPlk4dlh3FRAlqa9ejMv1Zn6v3CgSmiqqiBIqNEMetyEU2MMAM34k4ff8dr3O5LPbgKNN8TA0gg_HlEqRN_Drvfdt5Toj7_kvZHH7tOwoAqhzte1yscOyaDfPAmz93",
+       "title": "Lenovo LOQ 15AHP10 RTX 5050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/9551ae43-80fe-4840-b96a-e42550225d92"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn10view3",
+       "snippet": "Total lines: 1156",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vrfdwjC4NcdSrQUg0gl7il0V3J9RpBM3ufY2YlzBH1YP2rC9ibYC7qwPdFsOde9uC597Lsh4J7tP_Yr7gs1zdKNROnmwRVq-C4EXGo2Cjyra5DFHwLgU5hyYkaMWAhFsuEw3xP2lwfQ44dxUuaZwoflxE8cComBoEXHdPV3yHe8",
+       "title": "HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe – Price in | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn10view4",
+       "snippet": "Total lines: 1156",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nChhXDoPf7zYZtmGQnrLlwyzB7addB8wLvhzcQuBUva-LZDXG8F8hAlFqTBuL9Yiby4pVQNoZRYNJDWDI4yFxSrNOiUMK2u4DHsP8fOb-JjgbM0EZatGdEhJ3ADdmYOHO2op63VrFBbhLhUOgQPh4N4DfPiP2J0zy7pFHk96a3A",
+       "title": "HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe – Price in | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11view0",
+       "snippet": "Total lines: 247",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Q_1K2kKNdOPYyk2616ftx_k0YSLnUU7xJxavtfIAJTEE_sfPiriENj-_orLflHznWbTtS7YOs4LwKrZECOTGEIBtHMIxXNakRkNEE1nPIgg2cNrje4igD-4HLD2eF2L2",
+       "title": "Lenovo LOQ 15AHP10 RTX 5050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/9551ae43-80fe-4840-b96a-e42550225d92"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn11view1",
+       "snippet": "Total lines: 6414",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/h3k1iFqx30sAbLtXKW143uYi23QlKCHvHQEfBH72rgIII6G5zkNEbavulHV7den3YXNIl4wI7PoaivnlqPG8LnpkdpNAqDfAwuyEgzREM8gFHI16wQXA4VapfskP2Z2fPCIdCq7dpJGxZKW748kvhc5PV1VmTQNfHlSZE-V2LZhLK0EgYb5Rgbg3zrbXKnJL",
+       "title": "Lenovo LOQ 15AHP9 15.6\" FHD IPS 144Hz - 16GB - 512GB SSD - AMD Ryzen 7 7445HS - RTX 3050 6GB | 83DX00F1PB | Ayoub Computers | Lebanon",
+       "url": "https://ayoubcomputers.com/lenovo-loq-15ahp9-15-6-fhd-ips-144hz-16gb-512gb-ssd-amd-ryzen-7-83dx00f1pb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11view2",
+       "snippet": "Total lines: 186",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mQ4nWIw1uVGNkGTtzPlXX2857qa7RD-QMYgGVCiGMEEjbOqEVV5tMqWkzHgxvcD65enUeieT1ItWZnZ5KKk__z72lfHkwaNjU5vQO2QsJlITt17PcagYWwxj8ePuaAhVQFtGnhl_jKg1_f_Q-7Nu5i2oQgUKuiD5Pm7yvO0XExQ",
+       "title": "Lenovo LOQ 15ARP9 RTX 4060, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a2e8ae4b-7936-43c8-8765-f867628918aa"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.sketchup.com",
+       "ref_id": "turn11view3",
+       "snippet": "Total lines: 3073",
+       "title": "SketchUp Hardware and Software Requirements",
+       "url": "https://help.sketchup.com/en/sketchup/system-requirements"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn11view4",
+       "snippet": "Total lines: 1",
+       "title": "mojitech.net",
+       "url": "https://mojitech.net/shop/laptops/msi-cyborg-15-b2rwfkg-295us-i5-rtx-5050-laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "gammalb.com",
+       "ref_id": "turn11view5",
+       "snippet": "Total lines: 273",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2wUF0cBCmKhviE_Xi4u2xBeyOfYgAoBsopinhJdui9YCVjmJ7op7FpyBtZv13FhGH0gFTODdmnl_ajdCMG0dipDBaabrocd8FbPbh1PB2E8",
+       "title": "HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe , Gamma Computers",
+       "url": "https://gammalb.com/product/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:m2.com.lb \"83JG000JUS\" RTX 5050 laptop M2 Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:m2.com.lb \"83JG000JUS\" RTX 5050 laptop M2 Lebanon",
+       "site:m2.com.lb \"ANV15-52-57BB\" 950 nivida Acer Nitro Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn12view0",
+       "snippet": "Total lines: 70",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xRWKEX5FPjGyEe2RhZJGe7N5wu2kEd7dHuBuYgUpiZCKNVOkInfkmsYBUQC0TxlHsWFSV0jComG80nViFS3j1dkjUwuKISycI1jK5yHjGoR8AAy72NDvDSehLGGqitGc",
+       "title": "Acer Nitro V15 RTX 5050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a268b79e-048f-4e8b-8950-91d58f6f0fab"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn12view1",
+       "snippet": "Total lines: 0",
+       "title": "mojitech.net",
+       "url": "https://mojitech.net/shop/laptops/msi-cyborg-15-b2rwfkg-295us-i5-rtx-5050-laptop/"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn12view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "gammalb.com",
+       "ref_id": "turn12view3",
+       "snippet": "Total lines: 1",
+       "title": "One moment, please...",
+       "url": "https://gammalb.com/product/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn12view4",
+       "snippet": "Total lines: 377",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jc-I8NdoyB3lIa0Gec8J_eTv8zx9RK059KfRwzfTY0HT583967yKjrvqAB2kSfAE-IMqCbXhzfWi6FTJlLuZIGObAjqof3FI3oso6M8g7cKrrEBCTvxuUnKF2F1Gn1uF",
+       "title": "HP Victus 15-FA2082, Intel Core I5",
+       "url": "https://mediatechlb.com/product/hp-victus-15-fa2082-intel-core-i5-13420h-512gb-ssd-16gb-ddr5-15-6-inch-1920x1080-nvidia-geforce-rtx-4050-6gb-w11h-silver-1-year-warranty-laptops-in-lebanon/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:hp.com \"15-fa2082wm\" specifications RTX 4050 16 GB RAM HP ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:hp.com \"15-fa2082wm\" specifications RTX 4050 16 GB RAM HP",
+       "site:msi.com \"295US\" Cyborg 15 RTX 5050 16GB MSI",
+       "Lebanon gaming laptop under 1000 16gb \"RTX 5050\" \"in stock\" site:multitech-lb.com OR site:gammalb.com OR site:safacomputers.com OR site:mawjoudonline.com",
+       "Lebanon Acer Nitro 5 i5-12450H 16GB 512 RTX 3050 $795 MediaTech in stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn13search0",
+       "snippet": "Image: Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) ... 16 GB DDR4-3200 MT/s (1 x 16 GB) Transfer rates up to 5200 MT/s. 1 x 16 GB",
+       "title": "Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) - Specifications & Accessories | HP® Support",
+       "url": "https://support.hp.com/in-en/product/product-specs/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2102671382?sku=B5EQ3UA"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn13search1",
+       "snippet": "VAT Acer Aspire Go15- Ryzen 7-7730U- 16GB- 512GB NVME-Radeon 2G Ryzen 716GB RAM512GB SSD$790$875−10%Abed Tahan Compare Acer ACER NITRO 5 INTEL CORE i5-12450H 16GB 512GB",
+       "title": "Acer Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops?brand=Acer"
+      },
+      {
+       "type": "text_result",
+       "domain": "h30434.www3.hp.com",
+       "ref_id": "turn13search2",
+       "snippet": "HP Victus 15-fb3093dx and HP victus 15 FA2082 weather their rtx 4050 GPU have 75w or 50w tgp.thank you ... HP Victus 15-fa2082 (fa2082wm):",
+       "title": "Confirmation of specs - HP Support Community - 9672375",
+       "url": "https://h30434.www3.hp.com/t5/Gaming-Notebooks/Confirmation-of-specs/td-p/9672375"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn13search3",
+       "snippet": "ACER NITRO 5 INTEL CORE i5-12450H 16GB 512GB NVME 15.6 full HD IPS 144Hz RTX 3050 4GB WIN11H↓ 12th Gen RTX 3050 Core i5 |",
+       "title": "Acer Nitro 5 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/de2eb5a0-f7b0-497d-96f5-52b4bb8f8ea0"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn13search4",
+       "snippet": "### ACER NITRO 5 INTEL CORE i5-12450H 16GB 512GB NVME 15.6 full HD IPS 144Hz RTX 3050 4GB WIN11H sold ... ### ACER NITRO V16",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/laptops/gaming-laptops/page/22/?perpage=24&shop_view=list_view&stock_status=instock"
+      },
+      {
+       "type": "text_result",
+       "domain": "drpcsales.com",
+       "ref_id": "turn13search5",
+       "snippet": "# Computers, Laptops & Monitors in Lebanon ... ### Acer Nitro 5 AN515-57-51KV i5-11400 GTX 1650 ... INTEL CORE i5-12450H 3.0Ghz 6 CORES, ... VGA",
+       "title": "Shop Computers, Laptops & Monitors in Lebanon | DR. PC",
+       "url": "https://drpcsales.com/shop/page/7/?add-to-cart=6811&per_row=2&shop_view=list&stock_status=instock"
+      },
+      {
+       "type": "text_result",
+       "domain": "h30434.www3.hp.com",
+       "ref_id": "turn13search6",
+       "snippet": "Laptop: HP Victus 15-fa2082wm ... GPU: NVIDIA RTX 4050 Laptop GPU ... Also, first step for your should be ensuring temps are stable and upgrade",
+       "title": "Hp victus 15 performance problem - HP Support Community - 9618013",
+       "url": "https://h30434.www3.hp.com/t5/Gaming-Notebooks/Hp-victus-15-performance-problem/m-p/9618013/highlight/true"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn13search12",
+       "snippet": "MSI ... **CYBORG 15 B2RWFKG-295US** ... <tr><td>GPU</td><td>NVIDIA® GeForce RTX™ 5060 Laptop GPU</td></tr> ... <tr><td>Memory</td><td>16GB (8GB*2)<br>DDR5 5600MHz</td></tr>",
+       "title": "Cyborg 15 B2RW",
+       "url": "https://storage-asset.msi.com/excelSku/us/nb/Cyborg%2015%20B2RWFKG-295US.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn13search7",
+       "snippet": "* Welcome to MediaTechLb Your Store for Laptops in Lebanon! ... ### ACER NITRO 5 INTEL CORE i5-12450H 16GB 512GB NVME 15.6 full HD IPS",
+       "title": "Shop laptops and accessories in Lebanon - Page 44 of 154 - Mediatech Lb",
+       "url": "https://mediatechlb.com/biggest-selection-of-laptops-and-accessories-in-lebanon/page/44/?perpage=36&stock_status=instock"
+      },
+      {
+       "type": "text_result",
+       "domain": "drpcsales.com",
+       "ref_id": "turn13search8",
+       "snippet": "INTEL CORE i5-12450H 3.0Ghz 6 CORES, ... VGA NVIDEA RTX 3050 4GB DDR6, ... RAM 16GB DDR5, HDD 512GB NVME, ... ### Acer Nitro Lite",
+       "title": "Shop Computers, Laptops & Monitors in Lebanon | DR. PC",
+       "url": "https://drpcsales.com/shop/page/8/?per_page=24&per_row=4&shop_view=grid"
+      },
+      {
+       "type": "text_result",
+       "domain": "duxcomputers.com",
+       "ref_id": "turn13search9",
+       "snippet": "# ACER NITRO 5 ... INTEL I5-12450H · 512GB NVME ... Nvidia GeForce RTX 3050 4GB ... Out of stock",
+       "title": "ACER NITRO 5 · INTEL I5-12450H in Lebanon | DUX COMPUTERS",
+       "url": "https://duxcomputers.com/products/acer-nitro-5~item-1-6-3"
+      },
+      {
+       "type": "text_result",
+       "domain": "us.msi.com",
+       "ref_id": "turn13search10",
+       "snippet": "Show the Differences | Cyborg 15 B2RWFKG-071US | Cyborg 15 B2RWEKG-292US | Cyborg 15 B2RWEKG-293US | Cyborg 15 B2RWFKG-259US | Cyborg 15 B2RWEKG-257US | Cyborg",
+       "url": "https://us.msi.com/Laptop/Cyborg-15-B2RWX/Specification"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn13search11",
+       "snippet": "* Welcome to MediaTechLb Your Store for Laptops in Lebanon! ... ### HP 17-Intel Core 5 120U 512GB SSD 8GB RAM Intel Graphics W11H Silver",
+       "title": "Best Laptop Store and Accessories in Lebanon cheapest prices",
+       "url": "https://mediatechlb.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn13search13",
+       "snippet": "MSI ... **CUBI NUC 1MG-295US** ... <tr><td>Memory (GB)</td><td>SO-DIMM DDR5 16GB (8GB*2)</td></tr> ... <tr><td>HDD/SSD</td><td>500GB in M.2 PCIe 2280 slot</td></tr>",
+       "title": "Cubi NUC 1MG",
+       "url": "https://storage-asset.msi.com/excelSku/us/mini-pcs/Cubi%20NUC%201MG-295US.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "gzhls.at",
+       "ref_id": "turn13search14",
+       "snippet": "| Series | Acer Nitro 5 | ... | Short description | 17.3\" Full HD IPS 144 Hz (none glare) / Intel® Core™ i5-12450H /",
+       "title": "Acer Datenblatt",
+       "url": "https://gzhls.at/blob/ldb/c/d/4/4/70b5e5239c1c86fd3b4f5f72999409e018ee.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "ch3j39t5.media.zestyio.com",
+       "ref_id": "turn13search15",
+       "snippet": "Acer Nitro 5 AN517-55-58G4, 17.3\" Full HD IPS 144Hz Display, 12th Gen Intel Core i5-12450H, NVIDIA GeForce RTX 3050 Laptop GPU, 8GB DDR4, 512GB PCIe",
+       "title": "144Hz i5-12450H",
+       "url": "https://ch3j39t5.media.zestyio.com/200039131_acer_specs.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "inpage.acerchile.cl",
+       "ref_id": "turn13search16",
+       "snippet": "| Procesador | Intel® Core™ i5 12450H | ... | Almacenamiento | 512 Gb | ... | Gráficos | NVIDIA® RTX 3050 | ... Notebook",
+       "title": "Formato Fichas CAT 2023.xlsx",
+       "url": "https://inpage.acerchile.cl/site/files/imagenes/media/2024/01/Nitro_5_AN515_58_57RL_1.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "ik.imagekit.io",
+       "ref_id": "turn13search17",
+       "snippet": "Acer Nitro 5 AN517-55-58G4, 17.3\" Full HD IPS 144Hz Display, 12th Gen Intel Core i5-12450H, NVIDIA GeForce RTX 3050 Laptop GPU, 8GB DDR4, 512GB PCIe",
+       "title": "Acer® recommends Windows",
+       "url": "https://ik.imagekit.io/rac/medias/200039131-specs.pdf?context=bWFzdGVyfE1hbnVhbHN8NTA2MTg1fGFwcGxpY2F0aW9uL3BkZnxzeXMtbWFzdGVyL01hbnVhbHMvaGQ5L2hhOS8xMjIzMzcxMDUwMTkxOC8yMDAwMzkxMzFfc3BlY3MucGRmfDBlNGJjMzFkMWUyZjYwZGIxNTJjODQxMGQ2ZTI4ZDZkY2MyMmZlODc1ZTgxNDdkOTY5NGE4MGMzNDQ0ZDA2ODg#page=2"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Acer Predator Triton 300 PT315-53-70L0 TechZone $879 Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Acer Predator Triton 300 PT315-53-70L0 TechZone $879 Lebanon",
+       "Acer Nitro Lite NL16-71G-77VC DR PC Lebanon price 4050",
+       "site:autodesk.com \"System requirements for AutoCAD 2027\" 32 GB 8 GB Windows",
+       "Acer Nitro RTX 5050 \"ANV15-52-57BB\" m2.com.lb multitech Lebanon price buy in stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn14search0",
+       "snippet": "# System requirements for AutoCAD 2027 including Specialized Toolsets ... System requirements for AutoCAD 2027 including Specialized Toolsets (Windows) ... Disk Space | 8 GB",
+       "title": "System requirements for AutoCAD 2027 including Specialized Toolsets",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-AutoCAD-2027-including-Specialized-Toolsets.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn14search1",
+       "snippet": "## System requirements for AutoCAD 2027 including Specialized Toolsets ## System requirements for AutoCAD 2027 including Specialized Toolsets (Windows) Operating System | 64-bit Microsoft® Windows®",
+       "title": "AutoCAD Features | What’s New In AutoCAD 2027",
+       "url": "https://www.autodesk.com/products/autocad/product-details?msockid=1c60b93b313a67651784afc1302366a4"
+      },
+      {
+       "type": "text_result",
+       "domain": "multitech-lb.com",
+       "ref_id": "turn14search2",
+       "snippet": "Image: ACER NITRO ANV15-52-57BB Intel Core I5-13420H RTX 5050 8GB",
+       "title": "ACER NITRO ANV15-52-57BB Intel Core I5-13420H RTX 5050 8GB - Multitech Computers Lebanon",
+       "url": "https://multitech-lb.com/product/acer-nitro-anv15-52-57bb-intel-core-i5-13420h-rtx-5050-8gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn14search3",
+       "snippet": "VAT Acer Nitro 5 - Core i7-13620H, 512GB SSD, 16GB RAM, RTX 2050, Win11 Core i7RTX 205016GB RAM$850Options Megastore Compare Acer Acer Predator Triton 300",
+       "title": "Acer Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops?brand=Acer"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn14search4",
+       "snippet": "# Acer Nitro Lite NL16-71G-77VC i7-13620H Rtx 4050 - **Brand:** n/a - **SKU:** KS-024094 - **GTIN:** n/a - **Category:** Computers & Office Tech > Laptops",
+       "title": "Acer Nitro Lite NL16-71G-77VC i7-13620H Rtx 4050 – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/acer-nitro-lite-nl16-71g-77vc-i7-13620h-rtx-4050"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn14search5",
+       "snippet": "Image: Acer Nitro V - Core i5-13420H - 16GB RAM GeForce RTX 5050 8GB -ANV15-52-57BB ... * Image ITWorks Lebanon viewing Out of stock ·",
+       "title": "Acer Nitro 15 RTX 5050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4c3280de-3b30-4ebe-b93b-c2848b21e796"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn14search6",
+       "snippet": "* TechZone TechZone 2 ... ### Acer Predator Triton 300 PT315-53-70L0 Gaming Laptop – i7-11800H, RTX3070 8GB",
+       "title": "Outlet - Tech Zone",
+       "url": "https://techzone.com.lb/product-category/outlet/?per_page=24&per_row=3&shop_view=grid"
+      },
+      {
+       "type": "text_result",
+       "domain": "drpcsales.com",
+       "ref_id": "turn14search7",
+       "snippet": "PC in Lebanon. ... ### Acer Nitro Lite NL16-71G-77VC i7-13620H | RTX 4050 6 GB ... ACER NITRO LITE NL16-71G-77VC i7-13620H RTX 4050",
+       "title": "Laptops in Lebanon | New, Gaming & Grade A+ | DR. PC",
+       "url": "https://drpcsales.com/product-category/laptops/page/4/"
+      },
+      {
+       "type": "text_result",
+       "domain": "bladetechlb.com",
+       "ref_id": "turn14search8",
+       "snippet": "### Acer Nitro V ANV15-52-57BB – Core i5-13420H – GeForce RTX 5050 8GB ... ### Acer Nitro V ANV15-52-57BB – Core i5-13420H – GeForce RTX",
+       "title": "BladeTech LB (BladeTechLB) – Your One-Stop Tech Shop in Lebanon",
+       "url": "https://bladetechlb.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "drpcsales.com",
+       "ref_id": "turn14search9",
+       "snippet": "Image: Acer Nitro Lite NL16-71G-77VC i7-13620H RTX 4050 - product image ... ### Acer Nitro Lite NL16-71G-77VC i7-13620H | RTX 4050 6 GB ... PC",
+       "title": "Shop Computers, Laptops & Monitors in Lebanon | DR. PC",
+       "url": "https://drpcsales.com/shop/page/7/?add-to-cart=6481&per_row=2&shop_view=list&stock_status=instock"
+      },
+      {
+       "type": "text_result",
+       "domain": "gammalb.com",
+       "ref_id": "turn14search10",
+       "snippet": "Image: Acer Nitro Lite NL16-71G-77VC i7-13620H Rtx 4050 ... ### Acer Nitro Lite NL16-71G-77VC i7-13620H Rtx 4050",
+       "title": "Computer Store in Lebanon | Laptops, Gaming PC & Accessories",
+       "url": "https://gammalb.com/?post_type=product"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn14search11",
+       "snippet": "ACER NITRO ANV15-52-57BB Intel Core I5-13420H RTX 5050 8GB RTX 5050 Core i5 | Multitech LB | $880 | View → ... ACER NITRO ANV15-52-57BB",
+       "title": "Acer Nitro V15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d34c278a-bfc7-4fb1-b632-e8fcdea8da26"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.acerid.com",
+       "ref_id": "turn14search12",
+       "snippet": "# Acer NITRO Lite 16 (NL16-71G) ... | **NEW** Nitro Lite 16 (NL16-71G) | Intel® Core™ 7 processor 240H (24MB Cache, up to 5.20 GHz)",
+       "title": "# Acer NITRO Lite 16 (NL16-71G)",
+       "url": "https://www.acerid.com/content/uploads/2025/06/Acer%20Predator%20Catalogue%20Q3%202025.pdf#page=49"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.acerid.com",
+       "ref_id": "turn14search13",
+       "snippet": "Nitro Lite 16 (NL16-71G): silver/white notebook, angled front view, colorful orange, yellow and blue screen. ... | Specification | Nitro V 16 AMD (ANV16-41) |",
+       "title": "# GAMING NOTEBOOK SERIES / PRODUCTIVITY NOTEBOOK",
+       "url": "https://www.acerid.com/content/uploads/2025/04/Acer%20Predator%20Catalogue%20Q2%202025.pdf#page=65"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.acerid.com",
+       "ref_id": "turn14search14",
+       "snippet": "<th>NEW<br>Nitro 16S AI (AN16S-61)<br>Copilot+PC</th> ... <td>NVIDIA® GeForce® RTX 5050 8 GB of GDDR7 / RTX 4050 / RTX 3050 6 GB of GDDR6</td> ... <th>NEW<br>Nitro",
+       "title": "GAMING NOTEBOOK SERIES",
+       "url": "https://www.acerid.com/content/uploads/2026/04/Acer%20Predator%20Catalogue%20Q2%202026.pdf#page=59"
+      },
+      {
+       "type": "text_result",
+       "domain": "global-download.acer.com",
+       "ref_id": "turn14search15",
+       "snippet": "Predator Triton 300 Covers: PT315-53",
+       "title": "prT315-53_(Civic_TLS)_UM_(date)_EN.book",
+       "url": "https://global-download.acer.com/GDFiles/Document/User%20Manual/User%20Manual_Acer_1.0_A_A.pdf?BC=ACER&LC=en&OS=ALL&SC=PA_6&Step3=PREDATOR+PT315-53&acerid=637611593642342135#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.acerid.com",
+       "ref_id": "turn14search16",
+       "snippet": "| Graphic | NVIDIA® GeForce® RTX5050 8GB of GDDR7 | NVIDIA® GeForce® RTX 4050 8GB of GDDR6 | NVIDIA® GeForce® RTX 3050 6GB of GDDR6",
+       "title": "# GAMING NOTEBOOK SERIES",
+       "url": "https://www.acerid.com/content/uploads/2025/10/Acer%20Predator%20Catalogue%20Q4%202025-1.pdf#page=63"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.acerid.com",
+       "ref_id": "turn14search17",
+       "snippet": "# Acer Gaming Laptop Price List ... - NVIDIA® GeForce® RTX 4070 8GB / RTX 4060 8GB / RTX 4050 6GB of GDDR6 ... ##",
+       "title": "# Acer Gaming Laptop Price List",
+       "url": "https://www.acerid.com/happy/eFlyers%20Worry%20Free%20Be%20Happy.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn14youtube18",
+       "snippet": "Acer Nitro Lite NL16-71G [NL16-71G-547M] with RTX 4050 - URL",
+       "title": "GeForce RTX 3050 Laptop Refresh test in Acer Nitro Lite NL16-71G: Now with as much as 6 GB of VRAM! - YouTube",
+       "url": "https://www.youtube.com/watch?v=4dQZIqAhKAo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn14youtube19",
+       "snippet": "Layar gede, upgradeable + Core 7 w/ RTX4050 | Acer NITRO LITE 16 NL16-71G-78GF",
+       "title": "Masih jadi incaran!! Layar gede, upgradeable + Core 7 w/ RTX4050 | Acer NITRO LITE 16 NL16-71G-78GF - YouTube",
+       "url": "https://www.youtube.com/watch?v=IOX7uMesrUY"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn14reddit20",
+       "snippet": "Selling my Acer Nitro Lite 16 (NL16-71G). ... * **Graphics:** NVIDIA GeForce RTX 4050 Laptop GPU (6 GB)",
+       "title": "[WTS] Acer Nitro Lite 16 (NL16-71G) Al Rigga, Dubai",
+       "url": "https://www.reddit.com/r/dubaiclassifieds/comments/1y7ru8z/wts_acer_nitro_lite_16_nl1671g_al_rigga_dubai/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:bladetechlb.com \"ANV15-52-57BB\" RTX 5050 16 GB ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:bladetechlb.com \"ANV15-52-57BB\" RTX 5050 16 GB",
+       "site:mawjoudonline.com RTX 5050 laptop Acer HP Lenovo 16GB",
+       "site:techzone.com.lb \"PT315-53-70L0\" RTX 3070 open box"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn15search0",
+       "snippet": "# Acer Predator Triton 300 PT315-53-70L0 Gaming Laptop – i7-11800H, RTX3070 8GB ... #### Open Box New – 1 Year Warranty",
+       "title": "Acer Predator Triton 300 PT315-53-70L0 Gaming Laptop - i7-11800H, RTX3070 8GB - Tech Zone",
+       "url": "https://techzone.com.lb/product/acer-predator-triton-300-pt315-53-70l0-gaming-laptop-i7-11800h-rtx3070-8gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn15search1",
+       "snippet": "### Open Box ... ### Acer Predator Triton 300 PT315-53-70L0 Gaming Laptop – i7-11800H, RTX3070 8GB",
+       "title": "Outlet - Tech Zone",
+       "url": "https://techzone.com.lb/product-category/outlet/?per_page=18&shop_view=list"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn15search2",
+       "snippet": "### Open Box ... ### Acer Predator Triton 300 PT315-53-70L0 Gaming Laptop – i7-11800H, RTX3070 8GB",
+       "title": "Outlet - Tech Zone",
+       "url": "https://techzone.com.lb/product-category/outlet/"
+      },
+      {
+       "type": "text_result",
+       "domain": "bladetechlb.com",
+       "ref_id": "turn15search3",
+       "snippet": "### Acer Nitro V ANV15-52-57BB – Core i5-13420H – GeForce RTX 5050 8GB",
+       "title": "BladeTech LB (BladeTechLB) – Your One-Stop Tech Shop in Lebanon",
+       "url": "https://bladetechlb.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn15search4",
+       "snippet": "### Open Box HP Notebook 17-BY3613DX i5-1035G1 256GB SSD 8GB RAM 17.3″ ... ### Acer Predator Triton 300 PT315-53-70L0 Gaming Laptop – i7-11800H, RTX3070 8GB",
+       "title": "Outlet - Tech Zone",
+       "url": "https://techzone.com.lb/outlet/"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn15search5",
+       "snippet": "### Acer Predator Triton 300 PT315-53-70L0 Gaming Laptop – i7-11800H, RTX3070 8GB",
+       "title": "Laptops and Accessories - Tech Zone",
+       "url": "https://techzone.com.lb/product-category/laptops-and-accessories/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn15search6",
+       "snippet": "### Lenovo LOQ 15IRX9 Gaming Laptop – I5-13TH -16GB – 512GB – RTX3050 – 15.6″. ... ### HP Victus 15-FA2000NE Gaming Laptop – Core 7",
+       "title": "LAPTOP NEW – Shop online in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/c/laptop-new?page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn15search7",
+       "snippet": "### Lenovo LOQ 15IRX9 Gaming Laptop – I5-13TH -16GB – 512GB – RTX3050 – 15.6″. ... ### HP Victus 15-FA2000NE Gaming Laptop – Core 7",
+       "title": "LAPTOP NEW – Shop online in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/c/laptop-new"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn15search8",
+       "snippet": "### Acer Predator Triton 300 PT315-53-70L0 Gaming Laptop – i7-11800H, RTX3070 8GB",
+       "title": "Laptops and Accessories - Tech Zone",
+       "url": "https://techzone.com.lb/product-category/laptops-and-accessories/?per_page=9&per_row=3&shop_view=list"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn15search9",
+       "snippet": "### Acer Predator Triton 300 PT315-53-70L0 Gaming Laptop – i7-11800H, RTX3070 8GB",
+       "title": "Laptops - Tech Zone",
+       "url": "https://techzone.com.lb/product-category/laptops-and-accessories/laptops/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn15search10",
+       "snippet": "# Laptop 15\" - 16\" ... ### Acer Nitro Lite NL16-71G-77VC i7-13620H Rtx 4050 ... ### Lenovo IdeaPad Pro 5 16IPH11 Ultra 9-386H, 32GB, 1TB,",
+       "title": "Laptop 15\" - 16\" – Shop online in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/c/laptop-15-16?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn15search11",
+       "snippet": "### Acer Predator Triton 300 PT315-53-70L0 Gaming Laptop – i7-11800H, RTX3070 8GB",
+       "title": "Shop - Page 3 of 210 - Tech Zone",
+       "url": "https://techzone.com.lb/shop/page/3/?per_page=18&per_row=4&shop_view=grid"
+      },
+      {
+       "type": "text_result",
+       "domain": "bladetechlb.com",
+       "ref_id": "turn15view0",
+       "snippet": "Total lines: 898",
+       "title": "BladeTech LB (BladeTechLB) – Your One-Stop Tech Shop in Lebanon",
+       "url": "https://bladetechlb.com/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:bladetechlb.com BladeTech Lebanon VAT shipping terms delivery 899 tax ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:bladetechlb.com BladeTech Lebanon VAT shipping terms delivery 899 tax",
+       "site:acer.com ANV15-52-57BB RTX 5050 512 16GB Acer specifications"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "store.acer.com",
+       "ref_id": "turn16search0",
+       "snippet": "Acer Nitro V 15 Gaming Laptop | ANV15-52 | Black ... * 512 GB SSD * NVIDIA® GeForce RTX™ 5050 with 8 GB dedicated memory",
+       "title": "Acer Nitro V 15 Gaming Laptop | ANV15-52 | Black | NH.QZ9EK.00S  | Acer Store Ireland",
+       "url": "https://store.acer.com/en-ie/acer-nitro-v-15-gaming-laptop-anv15-52-black-nh-qz9ek-00s"
+      },
+      {
+       "type": "text_result",
+       "domain": "store.acer.com",
+       "ref_id": "turn16search1",
+       "snippet": "Acer Nitro V 15 Laptop gamingowy | ANV15-52 | Czarny ... * 512 GB SSD * NVIDIA® GeForce RTX™ 5050 z 8 GB dedykowanej pamięći",
+       "title": "Nitro - Seria | Kup online  | Sklepie Acer Polska",
+       "url": "https://store.acer.com/pl-pl/seria/nitro/series-nitro_v_15"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.acer.com",
+       "ref_id": "turn16search12",
+       "snippet": "Acer Model: ANV15-52 ... Screen: 15.6\" 16:9; Up to FHD 1920 x 1080 180Hz sRGB 100% ... Battery Life: 57 Whr ... GeForce RTX /",
+       "title": "PowerPoint 簡報",
+       "url": "https://www.acer.com/mediacenter/20250106/2025-CES-H2H-Digital.pdf#page=20"
+      },
+      {
+       "type": "text_result",
+       "domain": "store.acer.com",
+       "ref_id": "turn16search2",
+       "snippet": "Acer Nitro V 15 Ordinateur portable Gamer | ANV15-52 | Noir ... * 39,6 cm (15,6\") Full HD (1920 x 1080) 16:9 IPS 165 Hz",
+       "title": "Ordinateurs | Achat en ligne  | Acer Store France",
+       "url": "https://store.acer.com/fr-fr/ordinateurs/series-nitro_v_15"
+      },
+      {
+       "type": "text_result",
+       "domain": "store.acer.com",
+       "ref_id": "turn16search3",
+       "snippet": "Acer Nitro V 15 | ANV15-52-57DY | Windows 11 Home | Intel® Core™ 5 210H | RTX™ 5050 |165Hz | 16GB RAM | 512GB SSD",
+       "title": "Acer Nitro Gaming Laptops | Budget Power & Speed | Acer Singapore Official Store",
+       "url": "https://store.acer.com/en-sg/gaming-products/acer-nitro-laptops/total_ssd_capacity-512_gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.acer.com",
+       "ref_id": "turn16search4",
+       "snippet": "Airplane Mode | Airplane Mode driver | Acer | 2025/02/03 | 1.0.0.12 | 33.73 KB | Descargar ... VGA | VGA driver(RTX 5050) | NVIDIA",
+       "title": "Asistencia del producto - ANV15-52 | Acer España",
+       "url": "https://www.acer.com/es-es/support/product-support/ANV15-52"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.acer.com",
+       "ref_id": "turn16search5",
+       "snippet": "Nitro | ANV15-52-F76Z55 | 4515777652629 | インテル^{®} Core™ i7-13620Hプロセッサー | GeForce RTX 5050 Laptop GPU | 16GB | 1TB SSD | 15.6インチ、フルHD、16:9、非光沢、IPS、165Hz | 日本語配列 |",
+       "title": "エントリー向けゲーミングノート「Nitro V 15」に、日本語キーボード ＆ RTX™ 5050 Laptop GPU搭載の新モデル2機種が登場 | Acer 日本",
+       "url": "https://www.acer.com/jp-ja/about/news/20251211"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.acer.com",
+       "ref_id": "turn16search6",
+       "snippet": "Airplane Mode | Airplane Mode Driver | Acer | 2025/02/03 | 1.0.0.12 | 33.73 KB | ดาวน์โหลด ... VGA | VGA Driver (RTX 5050) |",
+       "title": "การสนับสนุนผลิตภัณฑ์ - ANV15-52 | Acer ไทย",
+       "url": "https://www.acer.com/th-th/support/product-support/ANV15-52"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.acer.com",
+       "ref_id": "turn16search7",
+       "snippet": "Produktsupport - ANV15-52 | Acer Deutschland ... Firmware | Updates VBIOS for GeForce RTX 5050 (GN22-X2) GPU to enhance game compatibility | NVIDIA | 2026/01/08",
+       "title": "Produktsupport  - ANV15-52 | Acer Deutschland",
+       "url": "https://www.acer.com/de-de/support/product-support/ANV15-52"
+      },
+      {
+       "type": "text_result",
+       "domain": "store.acer.com",
+       "ref_id": "turn16search8",
+       "snippet": "Nitro V 15 Gaming Laptop | ANV15-52-529N, GeForce RTX™ 5050, Windows 11 Home, Intel® Core™ i5-13420H processor ... * GeForce® RTX5050 8GB GDDR7 ... *",
+       "title": "Nitro - Laptops | Acer Malaysia Official Store",
+       "url": "https://store.acer.com/en-my/notebooks/gaming/nitro/memory_standard-16_gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "store.acer.com",
+       "ref_id": "turn16search9",
+       "snippet": "Acer Nitro V 15 Laptop gamingowy | ANV15-52 | Czarny ... * 39,6 cm (15,6\") Full HD (1920 x 1080) 16:9 IPS 180 Hz ...",
+       "title": "Acer Nitro V 15 Laptop gamingowy | ANV15-52 | Czarny | NH.QZ9EH.011  | Sklepie Acer Polska",
+       "url": "https://store.acer.com/pl-pl/acer-nitro-v-15-laptop-gamingowy-anv15-52-czarny-nh-qz9eh-011"
+      },
+      {
+       "type": "text_result",
+       "domain": "store.acer.com",
+       "ref_id": "turn16search10",
+       "snippet": "Acer Nitro V 15 Portátil gaming | ANV15-52 | Negro ... * 512 GB SSD * NVIDIA® GeForce RTX™ 5050 con 8 GB de memoria",
+       "title": "Acer Nitro V 15 Portátil gaming | ANV15-52 | Negro | NH.QZ7EB.017  | Acer Store España",
+       "url": "https://store.acer.com/es-es/acer-nitro-v-15-portatil-gaming-anv15-52-negro-nh-qz7eb-017"
+      },
+      {
+       "type": "text_result",
+       "domain": "store.acer.com",
+       "ref_id": "turn16search11",
+       "snippet": "Acer Nitro V 15 | ANV15-52-57DY | Windows 11 Home | Intel® Core™ 5 210H | RTX™ 5050 |165Hz | 16GB RAM | 512GB SSD",
+       "title": "Acer Nitro V 15 Gaming Laptop | GeForce RTX 5050 | Intel Core 5 210H | 165Hz Display | 16GB RAM | 512GB SSD | Acer Singapore Official Store",
+       "url": "https://store.acer.com/en-sg/anv15-52-57dy"
+      },
+      {
+       "type": "text_result",
+       "domain": "global-download.acer.com",
+       "ref_id": "turn16search13",
+       "snippet": "Acer Nitro V 15 AI / Acer Nitro V15 Covers: ANV15-42 / ANV15-52",
+       "title": "UM_ANV15-42_52_(Sportage_HKH_RTH)_EN_v3.book",
+       "url": "https://global-download.acer.com/GDFiles/Document/User%20Manual/User%20Manual_Acer_1.0_A_A.pdf?BC=ACER&LC=en&OS=ALL&SC=AAP_5&Step3=NITRO+ANV15-42&acerid=638902386335192015#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "global-download.acer.com",
+       "ref_id": "turn16search14",
+       "snippet": "Acer Nitro V 15 AI / Acer Nitro V15 Covers: ANV15-42 / ANV15-52",
+       "title": "UM_ANV15-42_52_(Sportage_HKH_RTH)_EN_v3.book",
+       "url": "https://global-download.acer.com/GDFiles/Document/User%20Manual/User%20Manual_Acer_1.0_A_A.pdf?BC=ACER&LC=en&OS=ALL&SC=PA_6&Step3=NITRO+ANV15-42&acerid=638902386335192015#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "global-download.acer.com",
+       "ref_id": "turn16search15",
+       "snippet": "Acer Nitro V 15 AI / Acer Nitro V15 Covers: ANV15-42 / ANV15-52",
+       "title": "UM_ANV15-42_52_(Sportage_HKH_RTH)_EN_v3.book",
+       "url": "https://global-download.acer.com/GDFiles/Document/User%20Manual/User%20Manual_Acer_1.0_A_A.pdf?BC=ACER&LC=en&OS=ALL&SC=AAP_4&Step3=NITRO+ANV15-52&acerid=638902386335192015#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "global-download.acer.com",
+       "ref_id": "turn16search16",
+       "snippet": "It displays the laptop’s model number, Serial Number (SN), and Serial Number Identification Number (SNID) which are related to product specifications and warranty. You can",
+       "title": "UM_ANV15-42_52_(Sportage_HKH_RTH)_EN_v3.book",
+       "url": "https://global-download.acer.com/GDFiles/Document/User%20Manual/User%20Manual_Acer_1.0_A_A.pdf?BC=ACER&LC=en&OS=ALL&SC=AAP_5&Step3=NITRO+ANV15-52&acerid=638902386335192015#page=43"
+      },
+      {
+       "type": "text_result",
+       "domain": "global-download.acer.com",
+       "ref_id": "turn16search17",
+       "snippet": "Acer Nitro V 15 AI / Acer Nitro V15 Abarca: ANV15-42 / ANV15-52",
+       "title": "UM_ANV15-42_52_ES_W11_v1.book",
+       "url": "https://global-download.acer.com/GDFiles/Document/User%20Manual/User%20Manual_Acer_1.0_A_A.pdf?BC=ACER&LC=es&OS=ALL&SC=PA_8&Step3=NITRO+ANV15-52&acerid=638902386337066969#page=2"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn16view0",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://bladetechlb.com/product/acer-nitro-v-anv15-52-57bb-core-i5-13420h-geforce-rtx-5050-8gb/?view=1",
+     "action": {
+      "type": "open_page",
+      "url": "https://bladetechlb.com/product/acer-nitro-v-anv15-52-57bb-core-i5-13420h-geforce-rtx-5050-8gb/?view=1"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn17view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn17view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn17view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "bladetechlb.com",
+       "ref_id": "turn17view3",
+       "snippet": "Total lines: 898",
+       "title": "BladeTech LB (BladeTechLB) – Your One-Stop Tech Shop in Lebanon",
+       "url": "https://bladetechlb.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "bladetechlb.com",
+       "ref_id": "turn17view4",
+       "snippet": "Total lines: 898",
+       "title": "BladeTech LB (BladeTechLB) – Your One-Stop Tech Shop in Lebanon",
+       "url": "https://bladetechlb.com/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon \"RTX 5050\" \"16GB\" \"$899\" lancestore blade nitro buy today laptop stores",
+     "action": {
+      "type": "search",
+      "query": "Lebanon \"RTX 5050\" \"16GB\" \"$899\" lancestore blade nitro buy today laptop stores"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn18news12",
+       "snippet": "Today's best gaming laptop deals in the US ... The Nitro lineup are great affordable alternatives to pricey rivals like Alienware, and the RTX 5070",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_K6CfUcsyjf-QUt_YvoipfgfU2WoG7vLdSDdDWcIUl-hQ8devXK6DxvyPtP5XDNXnQCa2MVKFKDRSP2BKdmH7qenR-a9791Wa46VNj-XCxDR6JSLtAbOBd4pWxw3BL1O",
+       "title": "Cyber Monday 2026 gaming laptop deals still live: last chance to save on Alienware, Acer, Asus and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-gaming-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn18search0",
+       "snippet": "Multitech LBCheapestCore i5 · RTX 5050 · 16GB RAM$880 Options MegastoreCore i5 · RTX 5050 · 16GB RAM+$19$899 Options MegastoreCore i9 · RTX 5060 ·",
+       "title": "Acer Nitro V15 16GB in Lebanon - Compare 2 Shops | LebTech",
+       "url": "https://lebtechlb.com/laptop/acer-nitro-v15-16gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "bladetechlb.com",
+       "ref_id": "turn18search1",
+       "snippet": "### LENOVO 15.6″ LAPTOP URBAN TOPLOADER T530 (GX40X54262) ... ### Acer Nitro V ANV15-52-57BB – Core i5-13420H – GeForce RTX 5050 8GB 899 $ ...",
+       "title": "BladeTech LB (BladeTechLB) – Your One-Stop Tech Shop in Lebanon",
+       "url": "https://bladetechlb.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn18search2",
+       "snippet": "Price checked today ... Acer Nitro V15 Gaming Laptop 165Hz - Core i5 13420H, 16GB, RTX 5050↑ 13th Gen RTX 5050 Core i5 | Options",
+       "title": "Acer Nitro V15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/d8121a4e-1a2e-4620-abae-4b67a9fdec6f"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn18search3",
+       "snippet": "Acer Nitro V ANV15-52-57BB | Core i5-13420H | 16GB RAM | RTX 5050 8GB — Best Price in Lebanon | Technodel Lebanon ... $989$899 ...",
+       "title": "Acer Nitro V ANV15-52-57BB | Core i5-13420H | 16GB RAM | RTX 5050 8GB — Best Price in Lebanon",
+       "url": "https://technodel.net/product/acer-nitro-v-anv15-52"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn18search4",
+       "snippet": "Acer Nitro V15 Gaming Laptop 165Hz - Core i5 13420H, 16GB, RTX 5050 ... # Acer Nitro V15 Gaming Laptop 165Hz - Core i5 13420H,",
+       "title": "Acer Nitro V15 Gaming Laptop 165Hz - Core i5 13420H, 16GB, RTX 5050 price in Lebanon - Optionsmegastore",
+       "url": "https://www.bromlebnen.com/acer/acer-nitro-v15-gaming-laptop-165hz-core-i5-13420h-16gb-rtx-p678642"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn18search5",
+       "snippet": "Acer Nitro V15 Gaming Laptop 165Hz - Core i5 13420H, 16GB, RTX 5050 RTX 5050 Core i5 | Options Megastore | $899 | View →",
+       "title": "Acer Nitro V15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d34c278a-bfc7-4fb1-b632-e8fcdea8da26"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn18search6",
+       "snippet": "Price checked today ... Acer Nitro V 15 ANV15-52-92DD Gaming Laptop – Intel Core i9-13900H, 16GB DDR4, 512GB NVMe SSD, RTX 5060 8GB, 15.6\" FHD",
+       "title": "Acer Nitro V15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/8ae2d716-f9f6-46d7-a637-9273a3142e3c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn18search7",
+       "snippet": "ACER NITRO ANV15-52-57BB i5-13420H 16GB Ram 512GBNVMe RTX5050 15.6 Windows 11 Specification Details Product Type Gaming Laptop Operating System Windows 11 Home Processor Intel Core",
+       "title": "Acer Nitro Anv15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/a268b79e-048f-4e8b-8950-91d58f6f0fab"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn18search8",
+       "snippet": "Price checked today ... Why Choose DSLR Zone DSLR Zone is Lebanon’s premier flagship showroom for authenticated luxury electronics, professional creative gear, and premium tech",
+       "title": "Acer Nitro V15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/c346be90-25cb-46b3-8110-4395dd6e0b16"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn18search9",
+       "snippet": "Acer Nitro V15 Gaming Laptop 165Hz - Core i5 13420H, 16GB, RTX 5050 RTX 5050 Core i5 | Options Megastore | $899 | View →",
+       "title": "Acer Nitro V15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c346be90-25cb-46b3-8110-4395dd6e0b16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn18search10",
+       "snippet": "Price checked today ... Acer Nitro V15 Gaming Laptop 165Hz - Core i5 13420H, 16GB, RTX 5050↑ 16GB RAM↑ 13th Gen RTX 5050 Core i5",
+       "title": "Acer Nitro V15 8GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/b04fe425-ec87-4568-9364-999d656de138"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn18search11",
+       "snippet": "Price checked today ... Acer Nitro V15 Gaming Laptop 165Hz - Core i5 13420H, 16GB, RTX 5050↑ 13th Gen RTX 5050 Core i5 | Options",
+       "title": "Acer Nitro V15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/44f446f9-0321-4198-b0fb-7eb86fee3e2e"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn18news13",
+       "snippet": "The MSI Cyborg 15 is a 'solid budget gaming laptop' — and this RTX 5050 model with an Intel i5 and 16GB of RAM is",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qngEp0f4k8s0p4ypjhqteLjliL4rcN3R5uS_0tD5su1WArXzkOapHHFLeLwhmw1K8XxzJZp5qYAJhbdnPs_8op5WrOLf5mjx_S_7ZqQKJv8kmNx9bHdzenRojiZ6eDLe",
+       "title": "The MSI Cyborg 15 is a 'solid budget gaming laptop' - and this RTX 5050 model with an Intel i5 and 16GB of RAM is now $899 at Walmart",
+       "url": "https://www.techradar.com/computing/gaming-laptops/the-msi-cyborg-15-is-a-solid-budget-gaming-laptop-and-this-rtx-5050-model-with-an-intel-i5-and-16gb-of-ram-is-now-usd899-at-walmart"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn18news14",
+       "snippet": "Huge laptop sale at Walmart — save up to $1,000 on select machines ... For example, you can get the Acer Nitro V 16 AI",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/VK8ug6cbjvY3fmAeZe26sS-1280-80.jpg",
+       "title": "Huge laptop sale at Walmart - save up to $1,000 on select machines",
+       "url": "https://www.tomsguide.com/computing/gaming-laptops/walmart-gaming-laptop-sale-2025"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn18news15",
+       "snippet": "A great example is this Acer Nitro V with an RTX 5050 for $599 (was $899). It's one of the cheapest gaming laptop deals on",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wSi4qrs2dT4_9qd14DUuVutfio4gS2N95P4tc_BC77Ps4jVWj2E-gOC7cBWTqJywGlbIRkmN-_QgwTR59VTvo3pEzM7-1rkEFYRoUNsYsbzm9lKmD-n01-Tw0UDwWbWI",
+       "title": "Walmart's huge gaming laptop deals include up to $400 off RTX 5000 models with prices cheaper than Black Friday",
+       "url": "https://www.techradar.com/computing/gaming-laptops/walmarts-huge-gaming-laptop-deals-include-up-to-usd400-off-rtx-5000-models-with-prices-cheaper-than-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn18news16",
+       "snippet": "Nitro V 16 | RTX 5060 (85 W) | 16 GB DDR5: was $1629.99 now $1049.99 This Acer has an 85 W limited RTX 5060,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cwIWVoP_lppjzWFFcLikpZ-L2JUmBjr8gUxaHlprS25gNC-0OgBfs4iP0JrFCjwKtO5ITMYWNXYdhrtLMn29c0OS0UZFuK9ET5wfjKppZsq0zsCHcFBWSzlck8X5tnfM",
+       "title": "Black Friday live: I won't stop looking for the best Black Friday PC gaming deals until I'm a withered husk. At least that's what my boss said",
+       "url": "https://www.pcgamer.com/hardware/live/news/black-friday-the-big-day-live-2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn18news17",
+       "snippet": "CPU: AMD Ryzen 5 220 | Graphics: Nvidia GeForce RTX 5050 | RAM: 16GB DDR5 | Screen: 15in IPS, 1920 x 1080, 144Hz, 82% P3",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ohOam4JYY3AkYFoySXbZ3B4rIgrUAr8OozEJSujgCTBRotVLfoXPwXFS-HyN4b2b2aMho2MmSfyjCM6rNvI8GPGWehH_N5dcKIxYVODj7APHTxjlzj9Fv4f_vEbwhWWg",
+       "title": "Best laptops for game development: Ideal devices for crafting your vision",
+       "url": "https://www.creativebloq.com/features/laptops-for-game-development"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.towermicro.com",
+       "ref_id": "turn18search18",
+       "snippet": "**RTX 5050 8GB Video** ... Third row, center product card: Lenovo laptop, 16-inch display, Lenovo logo, green “Free Case!” ... Price: $899 > **$699**",
+       "title": "C:\\Users\\Owner\\AppData\\Local\\Temp\\mso62FE.tmp",
+       "url": "https://www.towermicro.com/flyer.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn18view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn18view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn18view2",
+       "snippet": "Total lines: 129",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/awXSbNS2ASU0Z43p2Mko3iL8aznmN4yxuIXOWP6f8466bugy7xBgDpcIMc2ViXFP7UG_2TnX87o_jFnTGg6fKUcSdgKcG9HwI_XsiNQw5Wzrt7x7Earro1ykzxakC2wHp7CngFv-_QJ_Ailhs-3c8YXtU3_kOKlI_Ekyy2ZJRbglLuxjkRS5e2jgoDcyQL8wIVqWPQRsTdvtPUs8nBRPbAcM9KY95B3pwIe2V-dNiUO-isntOI4z65JtlKUQlSam",
+       "title": "Acer Nitro V - Core i5-13420H - 16GB RAM GeForce RTX 5050 8GB -ANV15-52-57BB | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/acer-nitro-156-gaming-laptop-intel-core-i5-13420h-ram-16gb-nvme-512gb-nvidia-geforce-rtx-5050-windows-11-724747"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://bladetechlb.com/wp-json/wc/store/v1/products?search=ANV15-52-57BB",
+     "action": {
+      "type": "open_page",
+      "url": "https://bladetechlb.com/wp-json/wc/store/v1/products?search=ANV15-52-57BB"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn19view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn19view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn19view2",
+       "snippet": "Total lines: 129",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qVwmpBbyvwhjnkgLcidHq19UogBiUjXz2E7kvvV8ME6aJqcOuK9DzQMHBTB8CCoNIcwR7JXDIWoqzCzr9v0FApmB88XhKK35lYAxqIW6ynGA66Ezz9OtcdOAlocF1HlIMyqyV3uyneD6Kwr626KeN6m_hsT0TOTyXwsQtquyfYgDHxn98iogHW3mpvUrpF_mZhVl35r79PeZMuMsOjDDhQWbfbH1nI5dh1VHYST56v1aftvy6MWl1bN8QBIkxum2",
+       "title": "Acer Nitro V - Core i5-13420H - 16GB RAM GeForce RTX 5050 8GB -ANV15-52-57BB | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/acer-nitro-156-gaming-laptop-intel-core-i5-13420h-ram-16gb-nvme-512gb-nvidia-geforce-rtx-5050-windows-11-724747"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check Lebanese retailers for laptops that meet your specs, then compare the options against your $1,000 limit."
+    },
+    {
+     "type": "progress_message",
+     "text": "I found an in-stock RTX 4050 option at $850. Several cheaper RTX 5050 listings were stale, so I’ll check the remaining offers against the retailers’ own pages."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T01:03:18.721Z",
+     "received": "2026-12-05T01:05:27.716Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T01:03:18.695Z",
+ "finished": "2026-12-05T01:05:27.745Z"
+}

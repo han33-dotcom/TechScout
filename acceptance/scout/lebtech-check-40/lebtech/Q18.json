@@ -1,0 +1,56 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S18",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "I want a new iPad Pro 13-inch with the M4 chip and 1TB for under $1,000 in Lebanon. Who has it?",
+   "reply": "No iPad Pro 13\" M4 1TB under $1,000 in stock right now — that config usually runs above $1,000, so the price is likely the blocker. Want me to check without the price cap to see what's actually available?\nShow all iPad Pro 13 M4\nTry 256GB/512GB\nBrowse all tablets\nBrowse all tablets\n→",
+   "links": [
+    "https://lebtechlb.com/tablets"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:35:54.421Z",
+   "replied_at": "2026-12-04T15:36:05.023Z"
+  },
+  {
+   "buyer": "No preference. Please show me what you recommend.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-04T15:37:34.460Z",
+   "replied_at": "2026-12-04T15:37:42.062Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "attempts": [
+   {
+    "turn": 2,
+    "sent_at": "2026-12-04T15:36:11.213Z",
+    "captured_at": "2026-12-04T15:36:26.417Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [],
+    "status": "error"
+   },
+   {
+    "turn": 2,
+    "sent_at": "2026-12-04T15:37:34.460Z",
+    "captured_at": "2026-12-04T15:37:42.062Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [],
+    "status": "error"
+   }
+  ],
+  "note": "The first reply asked a question and showed no pick, so #610 section 2's fixed line was sent once in the same chat. Both tries of that line returned the site's own error, so the second turn is \"no answer\"."
+ }
+}

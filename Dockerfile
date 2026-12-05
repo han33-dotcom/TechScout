@@ -8,6 +8,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY alembic.ini ./
 COPY app ./app
+COPY experiments ./experiments
 COPY migrations ./migrations
 COPY config ./config
 COPY examples ./examples

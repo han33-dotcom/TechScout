@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S08",
+ "run": 1,
+ "language": "ar",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "بدي شاشة 27 إنش للألعاب، 144 هرتز أو أكتر، تحت 250 دولار بلبنان. شو في؟",
+   "reply": "• ViewSonic VX27G58-2K-10 — PC Station LB، $167.00. هيدي خياري: دقّة QHD و200 هرتز، وبتوصل لـ210 هرتز بوضع كسر السرعة عبر DisplayPort. عبر HDMI بتوصل لـ144 هرتز على QHD.\n• AOC 27G4XE — ITWorks Lebanon، $131.81. أوفر خيار من التلاتة: Full HD و180 هرتز، ومذكور إنّها جديدة.\n• AOC Q27G40ZE — Mtech، $238.00. جديدة، وبتعطيك QHD و260 هرتز إذا أولويّتك أعلى تردّد.\nإذا بتلعب عالكمبيوتر، خُد الـViewSonic واستعمل DisplayPort لتستفيد من الـ200 هرتز. الأسعار المعروضة قبل التوصيل والضريبة على القيمة المضافة.\nحذفت جزءاً لم أستطع تأكيده من صفحات المتاجر.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: PC Station LB.\nأفضل النتائج\n(1) [**AOC 27G4XE Monitor | ITWorks Lebanon**](https://shop.itworkslb.net/products/aoc-27g4xe-monitor-772357): USD 131.81 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد · افتح لدى ITWorks Lebanon\n(2) [**ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor**](https://pcstationlb.com/products/viewsonic-vx27g58-2k-10-27-qhd-210hz-fast-ips-gaming-monitor?variant=45771213176918): USD 167.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · الحالة غير مذكورة · افتح لدى PC Station LB\n(3) [**AOC Q27G40ZE 27\" QHD 260Hz Gaming Monitor**](https://mtechleb.com/products/aoc-gaming-monitor-27-q27g40ze-qhd-2k-260hz?variant=45594374537395): USD 238.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد · افتح لدى Mtech",
+   "links": [
+    "https://shop.itworkslb.net/products/aoc-27g4xe-monitor-772357",
+    "https://pcstationlb.com/products/viewsonic-vx27g58-2k-10-27-qhd-210hz-fast-ips-gaming-monitor?variant=45771213176918",
+    "https://mtechleb.com/products/aoc-gaming-monitor-27-q27g40ze-qhd-2k-260hz?variant=45594374537395"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T13:25:11.148Z",
+   "replied_at": "2026-12-04T13:26:00.238Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T13:26:00.246Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T13:26:00Z",
+      "shop": "ITWorks Lebanon",
+      "title": "AOC 27G4XE Monitor | ITWorks Lebanon",
+      "variant": "AOC 27G4XE Monitor",
+      "price": "131.81",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://shop.itworkslb.net/products/aoc-27g4xe-monitor-772357",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T13:26:00Z",
+      "shop": "PC Station LB",
+      "title": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor",
+      "variant": "Default Title",
+      "price": "167.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://pcstationlb.com/products/viewsonic-vx27g58-2k-10-27-qhd-210hz-fast-ips-gaming-monitor?variant=45771213176918",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T13:26:00Z",
+      "shop": "Mtech",
+      "title": "AOC Q27G40ZE 27\" QHD 260Hz Gaming Monitor",
+      "variant": "Default Title",
+      "price": "238.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://mtechleb.com/products/aoc-gaming-monitor-27-q27g40ze-qhd-2k-260hz?variant=45594374537395",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T13:25:11.148Z",
+     "received": "2026-12-04T13:26:00.238Z",
+     "status": "ok",
+     "seconds": 49.086,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T13:25:11.145Z",
+ "finished": "2026-12-04T13:26:00.246Z",
+ "cost_usd": "0.0544483"
+}

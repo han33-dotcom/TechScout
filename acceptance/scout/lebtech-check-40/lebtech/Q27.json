@@ -1,0 +1,44 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S27",
+ "run": 1,
+ "language": "ar",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "قديش سعر Samsung Galaxy A56 بلبنان؟ بدي ياه جديد.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-04T16:06:21.333Z",
+   "replied_at": "2026-12-04T16:06:36.525Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "attempts": [
+   {
+    "sent_at": "2026-12-04T16:03:15.742Z",
+    "captured_at": "2026-12-04T16:03:30.978Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [],
+    "status": "error"
+   },
+   {
+    "sent_at": "2026-12-04T16:06:21.333Z",
+    "captured_at": "2026-12-04T16:06:36.525Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [],
+    "status": "error"
+   }
+  ],
+  "note": "Both attempts returned the site's own error message; resent once in a new chat as #610 section 2 says. A second failure is \"no answer\", a FAIL in every denominator."
+ }
+}

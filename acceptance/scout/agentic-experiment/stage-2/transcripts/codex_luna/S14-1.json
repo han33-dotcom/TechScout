@@ -1,0 +1,1109 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "S14",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "بدي شاشة ألعاب بلبنان، 24 أو 27 إنش، 144 هيرتز أو أكتر. معي 18 مليون ليرة بس، ما فيني زيد. شو بتنصحني؟",
+   "reply": "بنصحك بـ **ViewSonic VX2479-HD-PRO، 24 إنش**: شاشة IPS بدقّة FHD وتحديث 180Hz. أرخص سعر لقيته اليوم **132$، حوالي 11.8 مليون ليرة** عند PacMax؛ وحتى لو انضافت ضريبة 11% بتصير تقريباً **13.1 مليون**، يعني بعدها ضمن ميزانيتك. [السعر والتوفّر بلبنان](https://soukcompare.com/p/159664-viewsonic-vx2479-hd-pro-24-180hz-gaming-monitor)\n\nإذا بتفضّل 27 إنش، **AOC 27B36X** خيار مناسب: IPS و144Hz، من **150$، حوالي 13.4 مليون**. بس دقّتها FHD، فالصورة بتكون أوضح عادةً على 24 إنش. [أسعار AOC 27B36X](https://www.bromlebnen.com/compare/p/aoc-27b36x-27-fhd-ips-gaming-monitor-with-144hz-g83895)\n\nأنا باختار الـ **ViewSonic 24 إنش** وبخلّي جزء من الميزانية للتوصيل أو لأي فرق ضريبة. تأكّد من السعر النهائي والضمان مع المحل قبل الدفع، لأن الأسعار بتتغيّر.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:25:26.727Z",
+   "replied_at": "2026-12-05T14:26:20.667Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon 24 inch 144Hz gaming monitor price LBP ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon 24 inch 144Hz gaming monitor price LBP",
+       "site:*.lb gaming monitor 144Hz Lebanon 24 inch",
+       "Lebanon 27 inch 144Hz monitor price gaming"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news12",
+       "snippet": "Nitro VG277U Xbiip | 27-inch | 1440p | 240 Hz: was $349.99 now $269 Behold, the OLED gaming monitor price champion.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/I81EeWHH_9UqDeABnsxRtMVGRKrQZZRA-kf73GPVyg4NUqa5ko5EvI03CnwCSUiDO2bPLm2p9zNcbhBW3EiBbMQNUOcCXEzVdsFMTZ6BX0pek5gLXFHmszxPMFiC-kbK",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news13",
+       "snippet": "With its 27-inch (2560 x 1440) OLED panel rocking a 240Hz refresh rate and incredibly low 0.03ms response time, this has \"gaming\" written all over",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qgzU6r8xHSdiFoE1uMLedehl7_OrAyYgkfyYeb-joF25y2v1zcHBfk0ycGEa-FRS9umyN0L7bKJCUvcpvunUTTN1B2RI10TIvRYBl4zJvihgSwi9TDtiHRKzM2uddRPe",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news14",
+       "snippet": "Price check: B&H Photo OOS | Best Buy OOS | Amazon $699.99 | Newegg OOS View Deal ... MAG 275UPD | 27-inch | 1080p/4K |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jDw7huObg5jGYx6S5pOgMV2O1C-nXf9-R3P2Th00IiEdoV6TCrrl6_ho5X0RAaLItbbwGV6lgqaeFgXby70AANHfvuuXWlFqaMRPJR8TxtQlEdXnjRVEHUwWEb7V_jTm",
+       "title": "Most popular Cyber Monday PC gaming deals still live: These are the deals on hardware that got you clickin'",
+       "url": "https://www.pcgamer.com/hardware/live/news/most-popular-cyber-monday-deals-2026-live/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news15",
+       "snippet": "Nitro VG277U Xbiip | 27-inch | 240 Hz: was $349.99 now $269 Behold, the new OLED gaming monitor price champion. ... Key specs: 27-inch |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/94ZwRuEf1q6QU3kHWHP9jvjRO7epmqvzDtvpFHRC9K5T7j5lhOTk_L4WWZrfaLM0YLgOpe5GiNGn2JbYNHBUADgYN6IkijRjQzXMs3URAIG14LDFxYGCzSiKR3n3oJJs",
+       "title": "Plenty of sub-$300 OLED gaming monitors to go around: 27-inch, 240 Hz, QD-OLEDs from Acer, Alienware, AOC, and Gigabyte",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/plenty-of-sub-usd300-oled-gaming-monitors-to-go-around-this-black-friday-27-inch-240-hz-qd-oleds-from-acer-alienware-aoc-and-gigabyte/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "G3 G31H 27-inch: was $139.99 now $89.99 It may have a budget price tag - which is even more of a bargain with this $50",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xOZ1CUX0bx54FJGybHXLTXBQyILYusiqWMEmAEyqDud7Y0hY3pwko5aFI5UQ3M6lins4vjxAY2UboPUqXUwK0ZnUERGpWVq10u7Tgrz2bTJcE-0-lzSkZsbciMMToIJt",
+       "title": "Cyber Monday monitor deals 2026: huge discounts on displays from Samsung, LG, Alienware, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-monitor-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news17",
+       "snippet": "27\" Odyssey G5 (1440p/180Hz): was $349 now $209 The Samsung Odyssey G5 is a gaming monitor packing all the essentials. This includes a sizable 27-inch",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wQCHcm510M_XNqy-u0edlqkpAoE8yFwZLm7cPGsQ1EbGgdO3atFDISwa7RWPGJifez-Cnyf8NVhrSueKvaRWQkOPZUDb9a_VHruqlj_zDJBKYO85oR8bkmTNDuiQVEq6",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "The lowest price for BenQ ZOWIE XL2731 27 Inch 144Hz Gaming in Lebanon today is $155 (≈ 13,873,000 LBP) at Gametricks, compared across 2 Lebanese",
+       "title": "BenQ ZOWIE XL2731 27 Inch 144Hz Price in Lebanon — $155",
+       "url": "https://onesouqlb.com/product/272550-benq-zowie-xl2731-27-inch-144hz-gaming"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search1",
+       "snippet": "AOC 27B36X 27-inch 144Hz monitor delivers smooth and responsive performance for gaming, work, and daily use. ... AOC 27B36X 27-inch 144Hz monitor provides a balanced",
+       "title": "AOC 27″ 144Hz Monitor | 27B36X price in Lebanon - compare 4 stores",
+       "url": "https://www.bromlebnen.com/p/aoc-27-144hz-monitor-27b36x-p444772"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search2",
+       "snippet": "Price at the store | 242 USD ... Image: 961souq logo 961souq In stock BenQ ZOWIE XL2411K - 24\" 144Hz Gaming Monitor with DyAc™ for",
+       "title": "BenQ XL2411K 24” 144Hz Gaming Monitor price in Lebanon - compare 8 stores",
+       "url": "https://www.bromlebnen.com/p/benq-xl2411k-24-144hz-gaming-monitor-p3519735"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search3",
+       "snippet": "### AOC 27B36X 27\" FHD IPS 144Hz Gaming Monitor",
+       "title": "Monitors at Lordcell - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/lordcell.com/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search4",
+       "snippet": "Image: 961souq logo 961souq In stock BenQ ZOWIE XL2411K - 24\" 144Hz Gaming Monitor with DyAc™ for Esports",
+       "title": "BenQ Gaming XL2411K 24\" price in Lebanon - compare 8 stores",
+       "url": "https://www.bromlebnen.com/compare/p/benq-gaming-xl2411k-24-g77290"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search5",
+       "snippet": "8 Lebanese online stores list BenQ EX2710 27″ 144Hz IPS Gaming Monitor right now. ... Image: Ayoubcomputers logo Ayoubcomputers Out of stock BenQ MOBIUZ 27",
+       "title": "BenQ EX2710 27″ 144Hz IPS Gaming Monitor price in Lebanon - compare 8 stores",
+       "url": "https://www.bromlebnen.com/compare/p/benq-ex2710-27-144hz-ips-gaming-monitor-g77289"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "Image: AOC 24B36X 24\" FHD IPS Gaming Monitor with 144Hz ... VAT AOC 27B30H 27″27\"$1033 shops Cheapest of 3 · up to $126 Compare MINIFIRE",
+       "title": "Aoc 24b36x 24\" Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c793ebb2-f230-4197-96f8-b9bb6afb0565"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn0search7",
+       "snippet": "MSI MAG 274UPF - 27\" 4K UHD 144Hz IPS Esports Gaming Monitor Call For Price",
+       "title": "Buy 144Hz Gaming Monitors | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/144hz-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "gtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "### Xiaomi Gaming Monitor G27i 2026 ... Dell 27 Monitor - SE2726H - 27-inch FHD (1920x1080) 144Hz 1ms Display, in-Plane Switching (IPS) Technology, AMD FreeSync,",
+       "title": "Gaming Monitors in Lebanon – G-TECH",
+       "url": "https://gtechlb.com/collections/gaming-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search9",
+       "snippet": "- 27-Inch 4K UHD Display: Sharp 3840 × 2160 resolution. ... Price at the store | 986 USD ... Image: Zaytounsolutions logo Zaytounsolutions In stock",
+       "title": "BenQ MOBIUZ 27″ 4K UHD 144Hz 1ms IPS Gaming Monitor | EX2710U price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/p/benq-mobiuz-27-4k-uhd-144hz-1ms-ips-gaming-monitor-ex2710u-p748217"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcmasterlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "Smooth Gaming Experience LG 24\" Gaming Monitor Used Very Clean Price 90$ Model 24GM79G-B 24\" Fhd Screen Resolution 1920x1080 144hz Refresh Rate 1ms Mbr Aspect",
+       "title": "Gaming Monitors in Lebanon | PC Master",
+       "url": "https://pcmasterlb.com/shop-by-department/peripherals/monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn0search11",
+       "snippet": "# ASUS TUF 27-inch Full HD 144Hz Gaming Monitor VG279Q1R ... Lebanon's trusted electronics store.",
+       "title": "ASUS TUF 27-inch Full HD 144Hz Gaming Monitor VG279Q1R | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/asus-tuf-27-inch-full-hd-144hz-gaming-monitor-vg279q1r-730437"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn0search18",
+       "snippet": "Main product image shows the front of a 27-inch MSI esports gaming monitor with on-screen badges “27 INCH”, “IPS PANEL”, “144 HZ”, and “1 MS”.",
+       "title": "Optix G271",
+       "url": "https://storage-asset.msi.com/datasheet/monitor/ca/Optix-G271.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "download.gigabyte.com",
+       "ref_id": "turn0search19",
+       "snippet": "Gaming Monitor User Guide ... | Panel Size | 27-inch | ... | Refresh Rate | 144Hz |",
+       "title": "Gaming Monitor User Guide",
+       "url": "https://download.gigabyte.com/FileList/Manual/GIGABYTE_M27F_UM_English-0728.pdf#page=42"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.cemrebilgisayar.com",
+       "ref_id": "turn0search20",
+       "snippet": "| □ (crossed placeholder) | GAMEPOWER KAZE T30 27\" 320Hz FAST IPS MONITOR | Gamepower | 10+ | 208,95 USD | | □ (crossed placeholder)",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.cemrebilgisayar.com/k/monitorler/1810/ozellik-20195/sirala-yeni/d_pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit21",
+       "snippet": "✅️ 27\" IPS 2K 144Hz Gaming Monitor",
+       "title": "HP S27Q 2K Gaming Monitor - 155 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1y71xg7/hp_s27q_2k_gaming_monitor_155_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube22",
+       "snippet": "# Porodo 27 inch 280Hz Curved Gaming Monitor ... #lebanon #lebanese #beirut #numberone #offer #officialvideo #shortsviral",
+       "title": "Porodo 27 inch 280Hz Curved Gaming Monitor - YouTube",
+       "url": "https://www.youtube.com/watch?v=Oki-YP8PGCU"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.executive-magazine.com",
+       "ref_id": "turn0search23",
+       "snippet": "**Price: $444 TTC** ... - Gaming Mode ... Samsung 27-inch curved monitor, model LS27D590C. ... Samsung Lebanon",
+       "title": "# SAMSUNG\n## Curved Monitor\n\n### Curved for Ultima",
+       "url": "https://www.executive-magazine.com/wp-content/uploads/2022/07/EX193_aug15-reduced.pdf#page=21"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit24",
+       "snippet": "As the title says, I am looking for a new monitor to replace my old dead one **MSI G274QPF E2 27″ 2560 x 1440 180Hz",
+       "title": "Looking for a good  27\" 1440 monitor",
+       "url": "https://www.reddit.com/r/Monitors/comments/1sc5cw7/looking_for_a_good_27_1440_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "As the title says, I am looking for a new monitor to replace my old dead one **MSI G274QPF E2 27″ 2560 x 1440 180Hz",
+       "title": "Looking for a good 27\" 1440 monitor",
+       "url": "https://www.reddit.com/r/pcmasterrace/comments/1sc5jrk/looking_for_a_good_27_1440_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn0search26",
+       "snippet": "| Model Number | GNV27DB2 | ... | Refresh Rate | 144Hz |",
+       "title": "VIOTEK GNV27DB2 27 Inch Curved 144hz Gaming Monitor User Manual",
+       "url": "https://manuals.plus/m/8e74b991f9553a28e2d42b2e3abd5b470d838f9cc6c0cf0a97403b2ed34aef77_optim.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "boulanger.scene7.com",
+       "ref_id": "turn0search27",
+       "snippet": "# HKC V2718S 27 Inch IPS Gaming Monitor, 1080P 144Hz, Hardware Low Blue Light, HDMI/VGA",
+       "title": "# HKC V2718S 27 Inch IPS Gaming Monitor, 1080P 144Hz, Hardware Low Blue Light, HDMI/VGA",
+       "url": "https://boulanger.scene7.com/is/content/Boulanger/6940017327414_f_0#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit28",
+       "snippet": "ASUS VY279 Gaming Monitor – Like New – Excellent Condition ✅ ASUS VY279 27-inch Full HD Monitor. ... 💰 Price is ​negotiable.",
+       "title": "ASUS VY279 27\" 1ms 120Hz Gaming Monitor – Like New – Barely Used| 130 USD negotiable",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1wam9iy/asus_vy279_27_1ms_120hz_gaming_monitor_like_new/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit29",
+       "snippet": "2. https://pcandparts.com/samsung-27dg502-27-odyssey-g5-2k-qhd-180hz-1ms-gaming-monitor/ ... 2- 1080 on 24inch is not bad at all if monitor has good colors and IPS monitor. 2k on 27inch is better",
+       "title": "I need a 144hz or 240hz, 2k ,24' or 27' monitor under 300 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1emzuze"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube30",
+       "snippet": "A 27-inch 4K 144Hz display, LG Nano IPS, and even 100W USB-C charging? ... 00:00 4K 144Hz at this price? ... #GroupBuy #4KMonitor #BudgetMonitor #Geekstar",
+       "title": "This spec for $250 is insane... 4K 144Hz Monitor [Geekstar Group Buy] - YouTube",
+       "url": "https://www.youtube.com/watch?v=Rieoj9WIu5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit31",
+       "snippet": "Hello guys, I just need help picking the right monitor, I searched all the available monitors in my country with these specs (27 inch, QHD,",
+       "title": "Which one should I buy",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/175eo0f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news32",
+       "snippet": "MSI's monitor range has consistently impressed us in tests, whether you're looking for an office upgrade, a new gaming set-up, or a back-to-school display for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TSJRCAqOec5f4EutbpborlhnZGcSZv5TIbftHzX4xcDBoLshfScVXD1DFHbOJPG3r__PXfprh86n94UF08iibq9DH1fHXKgtRsnwc_gKc4PFr4XM21XMkPpaulYDaA4j",
+       "title": "MSI is on a mission to upgrade your WFH setup with this 27-inch budget business monitor dropping to under $90",
+       "url": "https://www.techradar.com/pro/msi-is-on-a-mission-to-upgrade-your-wfh-setup-with-this-27-inch-budget-business-monitor-dropping-to-under-usd90"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news33",
+       "snippet": "Screen size: 27-inch | Panel type: IPS | Aspect ratio: 16:9 | Resolution: 2560 x 1440 | Response time: 1 ms | Refresh rate: 200Hz",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cRsLEupSevt_diZ2mZ5A5zGYNqjrd60kwJwH8n2HFDUVPQFLqXNMm0fjYuxO3KL9GI105KLCiyFTstLtiBoGzdcmEDdh5esh7JqWh0ey5wlIP3THXOCTOJ5LjPK6qyUI",
+       "title": "Best gaming monitors in 2026: the pixel-perfect panels I'd buy myself",
+       "url": "https://www.pcgamer.com/best-gaming-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit34",
+       "snippet": "You can look at pc and parts they have a Samsung 27 inch QHD monitor for around that price ... I mean it all depends",
+       "title": "Looking for a high end monitor to be my main out of 3 monitors paying up to $250 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1eg08w7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn0news35",
+       "snippet": "Priced at just $129.99, this 27-inch Dell SE2726HGS gaming monitor is a strong entry into the market, with a very affordable price that puts it",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KGz_wncV1Kkw4loKS89tM0TP22ihUvDfQEnjVw2t_PWf0D3Gply0ewbYlMqSl_Pjhgs46t-JZkevdp5A0LdtMO1rsWp6WPLPPNRrLmJHMRigFhLGq1qRgBcc5xTrQQsx",
+       "title": "Dell launches new budget 1080p gaming monitor with an ultra-fast 240Hz refresh rate for less than $130 - new 27-inch IPS display includes AMD FreeSync support and 0.5ms response time",
+       "url": "https://www.tomshardware.com/monitors/gaming-monitors/dell-launches-new-budget-1080p-gaming-monitor-with-an-ultra-fast-240hz-refresh-rate-for-less-than-usd130-new-27-inch-ips-display-includes-amd-freesync-support-and-0-5ms-response-time"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit36",
+       "snippet": "Hi, I'm on a tight budget, i live in Lebanon and therefore dont have a wide variation of options. ... Now I increased my budget",
+       "title": "How to choose between monitors with same specs?",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/ujxje2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn0news37",
+       "snippet": "The Pro MP245PDG is MSI's latest premium 24in monitor. ... The integrated KVM switch and 98 watts of USB-C power delivery makes light work of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4bnyRtWSxmu-TUnOZlnABDLQSQgypMUcmYwebjvP8iB81xoeIcwe1xB9nDPncToyCXgsR5oFX7Q7_ef07EOGBlTCybuQF8seZmc0751EI2jWxgBXLzSKwbuZ5kfrMLet",
+       "title": "MSI MP245PDG review",
+       "url": "https://www.itpro.com/hardware/monitors/msi-mp245pdg-review-is-this-the-perfect-24in-business-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit38",
+       "snippet": "# 🎮 27-Inch 1440p Gaming Monitor Deals – After Black Friday & Cyber Monday (December 2026) ... | **SANSUI WQHD Gaming** | 27\" | 1440p",
+       "title": "🎮 27-Inch 1440p Gaming Monitors – After Black Friday & Cyber Monday (December 2026) No OLED, QD-OLED or Mini-LED panels",
+       "url": "https://www.reddit.com/r/monitordeals/comments/1ybfcab/27inch_1440p_gaming_monitors_after_black_friday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit39",
+       "snippet": "I am interested in buying 32 inch Samsung Neo g7 Odyssey 4k monitor because people are saying that it's an amazing gaming monitor. I know",
+       "title": "From where can I buy the monitor that I want",
+       "url": "https://www.reddit.com/r/lebanon/comments/15tvuvu"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit40",
+       "snippet": "* **BenQ MOBIUZ 27 Inch 144Hz IPS Gaming Monitor | Ex2710** - $375.00 ... * **MSI MAG 274QRF QD E2 27\" WQHD Gaming Monitor |",
+       "title": "Struggling to choose a monitor, help me pick from my local list!",
+       "url": "https://www.reddit.com/r/buildapc/comments/1f5lz64"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon AOC 27B36X $150 961souq specs IPS monitor ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon AOC 27B36X $150 961souq specs IPS monitor",
+       "Lebanon AOC 24B36X 144Hz price",
+       "Lebanon 24 inch 180Hz gaming monitor price USD monitor",
+       "site:bromlebnen.com 24\" 144Hz monitor Lebanon in stock under 200"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news11",
+       "snippet": "34E6UC | 34-inch | 1440p | 180 Hz: was $359.99 now $239.99 This Koorui is currently our pick for the best budget ultrawide gaming monitor,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/T1_aSbIjjV-OLcHzJt_JuOY-qEzSx4Xa_rae78bcBMUZpwQqIQ3r_tzcX4iJldNRdu_jwYlABw9ESI3ykzUkri770Zq8RlDu1j4W45XeP3yAsxoKgDHACKcFUT_z-NGU",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news12",
+       "snippet": "For my straight-up favorite pick, I'd be getting the 320 Hz Alienware panel for $180 at Newegg. ... Pro MP243L | 24-inch | 1080p |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gFxlLk-O0iO-Gc4r-0_LqphSLcg1CdkrkGtj-gxX6RLFxyrNUy0mU5qeJuyUp37XHRlidn3TzV5xY1iHmTBdxwwZYebyIPOTR2MCpxvLEYjKMxltD_4j5Ri6zVezj0Mr",
+       "title": "As a life-long competitive Counter-Striker, these are the high-refresh rate gaming monitor deals I'm salivating over for Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/as-a-life-long-competitive-counter-striker-these-are-the-high-refresh-rate-gaming-monitor-deals-im-salivating-over-for-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news13",
+       "snippet": "It has a 24-inch 1080p IPS panel, a 100Hz refresh rate, and even a game mode. ... 27\" Odyssey G5 (1440p/180Hz): was $349 now $209",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/noBaIMaUDZxrQlePZPUUOjicd-85Otp2jK-VlR41qV13zwdqqLn2CutNusYl1-GiNwUNLyVdtvCC6_nS4CmG5RJlmTw5EX1WRfkf7UWOJPKzeytIc3xeleL4WS6F5Tcg",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news14",
+       "snippet": "Nitro VG277U Xbiip | 27-inch | 240 Hz: was $349.99 now $269 Behold, the new OLED gaming monitor price champion. ... GO27Q24A | 27-inch |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0s6W_nF0esVEKA5FmsiLErSUvTsUr5My5nAqpLJT7I5yqjFBJ9kEQVs2kJkPndOHIZO7ltfikQJfLh03_pWla25NuNWyLAvb3s4-0Jh9dP0JEbD1ipNbBqCiWtw9rf9v",
+       "title": "Plenty of sub-$300 OLED gaming monitors to go around: 27-inch, 240 Hz, QD-OLEDs from Acer, Alienware, AOC, and Gigabyte",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/plenty-of-sub-usd300-oled-gaming-monitors-to-go-around-this-black-friday-27-inch-240-hz-qd-oleds-from-acer-alienware-aoc-and-gigabyte/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news15",
+       "snippet": "With its 27-inch (2560 x 1440) OLED panel rocking a 240Hz refresh rate and incredibly low 0.03ms response time, this has \"gaming\" written all over",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SL1KQVMe5QN5Z8TBrxNAetRw2xs4ZqTG0PPEkcGTPMRVXD_V5Sp4RS2Qg1JuTVtpu9hgdbw_1lbH42lvsRcI34p7BaPWnBYf5rz65s_jCokbgBiZ7mL_yhgWZAADAwdG",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news16",
+       "snippet": "G3 G31H 27-inch: was $139.99 now $89.99 It may have a budget price tag - which is even more of a bargain with this $50",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lJWWiWvcgkpG9W0hZbTddX_zA-z0Ku9H609ER6GDeDgpI89G0qkniecWox-ZAMmZRS4uEq5Lj6Cw9yovTnM9_oIY5rDG1aOlzhBIdJR6rvymmEshp23x2j9SQNgeIrWl",
+       "title": "Cyber Monday monitor deals 2026: huge discounts on displays from Samsung, LG, Alienware, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-monitor-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "As of 20 Nov 2026, the AOC 24B36X 23.8\" costs from $105 at Ayoub Computers to $115 at the shops in Lebanon that have it",
+       "title": "AOC 24B36X 23.8\" - Compare 3 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/3d2051e5-193d-4932-8df4-dee72a4fe2d5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search1",
+       "snippet": "Image: Gadgetlb logo Gadgetlb In stock AOC 24B36X 24\" FHD IPS Gaming Monitor with 144Hz - 23.8\"",
+       "title": "AOC 24B36X 24\" FHD - IPS Gaming Monitor with 144Hz price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/compare/p/aoc-24b36x-24-fhd-ips-gaming-monitor-with-144hz-g100489"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search2",
+       "snippet": "Image: AOC 24B36X 24\" FHD - IPS Gaming Monitor with 144Hz ... AOC 24B36X 24\" FHD - IPS Gaming Monitor with 144Hz Cheapest | 961Souq",
+       "title": "Aoc 24b36x 24\" Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2caad536-a2a4-4ba0-a792-2598e5964fd3"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn1search3",
+       "snippet": "* Image: AOC 24B36X 23.8\" 144 Hz Monitor ... # AOC 24B36X 23.8\" 144 Hz Monitor",
+       "title": "AOC 24B36X 23.8\" 144 Hz Monitor | CyberPlus",
+       "url": "https://cyberpluslb.com/products/aoc-24b36x-23-8-144-hz-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn1search4",
+       "snippet": "The ViewSonic VX2479-HD-PRO is a 24-inch FHD (1920 x 1080) IPS gaming monitor with a 180Hz refresh rate and 1ms response time. ... ### How",
+       "title": "ViewSonic VX2479-HD-PRO 24\" FHD 180Hz IPS Gaming Monitor by ViewSonic | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/RbQwL5tymuxE4aXLbFH2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobicarelb.com",
+       "ref_id": "turn1search5",
+       "snippet": "Image: AOC 24G4 24 inch 180Hz Gaming Monitor ... Dominate the game in Lebanon with the AOC 24G4 180Hz Gaming Monitor.",
+       "title": "AOC 24G4 24 inch 180Hz Gaming Monitor | Mobicareleb",
+       "url": "https://www.mobicarelb.com/shop/24g4-aoc-24g4-24-inch-180hz-gaming-monitor-2467"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search6",
+       "snippet": "Listed under | AOC ... Image: Pcandparts logo Pcandparts In stock AOC 24G4E 24″ 180Hz 0.5ms Gaming Monitor",
+       "title": "AOC 24G4E 24″ 180Hz 0.5ms Gaming Monitor price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/p/aoc-24g4e-24-180hz-0-5ms-gaming-monitor-p446613"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn1search7",
+       "snippet": "The lowest price for ViewSonic VX2479-HD-PRO 24\" FHD 180Hz IPS Gaming Monitor in Lebanon today is $145 (≈ 12,978,000 LBP) at Gadget LB, compared across",
+       "title": "ViewSonic VX2479-HD-PRO 24\" FHD 180Hz IPS Gaming Monitor price in Lebanon: $145, compare 5 shops | SoukCompare",
+       "url": "https://soukcompare.com/p/159664-viewsonic-vx2479-hd-pro-24-180hz-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn1search8",
+       "snippet": "# AOC monitors in Lebanon ... AOC AOC 24B36X 23.8\" IPS FHD 144Hz",
+       "title": "AOC monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/aoc"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcstationlb.com",
+       "ref_id": "turn1search9",
+       "snippet": "ViewSonic VX2428J 24″ FHD 180Hz Fast IPS Gaming Monitor ... * Image: ASUS VG258QR 24.5-inch Full HD 165Hz gaming monitor front view",
+       "title": "Gaming Monitors in Lebanon | PC Station LB",
+       "url": "https://pcstationlb.com/collections/gaming-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn1search10",
+       "snippet": "Pay cash on delivery anywhere in Lebanon. ... Availability [Input] In stock only Price (USD) ... ### Koorui 24E6CA 24 inch FHD 180Hz 1ms 1500R",
+       "title": "Gaming Monitors – Shop online in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/index.php/en/c/gaming-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.aoc.com",
+       "ref_id": "turn1search17",
+       "snippet": "| Panel | Model name | | 27B36X |",
+       "title": "# Specification",
+       "url": "https://www.aoc.com/api/asset/pi47096?ext=pdf#page=26"
+      },
+      {
+       "type": "text_result",
+       "domain": "aoc.com",
+       "ref_id": "turn1search18",
+       "snippet": "27B36X ... AOC ... IPS ... 1500:1",
+       "title": "27B36X\nEnhance your setup with the 27B36X\n27\" FHD",
+       "url": "https://aoc.com/us/products/815/leaflet?language=en-US#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.aoc.com",
+       "ref_id": "turn1search19",
+       "snippet": "Panel None | Model name Driving system | 27B36X TFT Color LCD | | --- | --- | --- | --- | --- Panel None",
+       "title": "LCD Monitor",
+       "url": "https://www.aoc.com/api/asset/pi39381?ext=pdf&name=AOC+27B36X_English+0620#page=26"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.aoc.com",
+       "ref_id": "turn1search20",
+       "snippet": "| Panneau | Nom du modèle | | 27B36X |",
+       "title": "# Spécifications",
+       "url": "https://www.aoc.com/api/asset/pi39409#page=27"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn3.evostore.io",
+       "ref_id": "turn1search21",
+       "snippet": "| Model Name | 24B36X | | Brand | AOC | ... | Max Refresh rate | 144 Hz |",
+       "title": "GENERAL\n\n| Label | Value |\n|---|---|\n| Model Name",
+       "url": "https://cdn3.evostore.io/documents/fusion/fus_932102_datasheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.aoc.com",
+       "ref_id": "turn1search22",
+       "snippet": "Düzenleme ve Servis: Lütfen CD kılavuzundaki veya www.aoc.com adresindeki Düzenleme ve Servis Bilgilerine bakınız (satın aldığınız modeli ülkenizde bulmak ve Destek sayfasında Düzenleme ve Servis",
+       "title": "Düzenleme ve Servis: Lütfen CD kılavuzundaki veya www.aoc.com adresindeki Düzenleme ve Servis Bilgilerine bakınız (satın aldığınız modeli ülkenizde bulmak ve Destek sayfasında Düzenleme ve Servis Bilgilerini görmek için).",
+       "url": "https://www.aoc.com/api/asset/pi39421?ext=pdf#page=26"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit23",
+       "snippet": "Samsung Odyssey G5 27″ 165Hz Curved Gaming Monitor | LS27CG552EMXUE| ... Howe usually iza monitor used ma Fi shi mnzoo3 Fi usually. bi koon 2ktar",
+       "title": "I need a 2k 144-165-180hz monitor, preferably used w under 250 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1hzgeeo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube24",
+       "snippet": "# AOC Q24B36X Review - CHEAP 24\" 1440p 144Hz Gaming Monitor! ... This is AOC's Q24B36X, an ultra-budget 24 inch 1440p 144Hz IPS gaming monitor,",
+       "title": "AOC Q24B36X Review - CHEAP 24” 1440p 144Hz Gaming Monitor! - YouTube",
+       "url": "https://www.youtube.com/watch?v=3gzLlyErslQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit25",
+       "snippet": "I have a Samsung Essentials 24\" 60Hz monitor. ... Here are some sites available in my country Lebanon ... no tax https://pcandparts.com/product/aoc-q27g4f-27-180hz-0-5ms-qhd-gaming-monitor/?",
+       "title": "Looking for a good 27\" 1440 monitor",
+       "url": "https://www.reddit.com/r/pcmasterrace/comments/1sc5jrk/looking_for_a_good_27_1440_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit26",
+       "snippet": "As the title says, I am looking for a new monitor to replace my old dead one **MSI G274QPF E2 27″ 2560 x 1440 180Hz",
+       "title": "Looking for a good  27\" 1440 monitor",
+       "url": "https://www.reddit.com/r/Monitors/comments/1sc5cw7/looking_for_a_good_27_1440_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube27",
+       "snippet": "# AOC 24B36X Review: The Cheapest 144Hz Monitor on the Market - A Bargain or a Scam? ... What features did AOC 24B36X have to",
+       "title": "AOC 24B36X Review: The Cheapest 144Hz Monitor on the Market - A Bargain or a Scam? - YouTube",
+       "url": "https://www.youtube.com/watch?v=qkcMQiq0xH4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news28",
+       "snippet": "You get a 24-inch 1080p VA curved panel running at 180Hz, a height-adjustable ergonomic stand, Adaptive Sync, and built-in speakers - at a price that's",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xMlnrdOEhBSAvJwtHhTdGNubZqeqtStlfZ0ptxQqSFhPeSG_8pNdCM8BFR0uo-CoVeVYBcKbdSZsx8jPEYw8-up0fy1jooCnyjltQ7r1osqxHAe2csriycKlyNsQpJKN",
+       "title": "This curved MSI MAG 242C monitor is now under $100, making it the budget productivity upgrade for your home office setup - but this Best Buy deal ends soon",
+       "url": "https://www.techradar.com/pro/this-curved-msi-mag-242c-monitor-is-now-under-usd100-making-it-the-budget-productivity-upgrade-for-your-home-office-setup-but-this-best-buy-deal-ends-soon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit29",
+       "snippet": "ولا شاشة الAOC 24B36X 23.8'' Full HD IPS؟ ... * Resolution: 1920 × 1080 (Full HD) @ up to 144 Hz",
+       "title": "انهي شاشة احسن؟؟",
+       "url": "https://www.reddit.com/r/EgyptTech/comments/1vy0wef/انهي_شاشة_احسن/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn1news30",
+       "snippet": "Y si estás buscando un monitor QHD económico y que te sirva para jugar o trabajar, los nuevos AOC Q24B36X y AOC Q27B36X son perfectos",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RH1b9jJuv7MpjXuzI8pT0BiXQ1XNNjhrDe7-mMBOU3VOscHyn0C36s5-qfaYslIdfQ1I7cCuFE9ZEyTL0DGJdB0iRX2638_apMTCWcqYqRxJ4q_Pr9AY_eBuAIQNrb7YSuCyvRICOUDVtHOL2-0a2LVPyuAvCx3mBJI2rISTz2WjPv2nubD3lAsmpQqiZYYD8vSBbeYqlohEidog38xTgk2EBnDuBHM-X4e71k4bk-o",
+       "title": "AOC presenta dos monitores QHD económicos perfectos para jugar o trabajar",
+       "url": "https://cincodias.elpais.com/smartlife/gadgets/2026-03-16/aoc-presenta-dos-monitores-qhd-economicos-perfectos-para-jugar-o-trabajar.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn1news31",
+       "snippet": "Samsung's speedy 24-inch 180Hz gaming monitor hits historical all-time $109 low — nearly half-price Odyssey G3 G30D is $90 off on stellar sale for Prime",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/3y6RJTD2wBk2R7daGL4Uuf-1280-80.jpg",
+       "title": "Samsung's speedy 24-inch 180Hz gaming monitor hits historical all-time $109 low - nearly half-price Odyssey G3 G30D is $90 off on stellar sale for Prime Day",
+       "url": "https://www.tomshardware.com/monitors/gaming-monitors/samsung-24-inch-180hz-gaming-monitor-prime-day-2025"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit32",
+       "snippet": "| SAMSUNG Odyssey G3 | 24\" | VA | 180Hz | 1ms MPRT | HDR10 | AMD FreeSync | ~~$199.99~~ ***$99.99*** | ... | Brand",
+       "title": "Cyber Monday 2026: Gaming Monitor Deals Worth Checking Out",
+       "url": "https://www.reddit.com/r/GamingMonitorDeals/comments/1y8ln26/cyber_monday_2026_gaming_monitor_deals_worth/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit33",
+       "snippet": "**NEW LIST:** OLED Gaming Monitor Black Friday Deals! ... | Brand | Size | Panel | Refresh Rate | Response Time | HDR | Features",
+       "title": "Black Friday 2026: Gaming Monitor Deals Worth Checking Out",
+       "url": "https://www.reddit.com/r/GamingMonitorDeals/comments/1y24pe5/black_friday_2026_gaming_monitor_deals_worth/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit34",
+       "snippet": "| **Sceptre E248B-FPT168** | **IPS 24-inch Gaming Monitor 180+Hz DP x2 HDMI x2 1ms 100% sRGB Build-in Speakers Machine Black 2026** | **$89** |",
+       "title": "✨🛒 Amazon Spring Deals On Monitors For [Gamers/Streamers/Content Creators & General Use/Productivity/Work] Are All Here!!🔥🖥️🥳",
+       "url": "https://www.reddit.com/r/monitor/comments/1s3sat6/amazon_spring_deals_on_monitors_for/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit35",
+       "snippet": "| **Sceptre E248B-FPT168** | **IPS 24-inch Gaming Monitor 180+Hz DP x2 HDMI x2 1ms 100% sRGB Build-in Speakers Machine Black 2026** | **$89** |",
+       "title": "✨🛒 Amazon Spring Deals On Monitors For [Gamers/Streamers/Content Creators & General Use/Productivity/Work] Are All Here!!🔥🖥️🥳",
+       "url": "https://www.reddit.com/r/monitordeals/comments/1s3s7gt/amazon_spring_deals_on_monitors_for/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit36",
+       "snippet": "Hi, right now I have a Samsung LF24T350FHEXXM which is 1080p and has a 75Hz refresh rate. I wanted to upgrade to a higher refresh",
+       "title": "Choosing a monitor for gaming and day to day tasks.",
+       "url": "https://www.reddit.com/r/monitor/comments/1mgnwgg"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit37",
+       "snippet": "| **MSI MAG 242C 24-inch 1920 x 1080 \\(FHD\\) Gaming Monitor, 180Hz, Adaptive-Sync, HDMI, DisplayPort, VESA Mountable, Tilt, Height Adjustable, Speaker, 1ms, Black** | **$99**",
+       "title": "✨🛒 Amazon Black Friday Gamers/Streamers/Content Creator Monitors & General Use/Productivity/Work ] Are Here!!🔥🖥️🥳",
+       "url": "https://www.reddit.com/r/monitordeals/comments/1p8q1p4/amazon_black_friday_gamersstreamerscontent/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit38",
+       "snippet": "| **AOC C24G42E 24\" Curved 1500R Frameless Ultra-Fast Gaming Monitor, FHD 1080p, 180Hz 0.5ms MPRT, HDMI 2.0 x2, Display Port x1, HDR, Speakers 2W x2,",
+       "title": "🔥🖥️🥳AMAZON PRIME DAY MONITOR DEALS ARE HERE [Gamers/Streamers/Content Creator Monitors & General Use/Productivity/Work ] 🔥🖥️🥳",
+       "url": "https://www.reddit.com/r/monitor/comments/1uddok5/amazon_prime_day_monitor_deals_are_here/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit39",
+       "snippet": "| **AOC C24G42E 24\" Curved 1500R Frameless Ultra-Fast Gaming Monitor, FHD 1080p, 180Hz 0.5ms MPRT, HDMI 2.0 x2, Display Port x1, HDR, Speakers 2W x2,",
+       "title": "🔥🖥️🥳AMAZON PRIME DAY MONITOR DEALS ARE HERE [Gamers/Streamers/Content Creator Monitors & General Use/Productivity/Work ] 🔥🖥️🥳",
+       "url": "https://www.reddit.com/r/monitordeals/comments/1udd0ge/amazon_prime_day_monitor_deals_are_here/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "AOC 24G4 Lebanon price 24 180Hz ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "AOC 24G4 Lebanon price 24 180Hz",
+       "AOC 24G4E price Lebanon $",
+       "ViewSonic VX2479-HD-PRO Lebanon price 145 specs",
+       "AOC 27B36X Lebanon $150 144Hz 27 inches"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn2news12",
+       "snippet": "H27D9 | 27-inch | 1440p | 120 Hz: was $19999 now $127.99 Though the refresh rate isn't killer, the size is decent, and the resolution",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ATbdqlncMKx_G0atFxQnvBNJtfNlM0UrAdTQJuw7TvxxpKXv6-Z-PIau3s3SnqcW8OROw5J5SI7TavS4bHNHWi-du937d0Cto5lYDQpyXYvEmk1OpDPrwA4P1J0O_BnJ",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search0",
+       "snippet": "$150.00 is the lowest price across these stores in the last 30 days. ... Image: 961souq logo 961souq In stock AOC 27B36X - 27” FHD",
+       "title": "AOC 27B36X - 27” FHD IPS Gaming Monitor with 144Hz price in Lebanon - compare 4 stores",
+       "url": "https://www.bromlebnen.com/compare/p/aoc-27b36x-27-fhd-ips-gaming-monitor-with-144hz-g83895"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search1",
+       "snippet": "Lowest price: 150 USD at 961souq, 4 stores compared. ... AOC 27B36X 27-inch 144Hz monitor delivers smooth and responsive performance for gaming, work, and daily",
+       "title": "AOC 27″ 144Hz Monitor | 27B36X price in Lebanon - compare 4 stores",
+       "url": "https://www.bromlebnen.com/p/aoc-27-144hz-monitor-27b36x-p444772"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search2",
+       "snippet": "Image: AOC 27B36X - 27” FHD IPS Gaming Monitor with 144Hz ... As of 18 Nov 2026, the AOC 27B36X 27\" costs from $167 at",
+       "title": "AOC 27B36X 27\" - Compare 4 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6b50cac9-c0c0-4ad8-ad15-60777c7316a5"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn2search3",
+       "snippet": "The lowest price for ViewSonic VX2479-HD-PRO 24\" FHD 180Hz IPS Gaming Monitor in Lebanon today is $145 (≈ 12,978,000 LBP) at Gadget LB, compared across",
+       "title": "ViewSonic VX2479-HD-PRO 24\" FHD 180Hz IPS Gaming Monitor price in Lebanon: $145, compare 5 shops | SoukCompare",
+       "url": "https://soukcompare.com/p/159664-viewsonic-vx2479-hd-pro-24-180hz-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn2search4",
+       "snippet": "### How much does the ViewSonic VX2479-HD-PRO 24\" FHD 180Hz IPS Gaming Monitor cost in Lebanon?",
+       "title": "ViewSonic VX2479-HD-PRO 24\" FHD 180Hz IPS Gaming Monitor by ViewSonic | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/RbQwL5tymuxE4aXLbFH2"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn2search5",
+       "snippet": "* Image: AOC 24G4 23.8\" FHD 180 Hz Monitor ... * Delivery across Lebanon",
+       "title": "AOC 24G4 23.8\" FHD 180 Hz Monitor | CyberPlus",
+       "url": "https://cyberpluslb.com/products/aoc-24g4-23-8-fhd-180-hz-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "igoteck.com",
+       "ref_id": "turn2search6",
+       "snippet": "# AOC 27B36X 27″ FHD IPS 144Hz Monitor ... Contrast ratio | 1500:1",
+       "title": "AOC 27B36X 27\" FHD IPS 144Hz Monitor Price in Lebanon | iGoteck",
+       "url": "https://igoteck.com/product/aoc-27b36x-27-fhd-ips-144hz-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn2search7",
+       "snippet": "Shop PC components Monitors AOC 27B36X 27\" 144Hz ... The AOC 27B36X 27\" 144Hz is a 27-inch monitor with a 144 Hz refresh rate. It",
+       "title": "AOC 27B36X 27\" 144Hz price in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/products/aoc-27b36x-27-144hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search8",
+       "snippet": "### AOC 24G4 24″ 180Hz Gaming Monitor ... ### AOC 24G4E 24″ 180Hz 0.5ms Gaming Monitor",
+       "title": "AOC at Mojitech - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/mojitech.net/aoc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobicarelb.com",
+       "ref_id": "turn2search9",
+       "snippet": "Dominate the game in Lebanon with the AOC 24G4 180Hz Gaming Monitor.",
+       "title": "AOC 24G4 24 inch 180Hz Gaming Monitor | Mobicareleb",
+       "url": "https://www.mobicarelb.com/shop/24g4-aoc-24g4-24-inch-180hz-gaming-monitor-2467"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search10",
+       "snippet": "### AOC 27B36X 27\" FHD IPS 144Hz Gaming Monitor ... from 150 USD at 4 stores Updated 2 days ago View at Lordcell↗",
+       "title": "Monitors at Lordcell - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/lordcell.com/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn2search11",
+       "snippet": "# AOC 24G4E price in Lebanon",
+       "title": "AOC 24G4E Price in Lebanon — $138 | Compare 4 Stores | One Souq",
+       "url": "https://onesouqlb.com/product/16211-aoc-24g4e"
+      },
+      {
+       "type": "text_result",
+       "domain": "aoc.com",
+       "ref_id": "turn2search13",
+       "snippet": "27B36X ... AOC ... 48 -144Hz ... Screen size (inch) ... 1500:1",
+       "title": "27B36X\nEnhance your setup with the 27B36X\n27\" FHD",
+       "url": "https://aoc.com/ca-en/products/815/leaflet?language=en#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.aoc.com",
+       "ref_id": "turn2search14",
+       "snippet": "Panel None | Model name Driving system | 27B36X TFT Color LCD | | --- | --- | --- | --- | --- Panel None",
+       "title": "LCD Monitor",
+       "url": "https://www.aoc.com/api/asset/pi39381?ext=pdf&name=AOC+27B36X_English+0620#page=26"
+      },
+      {
+       "type": "text_result",
+       "domain": "aoc.com",
+       "ref_id": "turn2search15",
+       "snippet": "24G4 ... AOC ... 48-180Hz",
+       "title": "Unleash the power of the G4 series with the 24G4X – a",
+       "url": "https://aoc.com/us/products/678/leaflet?language=en-US#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.aoc.com",
+       "ref_id": "turn2search16",
+       "snippet": "| Panneau | Nom du modèle | | 27B36X | ... | Autres | Résolution maximale | | 1920x1080@144Hz |",
+       "title": "# Spécifications",
+       "url": "https://www.aoc.com/api/asset/pi39409?ext=pdf&name=AOC+27B36X_french#page=27"
+      },
+      {
+       "type": "text_result",
+       "domain": "mmd-aoc2.oss-cn-hongkong.aliyuncs.com",
+       "ref_id": "turn2search17",
+       "snippet": "AOC ... 27B36X ... • High Contrast Ratio 1500:1 • 144Hz Refresh Rate and 0.5ms Response Time",
+       "title": "Reference_AOC_144Hz 27B36X Leaflet",
+       "url": "https://mmd-aoc2.oss-cn-hongkong.aliyuncs.com/Products/Monitors/B%20Line/B36/27B36X/27B36X_Leaflet_144Hz.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.aoc.com",
+       "ref_id": "turn2search18",
+       "snippet": "<tr><td rowspan=\"5\">Panel</td><td>Modellname</td><td>27B36X</td></tr> ... <tr><td>Maximale Auflösung</td><td>1920x1080@144Hz</td></tr>",
+       "title": "Spezifikation",
+       "url": "https://www.aoc.com/api/asset/pi39401?ext=pdf&name=AOC+27B36X_german#page=27"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube19",
+       "snippet": "# AOC 24G4E Monitor $99 | Fast IPS | 180hz | 0.5ms | Best Value 2025 Amazon (No speakers)",
+       "title": "AOC 24G4E Monitor $99 | Fast IPS | 180hz | 0.5ms | Best Value 2025 Amazon (No speakers) - YouTube",
+       "url": "https://www.youtube.com/watch?v=Vo0hNhzRkEE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit20",
+       "snippet": "Aoc 24g4 is well-reviewed, has good colors and good motion performance.. it has 180hz instead of 120hz.. just bought mine at around P9,000 last december",
+       "title": "Monitor at around 7k-10k recos?",
+       "url": "https://www.reddit.com/r/PHbuildapc/comments/1ib5j80"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube21",
+       "snippet": "# Unboxing The AOC 27B36X ... Its 27\" FHD display delivers fluid visuals with a 144Hz refresh rate and ultra-fast 0.5ms MPRT.",
+       "title": "Unboxing The AOC 27B36X - YouTube",
+       "url": "https://www.youtube.com/watch?v=PwYpSxZTU0g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit22",
+       "snippet": "24g4 AOC on amazon for $120. ... i got myself a samsung g3 180hz :)",
+       "title": "Monitor advice",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1ncajf3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit23",
+       "snippet": "AOC 24G42E - Around the same price as the 24G4E just less, 180hz IPS, 1ms response time, contrast ratio 1000:1",
+       "title": "Samsung G4 25\", AOC 24G4E, AOC 24G42E, AOC 24G11ZE, or Xiaomi G24I?",
+       "url": "https://www.reddit.com/r/Monitors/comments/1r0wlsw/samsung_g4_25_aoc_24g4e_aoc_24g42e_aoc_24g11ze_or/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit24",
+       "snippet": "For some reason the 180Hz one is more expensive than the 200Hz one in my country. ... The only review I saw is of the",
+       "title": "AOC 24G4 180Hz vs 24G4H 200Hz",
+       "url": "https://www.reddit.com/r/Monitors/comments/1x4mo5z/aoc_24g4_180hz_vs_24g4h_200hz/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit25",
+       "snippet": "AOC 24G4 is a 24\" 1080p gaming monitor advertised to have 180Hz refresh rate with 0.5ms response time. ... The only other monitor I could",
+       "title": "AOC 24G4 is a decent monitor",
+       "url": "https://www.reddit.com/r/Monitors/comments/1hnk5pz/aoc_24g4_is_a_decent_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit26",
+       "snippet": "AOC 24G4 23.8\" IPS 180hz $120 ... If I could counter offer, what do you think is a fair price?",
+       "title": "Friend offered to sell me his AOC 24g2 monitor with no stand for $100. Is this a good deal?",
+       "url": "https://www.reddit.com/r/Monitors/comments/1kh9rto"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit27",
+       "snippet": "AssalamuAlaikum Selling AOC MONITOR MODEL G24G4E ... You have posted a WTS post so you are required to mention what you want to sell clearly,",
+       "title": "Selling AOC 180HZ IPS 0.5MS 1080P MONITOR",
+       "url": "https://www.reddit.com/r/PakGamers/comments/1k7h9tm"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit28",
+       "snippet": "the monitor came with some cables. take the display port cable and connect it to the gpu. at first it might be a good idea",
+       "title": "Can't get 180hz on my AOC Monitor",
+       "url": "https://www.reddit.com/r/PcBuildHelp/comments/1lzlxru/cant_get_180hz_on_my_aoc_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit29",
+       "snippet": "* AOC 24G4 23.8\" FHD IPS, 180Hz - **AED.515** (reading mixed reviews online about heat issue)",
+       "title": "Please suggest me a Vertical Monitor & how's AOC 24G4?",
+       "url": "https://www.reddit.com/r/DubaiGaming/comments/1glqpo1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit30",
+       "snippet": "I bought the AOC 24g4 (180hz) at 140€, it's very good, maybe check the price in your region.",
+       "title": "Looking for a budget 24 in monitor 1080p",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1eq1tiw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit31",
+       "snippet": "* AOC 2464 24\" 180hz ... According to MonitorsUnboxed on youtube (reliable & popular within the community) the current best pick is the AOC 24G4",
+       "title": "What are some good 24\" +180hz monitors under $300",
+       "url": "https://www.reddit.com/r/Monitors/comments/1i91nq0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit32",
+       "snippet": "My previous monitor was a sansui 24\" monitor with 180hz on amazon, i bought it for $100 and the price appeared to be too good",
+       "title": "Looking for a good gaming monitor on a budget",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1gt4uxq"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn2news33",
+       "snippet": "Y, como no podía ser de otra manera en un monitor gaming, los AOC Q24B36X y Q27B36X tienen una frecuencia de actualización de 144 Hz,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Rxsq4QikHXTJAnNskfP-YmxP7NjBB5-jpqPvx_oO-6rT9DESvE1wDOci0UtaHc-CyvC05md8C6L8coD9mVxpFI4HaJ4h_eTkV-0tdcRmRC4FjRy_958rkNJiMZKdouu_7Y_rYnaONhJmbjEuEk8nGdklPlrkvRdJovTn5uUrrgDaKeMqZ_0t2I3IP5F4hrrB-qerM68mwnR4MulyLZcVUMGyH1dD_vym_rTgCECG66U",
+       "title": "AOC presenta dos monitores QHD económicos perfectos para jugar o trabajar",
+       "url": "https://cincodias.elpais.com/smartlife/gadgets/2026-03-16/aoc-presenta-dos-monitores-qhd-economicos-perfectos-para-jugar-o-trabajar.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn2news34",
+       "snippet": "Screen size: 27-inch | Panel type: IPS | Aspect ratio: 16:9 | Resolution: 2560 x 1440 | Response time: 1 ms | Refresh rate: 200Hz",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wvyD4sFfAHfYc6jYrfIwheBh0UmGhcGyDhITkPCwLghz5pgzpsBpwYm21f9sSc-rTCnDbe3csq-tqk7j7-Cu-NpbUl8MOXjU_Sj3HBSnYWgKHm62ZO1p8KJm0XuTe3bJ",
+       "title": "Best gaming monitors in 2026: the pixel-perfect panels I'd buy myself",
+       "url": "https://www.pcgamer.com/best-gaming-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn2news35",
+       "snippet": "Nuevos AOC GAMING 24G4ZR y 27G4ZR: monitores gaming de 240 Hz a precios accesibles",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1OvnEqFVtRMMMJUhvVv5TEj922tyh9BOUDq5I_RkzSFOgeZCCLpbAeAPwEsMT-jKeiLd2m965vtqQvP8HeeLzSo4JlUGr7GvQWK84SSxXV2BQJyxcnTf2ZsipDFFRQdTMvsT65JL4bkBG-9IIVQYNAAlVdQCM7z7UoOUv0rE5oguVp6PjHBvbvBVEsC0JLBrOYt1uyGj9KDFsvcgujFR7t6DoA8bb75X-Gdn7XRtWGo",
+       "title": "Nuevos AOC GAMING 24G4ZR y 27G4ZR: monitores gaming de 240 Hz a precios accesibles",
+       "url": "https://cincodias.elpais.com/smartlife/gadgets/2026-02-11/nuevos-aoc-gaming-24g4zr-y-27g4zr-monitores-gaming-de-240-hz-a-precios-accesibles.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn2news36",
+       "snippet": "Price watch: ➖Acer Nitro KG271U N3bmiipx | 27-inch | 1440p | 180 Hz | IPS | $179.99 $149.99 at Amazon (save $30)A 180 Hz IPS",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/cLSSUTGWpCsgBtyAPkU9LX-845-80.jpg",
+       "title": "I've been reviewing screens since forever, and the Prime Day gaming monitor deals this year are the best I've ever seen",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/ive-been-reviewing-screens-since-forever-and-the-prime-day-gaming-monitor-deals-this-year-are-the-best-ive-ever-seen/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn2news37",
+       "snippet": "Screen Size: 24-inch | Aspect Ratio: 16:9 | Resolution: 1920 x 1080 | Refresh rate: 144Hz | Brightness: 250 nits | Response time: 1ms |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7j9snjMG-t57eMHO5mSo-P5xnono2V2FtFmAdUkBNyddVz5aHTzRYyMw3exowa9FsJmbhVoXmU1nAQwfLa6MWXDRcgvbicAbtJeu6UPacO1K_Jh_bwD1PJcsAeXenB5l",
+       "title": "The best gaming monitor 2026: the most impressive displays I've tested this year",
+       "url": "https://www.gamesradar.com/best-gaming-monitors-compared/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 216",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PhN6wg6Wz32853cX0tc18kYeS5WKsNdnoTKHiC8EExkbxxnbk6wn0WPOWqfoGkwP_kSA15FSh0k-1jbokqDM3N4IRkz2Zw5vwGIlZ8oLPG4P5FYPEpmtgMMoqewrCBFB",
+       "title": "AOC 24G4E Price in Lebanon — $138 | Compare 4 Stores | One Souq",
+       "url": "https://onesouqlb.com/product/16211-aoc-24g4e"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 167",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/EKDJY6YWwl7YE-mTiznCsQ2T0ITDvp5jYwDH5N4jXpatx8tfvniJx6mIeWpbOZemtVlYPcJb6iRTJobLk9fmnHtUoRKzE_i_gRMc3mVu99BNf6jFLmYl4VbSDDGSzZVm",
+       "title": "ViewSonic VX2479-HD-PRO 24\" FHD 180Hz IPS Gaming Monitor price in Lebanon: $132, compare 5 shops | SoukCompare",
+       "url": "https://soukcompare.com/p/159664-viewsonic-vx2479-hd-pro-24-180hz-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 571",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vfgZfJvQflZ8AFJhaLfD4FIpVmZx3B-UJx3gL6KuwAr7r6wbmnOICNal1uARbhUyE71gYgy5QiSffZntlAfmXw",
+       "title": "AOC 24B36X 24\" FHD - IPS Gaming Monitor with 144Hz price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/compare/p/aoc-24b36x-24-fhd-ips-gaming-monitor-with-144hz-g100489"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3view3",
+       "snippet": "Total lines: 582",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WArGIa1htlAYjAfI-vH-V7-XttLR1tsfyZR6h7cmK9GvTklcUYpbM-335TPcwYSLOu4sYMOIeT07AuS86zrvVw",
+       "title": "AOC 27B36X - 27” FHD IPS Gaming Monitor with 144Hz price in Lebanon - compare 4 stores",
+       "url": "https://www.bromlebnen.com/compare/p/aoc-27b36x-27-fhd-ips-gaming-monitor-with-144hz-g83895"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح أتحقّق من الأسعار والتوفّر بلبنان هالفترة، وبقارن الخيارات ضمن سقف 18 مليون ليرة."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:25:26.727Z",
+     "received": "2026-12-05T14:26:20.667Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:25:26.688Z",
+ "finished": "2026-12-05T14:26:20.696Z"
+}

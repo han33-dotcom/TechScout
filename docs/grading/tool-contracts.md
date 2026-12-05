@@ -1,11 +1,11 @@
 # Tools, state and interface (criterion 6)
 
-Issue #386. This page documents the contracts of the scout's components: the four tools the model can call
+Issue [#386](https://github.com/han33-dotcom/TechScout/issues/386). This page documents the contracts of the scout's components: the four tools the model can call
 (`app/scout/tools.py`), the model's reply, the catalogue store interface the scout reads at run time
-(`app/scout/catalog.py`, `app/scout/catalog_store.py`) and the demo page's API (`app/scout/server.py`). For each
+(`app/scout/catalog.py`, `app/scout/catalog_store.py`) and the TechScout page's API (`app/scout/server.py`). For each
 it gives the input and output schema, the validation, the error codes and what the agent (or the buyer) sees. It
-then sets out what state lives for how long, and shows one tool call and the reply the buyer sees on the demo page.
-Last, it shows the malformed-response and stale-state tests run by hand on the demo page, with screenshots.
+then sets out what state lives for how long, and shows one tool call and the reply the buyer sees on the TechScout page.
+Last, it shows the malformed-response and stale-state tests run by hand on the TechScout page, with screenshots.
 
 [`tests/test_tool_contracts.py`](../../tests/test_tool_contracts.py) checks this page against the code, so it
 cannot drift. The tool names, every error code, every documented field list and the freshness values below are
@@ -14,7 +14,7 @@ fields are the ones listed. A tool, an error code or a result field added in cod
 suite, and so does a row here with nothing behind it in code.
 
 Everything on this page is taken from code and offline fixtures. Nothing here needed a live run, a retailer
-request or a paid model call, and nothing reads the eval-20 or holdout-20 expectations or the #289 outputs.
+request or a paid model call, and nothing reads the eval-20 or holdout-20 expectations or the outputs of the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)).
 
 ## How the agent calls a tool
 
@@ -113,7 +113,7 @@ per shop, how many shops were searched in the catalogue, `searched_live` and `ol
 
 **Validation.**
 - The URL must belong to a live directory shop, with or without `www.`. The only exception is a link in the buyer's
-  own words to a seller outside the directory (#368): code reads that page (plus robots.txt) once before the first
+  own words to a seller outside the directory ([#368](https://github.com/han33-dotcom/TechScout/issues/368)): code reads that page (plus robots.txt) once before the first
   turn, and that read uses up the link's allowance whether it works or not. Afterwards `open` of the same page, in
   the link's normal form (https, the host as the network sees it, no default port or fragment, the query as
   written), returns the same observation with no request. Anything else on that site (another page, another query
@@ -124,7 +124,7 @@ per shop, how many shops were searched in the catalogue, `searched_live` and `ol
   DNS answers only, pacing, request caps and size limits.
 - A product the search already received in this run is used as read, with no second request.
 - A URL already opened in this run (by the search's pre-open or an earlier `open`) returns the same
-  observation and a `note` saying so, with no new request. Two opens of one URL at once read it once (#409).
+  observation and a `note` saying so, with no new request. Two opens of one URL at once read it once ([#409](https://github.com/han33-dotcom/TechScout/issues/409)).
   `read` is the tool that reads a page again.
 - For Shopify, the agent interface (`/api/ucp/mcp`) is tried first. When the shop does not offer it (`HTTP_4XX`,
   `CATALOG_ERROR`, `BAD_ANSWER`, `ROBOTS`, `REDIRECTS`, `NOT_PRODUCT`), the storefront's product JSON is read
@@ -144,7 +144,7 @@ per shop, how many shops were searched in the catalogue, `searched_live` and `ol
 | `description` | string | Product only. At most 1,500 characters of the shop's description, as data. |
 | `extra` | object | Optional, product only. Platform extras the reader kept. |
 | `shop_terms` | object | Optional, product only. The shop's delivery and VAT terms, re-read once per run. Only in the contract v1 scope (`scope='total'`). The default listed-price scope leaves it out. |
-| `note`, `text` | strings | Page only. "No structured product data; read the text." and the first 3,500 characters of the page text. A repeat open of a URL already read in this run (product or page) returns the same observation, and its `note` says nothing was requested again (#409). |
+| `note`, `text` | strings | Page only. "No structured product data; read the text." and the first 3,500 characters of the page text. A repeat open of a URL already read in this run (product or page) returns the same observation, and its `note` says nothing was requested again ([#409](https://github.com/han33-dotcom/TechScout/issues/409)). |
 <!-- /fields -->
 
 **What the agent sees.** The shop's own data with money as strings and an observation id it can cite, or an
@@ -191,7 +191,7 @@ what the model reads in the tool result. "Next" is what the code does about it.
 <!-- error-codes -->
 | Code | Raised by | Meaning | Agent sees / next |
 | --- | --- | --- | --- |
-| `OUT_OF_DIRECTORY` | `open`, `read` | The host is not in the reviewed shop directory, and the URL is not an open of a buyer's own link allowed for this run (#368): that link is opened once, then only served again from that read, and never read with `read`. | The code and reason. Nothing is requested. |
+| `OUT_OF_DIRECTORY` | `open`, `read` | The host is not in the reviewed shop directory, and the URL is not an open of a buyer's own link allowed for this run ([#368](https://github.com/han33-dotcom/TechScout/issues/368)): that link is opened once, then only served again from that read, and never read with `read`. | The code and reason. Nothing is requested. |
 | `SHOP_DISABLED` | `open`, `read` | The shop is in the directory but not live: disabled, or still on its admission trial. | The code, with the directory's reason. Nothing is requested. |
 | `ROBOTS` | `SafeWeb.get`, `catalog_call` | robots.txt does not allow the page, its redirect target, or the agent endpoint. | The code. The page is not read, and no other way is tried. |
 | `RATE_LIMITED` | `SafeWeb` | The shop answered HTTP 429 and refused the one retry, or the retry was not allowed (pause over 8 s, or past the deadline). Also raised when robots.txt answered 429 or 5xx: nothing on the host is read until robots.txt is asked again, after 30 s. | The code. The shop is paced at 1-4 s for the rest of the run. Two refused episodes rest it for 10 minutes. |
@@ -326,7 +326,7 @@ snapshot is fresh for 36 hours (`CATALOG_MAX_AGE`; `TECHSCOUT_CATALOG_MAX_AGE_HO
 | Field | Type and limit | Meaning |
 | --- | --- | --- |
 | `text` | string, 1-1500 characters | The buyer's request, or an answer to the scout's question. |
-| `design` | `A`, `C` or null | A is the tool loop (the default for a new search). C is the team. An answer keeps the design of the search that asked. |
+| `design` | `A`, `C` or null | A is Scout Loop (the default for a new search). C is Scout Orchestrator. An answer keeps the design of the search that asked. |
 | `follows` | string or null, at most 64 characters of `[A-Za-z0-9-]` | The run this text answers. |
 <!-- /fields -->
 
@@ -342,8 +342,7 @@ exception: it ends in the honest fallback answer described above, with `status: 
 
 ## Conversation search: the reader and the conversation API
 
-Built and merged behind `TECHSCOUT_CONVERSATION` (off on the hosted demo until
-[#593](https://github.com/han33-dotcom/TechScout/issues/593)). The full API contract (endpoints, errors, state, events,
+Built and merged behind `TECHSCOUT_CONVERSATION`, on on the hosted TechScout page since 3 Dec 2026 ([#593](https://github.com/han33-dotcom/TechScout/issues/593)). The full API contract (endpoints, errors, state, events,
 limits) is in [scout-demo-api.md](../scout-demo-api.md#conversation-api-behind-techscout_conversation); this section
 gives the two contracts the agent side depends on. The table checks above do not cover them; their own tests do.
 
@@ -376,19 +375,19 @@ that output before anything is saved (a list that fails validation, an unknown m
 | | Tool state: products already read, URLs opened, leads for the fallback, search diagnostics, shop terms read once per shop (contract v1 scope only) | `Tools` | When the run returns |
 | | Robots.txt rules, per-shop pacing and the 1-4 s slower pace after a "slow down", request counts against the per-shop (40) and per-run (220) caps | `SafeWeb` | When the run returns. Each run gets a new `SafeWeb`. |
 | | Model spend: each call reserved, dispatched and settled as a `buyer` job | Shared ledger (durable), summed in `RunResult.spend` (`settled_usd`, `uncertain_usd`) | The ledger keeps it. The agent never reads it back. |
-| **Per conversation** | The clarify turn: the buyer's turns, the scout's question and the run each answer follows | `runs` dict in the demo server | When the server process stops. A new search starts a new conversation. |
+| **Per conversation** | The clarify turn: the buyer's turns, the scout's question and the run each answer follows | `runs` dict in the TechScout page's server | When the server process stops. A new search starts a new conversation. |
 | | What the scout reads from a conversation: only the buyer's own turns, joined (`buyer_text`). The question stays out, so its words ("used", "Pro Max") are never taken as the buyer's. | The request of the follow-up run | That run. The follow-up is a new run with new evidence. Nothing observed in the first run is reused. |
 | **Per conversation** (conversation search, when switched on) | The buyer's list with the turn and quote behind each field; the messages; the cards shown with the time each was read; counters (messages, searches, shop requests, settled and uncertain spend); the write key's SHA-256; the last 20 client ids | One JSON file in `var/scout-conversations/`, replaced atomically with a version check | 30 days after its last change. Cards and prices in it are leads: a later turn reads a card's page again before showing it. |
 | | The running turn's events (progress, cards, drops), the lanes and the search started with the budget question | The API's memory | The end of the turn, or a restart (the turn is then marked interrupted) |
 | **Per day** (conversation search) | The page's spend for the UTC day, settled plus uncertain | `var/scout-conversations/day-spend.json` | The next UTC day |
 | **Per process** | A shop's 10-minute rest after two refused "slow down" episodes | `web._SLOWED` | 10 minutes, or the end of the process |
-| | Prepared catalogue indexes and word weights | `catalog._INDEXES`, the demo server's `state['weights']` | When a file changes (reloaded on a new mtime), or the end of the process |
+| | Prepared catalogue indexes and word weights | `catalog._INDEXES`, the TechScout page server's `state['weights']` | When a file changes (reloaded on a new mtime), or the end of the process |
 | **Per day** | The catalogue snapshot: one file per shop, fresh for 36 h and fetched again after 20 h | `var/scout-catalog/` and the catalogue database (runs kept 7 days, pinned runs and each shop's newest snapshot kept longer) | Replaced by the next daily run. A pinned run stays in place for an evaluation lock. |
 | **Never remembered** | Prices, stock or page text from an earlier run as evidence, the model's memory of products, one conversation in another, anything about the buyer beyond what they typed. No accounts, cookies, addresses or contact details. | | Saved run records (`var/scout-runs/`) are for audit and the page's "saved runs" list only. No run reads them as evidence. |
 
 ## The interface the user sees
 
-One search on the demo page, design A, offline: the synthetic Shopify shop "Alpha Shop" and a scripted model. It
+One search on the TechScout page, Scout Loop, offline: the synthetic Shopify shop "Alpha Shop" and a scripted model. It
 is produced by `DemoPageExample` in [`tests/test_scout_interface.py`](../../tests/test_scout_interface.py), which
 checks the values quoted here.
 
@@ -422,7 +421,7 @@ shows the summary and one card:
 ```text
 Summary of the checked offers
 Alpha Shop has the black pair at USD 42.00.
-Prices are the listed prices, before VAT and delivery.
+Prices are the shops' listed prices as shown. We don't check VAT or delivery.
 Searched live: no fresh catalogue was available.
 
 Best matches
@@ -439,13 +438,13 @@ names the read it rests on (its time and source).
 
 ## Tested at the interface
 
-Both tests drive the demo page's own endpoint (`POST /api/runs`, then `GET /api/runs/{id}` until done), with the
+Both tests drive the TechScout page's own endpoint (`POST /api/runs`, then `GET /api/runs/{id}` until done), with the
 real agent loop and checker, synthetic shops over a mock transport, and no network. They are in
 [`tests/test_scout_interface.py`](../../tests/test_scout_interface.py) and run in the normal suite. Neither needed
 a change to scout code.
 
 **Test 1, malformed model response** (`MalformedModelResponse`). The real OpenRouter adapter runs over a fake
-wire, booking in a fixture ledger. The four cases follow the #272 Sonnet C failures (E08, E11, E17, E20):
+wire, booking in a fixture ledger. The four cases follow the Sonnet Scout Orchestrator failures of the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272); E08, E11, E17, E20):
 
 - **The model answers with text that is not JSON on every call.** Each turn is asked twice. The buyer gets a
   finished run (`done`, not `error`) with a plain message saying no checked listing could be shown, and no offer
@@ -466,13 +465,13 @@ says USD 42.00.
 - **The live product page no longer answers.** The model's offer at the snapshot price is not confirmed. The
   buyer sees no offer card and no USD 99.
 
-Both tests were also shown once by hand on the running demo page, after the #289 lock ended. See
-[Shown on the running demo page](#shown-on-the-running-demo-page). No bug that gives a buyer a wrong answer was
-found. The wording issue it showed was filed as #429 and is fixed.
+Both tests were also shown once by hand on the running TechScout page, after the lock of the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) ended. See
+[Shown on the running TechScout page](#shown-on-the-running-demo-page). No bug that gives a buyer a wrong answer was
+found. The wording issue it showed was filed as [#429](https://github.com/han33-dotcom/TechScout/issues/429) and is fixed.
 
 ## Shown on the running demo page
 
-On 30 November 2026, after the #289 lock ended, the four cases below were run by hand on the real demo page
+On 30 November 2026, after the lock of the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) ended, the four cases below were run by hand on the real TechScout page
 (`app/scout/server.py`) served on 127.0.0.1:8010 and opened in a browser. The setup was offline:
 
 - **Model:** scripted. In the two malformed cases, the real OpenRouter adapter (`OpenRouterProvider`) parses replies
@@ -609,7 +608,7 @@ offer card and no "$19". The Search button is ready for another try.
 
 ![The page after the not-JSON case, before #429: "The assistant could not finish its review in time and has no checked listing to show", no offer card](../img/tool-contracts/1-not-json-answer.jpg)
 
-Since #429 the same case reads "The assistant's replies could not be used, so it could not finish its review. It
+Since [#429](https://github.com/han33-dotcom/TechScout/issues/429) the same case reads "The assistant's replies could not be used, so it could not finish its review. It
 has no checked listing to show.", and the warning names the same cause (the screenshot is from before the fix).
 
 The run record shows the retry: two attempts per turn, each `invalid_output`, then `"fallback":true` and
@@ -659,10 +658,10 @@ shown as a price.
 
 - All four cases matched the offline tests. No run ended in the page's error state. No offer appeared without a
   read from this run. No unverified amount was shown as a price.
-- **Wording (filed as #429, group 2 under #365; fixed).** After the not-JSON case, the message said the assistant
+- **Wording (filed as [#429](https://github.com/han33-dotcom/TechScout/issues/429), group 2 under [#365](https://github.com/han33-dotcom/TechScout/issues/365); fixed).** After the not-JSON case, the message said the assistant
   "could not finish its review in time", though the cause was malformed replies, not time. The note under it said
   "the answer lists related listings read in this run", though nothing was read or listed. Both now name the real
-  cause and what is listed (#429).
+  cause and what is listed ([#429](https://github.com/han33-dotcom/TechScout/issues/429)).
 - **Retries are not visible to the buyer.** The page shows only the final answer and the footer's model-call count.
   The retries are in the run record. This is a choice about how much to show, not a wrong answer, and is not filed.
 - An empty progress box is shown when no tool step ran (the not-JSON case). This is cosmetic and is noted here only.
@@ -673,5 +672,5 @@ shown as a price.
   right. The prose was written from the code at the commit of this page.
 - The model-status table describes how `ScoutAgent.run` branches. The provider's full status list belongs to
   `app/openrouter.py` and is not repeated here.
-- Design C (the team, `app/scout/pipeline.py`) uses the same readers, evidence and checker but its own roles and
-  schemas. This page covers design A's tool contracts, which are the scout's tools.
+- Scout Orchestrator (`app/scout/pipeline.py`) uses the same readers, evidence and checker but its own roles and
+  schemas. This page covers Scout Loop's tool contracts, which are the scout's tools.

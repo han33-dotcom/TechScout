@@ -1,0 +1,39 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S08",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "I want the MacBook Air 13-inch with the M4 chip, 16GB RAM and 256GB SSD, new, here in Lebanon. Max $1,100. Where is it cheapest?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T12:06:14.521Z",
+   "replied_at": "2026-12-05T12:07:13.663Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T12:06:14.521Z",
+     "received": "2026-12-05T12:07:13.663Z",
+     "status": "timeout",
+     "model": "volt",
+     "effort": "options",
+     "detail": "TimeoutError: Locator.wait_for: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\"[role=dialog][aria-label=\\\"AI shopping advisor\\\"]\") to be visible\n",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T12:06:14.499Z",
+ "finished": "2026-12-05T12:07:13.668Z"
+}

@@ -50,7 +50,7 @@ DISCOVERY_WEEKLY_READS = 600      # #434: admission reads of candidate shops (ab
 
 # fetch attempts, paid attempts, active worker milliseconds, USD, all external calls
 LIMITS = {
-    'project': (None, None, None, '500', None),
+    'project': (None, None, None, '700', None),   # raised from USD 500 by Hasan, 4 Dec 2026
     'bootstrap': (3000, 200, 10_800_000, '50', None),
     'bootstrap:international': (1000, 60, 3_600_000, '15', None),
     'maintenance': (300, 30, 1_800_000, '3', None),
@@ -323,7 +323,7 @@ class Ledger:
                 used = state['scopes'].setdefault(key, [0, 0, 0, '0', 0])
                 cap = list(LIMITS[profile])
                 if profile == 'project':
-                    cap[3] = '499'
+                    cap[3] = '699'
                 if profile == 'catalogue' and cap[0] is None:
                     cap[0] = cap[4] = daily_cap
                 for i, bound in enumerate(cap):
@@ -434,7 +434,7 @@ class Ledger:
                 if profile == 'buyer' and not job['final']:
                     cap[0], cap[1], cap[3], cap[4] = 30, 30, '0.75', 30
                 if profile == 'project' and job['kind'] != 'buyer':
-                    cap[3] = '499'
+                    cap[3] = '699'
                 for i, bound in enumerate(cap):
                     if bound is not None and Decimal(str(used[i])) + Decimal(str(values[i])) > Decimal(str(bound)):
                         raise BudgetDenied(f'{key} exhausted: {("fetches", "paid calls", "active time", "spend", "calls")[i]}')
@@ -514,7 +514,7 @@ class Ledger:
                     raise ValueError('Receipt conflicts with existing funding record')
                 return
             used = state['scopes'].setdefault('project', [0, 0, 0, '0', 0])
-            if Decimal(used[3]) + fee_usd > 500 or state['blocked']:
+            if Decimal(used[3]) + fee_usd > Decimal(LIMITS['project'][3]) or state['blocked']:
                 raise BudgetDenied('Purchase fee exceeds project allowance')
             used[3] = str(Decimal(used[3]) + fee_usd)
             state['credits'][receipt_id] = receipt

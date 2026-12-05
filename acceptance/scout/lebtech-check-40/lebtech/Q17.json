@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S17",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "I want a new MacBook Pro 16-inch with the M4 Max chip for under $1,500 in Lebanon. Where can I buy it?",
+   "reply": "I checked our live listings and the only new 16\" MacBook Pro under $1,500 right now is an older M1 model — no M4 Max at that price. Want me to show you what 16\" MacBook Pros are actually in stock, or widen the budget?\nShow all 16\" MacBook Pros\nRaise budget to $3000+\nLook at 14\" instead\nApple MacBook Pro M1 16\" · 16GB · Apple M1\n$1,050Gamma LB",
+   "links": [
+    "https://lebtechlb.com/product/2e132d43-1ee6-4f53-b0ab-601ebaca32b1"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:34:08.025Z",
+   "replied_at": "2026-12-04T15:34:20.104Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nI want a new MacBook Pro 16-inch with the M4 Max chip for under $1,500 in Lebanon. Where can I buy it?\nI checked our live listings and the only new 16\" MacBook Pro under $1,500 right now is an older M1 model — no M4 Max at that price. Want me to show you what 16\" MacBook Pros are actually in stock, or widen the budget?\nShow all 16\" MacBook Pros\nRaise budget to $3000+\nLook at 14\" instead\nApple MacBook Pro M1 16\" · 16GB · Apple M1\n$1,050Gamma LB\nMode\nGuide me\nMarket options\nCheaper\nMore powerful\nMore RAM\nLighter\nBetter battery\nA different brand\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/product/2e132d43-1ee6-4f53-b0ab-601ebaca32b1",
+    "text": "Apple MacBook Pro M1 16\" · 16GB · Apple M1\n$1,050Gamma LB"
+   }
+  ]
+ }
+}

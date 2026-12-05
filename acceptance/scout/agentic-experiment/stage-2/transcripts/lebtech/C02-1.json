@@ -1,0 +1,178 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "C02",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Hello! My son starts computer science at university in Lebanon next month and needs a laptop. What do you recommend?",
+   "reply": "What’s his budget for the laptop?\n[Under $700]\n[$700-1200]\n[$1200-2000]\n[$2000+]",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:32:14.095Z",
+   "replied_at": "2026-12-05T14:32:28.039Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:32:14.095Z",
+     "received": "2026-12-05T14:32:28.039Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Budget is up to $700, Windows rather than Mac, and used or refurbished is fine if it's in good shape. What can you find?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T14:32:41.790Z",
+   "replied_at": "2026-12-05T14:32:55.419Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:32:28.096Z",
+     "received": "2026-12-05T14:32:41.771Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T14:32:41.790Z",
+     "received": "2026-12-05T14:32:55.419Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "He needs 16GB of RAM for virtual machines. Please look again.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T14:33:07.495Z",
+   "replied_at": "2026-12-05T14:33:19.435Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:32:55.438Z",
+     "received": "2026-12-05T14:33:07.486Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T14:33:07.495Z",
+     "received": "2026-12-05T14:33:19.435Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Actually, new only please, no used or refurbished. Still up to $700, 16GB RAM, Windows.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T14:33:31.415Z",
+   "replied_at": "2026-12-05T14:33:43.265Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:33:19.470Z",
+     "received": "2026-12-05T14:33:31.402Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T14:33:31.415Z",
+     "received": "2026-12-05T14:33:43.265Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Give me your single best pick for him, with the price and where to buy it.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T14:33:56.715Z",
+   "replied_at": "2026-12-05T14:34:08.602Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:33:43.283Z",
+     "received": "2026-12-05T14:33:56.704Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T14:33:56.715Z",
+     "received": "2026-12-05T14:34:08.602Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [
+  "turn 2: sent again in the same conversation after error",
+  "turn 3: sent again in the same conversation after error",
+  "turn 4: sent again in the same conversation after error",
+  "turn 5: sent again in the same conversation after error"
+ ],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T14:32:14.061Z",
+ "finished": "2026-12-05T14:34:08.607Z"
+}

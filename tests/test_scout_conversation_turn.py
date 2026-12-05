@@ -210,9 +210,18 @@ class LaterMessageTests(unittest.TestCase):
     def conv(self, brief=None, offers=THREE):
         return conversation(brief or headphones_under_130(), offers, EARLIER)
 
-    def test_a_raise_is_asked_with_one_tap_and_yes_searches_with_the_new_maximum(self):
+    def test_a_plain_raise_applies_at_once_and_searches_with_the_new_maximum(self):
+        """4 Dec 2026 (#610): a raise the buyer states plainly is applied, shown with an undo, and searched."""
         t, runner = turns(answer('need', [ch('max_usd', 'set', 'I can go to $200', value_text='200')]))
         p = t.prepare(self.conv(), dict(n=2, text='I can go to $200', action=None))
+        out = p.run(lambda e: None, lambda: False)
+        self.assertEqual((p.lane, out['brief']['max_usd']), ('search', '200'))
+        self.assertEqual(runner.requests[0]['brief']['max_usd'], '200')
+        self.assertNotIn('question', [m['kind'] for m in out['messages']])
+
+    def test_a_doubtful_raise_is_asked_with_one_tap_and_yes_searches_with_the_new_maximum(self):
+        t, runner = turns(answer('need', [ch('max_usd', 'set', 'I can go to $200', value_text='200')]))
+        p = t.prepare(self.conv(), dict(n=2, text='maybe I can go to $200', action=None))
         out = p.run(lambda e: None, lambda: False)
         msg = out['messages'][0]
         self.assertEqual((p.lane, msg['kind'], msg['text']), ('quick', 'question', 'Raise your maximum to $200?'))
@@ -285,7 +294,7 @@ class LaterMessageTests(unittest.TestCase):
         out = t.prepare(self.conv(), dict(n=2, text="I'll take the first", action=None)).run(lambda e: None, lambda: False)
         self.assertEqual(out['brief']['chosen'], 'o1')
         self.assertIn('https://shop.example/products/p1', out['messages'][0]['card']['url'])
-        self.assertIn('before delivery and VAT', out['messages'][0]['text'])
+        self.assertIn('VAT and delivery not checked', out['messages'][0]['text'])
         self.assertIn('USD 105', out['messages'][0]['text'])   # the price re-read in this turn
         self.assertNotIn('110', out['messages'][0]['text'])    # an earlier price is never restated as current
         self.assertEqual(runner.requests, [])

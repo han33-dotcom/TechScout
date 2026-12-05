@@ -7,9 +7,9 @@ addresses ([#354](https://github.com/han33-dotcom/TechScout/issues/354)), and so
 Frankfurt, one fixed address) reads them without blocks. So those reads run there, and nothing in the running
 project depends on a laptop.
 
-| Runs on the demo server | Stays on GitHub |
+| Runs on the TechScout page's server | Stays on GitHub |
 | --- | --- |
-| the reading queue by night (#575): first reads and unfinished passes of trial and live shops, one shop per job | the logs and job summaries; by day the queue itself, on a runner |
+| the reading queue by night ([#575](https://github.com/han33-dotcom/TechScout/issues/575)): first reads and unfinished passes of trial and live shops, one shop per job | the logs and job summaries; by day the queue itself, on a runner |
 | the nightly read of shops marked `"github_blocked": true` | the nightly read of every other shop, publishing, health checks |
 | discovery's admission reads of candidate shops | searches, directory pages, the contract's decision, the shop directory writes, `shop-review` issues |
 | | planning the queue, publishing each shop read, checking trial shops, the queue's alerts |
@@ -62,9 +62,9 @@ GitHub job: checks the output, publishes, writes the shop directory or opens the
 **Memory, measured on the server (Mohammad, 1 Dec):** 2 GB of RAM and 2 GB of swap. The idle demo container
 uses about 740 MB, leaving about 690 MB available. A read job is one Python process reading one shop at a time
 (a queued shop, one candidate, or the few GitHub-blocked shops), so it is capped at 400 MB of RAM plus 400 MB
-of swap, and it carries `--oom-score-adj 800` so the kernel kills it, not the demo, if memory runs out. It
-starts only with at least 450 MB available, which leaves the demo about 50 MB of RAM headroom plus the swap;
-a busy demo (a search running) makes the check refuse the read. Reads run at night, when nobody is presenting.
+of swap, and it carries `--oom-score-adj 800` so the kernel kills it, not the TechScout page, if memory runs out. It
+starts only with at least 450 MB available, which leaves the TechScout page about 50 MB of RAM headroom plus the swap;
+a busy TechScout page (a search running) makes the check refuse the read. Reads run at night, when nobody is presenting.
 
 ## What runs there
 
@@ -75,7 +75,7 @@ unfinished reading, trial or live. It replaced the shop trial's own reading job.
 
 | When (UTC) | Where | Started by |
 | --- | --- | --- |
-| 20:05-23:05, 00:05, 03:05 daily; 50 minutes, at most up to 00:45 and 04:00. Not Monday 20:05 and 21:05 (discovery) | the demo server | the Cloudflare timer (`ops/catalog-timer`) |
+| 20:05-23:05, 00:05, 03:05 daily; 50 minutes, at most up to 00:45 and 04:00. Not Monday 20:05 and 21:05 (discovery) | the TechScout page's server | the Cloudflare timer (`ops/catalog-timer`) |
 | 05:30, 11:30, 17:30 daily; 110 minutes | a GitHub runner, without Shopify and `github_blocked` shops | the Cloudflare timer |
 | 20:35-23:35 and 06:30, 12:30, 18:30 | the same | GitHub's schedule, the backup; skips when the queue ran within 45 minutes |
 
@@ -100,7 +100,7 @@ Each run:
    and reads on GitHub are not failed tries. The trial state is in `catalog.shop_admissions`.
 
 **Failures.** A shop whose job fails is recorded in its abandoned run and skipped; the rest are still read. After
-three failures in a row with no progress, a `catch_up_stuck` alert on #318 names it. Two server failures in a row, or a
+three failures in a row with no progress, a `catch_up_stuck` alert on [#318](https://github.com/han33-dotcom/TechScout/issues/318) names it. Two server failures in a row, or a
 refused start, stop the run with an error. When the week's allowance runs out, `catch_up_budget` names the shops
 still queued. After every nightly run, `not_fresh` names every live shop that is not fresh.
 
@@ -128,12 +128,12 @@ off, so the GitHub side of the run skips them exactly as before) are read on the
    and only then replaces the shops' files and their `skipped` report lines. A bad file changes nothing.
 4. Publishing, health checks and pruning are unchanged.
 
-Both server steps are `continue-on-error`: if either fails, the run publishes exactly as it did before #532
+Both server steps are `continue-on-error`: if either fails, the run publishes exactly as it did before [#532](https://github.com/han33-dotcom/TechScout/issues/532)
 (the shops' last rows carry over with their own read time). Marked today: `tech_zone`.
 
 ### Shopify shops on the server: the cheap listing
 
-Shopify refuses `/products.json` to GitHub's runners (429, `Retry-After: 60`, #354), so on GitHub a Shopify
+Shopify refuses `/products.json` to GitHub's runners (429, `Retry-After: 60`, [#354](https://github.com/han33-dotcom/TechScout/issues/354)), so on GitHub a Shopify
 shop is read one request per product (sitemap + `/products/<handle>.js`). Every catalogue job on the server
 (trial first reads, the nightly step, `catalogue` jobs) reads a Shopify shop's `/products.json` listing
 instead, 250 products a request, through the same SafeWeb, robots.txt and ledger booking. If Shopify refuses
@@ -174,7 +174,7 @@ A shop with `github_blocked` set refuses GitHub, so its admission evidence must 
 server, decides the contract in code on GitHub, and, if it passes, puts the shop back on trial in the
 [shop directory](shop-directory.md) (platform and currency as detected), with the evidence record in
 `catalog.shop_admissions`. A shop that does not pass gets a `shop-review` issue instead. The reading queue then reads it
-like any other, its nightly reads through the server step. First case: Expert-Zone (#350).
+like any other, its nightly reads through the server step. First case: Expert-Zone ([#350](https://github.com/han33-dotcom/TechScout/issues/350)).
 
 No pull request is involved, so there is no PR-side re-read any more: `admission-server.yml`, the commit
 status `shop-admission/server` and `server_reads.ci_reread` are gone. Every workflow that uses the `demo`
@@ -197,7 +197,7 @@ remaining candidates get an `incomplete` record and are collected again next rou
 | To stop | Do |
 | --- | --- |
 | every server read, from GitHub (phone is fine) | Settings → Secrets and variables → Actions → Variables: `SERVER_READS` = `off`. Delete it or set `on` to resume. The nightly run then publishes as before; discovery searches but reads no candidate; the reading queue skips at night. |
-| everything on the demo server (also stops deploys) | add `ops/aws-demo/FROZEN` on main (see [hosted demo](hosted-demo.md#deploying-from-github)) |
+| everything on the TechScout page's server (also stops deploys) | add `ops/aws-demo/FROZEN` on main (see [hosted demo](hosted-demo.md#deploying-from-github)) |
 | on the server itself | `sudo touch /opt/techscout/reads-off` (through Systems Manager); delete it to resume |
 | a running job | `server-read.sh stop` through Systems Manager (stops and removes it), or cancel the GitHub run. A container left by a stopped, timed-out or cancelled job never blocks the next start: `start` removes it, keeping its result for `status` if the job's folder is still there |
 | only the reading queue | Actions → Catalogue catch-up → ⋯ → Disable workflow |

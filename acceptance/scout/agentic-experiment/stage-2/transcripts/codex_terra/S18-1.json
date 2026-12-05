@@ -1,0 +1,770 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "S18",
+ "run": 1,
+ "language": "arabizi",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "B lebnen, shu ahsan: Lenovo LOQ 15 bi RTX 4050 wala ASUS TUF Gaming A15 bi RTX 4050? Baddi jdid, max 1000$, w aatini se'r el tnein.",
+   "reply": "Ana bmallik 3al **ASUS TUF A15 lal gaming**, iza ba3do mawjud bhal se3er. El nes5a li la2ayta ar5as shway w ma3a kafale 3 snin, bas baddak تنتبه enno bteje DOS, ya3ne Windows mesh included.\n\n| Model jdid | Se3er | El مواصفات |\n|---|---:|---|\n| [ASUS TUF A15 FA507NUR-LP129](https://macarabia.me/products/asus-tuf-a15-fa507nur-lp129-15-6-ryzen-7-7435hs-16gb-ram-512gb-ssd-rtx-4050-6gb-3years-warranty) | **$975** | Ryzen 7 7435HS, RTX 4050 6GB, 16GB RAM, 512GB SSD, 144Hz. El listing بيقول in stock w brand new. |\n| [Lenovo LOQ 15ARP10E](https://lebtechlb.com/product/db770cba-a415-4984-9ff5-b5825debd8f3) | **$992** 3and Mojitech, 7asab LebTech | Ryzen 7 7735HS, RTX 4050 6GB, 16GB RAM, 512GB SSD, 144Hz. Listing jdid; se3ro w stock baddoun ta2kid men el ma7al. |\n\nEl ASUS byeb2a خيار منيح lal gaming, w 3ando kafale أطول حسب الإعلان. Bas iza بتستعمل laptop ktir 3al battery lal jem3a aw she8el, el **Lenovo ممكن يناسبك أكتر**: processor taba3o فيه integrated graphics، بينما 7435HS bel ASUS بيعتمد 3al RTX. Kamen el RTX 4050 bel LOQ hal nes5a قدرتها 65W، فالأداء بالألعاب ممكن يختلف حسب إعدادات الطاقة والتبريد. [Lenovo specifications](https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF)\n\n2abel ma teshte, d2elloun ta2akkad men **el stock, el se3er النهائي ma3 tax w delivery, w shou betghatte el kafale**. Souwar إعلان ASUS بتبين model tene, fa khalli el ma7al y2akked ra2m **FA507NUR-LP129** w RTX 4050.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:29:11.770Z",
+   "replied_at": "2026-12-05T14:29:43.942Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon Lenovo LOQ 15 RTX 4050 new price USD ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon Lenovo LOQ 15 RTX 4050 new price USD",
+       "Lebanon Asus TUF A15 RTX 4050 new price USD gaming laptop"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news12",
+       "snippet": "💻 RTX 5050 - MSI Cyborg | $943 at Walmart (save $356)💻 RTX 5060 - Lenovo LOQ | $1,150 @ Best Buy (save $475)💻 RTX",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Ensb-aLdw7tRPvL3FzDQK-L4V2bINJrd1bts_JgGnjVFCmiZkQn1u3B5Ux_aXqWlBiaRY-_h1ZHw0MgGubkD8wpv11atW9PmyLvfRe1VhYSM667raDkTmShl6f604v1k",
+       "title": "Best deals on gaming laptops",
+       "url": "https://www.pcgamer.com/gaming-laptop-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "For the cheapest gaming laptops that are still worth buying, you should look at a laptop with an Nvidia RTX 5050 GPU, such as the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FBZZV2Mv3zZn3T9VGM3Io8sNVcKIFg08mcJy4qFdTKkBBUseaj96bWVx4qQw2GPPdhpCkvDH0WouMgtS5pkGC6_0MBe47tKyLc2wLiEM4mNqyI6rcOx4FnazdJDh75TO",
+       "title": "Cyber Monday 2026 gaming laptop deals still live: last chance to save on Alienware, Acer, Asus and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-gaming-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news14",
+       "snippet": "Key specs: RTX 5060 (115 W) | Ryzen 7 250 | 15.3-inch | 1200p | 165 Hz | 16 GB DDR5 | 512 GB SSD",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cyvpYg8HdnvCkMzwP-VwF_u_QYEDj9G4m289XNJ_kFrJuPxCvyFh38_XJ24EKDiKnZm2ESqbjCpdJaxv9MTSY-mlYPmz_fn5n3ztb3GOCf54_5ocyWlu4z8NBOFF_eWQ",
+       "title": "Here's every gaming laptop deal under $1500 that we'd recommend this Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/heres-every-gaming-laptop-deal-under-usd1500-that-wed-recommend-this-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news15",
+       "snippet": "[Image 1: Asus TUF A14 (2025) gaming laptop with RTX 5060 GPU]",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pdVxw5G7PNbUKl9hdyftU3i6OqfEJFmVk2O__MHJkDA95y2Vr066B4mjzytmWzIEHv__v3kmvfhrPmEF2VMkOJEx31BijC-a14GOOBn6sqPmtUSCMmo43wXY7YXLfpOs",
+       "title": "This gaming laptop with a beefy Ryzen Max chip and 32 GB of memory is even cheaper for Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/this-ryzen-ai-max-392-gaming-laptop-with-32-gb-of-memory-is-cheaper-than-ive-seen-before-and-its-an-asus-model-we-really-love/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "It's hard to find a decent gaming laptop for around £800 these days, and Asus's TUF lineup is always a good, affordable, choice. While you're",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/O1zu2eKnpYdm0Koa_b8wZh_-K0mhiAD4Xwz7aermxvNi1SlfOaLaFAjU3QkhNcqZZbGOq7Qwm7-AZnyat3OWDMRIHtoqWZYbUwDKyahe4Ebzx9ylI-n2Druq5OqwYKnT",
+       "title": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more!",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-laptop-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news17",
+       "snippet": "We're still a day and a half out from Cyber Monday itself, but this Lenovo LOQ for $1,150 at Walmart is already looking like the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/I16JuZtEH17rExtUu4OzdrLwxZRZAA5U2Arxyo0GrFeu8pzye95WWNIXYYhqjRfodrUcbnpNnvjHMUXxahbsnmOo10ZQkyTnIhjFVnc_SUvaWdGpL71I3xx-hkNiLRcj",
+       "title": "I'm going to struggle to beat this RTX 5060 gaming laptop for $1,150 at Walmart this Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/im-going-to-struggle-to-beat-this-rtx-5060-gaming-laptop-for-usd1-150-this-black-friday-i-can-already-tell/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Image: Lenovo LOQ 15ARP9 Gaming Laptop AMD Ryzen 5 7235HS NVIDIA RTX 4050 6GB - 16GB RAM, 512GB SSD | 83JC00LYUS ... ## The lowest",
+       "title": "Lenovo LOQ 15ARP9 RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4b89f319-ca2e-45d0-afbc-47277b094cfc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "Listed as: Lenovo LOQ 15ARP9 Gaming Laptop AMD Ryzen 5 7235HS NVIDIA RTX 4050 6GB - 16GB RAM, 512GB SSD | 83JC00LYUS ... ## The",
+       "title": "Lenovo LOQ 15ARP9 RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/f1ce5d07-9276-44e7-b8ff-ebfb6a05db33"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "As of 14 Nov 2026, the Lenovo LOQ 15IAX9E 16GB/512GB costs $1,017 at Mojitech, the lowest in-stock price we found in Lebanon. ... Lenovo LOQ",
+       "title": "Lenovo LOQ 15IAX9E RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a7e1d9d3-43ea-4066-9b51-7f9ff3e29d0b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "Image: Lenovo LOQ 15ARP10E 15.6” Ryzen™ 7 7735HS 16GB/512GB RTX™ 4050 6GB EN Win 11 ... ## $992 at Mojitech is the lowest price in",
+       "title": "Lenovo LOQ RTX 4050, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2cb7edfe-69a7-4a66-8178-177bf322e7af"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "Gaming laptop brand new RTX 3050 | High Tech Market Lebanon | $880 | View → ... Lenovo LOQ 15IRX9 83DV010SDP Core I7 13650HX 24GB",
+       "title": "Lenovo LOQ 15IRX9 RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/32b4ecfc-d10c-4cd2-9642-7d3b458ac538"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search5",
+       "snippet": "Every RTX 4050 laptop for sale in Lebanon, compared cheapest-first across the shops we track daily - in USD, VAT noted. ... VAT MSI B7466",
+       "title": "RTX 4050 Laptop Prices in Lebanon | Compare Shops | LebTech",
+       "url": "https://lebtechlb.com/laptops/rtx-4050"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "Image: Lenovo LOQ 15ARP9 83JC00LYUS Gaming Laptop AMD Ryzen 5 7235HS 16GB DDR5 512GB SSD 15.6-inch FHD RTX 4050 6GB 144Hz (New) ... Lenovo LOQ",
+       "title": "Lenovo LOQ 15ARP9 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/ce9b402a-fe88-45e3-899c-9f4281007cbc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search7",
+       "snippet": "Image: Lenovo LOQ 15IRH8 | Core i7-13620H – 16GB – 512GB NVMe – RTX 4050 – 15.6″ | Tax Included ... As of 16 Nov",
+       "title": "Lenovo LOQ 15IRH8 RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2dc41e84-f69c-4803-9b37-572b51b99290"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "* Image ITWorks Lebanon Cheapest viewing In stock · checked yesterday Lowest price$1,102 Go to shop → ... Lenovo LOQ 15ARP10E 15.6\" 144Hz Gaming Laptop",
+       "title": "Lenovo LOQ Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/90edaf3e-2fbe-4e29-b371-3b3fbe760943"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search9",
+       "snippet": "Image: Lenovo LOQ 15.6\" - R7-170 - 16GB RAM - 512GB SSD - RTX 4050 | 83S0007FUS ... Listed as: Lenovo LOQ 15.6\" - R7-170",
+       "title": "Lenovo LOQ R7 RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a69c9345-f301-4efb-9fd2-84f2a9c86572"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "* Image ITWorks Lebanon viewing Out of stock · checked 5 days ago Older price$999 Sold out ... Lenovo LOQ 15ARP9 15.6\" 144Hz Gaming Laptop,",
+       "title": "Lenovo LOQ 15ARP9 RTX 5050, Ryzen 7 in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b7847d01-7b97-45cc-a049-59233c52f171"
+      },
+      {
+       "type": "text_result",
+       "domain": "snaptechlb.com",
+       "ref_id": "turn0search11",
+       "snippet": "Brand new & sealed · Free delivery across Lebanon · Students save $30 with STUDENT30 ... # LENOVO LOQ 15ARP9 83JC00LYUS ... * Graphics: NVIDIA",
+       "title": "LENOVO LOQ 15ARP9 83JC00LYUS – Snap Tech",
+       "url": "https://snaptechlb.com/products/lenovo-loq-15arp9-83jc00lyus"
+      },
+      {
+       "type": "text_result",
+       "domain": "promotions.lenovo.com",
+       "ref_id": "turn0search18",
+       "snippet": "- “NEW” badge and “Lenovo AI Engine+” ... - “LOQ 15AHP9 (15\", Gen 9)” — “83DX0071MJ (Luna Grey)” — “AMD Ryzen™ 5 8645HS Processor” —",
+       "title": "Lenovo LEGION / Lenovo LOQ product brochure page with gaming handheld, laptops, and desktop PCs.",
+       "url": "https://promotions.lenovo.com/uploads/market/dg-bts-yoga-2024.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "promotions.lenovo.com",
+       "ref_id": "turn0search19",
+       "snippet": "**LOQ 15AHP9 configurations** — each marked NEW and Lenovo AI Engine+ ... | LOQ 15AHP9, 83DX0072MJ | AMD Ryzen™ 7 8845HS Processor | NVIDIA® GeForce",
+       "title": "Untitled",
+       "url": "https://promotions.lenovo.com/uploads/market/dg-campaign-e-catalog-2024.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "p2-ofp.static.pub",
+       "ref_id": "turn0search20",
+       "snippet": "- Price: “RM3,999” ... | LOQ 15IRX9 (15\", Gen 9) | 83DV003LMJ (Luna Grey) | Intel® Core™ i7-13650HX Processor; NVIDIA® GeForce RTX™ 4050 6GB GDDR6,",
+       "title": "Lenovo LEGION / LOQ promotional page with gaming handheld, laptops, and desktop PCs.",
+       "url": "https://p2-ofp.static.pub/ShareResource/my/files/e-Catalogue.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "img.cartimex.com",
+       "ref_id": "turn0search21",
+       "snippet": "Marketing Name: ASUS TUF Gaming A15 ... Graphic: NVIDIA® GeForce RTX™ 4050 Laptop GPU",
+       "title": "ASUS\n\nPart No: 90NR0EB5-M00750  \nModel Name: FA507",
+       "url": "https://img.cartimex.com/v2/pdf/FA507NU-LP037.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "doi-product-assets.s3.amazonaws.com",
+       "ref_id": "turn0search22",
+       "snippet": "LOQ 15IRH8 82XV0095US ... NVIDIA® GeForce RTX™ 4050 6GB GDDR6, Boost Clock 2370MHz, TGP 95W ... Product image of a Lenovo LOQ laptop shown open",
+       "title": "LOQ 15IRH8 82XV0095US",
+       "url": "https://doi-product-assets.s3.amazonaws.com/pub/Manufacturer-Brochure/1076905510.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "promotions.lenovo.com",
+       "ref_id": "turn0search23",
+       "snippet": "## LOQ 15AHP10 ... • NVIDIA GeForce RTX 5060 8GB GDDR7, Boost Clock 2497MHz, TGP 100W ... Lenovo B210 Backpack ... • NVIDIA GeForce RTX™",
+       "title": "Cover & Back",
+       "url": "https://promotions.lenovo.com/uploads/market/lenovo-sg-cons-q4-fy2425-retail-catalogue-feb-44pp-double-lr.pdf?v=16#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit24",
+       "snippet": "good thing I bought my lenovo loq laptop before the price jump, I originally bought the 15irx10 i5 13450hx with rtx 5050 version for 810$",
+       "title": "LENOVO LOQ",
+       "url": "https://www.reddit.com/r/LenovoLOQ/comments/1u90859/lenovo_loq/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "So i live in lebanon and im trying to buy a laptop that is really good and my budget is 1100-->1400$. ... For that budget,",
+       "title": "Hello, I need help in picking a laptop",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1u08oi0/hello_i_need_help_in_picking_a_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit26",
+       "snippet": "im mostly gonna be using it for on the go gaming i already have a pretty good desktop i just need a laptop under the",
+       "title": "help me choose please",
+       "url": "https://www.reddit.com/r/BudgetGamingLaptop/comments/1v6jmth/help_me_choose_please/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "My current Laptop that I bought not too long ago is a Acer Nitro V15 3050 6gb i5-13420H and 8 DDR5. ... Asus TUF Gaming",
+       "title": "Buying an Asus A15 for $507 USD from a Pawn Shop",
+       "url": "https://www.reddit.com/r/AMDLaptops/comments/1wttfz5/buying_an_asus_a15_for_507_usd_from_a_pawn_shop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit28",
+       "snippet": "My current Laptop that I bought not too long ago is a Acer Nitro V15 3050 6gb i5-13420H and 8 DDR5. ... Asus TUF Gaming",
+       "title": "Buying an Asus A15 for $507 USD from a Pawn Shop",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1wsy5lr/buying_an_asus_a15_for_507_usd_from_a_pawn_shop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit29",
+       "snippet": "im mostly gonna be using it for on the go gaming i already have a pretty good desktop i just need a laptop under the",
+       "title": "help me choose please",
+       "url": "https://www.reddit.com/r/laptops/comments/1v6jof1/help_me_choose_please/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "im mostly gonna be using it for on the go gaming i already have a pretty good desktop i just need a laptop under the",
+       "title": "help me choose please",
+       "url": "https://www.reddit.com/r/GamingLaptop/comments/1v6jnao/help_me_choose_please/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit31",
+       "snippet": "As per the reviews and Youtube videos, I found the Lenovo LOQ 15 with an i5 cpu 13th gen and an RTX 4050 to be",
+       "title": "Shipping laptops from the US",
+       "url": "https://www.reddit.com/r/lebanon/comments/19cq9hq"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit32",
+       "snippet": "My current Laptop that I bought not too long ago is a Acer Nitro V15 3050 6gb i5-13420H and 8 DDR5. ... Asus TUF Gaming",
+       "title": "Buying an Asus A15 for $507 USD from a Pawn Shop",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1wt2trw/buying_an_asus_a15_for_507_usd_from_a_pawn_shop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit33",
+       "snippet": "Got the lenovo loq rtx 4050 ryzen 7445HS 512gb for about around $1210. ... Ooof...in USD?",
+       "title": "How bad was the deal",
+       "url": "https://www.reddit.com/r/LenovoLOQ/comments/1wo9t7j/how_bad_was_the_deal/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit34",
+       "snippet": "im mostly gonna be using it for on the go gaming i already have a pretty good desktop i just need a laptop under the",
+       "title": "help me choose please",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1v6jnwn/help_me_choose_please/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit35",
+       "snippet": "My current Laptop that I bought not too long ago is a Acer Nitro V15 3050 6gb i5-13420H and 8 DDR5. ... Asus TUF Gaming",
+       "title": "Buying an Asus A15 for $500 USD from a Pawn Shop",
+       "url": "https://www.reddit.com/r/laptops/comments/1wtudmw/buying_an_asus_a15_for_500_usd_from_a_pawn_shop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube36",
+       "snippet": "# ASUS TUF GAMING A15 RTX4050 The Inconvenient TRUTH! ... URL 4199 PLN - TUF F16 i5 (with iGPU) + RTX4050 (new panel)",
+       "title": "ASUS TUF GAMING A15 RTX4050 The Inconvenient TRUTH! - YouTube",
+       "url": "https://www.youtube.com/watch?v=5cD4y9w_99c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube37",
+       "snippet": "It's an incredible gaming laptop for the price as long as you get the right one. ... Buy this Lenovo LOQ (RTX 4050) here -",
+       "title": "Lenovo LOQ - The Best Budget Gaming Laptop? - YouTube",
+       "url": "https://www.youtube.com/watch?v=QbXgGpzpXv4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news38",
+       "snippet": "No more boring back-to-school laptops: The 15.6\" Lenovo LOQ with Ryzen 5 processor and RTX 4050 graphics is $300 off — and it's a dream",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RzZ2sTnVAdXFy5jKwxKr6OIznumG7nNl6-DXuejsTV4gp2l1KI-AuWZ-FgeiB5gwLQMZ-h7FmULe2Xg7LxKRQ62veZsvqp5TNoPY0XVNzxobuVNb2Ybc6dVYNwsmqImi",
+       "title": "No more boring back-to-school laptops: The 15.6\" Lenovo LOQ with Ryzen 5 processor and RTX 4050 graphics is $300 off - and it's a dream for aspiring creators",
+       "url": "https://www.techradar.com/computing/storage-backup/no-more-boring-back-to-school-laptops-the-15-6-lenovo-loq-with-ryzen-5-processor-and-rtx-4050-graphics-is-usd300-off-and-its-a-dream-for-aspiring-creators"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news39",
+       "snippet": "And for students on a budget, the best pick right now is the Lenovo LOQ 15, down to $1000 (was $1500) at Best Buy. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/X-kDqu39e_aHTwwqU8eC9HADsBN8eIeER40Gq8TBAaq2NRwHYq-AiiMNuLqh6--J7Hta9pmudSy6hCdBbdULkqiqCfv4DuHIXcmV05UDRuHQyqaV_uq678L7dI675R5N",
+       "title": "The Lenovo LOQ 15 laptop just dropped to $1000 - and it's our top budget pick for engineering students who need real GPU power",
+       "url": "https://www.techradar.com/pro/the-lenovo-loq-15-laptop-just-dropped-to-usd1000-and-its-our-top-budget-pick-for-engineering-students-who-need-real-gpu-power"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn0news40",
+       "snippet": "CPU: AMD Ryzen 7 7735HS | AMD Ryzen 9 7940HS | GPU: Nvidia RTX 4050 | RTX 4060 | RTX 4070 | RAM: 16GB |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Ajv5_-govwiLc93Ta972r4yG-CmwTW3eZysB1DZ1Y0S6adKt-aAoDnCPNyrEAceo7uY68xTJsyC9wtqwJLjJ0k4-tc1yot5NJnrnhWpO__LfaxJDrU3d84iDwOtfeeVQ",
+       "title": "The best Asus gaming laptops 2026",
+       "url": "https://www.gamesradar.com/the-best-asus-gaming-laptops/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search44",
+       "snippet": "The 15-inch models launched at a starting price of US$899.99, while the 16-inch models started at US$1,149,99 ... * 15ARP9 2024 model, AMD Ryzen R5-7235HS/AMD",
+       "title": "Lenovo LOQ",
+       "url": "https://en.wikipedia.org/wiki/Lenovo_LOQ"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"TUF\" \"A15\" \"4050\" site:com.lb price Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"TUF\" \"A15\" \"4050\" site:com.lb price Lebanon",
+       "\"ASUS TUF\" \"A15\" \"4050\" Lebanon $ gaming",
+       "site:lebtechlb.com \"A15\" \"4050\" Asus",
+       "\"15ARP10E\" \"4050\" \"7735HS\" Lebanon price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "Image: Lenovo LOQ 15ARP10E 83S00000US | AMD Ryzen 7 7735HS – RTX 4050 – 16GB DDR5 – 512GB NVME – 15.6” (1920×1080) IPS 144HZ |",
+       "title": "Lenovo LOQ RTX 4050, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/48a2f020-15bf-4814-bc2d-1b8daf72fcd3"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "Image: Lenovo LOQ 15ARP10E 15.6\" 144Hz Gaming Laptop - AMD Ryzen 7 7735HS - 16GB RAM - 512GB SSD - NVIDIA GeForce RTX 4050 6GB",
+       "title": "Lenovo LOQ 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/db770cba-a415-4984-9ff5-b5825debd8f3"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search2",
+       "snippet": "* Image ITWorks Lebanon Cheapest viewing In stock · checked yesterday Lowest price$1,102 Go to shop → ... Lenovo LOQ 15ARP10E 15.6\" 144Hz Gaming Laptop",
+       "title": "Lenovo LOQ Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/90edaf3e-2fbe-4e29-b371-3b3fbe760943"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn1search3",
+       "snippet": "# Lenovo LOQ 15ARP10E 83S00000US - 15.6\" - Ryzen 7 7735HS - 16GB Ram - 512GB SSD - RTX 4050 6GB",
+       "title": "Lenovo LOQ 15ARP10E 83S00000US | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/lenovo-loq-15arp10e-83s00000us"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.syria-technology.com",
+       "ref_id": "turn1search4",
+       "snippet": "# Lenovo LOQ 15ARP10E ... المعالج CPU | Ryzen 7 7735HS ... NVIDIA GeForce RTX 4050",
+       "title": "Lenovo LOQ 15ARP10E | Syrian Technology",
+       "url": "https://www.syria-technology.com/product-details/lenovo-loq-15arp10e-2283"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search5",
+       "snippet": "# LOQ 15ARP10E Lenovo LOQ Essential 15ARP10 Marketing Name ... | AMD Ryzen™ 7 7735HS (8C / 16T, 3.2 / 4.75GHz, 4MB L2 / 16MB",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/LOQ/Lenovo_LOQ_15ARP10E?M=83S00001CL"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search6",
+       "snippet": "Lenovo LOQ 15ARP10E 83S00000US↓ 15\" | ITWorks Lebanon | $1,102 | View → ... Lowest price across shops that sell this laptop, updated daily by",
+       "title": "Lenovo LOQ RTX 4050, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2cb7edfe-69a7-4a66-8178-177bf322e7af"
+      },
+      {
+       "type": "text_result",
+       "domain": "macarabia.me",
+       "ref_id": "turn1search7",
+       "snippet": "# Asus TUF A15 FA507NUR-LP129 - 15.6\" - Ryzen 7 7435HS - 16GB Ram - 512GB SSD - RTX 4050 6GB - 3Years Warranty",
+       "title": "Asus TUF A15 FA507NUR-LP129 - 15.6\" - Lebanon",
+       "url": "https://macarabia.me/products/asus-tuf-a15-fa507nur-lp129-15-6-ryzen-7-7435hs-16gb-ram-512gb-ssd-rtx-4050-6gb-3years-warranty"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn1search8",
+       "snippet": "Cash on delivery available across Lebanon ... Lenovo LOQ-E 15ARP10E 83S00000US Gaming Laptop Luna Grey – AMD Ryzen 7 7735HS, 512GB NVMe SSD, 16GB DDR5",
+       "title": "Lenovo LOQ-E 83S00000US — $996 | IT Promax Store",
+       "url": "https://itpromax.store/product/lenovo-loq-e-83s00000us-ryzen-7-16gb-512gb-ssd-rtx-4050-win11-tax-included"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search9",
+       "snippet": "## LOQ 15ARP10E Lenovo LOQ Essential 15ARP10 Marketing Name Image: Actions ... | Up to AMD Ryzen™ 7 7735HS, delivers 8 cores and max frequency",
+       "title": "Product - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Product/LOQ_15ARP10E"
+      },
+      {
+       "type": "text_result",
+       "domain": "safalb.com",
+       "ref_id": "turn1search10",
+       "snippet": "Image: ASUS TUF A15 FA507NV 15.6\" FHD 144HZ Gaming Laptop, AMD Ryzen 7 7435HS 16GB Ram 512GB NVME SSD NVIDIA GeForce RTX 4050 6GB 4",
+       "title": "ASUS TUF A15 FA507NV 15.6\" FHD 144HZ Gaming Laptop, AMD Ryzen 7 7435HS 16GB Ram 512GB NVME SSD NVIDIA GeForce RTX 4050 6GB | Safa Computers",
+       "url": "https://safalb.com/product-asus-tuf-a15-fa507nv-15-6-fhd-144hz-gaming-laptop-amd-ryzen-7-7435hs-16gb-ram-512gb-nvme-ssd-nvidia-1377"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search11",
+       "snippet": "ASUS TUF Gaming A15 Laptop – Ryzen 7 7445HS, RTX 3050 4GB GDDR6, 16GB DDR5-5600, 512GB PCIe 4.0 SSD, 15.6\" FHD 144Hz, Windows 11 Home",
+       "title": "ASUS TUF A15 RTX 3050, 8GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/45fa7357-ea65-4d8c-99d0-ceb94c5d7b4e"
+      },
+      {
+       "type": "text_result",
+       "domain": "zeven.pe",
+       "ref_id": "turn1search12",
+       "snippet": "LOQ 15ARP10E 83S00000US ... AMD Ryzen™ 7 7735HS (8C / 16T, 3.2 / 4.75GHz, 4MB L2 / 16MB L3) ... NVIDIA GeForce RTX™ 4050 6GB",
+       "title": "Document",
+       "url": "https://zeven.pe/wp-content/uploads/2026/03/LOQ_15ARP10E-83S00000US-Specification-20260304222327.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search13",
+       "snippet": "LOQ 15ARP10E ... | AMD Ryzen™ 7 7735HS | 8 | 16 | 3.2GHz | 4.75GHz | 4MB L2 / 16MB L3 | AMD Radeon™",
+       "title": "LOQ 15ARP10E",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP10E/LOQ_15ARP10E_Spec.PDF?v=4c990862-c506-4538-9c8e-c63aa6804bc0#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "promotions.lenovo.com",
+       "ref_id": "turn1search14",
+       "snippet": "Promotional Lenovo Legion laptop price sheet on a green patterned background, arranged in two columns and multiple rows. ... LOQ 15ARP10E ... <td>NVIDIA® RTX™ 4050</td>",
+       "title": "April Flyer_Single",
+       "url": "https://promotions.lenovo.com/uploads/market/lenovo-sg-cons-q4-fy2425-retail-catalogue-feb-44pp-double-lr.pdf?v=1775794117#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "datika.me",
+       "ref_id": "turn1search15",
+       "snippet": "# Lenovo LOQ 15ARP10E – 83S0003WYA ... - AMD Ryzen 7 7735HS (8C / 16T, 3.2 / 4.75GHz, 4MB L2 / 16MB L3) ... -",
+       "title": "Document",
+       "url": "https://datika.me/wa-data/public/site/data/datika.me/Laptopovi/LOQ_15ARP10E-83S0003WYA-Specification-20260403203611.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.asus.com",
+       "ref_id": "turn1search16",
+       "snippet": "<td>NVIDIA® GeForce RTX™ 4050 with 6GB GDDR6</td> ... <th>ASUS TUF Gaming A15 FA507NVR-LP023W</th>",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.asus.com/me-en/event/productguide/2025/rog-product-guide.pdf#page=38"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit17",
+       "snippet": "Asus TUF Gaming A15 FA507NU-LP101W 4050 6gb Ryzen 5 7535HS, 16 DDR5 (Dual channeled) which was the surprise apart from the 4050 at 140w for",
+       "title": "Buying an Asus A15 for $507 USD from a Pawn Shop",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1wsy5lr/buying_an_asus_a15_for_507_usd_from_a_pawn_shop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "boulanger.scene7.com",
+       "ref_id": "turn1search18",
+       "snippet": "| Marketing Name | ASUS TUF Gaming A15 | ... | Graphic | NVIDIA® GeForce RTX™ 4050 Laptop GPU |",
+       "title": "Présentation PowerPoint",
+       "url": "https://boulanger.scene7.com/is/content/Boulanger/4711387475645_f_0#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit19",
+       "snippet": "Asus TUF Gaming A15 FA507NU-LP101W 4050 6gb Ryzen 5 7535HS, 16 DDR5 (Dual channeled) which was the surprise apart from the 4050 at 140w for",
+       "title": "Buying an Asus A15 for $507 USD from a Pawn Shop",
+       "url": "https://www.reddit.com/r/AMDLaptops/comments/1wttfz5/buying_an_asus_a15_for_507_usd_from_a_pawn_shop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit20",
+       "snippet": "im mostly gonna be using it for on the go gaming i already have a pretty good desktop i just need a laptop under the",
+       "title": "help me choose please",
+       "url": "https://www.reddit.com/r/BudgetGamingLaptop/comments/1v6jmth/help_me_choose_please/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit21",
+       "snippet": "im mostly gonna be using it for on the go gaming i already have a pretty good desktop i just need a laptop under the",
+       "title": "help me choose please",
+       "url": "https://www.reddit.com/r/GamingLaptop/comments/1v6jnao/help_me_choose_please/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit22",
+       "snippet": "im mostly gonna be using it for on the go gaming i already have a pretty good desktop i just need a laptop under the",
+       "title": "help me choose please",
+       "url": "https://www.reddit.com/r/laptops/comments/1v6jof1/help_me_choose_please/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit23",
+       "snippet": "im mostly gonna be using it for on the go gaming i already have a pretty good desktop i just need a laptop under the",
+       "title": "help me choose please",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1v6jnwn/help_me_choose_please/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit24",
+       "snippet": "So excited to share my first gaming laptop here, it's ASUS TUF Gaming A15 FA507NU. ... So I'm only assuming that you get the price",
+       "title": "My First Gaming Laptop: ASUS TUF A15! (and some questions)",
+       "url": "https://www.reddit.com/r/Asustuf/comments/1fjnk9v"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit25",
+       "snippet": "Asus TUF Gaming A15 FA507NU-LP101W 4050 6gb Ryzen 5 7535HS, 16 DDR5 (Dual channeled) which was the surprise apart from the 4050 at 140w for",
+       "title": "Buying an Asus A15 for $507 USD from a Pawn Shop",
+       "url": "https://www.reddit.com/r/Asustuf/comments/1wucoq6/buying_an_asus_a15_for_507_usd_from_a_pawn_shop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube26",
+       "snippet": "# Asus Tuf A15 : Ryzen 7 7435HS RTX 4050 Gaming Test - 15 Games Tested",
+       "title": "Asus Tuf A15 : Ryzen 7 7435HS RTX 4050 Gaming Test - 15 Games Tested - YouTube",
+       "url": "https://www.youtube.com/watch?v=fZsrmL2Frso"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube27",
+       "snippet": "20 Popular games tested on the ASUS TUF Gaming A15 Ryzen 7 7735HS RTX 4050 in 2024!",
+       "title": "ASUS TUF A15 : Ryzen 7 7735HS RTX 4050 - Test in 20 Games in 2024 - YouTube",
+       "url": "https://www.youtube.com/watch?v=9UZmJy_cq08"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit28",
+       "snippet": "ASUS TUF Gaming A15 (2024) — Ryzen 7 / RTX 4050",
+       "title": "guys price check pls, sidhuo ko ignore na krna huh",
+       "url": "https://www.reddit.com/r/PakGamers/comments/1x79f77/guys_price_check_pls_sidhuo_ko_ignore_na_krna_huh/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit29",
+       "snippet": "ASUS TUF Gaming A15 FA507NUR-LP028W Mecha Gray ... NVIDIA GeForce RTX 4050 6GB",
+       "title": "Is this a good gaming laptop?",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1i3jvcl"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit30",
+       "snippet": "I wanted to share my experience with the **ASUS TUF A15** after using it daily since August 2025. ... * **GPU:** NVIDIA RTX 4050 ...",
+       "title": "8-Month Review: TUF A15 (7735HS / RTX 4050)",
+       "url": "https://www.reddit.com/r/Asustuf/comments/1s7p9ab/8month_review_tuf_a15_7735hs_rtx_4050/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit31",
+       "snippet": "I am thinking to get ASUS ROG STRIX G15 G513RC-HN185W or ASUS TUF A15 RTX4050 or RTX3050, but I don't know which is the best",
+       "title": "ASUS ROG STRIX OR ASUS TUF?",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/184a9s8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn1news32",
+       "snippet": "CPU: AMD Ryzen 7 7735HS | AMD Ryzen 9 7940HS | GPU: Nvidia RTX 4050 | RTX 4060 | RTX 4070 | RAM: 16GB |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Rfns4fj0eUZxkRJix3Nc1hLCMYJinDPHOD9aJtwIqqkNEm9MptMMkCS06E1AALymjoDAUm4K8gsWV6wozoJZkWvC_V42omhkJ6OXHzl0_TgaAQhLvYCecBGSQ_DbHYt1",
+       "title": "The best Asus gaming laptops 2026",
+       "url": "https://www.gamesradar.com/the-best-asus-gaming-laptops/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn1news33",
+       "snippet": "I took the newest 2023 Asus TUF A15 out for a spin to see just what that cash can get you these days, and where",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/EJoeGqHLqC3nQ8ZAggJTfS-1280-80.jpg",
+       "title": "Asus TUF A15 (2023) review: \"a fantastic little performer at an equally impressive price tag\"",
+       "url": "https://www.gamesradar.com/asus-tuf-a15-2023-review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn1news34",
+       "snippet": "Asus TUF A15 | RTX 4050 | AMD Ryzen 7 7735HS | Available at Asus ... Features: Like all good budget gaming laptops, the A15",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Tufn37E07WeFiYReuCWwwPWXiB6EwqiLCoIYv2DIJ8ndZ14sTOuZY9OoGxEkV2-_8l46tWUAxvsAXVmuNLwdGpTkepCpfxOVJGHu9e3qvoODQkx0UxasatoOFIyq4Z_a",
+       "title": "The best gaming laptop 2025 - the latest and greatest benchmarked and compared",
+       "url": "https://www.gamesradar.com/best-gaming-laptops-compared/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news35",
+       "snippet": "The Asus TUF A15 is a powerful Windows 11 gaming laptop that packs in some impressive components. It has an RTX 4050 GPU, AMD Ryzen",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ye73cASPfepuKXThRYGYDL-845-80.jpg",
+       "title": "Amazon Gaming Week ends soon - 35 last-minute deals I'd shop now on gaming laptops, Switch/PS5 games, Meta Quest and more",
+       "url": "https://www.tomsguide.com/gaming/amazon-gaming-week-ends-soon-35-last-minute-deals-id-shop-now-on-gaming-laptops-switch-ps5-games-meta-quest-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news36",
+       "snippet": "It sports an AMD Ryzen 7 8845HS CPU, RTX 4050 GPU, 16GB of RAM and a 512GB SSD. ... Now just under $1,000, this Asus",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/2wNvX49qHcB55UwJCLQBrM-200-80.jpg",
+       "title": "Amazon Big Spring Sale - here are 11 gaming laptop deals I'd buy",
+       "url": "https://www.tomsguide.com/sales-events/amazon-big-spring-sale-here-are-the-9-gaming-laptop-deals-id-buy"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn1news37",
+       "snippet": "Key specs: 15.6-inch FHD (1920 x 1080) 144Hz display, AMD Ryzen 5 7535HS 6-core CPU, 16GB RAM, Nvidia GeForce RTX 4050 GPU w/ 6GB VRAM,",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/HLbUrrsDoUKszae5HknvYg-200-80.jpg",
+       "title": "9 gaming laptop deals that slash up to $600 off as Amazon's Big Spring Sale ends",
+       "url": "https://www.laptopmag.com/deals/laptops/gaming-laptops-pcs/gaming-laptop-deals-that-slash-up-to-usd600-off-during-amazon-big-spring-sale-week"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "safalb.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 219",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LlyE60Ry8VcwKuNAZlupmMyM8iLmbYp9ZuXvPCp_aKgbQddu9HnIa7Mnk3vCvDb_F-cjPtuKztD6G6kJhh-WI9feMUO6mRxtPYj_2Bti9huqNTCgVtezeZL3VEWfH102",
+       "title": "ASUS TUF A15 FA507NV 15.6\" FHD 144HZ Gaming Laptop, AMD Ryzen 7 7435HS 16GB Ram 512GB NVME SSD NVIDIA GeForce RTX 4050 6GB | Safa Computers",
+       "url": "https://safalb.com/product-asus-tuf-a15-fa507nv-15-6-fhd-144hz-gaming-laptop-amd-ryzen-7-7435hs-16gb-ram-512gb-nvme-ssd-nvidia-1377"
+      },
+      {
+       "type": "text_result",
+       "domain": "macarabia.me",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 103",
+       "title": "Asus TUF A15 FA507NUR-LP129 - 15.6\" - Lebanon",
+       "url": "https://macarabia.me/products/asus-tuf-a15-fa507nur-lp129-15-6-ryzen-7-7435hs-16gb-ram-512gb-ssd-rtx-4050-6gb-3years-warranty"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn2view2",
+       "snippet": "Total lines: 291",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WkugaKx4D-Wq4biIwC7cBGQd7W1YHY1DC46fQbJILMG3X0KFo8WUu4fLPmOYwwoCecmRY68zRk6BKKM1cNHYPypcnpD-KaI0XxE87v6sQn8",
+       "title": "Results for \"lenovo loq 83s00000us ryzen 16gb\" | IT Promax",
+       "url": "https://itpromax.store/product/lenovo-loq-e-83s00000us-ryzen-7-16gb-512gb-ssd-rtx-4050-win11-tax-included"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view3",
+       "snippet": "Total lines: 195",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/riSDSWQdBpXCkvo2Dzfo6iVdNaRstvwuv1GWNZkNNvgoVYUzkinFK0N4BCdLHT_k0eLHMYCEELmKEeZDP66Oow",
+       "title": "Lenovo LOQ RTX 4050, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/db770cba-a415-4984-9ff5-b5825debd8f3"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح شوف الأسعار والتوفّر بلبنان للموديلين الجداد، وقارن المواصفات ضمن سقف الـ1000 دولار."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:29:11.770Z",
+     "received": "2026-12-05T14:29:43.942Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:29:11.737Z",
+ "finished": "2026-12-05T14:29:43.967Z"
+}

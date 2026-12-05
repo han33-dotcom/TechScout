@@ -95,8 +95,8 @@ ORDERS = {
     'battery': Order('battery', 'order_battery', _battery,
                      lambda v: f'battery {v} mAh (as listed)', True),
 }
-NOT_STATED = {'warranty': 'warranty not stated on the listing', 'storage': 'storage not stated on the listing',
-              'screen': 'screen size not stated on the listing', 'battery': 'battery not stated on the listing',
+NOT_STATED = {'warranty': 'warranty not confirmed on the listing', 'storage': 'storage not confirmed on the listing',
+              'screen': 'screen size not confirmed on the listing', 'battery': 'battery not confirmed on the listing',
               'price': ''}
 
 

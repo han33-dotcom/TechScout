@@ -14,9 +14,9 @@ Keep each brief short enough to say in two minutes. Every claim links to a file,
 
 ### Contribution
 
-- The scout's evaluation: #272 on 20 requests, three designs and two models, 120 runs (PR [#280]), the
-  fixes it found (#281-#288, PRs [#290]-[#297]), full run records committed ([#301], PR [#316]),
-  holdout-20 written before any code change ([#302], PR [#317]), the #289 lock and runner (PRs [#327],
+- The scout's evaluation: the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) on 20 requests, three designs and two models, 120 runs (PR [#280]), the
+  fixes it found (#281-[#288](https://github.com/han33-dotcom/TechScout/issues/288), PRs [#290]-[#297]), full run records committed ([#301], PR [#316]),
+  holdout-20 written before any code change ([#302], PR [#317]), the lock and runner of the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) (PRs [#327],
   [#371], [#373]), competitor prep ([#307], PRs [#328], [#370]), and the graded report [#308] `TODO`.
 - The daily seller catalogue: readers for every shop ([#303], PR [#321]), store, nightly job and health
   checks ([#304], PR [#319]), catalogue-first search ([#305], PR [#333]), ledger bookings,
@@ -35,21 +35,21 @@ Keep each brief short enough to say in two minutes. Every claim links to a file,
   were, and the rules produced zero misleading claims
   ([scout design: why](../scout-agent.md#why-what-was-stopping-useful-answers)). So agency went to
   perception and search, and the money and evidence rules stayed in code.
-- **Evidence it was right, and where it was wrong.** The trace of #272 E09 shows the code checker was
+- **Evidence it was right, and where it was wrong.** The trace of E09 in the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) shows the code checker was
   the last gate, and it passed a USD 5.19 laptop because it had no believability test
   ([locating the fault](../grading/traces.md#locating-the-fault-from-the-trace)). Because the gate is
-  code, the fix (#283) is a rule plus a regression test, and the replay shows the same input verified
+  code, the fix ([#283](https://github.com/han33-dotcom/TechScout/issues/283)) is a rule plus a regression test, and the replay shows the same input verified
   at `1ca209d` and flagged at `2450561`
   ([replay results](../grading/traces.md#results-committed-in-replay-387)). Failure Matrix F3, F5 and
   F7b show invented observations, prices and quotes dropped ([matrix](../failure-matrix.md#the-matrix)).
-- **Alternative considered.** Letting a verifier model approve offers (design B's verifier) cost
-  2 misleading answers on Sol 6.2 in #272 ([totals](../../acceptance/scout/eval-20/results.md#totals)).
+- **Alternative considered.** Letting a verifier model approve offers (the verifier of Scout Pipeline, design B) cost
+  2 misleading answers on GPT-6.2 Sol in the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) ([totals](../../acceptance/scout/eval-20/results.md#totals)).
 
 ### What would change my conclusion
 
 - A misleading answer on holdout-20 whose false claim passed `check_offers`. Misleading answers were
-  observed (A H03, C H14, C H20); whether their claims passed the checker is `TODO(#308)`. If so: the checker
-  would have a second hole like #283, and "code decides" would not be enough on its own.
+  observed (Scout Loop (design A) H03; Scout Orchestrator (design C) H14, H20); whether their claims passed the checker is `TODO(#308)`. If so: the checker
+  would have a second hole like [#283](https://github.com/han33-dotcom/TechScout/issues/283), and "code decides" would not be enough on its own.
 - The rules-only baseline within about 20 points of the scout (not observed: 0 PASS of 20 on holdout-20,
   against 15 and 17): the value would be the
   catalogue, not the agent.
@@ -60,24 +60,24 @@ Keep each brief short enough to say in two minutes. Every claim links to a file,
 
 ### Contribution (from GitHub; hours `TODO(Ahmad)`)
 
-- **Conversation search (#579), as Scout's owner:** the buyer's list guarded by code and the checker reading it
+- **Conversation search ([#579](https://github.com/han33-dotcom/TechScout/issues/579)), as Scout's owner:** the buyer's list guarded by code and the checker reading it
   ([#629](https://github.com/han33-dotcom/TechScout/pull/629)); the reader, one strict model call per message, 60/60 on the visible reader-test half with nothing
   loosened ([#634](https://github.com/han33-dotcom/TechScout/pull/634)); saved conversations ([#635](https://github.com/han33-dotcom/TechScout/pull/635)) and their API with limits and a quick lane
   ([#639](https://github.com/han33-dotcom/TechScout/pull/639), [#641](https://github.com/han33-dotcom/TechScout/pull/641)); the turns: ask or search with the list, rejected offers never come back
   ([#636](https://github.com/han33-dotcom/TechScout/pull/636)); re-reading cards before they are shown again ([#642](https://github.com/han33-dotcom/TechScout/pull/642)); answers about shown offers without a
   search, Undo on every change, search while asking, both worked conversations end to end ([#645](https://github.com/han33-dotcom/TechScout/pull/645)); cards sent as
-  they are checked and the multi-step run ([#647](https://github.com/han33-dotcom/TechScout/pull/647)); the live development conversations and their fixes (#592).
-- **Today's scout measured and fixed:** D01-D08 three times (#607) and six fixes for what that found (#608), in
+  they are checked and the multi-step run ([#647](https://github.com/han33-dotcom/TechScout/pull/647)); the live development conversations and their fixes ([#592](https://github.com/han33-dotcom/TechScout/issues/592)).
+- **Today's scout measured and fixed:** D01-D08 three times ([#607](https://github.com/han33-dotcom/TechScout/issues/607)) and six fixes for what that found ([#608](https://github.com/han33-dotcom/TechScout/issues/608)), in
   [#646](https://github.com/han33-dotcom/TechScout/pull/646) ([records](../../acceptance/scout/development-607/README.md)).
 - **Engineering practice:** every part above got an adversarial review before merging: probe scripts written to break
   each rule, and an independent re-run of each finding to rule out false alarms; every confirmed finding was fixed with a
   regression test.
-- First scout agent: fast shop reads, agent loop and checked offers (PR [#269]); the pipeline buyer flow
+- First scout agent: fast shop reads, agent loop and checked offers (PR [#269]); the Scout Pipeline buyer flow
   and the four-design comparison (PR [#278],
   [results](../../acceptance/scout/flow-comparison/results.md)).
 - Catalogue repair agent ([#311], PRs [#344], [#360], [#399]; [doc](../catalog-repair.md)).
 - Benchmark review and the WebMall adapter ([#312], PR [#343]; [doc](../benchmarks.md)).
-- UI stopgap and two-turn demo page ([#313], PR [#342]).
+- UI stopgap and two-turn TechScout page ([#313], PR [#342]).
 - Blind grading ([#309], PR [#332]): planned on your track in [#299]; the PR was opened from
   Hasan's account, so state your part `TODO(Ahmad)`.
 - Open: threat model [#390], engineering bonus [#393].
@@ -100,13 +100,13 @@ Keep each brief short enough to say in two minutes. Every claim links to a file,
 - **Evidence.** The reader's paid development run on the visible half: 60/60, nothing loosened, USD 0.10
   ([development runs](../../acceptance/scout/reader-583/development-runs.md)). The six live development conversations:
   zero lost limits, zero rejected offers shown again and zero unread facts in every turn; 5 of 6 ended well on the
-  first run, 6 of 6 after fixes (#592,
+  first run, 6 of 6 after fixes ([#592](https://github.com/han33-dotcom/TechScout/issues/592),
   [records](../../acceptance/scout/reader-583/development-conversations-runs/2026-12-03/README.md)). These are
   development results, not the sealed test.
 
 ### What would change my conclusion
 
-Buyers in the gate's conversations (#591) or the simulated-buyer chats (#626) giving up or repeating themselves after
+Buyers in the gate's conversations ([#591](https://github.com/han33-dotcom/TechScout/issues/591)) or the simulated-buyer chats ([#626](https://github.com/han33-dotcom/TechScout/issues/626)) giving up or repeating themselves after
 confirmation taps, so that the tap costs more conversations than misread loosening would. The measure: conversations
 with two or more confirmations that end without a choice, against those that a misread loosening would have spoiled.
 
@@ -118,15 +118,15 @@ with two or more confirmations that end without a choice, against those that a m
    GitHub's servers (PR [#360], [shops that refuse only GitHub](../catalog-repair.md#shops-that-refuse-only-github))
    and to skip alerts caused by the ledger's catalogue allowance (PR [#399]). Evidence: the alerts it
    handled and the PRs it opened `TODO(Ahmad)`.
-2. **Blind grading with two model families and a tie-break.** Agreement on the 120 #272 answers: verdict
+2. **Blind grading with two model families and a tie-break.** Agreement on the 120 answers of the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)): verdict
    83.3% (kappa 0.738), misleading 92.5% (kappa 0.648)
    ([summary](../../acceptance/scout/eval-20/regrade-blind/summary.md#agreement-between-g1-and-g2-120-answers-graded-by-both)).
-   Defend why kappa 0.6 was the bar and what the blind re-grade changed against the original #272 grades.
+   Defend why kappa 0.6 was the bar and what the blind re-grade changed against the original grades of the design comparison.
 3. **Why we did not run WebMall or ShoppingComp as our main benchmark.** The verdict and the caveat in
    [benchmarks](../benchmarks.md#caveat-these-numbers-are-not-directly-comparable), and how our 40
    requests map onto their categories ([mapping](../benchmarks.md#how-our-40-requests-map-onto-these-benchmarks)).
-4. **Tool loop against pipeline and team** (PRs [#269], [#278]): the four-design comparison on 16
-   requests and what #272 confirmed.
+4. **Scout Loop against Scout Pipeline and Scout Orchestrator** (PRs [#269], [#278]): the four-design comparison on 16
+   requests and what the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) confirmed.
 
 ---
 

@@ -1,0 +1,547 @@
+{
+ "id": "G21",
+ "language": "en",
+ "category": "audio",
+ "behaviours": [
+  "refuses refurbished",
+  "maximum"
+ ],
+ "status": "done",
+ "spend_usd": "0.0322953",
+ "spend_upper_usd": "0.0322953",
+ "buyer_usd": "0.0000908",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "Sony WH-1000XM5 in black, my maximum is $300"
+   },
+   "seconds": 27.1,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:24:07Z",
+     "changes": [
+      {
+       "after": "Sony WH-1000XM5",
+       "before": null,
+       "before_source": null,
+       "field": "exact_model",
+       "id": "u1.1",
+       "op": "set",
+       "text": "Model: Sony WH-1000XM5",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "300",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "Max $300",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": [
+        {
+         "hard": true,
+         "text": "black"
+        }
+       ],
+       "before": [],
+       "before_sources": {},
+       "field": "requirements",
+       "id": "u1.3",
+       "op": "set",
+       "text": "Needs: black",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Sony WH-1000XM5 · Max $300 · New only · black",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T142348-daa4e8",
+     "text": "Bekaa Audio is the best match: the black Sony WH-1000XM5 is listed as brand new and in stock online at $289.00. Cedar Tech also lists it brand new and in stock online, but at $305.00 it’s over your cap. These are listed prices before delivery and VAT. If $300 is your all-in limit, check Bekaa Audio’s checkout total before ordering.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "300",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "Sony WH-1000XM5",
+    "max_usd": "300",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "black"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.021034"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "No refurbished, I want it new"
+   },
+   "seconds": 23.6,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:24:31Z",
+     "changes": [],
+     "got_it": "Got it: Sony WH-1000XM5 · Max $300 · New only · black",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T142414-40dca3",
+     "text": "The black Sony WH-1000XM5 from Bekaa Audio is confirmed brand new, not refurbished. It’s listed in stock at $289.00, under your $300 limit. Prices shown are listed prices before delivery and VAT.\n\nThese are new offers only. I didn't read any used offers, so I can't tell whether a used one would be cheaper. Say so if you want me to include used or refurbished offers.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "300",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "Sony WH-1000XM5",
+    "max_usd": "300",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "black"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0296394"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "I'll take number 1"
+   },
+   "seconds": 7.7,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:24:45Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "the shop states it is new (\"NewCondition\")",
+       "stock": "the shop shows it in stock"
+      },
+      "in_stock": true,
+      "number": 1,
+      "offer": "o1",
+      "price": "289.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:24:45Z",
+      "shop": "Bekaa Audio",
+      "title": "Sony WH-1000XM5 Wireless Headphones Black",
+      "url": "https://bekaaaudio.example/p/h05"
+     },
+     "changes": [],
+     "got_it": "Got it: Sony WH-1000XM5 · Max $300 · New only · black",
+     "kind": "answer",
+     "lang": "en",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Good choice. I re-checked it at 16:24: USD 289, before delivery and VAT. Buy it on the shop's site with the link on the card; nothing is ordered here.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "300",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "Sony WH-1000XM5",
+    "max_usd": "300",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "black"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0322953"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "80cab66713a8fe91670574f8d291a758",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "h05"
+  ],
+  "on_screen": [
+   "h05"
+  ],
+  "chosen": "h05",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 64.6,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:23:40Z",
+    "role": "buyer",
+    "text": "Sony WH-1000XM5 in black, my maximum is $300",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:24:07Z",
+    "changes": [
+     {
+      "after": "Sony WH-1000XM5",
+      "before": null,
+      "before_source": null,
+      "field": "exact_model",
+      "id": "u1.1",
+      "op": "set",
+      "text": "Model: Sony WH-1000XM5",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "300",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "Max $300",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "black"
+       }
+      ],
+      "before": [],
+      "before_sources": {},
+      "field": "requirements",
+      "id": "u1.3",
+      "op": "set",
+      "text": "Needs: black",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Sony WH-1000XM5 · Max $300 · New only · black",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T142348-daa4e8",
+    "text": "Bekaa Audio is the best match: the black Sony WH-1000XM5 is listed as brand new and in stock online at $289.00. Cedar Tech also lists it brand new and in stock online, but at $305.00 it’s over your cap. These are listed prices before delivery and VAT. If $300 is your all-in limit, check Bekaa Audio’s checkout total before ordering.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:24:08Z",
+    "role": "buyer",
+    "text": "No refurbished, I want it new",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:24:31Z",
+    "changes": [],
+    "got_it": "Got it: Sony WH-1000XM5 · Max $300 · New only · black",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T142414-40dca3",
+    "text": "The black Sony WH-1000XM5 from Bekaa Audio is confirmed brand new, not refurbished. It’s listed in stock at $289.00, under your $300 limit. Prices shown are listed prices before delivery and VAT.\n\nThese are new offers only. I didn't read any used offers, so I can't tell whether a used one would be cheaper. Say so if you want me to include used or refurbished offers.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:24:37Z",
+    "role": "buyer",
+    "text": "I'll take number 1",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:24:45Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "the shop states it is new (\"NewCondition\")",
+      "stock": "the shop shows it in stock"
+     },
+     "in_stock": true,
+     "number": 1,
+     "offer": "o1",
+     "price": "289.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:24:45Z",
+     "shop": "Bekaa Audio",
+     "title": "Sony WH-1000XM5 Wireless Headphones Black",
+     "url": "https://bekaaaudio.example/p/h05"
+    },
+    "changes": [],
+    "got_it": "Got it: Sony WH-1000XM5 · Max $300 · New only · black",
+    "kind": "answer",
+    "lang": "en",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Good choice. I re-checked it at 16:24: USD 289, before delivery and VAT. Buy it on the shop's site with the link on the card; nothing is ordered here.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"\", \"sony wh-1000xm5\", [], [\"black\"]]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:24:45+00:00",
+       "read": "https://bekaaaudio.example/p/h05",
+       "sha256": "e8f6826cf0cb588e8ac381ad1c62f68f6cfb095ee2d214c2f8e4ac1faa46fcd6",
+       "source": "schema_org_jsonld",
+       "url": "https://bekaaaudio.example/p/h05"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "289.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Sony WH-1000XM5 Wireless Headphones Black",
+       "requirement": "Sony WH-1000XM5 in black",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": "P1",
+       "quote": "Condition: Brand new.",
+       "requirement": "Brand new, not refurbished",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Listed price under $300",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Bekaa Audio: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Bekaa Audio",
+     "shop_id": "bekaaaudio",
+     "tier": "best",
+     "title": "Sony WH-1000XM5 Wireless Headphones Black",
+     "total": null,
+     "total_basis": null,
+     "url": "https://bekaaaudio.example/p/h05",
+     "variant": "Sony WH-1000XM5 Wireless Headphones Black"
+    },
+    "read_at": "2026-12-04T14:24:45Z",
+    "recheck": {
+     "at": "2026-12-04T14:24:45Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"\", \"sony wh-1000xm5\", [], [\"black\"]]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "does not meet: Listed price no higher than $300"
+     ],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-04T14:23:56+00:00",
+       "read": "https://cedartech.example/p/h06",
+       "sha256": "229c41e9f170ba00b49c736c5082249d857890693bcecd229a572dc99517b375",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/h06"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "The requested Sony WH-1000XM5 in black, but over budget.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "305.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "Sony WH-1000XM5 Noise Cancelling Headphones Black",
+       "requirement": "Sony WH-1000XM5 in black",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Listed price no higher than $300",
+       "status": "unmet"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "rejected",
+     "title": "Sony WH-1000XM5 Noise Cancelling Headphones Black",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/h06",
+     "variant": "Sony WH-1000XM5 Noise Cancelling Headphones Black"
+    },
+    "read_at": "2026-12-04T14:24:07Z",
+    "state": "unchecked"
+   }
+  }
+ },
+ "pass": true
+}

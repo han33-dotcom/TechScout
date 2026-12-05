@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S04",
+ "run": 1,
+ "language": "en",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "What's the price of the Dell UltraSharp U2724D monitor in Lebanon?",
+   "reply": "Scout's note, not checked:\nNo suitable offer could be confirmed at the shops checked.\nPrices are the listed prices, before VAT and delivery.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-04T13:21:45.854Z",
+   "replied_at": "2026-12-04T13:22:26.881Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T13:22:26.888Z"
+   },
+   "shown": {
+    "cards": [],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "en"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T13:21:45.854Z",
+     "received": "2026-12-04T13:22:26.881Z",
+     "status": "ok",
+     "seconds": 41.024,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T13:21:45.851Z",
+ "finished": "2026-12-04T13:22:26.888Z",
+ "cost_usd": "0.0447679"
+}

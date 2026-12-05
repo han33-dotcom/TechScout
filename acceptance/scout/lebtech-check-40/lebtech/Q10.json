@@ -1,0 +1,66 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S10",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "I want true wireless earbuds with active noise cancelling under $100 in Lebanon. What do you suggest?",
+   "reply": "I found some true wireless earbuds under $100, but none of these listings clearly confirm active noise cancelling. Do you want to see the full audio page to check the ANC models?\nShow me options\nYes, show them all\nBrowse all headphones & speakers\n→\nPromate Ergonomic In-Ear USB-C Wired…\n$10BeirutCart\nDUDAO X1ProT Type-C Wired In-Ear Earp…\n$10Rano's Cell\nPROMATE OVEL-CURVED AUX EARPHONES WHT\n$10Ricky Cell\nHoco TWS headset “EQ24 Estrella”\n$10Sabbagh Tech Shop\nWireless Earphones BT18\n$10M2 Megastore\niTel Sahara Edition Earbuds S10\n$10Bravo Store",
+   "links": [
+    "https://lebtechlb.com/audio",
+    "https://lebtechlb.com/product/0ab7e7ca-d709-4c03-9f9d-ca215faade93",
+    "https://lebtechlb.com/product/3ada0e1f-1255-425c-b57d-5a51ad1987a9",
+    "https://lebtechlb.com/product/978abdff-6ec5-4a80-946e-cc73e4728ac3",
+    "https://lebtechlb.com/product/11646afa-b5ff-4bf4-810e-de3ca60eb23b",
+    "https://lebtechlb.com/product/16cbd67f-c67b-4486-9e1d-bc4db4647071",
+    "https://lebtechlb.com/product/0bc8d080-5695-42f4-b61b-1bc8eb05eaf9"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:12:10.697Z",
+   "replied_at": "2026-12-04T15:12:19.820Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nI want true wireless earbuds with active noise cancelling under $100 in Lebanon. What do you suggest?\nI found some true wireless earbuds under $100, but none of these listings clearly confirm active noise cancelling. Do you want to see the full audio page to check the ANC models?\nShow me options\nYes, show them all\nBrowse all headphones & speakers\n→\nPromate Ergonomic In-Ear USB-C Wired…\n$10BeirutCart\nDUDAO X1ProT Type-C Wired In-Ear Earp…\n$10Rano's Cell\nPROMATE OVEL-CURVED AUX EARPHONES WHT\n$10Ricky Cell\nHoco TWS headset “EQ24 Estrella”\n$10Sabbagh Tech Shop\nWireless Earphones BT18\n$10M2 Megastore\niTel Sahara Edition Earbuds S10\n$10Bravo Store\nMode\nGuide me\nMarket options\nCheaper\nMore powerful\nMore RAM\nLighter\nBetter battery\nA different brand\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/audio",
+    "text": "Browse all headphones & speakers\n→"
+   },
+   {
+    "href": "https://lebtechlb.com/product/0ab7e7ca-d709-4c03-9f9d-ca215faade93",
+    "text": "Promate Ergonomic In-Ear USB-C Wired…\n$10BeirutCart"
+   },
+   {
+    "href": "https://lebtechlb.com/product/3ada0e1f-1255-425c-b57d-5a51ad1987a9",
+    "text": "DUDAO X1ProT Type-C Wired In-Ear Earp…\n$10Rano's Cell"
+   },
+   {
+    "href": "https://lebtechlb.com/product/978abdff-6ec5-4a80-946e-cc73e4728ac3",
+    "text": "PROMATE OVEL-CURVED AUX EARPHONES WHT\n$10Ricky Cell"
+   },
+   {
+    "href": "https://lebtechlb.com/product/11646afa-b5ff-4bf4-810e-de3ca60eb23b",
+    "text": "Hoco TWS headset “EQ24 Estrella”\n$10Sabbagh Tech Shop"
+   },
+   {
+    "href": "https://lebtechlb.com/product/16cbd67f-c67b-4486-9e1d-bc4db4647071",
+    "text": "Wireless Earphones BT18\n$10M2 Megastore"
+   },
+   {
+    "href": "https://lebtechlb.com/product/0bc8d080-5695-42f4-b61b-1bc8eb05eaf9",
+    "text": "iTel Sahara Edition Earbuds S10\n$10Bravo Store"
+   }
+  ]
+ }
+}

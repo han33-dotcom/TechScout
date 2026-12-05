@@ -1,0 +1,140 @@
+{
+ "format": 1,
+ "arm": "claude_strongest",
+ "item": "S09",
+ "run": 1,
+ "language": "arabizi",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Shu a7san b lebnen hala2: iPhone 15 aw Samsung Galaxy S24? Ma3le iza used bas tkoun b 7ale mni7a, w ma baddi etla3 3an 550$.",
+   "reply": "**Jawabe: 5od el S24**, illa iza enta aslan 3al iPhone aw baddak tbi3o ba3d sene-sentein.\n\n| | iPhone 15 (128GB) | Galaxy S24 |\n|---|---|---|\n| Se3er used b lebnen | ~$520–570 | ~$360–450 |\n| Shashe | 60Hz | 120Hz |\n| Camera | Video a7san, bala zoom lens | Fi 3x telephoto |\n| Updates | La 7awali 2029–2030 (ta2dir) | La 2031 (7 snin men el launch) |\n| Resale b lebnen | A2wa bi ktir | Byenzal asra3 |\n\n- **Se3er:** el iPhone 15 3a 7add el budget. Yalli ta7t el $550 ghaliban batariyton te3bene; fi wa7ad ma3roud b $570 w batariyto 83% w 766 cycle.\n- **El S24:** bi khallilak $100+ bi jaybtak, fik tjib fiyon cover w charger, w betla2e 7ale andaf bi nafs el budget.\n- **Emta el iPhone:** iza 3andak Mac, AirPods aw Watch, aw iza el resale ktir mohem 3andak. Sa3eta dawwer 3a wa7ad batariyto fo2 el 88% w ma tedfa3 aktar men $530–540.\n\nEl as3ar asking prices men OLX w betfawad 3layon. Lal S24 el base ma la2et illa kam e3lan (wa7ad b $360, w S24 FE b $450, w S24+ b $600), fa el range ta2dir.\n\n**2abl ma tedfa3:**\n- **SIM:** iPhone 15 el Amerikani eSIM bas, bala SIM tray. Jarreb khattak (Alfa aw touch) bel ma7al.\n- **Batariye:** 3al iPhone shouf Battery Health w cycle count bel Settings. 3al Samsung 3mol diagnostics men Samsung Members.\n- **Shashe:** fta7 soura bayda full screen w shouf iza fi burn-in, khsousan 3al S24.\n- **Locks:** t2akkad enno iCloud aw Samsung/Google account ma7zouf, w 3mol reset 2eddemak.\n- **Parts:** 3al iPhone, Settings > General > About bi bayyin iza fi \"Unknown part\".\n- **Version el S24:** el international Exynos w el Amerikani Snapdragon. T2akkad enno mesh carrier locked.\n\nSources:\n- [OLX Lebanon – iPhone 15 used 128GB](https://olx.com.lb/ad/iphone-15-used-128gb-ID117040447.html)\n- [OLX Lebanon – iPhone 15 128GB](https://www.olx.com.lb/ad/iphone-15-128gb-ID116976059.html)\n- [OLX Lebanon – Used Apple iPhone 15](https://olx.com.lb/ar/ad/used-apple-iphone-15-ID117011263.html)\n- [OLX Lebanon – Apple \"15\" listings](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15/)\n- [OLX Lebanon – Samsung \"24\" listings](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-24/)\n- [OLX Lebanon – Samsung listings](https://olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung/)\n- [Classic Phones – used/open box](https://www.classic-phones.com/collections/nascode-mobile-phones-used-open-box)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:51:37.415Z",
+   "replied_at": "2026-12-05T01:52:38.619Z",
+   "searches": 5,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "iPhone 15 price Lebanon used December 2026",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Samsung Galaxy S24 price Lebanon used December 2026",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "OLX Lebanon iPhone 15 128GB used price USD",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "OLX Lebanon Samsung Galaxy S24 256GB used price USD",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"iPhone 15 price Lebanon used December 2026\"\n\nLinks: [{\"title\":\"Apple iPhones for sale in Zahlé, Lebanon\",\"url\":\"https://www.facebook.com/marketplace/112173508800821/iphones/\"},{\"title\":\"15 - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-15/\"},{\"title\":\"15 - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15/\"},{\"title\":\"Iphone - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone/\"},{\"title\":\"15 - Apple Mobile Phones for sale in Beirut\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-15/\"},{\"title\":\"Mobile Phones\",\"url\":\"https://www.classic-phones.com/collections/nascode-mobile-phones-used-open-box\"},{\"title\":\"iPhone Lebanon - Beirutic\",\"url\":\"https://beirutic.com/product-tag/iphone-lebanon/page/2/\"},{\"title\":\"Apple iPhones Prices in Lebanon September 2026\",\"url\":\"https://www.mobile57.com/lb/phones/apple/\"},{\"title\":\"Mobile Phones\",\"url\":\"https://www.classic-phones.com/collections/iphone\"}]\n\nI found mostly marketplace listings, and none are clearly dated December 2026, so treat these as rough asking prices rather than confirmed market rates.\n\n- **Used iPhone 15 listings (OLX Lebanon):** Asking prices for a base iPhone 15 run from about USD 420 to 650. One Achrafieh listing is at USD 420, and a Beirut listing is at USD 630 iPhone 15 256gb BLUE WATERPROOF USD 599. Several Beirut-area sellers list a 128GB model around USD 630 to 650.\n- **Dealer pricing (Classic Phones):** A used iPhone 15 series listing shows a Regular price From $600, and another Classic Phones page lists Apple iphone 15 ... From $650.\n- **Retail reference (Mobile57, September 2026):** The site lists the iPhone 15 at LBP 651,450. That is a new-device retail figure in Lebanese pounds, not a used price, and I couldn't confirm the exchange rate it assumes.\n\nOverall, used iPhone 15 asking prices in Lebanon appear to cluster around USD 420 to 650, with dealers at the higher end. The results are a snapshot of listings, so check current OLX or dealer listings before relying on these figures.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Samsung Galaxy S24 price Lebanon used December 2026\"\n\nLinks: [{\"title\":\"Samsung - Mobile Phones for sale in Lebanon\",\"url\":\"https://olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung/\"},{\"title\":\"24 - Samsung Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-24/\"},{\"title\":\"Samsung\",\"url\":\"https://beytech.com.lb/product/samsung-galaxy-s24/\"},{\"title\":\"Samsung\",\"url\":\"https://beytech.com.lb/product/samsung-galaxy-s24-ultra/\"},{\"title\":\"Samsung Galaxy S24 - Lebanon\",\"url\":\"https://961souq.com/products/samsung-galaxy-s24\"},{\"title\":\"Samsung Galaxy S24 Price in Lebanon - BMS\",\"url\":\"https://lb.bmsmena.com/products/sm-s921b\"},{\"title\":\"Samsung Galaxy S24 Price In Lebanon. Mobile Phones & Tablets in Lebanon - 3gleb.com\",\"url\":\"http://www.3gleb.com/Products/ShowMobileDetails/3736\"},{\"title\":\"Samsung Galaxy S24 Price in Lebanon (LBP)\",\"url\":\"https://www.mobile57.com/lb/phones/samsung-galaxy-s24-13218\"},{\"title\":\"Samsung Galaxy Mobile Price In Lebanon\",\"url\":\"https://www.mobile57.com/lb/phones/samsung/1.php\"}]\n\nUsed Galaxy S24 listings in Lebanon on OLX mostly range from about $360 to $850, depending on the model and condition.\n\n- **Base S24 (used):** One OLX listing in Jal El Dib is at $360 Samsung s24 USD 360. Another seller lists an S24 Fe at $450, which is a different model S24 fe USD 450 Negotiable.\n- **S24 Ultra (used):** Listings run from about $570 to $850. Examples include a 256GB/12GB unit at Samsung S24 ultra 256 gega/12 ram USD 570, and Samsung Galaxy s24 ultra used 512 USD 850 in Mar Elias, Beirut.\n\n**Retail (new) reference points, which are older and may be stale:**\n- Beytech lists the S24 128GB at USD 815.00, but the page is about 597 days old.\n- BMS Lebanon lists the S24 at $825.\n- 3G Leb lists it at $765.00.\n- Mobile57 gives 9,524,000 LBP (US$: 572.00), but its page is about 730 days old and the figure is clearly outdated.\n\n**Caveats:** The results don't give a single authoritative used price for December 2026. Used listings are asking prices, not sale prices. Several of the retail pages appear to be a year or more old, so they may not reflect current pricing. Checking OLX or local dealers directly would give the most current figures.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"OLX Lebanon Samsung Galaxy S24 256GB used price USD\"\n\nLinks: [{\"title\":\"s24 ultra ID117140207\",\"url\":\"https://www.olx.com.lb/ad/s24-ultra-ID117140207.html\"},{\"title\":\"brand logo\",\"url\":\"https://olx.com.lb/q-used-samsung/\"},{\"title\":\"s24 ultra 256gb 12ram ID117008118\",\"url\":\"https://olx.com.lb/ar/ad/s24-ultra-256gb-12ram-ID117008118.html\"},{\"title\":\"brand logo\",\"url\":\"https://olx.com.lb/ar/mobile-phones-accessories/q-used-samsung/\"},{\"title\":\"brand logo\",\"url\":\"https://olx.com.lb/mobile-phones-accessories/q-used-samsung/\"},{\"title\":\"brand logo\",\"url\":\"https://olx.com.lb/mobile-phones-accessories/q-samsung/\"},{\"title\":\"brand logo\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/q-used-phones-samsung/\"},{\"title\":\"brand logo\",\"url\":\"https://olx.com.lb/ad/samsung-galaxy-s24-ultra-ID116931578.html\"},{\"title\":\"brand logo\",\"url\":\"https://olx.com.lb/ar/q-used-samsung/\"},{\"title\":\"brand logo\",\"url\":\"https://www.olx.com.lb/ar/ad/samsung-s24-ultra-ID116998053.html\"},{\"title\":\"brand logo\",\"url\":\"https://www.olx.com.lb/ar/ad/samsung-s24-ID116985492.html\"},{\"title\":\"brand logo\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/q-s/\"},{\"title\":\"brand logo\",\"url\":\"https://www.olx.com.lb/ads/q-samsung/\"},{\"title\":\"s24 ultra 1tb with box original 65w charger ID116983593\",\"url\":\"https://www.olx.com.lb/ar/ad/s24-ultra-1tb-with-box-original-65w-charger-ID116983593.html\"},{\"title\":\"brand logo\",\"url\":\"https://olx.com.lb/mobile-phones-accessories/\"},{\"title\":\"s23 ultra 256gb like new no failure ID116992311\",\"url\":\"https://olx.com.lb/ad/s23-ultra-256gb-like-new-no-failure-ID116992311.html\"},{\"title\":\"a56 128 8 8 ID117159176\",\"url\":\"https://www.olx.com.lb/ad/a56-128-8-8-ID117159176.html\"},{\"title\":\"brand logo\",\"url\":\"https://olx.com.lb/q-samsung/\"}]\n\nI found no listings for the base Galaxy S24 256GB on OLX Lebanon. The results are mostly for the S24 Ultra, so the figures below are for that model.\n\n- **S24 Ultra 256GB, used:** Asking prices cluster around $700 to $770. Examples include a used 256GB unit at $749 in Hazmieh, Baabda, a \"like new\" 256/12GB unit at $749 in the S category listings, and a 256GB unit at $760 that is negotiable. One \"like new\" 256GB listing was $700 in Beirut, and a used 256GB listing in Tyre was $770 with a seller in Tyre.\n- **Higher asks:** A 256GB unit listed as \"used like new\" was $850 in Tariq al Jadideh, Beirut. Several 512GB units were listed at $800.\n- **Base S24 (non-Ultra) reference:** The closest base-model figure was a Galaxy S24+ at $600, in Hamra, Beirut. This is the Plus model, not the base S24, so treat it only as a rough comparison.\n\nThese are seller asking prices, not sold prices, and they are not dated. Some listings are several weeks old, and the page snapshots don't show when each was captured. Most listings are marked negotiable or fixed, so actual transaction prices may be lower. For a base S24 256GB, you would need a more specific search or direct checks on the OLX Lebanon site.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"OLX Lebanon iPhone 15 128GB used price USD\"\n\nLinks: [{\"title\":\"iphone 15 used 128gb ID117040447\",\"url\":\"https://olx.com.lb/ad/iphone-15-used-128gb-ID117040447.html\"},{\"title\":\"iphone 15 128gb ID116976059\",\"url\":\"https://www.olx.com.lb/ad/iphone-15-128gb-ID116976059.html\"},{\"title\":\"brand logo\",\"url\":\"https://www.olx.com.lb/ad/iphone-15-ID117177176.html\"},{\"title\":\"iphone 15 ID117122431\",\"url\":\"https://olx.com.lb/ad/iphone-15-ID117122431.html\"},{\"title\":\"brand logo\",\"url\":\"https://olx.com.lb/q-iphone/\"},{\"title\":\"brand logo\",\"url\":\"https://olx.com.lb/ar/ad/iphone-15-ID117177176.html\"},{\"title\":\"q iphone to\",\"url\":\"https://olx.com.lb/mobile-phones-accessories/q-iphone-to/\"},{\"title\":\"brand logo\",\"url\":\"https://www.olx.com.lb/ad/iphone-15-plus-ID117125656.html\"},{\"title\":\"iphone 15 pro ID117166625\",\"url\":\"https://olx.com.lb/ad/iphone-15-pro-ID117166625.html\"},{\"title\":\"iphone 15 pro max 256 gb ID116196621\",\"url\":\"https://olx.com.lb/ad/iphone-15-pro-max-256-gb-ID116196621.html\"},{\"title\":\"used apple iphone 15 ID117011263\",\"url\":\"https://olx.com.lb/ar/ad/used-apple-iphone-15-ID117011263.html\"},{\"title\":\"iphone ID116925578\",\"url\":\"https://www.olx.com.lb/ad/iphone-ID116925578.html\"},{\"title\":\"brand logo\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/q-apple/\"},{\"title\":\"iphone 15 pro 128gb ID116942127\",\"url\":\"https://olx.com.lb/ar/ad/iphone-15-pro-128gb-ID116942127.html\"},{\"title\":\"iphone ID117092191\",\"url\":\"https://olx.com.lb/ad/iphone-ID117092191.html\"},{\"title\":\"iphone 15plus ID117096789\",\"url\":\"https://www.olx.com.lb/ad/iphone-15plus-ID117096789.html\"},{\"title\":\"iphone 15 128gb ID116982353\",\"url\":\"https://www.olx.com.lb/ar/ad/iphone-15-128gb-ID116982353.html\"},{\"title\":\"brand logo\",\"url\":\"https://www.olx.com.lb/ad/iphone-15-pro-128gb-open-box-ID117050000.html\"},{\"title\":\"iphone 15 plus 512gb ID117095734\",\"url\":\"https://www.olx.com.lb/ad/iphone-15-plus-512gb-ID117095734.html\"},{\"title\":\"iphone 15 plus 256gb ID117030124\",\"url\":\"https://www.olx.com.lb/ad/iphone-15-plus-256gb-ID117030124.html\"}]\n\nCurrent OLX Lebanon listings put used iPhone 15 128GB units at roughly **USD 519 to 595**, based on asking prices. The search didn't show sale prices or a dated snapshot, so treat these as a rough guide.\n\n- **Agency seller, Hazmieh:** asking USD 525 for a used 128GB pink unit in good condition, sold with its box. USD 525 IPHONE 15 USED 128Gb Hazmieh, Baabda\n- **Individual seller, Hazmieh:** asking USD 519 for a used 128GB unit. IPHONE 15 128GB USED USD 519 Hazmieh, Baabda\n- **Beirut seller:** asking USD 570 for a used 128GB unit with 83% battery health. Used Apple iPhone 15 128GB Battery Health: 83% Cycel Count: 766, listed at USD 570 in Tariq el Jdideh.\n- **Open-box units:** a 128GB SIM open-box listing in Furn El Chebbak is at USD 549, and a 128GB open-box listing in Hazmieh is at USD 590. iPhone 15 128gb Sim Open Box super clean USD 549 Furn El Chebbak, Baabda and USD 590 IPHONE 15 128GB OPEN BOX Hazmieh, Baabda\n- **Higher-end listing:** one Haret Hreik seller asks USD 570 for a 128GB unit described as \"like new.\" Iphone 15 - 128GB - like new condition, Haret Hreik, Baabda, USD 570\n\nMany of these are negotiable or dated only as \"hours ago\" or \"days ago,\" so the snapshot's date isn't clear. Expect final prices to be lower after haggling. For comparison, a used iPhone 15 Pro 128GB appears in the USD 690–700 range in several listings.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-s24/",
+      "prompt": "List all listings for the base Samsung Galaxy S24 (not Ultra, not Plus, not FE) with price in USD, storage, condition, and location. Also list S24 Plus and S24 FE prices separately."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-iphone-15/",
+      "prompt": "List all listings for the base iPhone 15 (not Pro, not Plus, not Pro Max) with price in USD, storage, battery health if mentioned, condition, and location."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "olx.com.lb \"s24\" used 256gb -ultra USD Samsung Galaxy S24 base listing",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"olx.com.lb \"s24\" used 256gb -ultra USD Samsung Galaxy S24 base listing\"\n\nLinks: [{\"title\":\"Galaxy S24 - 256GB - Used and Refurbished - Swappa\",\"url\":\"https://swappa.com/listings/samsung-galaxy-s24?storage=256gb\"},{\"title\":\"Galaxy S24 - Spectrum 256GB - Used - Swappa\",\"url\":\"https://swappa.com/listings/samsung-galaxy-s24?carrier=spectrum&storage=256gb\"},{\"title\":\"Samsung Galaxy S24 - Used and Refurbished - Swappa\",\"url\":\"https://swappa.com/listings/samsung-galaxy-s24\"},{\"title\":\"25+ Samsung Galaxy S24 for sale\",\"url\":\"https://www.ebay.com/b/Samsung-Galaxy-S24/9355/bn_7122005168\"},{\"title\":\"Used Samsung S24 - Mobiles for sale in Lahore\",\"url\":\"https://www.olx.com.pk/lahore_g4060673/mobiles_c1411/q-used-samsung-s24\"},{\"title\":\"SAMSUNG Galaxy S24 Cell Phone, 256GB AI Smartphone, Unlocked Android, 50MP Camera, Fastest Processor, Long Battery Life, US Version, 2024, Onyx Black - Newegg.com\",\"url\":\"https://www.newegg.com/p/23B-0002-018M6\"},{\"title\":\"Galaxy S24 - Mobile Phones for sale in Pakistan\",\"url\":\"https://www.olx.com.pk/mobile-phones_c1453/q-galaxy-s24\"},{\"title\":\"Galaxy S24 256GB storage Yellow Colour 90 Days Old with Indian bill - Mobile Phones - 1711045344\",\"url\":\"https://www.olx.in/item/mobile-phones-c1453-used-samsung-galaxy-s24-in-kashmere-gate-delhi-iid-1711045344\"},{\"title\":\"Samsung Galaxy S24 5G (256GB) - Price in United States (Dec 2026), Specs, Reviews\",\"url\":\"https://us.smartprix.com/mobiles/samsung-galaxy-s24-5g-256gb-ppd18nhbb489\"},{\"title\":\"Samsung Galaxy S24 Olx - android metro\",\"url\":\"https://www.androidmetro.com/2024/05/samsung-galaxy-s24-olx.html?m=1\"}]\n\nThe search returned no olx.com.lb (Lebanon) listings, so I couldn't find any Lebanese prices for a used 256GB Galaxy S24 base model.\n\nWhat came back instead:\n\n- **US resale marketplaces:** Swappa shows used 256GB base S24 units listed roughly in the $370–$590 range, depending on condition and carrier. eBay shows pre-owned 256GB units from about $320 to $420. These are from a listing page that is roughly 283 days old, so the prices may be stale.\n- **Other OLX sites:** OLX Pakistan and OLX India pages show used S24 listings, but these are other countries' markets. The Pakistan results are mostly Ultra models, and the India listing is priced in rupees.\n- **Retail reference:** Smartprix lists a new 256GB S24 from about $650 in the US.\n\nTo get Lebanese figures, the next step would be to search for the Lebanese OLX listing pages directly, or to try a Lebanese-market query without the \"-ultra\" exclusion, since that operator may not be supported by the engine.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T01:51:37.415Z",
+     "received": "2026-12-05T01:52:38.619Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "claude",
+ "started": "2026-12-05T01:51:37.383Z",
+ "finished": "2026-12-05T01:52:38.629Z"
+}

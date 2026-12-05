@@ -55,7 +55,9 @@ STOCK = re.compile(r"(\bin[- ]stock\b|\bavailable (?:now|today|to (?:order|buy)|
                    r"(?<!غير )(?<!مش )متو[فا]ر(?:ة|ين)?|\bm[ie]tw?a?ff?ar\w*|\bmawjou?d\w*)", re.IGNORECASE)
 NEW = re.compile(r"(\bbrand[- ]new\b|\bnew in (?:the )?box\b|"
                  r"\bcondition\s*[:=-]?\s*new\b|\bnew condition\b|"
-                 r"\b(?:is|are|it's|they're|be|listed as|sold as|marked(?: as)?)\s+(?:also\s+|both\s+|all\s+)?new\b|"
+                 r"\b(?:is|are|it's|they're|be|listed as|sold as|marked(?: as)?|tagged(?: as)?|labell?ed(?: as)?)\s+"
+                 r"(?:also\s+|both\s+|all\s+)?[\"“'‘]?new\b|"
+                 r"[\"“‘]new[\"”’]|"   # a quoted "New", the shop's tag repeated as a condition (#610 S07)
                  r"\b(?:has|have|sells?|offers?)\s+(?:it|them|one)\s+new\b|"
                  r"(?<!ال)جديد(?:ة)?|\bjdide?\b)", re.IGNORECASE)
 EXACT = re.compile(r"(\bexact(?:ly)?[- ](?:match(?:es|ing)?|model|one|product|item|version|variant|configuration|spec\w*)\b|"
@@ -230,6 +232,13 @@ def _named(text: str, names: dict[str, list[str]]) -> list[tuple[int, str]]:
     return out
 
 
+def shop_namer(offers: list[CheckedOffer], shops: dict | None):
+    """A test for "this text names a shop" (one with a checked offer, or any directory shop), by the same names the
+    claim check uses. For ``agent.salvaged``: a sentence that names its own shop does not lean on the one before it."""
+    names = _shop_names(offers, shops)
+    return lambda text: bool(_named(text or '', names))
+
+
 def _group(found: list[tuple[int, str]], offers: list[CheckedOffer]) -> list[list[CheckedOffer]]:
     """The checked offers of each named shop: a claim about a shop holds when one of that shop's offers
     supports it. A shop named without any checked offer gets an empty group, so no claim about it holds."""
@@ -356,6 +365,99 @@ def unsupported_claims(message: str, offers: list[CheckedOffer], request: dict,
             bad += _spec_problems(_without_shop_names(clause, names), groups, shown, offers, everyone, facts,
                                   asked, figures=not lineup)
         carried = _group(sentence_named, offers) if sentence_named else carried
+    return list(dict.fromkeys(bad))
+
+
+# Wording that says an offer has or can do something, in English, Arabic and Arabizi.
+ASSERTS = re.compile(r"(\bhas\b|\bhave\b|\bcomes? with\b|\bincludes?\b|\bsupports?\b|\bhandles?\b|\benough\b|\bgood\b|"
+                     r"\bgreat\b|\bfine\b|\bperfect\b|\bideal\b|\bsuit(?:s|able|ed)\b|\bworks?\b|\bmeets?\b|\bcovers?\b|"
+                     r"\bcan\b|\bwill\b|\boffers\b|\bfeatures\b|\blets\b|\bdoes\b|"
+                     r"\bby[ei]kf[ei]\w*|\bbikaff?[ei]\w*|\bmn[ie]7\w*|\bmni7\w*|\bmn[ei]h\b|\bmumtaz\w*|\bmn[ae]seb\w*|"
+                     r"\bbynes[ae]b\w*|\bbyenfa3\w*|\bbyed3am\w*|\bbya3mel\w*|\bbt?ezbat\w*|\bbyezbat\w*|\b3and[oa]\b|"
+                     r"يكفي|بيكفي|منيح|ممتاز|مناسب|بيناسب|يناسب|يدعم|بيدعم|عنده|مزود)", re.IGNORECASE)
+# Anything in a clause that denies, doubts or only talks about what a page says: such a clause claims nothing.
+DENIES = re.compile(r"(\bdoes(?:n't| not)\b|\bno word\b|\bunproven\b|\bask\b|\b(?:not|isn't|aren't)\b|"
+                    r"\bma\s?b?t?[yi]?e?zko?r\w*|\bmesh m2akkad\w*|\bmesh\b|\bmish\b|\bma\b|"
+                    r"(?<!\w)(?:لا|ما|مش|غير|لم|ليس|ليست)(?!\w))", re.IGNORECASE)
+# General advice or the buyer's request said again: about no offer.
+GENERAL = re.compile(r"(\bany\b|\bmost\b|\bneeds?\b|\bsince you\b|\byou (?:asked|want\w*|need\w*|will)\b|^\s*for your\b|"
+                     r"^\s*an? (?!\w+ from\b))", re.IGNORECASE)
+PREFACE = re.compile(r"^\s*(?:no (?:worries|problem)|if [^,]{0,60})\s*,\s*", re.IGNORECASE)
+TURNS = re.compile(r"\s*(?:,?\s*\bthough\b|\bbas\b|(?<!\w)(?:بس|لكن)(?!\w))\s*", re.IGNORECASE)
+_REQUIREMENT_STOP = frozenset("""a an the and or of for to in on with at is be must has have my your new good la lal li el l w
+ma3 men bi b 3al while when support supports capable suitable phone phones smartphone mobile laptop laptops tablet tablets
+monitor monitors screen headphone headphones headset earbud earbuds telephone telefon telefonet device model android ram
+storage ssd price usd في من على مع عن و أو او لل هاتف تلفون لابتوب شاشة سماعات جهاز تابلت""".split())
+_WORDS = re.compile(r"[a-z0-9]+(?:['-][a-z0-9]+)*|[\u0600-\u06ff]+", re.IGNORECASE)
+
+
+def _content_words(text: str) -> set[str]:
+    """The words of a requirement or a clause that carry its meaning; a plural counts as its singular, and an Arabic
+    word as the word without its attached particle and article."""
+    words = set()
+    for w in _WORDS.findall((text or '').lower()):
+        if not w.isascii():
+            bare = re.sub(r'^(?:و|ف)?(?:لل|بال|كال|ال|ل|ب)(?=\w{3})', '', w)
+            w = w if w in _REQUIREMENT_STOP else bare
+        if w in _REQUIREMENT_STOP or len(w) < 2:
+            continue
+        words.add(w[:-1] if len(w) > 3 and w.isascii() and w.endswith('s') and not w.endswith('ss') else w)
+    return words
+
+
+def model_tokens(text: str) -> set[str]:
+    """Words that name a model: a letter and a digit together ("a07", "r50i")."""
+    return {w for w in re.findall(r'[a-z0-9]+', (text or '').lower())
+            if re.search(r'[a-z]', w) and re.search(r'\d', w) and not re.fullmatch(r'\d+(?:gb|tb|hz|mp|mah|w|g|k)', w)}
+
+
+def unknown_requirement_claims(message: str, offers: list[CheckedOffer], shops: dict | None = None) -> list[str]:
+    """Statements that an offer meets a requirement the checker left "unknown" for it (#665: the chat recommended a
+    phone as "byekfe la video calls" while its card said video calls were not confirmed). Only for the chat, whose
+    rejected replies are shortened or rewritten instead of replaced whole.
+
+    Deliberately narrow: wording it misses is answered by code's own line (``agent.unconfirmed_note``). A clause is a
+    claim when it asserts something, denies and doubts nothing, and holds the requirement's own words (all of them, or
+    at least two and half; a requirement with fewer than two such words is not checked). It is unsupported when the
+    requirement is unknown for every shown offer of the shop it is said of (of every shop, when none is named) and
+    those words are not in a title or a proved quote."""
+    names = _shop_names(offers, shops)
+    shown = [o for o in offers if o.tier in SHOWN]
+    bad: list[str] = []
+    carried: list[list[CheckedOffer]] | None = None
+    for sentence in SENTENCE_SPLIT.split(message or ''):
+        if sentence.rstrip().endswith(('?', '؟')):
+            continue
+        sentence_named = _named(sentence, names)
+        sentence_groups = _group(sentence_named, shown) if sentence_named else carried
+        for part in CLAUSE_SPLIT.split(PREFACE.sub('', sentence)):
+            for clause in TURNS.split(part):
+                if not ASSERTS.search(clause) or HEDGE.search(clause) or DENIES.search(clause) \
+                            or GENERAL.search(clause) or ADVICE.search(clause):
+                    continue
+                named = _named(clause, names)
+                groups = _group(named, shown) if named else sentence_groups
+                if not groups:   # no shop: only a sentence that names a shown model is about an offer
+                    models = model_tokens(sentence)
+                    groups = [g for g in ([o for o in shown if models & model_tokens(o.title)],) if g]
+                said = _content_words(clause)
+                for group in groups:
+                    by_name: dict[frozenset, list[tuple[CheckedOffer, dict]]] = {}
+                    for o in group:
+                        for r in o.requirements:
+                            words = frozenset(_content_words(r.get('requirement') or ''))
+                            if len(words) >= 2 and not r.get('covered_elsewhere'):
+                                by_name.setdefault(words, []).append((o, r))
+                    for words, rows in by_name.items():
+                        shared = words & said
+                        if not (words <= said or len(shared) >= 2 and 2 * len(shared) >= len(words)) \
+                                or any(r.get('status') != 'unknown' for _, r in rows):
+                            continue
+                        own = set().union(*(_content_words(f'{o.title} {o.variant} ' + ' '.join(
+                            x.get('quote') or '' for x in o.requirements if x.get('status') == 'met')) for o, _ in rows))
+                        if not shared <= own:
+                            bad.append(f'not confirmed for that offer: "{rows[0][1]["requirement"]}"')
+        carried = sentence_groups if sentence_named else carried
     return list(dict.fromkeys(bad))
 
 

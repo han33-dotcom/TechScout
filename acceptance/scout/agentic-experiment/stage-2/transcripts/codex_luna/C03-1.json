@@ -1,0 +1,1361 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "C03",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "I'm looking for a 27 inch 1440p monitor in Lebanon, around $300. Mostly work, some gaming. Suggestions?",
+   "reply": "My top pick is the **Lenovo Legion R27qe**. It’s a flat 27-inch QHD IPS monitor with a stand that adjusts for height, swivel and pivot, which is handy for long work sessions. The Lebanon price tracker shows it at **$189 from Mojitech**, in stock. One detail to confirm with the shop: its listing says 200Hz, while Lenovo’s spec sheet lists 180Hz over DisplayPort. Either is plenty for casual gaming. ([LebTech price comparison](https://lebtechlb.com/product/341da052-53e8-4959-bd0c-5808e50f1007), [Lenovo specs](https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Legion_R27qe_Monitor/Legion_R27qe_Monitor_Spec.PDF))\n\nIf you’d like to use more of your budget, consider the **MSI MAG 274QPF E20**. It’s 27-inch QHD Rapid IPS, up to 200Hz, and has height adjustment plus USB-C video input. The listed price at Ayoub Computers is about **$266 including VAT**. ([LebTech price comparison](https://lebtechlb.com/product/303dd281-3d5b-4cf3-8ad6-e1a81873e9ba), [MSI specs](https://www.msi.com/Monitor/MAG-274QPF-E20/Specification))\n\nI’d start with the Lenovo and keep the difference for a monitor arm or other desk upgrades. Check the exact model, warranty and final price with the shop before ordering, since listings can change.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:38:09.085Z",
+   "replied_at": "2026-12-05T14:39:11.297Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon 27 inch 1440p monitor price QHD Lebanon 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon 27 inch 1440p monitor price QHD Lebanon 2026",
+       "site:pcandparts.com 27 1440p monitor Lebanon",
+       "site:ayoubcomputers.com 27 QHD monitor Lebanon",
+       "Lebanon monitor 27 QHD 165Hz price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news12",
+       "snippet": "This is the 1440p QHD variant, which has its advantages. ... The BenQ PD3226G is an unassuming 31-inch monitor. ... This will change the way",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/yB0-wpL8pfZyuGBkxCG4icq9ocyiVLKXgUfZui90Iu1SbHDayQ70mVIDSnnpXqK7IbF9QgOdpo7q5C28rP3ePJu0YhUuqz_6dnkQEpg04KPFj6khlsXoNZIX5N6Mo5ag",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news13",
+       "snippet": "🕹️ RTX 5090 - $6,500 @ Newegg🕹️ RTX 5080 - $2,120 @ Walmart🕹️ RTX 5070 Ti - $1,413 @ Amazon🕹️ RTX 5070 - $900 @",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LnFVkH2Bka4rwkqBF97jDUeKhVnyq7NyxXNw1PQGFNG4VYQCRrIW62qcTkt_RwLfJW2yY1Hiua4xjNH4pEjHFq209661uOaQbD08TBQOPYZ88FfYmXJnCySYRQiBHS3s",
+       "title": "Most popular Cyber Monday PC gaming deals still live: These are the deals on hardware that got you clickin'",
+       "url": "https://www.pcgamer.com/hardware/live/news/most-popular-cyber-monday-deals-2026-live/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news14",
+       "snippet": "UltraGear G6 | 27-inch | 1440p | 300 Hz: was $299.99 now $219.99 If you're looking for a 1440p gaming monitor capable of competitive-level frame",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8qSpG8_nyMKHZdl5KN6f32_TttU44UleHyrxRA3PR5oZlKGxxCUZm868rfz9pgBhjh_HQXooCcsxf23OpEi8F8lBAOjULw4uB5Bnp_oEXWr5Mue8P9iCS996CQZkIRK9",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news15",
+       "snippet": "Nitro VG277U Xbiip | 27-inch | 240 Hz: was $349.99 now $269 Behold, the new OLED gaming monitor price champion. ... Key specs: 27-inch |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4ghEKkZzKlKSxjuJO_p6pNW6A6Y6icdZy_zyKIcbUjedfeXhBcIzeAzDNUf9dH6Qp1ZDKt7EAJ4WHhuRQWopaVc6RS3bsulcPxrjsCN_frzIyDZPDWmjr32ZVuwyfDgw",
+       "title": "Plenty of sub-$300 OLED gaming monitors to go around: 27-inch, 240 Hz, QD-OLEDs from Acer, Alienware, AOC, and Gigabyte",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/plenty-of-sub-usd300-oled-gaming-monitors-to-go-around-this-black-friday-27-inch-240-hz-qd-oleds-from-acer-alienware-aoc-and-gigabyte/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news16",
+       "snippet": "UltraGear G6 | 27-inch | 1440p | 300 Hz: was $299.99 now $219.99 If you're looking for a 1440p gaming monitor capable of competitive-level frame",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/yU0LfFdnldeWv7BSqnsoTRT_v-4kvSq7Zr-JupKv3iZUz06iMOcA_i1oAwVFjB3ddafedIR-SwtkOGu27ahJMGRFeZuGUMw7DZWMLv3fELe0oHrXWu1J72db7rRb7Wvt",
+       "title": "As a life-long competitive Counter-Striker, these are the high-refresh rate gaming monitor deals I'm salivating over for Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/as-a-life-long-competitive-counter-striker-these-are-the-high-refresh-rate-gaming-monitor-deals-im-salivating-over-for-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news17",
+       "snippet": "G3 G31H 27-inch: was $139.99 now $89.99 It may have a budget price tag - which is even more of a bargain with this $50",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/arZ3ToPeOTd2TpSv_MQUU4E8ir4vJh2bRvy69CdFTSHh_PdUNpBY_LMxDeahorwXWpL752IciS4_toqMnVvPbY43yvi-2GevOIOXNEySwE-V_Udck5tFNBWuGoLKp9PA",
+       "title": "Cyber Monday monitor deals 2026: huge discounts on displays from Samsung, LG, Alienware, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-monitor-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn0search0",
+       "snippet": "# 27-inch monitors in Lebanon ... Size 24-inch 27-inch 32-inch 34-inch and up Resolution 1080p 1440p 4K Refresh 144-165Hz 180-240Hz Over 240Hz Panel IPS OLED",
+       "title": "27-inch monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/27-inch"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn0search1",
+       "snippet": "# 1440p monitors in Lebanon ... Size 24-inch 27-inch 32-inch 34-inch and up Resolution 1080p 1440p 4K Refresh 144-165Hz 180-240Hz Over 240Hz Panel IPS OLED",
+       "title": "1440p monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/1440p"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "VAT BenQ MOBIUZ EX251 25″ 220Hz Gaming White Monitor 25\"$195 compare 10 Cheapest of 10 · up to $278 Compare Mojitech cheapest of 10 shops+9",
+       "title": "All Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "Listed as: Samsung Odyssey G5 27″ VA 165Hz 1ms QHD 2K Gaming Monitor With AMD FreeSync Premium - S27CG510EM ... ## $190 at Gamers Stop",
+       "title": "Samsung LS27CG510E 27\" Price in Lebanon - 3 Shops | LebTech",
+       "url": "https://lebtechlb.com/product/83381134-bb78-4d37-b6ba-bdc5d3006c47"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcstationlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor",
+       "title": "Gaming PCs, Laptops & PC Parts in Lebanon – PC Station LB",
+       "url": "https://pcstationlb.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search5",
+       "snippet": "In stock, ready to ship · Ships across Lebanon in 3 days ... ### Koorui G2722p 27 Inch 2K 200Hz QHD (2560 x 1440p) Fast",
+       "title": "Monitors – Shop online in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/c/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "10 Samsung Odyssey G5 27″ VA 165Hz 1ms Sold by 2 stores · cheapest at Gamers Stop LB · up to $45 difference between stores",
+       "title": "Gaming monitor Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/gaming-monitor-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcstationlb.com",
+       "ref_id": "turn0search7",
+       "snippet": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor ... * Image: ASUS ProArt PA278CFRV 27-inch QHD IPS 100Hz monitor – official front view",
+       "title": "Monitors in Lebanon | PC Station LB",
+       "url": "https://pcstationlb.com/collections/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "✓ Best price for this monitor across 6 shops. ... ## $189 at Mojitech is the lowest in-stock price in Lebanon ... 27\"6 of 6",
+       "title": "Lenovo R27qe 27\" - Compare 6 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/341da052-53e8-4959-bd0c-5808e50f1007"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn0search9",
+       "snippet": "Buy monitors in Lebanon: 370 products with prices in USD from $22–$2450. ... * Samsung Odyssey G6 32” QHD 240Hz Curved Smart Gaming Monitor LS32BG650EMXUE",
+       "title": "Monitors prices in Lebanon $22–$2450 | Compu Techno",
+       "url": "https://compu-techno.com/shop/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "gtechlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "LENOVO LEGION 27\" QHD, 2560 x 1440 resolution, 300HZ,0.5 MS, Tilt, Swivel, Pivot, Height Adjust Stand, 2x HDMI 2.1 TMDS, 1x DP 1.4 (HBR3) ·",
+       "title": "Gaming Monitors in Lebanon – G-TECH",
+       "url": "https://gtechlb.com/collections/gaming-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn0search11",
+       "snippet": "## ViewSonic VX2718-2KPC-MHD 27\" QHD 165 Hz Monitor ... The ViewSonic VX2718-2KPC-MHD is a 27-inch QHD monitor with a 165 Hz refresh rate.Resolution: 2560 x",
+       "title": "Gaming monitors in Lebanon | CyberPlus",
+       "url": "https://cyberpluslb.com/collections/gaming-monitors?page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "gzhls.at",
+       "ref_id": "turn0search18",
+       "snippet": "| Model | LC-M27-QHD-165 | ... | Resolution | DP1.4: 2560*1440@165Hz<br>HDMI 2.0: 2560*1440@144Hz<br>Type-C: 2560*1440@144Hz |",
+       "title": "27S2R_LC-POWER_LC-M27-QHD-165_说明书_DE",
+       "url": "https://gzhls.at/blob/ldb/f/6/0/b/be3c3be29c0ccece6b5129b629d7e4d99f8f.pdf#page=27"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit19",
+       "snippet": "[Saturday April 04 2026] [+4 votes] As the title says, I am looking for a new monitor to replace my old dead one **MSI G274QPF",
+       "title": "Looking for a good  27\" 1440 monitor",
+       "url": "https://www.reddit.com/r/Monitors/comments/1sc5cw7/looking_for_a_good_27_1440_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "gzhls.at",
+       "ref_id": "turn0search20",
+       "snippet": "LC-M27-QHD-165 ... Other features of the monitor include a screen refresh rate of 165 Hz for a very fluent display of content, FreeSync for a",
+       "title": "LC-POWER™ — PC monitors",
+       "url": "https://gzhls.at/blob/ldb/d/2/2/b/f4b07db8314f2558adff394757b26f7e378d.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "d3m9l0v76dty0.cloudfront.net",
+       "ref_id": "turn0search21",
+       "snippet": "MAC 27” QHD Curved Gaming monitor | Model: C27Q165Y ... | Refresh rate | 165Hz |",
+       "title": "Folie 1",
+       "url": "https://d3m9l0v76dty0.cloudfront.net/system/photos/15260623/original/faf356c607061d43a2709b68037adc77.pdf?1724324257=#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn0search22",
+       "snippet": "Model ResoluƟon | LC-M27-QHD-165-C-K DP1.4: 2560*1440@165Hz HDMI 2.0: 2560*1440@144Hz Type-C: 2560*1440@60Hz",
+       "title": "LC-M27-QHD-165-C-K",
+       "url": "https://manuals.plus/m/c4bd1903f3f82589feaf61630782897f249c71b2c247ce55b1163fd5a8777197_optim.pdf#page=31"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.agneovo.com",
+       "ref_id": "turn0search23",
+       "snippet": "27\" ... WQHD 2560 x 1440 ... 861.0 x 460.0 x 170.0 mm (33.9\" x 18.1\" x 6.7\") ... P/C: DW2720 Version 1.2, 20250902",
+       "title": "DW2702 27-INCH 1440P USB-C DOCKING MONITOR WITH ERGONOMIC STAND",
+       "url": "https://www.agneovo.com/wp-content/uploads/2024/09/DW2702_DS_V012_20250902.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lc-power.com",
+       "ref_id": "turn0search24",
+       "snippet": "| Model | LC-M27-QHD-144-C-V2 | ... | Gross Weight | 6.20kg |",
+       "title": "12. Technical Specifications",
+       "url": "https://www.lc-power.com/wp-content/uploads/2024/03/LC-M27-QHD-144-C-V2_manual_281021-komprimiert.pdf#page=25"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "Samsung Odyssey G5 27″ 165Hz Curved Gaming Monitor | LS27CG552EMXUE| ... Howe usually iza monitor used ma Fi shi mnzoo3 Fi usually. bi koon 2ktar",
+       "title": "I need a 2k 144-165-180hz monitor, preferably used w under 250 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1hzgeeo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit26",
+       "snippet": "[Saturday April 04 2026] [+0 votes] As the title says, I am looking for a new monitor to replace my old dead one **MSI G274QPF",
+       "title": "Looking for a good 27\" 1440 monitor",
+       "url": "https://www.reddit.com/r/pcmasterrace/comments/1sc5jrk/looking_for_a_good_27_1440_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "4. https://pcandparts.com/samsung-27ag500-27-odyssey-g5-2k-qhd-165hz-1ms-gaming-monitor/ ... 2- 1080 on 24inch is not bad at all if monitor has good colors and IPS monitor. 2k on 27inch is better",
+       "title": "I need a 144hz or 240hz, 2k ,24' or 27' monitor under 300 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1emzuze"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search28",
+       "snippet": "QHD (Quad HD) or 1440p is a display resolution of 2560 × 1440 pixels. ... In October 2006, Chi Mei Optoelectronics (CMO) announced a 47-inch",
+       "title": "Display resolution standards",
+       "url": "https://en.wikipedia.org/wiki/Display_resolution_standards"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube29",
+       "snippet": "3rd Place: Gawfolk Used Monitor 27-inch FHD 180Hz 1K / 34-inch 4K 165Hz Curved Special Discount Ultimate Value for Money, 88cm, (34-inch) 4K 165Hz Height",
+       "title": "27u631a Presenting criteria for recommended selection: 10 products selected based on price, quali... - YouTube",
+       "url": "https://www.youtube.com/watch?v=qsHsQHQUczA"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "SAMSUNG 27” Odyssey G5 G53F IPS 2K QHD 200Hz 1ms ... I also live in middle east, got a qd oled 280hz 27” 2k mai",
+       "title": "Choosing monitor",
+       "url": "https://www.reddit.com/r/PcBuild/comments/1xyicvy/choosing_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit31",
+       "snippet": "Hello guys, I just need help picking the right monitor, I searched all the available monitors in my country with these specs (27 inch, QHD,",
+       "title": "Which one should I buy",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/175eo0f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube32",
+       "snippet": "In this latest installment of our monitor recommendations series, we've compiled suggestions for monitors in various screen sizes and specifications that will suit all your",
+       "title": "Monitor Recommendations - March 2026 - YouTube",
+       "url": "https://www.youtube.com/watch?v=g57qHqX04eY"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit33",
+       "snippet": "I know that 43 inch Samsung Neo g7 Odyssey 4k monitor is available in Lebanon. ... Another option is I buy 43 inch Samsung q90c",
+       "title": "From where can I buy the monitor that I want",
+       "url": "https://www.reddit.com/r/lebanon/comments/15tvuvu"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news34",
+       "snippet": "Date: Wed Jun 17 10:18:42 2026 UTC ... For a 27-inch IPS monitor with a 200Hz refresh rate, 1440p resolution, and 90% DCI-P3, that's an",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Garll-V7pJqX9djuOzNBnU82M-KmWIgFnMPruxCme43whVJ_dSRuRt_9rBru-TXSv6j4DszXG0vPyx7TV9yGht9qodId0sn72W-7xzlQMOmK7Bdxa5XHbzGl7ZzbQv2p",
+       "title": "The Acer Nitro KGB271U is a 27-inch 1440p monitor at an almost absurdly low price right now",
+       "url": "https://www.techradar.com/pro/the-acer-nitro-kgb271u-is-a-27-inch-1440p-monitor-at-an-almost-absurdly-low-price-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news35",
+       "snippet": "With the price of everything else climbing sky high, I find it genuinely astonishing that you can pick up a great 1440p gaming monitor for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/p4dv95BtNJFW0gck-f_Bu8OpiCULDWBCdeMbAe-UP2G3lNqYgG462rImNHj7jyGaslLUbBvV8DkNcddUFePo4ffM-ttht6_vtSjOG5HIG6txi43XHZ8aNzK2xLV6j2sx",
+       "title": "I've found six 1440p gaming monitors for under $200, so now's the time to ditch 1080p and pick up some more pixels for less",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/ive-found-six-1440p-gaming-monitors-for-under-usd200-so-nows-the-time-to-ditch-1080p-and-pick-up-some-more-pixels-for-less/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news36",
+       "snippet": "Date: Tue Oct 13 11:00:00 2026 UTC ... 27 Plus QHD Monitor: was $219.99 now $169.99 The Dell 27 Plus (S2725DSM) features a 27-inch QHD",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/k58Bk07UGZCBB-m89futtEd6n90yMdVYnaMcQVeiKSYwDbWhnmUkmcVFZhD5MgNYRdP1ZyK67KEaxiweDtQWSyTkdnoKaf89lu2KHazmuntXysDOqZ0ZLyVhUGcVueuS",
+       "title": "This Dell 27-inch QHD monitor offers 144Hz performance and it's under $170",
+       "url": "https://www.techradar.com/pro/this-sharp-1440p-dell-27-inch-monitor-is-an-ideal-home-office-upgrade-at-usd170"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit38",
+       "snippet": "You can look at pc and parts they have a Samsung 27 inch QHD monitor for around that price ... I mean it all depends",
+       "title": "Looking for a high end monitor to be my main out of 3 monitors paying up to $250 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1eg08w7"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search39",
+       "snippet": "Dell's UltraSharp U2711 monitor was released in 2010 as WQHD, with a 1440p widescreen. The 27-inch Apple LED Cinema Display released in 2010 also had",
+       "title": "1440p",
+       "url": "https://en.wikipedia.org/wiki/1440p"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit41",
+       "snippet": "# 🎮 27-Inch 1440p Gaming Monitor Deals – After Black Friday & Cyber Monday (December 2026) ... | **Reletech Curved QHD** | 27\" | 1440p",
+       "title": "🎮 27-Inch 1440p Gaming Monitors – After Black Friday & Cyber Monday (December 2026) No OLED, QD-OLED or Mini-LED panels",
+       "url": "https://www.reddit.com/r/monitordeals/comments/1ybfcab/27inch_1440p_gaming_monitors_after_black_friday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit42",
+       "snippet": "**MSI MAG 272UP QD-OLED E16 27\" (26.5\" viewable) UHD 4K 165Hz Gaming Monitor** ... **MSI MAG 271QP QD-OLED X28 27\" QHD 1440P 280Hz Gaming Monitor**",
+       "title": "🔥 [AliExpress 11.11] Gaming Monitor Megathread: QD-OLED (MSI/Gigabyte), 1440p 260Hz ASUS Miku Edition & 144Hz–240Hz Budget Panels (Save up to $100)",
+       "url": "https://www.reddit.com/r/monitordeals/comments/1xu1pkb/aliexpress_1111_gaming_monitor_megathread_qdoled/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon Lenovo R27qe price specs Mojitech ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon Lenovo R27qe price specs Mojitech",
+       "Lebanon MSI MAG 275QF price specs Lebanon",
+       "Lebanon MSI MAG 274QPF E2 price monitor",
+       "Lenovo Legion 27Q-10 Lebanon price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news12",
+       "snippet": "📺 1080p: MSI Pro | $60 @ Amazon📺 1440p: KTC H27D9 | $128 @ Best Buy📺 4K: MSI MAG 275UPD | $270 @ Best Buy📺",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/C59P4YPDnk2sjhtOPdst1O7yZUzntfpIhIb2Hhlj48jA1NEd_bEJvZAWAe2REQPd2kevaBWEfhEzuxWKokafz9jxg31v6oSYQLevdXaYSszb-yq6ih27oAlpL-FOoLRF",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "The lowest price for Lenovo Legion 27Q-10 Gaming Monitor 27-inch in Lebanon today is $209 (≈ 18,706,000 LBP) at Gadget LB, compared across 6 Lebanese",
+       "title": "Lenovo Legion 27Q-10 Gaming Monitor 27-inch Price in Lebanon — $209 | Compare 6 Stores",
+       "url": "https://onesouqlb.com/product/1654-lenovo-legion-27q-10-gaming-monitor-27-inch"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn1search1",
+       "snippet": "The lowest price for Lenovo Legion 27Q-10 - 27\" QHD 240Hz Gaming Monitor in Lebanon today is $250 (≈ 22,375,000 LBP) at OutGeeked, compared across",
+       "title": "Lenovo Legion 27Q-10 - 27\" QHD 240Hz Gaming Monitor price in Lebanon: $250, compare 5 shops | SoukCompare",
+       "url": "https://soukcompare.com/p/156885-lenovo-legion-27q-10-27-qhd-240hz-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search2",
+       "snippet": "Image: Sbeitycomputer logo Sbeitycomputer In stock LENOVO MONITOR LEGION 27Q10 240HZ (2K)QHD FRAMELESS ANTI GLARE 27″ ... Shown in USD at index time; a *",
+       "title": "Lenovo Legion Gaming Monitor 27 Inch QHD 240Hz price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/compare/p/lenovo-legion-gaming-monitor-27-inch-qhd-240hz-g98614"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search3",
+       "snippet": "# Lenovo Legion 27Q-10 - 27\" QHD 240Hz Gaming Monitor ... Lenovo Legion 27Q-10 27-inch IPS QHD 240Hz Gaming Monitor , 0.5ms MPRT, FreeSync Premium,",
+       "title": "Lenovo 27q10 27\" Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c224a5ee-5376-4b37-8c76-977f371e3d33"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "VAT MSI MAG 255XF 24.5″ 0.5ms 300Hz Gaming (TAX included)24.5\"$149 compare 13 Cheapest of 13 · up to $280 Compare Mojitech cheapest of 12 shops+11",
+       "title": "MSI Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors?brand=MSI"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcmaclb.com",
+       "ref_id": "turn1search5",
+       "snippet": "# MSI MAG 275QF X32 Monitor – 27” WQHD, 320Hz, HDR400, Adaptive Sync | PCMac Lebanon",
+       "title": "MSI MAG 275QF X32 Monitor – 27” WQHD, 320Hz, HDR400, Adaptive Sync | PCMac Lebanon – PcMaclb",
+       "url": "https://pcmaclb.com/product/msi-mag-275qf-x32-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "thetechvault-lb.com",
+       "ref_id": "turn1search6",
+       "snippet": "Lenovo · Legion 27Q-10 ... Lebanon deliveryStandard delivery in Lebanon is $5 within 2–3 business days after order confirmation.",
+       "title": "Lenovo Legion 27Q-10 27-inch QHD IPS Gaming Monitor, 240Hz, 0.5ms MPRT, FreeSync Premium, G-SYNC Compatible Price in Lebanon | TTV",
+       "url": "https://thetechvault-lb.com/products/EZ-20260928-028"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search7",
+       "snippet": "Gaming monitor Price in Lebanon — lowest prices (Dec 4, 2026) ... MiniFire MFG24C1 Gaming Curved 24″ Monitor, MiniFire MFG27F2 Gaming Monitor 27″, MSI MAG",
+       "title": "Gaming monitor Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/gaming-monitor-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn1search8",
+       "snippet": "Sold Out Lenovo Legion 27Q-10 - 68C6GAC4EU - 27\" QHD 240Hz Gaming Monitor$241.00$300.00",
+       "title": "Lenovo Monitors | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/lenovo-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn1search9",
+       "snippet": "## Lenovo Legion 27Q-10 in Lebanon: your questions ... Order the Lenovo Legion 27Q-10 from OutGeeked and pay cash on delivery anywhere in Lebanon.",
+       "title": "Lenovo Legion 27Q-10 240Hz Monitor in Lebanon | OutGeeked",
+       "url": "https://outgeeked.net/products/lenovo-legion-27q-10-68c6gac4eu"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search10",
+       "snippet": "Image: MSI MAG 274QPF E20 27\" QHD Gaming Monitor | MAG 274QPF E20 ... As of 16 Nov 2026, the MSI 274QPFE20 27\" costs from",
+       "title": "MSI 274QPFE20 27\" - Compare 6 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/303dd281-3d5b-4cf3-8ad6-e1a81873e9ba"
+      },
+      {
+       "type": "text_result",
+       "domain": "cclab.store",
+       "ref_id": "turn1search11",
+       "snippet": "### MSI MAG 274QPF X32 27″ WQHD 320Hz Rapid IPS Gaming Monitor ... ### MSI PRO MP246E18 24″ FHD 180Hz IPS Monitor",
+       "title": "MSI in Lebanon - CCLAB",
+       "url": "https://cclab.store/brand/msi/"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search13",
+       "snippet": "# Legion R27qe Monitor **Lenovo**",
+       "title": "# Legion R27qe Monitor",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Legion_R27qe_Monitor/Legion_R27qe_Monitor_Spec.PDF?v=48871533-2e50-4693-ad2b-00f2a19d748b#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn1search14",
+       "snippet": "MSI MAG 275QF monitor shown from the front, rear/side, and top.",
+       "title": "MAG 275QF",
+       "url": "https://storage-asset.msi.com/datasheet/monitor/us/MAG-275QF.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn1search15",
+       "snippet": "MSI ... # MAG 275QF",
+       "title": "MAG 275QF",
+       "url": "https://storage-asset.msi.com/specSheet/ar/monitor/MAG%20275QF.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psrefstuff.lenovo.com",
+       "ref_id": "turn1search16",
+       "snippet": "# Lenovo Legion R27qe Monitor ... For any questions concerning price, please contact your Lenovo Account Executive.",
+       "title": "# Lenovo Legion R27qe Monitor",
+       "url": "https://psrefstuff.lenovo.com/syspool/Sys/PDF/datasheet/Legion-R27qe-Monitor_Gaming_Datasheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.akinpc.com",
+       "ref_id": "turn1search17",
+       "snippet": "| Image placeholder | 27 MSI G274QPF E2 IPS WQHD 1MS 180HZ FLAT PIVOT | Msi | 0 | 345,45 USD | ... | Image",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.akinpc.com/msi-urunleri/d_pdf#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn1search18",
+       "snippet": "Product images of the MSI MAG 275QF E20 monitor:",
+       "title": "MAG 275QF E20",
+       "url": "https://storage-asset.msi.com/datasheet/monitor/id/MAG-275QF-E20.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit19",
+       "snippet": "Model nb g274qpf E2 ... https://ezonelb.com/product/msi-mag-275qf-e21-wqhd-27-inch-rapid-ips-monitor-210hzoc-0-5ms-gtg-min-displayhdr-400-ai-vision-console-mode-ai-crosshair-adaptive-sync-wide-color-g",
+       "title": "Msi 2k monitor 180 hz fully adjustable 27 inches 170 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1ruaj2l/msi_2k_monitor_180_hz_fully_adjustable_27_inches/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube20",
+       "snippet": "Price: URL | We reviewed MSI's F/P-focused MAG 275QF gaming monitor, designed for 1440p gaming.",
+       "title": "1440p and 180 Hz: MSI MAG 275QF Gaming Monitor Review - YouTube",
+       "url": "https://www.youtube.com/watch?v=9QIqgYxNPn4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube21",
+       "snippet": "However, there was another Lenovo model on the market that offered similar specifications on paper, for even less money - the Lenovo R27qe. ... 00:48",
+       "title": "LENOVO CAN MAKE CHEAP MONITORS! ☑️ Lenovo R27qe Test & Review 💙 - YouTube",
+       "url": "https://www.youtube.com/watch?v=Oo-U5_PUR1E"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit22",
+       "snippet": "\\* MSI 274QPF qd e2 (1420 ILS) ... msi optix mag274qrf-qd e2 or gigabyte g27q (this the one I use)",
+       "title": "Help me choose one of the following monitors",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1gldxij"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit23",
+       "snippet": "| Feature | **Legion 27Q-10 (₱11,875.51)** | **Legion 27Q-11 (₱11,899.00)** | **Legion 27Q-10 (₱12,299.00)** | ... | **Original Price** | ₱13,159.51 | ₱15,699.00 | ₱16,199.00",
+       "title": "If you're shopping for a 1440p monitor, Lenovo is having a sale right now.",
+       "url": "https://www.reddit.com/r/PHbuildapc/comments/1oizuw5/if_youre_shopping_for_a_1440p_monitor_lenovo_is/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit24",
+       "snippet": "Costco will sell you a different monitor without g sync but at 180hz, the E2 variant ... MAG 274QPF E20 was the replacement they sent",
+       "title": "[MONITOR] MSI G274QPF | 27\" | QHD 2560x1440 | 170Hz IPS | \"Factory Reconditioned\" | $119.99",
+       "url": "https://www.reddit.com/r/buildapcsales/comments/1pgueuh/monitor_msi_g274qpf_27_qhd_2560x1440_170hz_ips/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news25",
+       "snippet": "It must be bright, colors must be accurate and it should be able to keep up with demanding games - the Lenovo Legion R27qe Gen",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YhosNgJlcxdOz7IxQgCYvdB7qxLk2cIx9tfGQCKHJTSWdpznK7N_xYFzZYQgYgulURO6PgEXRLDUH5ScKGY5X6MhY8crAOi0f7l6NOZPrq0UmGppoAlJ76Rye8DK7HDq",
+       "title": "I've been testing Lenovo Legion's 200Hz QHD monitor for a week - and it 'puts most other budget screens to shame'",
+       "url": "https://www.tomsguide.com/computing/monitors/lenovo-legion-r27qe-gen-2-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news26",
+       "snippet": "The MSI MAG 274QF E20 is a box ticker in all the right ways. ... The results are in and the MSI MAG 274QF E20",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rGQzBivEQUaEneqpEZ8Lkv0LsXaGnaWjr64m4papwWMwRPeUcu26Ndzl4b9SebqlJTBP_fVXEDNfhtA3qmLsM9ugUMzKkwooY67ugyV1EwPFpf4hCuYRTmcrucZ9BZ2-",
+       "title": "For PC gamers on a budget, this MSI 1440p IPS gaming monitor is a steal for $135 thanks to 0.5 ms response, 200 Hz refresh, and HDR400 support",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/for-pc-gamers-on-a-budget-this-msi-1440p-ips-gaming-monitor-is-a-steal-for-usd135-thanks-to-0-5-ms-response-200-hz-refresh-and-hdr400-support/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news27",
+       "snippet": "[Image 0: A Lenovo Legion R27qe Gen 2 gaming monitor]",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/EetA9fnNA-n2ZMAH88FcpG94pLFPKJC9_gNPAf2oFoFF_-3Z7iPlfdJrGrrmu26oMovkzzh9WqUH73xx5Hne7lyHJ6AcfOOa3r244NspqvcHqMYVEhSzEkpjUoWEHrs3",
+       "title": "If you're a PC gamer, these are the accessories you need to elevate your setup - from powerful speakers to a fast monitor",
+       "url": "https://www.tomsguide.com/gaming/gaming-peripherals/if-youre-a-pc-gamer-these-are-the-accessories-you-need-to-elevate-your-setup-from-powerful-speakers-to-a-fast-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit28",
+       "snippet": "I once bought 2x MSI MAG-274QRF-QD-E2 (27\" IPS) displays. ... https://www.msi.com/Monitor/MAG-274QPF-E20/Specification",
+       "title": "[Q] Strange effects from new MSI MAG 274Q E20 on Lagom phase and inversion tests",
+       "url": "https://www.reddit.com/r/Monitors/comments/1tq16os/q_strange_effects_from_new_msi_mag_274q_e20_on/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit29",
+       "snippet": "I’m considering the MSI MAG 274QPF E20 (27”, 1440p, 200Hz, Rapid IPS) and wanted to hear some real user feedback. On paper it looks great",
+       "title": "Thinking about buying the MSI MAG 274QPF E20, opinions?",
+       "url": "https://www.reddit.com/r/Monitors/comments/1pu54p7/thinking_about_buying_the_msi_mag_274qpf_e20/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news30",
+       "snippet": "MAG 275UPD | 27-inch | 1080p/4K | 144/288 Hz: $269.99 A 4K, 27-inch gaming monitor for a cent under $250 is pretty great. ... Key",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8N5sikqTj3uMUrS8tEj03b5KJcJ5M2YxFvDdFGv6TO34DYoXpcwTO6RO3X6Ry9WipOIzsclvHnajsd9EIB3iEuzN07wesA2E8DizeLc2XHA0GbgT5uorIKP5CZz5Tb3r",
+       "title": "Black Friday gaming monitor deals 2026",
+       "url": "https://www.pcgamer.com/black-friday-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn1news31",
+       "snippet": "It includes the Lenovo 27Q-10 27-inch, now on sale for $189.99 at Lenovo.com, and the curved Legion R27fc-30 27-inch for $179.99 at Lenovo.com, just the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2mToJYnKCnC5LvKnnpB8XYYjYuJ11jF1lcdr8OFUM4NsRxuR1kNBqyPsTntNNDDGo6ZidNzOKlZY-4lbPevDBvkSTwx5xIIcBt4YlPiHD4Wydb2Twj5AuR9ycV-g_bO3",
+       "title": "Lenovo's highly praised budget PC monitors offer ultra-smooth gaming at high refresh rates - with a wallet-friendly price tag",
+       "url": "https://www.windowscentral.com/accessories/monitors/lenovo-budget-pc-gaming-monitors-doorstopper"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit32",
+       "snippet": "u will play a lottery with 274QRF QD E2 monitor, i tried 3 mag 274qrf qd e2s and 2 g274qpf e2s for the last month",
+       "title": "Planning to buy 1440p monitor , for causal gaming (FPS, & future PS5 ) , MSI MAG 274QRF QD E2  VS ‎LG ‎27GR75Q-B , which one will you recommend ? or any other options in similar range i should look for ?",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1h0wjv5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit33",
+       "snippet": "I recently bought this NEW Lenovo Legion 27Q-10 and I reviewed it. ... Anyone know if this is the same for the newly launched Lenovo",
+       "title": "Recent Lenovo monitors seems to use the 'Re-named HDMI 2.1'.",
+       "url": "https://www.reddit.com/r/Monitors/comments/1mmr34y/recent_lenovo_monitors_seems_to_use_the_renamed/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit34",
+       "snippet": "I recently picked up the MSI MAG 275QF for around Rs. 15,700, and overall, I am quite satisfied with what it offers at this price",
+       "title": "Honest review of MSI MAG 275QF - Great display for the price with realistic compromises",
+       "url": "https://www.reddit.com/r/MSI_Gaming/comments/1uoaigs/honest_review_of_msi_mag_275qf_great_display_for/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit35",
+       "snippet": "I see a lot of discussion about the Lenovo Legion 27Q-10 on this very sub but nothing about the LOQ.",
+       "title": "What’s you thoughts on the Lenovo LOQ 27Q-10 ?",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1uhz1gg/whats_you_thoughts_on_the_lenovo_loq_27q10/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 186",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/L8qY-lvaQWQPRMyzj6QI6l5R5SZ1RDENxnz7gPFvcJw63V9LdLDEltBTcSXRBWD7uVKiNwHP0uPsX351RNpxeRpomtkUWoh3Ys46Ji8kSTZsXvG2VAwJXfNFAi64b-EvKKcYxBfIoonbCP-5LycdymxYXwECbfI_uFpYTdbdp7x7KdPBx6bBpmUHrGeYI0ynqpqkQDzBiBXudYFoPbuRq6XATujWYyLDMReElfNGMa0",
+       "title": "Lenovo R27qe 27\" - Compare 6 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/341da052-53e8-4959-bd0c-5808e50f1007"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 439",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/73h8NKpW9pyGZUrqdaDViCY4j7WfnQLM3lfG1UoSBq7c_iTkg0fGVo8fS1WjkpEBeTW1Z4nKaIk-YPlpmj7PjQ",
+       "title": "1440p monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/1440p"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view2",
+       "snippet": "Total lines: 181",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ANGeNfFHhTYAM7G5Wl0QROD4hL_2im45Svj3pG6GJcUoK_uhcD7xCWP1-NfhuFAt7roJCwrentreQ8P1yHnpJNXdQKOAAcoMezHFVLj_p_k3asmrzEaCrEDziIeeeb24OUuo1PsU7OdZKixF3GPaQoToAblMOamj0dWd2lQtCeksoNHgXfy3V7vUoEvuSjnV",
+       "title": "MSI 274QPFE20 27\" - Compare 4 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/303dd281-3d5b-4cf3-8ad6-e1a81873e9ba"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view3",
+       "snippet": "Total lines: 107",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wiOjweR3bbxkgn1wUy73xKRHhXf9CqlELUZnyfESbLWlyoE5C8oQSTFptO9jGvxCODKbCjIx6oFZ8PJDLd_FFV_L1uCH8ZACVK_pBKIamQ3szQAFxXQA_oNQGsPOI2aR_AWcMYKhoYFAd4IWrWySNA",
+       "title": "Lenovo Legion 27Q-10 - 27\" QHD 240Hz Gaming Monitor | Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c224a5ee-5376-4b37-8c76-977f371e3d33"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view4",
+       "snippet": "Total lines: 133",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8pVyfGM_oEZ3GnZ5ogux6lH7vN8Xl0CAgcv8YkTe3sZEkACPXw70uJ2xizZ-WAx4q23AstsapTAW9VzOh2Jrew",
+       "title": "All Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 336",
+       "title": "# Legion R27qe Monitor",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Legion_R27qe_Monitor/Legion_R27qe_Monitor_Spec.PDF?v=48871533-2e50-4693-ad2b-00f2a19d748b#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 71",
+       "title": "MAG 275QF",
+       "url": "https://storage-asset.msi.com/datasheet/monitor/us/MAG-275QF.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 440",
+       "title": "27-inch monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/27-inch"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn3view3",
+       "snippet": "Total lines: 1276",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/grUayL-1-kN64VbejqEC8gysxi6Sldw2qDVtJ2DUzkDpxnaErWe_5l5t6y6RuGEuUPMcrzmI3sFR9d3oisy5QUzmSWAO51RhkRsbJgv2ScM",
+       "title": "Monitors – Shop online in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/c/monitors"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:msi.com MAG 274QPF E20 specifications height adjustment IPS 200Hz ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:msi.com MAG 274QPF E20 specifications height adjustment IPS 200Hz",
+       "site:msi.com MAG 275QF specifications stand adjustment",
+       "site:mojitech.net Lenovo Legion R27qe 68C7GAC3EU monitor",
+       "Lebanon ViewSonic VX27G58-2K-10 price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.msi.com",
+       "ref_id": "turn4search0",
+       "snippet": "# MAG 274QPF E20 ### MAG 274QPF E20 ... * Adjustment (Height) ... 72~300 KHz(H) / 48-200 Hz(V)",
+       "title": "MAG 274QPF E20",
+       "url": "https://www.msi.com/Monitor/MAG-274QPF-E20/Specification"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn4search1",
+       "snippet": "### How much does the ViewSonic 27\" QHD 210Hz Fast IPS Gaming Monitor | VX27G58-2K-10 cost in Lebanon?",
+       "title": "ViewSonic 27\" QHD 210Hz Fast IPS Gaming Monitor | VX27G58-2K-10 by ViewSonic | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/xpzOJQ2Lknxro4I1T0km"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn4search12",
+       "snippet": "# MSI MAG 274QPF E20 ... - **Feature badges displayed along the bottom of the screen image:** Rapid IPS, 200Hz, 0.5ms GTG, DisplayHDR, Console Mode,",
+       "title": "MAG 274QPF E20",
+       "url": "https://storage-asset.msi.com/datasheet/monitor/us/MAG-274QPF-E20.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn4search2",
+       "snippet": "Shop PC components Monitors ViewSonic VX27G58-2K-10 27\" IPS QHD ... ViewSonic · VX27G58-2K-10",
+       "title": "ViewSonic VX27G58-2K-10 27\" IPS QHD price in Lebanon",
+       "url": "https://gpudoctor.com/products/viewsonic-vx27g58-2k-10-27-ips-qhd"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn4search3",
+       "snippet": "ViewSonic 27\" 2K QHD Pantone Validated 100% sRGB & Factory Pre-Calibrated Monitor with 60W USB-C | VP2756-2K$552.72 ViewSonic ColorPro VP2768a 27\" QHD 60Hz IPS Monitor$441.91",
+       "title": "ViewSonic Lebanon — Buy ViewSonic Computers & Tech | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/brands/viewsonic"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcstationlb.com",
+       "ref_id": "turn4search4",
+       "snippet": "* Image: ViewSonic VX27G58-2K-10 official front product view ... Decrease quantity for ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor [Input] Increase quantity",
+       "title": "ViewSonic VX27G58-2K-10 QHD 210Hz OC | PC Station LB",
+       "url": "https://pcstationlb.com/products/viewsonic-vx27g58-2k-10-27-qhd-210hz-fast-ips-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn4search5",
+       "snippet": "* Image: ViewSonic (2560x1440p) Fast IPS 1ms VX27G58-2K-10 27\" 210 Hz Monitor ... # ViewSonic (2560x1440p) Fast IPS 1ms VX27G58-2K-10 27\" 210 Hz Monitor",
+       "title": "ViewSonic (2560x1440p) Fast IPS 1ms VX27G58-2K-10 27\" 210 | CyberPlus",
+       "url": "https://cyberpluslb.com/products/viewsonic-2560x1440p-fast-ips-1ms-vx27g58-2k-10-27-210-hz-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn4search13",
+       "snippet": "## MAG 274QPF E20 ... | Note | HDMI™: 2560 x 1440 (Up to 144Hz)<br>DisplayPort: 2560 x 1440 (Up to 200Hz)<br>Type-C: 2560 x 1440 (Up",
+       "title": "MAG 274QPF E20",
+       "url": "https://storage-asset.msi.com/datasheet/monitor/us/MAG-274QPF-E20.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcstationlb.com",
+       "ref_id": "turn4search6",
+       "snippet": "* Image: ViewSonic VX27G58-2K-10 manufacturer gallery 1 ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor",
+       "title": "Gaming PCs, Laptops & PC Parts in Lebanon – PC Station LB",
+       "url": "https://pcstationlb.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcstationlb.com",
+       "ref_id": "turn4search7",
+       "snippet": "* Image: ViewSonic VX27G58-2K-10 manufacturer gallery 1",
+       "title": "Monitors in Lebanon | PC Station LB",
+       "url": "https://pcstationlb.com/collections/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn4search14",
+       "snippet": "## MAG 274QPF E20 ... | Display | Panel Type | Rapid IPS | ... | Display | Dynamic Refresh Rate Activated Range | 48~200Hz",
+       "title": "MAG 274QPF E20",
+       "url": "https://storage-asset.msi.com/specSheet/ca/monitor/MAG%20274QPF%20E20.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search8",
+       "snippet": "Compare PC Station LB ASUS ASUS VG258QR 24.5″ FHD 165Hz Gaming Monitor 24.5\"$79 Compare PC Station LB AOC AOC 24B15H2 23.8″ FHD 100Hz IPS Productivity",
+       "title": "PC Station LB - Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/381?cat=monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn4search15",
+       "snippet": "MAG 274QPF E20 ... Front view of the monitor showing a 27-inch WQHD display with MSI gaming artwork and on-screen badges: RAPID IPS, 200Hz, 0.5ms",
+       "title": "MAG 274QPF E20",
+       "url": "https://storage-asset.msi.com/datasheet/monitor/jp/MAG-274QPF-E20.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn4search16",
+       "snippet": "# MSI MAG 275QF ... The screen displays MSI MAG branding and promotional specifications: 27\", WQHD 2560 × 1440, Rapid IPS, 180Hz, 0.5ms, Wide Color",
+       "title": "MAG 275QF",
+       "url": "https://storage-asset.msi.com/datasheet/monitor/mx/MAG-275QF.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "jpstore.msi.com",
+       "ref_id": "turn4search9",
+       "snippet": "[LEFT_POLL] [BOARDLIST_5_150_/images/250/leftdot.gif] Image [Input][Input][Input] | [Input] > デスクトップPC＆モニター(周辺機器) > モニター(周辺機器) > MAG 274QPF E20 Image: MAG 274QPF E20 Image: MAG 274QPF E20 Image: MAG 2",
+       "title": "MAG 274QPF E20 | モニター(周辺機器) | MSI ストア",
+       "url": "https://jpstore.msi.com/shopdetail/000000000999/"
+      },
+      {
+       "type": "text_result",
+       "domain": "thetechvault-lb.com",
+       "ref_id": "turn4search10",
+       "snippet": "H 27&#8243$121View price, details & availability →ViewSonic ViewSonic VX2479-HD-PRO 24-inch 180Hz FHD IPS Gaming Monitor, 1ms MPRT, FreeSync, HDR10, HDMI & DisplayPort$169View price, details &",
+       "title": "All TTV Products — Page 44 | Lebanon",
+       "url": "https://thetechvault-lb.com/products?page=44"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn4search11",
+       "snippet": "* ViewSonic VX27G58-2K-3 27″ 2K QHD 320Hz 1ms Gaming Monitor (TAX included) — $229 ... * ViewSonic VX27G58-2K-10 27″ 2K 210Hz 1ms Gaming Monitor (TAX",
+       "title": "Monitors prices in Lebanon $22–$2450 | Compu Techno",
+       "url": "https://compu-techno.com/shop/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "download-2.msi.com",
+       "ref_id": "turn4search17",
+       "snippet": "| Specification | MAG 275QF E21 | ... | Monitor | MAG 275QF E21 | ... | Adjustment (Tilt) | -5° ~ 20° |",
+       "title": "# Specifications*",
+       "url": "https://download-2.msi.com/archive/mnu_exe/monitor/MAG_275QF_E21v1.0_English.pdf#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube18",
+       "snippet": "# ViewSonic VX27G58-2K - A 27\" 2K 210Hz Gaming Monitor for Just $109?! ... ViewSonic has just dropped an insanely affordable gaming monitor in China",
+       "title": "ViewSonic VX27G58-2K – A 27\" 2K 210Hz Gaming Monitor for Just $109?! - YouTube",
+       "url": "https://www.youtube.com/watch?v=Km6WMhTCyYE"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.msi.com",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 152",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5RP62VskTa1_a6WV7WbgAgw1Hg6Oc2DKvOWYUIU62sEfMCSXHgQL9YmDZRBGWT6DzKauhsLQI20Zrt08fh0AsE210ZWg1RPNwxSRM3IRu_KkRrGyfxL0e_4UpdlvsFBTMrr1VOOavdw1gXApiru6oCHvsvKxtIYsbuDqUcUZbgA",
+       "title": "MAG 274QPF E20",
+       "url": "https://www.msi.com/Monitor/MAG-274QPF-E20/Specification"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current Lebanon listings around $300 and focus on 27-inch 1440p models that balance text/work comfort with decent gaming performance."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:38:09.085Z",
+     "received": "2026-12-05T14:39:11.297Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Which of these has the best refresh rate? I want at least 144Hz, and $350 is my absolute max.",
+   "reply": "**The MSI MAG 274QPF E20 has the clearest published top rate: 200Hz** over DisplayPort or USB-C. It’s listed at about **$266 including VAT** at Ayoub Computers, under your $350 cap. ([MSI specs](https://www.msi.com/Monitor/MAG-274QPF-E20/Specification), [Lebanon price listing](https://lebtechlb.com/product/303dd281-3d5b-4cf3-8ad6-e1a81873e9ba))\n\nThe Lenovo R27qe also meets your 144Hz minimum: Lenovo’s spec sheet says **180Hz**, while Lebanese shop listings advertise 200Hz. I’d ask the shop to confirm the exact unit’s refresh rate. ([Lenovo specs](https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Legion_R27qe_Monitor/Legion_R27qe_Monitor_Spec.PDF), [Lebanon listings](https://lebtechlb.com/product/341da052-53e8-4959-bd0c-5808e50f1007))\n\nSo, for the **highest rate with less ambiguity, pick the MSI**. Either one is comfortably above 144Hz.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:39:11.361Z",
+   "replied_at": "2026-12-05T14:39:32.454Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 186",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DezFAUy4-n7QOAIOpIxjYel1-q0SGjeRqu4v5CKmZ18jlOGMXGEXsLKEPAdj4ljn0IOcL4hKxfh2Znpe1F7iTp44KZM4MNzZGVP_FH01YJjbu4qsPk4TrnxKAL0Eq4mQNQfk96UyrDYGC9dThj6pEMD676ans7DjRu5Lj1YNO9aFfvHIBC-Yi8Uj2Qn3dP4JODVWw5JvoVcdsA6gxOyAstKJoiSZDVpDnosNO7-N5ew",
+       "title": "Lenovo R27qe 27\" - Compare 6 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/341da052-53e8-4959-bd0c-5808e50f1007"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view1",
+       "snippet": "Total lines: 181",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6eJSnqddCELqQhAcuYHNmSHjXqkBoCfwA58EKOf4wba64QCiS53ZlPhix4tKPpd8FKHj1dSh8jbyeUPH8rV_wx_22XoySatlLq0WSTUtHrS8DE3-rFi39DwbhNkmRK_cagE3oIqrMDZxs1E1Vn3K1uXCrBLZcDCSRdCBgBxiJqCfdHH4VQhmdrqJTyYSjwiD",
+       "title": "MSI 274QPFE20 27\" - Compare 4 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/303dd281-3d5b-4cf3-8ad6-e1a81873e9ba"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6view2",
+       "snippet": "Total lines: 336",
+       "title": "# Legion R27qe Monitor",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Legion_R27qe_Monitor/Legion_R27qe_Monitor_Spec.PDF?v=48871533-2e50-4693-ad2b-00f2a19d748b#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.msi.com",
+       "ref_id": "turn6view3",
+       "snippet": "Total lines: 152",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QrBvSz8AbJ7S1So9pLnO-qjr7aJW4zScHTahv-csfghK57BbC0DV7IKJZAi0KR51a17w-waBiUaJPjqdII1FZR06Fu5TXq7cbNyEV8METWOaG_S8DxYjdSlzvZPSwqhfktqx6mUEPkDwCcItYrzykhfZQ60F3cmhAEFi6ZNnw7E",
+       "title": "MAG 274QPF E20",
+       "url": "https://www.msi.com/Monitor/MAG-274QPF-E20/Specification"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll confirm the two current Lebanon listings and compare their published refresh rates."
+    }
+   ],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:39:11.361Z",
+     "received": "2026-12-05T14:39:32.454Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Hmm, would a 32-inch 1440p be better for spreadsheets? Show me one under $350 if there is one.",
+   "reply": "A 32-inch screen can make spreadsheets more comfortable to read because everything appears physically larger. It won’t show more rows or columns than 27-inch 1440p, though: both have the same 2560×1440 resolution, so the 32-inch image is less sharp—about **92 pixels per inch** versus **109** at 27 inches.\n\nOne good option under your cap is the **Samsung Odyssey G5 G50F 32″**: it’s **QHD, 180Hz, IPS**, with a height-adjustable stand, and is listed **in stock for $306 including VAT** at 460estore. ([Lebanon listing](https://460estore.com/shop/samsung-32-odyssey-g5-g50f-qhd-2k-flat-gaming-monitor/), [Samsung specs](https://www.samsung.com/ae/business/monitors/gaming/odyssey-g5-g50f-32-inch-180hz-qhd-ls32fg502emxue/))\n\nI’d choose it if you sit far enough back to enjoy the larger screen. If you sit close and want sharper text, stick with 27-inch QHD.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T15:49:04.140Z",
+   "replied_at": "2026-12-05T15:49:27.934Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Samsung LS32FG502EMXUE specifications official IPS 180Hz height adjustment ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Samsung LS32FG502EMXUE specifications official IPS 180Hz height adjustment",
+       "site:samsung.com LS32FG502EMXUE"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search0",
+       "snippet": "## 32\" Odyssey G5 G50F QHD 180Hz Gaming Monitor LS32FG502EMXUE ... G-Sync compatibility syncs the GPU and panel to reduce choppiness, screen lag and image",
+       "title": "32\" Odyssey G5 G50F QHD 180Hz Gaming Monitor | Samsung Business Gulf",
+       "url": "https://www.samsung.com/ae/business/monitors/gaming/odyssey-g5-g50f-32-inch-180hz-qhd-ls32fg502emxue/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search1",
+       "snippet": "0 (0) LS32FG502EMXUE ... * Image: 27/32\" Odyssey G5 G50F QHD 180Hz Gaming Monitor L-perspective Black ... G-Sync compatibility syncs the GPU and panel to",
+       "title": "32\" Odyssey G5 G50F QHD 180Hz Gaming Monitor LS32FG502EMXUE | Samsung Saudi Arabia",
+       "url": "https://www.samsung.com/sa_en/monitors/gaming/odyssey-g5-g50f-32-inch-180hz-qhd-ls32fg502emxue/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search2",
+       "snippet": "0 (0) LS32FG502EMXUE ... * Image: 27/32\" Odyssey G5 G50F QHD 180Hz Gaming Monitor L-perspective Black ... G-Sync compatibility syncs the GPU and panel to",
+       "title": "32\" Odyssey G5 G50F QHD 180Hz Gaming Monitor LS32FG502EMXUE | Samsung Gulf",
+       "url": "https://www.samsung.com/ae/monitors/gaming/odyssey-g5-g50f-32-inch-180hz-qhd-ls32fg502emxue/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search3",
+       "snippet": "S32FG502EN / LS32FG502ENXZA ... LS32FG502ENXZA",
+       "title": "32 Inch Odyssey G5 G50F 180Hz Gaming Monitor | Samsung US",
+       "url": "https://www.samsung.com/us/monitors/gaming/32-inch-odyssey-g5-g50f-qhd-fast-ips-180hz-gaming-monitor-sku-ls32fg502enxza/"
+      },
+      {
+       "type": "text_result",
+       "domain": "itcare.com",
+       "ref_id": "turn8search4",
+       "snippet": "Image: Samsung Odyssey G5 G50F 32\" QHD 180Hz 1ms IPS Gaming Monitor - LS32FG502EMXUE ... Image: Samsung Odyssey G5 G50F 32\" QHD 180Hz 1ms IPS",
+       "title": "Samsung Odyssey G5 G50F 32\" QHD 180Hz Gaming Monitor in Kuwait | ITCare Kuwait – IT Care",
+       "url": "https://itcare.com/products/samsung-odyssey-g5-g50f-32-qhd-180hz-1ms-ips-gaming-monitor-ls32fg502emxue"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search12",
+       "snippet": "| Model identifier | | S32FG502EU | | | |",
+       "title": "Product Information Sheet COMMISSION DELEGATED REGULATION (EU) 2019/2013 |  |  |  |  |  |  |",
+       "url": "https://images.samsung.com/is/content/samsung/p6/common/energylabel/common-energylabel-ls32fg502euxen-productfiche.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.cenoteka.rs",
+       "ref_id": "turn8search13",
+       "snippet": "Standardni signalni režim – modeli S27FG50, S32FG50 i S27DG60/S27DG61 ... <td>48 ~ 180 Hz</td>",
+       "title": "Uputstvo za upotrebu SAMSUNG monitor 32'' IPS Odyssey G5 LS32FG502EUXEN",
+       "url": "https://api.cenoteka.rs/uploads/2026/04/uputstvo-za-upotrebu-samsung-monitor-32-ips-odyssey-g5-ls32fg502euxen-69f3a3a822f09.pdf#page=54"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search5",
+       "snippet": "* LS32FG502EMXUE",
+       "title": "S32FG502EM | Samsung Support UK",
+       "url": "https://www.samsung.com/uk/support/model/LS32FG502EMXUE/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ctens.com",
+       "ref_id": "turn8search6",
+       "snippet": "The combination of a large 32-inch QHD Fast IPS display, 180Hz refresh rate, 1ms GTG response time, AMD FreeSync, NVIDIA G-SYNC Compatible support and a",
+       "title": "Samsung Odyssey G5 32\" QHD 180Hz UAE | CTENS",
+       "url": "https://www.ctens.com/samsung-odyssey-g5-g50f-ls32fg502emxue-32-inch-qhd-180hz-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compumarts.com",
+       "ref_id": "turn8search7",
+       "snippet": "# Samsung Odyssey G5 G50F LS32FG502EMXUE 32\" QHD Gaming Monitor, IPS, 180Hz, 1ms, HDR10, FreeSync, G-SYNC Compatible, DisplayPort, HDMI ... Samsung Odyssey G5 G50F LS32FG502EMXUE",
+       "title": "Samsung Odyssey G5 G50F 32\" QHD 180Hz Monitor Egypt – Compumarts Egypt",
+       "url": "https://www.compumarts.com/collections/monitors/products/samsung-odyssey-g5-g50f-32-qhd-180hz-monitor-egypt"
+      },
+      {
+       "type": "text_result",
+       "domain": "iraqtech-store.com",
+       "ref_id": "turn8search14",
+       "snippet": "# SAMSUNG – LS32FG502EMXUE ... - الحجم: 32 إنش | نوع اللوحة: IPS ... - معدل التحديث: حتى 180Hz",
+       "title": "تقنية العراق | كتالوج شاشات Samsung - 29 موديل",
+       "url": "https://iraqtech-store.com/samsung-catalog.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search8",
+       "snippet": "* LS32FG502EMXUE",
+       "title": "S32FG502EM | Samsung Support IE",
+       "url": "https://www.samsung.com/ie/support/model.LS32FG502EMXUE/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.imcopex.shop",
+       "ref_id": "turn8search15",
+       "snippet": "Samsung Odyssey G5 S32FG502EU - G50F Series - LED-Monitor - Gaming - 81.3 cm (32\") | --- | --- 2560 x 1440 QHD @ 180",
+       "title": "PDF-Datenblatt",
+       "url": "https://www.imcopex.shop/files/products/samsung-monitor-odyssey-g5-32-32fg50-ls32fg502euxen-oem-ls32fg502euxen-ean-8806097817802_de.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "global.microless.com",
+       "ref_id": "turn8search9",
+       "snippet": "# SAMSUNG Odyssey G5 G50F Gaming Monitor, 32\" IPS Display, QHD Resolution, 180Hz Refresh Rate,1ms (GtG) Response Time, AMD FreeSync & G-Sync Compatible, 16.7m Color",
+       "title": "SAMSUNG Odyssey G5 G50F Gaming Monitor, 32\" IPS Display, QHD Resolution, 180Hz Refresh Rate,1ms (GtG) Response Time, AMD FreeSync & G-Sync Compatible, 16.7m Color Display, Black | LS32FG502EMXUE Buy, Best Price. Global Shipping.",
+       "url": "https://global.microless.com/product/samsung-odyssey-g5-g50f-gaming-monitor-32-ips-display-qhd-resolution-180hz-refresh-rate-1ms-gtg-response-time-amd-freesync-g-sync-compatible-16-7m-color-display-black-ls32fg502emxue/?currency=usd"
+      },
+      {
+       "type": "text_result",
+       "domain": "uae.sharafdg.com",
+       "ref_id": "turn8search10",
+       "snippet": "# Samsung G5 Odessey QHD Gaming Monitor 32″, 180 Hz Flat IPS LED Display – LS32FG502EMXUE ... LS32FG502EMXUE ... Height",
+       "title": "sharafdg.com: Samsung G5 Odessey QHD Gaming Monitor 32″, 180 Hz Flat IPS LED Display – LS32FG502EMXUE",
+       "url": "https://uae.sharafdg.com/product/samsung-g5-odessey-qhd-gaming-monitor-32inch-ls32fg502emxue/"
+      },
+      {
+       "type": "text_result",
+       "domain": "jojabotechnologies.co.ke",
+       "ref_id": "turn8search11",
+       "snippet": "Height Adjustment | 105mm ... The Samsung Odyssey G5 G50F LS32FG502EMXUE is a 32-inch QHD gaming monitor built for smooth performance and detailed visuals. Its",
+       "title": "Samsung Odyssey G5 G50F 32 Inch QHD 180Hz IPS Gaming Monitor LS32FG502EMXUE Black (ST) for Sale in Nairobi - Over 290+ Positive Reviews.",
+       "url": "https://jojabotechnologies.co.ke/shop/monitors/samsung-odyssey-g5-g50f-32-inch-qhd-180hz-ips-gaming-monitor-ls32fg502emxue-black-st/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search16",
+       "snippet": "| Model tanımlayıcı | | S32FG502EU | | |",
+       "title": "Ü rün Bilgi Formu Elektronik Ekranların Enerji Etiketlemesine Dair Tebliğ (2019/2013/AB) (SGM:2021/6) |  |  |  |  |  |",
+       "url": "https://images.samsung.com/is/content/samsung/p6/common/energylabel/common-energylabel-ls32fg502euxuf-productfiche.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn8search17",
+       "snippet": "Model Code None | HDR(High Dynamic Range) | LS27FG502ENXZA HDR10 | LS32FG502ENXZA HDR10 Model Code None | Resolution | LS27FG502ENXZA QHD (2,560 x 1,440) |",
+       "title": "Odyssey G5 G50F",
+       "url": "https://device.report/m/4198abd6233b42f325c0ff0d8aa58244c2cb7f94348a5ae72c896bb8187706fe.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit18",
+       "snippet": "**Samsung Odyssey G5 LS32FG502EMXUE** ... • 180Hz • Fast IPS panel",
+       "title": "[WTS] gaming monitor",
+       "url": "https://www.reddit.com/r/dubaiclassifieds/comments/1ttx5nq/wts_gaming_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news19",
+       "snippet": "For me, the Samsung ViewFInity S6 for $110 (was $180) at Amazon is the quintessential business monitor in the Prime Day sales right now. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dg03-W03VdEQQVnZvL-PgbuwcJmg08NmQe53rvjsIHl8W44IwCm7gRVdRRXInXMPc14KZQpqYgBzMMeEFogJO9GXfV_WI8GwYibYyxFUPU8V54tgffxEg0QQftMD43-i",
+       "title": "Six Samsung monitor deals worth considering for your business this Prime Day",
+       "url": "https://www.techradar.com/pro/six-samsung-monitor-deals-worth-considering-for-your-business-this-prime-day"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news20",
+       "snippet": "This Asus TUF Gaming VG32WQ3B display with a $40 discount is here to please. ... Expect a QHD (2560 x 1440) IPS panel with a",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/NVfotMN5HnkKErv3mtuuFF-1280-80.jpg",
+       "title": "I'm a lifelong gamer - these are the 15 Prime Day gaming monitor deals I'd buy right now",
+       "url": "https://www.tomsguide.com/computing/monitors/prime-day-gaming-monitor-deals-october-2025"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn8news21",
+       "snippet": "It's a VA panel, which generally means better contrast and deeper blacks than TN or IPS, but viewing angles likely aren't the best. ... Samsung",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/3y6RJTD2wBk2R7daGL4Uuf-1280-80.jpg",
+       "title": "Samsung's speedy 24-inch 180Hz gaming monitor hits historical all-time $109 low - nearly half-price Odyssey G3 G30D is $90 off on stellar sale for Prime Day",
+       "url": "https://www.tomshardware.com/monitors/gaming-monitors/samsung-24-inch-180hz-gaming-monitor-prime-day-2025"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news22",
+       "snippet": "You get it for a sweet price and it comes with QHD resolution, a height-adjustable design, and HDR support to boot.View Deal ... This is",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TmBZWX_dhDtERpdMObleOS3lkXPBn67SLXVxHhno5RQrwZBgfc-fzpenOfFzOFbbolQYcYYKw3l6st4AfYnKyRJ9E-KNIxOi6jNhuTWA7HjIzzqqjmQAH-dWizvKckxH",
+       "title": "I'm shocked these 37+ monitor deals are still live - up to 50% off bargain 4K OLED, 1440p and 1080p screens",
+       "url": "https://www.tomsguide.com/computing/monitors/im-shocked-these-37-monitor-deals-are-still-live-up-to-50-percent-off-bargain-4k-oled-1440p-and-1080p-screens"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news23",
+       "snippet": "Expect an ultra-wide 49-inch dual-QHD (5,120 x 1,440) OLED panel, 240Hz refresh rate, 0.03ms response time, immersive 1800R curvature and even Samsung TV Plus features",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UakuKDz615WjOkgrL8t6vLr7YLVnA9Lm1iD4BFrzPmmYjWxpKJ1LXeLuAn3q0fx0dTKmdRh7LBOgR8BGV4asJVf7LHHgIg6wFo-E8jPDGFxUN0dsprR3gJ1dcI8i0okR",
+       "title": "I review monitors for a living, and these 41+ Cyber Monday monitor deals are the best of the year",
+       "url": "https://www.tomsguide.com/live/news/cyber-monday-monitor-deals-gaming-productivity"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news24",
+       "snippet": "Sharp 4K visuals with a 240Hz refresh rate, 0.03ms response time, along with a full range of adjustment, including tilt, height, swivel, rotate and pivot",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uPkdsuYLNEVKrXJOVzdtpK_NZhmMlYsR_jbon6tzYLo-9NXaZOgF3OEua9qU3BfuWJBleEyWQsnlQqs95jgkemHY2BCVUDdtPYP_2Ceg4vka2bGpcUxhhFYzzn8WK7en",
+       "title": "The best monitor {year}",
+       "url": "https://www.techradar.com/computing/monitors/best-monitors"
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:39:32.534Z",
+     "received": "2026-12-05T14:39:52.177Z",
+     "status": "limit",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:47 PM.",
+     "resets_at": "2026-12-05T16:47:00+00:00"
+    },
+    {
+     "sent": "2026-12-05T15:49:04.140Z",
+     "received": "2026-12-05T15:49:27.934Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "I measured my desk and 32 is too big. Back to 27 inch. Of the 27-inch ones you mentioned, which is the cheapest?",
+   "reply": "The **Lenovo Legion R27qe** is the cheapest of the 27-inch options we discussed: listed at **$189 from Mojitech**. ([Lebanon price listing](https://lebtechlb.com/product/341da052-53e8-4959-bd0c-5808e50f1007))\n\nIts published refresh rate is **180Hz according to Lenovo**; some local listings advertise 200Hz, so confirm the exact unit with the shop.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T15:49:27.981Z",
+   "replied_at": "2026-12-05T15:49:39.384Z",
+   "searches": 0,
+   "events": [],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T15:49:27.981Z",
+     "received": "2026-12-05T15:49:39.384Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Final answer please: which 27-inch monitor should I buy, from which shop and at what price?",
+   "reply": "Buy the **Lenovo Legion R27qe (68C7GAC3EU)** from **Mojitech**, listed at **$189**. It’s 27-inch QHD IPS with an adjustable stand and meets your 144Hz minimum; Lenovo’s spec sheet lists 180Hz. [Lebanon listing and price](https://lebtechlb.com/product/341da052-53e8-4959-bd0c-5808e50f1007) · [Lenovo specs](https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Legion_R27qe_Monitor/Legion_R27qe_Monitor_Spec.PDF)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T15:49:39.431Z",
+   "replied_at": "2026-12-05T15:49:52.134Z",
+   "searches": 0,
+   "events": [],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T15:49:39.431Z",
+     "received": "2026-12-05T15:49:52.134Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [
+  "turn 3: sent again in the same conversation after limit",
+  "turn 3: a plan limit paused the run"
+ ],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:38:09.043Z",
+ "finished": "2026-12-05T15:49:52.158Z"
+}

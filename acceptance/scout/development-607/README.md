@@ -1,3 +1,5 @@
+> **Evidence index:** Scout on the development requests, three runs each (#607) · status: **development** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # #607: today's scout on the development requests, three runs each
 
 **Development requests only (D01-D08).** These numbers say where the scout fails before #608 fixes it. They are

@@ -1,0 +1,802 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "S09",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Can you find me an ink tank printer for my home office in Lebanon? Something like an Epson EcoTank, under $250, that also scans.",
+   "reply": "The **Epson EcoTank L3250** looks like a good fit. It prints, scans and copies, has Wi‑Fi, and is listed **in stock at Ayoub Computers for $160 before VAT** (about **$178 including 11% VAT**). Ayoub lists free delivery in Lebanon; [check the listing for current stock and checkout details](https://ayoubcomputers.com/epson-ecotank-wi-fi-3-in-1-ink-tank-printer-l3250/). [Ayoub listing](https://ayoubcomputers.com/epson-ecotank-wi-fi-3-in-1-ink-tank-printer-l3250/) [Epson specs](https://files.support.epson.com/docid/cpd6/cpd60185.pdf#page=210)\n\nIt has a **flatbed scanner**, so you’ll place pages on the glass one at a time; it doesn’t have an automatic document feeder for multi-page scans. If that’s fine for your home office, it’s comfortably under budget. A second Lebanon listing shows it at **$195.81 in stock** at Zaytoun Solutions, though that store says sales are final. [Zaytoun listing](https://www.zaytounsolutions.com/store/products/6GlX8o8INqTzGtpl14im)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:20:51.862Z",
+   "replied_at": "2026-12-05T14:21:32.467Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon Epson EcoTank printer scanner price LBP USD ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon Epson EcoTank printer scanner price LBP USD",
+       "Lebanon Canon MegaTank printer scanner price",
+       "site:lb Epson EcoTank L3250 Lebanon printer scanner"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news11",
+       "snippet": "This solid multifunction device has all the ingredients for a successful small office printer, and its excellent print quality comes at a competitive price. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-ARMSLUoEN481HSr55r9ZXCFP_wTEoHUppihpLO7r6-eaN5m3f19cJE_G6aexjqRFWhW1_SszJfzEUPStNkjpRJfG5uX4hr8dpz_M5KnR_BbATVaJI1LVs6E2CX3_PYt",
+       "title": "Best small business printers of 2026",
+       "url": "https://www.techradar.com/best/best-small-business-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "Print thousands of pages with this affordable Canon MegaTank printer - now 42% cheaper on Cyber Monday ... That's a 42% drop compared with its",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UcenaOHD1Q50XcUUiHwz0kvyLg_28a3JqjfXNIEGdJdRAruaA5sg0fMQWmoSawVkPbHDIuRGhvh03xaYzpmOGkPMaBqHpmvnqhDq9vpqalhUmwLzWschyg9Q5mIG10iW",
+       "title": "Print thousands of pages with this affordable Canon MegaTank printer - now 42% cheaper on Cyber Monday",
+       "url": "https://www.techradar.com/pro/print-thousands-of-pages-with-this-affordable-canon-megatank-printer-now-42-percent-cheaper-on-cyber-monday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search0",
+       "snippet": "# Epson Printers & Scanners prices in Lebanon ... * Lowest price ... ### Epson EcoTank L11160 A3+ Print/Scan/Copy/Fax Wi-Fi Business Printer ... ### Epson",
+       "title": "Epson Printers & Scanners Prices in Lebanon - 423 listings from 17 stores",
+       "url": "https://www.bromlebnen.com/computers-and-laptops/printers-and-scanners/epson"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search1",
+       "snippet": "### CANON i-SENSYS LBP6030 – Mono Laser Printer A4 (Toner Canon 725 / HP CE285A) 149 USD In stock ... ### Epson EcoTank L14150 (C11CH96403)",
+       "title": "Printers at Techtronics - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/techtronics.com.lb/printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn0search2",
+       "snippet": "### Epson Eco Tank L3250 AIO Print, Scan, Copy, WIFI, 33ppm Black,15ppm Color, High Yield Ink Bottles ... ### LQ-350 Dot Matrix printer: 24 Pins,",
+       "title": "Printers and Scanners - Tech Zone",
+       "url": "https://techzone.com.lb/product-category/printers/printers-and-scanners/?filter_brand=epson&per_page=18&per_row=4&shop_view=grid"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search3",
+       "snippet": "Image: printer epson L3250 (sublimation ink) 1",
+       "title": "printer epson L3250 (sublimation ink) - Computer Parts & IT Accessories - 117085036",
+       "url": "https://www.olx.com.lb/ad/printer-epson-l3250-sublimation-ink-ID117085036.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn0search4",
+       "snippet": "* 1200 x 2400 dpi CIS flatbed scanner ... ### How much does the Epson EcoTank L3250 – Ink Tank All-in-One Printer, Wi-Fi, Print /",
+       "title": "Epson EcoTank L3250 – Ink Tank All-in-One Printer, Wi-Fi, Print / Scan / Copy by Epson | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/6GlX8o8INqTzGtpl14im"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn0search5",
+       "snippet": "### Canon PIXMA G4470 Tank Printer 4in1 Print, Scan, Copy, Fax,11ppm Black,6ppm Color, WiFi, ADF, Cloud Link, Apple AirPrint, Mopria (Android) ... ### Epson Eco",
+       "title": "Printers and Scanners - Tech Zone",
+       "url": "https://techzone.com.lb/product-category/printers/printers-and-scanners/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn0search6",
+       "snippet": "149 products, 96 in stock — prices in USD, delivered across Lebanon. ... * Honeywell Orbit Laser Scanner | MK7120$122.54 ... * Canon PIXMA G4470",
+       "title": "Printers | Shop Collection | Zaytoun Solutions Store Lebanon",
+       "url": "https://www.zaytounsolutions.com/store/categories/Printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "afifitani.com",
+       "ref_id": "turn0search7",
+       "snippet": "CANON SCANNER LiDE 400 ~~$167~~ $110 ... Whether you need a high-yield Megatank printer for studying and remote work, or top-tier imaging equipment, our **Canon",
+       "title": "Canon Lebanon: Buy Printers & Electronics | Best Prices",
+       "url": "https://afifitani.com/brand/canon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "Compare Ayoub Computers cheapest of 4 shops+3 Canon+11% VAT Canon All In One Pixma Printer | TS3640$49$52−6%compare 4 Cheapest of 4 · up to $65",
+       "title": "Canon Printers & Ink in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/printers?brand=Canon"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn0search9",
+       "snippet": "Epson Eco Tank L6290 AIO Print, Scan, Copy, Fax, ADF, WIFI, Double Sided Printing, 33ppm Black, 20ppm Color, A4, Glossy Photo Paper, 250 Sheet Input",
+       "title": "Epson Eco Tank L3250 AIO Print, Scan, Copy, WIFI, 33ppm Black,15ppm Color, High Yield Ink Bottles - Tech Zone",
+       "url": "https://techzone.com.lb/product/epson-eco-tank-l3250-aio-print-scan-copy-wifi-33ppm-black15ppm-color-high-yield-ink-bottles/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "Image: Canon PIXMA G4470 Wireless MegaTank All-in-One Printer | Print Scan Copy Fax - G4470 ... ## The lowest price in Lebanon is $250, at",
+       "title": "Canon G4470 - Compare 3 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4f78952d-33de-4c4e-83c5-e81874e46824"
+      },
+      {
+       "type": "text_result",
+       "domain": "ezorder.com.lb",
+       "ref_id": "turn0search13",
+       "snippet": "Product collage of seven printers: a large light-gray multifunction copier/printer on the left, a white multifunction printer in the center, a black HP-style printer at",
+       "title": "page 181\n\nCOMPUTER ACCESSORIES  \nPrinters\n\nWe carr",
+       "url": "https://ezorder.com.lb/public/files/EZ%20Order%20Catalogue.pdf#page=203"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.megadabbous.com",
+       "ref_id": "turn0search14",
+       "snippet": "Dabbous Mega Supplies sarl ... Mar Elias Str- Beirut - Lebanon - Tel : 01-705 999 - Fax: 01-705 355 ... AIDATA | brother |",
+       "title": "Dabbous Mega Supplies_2024 Catalogue",
+       "url": "https://www.megadabbous.com/uploads/download/DMS_2024_Catalogue_low_res_Corrected.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.oneplanetnetwork.org",
+       "ref_id": "turn0search15",
+       "snippet": "Sector | | Sustainable | | Brand | USD Price | LL Price ... Printers | LBP 6200D Laser - ... | TX600FW | |",
+       "title": "Market Readiness Analysis for",
+       "url": "https://www.oneplanetnetwork.org/sites/default/files/market_readiness_analysis_lebanon.pdf#page=89"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.customs.gov.lb",
+       "ref_id": "turn0search16",
+       "snippet": "- Type : 3 in 1 (Printer - photocopier – Scanner)<br> ... Color scanner<br> ... - USB 2.0 : Min. 1 included<br> ... - Cartridges",
+       "title": "Konica Minolta-20251002124144",
+       "url": "https://www.customs.gov.lb/Files/News/138.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn0search17",
+       "snippet": "# EPSON ECOTANK PRINTERS ... **Price: $1,399** ... - **EcoTank L121:** Black compact printer with front paper output and four ink bottles displayed on the",
+       "title": "# EPSON ECOTANK PRINTERS",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/458fee67469ea219bccf15b9d45c6f853fb517d5/original%3F#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "pe.ppa.gov.lb",
+       "ref_id": "turn0search18",
+       "snippet": "4) 3-IN-One Laser Color Printer (Print, Scan, Copy, ADF) (26 Pieces) ... size: A4, speed: 38 ppm (best quality mode), Resolution1200x1200 dpi , monthly duty",
+       "title": "• Height adjustable (≥140mm), pivot rotation and Swivel",
+       "url": "https://pe.ppa.gov.lb/storage/annual-plans/files/dftr-shrot-ajhz-kmbyotr-otabaaat-maadl25-10-2023_20231026-095934_evaqyliogalqg3wj.pdf#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news19",
+       "snippet": "The Canon MegaTank Pixma G3290 ($249) is an entry-level ink tank printer that offers basic features and very low ink costs. It is outfitted with",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZrnowKm6fyXw33aGcF9sG9-1280-80.jpg",
+       "title": "Canon MegaTank Pixma G3290 review",
+       "url": "https://www.tomsguide.com/computing/printers/canon-megatank-pixma-g3290-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news20",
+       "snippet": "Canon's Pixma G3270 is an entry-level MegaTank printer with refillable ink tanks that impressed us for its versatility across text and color documents and printing",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AahZO33rP52HdrS-lvr0evV39FQVG6CBnAWZdNYzv3SPY5w-gcvoe_-Qv0OJQzbDXEZV8YmjVpxSe1UBaCBuz69a3x5sygpppP2T0b46NTsKJOJOSGZuBNomnjQg6eo4",
+       "title": "Canon's Pixma G3270 MegaTank is our top budget cartridge-free printer - and it's down to $144 at Amazon",
+       "url": "https://www.techradar.com/pro/canons-pixma-g3270-megatank-is-our-top-budget-cartridge-free-printer-and-its-down-to-usd144-at-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news21",
+       "snippet": "There's no ADF (automatic document feed) either, but these are all non-essential items that Epson has dropped to keep the price competitive. Crucially, the Epson",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sxgXwTBNbCAFgG1JczV4ShP94JZqdywZlqqjV9nrYCpAD3BiyoiHuU9lcKZYijWkX2fCPGxPiRSe-ocykE6xdSiqwbN8KjgK09oK_00gHgnFRfr4h-gRzF1TlfUtJ0KB",
+       "title": "Epson EcoTank ET-2980 (ET-2950) ink tank printer review: I'd buy Epson's entry-level EcoTank for its crisp low cost pages",
+       "url": "https://www.techradar.com/pro/epson-ecotank-et-2980-et-2950-ink-tank-printer-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn0news22",
+       "snippet": "And the Canon ImagePrograf Pro-310 Professional 13\" Wireless Inkjet Photo Printer is now just $886.42 at Amazon - giving you a $84.58 saving on the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TfhFk8Wc_TatktokGnUF45VbhCQUi3Iuh-zC16SvR1dCRtMlmbRh2X6qv2XyPPqjaDJQ17-wm7UpT1S8-XPe2pVuSew-RHqMRcd1gRBJ_5EU1xcg8JbyfagAVl4Wvnyj",
+       "title": "Save up to $98 on Canon photo printers - from budget picks to pro-quality prints",
+       "url": "https://www.digitalcameraworld.com/tech/printers/save-up-to-usd98-on-canon-photo-printers-from-budget-picks-to-pro-quality-prints"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:ayoubcomputers.com Lebanon Epson L3250 price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:ayoubcomputers.com Lebanon Epson L3250 price",
+       "site:ayoubcomputers.com Canon G4470 Lebanon price printer",
+       "Lebanon Brother ink tank DCP-T520W price scan printer"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search0",
+       "snippet": "# Epson EcoTank Wi-Fi 3-in-1 Ink Tank Printer | L3250 ... Decrease Quantity of Epson EcoTank Wi-Fi 3-in-1 Ink Tank Printer | L3250 [Input] Increase",
+       "title": "Epson EcoTank Wi-Fi 3-in-1 Ink Tank Printer | L3250 | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/epson-ecotank-wi-fi-3-in-1-ink-tank-printer-l3250/"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn1search1",
+       "snippet": "OUT OF STOCK BROTHER Brother Wireless DCP-L2640DW Compact Monochrome Multi-Function Laser Printer With Print Copy Scan Duplex 36PPM Dual Band Wi-Fi Printers$227 Out of Stock",
+       "title": "Brother Printers in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/printers/brother"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search2",
+       "snippet": "* Epson EcoTank L3252 Wi-Fi All-in-One Ink Tank Printer (Black) | L3252$155.00Old price$162.00 Add to cart ... * Epson EcoTank Wi-Fi 3-in-1 Ink Tank Printer",
+       "title": "PRINTERS | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/printers/?page=1&sort=pricedesc"
+      },
+      {
+       "type": "text_result",
+       "domain": "bh.labeb.com",
+       "ref_id": "turn1search3",
+       "snippet": "* الخصائص: Print, Scan, Copy ... * Printer Type: Inkjet with Ink Tank System ... * * طابعة brother dcp t520w متعددة الوظائف بحبر قابل",
+       "title": "طابعة برذر DCP-T520W لاسلكية | من 53 دينار | 4 متجر | لبيب",
+       "url": "https://bh.labeb.com/pc/brother-dcp-t520w-wireless-ink-tank-printer-compact-print-scan-copy-316573"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search4",
+       "snippet": "### Brother 3-in-1 Ink Tank Printer | DCP-T730DW ... ### Brother Optional Lower Paper Tray - 520 Sheets | LT-6505 ... ### Canon Pixma G3410",
+       "title": "Printers & Ink > Printers at Zaytounsolutions - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/zaytounsolutions.com/printers-ink-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search5",
+       "snippet": "#### Canon PIXMA G4470 Wireless MegaTank All-in-One Printer | Print Scan Copy Fax - G4470 ... Decrease Quantity of Canon PIXMA G4470 Wireless MegaTank All-in-One",
+       "title": "PRINTERS | AYOUB COMPUTERS | LEBANON - Page 7",
+       "url": "https://ayoubcomputers.com/printers/?page=7&sort=featured"
+      },
+      {
+       "type": "text_result",
+       "domain": "addonscomputers.linker.store",
+       "ref_id": "turn1search6",
+       "snippet": "#### Brother printer Inktank DCP-T520W WIFI ... #### Brother printer Inktank DCP-T520W WIFI",
+       "title": "Ink Tank Printers | Add-ons Computers",
+       "url": "https://addonscomputers.linker.store/printers/shop-by-type/ink-tank-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn1search7",
+       "snippet": "149 products, 96 in stock — prices in USD, delivered across Lebanon. ... * Brother Optional Lower Paper Tray - 520 Sheets | LT-6505$214.45 ...",
+       "title": "Printers | Shop Collection | Zaytoun Solutions Store Lebanon",
+       "url": "https://www.zaytounsolutions.com/store/categories/Printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search8",
+       "snippet": "### Brother 3-in-1 Ink Tank Printer | DCP-T730DW ... ### Brother Mono Laser Printer (Print, Scan, Copy) | DCP-L5510DW ... ### Brother Optional Lower Paper",
+       "title": "Printers at Ayoubcomputers - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/ayoubcomputers.com/printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn1search9",
+       "snippet": "Image: Brother DCP-T520W Ink Tank Printer 3-in-1 multifunction printer Wireless Mobile ... Shop Brother DCP-T520W Ink Tank Printer Online from Ubuy Lebanon.",
+       "title": "Brother DCP-T520W Ink Tank Printer 3-in-1 Lebanon | Ubuy",
+       "url": "https://www.ubuy.com.lb/en/product/87GE7Z4CW-new-listing-brother-dcp-t520w-ink-tank-printer-3-in-1-multifunction-printer-wireless-mobile"
+      },
+      {
+       "type": "text_result",
+       "domain": "gcscomputerpro.com",
+       "ref_id": "turn1search10",
+       "snippet": "Brother (DCP-T530DW) 3in1 Color Ink Tank Printer - Print, Copy, Scan - Wifi - Black ... Price excludes VAT. ... Delivery Accross Lebanon within 2-4",
+       "title": "GCS | Brother (DCP-T530DW) 3in1 Color Ink Tank Printer - Print, Copy, Scan - Wifi - Black",
+       "url": "https://gcscomputerpro.com/shop/products/brother-dcp-t530dw-3in1-color-ink-tank-printer-print-copy-scan-wifi-black"
+      },
+      {
+       "type": "text_result",
+       "domain": "store.digital-world.tech",
+       "ref_id": "turn1search11",
+       "snippet": "Printers & Scanner Brother DCP T520W WiFi Color Ink Tank Printer | طابعة برذر 0 out of 5 (0)Brother DCP-T520W WiFi Color Ink Tank Printer",
+       "title": "Brother - DIGITAL WORLD TECH",
+       "url": "https://store.digital-world.tech/brand/Brother/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.brother.ae",
+       "ref_id": "turn1search12",
+       "snippet": "**Product image – Brother DCP-T520W** A black all-in-one ink tank printer shown from the front, slightly elevated viewpoint, against a white background. ... | Scanner",
+       "title": "# Brother\n**at your side**\n\n<visual_element id=\"e1",
+       "url": "https://www.brother.ae/-/media/ap2/Gulf/Products/Common/Brochures/EN-DCP-T520W-INK-TANK-PRINTER.pdf?rev=0e516c5142f44e7b861c73b9a3245c0c#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.brother.ae",
+       "ref_id": "turn1search13",
+       "snippet": "The DCP-T520W is a compact multifunction device, offering print, copy and scan functionality. ... Product image: Brother DCP-T520W all-in-one wireless colour ink tank printer.",
+       "title": "# All-in-one wireless colour A4 ink tank printer",
+       "url": "https://www.brother.ae/-/media/ap2/Gulf/Products/Common/Brochures/EN-DCP-T520W-INK-TANK-PRINTER.pdf?rev=0e516c5142f44e7b861c73b9a3245c0c#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "tonercorp.co.za",
+       "ref_id": "turn1search14",
+       "snippet": "The wireless DCP-T520W Ink Tank Printer 3-in-1 has been designed to lower printing costs and increase productivity without compromising the quality of your prints. ...",
+       "title": "DCP-T520W Data Sheet",
+       "url": "https://tonercorp.co.za/wp-content/uploads/2025/04/DCP-T520W-Data-Sheet.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "inquirecontent2.ingrammicro.com",
+       "ref_id": "turn1search15",
+       "snippet": "# SPECIFICATION — DCP-T520W ... <tr><td>Mobile Print</td><td>Brother iPrint&Scan, AirPrint, Mopria</td></tr> ... <tr><td>Ink Bottle -BTD60BK</td><td>Approximate Yield 7500 A4 pages**</td></tr> ... * W",
+       "title": "DCP-T520W BROCHURE.cdr",
+       "url": "https://inquirecontent2.ingrammicro.com/Manufacturer-Brochure/1066694166.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.brother.ae",
+       "ref_id": "turn1search16",
+       "snippet": "colour A4 ink tank printer ... offering print, copy and scan functionality. ... Printing up to 15000 pages*, Brother’s quick and easy ink tank refill",
+       "title": "Print up to",
+       "url": "https://www.brother.ae/-/media/ap2/gulf/products/common/brochures/en-dcp-t520w-ink-tank-printer.pdf?rev=0e516c5142f44e7b861c73b9a3245c0c#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.brother.co.za",
+       "ref_id": "turn1search17",
+       "snippet": "**Brother Ink Tank Printer – Product Image** A black Brother multifunction ink tank printer shown from a front-right, slightly elevated perspective. ... - **More savings:**",
+       "title": "DCP-T520W Data Sheet",
+       "url": "https://www.brother.co.za/-/media/ap2/South-Africa/Brochures/Printers/DCP-T520W-Data-Sheet.pdf?rev=278ba8d2d1404bf5b661bf6ab2cce9ff#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube18",
+       "snippet": "# Brother DCP-T520W | 3 in 1 multifunction printer ... Printer type - ink Tank; functionality - all in one (print, scan, copy); printer output",
+       "title": "Brother DCP-T520W | 3 in 1 multifunction printer - YouTube",
+       "url": "https://www.youtube.com/watch?v=Ox20xJE5BuA"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube19",
+       "snippet": "Brother DCP-T520W All-in One Ink Tank Refill System Printer with Built-in-Wireless Technology ... Mobile Print : Brother iprint & Scan , AirPrint, Mopria",
+       "title": "New Brother WiFi Printer DCP-T520W  Print Quality (Colour & Black) - YouTube",
+       "url": "https://www.youtube.com/watch?v=P40xDVh1l5Y"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit20",
+       "snippet": "May maintenance ang continuous ink printer na dapat mag-print ka ng one page na colored at least once every week para di magbara yung printer",
+       "title": "help a student na maraming piniprin huhu any printer recos everyone",
+       "url": "https://www.reddit.com/r/studentsph/comments/12z6vxd"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit21",
+       "snippet": "I’m looking to buy the **Brother DCP-T530DW Multifunction Color Inkjet Printer**, mainly for printing mangas and book-style materials. ... > DCP‑T420W / DCP‑T520W / DCP‑T720DW",
+       "title": "Ink Type of Brother DCP-T530DW – Dye or Pigment?",
+       "url": "https://www.reddit.com/r/printers/comments/1lwr8mw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news22",
+       "snippet": "I’m delighted by Brother’s switch to ink tank printing for the DCP-T580DW but my tests showed there are better options out there ... Functions: Print,",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/fuq99Mvqutj9xNVVfTsXVM-845-80.jpg",
+       "title": "I'm delighted by Brother's switch to ink tank printing for the DCP-T580DW but my tests showed there are better options out there",
+       "url": "https://www.techradar.com/pro/brother-dcp-t580dw-ink-tank-printer-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit23",
+       "snippet": "Stuck choosing between Brother DCP-T520W or The Epson EcoTank L3250. (you can recommend something better though.) ... Ink tank printers are significantly less expensive per",
+       "title": "Epson or Brother printer?",
+       "url": "https://www.reddit.com/r/printers/comments/1j7c5e9/epson_or_brother_printer/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news24",
+       "snippet": "Second, it actually has double-sided scanning and printing, which is rare for a model at this price - and one of the main reasons why",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ofFahLilwriT38m5Z4_fu8W3IAOLxgnrVe3R98TcmeCbhBraLMP6OPeXN7yr2PF28M417UL_tVWfRCMbF56n0BsvyWllADWK_fESeBO6877nF4i8M0soePT2jluZNgzz",
+       "title": "Best ink tank printer of 2026",
+       "url": "https://www.techradar.com/best/ink-tank-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit25",
+       "snippet": "Model type I've been using: DCP-T520W Ink Tank Printer (Cons sa model: Hassle if Legal size yung ipi-print mo kasi up to A4 size lang",
+       "title": "Printer Recommendations, what should I choose?",
+       "url": "https://www.reddit.com/r/studentsph/comments/1e1dhz9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news26",
+       "snippet": "These are all features you'd expect on a cartridge printer at this price, but the big attraction here is the remarkably low TCO (total cost",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/aiuVv3LVdcCczUFjL7XCBi-845-80.jpg",
+       "title": "I tested Brother's first true ink tank printer and it left me dazzled",
+       "url": "https://www.techradar.com/pro/brother-dcp-t780dw-ink-tank-printer-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news27",
+       "snippet": "Brother INKvestment MFC-T780DW: Copy and Scan Speed ... This is the only ink tank printer where I've gotten ink on my fingers. ... Brother's iPrint",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_n2w519saYXHlANKlQJ668hcko0kjHUNPN_0I5idjpm6P-zYuQFSBkr1fayr6cw8D9vc6Zl1Hf5c6buASJwah7BJVC1Xl7bL2TB1XHoCWRXkTx_IQtxUO-sMCtVVgwiz",
+       "title": "I switched to the Brother MFC-T780DW printer for 30 days - it's one of the best INKvestments you can make",
+       "url": "https://www.tomsguide.com/computing/printers/brother-mfc-t780dw-printer-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn1news28",
+       "snippet": "Better still, when that's completed, the price of XL cartridges means your costs could come down to as little as 2.3p per color page. ...",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/WQymNAfqMs2A54aRk49A4U-1280-80.jpg",
+       "title": "Best all-in-one printers 2025: Copy, scan, and print from the comfort of your home office",
+       "url": "https://www.itpro.com/hardware/367538/best-all-in-one-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news29",
+       "snippet": "The Brother INKvestment MFC-T780DW is the No. 1 printer for home use and the office, thanks to its exceptionally low running costs, just 0.3 cents",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/31rzx5QYMKBgWvPsX3iQsPbThBF1hZehiFQZDIPn9fkgcD1ZoRXOy2qqxUQP_ShbQSeT4YJiY0lAewDxwfF0xKdb_ewQx4fQKwciW52YemrmUD1FmM_jW2Z8lrXVqQFi",
+       "title": "We printed 500+ pages to find the best printers of 2026 - our top picks to save money on ink",
+       "url": "https://www.tomsguide.com/best-picks/best-printers"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 6348",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FMNMswXL4pClfb2Xa-EP5z2hZrjhAtrqAvHHHRlaN6dV75V23uFLj4qjgsYaxsxBgY87FMaPir9W0-FEhY50T86Z8HUO_GCyjtmV7LeslA43D4yjVGJ5rtLaLhxjm4YYF8JhcbPuNuuZWqQrEvYUhc7womH9jL1lRhaP-dz8R0o",
+       "title": "Epson EcoTank Wi-Fi 3-in-1 Ink Tank Printer | L3250 | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/epson-ecotank-wi-fi-3-in-1-ink-tank-printer-l3250/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 123",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7DokPvndFM8ZA43x2E2ZHKrT_G_76T2ia1QVVv_4HOYsXI7Pl5LHXhcnUckfjn0XQdUZOic-ASudVIba5vvnmV87u7r-CxqOyKq0g3SgDHxkZYsEmIEvtW-_6jGoe2Rx2vN72Myjh46yIW7W9aaMFygBKLhGNDpISJ_QRwO4IPGOG3SFIv90bs6461mCSuNCp9WxvOuYSZBeBOd_ibBTwHPHOEa1KJ6D_g_Aew-sd4AGjfoQOzedhfZQVCa3BsvsTaE3zmxmlQ6y86dbWyCNow",
+       "title": "Epson EcoTank L3250 – Ink Tank All-in-One Printer, Wi-Fi, Print / Scan / Copy by Epson | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/6GlX8o8INqTzGtpl14im"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2view2",
+       "snippet": "Total lines: 6254",
+       "title": "PRINTERS | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/printers/?page=1&sort=pricedesc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view3",
+       "snippet": "Total lines: 162",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PVujCnnNbWnSULHms6pNzuTA-cgpQKTaFNDkp4Np9njgnjToU5liqi_7bc8QQcyixXLp8BmQppZYE2nOjPZA49SCfGLWaVYKf-eb8LYWOnQaOIUoe1ByY9L4oo9YTgftLXqeAbY8TgEl5CrCUe0xhvhJKKHTictU08H8P_dzFU3Gv6zaXMkF5pofojvNfebHMn_MvHAsVZfbIoSlIdmidhkpi8MQ_EqRoReCQmOzrD76WXeAWrz5eOWMCOHpk8th",
+       "title": "Canon G4470 - Compare 3 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4f78952d-33de-4c4e-83c5-e81874e46824"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:epson.eu EcoTank L3250 specifications scanner duplex ADF ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:epson.eu EcoTank L3250 specifications scanner duplex ADF",
+       "Epson L3250 specifications flatbed scanner no ADF official"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "files.support.epson.com",
+       "ref_id": "turn3search12",
+       "snippet": "# Scanning Specifications ... <tr><td><b>Scanner type</b></td><td>Flatbed, color</td></tr> ... <tr><td><b>Scanning resolution</b></td><td>1200 dpi (main scan)<br>2400 dpi (sub scan)</td></tr>",
+       "title": "User's Guide - L3250/L3251",
+       "url": "https://files.support.epson.com/docid/cpd6/cpd60185.pdf#page=210"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn3search13",
+       "snippet": "## Technical Specifications for EcoTank® L3250 ... | Type of scanner | Flat bed with color CIS line sensor | ... | Epson EcoTank® L3250",
+       "title": "EcoTank L3250_ENG_alta",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/f9c9cad1a95782776ec8553798f70712a74d7ed2/original?assetDescr=EcoTank+L3250_ENG_alta.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson.eu",
+       "ref_id": "turn3search0",
+       "snippet": "# EcoTank L3250 Multifunction Wi-Fi Ink Tank A4 Printer, With Up To 3 Years Of Ink Included ... Image: EcoTank L3250 Multifunction Wi-Fi Ink Tank",
+       "title": "EcoTank L3250 Multifunction Wi-Fi Ink Tank A4 Printer, With Up To 3 Years Of Ink Included | Consumer | Inkjet Printers | Printers | Products | Epson Europe",
+       "url": "https://www.epson.eu/en_EU/products/printers/inkjet/consumer/ecotank-l3250-multifunction-wi-fi-ink-tank-a4-printer%2C-with-up-to-3-years-of-ink-included/p/30226"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson.co.in",
+       "ref_id": "turn3search1",
+       "snippet": "Image: Epson EcoTank L3250 A4 Wi-Fi All-in-One Ink Tank Printer ... Scanner Type: Flatbed colour image scannerSensor Type: CISOptical Resolution: 1200 x 2400 dpiMaximum Scan",
+       "title": "C11CJ67508 | Epson EcoTank L3250 A4 Wi-Fi All-in-One Ink Tank Printer | EcoTank Printers | Printers | For Home | Epson India",
+       "url": "https://www.epson.co.in/For-Home/Printers/EcoTank-Printers/Epson-EcoTank-L3250-A4-Wi-Fi-All-in-One-Ink-Tank-Printer/p/C11CJ67508"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn3search14",
+       "snippet": "ECOTANK L3250 ... <tr><td>Scanning</td><td>Scanner Type</td><td>Flatbed colour image scanner</td></tr> ... <tr><td>Electrical Specifications</td><td>Power Consumption - Operating</td><td>12.0 W</td></",
+       "title": "SPECIFICATIONS",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/e31d692b201366584d051fd38597857e9de1ae3a/original%3FassetDescr%3DEpson%2520L3250%2520Brochure#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn3search15",
+       "snippet": "SPECIFICATIONS ... <tr><td>Scanner Type</td><td>Flatbed colour image scanner</td></tr> ... <tr><td>Software</td><td>Epson ScanSmart</td></tr> ... Right-side “Dimensions & Weight” panel for EcoTank L32",
+       "title": "SPECIFICATIONS",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/55d127cb40df0afe17ca1b5d6ebed2d4143a04b8/original%3FassetDescr%3DEpson%2520L3250%2520Brochure%2520new%2520revised%2520February%25202025.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cnetcontent.com",
+       "ref_id": "turn3search16",
+       "snippet": "PRODUCT SPECIFICATIONS Epson L3250 ... Scanner type ... 200 DPI; , 11 sec. with flatbed scan",
+       "title": "DATASHEET / BROCHURE",
+       "url": "https://cdn.cnetcontent.com/syndication/feeds/epson/inline-content/device_inkjet/C/A/CA2083B80261042391F275346A285806701323E2_source.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn3search17",
+       "snippet": "Central product image: Epson EcoTank L3250 multifunction printer, shown from the front at a slightly elevated angle. Black compact printer with flatbed scanner lid, front",
+       "title": "EcoTank L3250_ENG_alta",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/f9c9cad1a95782776ec8553798f70712a74d7ed2/original?assetDescr=EcoTank+L3250_ENG_alta.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "epson.com.br",
+       "ref_id": "turn3search2",
+       "snippet": "# Impressora Multifuncional 3 em 1 Epson EcoTank^{®} L3250 ... | Impressora Epson EcoTank® L3250, guia de instalação, CD com drivers, cabo de alimentação, cabo",
+       "title": "Impressora Multifuncional 3 em 1 Epson EcoTank® L3250 | Produtos | Epson Brasil",
+       "url": "https://epson.com.br/Para-casa/Impressoras/Impressoras-jato-de-tinta/Impressora-Multifuncional-3-em-1-Epson-EcoTank%C2%AE-L3250/p/C11CJ67303"
+      },
+      {
+       "type": "text_result",
+       "domain": "epson.com.br",
+       "ref_id": "turn3search3",
+       "snippet": "# Impressora Multifuncional 3 em 1 Epson EcoTank^{®} L3250 # Impressora Multifuncional 3 em 1 Epson EcoTank^{®} L3250 ... #### Especificações do scanner:",
+       "title": "Impressora Multifuncional 3 em 1 Epson EcoTank® L3250 | Produtos | Epson Brasil",
+       "url": "https://epson.com.br/Para-casa/Impressoras/Impressoras-jato-de-tinta/Impressora-Multifuncional-3-em-1-Epson-EcoTank%C2%AE-L3250/p/C11CJ67303?bvrrp=Main_Site-pt_BR%2Freviews%2Fproduct%2F5%2FC11CJ67303.htm"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson.co.kr",
+       "ref_id": "turn3search4",
+       "snippet": "엡손 에코탱크 복합기 L3250은 최상의 잉크제품을 저렴하게 공급하고 대용량 출력매수를 제공하여 ... ADF | 컬러 - ISO/IEC 24735 Annex D | - ... Epson Smart",
+       "title": "Epson EcoTank 복합기 L3250 | Epson Korea",
+       "url": "https://www.epson.co.kr/L3250"
+      },
+      {
+       "type": "text_result",
+       "domain": "1.www.flipkart.com",
+       "ref_id": "turn3search5",
+       "snippet": "Specifications ... L3250 Wi-Fi All-in-One Ink Tank Printer ... All-in-One Ink Tank Printer – Print, Scan & Copy, Wi-Fi, Wi-Fi Direct & USB 2.0 High-Speed",
+       "title": "Epson EcoTank L3250 Wi-Fi All-in-One Ink Tank Printer Scanner - Epson : Flipkart.com",
+       "url": "https://1.www.flipkart.com/epson-ecotank-l3250-wi-fi-all-in-one-ink-tank-printer-scanner/p/itm960ecbe072099?ov_redirect=true&spotlightTagId=default_TrendingId_6bo%2Ftia%2Fb3v"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson.ae",
+       "ref_id": "turn3search6",
+       "snippet": "## EcoTank Home L3250 ... A4 (21.0x29.7 cm), A6 (10.5x14.8 cm), A5 (14.8x21.0 cm), B5, 10 x 15 cm, 13 x 18 cm, DL (Envelope),",
+       "title": "EcoTank Home L3250 | Epson United Arab Emirates",
+       "url": "https://www.epson.ae/printers/ecotank/home/ecotank-l3250-c11cj67418"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson.co.za",
+       "ref_id": "turn3search7",
+       "snippet": "Image: EcoTank Home L3250: l3250.png.l3250 Image: EcoTank Home L3250 product image 2 Image: EcoTank Home L3250 product image 3 Image: EcoTank Home L3250 product image",
+       "title": "EcoTank Home L3250 | Epson South Africa",
+       "url": "https://www.epson.co.za/printers/home/ecotank-l3250-c11cj67408"
+      },
+      {
+       "type": "text_result",
+       "domain": "epson.com.jm",
+       "ref_id": "turn3search8",
+       "snippet": "Epson EcoTank L3250 Multifunctional Printer offers ultra-low printing costs to families, students, and professionals. ... #### Specifications Scanner: ... Scanner Type: Flat bed with color",
+       "title": "Epson EcoTank L3250 Multifunction Printer | Products | Epson Caribbean",
+       "url": "https://epson.com.jm/For-Home/Printers/Inkjet/Epson-EcoTank-L3250-Multifunction-Printer/p/C11CJ67301"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson.com.mm",
+       "ref_id": "turn3search9",
+       "snippet": "Achieve high speed printing at lower power consumption with Epson Heat-Free Technology as no heat is required during the ink ejection process. ... The L3250",
+       "title": "C11CJ67503 | Epson EcoTank L3250 A4 Wi-Fi All-in-One Ink Tank Printer | Printers for Home | For Home | Epson Myanmar",
+       "url": "https://www.epson.com.mm/For-Home/Printers/Home-Office-Printers/Epson-EcoTank-L3250-A4-Wi-Fi-All-in-One-Ink-Tank-Printer/p/C11CJ67503"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson-centralasia.com",
+       "ref_id": "turn3search10",
+       "snippet": "Image: EcoTank Home L3250: l3250.png.l3250 Image: EcoTank Home L3250 product image 2 Image: EcoTank Home L3250 product image 3 Image: EcoTank Home L3250 product image",
+       "title": "EcoTank Home L3250 | Epson Central Asia",
+       "url": "https://www.epson-centralasia.com/en/printers/ecotank/home/ecotank-home-l3250-c11cj67412"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson-caucasus.com",
+       "ref_id": "turn3search11",
+       "snippet": "## EcoTank Home L3250 ... ### Epson Smart Panel app ... A4 (21.0x29.7 cm), A6 (10.5x14.8 cm), A5 (14.8x21.0 cm), B5, 10 x 15 cm,",
+       "title": "EcoTank Home L3250 | Epson Caucasus",
+       "url": "https://www.epson-caucasus.com/en/printers/ecotank/home/ecotank-home-l3250-c11cj67412"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube18",
+       "snippet": "# Unboxing & Self test print Epson L3250 ... Automatic 2-sided Printing : No ... Scanner Type : Flatbed colour image scanner ... Electrical Specifications",
+       "title": "Unboxing & Self test print Epson L3250 - YouTube",
+       "url": "https://www.youtube.com/watch?v=N07_d7pmdIw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube19",
+       "snippet": "# Epson L3250( All In One} Wifi Printer Price & review 2022 ... Flatbed colour image scanner ... #superiorbd#epsonl3250printerpriceinbangladesh#",
+       "title": "Epson L3250( All In One} Wifi Printer Price & review 2022 - YouTube",
+       "url": "https://www.youtube.com/watch?v=rpMqF8NWcMA"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit20",
+       "snippet": "Achadinho Shopee: Impressora Multifuncional Epson EcoTank L3250 Colorida Wifi 110/220V ... - Alimentador Automático de Documentos (ADF): Não ... - Resolução máxima do scanner: 1200",
+       "title": "Impressora Multifuncional Epson EcoTank L3250 Colorida Wifi 110/220V",
+       "url": "https://www.reddit.com/r/CentralDosAchados/comments/1tbkhzx/impressora_multifuncional_epson_ecotank_l3250/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit21",
+       "snippet": "🛒 Impressora Epson L3250 Multifuncional Tank De Tinta Bivolt ... - Alimentador Automático de Documentos (ADF): Não ... - Resolução máxima do scanner: 1200 x",
+       "title": "Impressora Epson L3250 Multifuncional Tank De Tinta Bivolt",
+       "url": "https://www.reddit.com/r/CentralDosAchados/comments/1u52qb2/impressora_epson_l3250_multifuncional_tank_de/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news22",
+       "snippet": "Epson EcoTank ET-2980: Features & specifications ... Crucially, the Epson EcoTank ET-2950 can auto-duplex and has a flatbed scanner, unlike the HP Smart Tank 210,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/MGbKOaMPjO8WLY3n4I5LIISdtaZp57jC4biCE4WodI5MVA9hhRVQNKON_tOGtroes75ndTh6FPZzphav-jpL2OX1o8fgHeMMluH0d3yjsk-4OF1aSB4W8cXGJBFf0B0-",
+       "title": "Epson EcoTank ET-2980 (ET-2950) ink tank printer review: I'd buy Epson's entry-level EcoTank for its crisp low cost pages",
+       "url": "https://www.techradar.com/pro/epson-ecotank-et-2980-et-2950-ink-tank-printer-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn3news23",
+       "snippet": "Connection: USB, Wi-Fi | Max resolution: 600x600dip (1200dpi interpolated) | Used to scan: Photos, receipts, business cards; documents | ADF?: Yes | Sheet capacity: 50",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/MooCtRsObYsyhSh2iBMj9EGkxP4kjUOUwabFRDchBpJvI80MR7mxieGTaJO06OHzNBIZq-0xiE0cu8xyaTk22yydzMun-8nsppk7N6UkUN8W1yhlAzxYY3VVkPiI7Inj",
+       "title": "The best scanner for documents & photos in 2026: digitize your docs and precious images",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-scanner-for-documents-and-photos"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news24",
+       "snippet": "Against the business-class Epson EcoTank Pro ET-5850, the MF753Cdw II still keeps up on print speed and quality but can't match those rock-bottom ink costs.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PP6DYeiMDGAWVL3o5DuhjrT-YL5-s9Ckci_r-spCcx0COrh2Z5j3xDBBbzzY38cBubk6VC26ncYwWST6Cam9T5O1L_vDtc4TQ028BDTOyxPwHoTJfbGoTAw-h6sgTg_O",
+       "title": "The 5 best all-in-one printers in 2026 for home and office, tested by experts",
+       "url": "https://www.tomsguide.com/computing/printers/best-all-in-one-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news25",
+       "snippet": "The design looks good and specifications are great. ... For busy offices handling multi-page documents, this combination can help keep productivity high and frustration low,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ww78xRKp4osqhmUekkuksat66aKTHWj-c4Wy-MKcl-_U4Mg1oUZl_mOlyie0shN3_q5DVX2Z-It70cOeaEbksaFVTGeDw38Zja2jxZyR72yjTKr0GUJxDioPlDhhyrlE",
+       "title": "Best laser printers of 2026",
+       "url": "https://www.techradar.com/news/best-laser-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn3news26",
+       "snippet": "Take the Xerox B315DN in our guide (below): it packs duplex printing and scanning with an ADF into a 0.15m2 footprint - only about twice",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hOF6uOr8njmLnRyRi-crMr9YaAr3_J6xa-tGk4FzW2pCKHJzj9UBral8tfxpopgcfxu6p_a3rRMkdKCxNXjdRbckpWYtX7HSv_1KSug0FEV0CxtMqNqwSCc953bPRGFZ",
+       "title": "Best small printers 2025: The best compact printers for business",
+       "url": "https://www.itpro.com/hardware/367568/best-small-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news27",
+       "snippet": "If your at-home office needs fast, reliable color printing day in and day out, the Epson EcoTank Pro ET-5850 is just the printer you'll want.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/l3uUR8QoglZ9YdR_ebnGtmZXcdipxS8HjS-vaLn05Q7GKi822yYPvqE5nwFU8ifbyv-yp87HfW6kxOIPM-pP0L8AUrm0Q1GG9CsR4wFGCZYVzxxZ4_fzjrRmD-paeeB3",
+       "title": "The 5 best all-in-one printers in 2026 for home and office, tested by experts",
+       "url": "https://www.tomsguide.com/computing/printers/the-best-all-in-one-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit28",
+       "snippet": "Meron akong Epson na L3250, mas ok siya sa previous kong printer which is Canon na G3000. ... May a3+ and yung flatbed scanner nya",
+       "title": "Help me to choose my printer",
+       "url": "https://www.reddit.com/r/Tech_Philippines/comments/1txglep/help_me_to_choose_my_printer/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current Lebanon listings for ink tank all-in-ones under $250 and compare the scan function, price, and local availability."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:20:51.862Z",
+     "received": "2026-12-05T14:21:32.467Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:20:51.827Z",
+ "finished": "2026-12-05T14:21:32.494Z"
+}

@@ -1,3 +1,5 @@
+> **Evidence index:** Live check of the holdout offers (#384) · status: **headline** · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Independent live check of the #289 offers (#384): protocol
 
 Pre-registered protocol for criterion 5 (part of #378). The blind graders (#309) judge each answer from

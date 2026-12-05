@@ -1,0 +1,41 @@
+{
+ "format": 1,
+ "arm": "agentic",
+ "item": "S14",
+ "run": 1,
+ "language": "ar",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "بدي شاشة ألعاب بلبنان، 24 أو 27 إنش، 144 هيرتز أو أكتر. معي 18 مليون ليرة بس، ما فيني زيد. شو بتنصحني؟",
+   "reply": "إذا بدك توفّر، ببلّش بـBuerotika: هي أرخص شاشة مطابقة للمواصفات من اللي تحقّقت منها. والـLenovo خيار إذا بهمّك ضمان سنة مذكور على الصفحة. إذا بتفضّل 27 إنش، في الـMINIFIRE، بس المتجر ما ذكر حالتها. الأسعار المعروضة بالدولار، فما فيني أكّد إنّها ضمن سقف الـ18 مليون ليرة.\n\nتمّ التحقق على صفحات المتاجر (14:26 UTC):\n(1) [Buerotika B24M4 24\" 165Hz IPS Gaming Monitor](https://technodel.net/product/buerotika-b24m4-24-165hz-ips-gaming-monitor-mw4eujh7): USD 90.00 (شامل الضريبة كما تقول الصفحة) · متوفر · جديد · Technodel\n(2) [Lenovo Legion R24s 24-inch (23.8\") FHD IPS 144Hz 1ms Gaming Monitor (Brand New)](https://laptopsking.com/products/lenovo-legion-r24s-24-inch-fhd-ips-144hz-gaming-monitor-brand-new): USD 99.00 (السعر المعروض) · متوفر · جديد · Laptops King\n(3) [MINIFIRE MFG27F2 27-Inch Full HD IPS Gaming Monitor 165Hz](https://mtechleb.com/products/minifire-mfg27f2-27-inch-full-hd-ips-gaming-monitor-165hz): USD 130.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Mtech\n\nطلبك: monitor · لـ: gaming · جديد فقط · الشروط: 24 or 27 inches, 144 Hz or higher (تغيّر هلّق: subject, use, needs; قول «رجّع» لتلغي التغيير)\n\nقدّيش سقفك بالدولار؟",
+   "links": [
+    "https://technodel.net/product/buerotika-b24m4-24-165hz-ips-gaming-monitor-mw4eujh7",
+    "https://laptopsking.com/products/lenovo-legion-r24s-24-inch-fhd-ips-144hz-gaming-monitor-brand-new",
+    "https://mtechleb.com/products/minifire-mfg27f2-27-inch-full-hd-ips-gaming-monitor-165hz"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:25:53.137Z",
+   "replied_at": "2026-12-05T14:26:39.474Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-05T14:26:39.491Z"
+   },
+   "cost_usd": "0.0415083",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:25:53.137Z",
+     "received": "2026-12-05T14:26:39.474Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 1
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "started": "2026-12-05T14:25:53.137Z",
+ "finished": "2026-12-05T14:26:39.491Z"
+}

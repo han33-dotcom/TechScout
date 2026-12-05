@@ -1,0 +1,1887 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S08",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "I want the MacBook Air 13-inch with the M4 chip, 16GB RAM and 256GB SSD, new, here in Lebanon. Max $1,100. Where is it cheapest?",
+   "reply": "**Classic Phones in Mar Elias, Beirut has the cheapest offer I could verify in Lebanon: $875 USD.** As of December 5, its site shows the new 13-inch MacBook Air M4 with 16GB RAM and a 256GB SSD in stock, $225 below your budget before any checkout charges. [Classic Phones product page](https://www.classic-phones.com/products/apple-macbook-air-m4)\n\nSelect **256gb/16R / 13.6″**. The page’s description shows the 24GB/512GB version, so confirm the selected configuration and final total before paying. The store lists **+961 81 672 136** and offers delivery across Lebanon. [Classic Phones new laptops](https://www.classic-phones.com/collections/nascode-laptops-new)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:15:24.880Z",
+   "replied_at": "2026-12-05T14:17:01.877Z",
+   "searches": 6,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon MacBook Air M4 13 16GB 256GB $ buy Lebanon cheapest 2026 M4 MW0W3 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon MacBook Air M4 13 16GB 256GB $ buy Lebanon cheapest 2026 M4 MW0W3",
+       "MacBook Air M4 13 inch 16GB 256GB Lebanon price 899 849 999 new buy",
+       "Lebanon Apple MacBook Air M4 13 16 256 price site:pcandparts.com OR site:mojitech.net OR site:961souq.com OR site:ayoubcomputers.com",
+       "MacBook Air M4 13 16GB 256GB Lebanon price new stock Beirut M4 MacBook Air 13 $ Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news12",
+       "snippet": "The new laptop features a 13.6-inch (2560 x 1664) display, Apple M5 chipset, 16GB of RAM, 512GB SSD, and support for WiFi 7 and Bluetooth",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/GvFPa6WaeOSjWHeSm01G6-FFcyGlHPfsRqd3b1oO71SsAnUBLBJsj1QX_GDMdDjQtaeg-eQzOu8qa8Kmy4sT_HFwxiQmpEnP4ZQh4lfURDbKCs4BysdgyZ_V_otWhDH6",
+       "title": "Best MacBook deals in December 2026",
+       "url": "https://www.tomsguide.com/news/cheap-macbook-deals-and-sales"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "CPU: Apple M4 (10-core) | Graphics: Integrated 8-core - 10-core GPU | RAM: 16GB - 32GB unified memory | Screen: 13.6-inch (diagonal) 2560 x 1664",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NKZPb5V9PWQgfkwHUc40-DOcIn7S3fnrRWWkZCCHy1xrn-ykjZFM154IGkAXy32dJIVGLRf_lEIHCe1PfLVFq-hk80NPh0jOu-NhVlcJ7oGtIA0EVdczFIr4tj2GQOL7",
+       "title": "The best 13-inch laptops 2026: top smaller-screen notebooks",
+       "url": "https://www.techradar.com/news/mobile-computing/laptops/best-13-inch-laptops-which-is-right-for-you-901574"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "The MacBook Neo packs a 13-inch Liquid Retina display, an A18 Pro chip, 8GB of RAM, 256GB of storage, and up to 16 hours of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gKd-ypEH3rpCQYca7DLiqPGFAqoBUnLINoW-b-nvuKvUSZAhXG-311bGN-9WnECgrRSZ-G1j3E3a7kwQhEE9uWAOHWmTbstomHCUPhrtZMf-HSUHQEUaqg52p6hj36No",
+       "title": "Cyber Week sales are still live: I've found the 55+ best deals on TVs, laptops, Apple products, and more from Amazon, Best Buy, and Walmart",
+       "url": "https://www.techradar.com/seasonal-sales/early-cyber-monday-sales-are-live-ive-found-the-55-best-deals-on-tvs-laptops-apple-products-appliances-and-more-from-amazon-best-buy-and-walmart"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news15",
+       "snippet": "MacBook Neo (256GB): was $699 now $599 This is the lowest price on the MacBook Neo since the price hike. ... MacBook Air (13-inch, M5):",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XyxtuwA_i84WU1Mj9o8fkD_XkFKBxcRw7uFz2HDAnK-QrdEvsc2fLFjn7kpXFPbamYCn4XlECe3EmC3uL6Uz7RgxljqlkB0LAtLr5tsLUoOutQxUokaIT306jID44KOJ",
+       "title": "I found the Cyber Monday MacBook deals actually worth it from $599",
+       "url": "https://www.tomsguide.com/sales-events/i-found-the-cyber-monday-macbook-deals-actually-worth-it-from-usd599"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "Former Black Friday deals are still going strong as we head into Cyber Monday, and that means you can still snatch a deal on Apple's",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RZPrOg9UomNctfN5CvSzQDyovVyb1UveanogjdUwlJM3ZWo6nPqYvWrtiB3gSUvb9i1s23KiSKmuDrXQaUcGC75yHZUxMjKvqKkCEKURFk8F3EWRYMa_evjYBZ_pb2_-",
+       "title": "Here's the best Black Friday MacBook Air deal available right now",
+       "url": "https://www.techradar.com/computing/macbooks/you-can-still-save-usd300-on-a-macbook-air-m5-this-black-friday-and-finally-update-your-aging-laptop"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news17",
+       "snippet": "Newsflash: Amazon has given Apple's $1,299 MacBook Air M5 a huge $300 discount down to $999, that's cheaper than its official pre-RAMpocolypse price ... MacBook",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kvjbhVWadMZsvIH9TLQa7jrXknV9lsngvr7wJFc8Y8RxPVbT3zg01CBHpRcgZhl624wg6owT4NrVM-yGa6aW46GoLINJsJSl451lGNMosQOKWlonkLSYX5WdYZo8Uhhy",
+       "title": "Newsflash: Amazon has given Apple's $1,299 MacBook Air M5 a huge $300 discount down to $999, that's cheaper than its official pre-RAMpocolypse price",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/newsflash-amazon-has-given-apples-usd1-299-macbook-air-m5-a-huge-usd300-discount-down-to-usd999-thats-cheaper-than-its-official-pre-rampocolypse-price/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Image: MacBook Air MC6U4 - M4, 16GB RAM, 256GB SSD ... * Image Computers Experts Cheapest In stock · checked today Lowest price$810 Go to",
+       "title": "Apple Macbookair M4 16GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/f3a7cc48-fc42-49b0-bd04-3b9fa54619b9"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "Cheapest MacBook MacBook Neo 13\" (A18 Pro)256GB$695 at Mr Cell (mrcell.net)10 shops stock it · 90-day low $651 Why: The cheapest new MacBook of any",
+       "title": "MacBook Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/macbook-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search2",
+       "snippet": "13.6-inch MacBook Air with Apple M4, 10-core CPU, 8-core GPU, 16GB unified memory and 256GB SSD in Silver. ... Yes — it is available at",
+       "title": "Apple MacBook Air MW0W3LL/A M4 10-Core 8-CORE | Technodel Lebanon",
+       "url": "https://technodel.net/product/apple-macbook-air-mw0w3ll-a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search3",
+       "snippet": "Image: Macbook air m4 13 inch 16gb ram 256gb storage 4 ... Image: Macbook air m4 13 inch 16gb ram 256gb storage 2",
+       "title": "Macbook air m4 13 inch 16gb ram 256gb storage - Laptops, Tablets, Computers - 116952726",
+       "url": "https://www.olx.com.lb/ad/macbook-air-m4-13-inch-16gb-ram-256gb-storage-ID116952726.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "Compare Ayoub Computers cheapest of 29 shops+28 Apple+11% VAT Apple MacBook Neo 13\"A18 Pro - 8GB RAM, 256GB SSD 8GB RAM 256GB SSD 13\"$699 compare",
+       "title": "Apple Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops?brand=Apple"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search5",
+       "snippet": "Compare Out of stock iStyle Lebanon Apple+11% VAT Apple MacBook Air M3 15\"Apple M3 8GB RAM 512GB SSD$1,099 Compare Out of stock iStyle Lebanon Apple+11%",
+       "title": "iStyle Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/11"
+      },
+      {
+       "type": "text_result",
+       "domain": "kassiselectric.net",
+       "ref_id": "turn0search6",
+       "snippet": "MacBook Air and MacBook Pro in Lebanon — genuine Apple laptops from M-series chips onward, with official warranty and fast delivery from Kassis Electric. ...",
+       "title": "Apple MacBook – Prices in Lebanon | Kassis Electric",
+       "url": "https://kassiselectric.net/collections/apple"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn0search7",
+       "snippet": "[Input] Storage/RAM: 256GB/16RAM ... The 13-inch MacBook Air M4 combines Apple's powerful M4 chip with a sleek aluminum design that weighs just 2.7 pounds. ...",
+       "title": "Buy MacBook Air M4 13inch| Best Price in Beirut and Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/collections/macbook/products/macbook-air-m4-13-inch"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search8",
+       "snippet": "# Apple Macbook Air M4 13.6\" 16GB 256GB - **Brand:** Apple - **SKU:** Air-M4-16-256-md - **GTIN:** n/a - **Category:** Computers & Office Tech > Laptops",
+       "title": "Apple Macbook Air M4 13.6\" 16GB 256GB – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/apple-macbook-air-m4-136-16gb-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search9",
+       "snippet": "MacBook Air Price in Lebanon — lowest prices (Dec 4, 2026) ... Apple Macbook Air M4 16R 13.6\" 256GB | $875 | Classic Phones |",
+       "title": "MacBook Air Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/macbook-air-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn0search10",
+       "snippet": "* Image: Apple MacBook Air 13.6\" M4 16 GB ... * Delivery across Lebanon ... The Apple MacBook Air is a 13.6-inch laptop with an",
+       "title": "Apple MacBook Air 13.6\" M4 16 GB | CyberPlus",
+       "url": "https://cyberpluslb.com/products/apple-macbook-air-13-6-m4-16-gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn0search11",
+       "snippet": "[Input] 16GB/256GB This option is sold out. ... The best price for Apple MacBook Air M4 (13-inch, 2025) is at OutGeeked.net — your trusted tech",
+       "title": "Apple MacBook Air M4 (13-inch, 2025) | Lebanon - OutGeeked",
+       "url": "https://outgeeked.net/products/apple-macbook-air-m4-13-inch/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit18",
+       "snippet": "[Sunday September 13 2026] [+1 votes] ... Macbook Air M4 open box New \\-16gb rams , 256 nvme",
+       "title": "Macbook Air M4 new ob 980 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1wf05vm/macbook_air_m4_new_ob_980_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn0search19",
+       "snippet": "| MC6C4LL/A | 13-inch MacBook Air: Apple M4 chip with 10-core CPU and 10-core GPU, 24GB, 512GB SSD - Midnight | $1,399.95 | $1,199.95 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://img1.wsimg.com/blobby/go/1d8cd23a-5c89-4346-8aed-ff8e32f4645c/On%20Sale-1eb747a.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dukestores.duke.edu",
+       "ref_id": "turn0search20",
+       "snippet": "NEW M4 Chip! ... Three MacBook Air 13-inch product columns with laptop images above specifications and pricing. ... | Apple® M4 10-core 256GB | 10-core",
+       "title": "Authorized Apple Educational Discount Price List*",
+       "url": "https://www.dukestores.duke.edu/wp-content/uploads/2025/04/ApplePriceSheet_MBAir-13inch_MBAir-15inch_04152025.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "i.citrus.world",
+       "ref_id": "turn0search21",
+       "snippet": "<tr><td>Apple MacBook Air M4 Chip 13\" 16/256 Silver MW0W3 2025</td><td>764911</td></tr> <tr><td>Apple MacBook Air M4 Chip 13\" 16/256 Sky Blue MC6T4 2025</td><td>764912</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://i.citrus.world/uploads/shares/2026/February/osoblivij-iphone-16/-12%25%20%D1%81%D0%B5%D0%BD%D1%81%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%BA%D0%B0%D1%80%D0%B4%20%287%29.pdf?_t=1770386007#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "villamabrouka.com",
+       "ref_id": "turn0search22",
+       "snippet": "Achetez MacBook Air avec puce M4 et profitez de 50% sur AirPods 4. ... ABC Achrafieh | ABC Dbayeh | City Centre Beirut | Holcom",
+       "title": "Le Mac fait tout ça.",
+       "url": "https://villamabrouka.com/wp-content/uploads/2025/09/co_te_-de_co-9-Septembre-De_cembre-2025.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.insight.com",
+       "ref_id": "turn0search23",
+       "snippet": "<tr><td>MW123LL/A</td><td>Apple 13-inch MacBook Air: Apple M4 chip with 10-core CPU - 8-core GPU - 16GB RAM - 256GB SSD - 30W - Midnight</td><td>$999.00</td></tr> ... <tr><td>Z174000EB</td><td>Apple",
+       "title": "## MacBook Air",
+       "url": "https://www.insight.com/content/dam/insight/en_US/pdfs/ips/california/dgs_pc_goods/Apple_Non-Core_Price_List_20260206.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "i.citrus.world",
+       "ref_id": "turn0search24",
+       "snippet": "<tr><td>Apple MacBook Air M4 Chip 13&quot; 16/256 Silver MW0W3 2025</td><td>764911</td></tr> <tr><td>Apple MacBook Air M4 Chip 13&quot; 16/256 Sky Blue MC6T4 2025</td><td>764912</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://i.citrus.world/uploads/shares/2025/September/she-vigidnishi-gadzheti-apple/-12.pdf?_t=1757870758#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search25",
+       "snippet": "On the same date, the 13 in (330 mm) M2 MacBook Air received a price cut from $1099 to $999 and the 15 in (380",
+       "title": "MacBook Air (Apple silicon)",
+       "url": "https://en.wikipedia.org/wiki/MacBook_Air_%28Apple_silicon%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news26",
+       "snippet": "For a limited time the 13-inch MacBook Air M4 is $799 at Best Buy, which is a serious $200 discount off the usual $999 asking",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/oMbdCgA2nMa5gzodQzBr7W-1280-80.jpg",
+       "title": "Not a typo! The MacBook Air M4 is $200 off right now and lowest price ever",
+       "url": "https://www.tomsguide.com/computing/laptops/not-a-typo-the-macbook-air-m4-is-usd200-off-right-now-and-lowest-price-ever"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news27",
+       "snippet": "Case in point, you can get the MacBook Air M4 for $749 (was $999) at Best Buy. ... Display - 13-inchProcessor - Apple M4RAM -",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FxRtf6E3jUmZ33InEhdHXy4XE-9dtJbobC1FiuJypJaMO1JltwmSZs9NKI-SAoa0MT6qqbPTnTBCuPjCFvLhXILeZ6OFsXRHZ6KTcOVgVjR27D3J-dQnmLixODKrOiK3",
+       "title": "BestBuy is selling a $999 MacBook Air for $749 in its Cyber Monday sales",
+       "url": "https://www.techradar.com/computing/macbooks/bestbuy-is-selling-a-usd999-macbook-air-for-usd749-in-its-cyber-monday-sales"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "So I found a barely used (bought in October 2025) ***MacBook Air M4 16gb ram 256ssd 13.6 inch,*** which also shows up on Apple coverage",
+       "title": "IS THIS WORTH IT? (Barely used MacBook Air M4) for 768$",
+       "url": "https://www.reddit.com/r/mac/comments/1t8q58e/is_this_worth_it_barely_used_macbook_air_m4_for/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube38",
+       "snippet": "Unboxing the all-new Apple MacBook Air M4 13-inch featuring 16GB unified memory and 256GB SSD!",
+       "title": "NEW MacBook Air M4 13” Unboxing | 16GB RAM & 256GB SSD | Worth Buying It ? - YouTube",
+       "url": "https://www.youtube.com/watch?v=2_8Gd1iivTA"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube43",
+       "snippet": "# Macbook Air M4 16GB 512GB At Unbelievable Price | Box opened Macbook Air M4 13-inch 16GB RAM ... MacBook Air M4 | MacBook M4",
+       "title": "Macbook Air M4 16GB 512GB At Unbelievable Price | Box opened Macbook Air M4 13-inch 16GB RAM - YouTube",
+       "url": "https://www.youtube.com/watch?v=lSXwtXEB7Q8"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 187",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Y_PQpBrGbOld2bQrFQmXLbO4Tepw_Q9kvkYbJkS_OZ4RjAfx5cvDQjIu4hKJcJ2q0wlC8VOdi0BSImN9tGTM65pX0ySIGzDCsqBz6tgLBrQU23z0b_KycOvlONQztyly12pdQcGBjnJ7aUQ4EX3yedqu8zGYVBP0aUaBM5SOkYk",
+       "title": "Apple Macbookair M4 16GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/f3a7cc48-fc42-49b0-bd04-3b9fa54619b9"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 211",
+       "title": "MacBook Prices in Lebanon (November 2026)",
+       "url": "https://lebtechlb.com/guides/macbook-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 198",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WI4c8gYsNb_EJoYb9v7bX7YBZO2obmBdP9hw5XXfDRIvGpqaVWrOYoN1p58QN5zq054LIAU_hRINBAWa1y8hKtXIPXE43GF3lV_7_LveaqGYviRZU4FWIuU26JNjcySH",
+       "title": "MacBook Air Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/macbook-air-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn1view3",
+       "snippet": "Total lines: 254",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lpYwUaDApIFy1l1qc7PFqrAiRQG3oPO1WuUHOpLYyZA4xMHJFGcI35-Bvm3TUf-bfnFsv7Pho88r-wPjkbf1I0hjRxjqEmkGmroI2m_l1QQGKmwRXgXBmkf5TRYInxggN6b8YNQFBx5teXyzrTFW4y9ZkV_zqyfWiUTQL1FPu9dVHY-aaGOE4Lkmj3ixNqYDMzTjhFT_7F5ZDzihLveuJnUD8AXPHpszVBWuNXQgcU_ayKzLEqXLebJIXxR1Wx1xC9ytEUWW2ZFeHKUrufcc2qDP1AqFvhMddtPnUjYcGIQTscy8e81VaCB8dxIXRu9OIAA25eMq0iYUoB3GPUtjUg",
+       "title": "Apple MacBook Air MW0W3LL/A M4 10-Core 8-CORE | Technodel Lebanon",
+       "url": "https://technodel.net/product/apple-macbook-air-mw0w3ll-a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn1view4",
+       "snippet": "Total lines: 495",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8rJUT6BMDmvLkNj0jblR8F7gJNbQq6oE6lge01eIxf8dxtPZlUiEvlYEOWRXr13eqhgu2fXTlFXVyI6iKoUkhmXabgo4929Fm0jQJXtLeMzpttAkAbbvr8DLNE2Npgtw-lzByzE7u_MLZwvYZ2ue5dXqjSvI-LyCLh_B2Uux108",
+       "title": "Buy MacBook Air M4 13inch| Best Price in Beirut and Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/collections/macbook/products/macbook-air-m4-13-inch"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn1view5",
+       "snippet": "Total lines: 399",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qCLqC1ORzv1bf7fTbwFRvYd3YRjQeFu9dl89A8MwX9Qbzr6mp58eFzDvdT7Kin0WB1wsnJmXTG3SXWuAvIkLMFgFoKbVj6PnsaIrokur3malAiuI7_bf6Sv-iCL3JPOJqpZHV9kD4p4NgZPCDR_7nyAmgUgqjvlJ-6N8VS1rFvk",
+       "title": "Apple MacBook Air 13.6\" M4 16 GB | CyberPlus",
+       "url": "https://cyberpluslb.com/products/apple-macbook-air-13-6-m4-16-gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "kassiselectric.net",
+       "ref_id": "turn1view6",
+       "snippet": "Total lines: 59",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jg3trO7-8uJM5AmKgbJ--C0ChZQj2L052HouEIidR6DTKvxXLYQzbxdoo_XLi06wiAmju1lmMAvkcj7FBnBf8fcF6RinSWR1DFeT2-AnXu0cGZoPXWWCFjBMLink0PRhzioLzHdNROVDz_l2Kb-2eMRybLe-BA_z3JyyN901eqEXhhpOauHYV1D2vOkE_wONi8RUW3FfRv4MGu0v4R-GM03dCVzsNNyylXkRXmxcs3YtW8jyMcDTWmUDj2Bv1Im1",
+       "title": "Apple MacBook – Prices in Lebanon | Kassis Electric",
+       "url": "https://kassiselectric.net/collections/apple"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Macbook Air M4\" \"Classic Phones\" Lebanon 875 256GB site:classic-phones.com OR site:classicphones.com OR site:classic-phones.net ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Macbook Air M4\" \"Classic Phones\" Lebanon 875 256GB site:classic-phones.com OR site:classicphones.com OR site:classic-phones.net",
+       "Lebanon \"MacBook Air\" \"M4\" \"256GB\" \"Computers Experts\" 810",
+       "Lebanon \"MacBook Air\" \"M4\" \"256GB\" ADKOM MacBook 13 price",
+       "\"MacBook Air\" Lebanon \"M4\" \"256GB\" 850 OR 899 OR 900 OR 950 MW123 MC6T4 MW0W3 MW0Y3"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news12",
+       "snippet": "From the $699 MacBook Neo to the $2,899 MacBook Pro PROLED - there's a Mac for every budget. ... The new laptop features a 13.6-inch",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tUoeGrueZU1_zN5WygAZuLDPU4DE9TSWRrUK3F0eYzYIrZq6L7381N3GvpwMevAcbcRtoUcleiPDTI4nnfcvzmlI8koYrjuQAwU9mawLRz3bqf1PuDpGh9V3lyDhYfrS",
+       "title": "Best MacBook deals in December 2026",
+       "url": "https://www.tomsguide.com/news/cheap-macbook-deals-and-sales"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news13",
+       "snippet": "CPU: Apple M4 (10-core) | Graphics: Integrated 8-core - 10-core GPU | RAM: 16GB - 32GB unified memory | Screen: 13.6-inch (diagonal) 2560 x 1664",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vDGXMmZc_yEKG25uTcvZ-M7vcBZ_sJeQw6ukI8AuigFbVxN6H_p402SkPQdEH9vMF7eLim4D2h9w-eMFk4UI1CgDHHLSjSN6C8sNQT1IK4nL3SXjA5ceMSHumo9eH_O5",
+       "title": "The best 13-inch laptops 2026: top smaller-screen notebooks",
+       "url": "https://www.techradar.com/news/mobile-computing/laptops/best-13-inch-laptops-which-is-right-for-you-901574"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news14",
+       "snippet": "MacBook Neo (256GB): was $699 now $599 This is the lowest price on the MacBook Neo since the price hike. ... MacBook Air (13-inch, M5):",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/01opT-Wbt8AFeiKiE7_9fO5xyuQ88cfdRooMA8MX4iSCc7-yeAjok454_udSSDgjjf0c8uDXKmu9ST0ra6OooZndic-Hl27l8uugpbpErymW-YL_eXAdvN1474oNvBIN",
+       "title": "I found the Cyber Monday MacBook deals actually worth it from $599",
+       "url": "https://www.tomsguide.com/sales-events/i-found-the-cyber-monday-macbook-deals-actually-worth-it-from-usd599"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news15",
+       "snippet": "The MacBook Neo packs a 13-inch Liquid Retina display, an A18 Pro chip, 8GB of RAM, 256GB of storage, and up to 16 hours of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/byy6gwfg45Bg7125z8Bgug8DcIWWKAu4NAn51WwQX7944wlWnf-hsvFoHeCpP74uZqKOLy2BWsBAA0d8SK8Y4CBGX0pwR7VmLQAzpkW0lR0fHo-X1LUi0nS15o0EAJLZ",
+       "title": "Black Friday MacBook deals 2026: even bigger savings on MacBook Neo, MacBook Pro M6, and the new PROLED MacBook Pros as Cyber Monday draws near",
+       "url": "https://www.techradar.com/computing/macbooks/best-black-friday-macbook-deals-nov-28"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news16",
+       "snippet": "You can also get Apple's newest MacBook Air M5 13\" with 1TB of storage for $1,199, down from $1,599 at Amazon, which is a huge",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zZ_wuW58AJdMyv1lqYiDawP4KaxRVutjTXCP14v1jnX28KxYUPR6qgkW0T40Z82ViEza7ag_vl04aUd9lunBNKL4daCse909Wjxi5dAkx2AMW5oupLxFp3rdKeG_C_mb",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news17",
+       "snippet": "Display: 13 inchesProcessor: Apple A18 ProRAM: 8GBStorage: 256GB ... 13-inch MacBook Air with M5: was $1299 now $999 Display: 13.6 inchesProcessor: Apple M5RAM: 16GBStorage: 512GB",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PLmsHBOpA8ZLb4L2WhwZbypBosTF_k7uHVLnZF4krCoBNgSC0eAkgIItYd8iORlfuOaAyPpESki2_UCXdajKv2Z4Zy6peAcW-qaD7QRIWVb-u5pqv8rrCK-1HpSzPR3b",
+       "title": "Cyber Monday Apple deals end soon - AirPods Max 2 for $399, Apple Watches from $299, and more",
+       "url": "https://www.techradar.com/seasonal-sales/i-review-apple-tech-for-a-living-and-these-are-the-cyber-monday-deals-id-snap-up-before-midnight-starting-with-airpods-max-2-for-usd399"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search0",
+       "snippet": "As of 25 Nov 2026, the Apple MacBook Air M4 13 16GB/256GB costs $1,232 at ADKOM, the only shop in Lebanon we found with it",
+       "title": "Apple MacBook Air M4 13 16GB/256GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/5d1e97ce-b7b0-45f7-b14d-04d38d710bd3"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search1",
+       "snippet": "Compare ADKOM Lenovo+11% VAT Lenovo V15 Core i5 MX 350 2GB RAM$766 Compare ADKOM Apple+11% VAT MacBook Neo 13″ A18 Pro chip, 8GB, 256GB SSD",
+       "title": "ADKOM - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/32"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search2",
+       "snippet": "MacBook Air 13\" (M4)16GB/256GB Used from $950$1,110 ADKOM 3 shops 2 for this config At its 90-day low ... Apple Silicon (the M-series chips) is",
+       "title": "MacBook Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/macbook-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn2search3",
+       "snippet": "\"Explore a variety of laptops at Classic Phone. ... * Image: Apple Macbook Air M4 Image: Apple Macbook Air M4 ... From $875",
+       "title": "Laptops | Classic Phone Lebanon",
+       "url": "https://www.classic-phones.com/collections/nascode-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn2search4",
+       "snippet": "13 Apple Macbook Air 13″ M3 256GB 8GB RAM 256GB · 8GB RAM At 1 store · cheapest at Beirutic $950 ... 21 Apple MacBook",
+       "title": "MacBook Air Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/macbook-air-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dukestores.duke.edu",
+       "ref_id": "turn2search18",
+       "snippet": "Three MacBook Air 13-inch product columns with laptop images above specifications and pricing. ... | Apple® M4 10-core 256GB | 10-core CPU, 8-core GPU, 16-core",
+       "title": "Authorized Apple Educational Discount Price List*",
+       "url": "https://www.dukestores.duke.edu/wp-content/uploads/2025/04/ApplePriceSheet_MBAir-13inch_MBAir-15inch_04152025.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "llu.edu",
+       "ref_id": "turn2search19",
+       "snippet": "MW0W3LL/A MW123LL/A MC6T4LL/A MW0Y3LL/A ... AppleCare+ for MacBook Air M3 $149 ... 256GB $899",
+       "title": "Follow us on Instagram and Twitter!!",
+       "url": "https://llu.edu/sites/llu.edu/files/2025-03/all-product-price-sheet.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn2search5",
+       "snippet": "# Apple Macbook Air M4 13.6\" 16GB 256GB - **Brand:** Apple - **SKU:** Air-M4-16-256-md - **GTIN:** n/a - **Category:** Computers & Office Tech > Laptops",
+       "title": "Apple Macbook Air M4 13.6\" 16GB 256GB – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/apple-macbook-air-m4-136-16gb-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn2search6",
+       "snippet": "Apple MacBook Air 13″ (M4 chip) 10-Core CPU, 8-Core GPU, 16GB, 256GB SSD – Silver, Arabic",
+       "title": "Apple MacBook Air 13″ (M4 chip) 10-Core CPU, 8-Core GPU, 16GB, 256GB SSD – Silver, Arabic | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/apple-macbook-air-13-m4-chip-10-core-cpu-8-core-gpu-16gb-256gb-ssd-silver-arabic-1073446"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn2search7",
+       "snippet": "Delivery for all orders in Lebanon ... # MacBook Air 13.6\" M4 ... * Chip: Apple M4 ... * Storage: 256GB SSD, 512GB SSD",
+       "title": "MacBook Air 13.6\" M4 Price in Lebanon | LYNQED",
+       "url": "https://www.lynqed.net/products/macbook-air-13-6-m4"
+      },
+      {
+       "type": "text_result",
+       "domain": "istyle.com.lb",
+       "ref_id": "turn2search8",
+       "snippet": "Decrease quantity for 13-inch MacBook Air: Apple M4 chip with 10-core CPU and 8-core GPU, 256GB SSD - Silver [Input] Increase quantity for 13-inch MacBook",
+       "title": "Buy 13-inch MacBook Air: Apple M4 chip with 10-core CPU and 8-core GPU, 256GB SSD - Silver Online in Beirut, Lebanon – iSTYLE Lebanon",
+       "url": "https://istyle.com.lb/products/13-inch-macbook-air-mw0w3ae-a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search9",
+       "snippet": "Image: Macbook air m4 13 inch 16gb ram 256gb storage 4 ... Image: Macbook air m4 13 inch 16gb ram 256gb storage 3 ... USD",
+       "title": "Macbook air m4 13 inch 16gb ram 256gb storage - Laptops, Tablets, Computers - 116952726",
+       "url": "https://www.olx.com.lb/ad/macbook-air-m4-13-inch-16gb-ram-256gb-storage-ID116952726.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.refurb.me",
+       "ref_id": "turn2search10",
+       "snippet": "# All product listings for MacBook Air 13.6\" M4 (Early 2025) ... | SKU MW123-03 | Storage Size 256GB | Color Midnight | Processor Apple",
+       "title": "MacBook Air 13.6\" M4 (Early 2025): Specs, Release Date & Refurbished Prices",
+       "url": "https://www.refurb.me/stats/macbook-air/macbook-air-13.6-inch-m4-early-2025"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.trusttechnologylb.com",
+       "ref_id": "turn2search11",
+       "snippet": "Image: Apple MacBook Air M4 16GB/256GB SSD — SILVER ... # Apple MacBook Air M4 16GB/256GB SSD — SILVER",
+       "title": "Apple MacBook Air M4 16GB/256GB SSD — SILVER · Trust Technology",
+       "url": "https://www.trusttechnologylb.com/products/apple-macbook-air-m4-16gb-256gb-ssd-silver"
+      },
+      {
+       "type": "text_result",
+       "domain": "media2store2.blob.core.windows.net",
+       "ref_id": "turn2search20",
+       "snippet": "Apple Intelligence is available in beta on all Mac models with M1 and later, with Siri and device language set to Chinese (Simplified), English (Australia,",
+       "title": "MacBook Air",
+       "url": "https://media2store2.blob.core.windows.net/storage/item_spec/25/256690.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.supl.biz",
+       "ref_id": "turn2search21",
+       "snippet": "MacBook Air M4 13.0 512GB - 900 Euro MacBook Air M4 15.0 256GB - 900 Euro",
+       "title": "WindTre Price List PDF",
+       "url": "https://cdn.supl.biz/media/proposals/attachments/2025/09/09/windtre-price-list-pdf_vxP58r4.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.idvtmarkets.com",
+       "ref_id": "turn2search22",
+       "snippet": "| 10 | 15,000 | 2,500 | Apple Watch Ultra 2 + iPad Air 13\" M3 bundle | 1,800 | 5 | ... | 8",
+       "title": "vt markets\n\n<table id=\"e1\">\n\n|  |  |  |  |  |  |\n|",
+       "url": "https://www.idvtmarkets.com/files/Trade_to_Luxury_Terms_and_Conditions_ID.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "capellivideotecnica.com",
+       "ref_id": "turn2search23",
+       "snippet": "Apple MACBOOK AIR M4 ... 16/256GB ... 899€ ... NOTEBOOK VIVOBOOK 15 F1504VA-BQ126W",
+       "title": "volantino TUTTE LE PAGINE",
+       "url": "https://capellivideotecnica.com/wp-content/uploads/2026/03/volantino-MARZO-CAPELLI-VIDEOTECNICA.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit24",
+       "snippet": "So I found a barely used (bought in October 2025) ***MacBook Air M4 16gb ram 256ssd 13.6 inch,*** which also shows up on Apple coverage",
+       "title": "IS THIS WORTH IT? (Barely used MacBook Air M4) for 768$",
+       "url": "https://www.reddit.com/r/mac/comments/1t8q58e/is_this_worth_it_barely_used_macbook_air_m4_for/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn2news25",
+       "snippet": "At $899, the Apple MacBook Air 15in M4 is surprisingly affordable. Surprisingly, because Apple isn't really known for that, and MacBooks tend to be expensive",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/LLKhy6yQADTyaupm9auF5K-1280-80.jpg",
+       "title": "The Apple MacBook Air 15in M4 is surprisingly affordable and also blue - but it doesn't last as long as the Pro",
+       "url": "https://www.itpro.com/hardware/laptops/the-apple-macbook-air-15in-m4-is-surprisingly-affordable-and-also-blue-but-it-doesnt-last-as-long-as-the-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn2news26",
+       "snippet": "CPU: Apple M4 | GPU: Apple M4 | RAM: 16GB/24/32 GB | Storage: 256GB/512GB/1TB/2TB | Display: 15.3-inches, 2880 x 1864 Liquid Retina | Size: 13.4",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZwgL8szAFMt8gqrNy6XyMFDLm6pxEBAT60GbhNZ1OwMrsyeDrDcUTaj5uCkOirb4BNTNiIAfMBcLHrsHoh-LeHuzSut2JVCJWcgJj99w8PirHM5iawDLmmK4kCiSC8XU",
+       "title": "Best MacBook: Which Apple laptop should you buy?",
+       "url": "https://www.laptopmag.com/laptops/macbooks/best-macbooks"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn2news27",
+       "snippet": "CPU: Apple M4 (10-core) | GPU: Apple M4 (10-core) | RAM: 16 GB | Storage: 256GB SSD | Display: 13.6 inch, 2560 x 1664, non-touch",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YVkF8JUizMcLeCLXjpWe6N1Ct1u3uaBH3clPbKBhWd5a9AdoKzh6JmFqaSRJFgs5gl8Ghig9n-C8LuA1gDd7TpLC_uAkOFrAkNKBp9jf6vy-cojmYUeRj-3Nzw9Fmhv6",
+       "title": "Best Ultrabooks: 5 premium thin-and-light laptops",
+       "url": "https://www.laptopmag.com/laptops/best-ultrabooks"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn2news28",
+       "snippet": "Price: The Neo launched at a breakthrough £599 / $599 for the 256GB model, and £699 / $699 for the 512GB model with fingerprint scanner.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xLIZKos1avVnFKaRGXir1-jCaIw3ypEKOO0NEtiOlRx_dxsjDHrepE32Rid3YXCGhGwtt0EjYs1FI7QhVxkYy8CSo3dkayWBsWcRRI42-AWVzLhV-YtImhFqL5oUj_LV",
+       "title": "The best MacBook for students: portable power at tempting prices",
+       "url": "https://www.creativebloq.com/features/best-student-macbook-guide"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon buy \"MW0W3\" OR \"MW0Y3\" OR \"MW123\" OR \"MC6T4\" MacBook 256 \"in stock\" laptop ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon buy \"MW0W3\" OR \"MW0Y3\" OR \"MW123\" OR \"MC6T4\" MacBook 256 \"in stock\" laptop",
+       "Lebanon \"MacBook Air M4\" \"256GB\" 810 OR 820 OR 825 OR 830 OR 840 OR 845 OR 850 OR 860 OR 865 OR 870",
+       "\"macbook air\" \"M4\" \"256gb\" Lebanon Ayoub 961souq PC and Parts JAK Mojitech Macrotronics Mzone",
+       "Lebanon MacBook \"MC6U4\" \"computers-experts.com\" MacBook Air 810 256 512"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search0",
+       "snippet": "Image: MacBook Air MC6U4 - M4, 16GB RAM, 256GB SSD ... ## Only Computers Experts lists it in Lebanon right now, at $810 ... Apple",
+       "title": "Apple Macbookair M4 16GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/f3a7cc48-fc42-49b0-bd04-3b9fa54619b9"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn3search1",
+       "snippet": "Verified Marketplace Free Delivery Lebanon Returns & Refunds Covered ... Contact us at customerservice@ayoubcomputers.com · WhatsApp: +961 71 222 667 ... ### Apple 13\" MacBook",
+       "title": "Apple 13\" MacBook Air - M4 Chip 10-Core CPU - RAM 16GB - SSD 256GB - 8-Core GPU - Midnight Laptop | MW123 | AYOUB COPMUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/apple-macbook-air-m4-10-core-cpu-16-256-gb-ssd-13-midnight-mw123/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search2",
+       "snippet": "Cheapest MacBook MacBook Neo 13\" (A18 Pro)256GB$695 at Mr Cell (mrcell.net)10 shops stock it · 90-day low $651 Why: The cheapest new MacBook of any",
+       "title": "MacBook Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/macbook-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search3",
+       "snippet": "Apple MacBook Air MWTJ2 13.3″ | $850 | DR. ... Apple Macbook Air M4 16R 13.6\" 256GB | $875 | Classic Phones | 1 ...",
+       "title": "سعر ماك بوك إير (MacBook Air) في لبنان (كانون الأول 2026)",
+       "url": "https://onesouqlb.com/ar/guides/macbook-air-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search4",
+       "snippet": "Compare Apple laptop prices across Lebanon's top shops, all in USD and updated daily. ... VAT Apple 16-inch MacBook Pro (M5 Pro/M5 Max)Apple M5 Pro",
+       "title": "Apple Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops?brand=Apple"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn3search5",
+       "snippet": "# Apple Macbook Air M4 13.6\" 16GB 256GB - **Brand:** Apple - **SKU:** Air-M4-16-256-md - **GTIN:** n/a - **Category:** Computers & Office Tech > Laptops",
+       "title": "Apple Macbook Air M4 13.6\" 16GB 256GB – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/apple-macbook-air-m4-136-16gb-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search6",
+       "snippet": "# Macbook Air Used in Lebanon ... USD 840 ... * Image: Apple MacBook Air 15 inch 2025 M4 Midnight 16GB RAM 256GB SSD",
+       "title": "Macbook Air Used - Laptops, Tablets, Computers for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/en/electronics-home-appliances/laptops-tablets-computers/q-macbook-air-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn3search7",
+       "snippet": "# Apple MacBook Air MW123 | M4 10-Core -16GB – 256GB SSD – 13.6″ ... The Apple MacBook Air M4 is the latest iteration of",
+       "title": "Apple MacBook Air MW0W3 | M4 10-Core - 16GB - 256GB - 13.6\" - Mojitech",
+       "url": "https://mojitech.net/shop/brands/apple-brands/apple-macbook-air-mw123/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.trusttechnologylb.com",
+       "ref_id": "turn3search8",
+       "snippet": "Image: Apple MacBook Air M4 16GB/256GB SSD — SILVER ... Apple MacBook Air M4 16GB/256GB SSD — SILVER pairs the Apple M4 10-Core Chip with",
+       "title": "Apple MacBook Air M4 16GB/256GB SSD — SILVER · Trust Technology",
+       "url": "https://www.trusttechnologylb.com/products/apple-macbook-air-m4-16gb-256gb-ssd-silver"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn3search9",
+       "snippet": "Live WhatsApp Chat 📞 +961 70 611 637 📍 Bourj Hammoud 🚚 Delivery all over Lebanon ... In stock (19) ... * Image: Apple MacBook",
+       "title": "Apple Laptops in Lebanon | iSolved IT",
+       "url": "https://isolvedit.me/collections/apple-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn3search10",
+       "snippet": "Apple MacBook Air - 13.6\" - M4 chip - 10-core CPU - 10-core GPU - 24GB Ram - 1TB SSD - Z1CY000U3 Call For Price",
+       "title": "Buy Apple MacBook Air | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/apple-macbook-air"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search11",
+       "snippet": "# Apple Macbook in Tripoli ... Lebanon ... * Image: Macbook air m4 16gb rams new ... * Image: MacBook Pro 13.3\" M1 | Mint",
+       "title": "Apple Macbook in Tripoli, Classifieds in Tripoli | olx Lebanon",
+       "url": "https://www.olx.com.lb/tripoli/q-apple-macbook/"
+      },
+      {
+       "type": "text_result",
+       "domain": "media2store2.blob.core.windows.net",
+       "ref_id": "turn3search12",
+       "snippet": "Overview · Tech Specs · Compare · Switch from PC to Mac · Buy ... See the MacBook Air Product Environmental Report (PDF) ... Apple",
+       "title": "MacBook Air",
+       "url": "https://media2store2.blob.core.windows.net/storage/item_spec/25/256690.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit13",
+       "snippet": "**13” MacBook Air M4 — Midnight** 16GB RAM 256GB SSD ... **💰$820** **SHIPPED**",
+       "title": "[USA-IL] [H] MacBook Air M4 [W] PayPal",
+       "url": "https://www.reddit.com/r/appleswap/comments/1xt3kmo/usail_h_macbook_air_m4_w_paypal/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.macro.net.nz",
+       "ref_id": "turn3search14",
+       "snippet": "MACRO logo at top left. ... Apple M4 chip ... 256GB SSD storage ... M4 MacBook Air: Maximum two external displays ... MX3Q3X/A",
+       "title": "2025-11 Apple Range.cdr",
+       "url": "https://www.macro.net.nz/Docs/Mac/Apple-Range.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.bechtle.com",
+       "ref_id": "turn3search15",
+       "snippet": "M4 with 10-core CPU and 10-core GPU ... Apple Intelligence is the personal intelligence system that helps you write, express yourself and get things done",
+       "title": "MacBook Air (13-inch, M4, 2025) - Tech Specs – Apple Support (UK)",
+       "url": "https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/3371f66e7bca427798ee4117a75c8aad/apple-macbook-air-13-m4-24-512gb-star-datablad-1#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit16",
+       "snippet": "~~Looking to sell two brand new in box MacBook Air M4 256GB. ... Price: $825 shipped each",
+       "title": "[USA-NY] [H] x2 New in box MacBook Air M4 256gb [W] PayPal",
+       "url": "https://www.reddit.com/r/appleswap/comments/1n9i5ga"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit17",
+       "snippet": "I'm looking at a MacBook Air 13\" M4 (2025, Sky Blue, 16 GB / 256 GB) and I can get it with a sleeve and",
+       "title": "Is 820 € fair for a nearly new MacBook Air M4 (16/256) + Magic Mouse + sleeve",
+       "url": "https://www.reddit.com/r/macbookair/comments/1xrl9l7/is_820_fair_for_a_nearly_new_macbook_air_m4_16256/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.insight.com",
+       "ref_id": "turn3search18",
+       "snippet": "<tr><td>Z1BV0006Q</td><td>Apple 15-inch MacBook Air - Apple M3 Chip - 8-core CPU - 10-core GPU - 24GB RAM - 1TB SSD - Midnight</td><td>$2,099.00</td></tr> ... <tr><td>MW1L3LL/A</td><td>Apple 15-inch",
+       "title": "## MacBook Air",
+       "url": "https://www.insight.com/content/dam/insight/en_US/pdfs/ips/california/dgs_pc_goods/Apple_Non-Core_Price_List_20260206.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "res.cloudinary.com",
+       "ref_id": "turn3search19",
+       "snippet": "| MacBook Air 13.6-inch | Apple M4 chip \\| Ram 16 \\| 256GB Storage | Sky Blue MC6T4TH/A; Silver MW0W3TH/A; Starlight MW03TH/A; Midnight MW123TH/A |",
+       "title": "18.03.68 Pricelist U•Store",
+       "url": "https://res.cloudinary.com/spvi-production/image/upload/v1744096695/8.04.68_Pricelist_U_Store_compressed_z966nt.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.krcs.co.uk",
+       "ref_id": "turn3search20",
+       "snippet": "MacBook Air 13-inch M4 10-core CPU 8-core GPU 16GB/256GB Sky Blue ... APPLE MW123 ... delivery (on in-stock items)",
+       "title": "Issued May 29, 2025",
+       "url": "https://cdn.krcs.co.uk/media/wysiwyg/PDFs/KRCS_Schools_Price_List_29thMay_2025.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit21",
+       "snippet": "**Option 1 – MacBook Air M4** ... I have an m4 with 512 and it always uses around 50-100gb System Data. 256gb wont work for",
+       "title": "MacBook Air M4 16/256 for €850 vs M5 16/512 for €1,100 — which is the better deal?",
+       "url": "https://www.reddit.com/r/mac/comments/1wm5eue/macbook_air_m4_16256_for_850_vs_m5_16512_for_1100/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit22",
+       "snippet": "**Option 1 – MacBook Air M4** ... * 256GB SSD * €850",
+       "title": "MacBook Air M4 16/256 for €850 vs M5 16/512 for €1,100 — which is the better deal?",
+       "url": "https://www.reddit.com/r/macbookair/comments/1wm5ds2/macbook_air_m4_16256_for_850_vs_m5_16512_for_1100/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit23",
+       "snippet": "* New MacBook Air M4 (16GB/256GB): $820 ... Do the smart thing: buy the M1 and buy apple shares for the 400 usd price difference,",
+       "title": "My first Macbook Air: M1 or M4?",
+       "url": "https://www.reddit.com/r/macbookair/comments/1mn80tl"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news30",
+       "snippet": "Display - 13-inchProcessor - Apple M4RAM - 16GBStorage - 256GB ... The 13-inch Apple MacBook Air (M4) earned a well-deserved 4.5 out of 5 stars",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_hvvQ9tepL0XNiSw5EFWjfOIBLYUBpvFTnEEaK3bd35MlmKcD2iscl6bOz7ixsTUteQqqEGrigA-a-CV3s5HBjnwopcE4oHVIhfbDSFYD8NxKUjCAzqq0zUcFxT2--EB",
+       "title": "Save big on the latest MacBook Air when you buy at Amazon - 26% off for Cyber Monday",
+       "url": "https://www.techradar.com/computing/macbooks/save-big-on-the-latest-macbook-air-when-you-buy-at-amazon-26-percent-off-for-cyber-monday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news31",
+       "snippet": "The latest 13-inch MacBook Air M4 is Apple's greatest offering yet, and it's not only because of its speedy performance thanks to the M4 chip",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/r63qfBzXuhPCC4xZnpd796-1280-80.jpg",
+       "title": "Missed Prime Day? Here's 26 Apple deals that are still live - AirPods, Apple Watch, iPads, MacBooks and more",
+       "url": "https://www.tomsguide.com/computing/missed-prime-day-heres-26-apple-deals-that-are-still-live-airpods-apple-watch-ipads-macbooks-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news32",
+       "snippet": "[Image 0: AirPods Pro 3, Apple Watch 11, iPhone 17 Pro, MacBook Air M4, iPad Air and AirTag with Black Friday deals badge] ... The",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2LCyMg_WnephOo-zWNDOpuS3W_ls_dEYEgPwc9LN2SJEF51yZbGw27-tgB18ikYs_X_B9pCh8m4ZZxqQycJUZJlnE-AGrTVUwoEEEhLaSKwCcSzG1vqLS12wm9j7sjdl",
+       "title": "Apple Cyber Monday deals LIVE after Black Friday: I'm vetting sales on AirPods, iPads, MacBooks and more",
+       "url": "https://www.tomsguide.com/sales-events/live/apple-black-friday-deals-live-im-hunting-down-the-lowest-prices-on-iphones-airpods-macbooks-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news33",
+       "snippet": "The MacBook Air M2 is one of our most recommended laptops because it's remarkably light and thin yet sports a 13.6-inch Liquid Retina display, a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0X1TohCjReL0zB7mG1uEcamwfP_MBHMTi3-y77Y0cBQh1ltr8_vSi4pZo1ya_1EyQiS08C2JlMFCkGjvIYY09a4Yhh4Gybl1iNPAUQrR8SmYhF6o6DJXwCbo06QZCqgB",
+       "title": "35+ Best Apple Cyber Monday deals you can still get - iPads, AirPods, iPhones, Apple Watch and more",
+       "url": "https://www.tomsguide.com/live/news/cyber-monday-apple-deals-2025"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news34",
+       "snippet": "In our MacBook Air M4 review, we said the Editor's Choice laptop is irresistible thanks to its speedy performance, sharper camera, and lower starting price.View",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/KSMNqve3AzQvoJhmUcXRjN-1280-80.jpg",
+       "title": "Best Apple deals in August 2025",
+       "url": "https://www.tomsguide.com/us/best-apple-deals,news-29273.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn3news35",
+       "snippet": "Key specs: 13.6-inch (2560 x 1664) 500-nit Liquid Retina display with True Tone, M4 10-core processor, 8-core GPU (up to 10-cores), 16GB RAM (up to",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/xYS7XuXV8Gdfe9sXdYR7Sh-845-80.jpg",
+       "title": "25 top deals from Best Buy's Memorial Day sale",
+       "url": "https://www.laptopmag.com/deals/best-buy-memorial-day-sale"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Sold out'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Sold out"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 495",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-FK9X8uPpm78CEM7IgqBb9-TvgDwf-BvHUT8y7ODW_eNol4BK0P7e35Xd9SGEs6DoL6sc2oqvZR4hGT-eSsoJTUIdbWurXqV8LG9t2AYYW2Wr59_mWHqez1NG-p3P0R1hujTqhf1k-sT9u_BFs1fpkXICuugX4gDuKqjD2Zn8bo",
+       "title": "Buy MacBook Air M4 13inch| Best Price in Beirut and Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/collections/macbook/products/macbook-air-m4-13-inch"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 399",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Piynrj9DXcrjMgjLecPqTURHLaNIg99jrJ6zVqMcdGvYc0Khhq8e2U-_vGQtqEzHndhs6aATGSMSH4IaStpgexc4NH8ebDKvElr605sTxsmWzQQBqq0teHkMHyOGu8S3f0j0YdqMiyjfC5gfOiq-baOMxvu-vw2v_VMf62Gs030",
+       "title": "Apple MacBook Air 13.6\" M4 16 GB | CyberPlus",
+       "url": "https://cyberpluslb.com/products/apple-macbook-air-13-6-m4-16-gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn4view2",
+       "snippet": "Total lines: 127",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zxY7MVOEg9YpKO3yoVEBzh6I_KA2HeV1_15VivU1ez_U1ij67SnPbpkDDzNHOxowrEZ9tv9kXIHUhVmwxOIlf6D1_D0MvOCa7mLcj_tOim2WtXELX9etAxLgI5sQaURB8iba5qjj_K63IcZ0qWNwsIRo9vNFG_rHJc0AF6hvdtpt954--nhxnaPmZrMBXUmWzfYyLQ-FaD0Vuxdvn-VuE7xFrgd3TC8XeEkaA3NNWmQ",
+       "title": "Apple MacBook Air 13″ (M4 chip) 10-Core CPU, 8-Core GPU, 16GB, 256GB SSD – Silver, Arabic | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/apple-macbook-air-13-m4-chip-10-core-cpu-8-core-gpu-16gb-256gb-ssd-silver-arabic-1073446"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn4view3",
+       "snippet": "Total lines: 243",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/S27dXnippAnlXkRlkLDa9iWykrlbQKXmlQvENd45T04j4rnrF5FbTQ1PyEmB1a2TnqQn8iO11blP7AOOLIOSKDt3_SkhrUmg2JjQzkzYUBb4Ia4-tiuwoPd7e4CFk8HC",
+       "title": "MacBook Air 13.6\" M4 Price in Lebanon | LYNQED",
+       "url": "https://www.lynqed.net/products/macbook-air-13-6-m4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.trusttechnologylb.com",
+       "ref_id": "turn4view4",
+       "snippet": "Total lines: 312",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zQlu4hS2o1eWKwLZe9-BRvBbIT6NKjclYviyjGSp7BZ0Offbm5Zj6YRPZuQn7hTvw1kIu8pRCDvq4OUwKfBhBuHIeOytGfWOa-w_OlBTIQkYg2WG_4qgqMbC-vvXARvPC74ZHfsItJJ-OBStb-6IWg",
+       "title": "Apple MacBook Air M4 16GB/256GB SSD — SILVER · Trust Technology",
+       "url": "https://www.trusttechnologylb.com/products/apple-macbook-air-m4-16gb-256gb-ssd-silver"
+      },
+      {
+       "type": "text_result",
+       "domain": "kassiselectric.net",
+       "ref_id": "turn4view5",
+       "snippet": "Total lines: 59",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4ozDd1LXvCrIsXDVyMBYqAs7U0UGnRSA7TepLx2s5FLZQb_wF4mRzJ1PpQNrMZXiMgP8iVAxPEPtoOH0_5L7KZv21gQ1sg5N-rmAXtY8T63MtpAKh3CLBVkwD8JHRtDxe14QJkwot6gNJtYEZV1MyxHAuHj7-jF3wUyD2VG5JyRxCFHEWbHpOntQ_T0YHVyWA_gJnzya8p2MggEEWm74UwwPbsbuqvTaRI7Ft8tOQM7_JXeYnGPILGpOpHwUs92i",
+       "title": "Apple MacBook – Prices in Lebanon | Kassis Electric",
+       "url": "https://kassiselectric.net/collections/apple"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Apple Macbook Air M4'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Apple Macbook Air M4"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn5view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 70",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/aZT3uAm2gJLTkYgXSKZO6emA8_AVgd2xVZl0efkQp7Djc8raspMQxvoo0lIHXP9KpEs08HyuMN38KqbW5bGMDTZ8QVVEvW25REbz_MwRMw1VyO8BbTwrSPqnrdwsWZ72prRL8ocaQiXFZXo1AatBDf7_rkcTFVnl7QHnwZoV8f3hn7xYHaI9u95sBsqh46dX",
+       "title": "Apple MacBook Air M4 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e717d2d6-2024-463c-9b0e-1e9d82487c27"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn5view2",
+       "snippet": "Total lines: 184",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8wpyqXoo3rIHfUAAkL6rdY1UArSW1GYzoIFfL12n2Pe4SancwxOLZ8vLB3Uo8kLbc3w5dRGOs71OxpzlUsxd-evRZ3ryoX1PcTITaSP1nBNLarVdN4fvxTwlGUXng1LmfCVCXxOD87quDstNXPBRNg",
+       "title": "Apple Macbook Air M4 16R 13.6\" 256GB Price in Lebanon — $875",
+       "url": "https://onesouqlb.com/product/264963-apple-macbook-air-m4-16r-13-6-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5view3",
+       "snippet": "Total lines: 166",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8C6O9Rmr1sgyh6JAPTfItVwslElNvPv0gtzJUF0cGRdqLvHYzLS2HrckhuAf3cfYnEaFyvvLQA8TlkRBYuN5F_Wte3FHtUW-EnFyNvTimh-w3vY3chCvQuBzdz1BBK6UvbOsvjNp3ga4GpqygyCE7YkG-e9FlyKMxPwybLm3o4sSjXv9AKFqgKmqLVyuWmfC",
+       "title": "Apple MacBook Air M4 13\" 16GB/256GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/apple-macbookair-m4-13-16gb-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn5view4",
+       "snippet": "Total lines: 532",
+       "title": "Laptops | Classic Phone Lebanon",
+       "url": "https://www.classic-phones.com/collections/nascode-laptops"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"MacBook Air\" \"MC7U4\" \"Computers Experts\" Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"MacBook Air\" \"MC7U4\" \"Computers Experts\" Lebanon",
+       "\"MacBook Air\" \"MC6U4\" 512GB 13 Apple SKU",
+       "\"macbook air\" \"m4\" \"256\" \"Lebanon\" 879 OR 880 OR 885 OR 889 OR 890 OR 899 OR 900 OR 910 OR 920 OR 929 OR 930 \"add to cart\""
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search0",
+       "snippet": "Apple MacBook Air MC6U4LL/A - M4 10-Core - 10-CORE GPU - 16GB RAM | ITWorks Lebanon | $931 | View → ... MacBook Air MW103",
+       "title": "Apple Macbookair M4 16GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b7e4efd0-5a16-4f8a-a956-d96052b5b2b4"
+      },
+      {
+       "type": "text_result",
+       "domain": "computers-experts.com",
+       "ref_id": "turn6search1",
+       "snippet": "* Image: MacBook Air MC7U4 - M4, 16GB RAM, 256GB SSD",
+       "title": "MacBook Air MC7U4 - M4, 16GB RAM, 256GB SSD – Computers Experts",
+       "url": "https://computers-experts.com/products/macbook-air-mc7u4"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search2",
+       "snippet": "MacBook Air MC7U4 - M4, 16GB RAM, 256GB SSD↓ 256GB | Computers Experts | $810 | View → ... Apple MacBook Air MC6U4LL/A - M4",
+       "title": "Apple Macbookair M4 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/7267595d-b742-4427-8d03-3cd53cc0031d"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search3",
+       "snippet": "MacBook Air MC7U4 - M4, 16GB RAM, 256GB SSD↓ 256GB | Computers Experts | $810 | View → ... Apple MacBook Air MC6U4LL/A - M4",
+       "title": "Apple Macbookair M4 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a51af0d8-2f4a-45f1-bfbd-a083f5ac1013"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.refurb.me",
+       "ref_id": "turn6search4",
+       "snippet": "13.6\" Retina display with True Tone • Wide color (P3) • 224ppi (500 nits brightness) at a resolution of 2560x1664 ... Apple M4 with 8-core",
+       "title": "MacBook Air 13.6\" M4 512GB Sky Blue (MC6U4LL/A): Refurbished",
+       "url": "https://www.refurb.me/refurbished/macbook/macbook-air/13.6-inch/sku/MC6U4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.refurb.me",
+       "ref_id": "turn6search5",
+       "snippet": "13.6\" Retina display with True Tone • Wide color (P3) • 224ppi (500 nits brightness) at a resolution of 2560x1664 ... Apple M4 with 8-core",
+       "title": "MacBook Air 13.6\" M4 Specs and Monitoring - MC6U4-03",
+       "url": "https://www.refurb.me/gb/refurbished/macbook/macbook-air/13.6-inch/sku/MC6U4"
+      },
+      {
+       "type": "text_result",
+       "domain": "i.citrus.world",
+       "ref_id": "turn6search12",
+       "snippet": "<tr><td>Apple MacBook Air M4 Chip 13\" 16/512 Sky Blue MC6U4 2025</td><td>764916</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://i.citrus.world/uploads/shares/2026/January/pravila/-12%25%20sence%20mastercard.pdf?_t=1769698547#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "saudi.microless.com",
+       "ref_id": "turn6search6",
+       "snippet": "Image Apple MacBook Air Laptop, 13.6\" Liquid Retina Display, M4 Chip with 10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16GB RAM, 512GB SSD, English Backlit",
+       "title": "Apple MacBook Air Laptop, 13.6\" Liquid Retina Display, M4 Chip with 10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16GB RAM, 512GB SSD, English Backlit Magic Keyboard, MacOS, Sky Blue | MC6U4 Buy, Best Price in Saudi Arabia, Riyadh, Jeddah, Medina, Dammam, Mecca",
+       "url": "https://saudi.microless.com/product/apple-macbook-air-laptop-13-6-liquid-retina-display-m4-chip-with-10-core-cpu-10-core-gpu-16-core-neural-engine-16gb-ram-512gb-ssd-english-backlit-magic-keyboard-macos-sky-blue-mc6u4/"
+      },
+      {
+       "type": "text_result",
+       "domain": "i.citrus.world",
+       "ref_id": "turn6search13",
+       "snippet": "<tr><td>Apple MacBook Air M4 Chip 13\" 16/512 Sky Blue MC6U4 2025</td><td>764916</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://i.citrus.world/uploads/shares/2025/November/black-friday-z-apple-ta-privatbank-visa/rules.pdf?_t=1763974055#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "i.citrus.world",
+       "ref_id": "turn6search14",
+       "snippet": "<tr><td>Apple MacBook Air M4 Chip 13\" 16/512 Sky Blue MC6U4 2025</td><td>764916</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://i.citrus.world/uploads/pravila/2026/pravila_senc.pdf?_t=1770632866#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "global.microless.com",
+       "ref_id": "turn6search7",
+       "snippet": "Image Apple MacBook Air Laptop, 13.6\" Liquid Retina Display, M4 Chip with 10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16GB RAM, 512GB SSD, English Backlit",
+       "title": "Apple MacBook Air Laptop, 13.6\" Liquid Retina Display, M4 Chip with 10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16GB RAM, 512GB SSD, English Backlit Magic Keyboard, MacOS, Sky Blue | MC6U4 Buy, Best Price. Global Shipping.",
+       "url": "https://global.microless.com/product/apple-macbook-air-laptop-13-6-liquid-retina-display-m4-chip-with-10-core-cpu-10-core-gpu-16-core-neural-engine-16gb-ram-512gb-ssd-english-backlit-magic-keyboard-macos-sky-blue-mc6u4/?currency=usd"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetsoman.com",
+       "ref_id": "turn6search8",
+       "snippet": "Image: APPLE MACBOOK AIR 13 INCH M4 CHIP 10 CORE CPU 10 CORE GPU 16GB 512GB SKY BLUE ARABIC MC6U4",
+       "title": "Apple MacBook Air 13\" M4 10-Core CPU 10-Core GPU 16GB 512GB Sky Blue Arabic MC6U4",
+       "url": "https://gadgetsoman.com/index.php/products/apple-macbook-air-13-m4-10-core-cpu-10-4"
+      },
+      {
+       "type": "text_result",
+       "domain": "qatar.microless.com",
+       "ref_id": "turn6search9",
+       "snippet": "Image Apple MacBook Air Laptop, 13.6\" Liquid Retina Display, M4 Chip with 10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16GB RAM, 512GB SSD, English Backlit",
+       "title": "Apple MacBook Air Laptop, 13.6\" Liquid Retina Display, M4 Chip with 10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16GB RAM, 512GB SSD, English Backlit Magic Keyboard, MacOS, Sky Blue | MC6U4 Buy, Best Price in Qatar, Doha",
+       "url": "https://qatar.microless.com/product/apple-macbook-air-laptop-13-6-liquid-retina-display-m4-chip-with-10-core-cpu-10-core-gpu-16-core-neural-engine-16gb-ram-512gb-ssd-english-backlit-magic-keyboard-macos-sky-blue-mc6u4/"
+      },
+      {
+       "type": "text_result",
+       "domain": "i.citrus.world",
+       "ref_id": "turn6search15",
+       "snippet": "<tr><td>Apple MacBook Air M4 Chip 13\" 16/512 Sky Blue MC6U4 2025</td><td>764916</td></tr>",
+       "title": "-8% ПУМБ Мастеркард",
+       "url": "https://i.citrus.world/uploads/shares/2026/February/apple-she-vigidnishe/pravila.pdf?_t=1772197210#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "kuwait.microless.com",
+       "ref_id": "turn6search10",
+       "snippet": "# Apple MacBook Air Laptop, 13.6\" Liquid Retina Display, M4 Chip with 10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16GB RAM, 512GB SSD, English Backlit",
+       "title": "Apple MacBook Air Laptop, 13.6\" Liquid Retina Display, M4 Chip with 10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16GB RAM, 512GB SSD, English Backlit Magic Keyboard, MacOS, Sky Blue | MC6U4 Buy, Best Price in Kuwait, Al Ahmadi, Hawalli, Al Farwaniyah",
+       "url": "https://kuwait.microless.com/product/apple-macbook-air-laptop-13-6-liquid-retina-display-m4-chip-with-10-core-cpu-10-core-gpu-16-core-neural-engine-16gb-ram-512gb-ssd-english-backlit-magic-keyboard-macos-sky-blue-mc6u4/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lantre.pl",
+       "ref_id": "turn6search11",
+       "snippet": "# Apple MacBook Air 13 M4 10-core CPU + 10-core GPU / 16GB RAM / 512GB SSD / Klawiatura US / Zasilacz 70 W /",
+       "title": "Apple MacBook Air 13 M4 10-core CPU + 10-core GPU / 16GB RAM / 512GB SSD / Klawiatura US / Zasilacz 70 W / Błękitny (Sky Blue) - Outlet | dane techniczne, opinie w Sklepie Lantre",
+       "url": "https://lantre.pl/apple-macbook-air-13-m4-10-core-cpu-10-core-gpu-16gb-ram-512gb-ssd-klawiatura-us-zasilacz-70-w-blekitny-sky-blue-mc6u4-us-70w-c636.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.krcs.co.uk",
+       "ref_id": "turn6search16",
+       "snippet": "Mac mini M4 Pro 12-core CPU 16-core GPU 24GB/512GB ... MACBOOK AIR 13-INCH M4 ... APPLE MC6U4",
+       "title": "Apple Prices for UK Business from KRCS Group",
+       "url": "https://cdn.krcs.co.uk/media/wysiwyg/PDFs/UK_Business_17th_Oct_2025.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn6search17",
+       "snippet": "<tr><td>Apple MacBook Air M4 Chip 13\" 16/512 Sky Blue MC6U4 2025</td><td>764916</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://device.report/m/b460d0ef514827bbdd80e89980feeba45c1f715d1508a404fd8312a6dd3f431d.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn6search18",
+       "snippet": "Storage Size | 128 GB | 256 GB | 512 GB ... Part number | MW123, MW0Y3, MW0W3, MC6T4 | MW133, MW103, MW0X3, MC6U4 |",
+       "title": "MacBook Air (Apple silicon)",
+       "url": "https://en.wikipedia.org/wiki/MacBook_Air_%28Apple_silicon%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.trusttechnologylb.com",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 312",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZwaSbxew8wrb4J0TteSSbBzbOPGiPV8I4pyvFL7Ol4DPi87whq4YPf03lq49dBLR3We5yjRNBU3dmd6Mp79dUG_FBRYJ06dv4CRPXyXQQEQoJYtTU34bvpddvBVG_3Z5uNxiBFjpOV1x8ApcOsG9iQ",
+       "title": "Apple MacBook Air M4 16GB/256GB SSD — SILVER · Trust Technology",
+       "url": "https://www.trusttechnologylb.com/products/apple-macbook-air-m4-16gb-256gb-ssd-silver"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn6view1",
+       "snippet": "Total lines: 243",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LBFh2lddIo9bRxCmIFpyQh9DBrd8siUxvDtgvT7MIRqpsHoHfi1Bx9U0Mha5fZLQBoaSy-AFK0OKn7tIcZYxAZyhEb_H0X9QOsBrtc6RyI089qvPO29iHFAruqznOXMB",
+       "title": "MacBook Air 13.6\" M4 Price in Lebanon | LYNQED",
+       "url": "https://www.lynqed.net/products/macbook-air-13-6-m4"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn6view2",
+       "snippet": "Total lines: 272",
+       "title": "Apple MacBook Air MW0W3 | M4 10-Core - 16GB - 256GB - 13.6\" - Mojitech",
+       "url": "https://mojitech.net/shop/brands/apple-brands/apple-macbook-air-mw123/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 184",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-5kZbIcvnaV8wSab5HldiRrMRiN_K6OeGIEWZ0NcOxUm-QYfg1_jvAIUqk5k_3lwGKhviVeEP-GSUhLmbhMJiqdDGE25JibTUXQSoRrkAV51Wq-3u9L5A1XFtQZ7AuciaPWQTwckjr0LAqKNoUGuBg",
+       "title": "Apple Macbook Air M4 16R 13.6\" 256GB Price in Lebanon — $875",
+       "url": "https://onesouqlb.com/product/264963-apple-macbook-air-m4-16r-13-6-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7view1",
+       "snippet": "Total lines: 166",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/77WEgq4P9KbHTJFOoVhmfMbA7EuQ9YBg-OM0diS-2QvZKtONVbiMdjr7Qw7mQkqeHTuBnfd6osctDAhGpgG-jaN-b8aIpAcHLe9edGuQc2RI1aC9w9akICDdiP5o6FRIzroTHRICa8DrZEOPZG80GJwRMdMfqkadRbus72XCcqr56RDu_3MzC7UmJNCjcPY9",
+       "title": "Apple MacBook Air M4 13\" 16GB/256GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/apple-macbookair-m4-13-16gb-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn7view2",
+       "snippet": "Total lines: 383",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/isHkeJdIBvS0kS9CCkYk12m8Sn1JsfgpTnXhf86sKpy5J21yFlyI6iHiKPzLV1IWTyQa3n9CEXbRVjQRGFmw6ZdfkbWwTrswKVbP-bOmt4g1OkOk0TTzedh1jzqRcsne5h7QCPB3i4UFGHh7B1oWNw",
+       "title": "Apple Macbook Air M4",
+       "url": "https://www.classic-phones.com/collections/nascode-laptops/products/apple-macbook-air-m4"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7view3",
+       "snippet": "Total lines: 108",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-Q9TyOoeaHg7uEqXdqygzvNm10GjwFeBFimLu3jBcFhh8Lgg2mXlbtKMP78zHhfMNfdeIyLzikEjmAHZzLq4oajP7b7C_jl5uEv5fXZRUe-ImCFJ3alocQ-nMtHi4UmyjI5nPj2og3ctdGiU8F56wH3_T-E22rHA5SMSd8r6xnm4xBssM5YzVkxom0HC29RM",
+       "title": "Apple Macbookair M4 16GB Price in Lebanon - Compare 1 Shop | LebTech",
+       "url": "https://lebtechlb.com/laptop/apple-macbookair-m4-16gb"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"MacBook Air MC7U4\" \"Computers Experts\" price 810 stock ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"MacBook Air MC7U4\" \"Computers Experts\" price 810 stock",
+       "\"MC7U4\" Apple MacBook Air 256 16 Apple part Lebanon 13 15",
+       "\"macbook air\" \"M4\" \"256GB\" Lebanon site:pcandparts.com OR site:macrotronics.net OR site:jakcomputer.com OR site:isolvedit.me OR site:961souq.com OR site:beirutic.com OR site:ayoubcomputers.com",
+       "\"MacBook Air\" \"M4\" \"256GB\" Lebanon \"In stock\" 899 OR 900 OR 920 OR 950 OR 960 local M4 Apple new laptop"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news12",
+       "snippet": "This is almost the lowest price we've ever seen; Amazon briefly discounted it to $89 in late 2024, but that was long before Apple upped",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Raq3iIVyTQqw-0O1kh9l08VQv-gmddehxCYDOymcRDQ-MMXLQanN75HJHMzTEfH62GykMpFt6NwKpKGcHWrCO2CItdY25xVx0iQbQqK1xX3xOfsX7cr0PKBr1488U8WA",
+       "title": "The best Black Friday Apple deals -huge savings on AirPods, iPads and more",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-apple-deals-nov-29-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news13",
+       "snippet": "The MacBook Air 13-inch (M5) is the newest version of Apple's powerful and popular laptop. ... Our MacBook Air review praised the display, performance, design",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XVyuuS_KkpZ8o4AO0-QShiH0fK7B9Eh0s5j-aREoLdxnSCTnPeIWGqizfzC1PXPycuRgww_kolWnuslYjRAQv_T9QasgFxhjWHC3zT0uhPCQoe3dapKnfE0QnoEtGUAu",
+       "title": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more!",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-laptop-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search0",
+       "snippet": "As of 13 Nov 2026, the Apple Macbookair M4 13 256GB costs $59 at ITWorks Lebanon, the only shop in Lebanon we found with it",
+       "title": "Apple Macbookair M4 13 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/02d49d3d-29f1-4fa9-9dbb-fab868aa466a"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn8search1",
+       "snippet": "Live WhatsApp Chat 📞 +961 70 611 637 📍 Bourj Hammoud 🚚 Delivery all over Lebanon ... * Image: Apple 13\" MacBook Air - M4",
+       "title": "Apple Laptops in Lebanon | iSolved IT",
+       "url": "https://isolvedit.me/collections/apple-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "theapplewiki.com",
+       "ref_id": "turn8search2",
+       "snippet": "256 GB (16 GB RAM) | MC7U4 ... MacBook Air (15-inch, M4, 2025) | A3241 | BCGA3241 | J715AP | Mac16,13 | Sky Blue |",
+       "title": "Models - The Apple Wiki",
+       "url": "https://theapplewiki.com/wiki/Models"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search3",
+       "snippet": "Cheapest MacBook MacBook Neo 13\" (A18 Pro)256GB$695 at Mr Cell (mrcell.net)10 shops stock it · 90-day low $651 Why: The cheapest new MacBook of any",
+       "title": "MacBook Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/macbook-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn8search4",
+       "snippet": "# Apple MacBook Air - 13.6\" - M4 chip - 10-core CPU - 8-core GPU - 16GB Ram - 256GB SSD",
+       "title": "Apple MacBook Air - 13\" - M4 chip - 10-core CPU - 8-core GPU | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/apple-macbook-air-13-m4-chip-10-core-cpu-8-core-gpu-16gb-ram-256gb-ssd"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn8search5",
+       "snippet": "13 Apple Macbook Air 13″ M3 256GB 8GB RAM 256GB · 8GB RAM At 1 store · cheapest at Beirutic $950 ... MacBook Air Price",
+       "title": "MacBook Air Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/macbook-air-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn8search6",
+       "snippet": "Verified Marketplace Free Delivery Lebanon Returns & Refunds Covered ... ### Apple 13\" MacBook Air - M4 Chip 10-Core CPU - RAM 16GB - SSD",
+       "title": "Apple 13\" MacBook Air - M4 Chip 10-Core CPU - RAM 16GB - SSD 256GB - 8-Core GPU - Midnight Laptop | MW123 | AYOUB COPMUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/apple-macbook-air-m4-10-core-cpu-16-256-gb-ssd-13-midnight-mw123/"
+      },
+      {
+       "type": "text_result",
+       "domain": "theapplewiki.com",
+       "ref_id": "turn8search7",
+       "snippet": "256 GB (16 GB RAM) | MC7U4 ... MacBook Air (13-inch, M4, 2025) | A3240 | 9082.0.0.300.1 | BCGA3240 | J713AP | Mac16,12 | Sky",
+       "title": "Models - The Apple Wiki",
+       "url": "https://theapplewiki.com/wiki/models"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn8search8",
+       "snippet": "Apple MacBook Air - 15.3\" - M4 chip - 10-core CPU - 10-core GPU - 16GB Ram - 256GB SSD Call For Price",
+       "title": "Buy Apple MacBook | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/apple-macbook"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn8search14",
+       "snippet": "On March 4, 2024, Apple announced the M3 MacBook Air in both 13 in (330 mm) and 15 in (380 mm) sizes. ... In the",
+       "title": "MacBook Air (Apple silicon)",
+       "url": "https://en.wikipedia.org/wiki/MacBook_Air_%28Apple_silicon%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "theapplewiki.com",
+       "ref_id": "turn8search9",
+       "snippet": "MacBook Air (M2, 2022) | A2681 | 6821.0.0.200.16 | BCGA2681 | J413AP | Mac14,2 | Space Gray | 256 GB (8 GB RAM) | MLXY3",
+       "title": "Models - The Apple Wiki",
+       "url": "https://theapplewiki.com/wiki/Models%C2%A0"
+      },
+      {
+       "type": "text_result",
+       "domain": "khalifecomputers.com",
+       "ref_id": "turn8search10",
+       "snippet": "# APPLE MACBOOK AIR 13.6-INCH EARLY 2024 M2, 16GB, 256GB, MC7X4, MC7U4, MC7V4, MC7W4 ... APPLE MACBOOK AIR 13.6-INCH EARLY 2024 M2, 16GB, 256GB, MC7X4,",
+       "title": "APPLE MACBOOK AIR 13.6-INCH EARLY 2024 M2, 16GB, 256GB, MC7X4, MC7U4, MC7V4, MC7W4 - khalife computers",
+       "url": "https://khalifecomputers.com/product/apple-macbook-air-13-6-inch-early-2024-m2-16gb-256gb-mc7x4-mc7u4-mc7v4-mc7w4/"
+      },
+      {
+       "type": "text_result",
+       "domain": "t.me",
+       "ref_id": "turn8search11",
+       "snippet": "Apple MacBook Air 13 ... *MC7U4 B/A & ZA/A* M2 8C-8C / 16GB / 256GB / Space Grey / 13”",
+       "title": "مجموعة زاجل التجارية – Telegram",
+       "url": "https://t.me/s/zajilgroup?q=%23Apple"
+      },
+      {
+       "type": "text_result",
+       "domain": "files.foxtrot.com.ua",
+       "ref_id": "turn8search15",
+       "snippet": "<tr><td>7056127</td><td>Note/11’-13’ APPLE MacBook Air 13' M2 16/256GB Space Grey (MC7U4)</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://files.foxtrot.com.ua/StaticContent/Ext/foxtrot/doc/rules_free_delivery_09.01-29.01.25.pdf#page=82"
+      },
+      {
+       "type": "text_result",
+       "domain": "files.foxtrot.com.ua",
+       "ref_id": "turn8search16",
+       "snippet": "<tr><td>7056127</td><td>Note/11’-13’ APPLE MacBook Air 13' M2 16/256GB Space Grey (MC7U4)</td></tr> <tr><td>7056130</td><td>Note/11’-13’ APPLE MacBook Air 13' M2 16/256GB Midnight (MC7X4)</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://files.foxtrot.com.ua/StaticContent/Ext/foxtrot/doc/rules_free_delivery_09.01-29.01.25.pdf#page=35"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn8search17",
+       "snippet": "| Apple MacBook Air M2 Chip 13\" 16/256 Space Gray MC7U4 2024 | 755049 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://device.report/m/d24b69ea4e2c88197689610637390bf289ecc42653463dfc5628dd32f70a78f4.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "i.citrus.world",
+       "ref_id": "turn8search18",
+       "snippet": "<tr><td>Apple MacBook Air M2 Chip 13\" 16/256 Space Gray MC7U4 2024</td><td>755049</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://i.citrus.world/uploads/shares/2025/August/ipad-air-she-vigidnishe/rules.pdf?_t=1755786576#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "i.citrus.world",
+       "ref_id": "turn8search19",
+       "snippet": "<tr><td>Apple MacBook Air M2 Chip 13&quot; 16/256 Space Gray MC7U4 2024</td><td>755049</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://i.citrus.world/uploads/shares/2024/december/gadzheti-apple-z-vigodoyu-10/gadzheti-apple-z-vigodoyu-10.pdf?_t=1734940730#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.krcs.co.uk",
+       "ref_id": "turn8search20",
+       "snippet": "MacBook Air 13-inch M2 8-core CPU 8-core GPU 16GB/256GB Space Grey ... APPLE MC7U4 MacBook Air 13-inch M2 8-core CPU 8-core GPU 16GB/256GB Silver 30W",
+       "title": "Issued November 1, 2024",
+       "url": "https://cdn.krcs.co.uk/media/wysiwyg/PDFs/KRCS_Schools_Price_List_1st_Nov_2024.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news21",
+       "snippet": "Best Buy's weekend sale has the AirPods 4 with active noise cancellation in stock and on sale for $156.98, which is the best price you",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/W6gsDDzqaRBKN-w0V25-kvFcTNf32Zt4NBsB-WvVBDDmb1f4gdr3Ox7S2byE7eL78KE3IYudM_BVU8uqdbNG4nOe3TO4pdztsJUAm7LlUrCTK9MU8tHw7oR3_KKKlHQa",
+       "title": "Best Buy's Presidents' Day preview sale is live - here are 35 deals I'd buy on TVs, appliances, laptops and more",
+       "url": "https://www.techradar.com/seasonal-sales/best-buys-presidents-day-preview-sale-is-live-here-are-35-deals-id-buy-on-tvs-appliances-laptops-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news22",
+       "snippet": "Case in point: Amazon currently still has both the 13\" and 15\" MacBook Air M4 for $200 off, which is a sweet savings to get",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/E4T6uazcYQUMwBupmt6BmAwVg8w8GUdiPYBC5xX-ghCDQKcpXNmM74HFZvyEP7BHMrjoxrtbaYYFoZ-p7GHrV_NyvzIBe_uAxSddQ-Uztt4qIM2UyP2GObT597_I2OP7",
+       "title": "RAM price crisis LIVE - all the latest updates on price surges, global memory shortage, expert advice and more",
+       "url": "https://www.tomsguide.com/news/live/ram-price-crisis-updates"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news23",
+       "snippet": "One of Amazon's best Cyber Monday deals is a $70 discount on the brand-new Apple Watch Series 11. ... Display - 13-inchProcessor - Apple M4RAM",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jBLOAlu_F8ozklDsd9T2rU7SDihUlld6o6_7ChL08Y2Kg7OMUWM0tqoljHB-Se0--4eFfRConZaVuxneLVmCbl0EWYAFKQEBDlVnZEcCOjjnEgZysqrqCQP4b_9-zzOs",
+       "title": "Amazon's Cyber Monday sale ends tonight - here are 141 vetted deals from Apple, Dyson, Ninja, and more",
+       "url": "https://www.techradar.com/live/news/last-chance-cyber-monday-deals-2025"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news24",
+       "snippet": "Today's best laptop deals in the US Display - 13.4 inchesProcessor - Intel Core 5RAM - 8GBStorage - 256GB The Dell XPS 13 has regularly",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PGl-4MkDn8QOEoZY49vMnBrIYqtfiHNvMBQgFNJl83qKt6g3kltGLplxr9SGKk-mp5nrujidaOMzQ5dx8CoHT87zxaUQz3dfM0jWZxkmjCbTHyWxs7f0xJSS5Uigennd",
+       "title": "Black Friday 2026 laptop deals: big savings on Chromebooks, MacBooks, gaming laptops, and more",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-2026-laptop-deals-nov-27"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Shipping'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Shipping"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.trusttechnologylb.com",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 312",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vWYutWIPaz7bHY6lS6bIiKkyAFV19KaFZ4ncETmWJ4CqSD1xyisnKFb8V16NLmBsw3sDxW2NMKk00_-cleAtYdYEHTHbmvfpMfFus_HYeq897jbPxtqR0t4DX13ix7xW3J8mvABYVAWgZvpUiLYuOA",
+       "title": "Apple MacBook Air M4 16GB/256GB SSD — SILVER · Trust Technology",
+       "url": "https://www.trusttechnologylb.com/products/apple-macbook-air-m4-16gb-256gb-ssd-silver"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.trusttechnologylb.com",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 312",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XBn0cZ0iDHOBQwH6pIFTKBHYexVbB2DzZrDRSHvvZSdsYXzX7WBjvm4YhCHfZfjMLKyB0EpMIs9NkE4jDDrKT2ctWzrasCKT97AvRL9jtfUjwGKrqOqtT7whEusvchqH6Zjdyz9hKQEBc3hCEsZmAw",
+       "title": "Apple MacBook Air M4 16GB/256GB SSD — SILVER · Trust Technology",
+       "url": "https://www.trusttechnologylb.com/products/apple-macbook-air-m4-16gb-256gb-ssd-silver"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.trusttechnologylb.com",
+       "ref_id": "turn9view2",
+       "snippet": "Total lines: 312",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/yrErCqqbHnkTHysJ5WxRp1N5g3kQyjzXlORkLoQzjnCZTeAYe9caFMixyWNuLiEc8NZYfIsXFkSX4AbzWB8TF3pa2Rw7vUlup8qm7mJZwehNe8u0QN5QAwRrQ39GZtWUJape74X-sAWsiNTmkj5cVw",
+       "title": "Apple MacBook Air M4 16GB/256GB SSD — SILVER · Trust Technology",
+       "url": "https://www.trusttechnologylb.com/products/apple-macbook-air-m4-16gb-256gb-ssd-silver"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://computers-experts.com/products/macbook-air-mc7u4",
+     "action": {
+      "type": "open_page",
+      "url": "https://computers-experts.com/products/macbook-air-mc7u4"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn10view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view3",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn10view4",
+       "snippet": "Total lines: 536",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3VOVtKFmteWEjVws8_LZk9INb_gnDNN1OlWD2txdpe6z2QBuvyYnlaPfQFkzkUq-t7gkzNHoFN0KO33LSr8riu63JJIM1L_NY8XguEibAWSZyfI371H6nh3xR1UpbA65mVhUHHCAQfN53Qe6ma7oaKLMjeExDsxBts305_mWICk",
+       "title": "Laptops | New | Classic Phone Lebanon",
+       "url": "https://www.classic-phones.com/collections/nascode-laptops-new"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"MC7U4LL/A\" \"M2\" Apple MacBook 16GB 256 Best Buy B&H ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"MC7U4LL/A\" \"M2\" Apple MacBook 16GB 256 Best Buy B&H",
+       "Lebanon in stock \"MacBook Air\" \"M4\" \"256GB\" 875 OR 895 OR 899 OR 900 OR 925 OR 950 OR 975 electronics Beirut MacBook",
+       "\"apple macbook air m4\" \"256gb\" 13 Lebanon price 850 brand new Lebanese stores macbook m4 16/256"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn11news12",
+       "snippet": "From the $699 MacBook Neo to the $2,899 MacBook Pro PROLED - there's a Mac for every budget. ... The new laptop features a 13.6-inch",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nb49NIAwagznSsQeEETi-Y-7OPIGWfK5--l2mqHiW4c8IpP96zkeu5LaieFKW3V4YwobtYhVrBo9zLp1HhBmrLAOgXxaEC_zrgILY_JatfAdh2mcgvsAf30Zl6nlgzil",
+       "title": "Best MacBook deals in December 2026",
+       "url": "https://www.tomsguide.com/news/cheap-macbook-deals-and-sales"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn11search0",
+       "snippet": "Apple MacBook Air M4 13inch 16/256",
+       "title": "Apple MacBook Air M4 13inch 16/256 | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/apple-macbook-air-m4-13inch-16256-814684"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search1",
+       "snippet": "Image: MacBook Air MC6U4 - M4, 16GB RAM, 256GB SSD ... Apple Macbook Air M4↑ 24GB RAM↑ 512GB | Classic Phones | $875 | View",
+       "title": "Apple Macbookair M4 16GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/f3a7cc48-fc42-49b0-bd04-3b9fa54619b9"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn11search2",
+       "snippet": "# Apple Macbook Air M4 13.6\" 16GB 256GB - **Brand:** Apple - **SKU:** Air-M4-16-256-md - **GTIN:** n/a - **Category:** Computers & Office Tech > Laptops",
+       "title": "Apple Macbook Air M4 13.6\" 16GB 256GB – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/apple-macbook-air-m4-136-16gb-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search3",
+       "snippet": "Compare Out of stock iStyle Lebanon Apple+11% VAT Apple MacBook Air M3 15\"Apple M3 8GB RAM 512GB SSD$1,099 Compare Out of stock iStyle Lebanon Apple+11%",
+       "title": "iStyle Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/11"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn11search4",
+       "snippet": "13 Apple Macbook Air 13″ M3 256GB 8GB RAM 256GB · 8GB RAM At 1 store · cheapest at Beirutic $950 ... 21 Apple MacBook",
+       "title": "MacBook Air Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/macbook-air-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn11search5",
+       "snippet": "### Apple Macbook Air M4 13.6\" 16GB 256GB ... ### Apple Macbook Air M4 13.6\" 16GB 512GB ... Klshi Shop delivers laptops across Lebanon, to",
+       "title": "Laptop – Shop online in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/c/laptop"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.trusttechnologylb.com",
+       "ref_id": "turn11search6",
+       "snippet": "Image: Apple MacBook Air M4 16GB/256GB SSD — SILVER ... Apple MacBook Air M4 16GB/256GB SSD — SILVER pairs the Apple M4 10-Core Chip with",
+       "title": "Apple MacBook Air M4 16GB/256GB SSD — SILVER · Trust Technology",
+       "url": "https://www.trusttechnologylb.com/products/apple-macbook-air-m4-16gb-256gb-ssd-silver"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bestbuy.com",
+       "ref_id": "turn11search7",
+       "snippet": "# Apple - MacBook Air 13-inch Laptop - Apple M2 chip Built for Apple Intelligence - 16GB Memory - 256GB SSD - Space Gray Model:",
+       "title": "Apple MacBook Air 13 inch Laptop Apple M2 chip Built for Apple Intelligence 16GB Memory 256GB SSD Space Gray MC7U4LL/A - Best Buy",
+       "url": "https://www.bestbuy.com/product/apple-macbook-air-13-inch-apple-m2-chip-built-for-apple-intelligence-16gb-memory-256gb-ssd-space-gray/6602760"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn11search8",
+       "snippet": "Image: Macbook air m4 13 inch 16gb ram 256gb storage 4 ... USD 900 ... Brand Apple MacBook",
+       "title": "Macbook air m4 13 inch 16gb ram 256gb storage - Laptops, Tablets, Computers - 116952726",
+       "url": "https://www.olx.com.lb/ad/macbook-air-m4-13-inch-16gb-ram-256gb-storage-ID116952726.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search9",
+       "snippet": "Compare Ayoub Computers cheapest of 29 shops+28 Apple+11% VAT Apple MacBook Neo 13\"A18 Pro - 8GB RAM, 256GB SSD 8GB RAM 256GB SSD 13\"$699 compare",
+       "title": "Apple Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops?brand=Apple"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zoodmall.com.lb",
+       "ref_id": "turn11search10",
+       "snippet": "# Apple MacBook Air M4 13-inches 16GB 256GB",
+       "title": "Apple MacBook Air M4 13-inches 16GB 256GB - buy Apple MacBook Air M4 13-inches 16GB 256GB: prices, reviews | ZOOD",
+       "url": "https://www.zoodmall.com.lb/product/35469771/apple-macbook-air-m4-13inches-16gb-256gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search11",
+       "snippet": "Cheapest MacBook MacBook Neo 13\" (A18 Pro)256GB$695 at Mr Cell (mrcell.net)10 shops stock it · 90-day low $651 Why: The cheapest new MacBook of any",
+       "title": "MacBook Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/macbook-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "procedure.prozorro.sale",
+       "ref_id": "turn11search13",
+       "snippet": "Відповідно до зазначених повідомлень Львівської митниці, згідно статті 402¹ глави 57 розділу XIV Митного кодексу України, Компанію поінформовано про те, що на складі Львівської митниці",
+       "title": "19.05.2026р. № 410ДМС",
+       "url": "https://procedure.prozorro.sale/api/documents/public/87ea95f86b4e44578bbeffdb75abb0fa#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "techhub.osu.edu",
+       "ref_id": "turn11search14",
+       "snippet": "MC7U4LL/A M2 MacBook Air Space Gray 8c/8c/16GB/256GB SSD $899 ... 4-year AppleCare+ for 13” M2 MacBook Air (No fees) - SEY42LL/A - $229",
+       "title": "The Ohio State University",
+       "url": "https://techhub.osu.edu/sites/default/files/techhubdepartmentalpriceguide.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn11news20",
+       "snippet": "CPU: Apple M4 | GPU: Apple M4 | RAM: 16/24/32 GB | Storage: 256GB/512GB/1TB/2TB SSD | Display: 13-inch, 2560 x 1664 Liquid Retina | Size:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dMLkSlQ7WlKbcV-1npkpsdTTT_Mi-XSh-XkxYlw0Sb31b-sP0xoY0wSkGDE5Xl76kpjVK_PYeNGB_tqwitht2EngK228nd1vvoXGVUm7IIWkjIV6_TUVQDRp3Tgym74T",
+       "title": "Best MacBook: Which Apple laptop should you buy?",
+       "url": "https://www.laptopmag.com/laptops/macbooks/best-macbooks"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn11news21",
+       "snippet": "The Apple MacBook Air M4 is the ideal laptop for so many people. It has a beautiful 13.6-inch Liquid Retina display, up to 18 hours",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/m41L5LyTxqi7JG2_XGaJiDASJFT9MYULhR5MztvVuvyE3t7FpHknfnDMXQ9hp5SmNnx1sUqFlX7jV-eRj9NLrDPZzVnAvVTnOKc8SepWOUJ4ZQb_ank_D2J-YnK-7kFN",
+       "title": "The incredible MacBook Air M4 is our laptop of the year - and you can get it for as low as $299 at Best Buy",
+       "url": "https://www.techradar.com/tech/the-incredible-macbook-air-m4-is-our-laptop-of-the-year-and-you-can-get-it-for-as-low-as-usd299-at-best-buy-with-these-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn11news22",
+       "snippet": "CPU: Apple M4 | GPU: Apple M4 | RAM: 16GB | Storage: 256GB SSD | Display: 13.6 inches, 2560 x 1664-pixel | Size: 11.97 x",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/L-01yABOQj7Mcjv-0WgWtI7xOdDx_ARlQNwh4Ec4xiS6eZfeOihuJwXxIS1rJGbrf8ZQBIho2sNEKYh6luwM1YaB8Eg5g4Fn2X2INmPaDa85XAWZucq3L4hR_bTfUKrN",
+       "title": "I found the 6 best business laptops based on our expert testing and reviews",
+       "url": "https://www.laptopmag.com/laptops/best-business-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn11news23",
+       "snippet": "Display - 13-inchProcessor - Apple M4RAM - 16GBStorage - 256GB ... The 13-inch Apple MacBook Air (M4) earned a well-deserved 4.5 out of 5 stars",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ExAjFpKGbdgjnVd7W2muWateeEFhLm6DlAOItOdI8IZ1zGsEGSVfi4klL0wqHaEBusRVtCbyLQPq68ewFKhEi2Rdvaj3NT5K9gQHspS7KREyNxIDja4_mJ9v4J4VxEPt",
+       "title": "Save big on the latest MacBook Air when you buy at Amazon - 26% off for Cyber Monday",
+       "url": "https://www.techradar.com/computing/macbooks/save-big-on-the-latest-macbook-air-when-you-buy-at-amazon-26-percent-off-for-cyber-monday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn11news24",
+       "snippet": "Best MacBook overallApple does make even more premium MacBooks in its Pro line, but the 15-inch Air with M4 processor will be a great fit",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6ZbylbisacLXWRAM_rtVpC9WDNxaGFYw21vg2jbqPWw1K_exebMncDxLXi5JZ6bNffOLukC8uXT_DbOHaIXoI0utz5yY5hXzRl-5bfbqEvragrDkbMq1E2BMpQnkW99D",
+       "title": "Best MacBook 2026: Apple's best laptops, expert reviewed and ranked",
+       "url": "https://www.t3.com/features/best-macbook"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11view0",
+       "snippet": "Total lines: 145",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AZ0CpZKcUsMN1T9k4RXngKB1snRtCKyicChtzRweKp38Sx9622NQPo_Wltxw5ikdXt7x3SW3wcycuZGScGiqvsumlvpaxMYedayzcXrjdyAI4m5f2uFI_MRvEySF_hBspz7OEsE_TndISGqITWZW3-nFVrSFD-dPAnTjIJwQCO8qx1i2Y5QIbTaD52OIJWq7",
+       "title": "Apple MacBook Air M4 13 16GB/256GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/02d49d3d-29f1-4fa9-9dbb-fab868aa466a"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Free delivery'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Free delivery"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn12view0",
+       "snippet": "Total lines: 166",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3uv7vV71I1nhjc0TaIN-TFK38sLTvdtagjg3xOAwaYpr0UBfbRBU15C7rRJk6by-o8ti2KN8PVn0TQlFs7iaTuLJ2YtSFAZZK40pQ8zlhMOuoMOhMV1Aqv7Hp8D9TLf0yt5QDUO5R3nTKIDvLRFo0zUkN8YTqOj7RqVNyaZ-6egYNK0bY-qydpNArgjjkFkK",
+       "title": "Apple MacBook Air M4 13\" 16GB/256GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/apple-macbookair-m4-13-16gb-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn12view1",
+       "snippet": "Total lines: 379",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tSXL6z6kif-3NbWPdKIZEWmWo2nK7x4NdLNnsRyGHOCn4ZOXmbfZVzJYKUo23gyxxn72O9sTaTe5Q_3VC8rwXnCxrVqTdOoI7p41OizHmTceb-NkqHgQKeOf5M7RJE4U7TbRiW962zmjQChvrWCkig",
+       "title": "Apple Macbook Air M4",
+       "url": "https://www.classic-phones.com/products/apple-macbook-air-m4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.trusttechnologylb.com",
+       "ref_id": "turn12view2",
+       "snippet": "Total lines: 312",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Jdc7LBq335yPJ3lDOwvtM-SkAiKPLxo8QBUlk_QM0OqFdWRTvFZP-g1aBoo7Po4oXFFaBFmHbqrJ83GcE3R1Zo9Q7tvyZixAemZLWUGIH90pydpoZzH4EtVX88EFwcNpjSf75H405FGxCpoclLJtPw",
+       "title": "Apple MacBook Air M4 16GB/256GB SSD — SILVER · Trust Technology",
+       "url": "https://www.trusttechnologylb.com/products/apple-macbook-air-m4-16gb-256gb-ssd-silver"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn12view3",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn12view4",
+       "snippet": "Total lines: 6355",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/niilTcqb_ONBoX3yCbdtb27sE3hlvlGjW5ZSTQSqFG9q3bUghk-QiOU8-aT6MB2pb3Z4xMJaC4USoeSkzM97EsIcTgq3e26VDY-6msXMNxV59z3KPJ88421CDr5gkPIb-98aWUeAKUE0qodN8KKX6okP6iSkt2emxp5mGJGX7cW46CN0-vJNBX9lLTjsZ7EX",
+       "title": "Apple 13\" MacBook Air - M4 Chip 10-Core CPU - RAM 16GB - SSD 256GB - 8-Core GPU - Midnight Laptop | MW123 | AYOUB COPMUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/apple-macbook-air-m4-10-core-cpu-16-256-gb-ssd-13-midnight-mw123/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://shop.itworkslb.net/products/apple-macbook-air-m4-13inch-16256-814684",
+     "action": {
+      "type": "open_page",
+      "url": "https://shop.itworkslb.net/products/apple-macbook-air-m4-13inch-16256-814684"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn13view0",
+       "snippet": "Total lines: 125",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1Bdj2Tevh2b8KW2O8qQwURbXV-jj1_fW5aDPjXsVPQTdpf97CmRdClB-J-sTWlYl40OgovDiZFJCoSLB657NKhQJyPRL2AE93KCRU5--GDOR_vCMXfdJzqbL1t3EW4IsxjPZDX-PXR2NUEVbUz2EKK6iUZbIAzDA04iLU_Bx9eruHEEbDI3xiUqUtWVCVoptamz-kSDjsdfB7b-ZRstGVKi665KtX214BH8Kgj22wMA",
+       "title": "Apple MacBook Air M4 13inch 16/256 | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/apple-macbook-air-m4-13inch-16256-814684"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn13view1",
+       "snippet": "Total lines: 379",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/N4IEA1-W7e8w3cdB2UYi7AyWjvTxqcxedmugNNcopCj55oR54LGiVA0MM8ZS20Vujfa8CURBb4hlUF_cgEnE5B8H3NWTGrrxaDiyrX238CMuIjACyGmVW0MqgfK0pJqTdPE-5wV_6prri3MAOGITPw",
+       "title": "Apple Macbook Air M4",
+       "url": "https://www.classic-phones.com/products/apple-macbook-air-m4"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn13view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn13view3",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn13view4",
+       "snippet": "Total lines: 379",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PME0Aq3dghJjG48rUw56_DFKp3mQjoo0eTdXSzVoS78B52RrVf999XuIHyXHspTUbgWk1-AK75QyXUfSb8QEaxUQhRWPgA2G5hiPpp9TfycOzZdp_W5epSXDtFFXQtkt41_v2nXVX3dmJo-ZHAK2rQ",
+       "title": "Apple Macbook Air M4",
+       "url": "https://www.classic-phones.com/products/apple-macbook-air-m4"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.trusttechnologylb.com",
+       "ref_id": "turn14view0",
+       "snippet": "Total lines: 312",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/s2maLJuHKxImEa8h1kxHVPjg-Ml9pSr7pKGtNQQydZAmfJO0CuwUTnca_DQHgjy56xZ1-7zXOejrB9eLcpwWO_r9FotUF5pxzmlMUqA8lG0qFsJ7rV4dikHZSbiKf31OYzrg1XPZ692lwdcQkl9erg",
+       "title": "Apple MacBook Air M4 16GB/256GB SSD — SILVER · Trust Technology",
+       "url": "https://www.trusttechnologylb.com/products/apple-macbook-air-m4-16gb-256gb-ssd-silver"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn14view1",
+       "snippet": "Total lines: 379",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7SElASr--X7xMeOiA53luxgWbiLZWd629dROa-NBZdQn2x2vt18rspqlF3H4OwCuDB2UwTxPJaVm_44OlJe9U8uLQ-NxVa0WeylM_0Cuqcit9fn8wsIOWtnx7Nw6piDOnAv95dnLFbUJgWc01S-cGQ",
+       "title": "Apple Macbook Air M4",
+       "url": "https://www.classic-phones.com/products/apple-macbook-air-m4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn14view2",
+       "snippet": "Total lines: 379",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YykoIhrvDGZTxW-hvIpgE6S-R4Vj4tJr3q7I8kwf8Q3tRJARgLJMwmJv4QzJTvPiaMPdh0chX9b0Ivci68YqL4Rw9ycmKPjsxNJ6ga_Kq2QhmFnjL9UxJtY2X-qYPLSZ1B79pxCq7JIxg69Dz5O2Bw",
+       "title": "Apple Macbook Air M4",
+       "url": "https://www.classic-phones.com/products/apple-macbook-air-m4"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll compare Lebanese retailers for the exact configuration and check which in-stock offers fit your $1,100 budget."
+    },
+    {
+     "type": "progress_message",
+     "text": "Classic Phones lists the exact model at $875. I’ll check a lower price I found on a comparison site against the retailer’s own listing before ranking it."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T12:06:14.481Z",
+     "received": null,
+     "status": "interrupted",
+     "model": null,
+     "effort": null,
+     "detail": null,
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T14:15:24.880Z",
+     "received": "2026-12-05T14:17:01.877Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [
+  "turn 1: the run was interrupted while a message was out; it was sent again"
+ ],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T12:06:14.473Z",
+ "finished": "2026-12-05T14:17:01.913Z"
+}

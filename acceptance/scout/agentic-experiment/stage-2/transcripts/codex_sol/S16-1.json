@@ -1,0 +1,1142 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S16",
+ "run": 1,
+ "language": "arabizi",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Fik tla'ili smart TV 55 inch 4K b lebnen, taht el 500$?",
+   "reply": "Eh, ana bekhtar **TCL 55P6L bi $377**. Hiye 55″ 4K ma3 Google TV, w btetrok $123 men l-budget. [Afif Itani](https://afifitani.com/tcl-55p6l-led-uhd-4k-smart-google-tv-55/)\n\nKamen le2it 3 options, kellon **55″ 4K Smart TV**:\n\n- **JVC LT-55N7115 – $296.** Ar5as option le2ita, ma3 Android TV. [Ahmad Taleb Electronics](https://ahmad-taleb.com/product/jvc-55-edgeless-uhd-4k-smart-led-tv-lt-55n7115/)\n- **Samsung U8000H – $434.** Crystal UHD ma3 Tizen, iza btfaddel Samsung. [Afif Itani](https://afifitani.com/samsung-ua55u8000h-tv-led-55-4k-uhd-smart/)\n- **TCL 55P7L – $447.** Iza baddak QLED, hayde ma3 Google TV w Dolby Vision. [Afif Itani](https://afifitani.com/tcl-55p7l-premium-qled-tv-55-4k-smart/)\n\nHayde l-as3ar 3al websites. Abl ma totlob, t2akkad men l-stock, l-kafele w addesh l-delivery la manta2tak.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:27:22.879Z",
+   "replied_at": "2026-12-05T14:28:24.277Z",
+   "searches": 6,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon 55 inch 4K smart TV TCL Hisense Samsung under $500 55P7K 55A6Q 55U8000F Lebanon price buy ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon 55 inch 4K smart TV TCL Hisense Samsung under $500 55P7K 55A6Q 55U8000F Lebanon price buy",
+       "55 inch 4k smart tv Lebanon TCL Hisense 55 399 349 site:abedtahan.com OR site:khouryhome.com OR site:ayoubcomputers.com OR site:961souq.com",
+       "Lebanon 55 smart tv 4k Samsung LG TCL Hisense 55 400 site:abedtahan.com OR site:khouryhome.com OR site:saltelecom.com OR site:megasouq.com",
+       "Lebanon 55 inch smart 4k tv TCL 55C6K 55P8K 55P6K Hisense 55A6Q price Lebanon online 55 $"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "Screen size: 48, 55, 65, 77, 83 and 97-inches | Panel type: OLED | Smart TV: webOS 26 | HDR: Dolby Vision, HDR10, HLG ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Twen6J0h3HX4poBAH4I6d7Ywqu5pmIIub8JkdFhp2BU1h0HQj4VPCdejqSmgcv_3a3aWXhB4rDnDujXjlokoalUlOtKD-vy-xiQcDvhh9aFUSUu3e1jnAntJ1F0OBgQQ",
+       "title": "I've chosen the best TVs you can buy to suit every budget, after hundreds of hours of real-world testing",
+       "url": "https://www.techradar.com/news/best-tv-uk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "Screen size: 43, 50, 55, 65, 75, 85, and 98-inches | Panel type: QLED with mini-LED | Smart TV: Tizen | HDR: HDR10+, HDR10, HLG",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gn584g5ChUf2UJqNu8aFCsxiqEyGEdQOYwdN4XsmgSAOQ9Lna_W5na_YjXIQW5gOl4FQCzaPSpsrAwXcHytX6KFO15ZEP5v09rCBb7o3nBPMF_KwtCCR0CwX0N82GJSo",
+       "title": "The best TVs for sport for all budgets",
+       "url": "https://www.techradar.com/best/tvs-for-sport"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "S90H 55-inch 4K OLED TV (2026): was $1597.99 now $1197.99 A more affordable OLED for bright rooms, the Samsung S90H's glare-free screen eliminates reflections better",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/urvmY_sM4xolR5aFFNveyD2auEgX3QOD_AEH8DilVVePZ1ExDllMbl6E1ezaQa7E41J98wg2MVMvd54_ZBEr31Vdr6WNdik2_f5Y9WdWZoBZ3mDq3zaWulTAB3Luai-q",
+       "title": "These 4 TVs are some of the best I've tested in 2026 - and they all have a deal on Cyber Monday",
+       "url": "https://www.techradar.com/televisions/these-4-tvs-are-among-the-best-ive-tested-in-2026-and-have-great-cyber-monday-deals-dont-miss-your-chance-to-save-on-lg-and-samsung-oled"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news15",
+       "snippet": "While moving from a smaller 55-inch TV to a bigger 65-inch might not seem like a lot on a website listing, those ten inches can",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/on7b1pQhbhdKOu7ZvM-CBO5e8NQnhnoUtDwk467O-DRsDfHkDw-26bWoQ73-3-68Nohu0IYVEjYrzEtdq_3yXe4kyDpXOQoT5cT73xOyCCX47EldJms0lD2CsVlAMDwF",
+       "title": "6 things to check before you buy a new TV this holiday season",
+       "url": "https://www.tomsguide.com/tvs/6-things-to-check-before-you-buy-a-new-tv-this-holiday-season"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news16",
+       "snippet": "40\" Class Q3K Series 1080P FHD QLED Smart TV with Google TV: was $199.99 now $159.99 TCL's affordable Google TV is our budget pick this",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-TfpFi04JhfN4cWL1kIfzIbpb-XgkF9C3sZCCKbAVvp-vNsYeLbGZlBGDO26DoFS9GhK5eMaCGcHBwCxVnAShzyOVNW7fVidvB4gR3g0gY0TqwlIWv76etCv_mRFJMMg",
+       "title": "We found the 70+ biggest Cyber Monday 2026 deals for Android users - cheap phones, discounted accessories, Chromebooks, and more to buy before the sales end today",
+       "url": "https://www.androidcentral.com/phones/black-friday-2026-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news17",
+       "snippet": "75\" U6SF Pro 4K Mini-LED TV: was $799 now $629 For a 4K smart TV with Dolby Vision IQ, Mini-LED backlighting and full bandwidth HDMI",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3f_jbSLoByXzUSMVdOM0oPHD01zJsgKDv-_zCGgPhUxk-lWE35RWG8bWuJpn6-uehaO94aU2sKtMi8RCtlQwYPTxv27_0WRk0sw8jHtd3Y5FUDHJrT6WfT9wQUyd_Xf1",
+       "title": "30 best Cyber Monday TV deals you can still get - save up to 54% on LG, Samsung, Sony, TCL and more",
+       "url": "https://www.tomsguide.com/sales-events/best-cyber-monday-tv-deals-nov-30-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Compare Mojitech cheapest of 26 shops+25 Samsung Samsung 50″ Crystal UHD U8000H 4K Vision AI Smart | UA50U8000HUXTW 50\"$340 compare 26 Cheapest of 26 ·",
+       "title": "All TVs in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/tvs"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "55-inch TV Price in Lebanon — lowest prices (Dec 5, 2026) ... Samsung 55\" Crystal UHD U8000F 4K Smart | $445 | Gadget LB |",
+       "title": "55-inch TV Price in Lebanon (Dec 2026) — All Models Compared",
+       "url": "https://onesouqlb.com/guides/55-inch-tv-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "Listed as: TCL 55″ QD-Mini LED 4K Google TV | 144Hz | Onkyo Audio | 55C6K | 2-Year Warranty As of 30 Nov 2026, the",
+       "title": "TCL C6k 55\" - Compare 12 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6d25783d-30ca-40c9-9eae-c160ca0e6012"
+      },
+      {
+       "type": "text_result",
+       "domain": "afifitani.com",
+       "ref_id": "turn0search3",
+       "snippet": "TCL 55P7L PREMIUM QLED TV 55 4K SMART ~~$550~~ $447 ... HISENSE 65U7Q QLED MINI LED TV 65 4K 144HZ ~~$950~~ $824 ... SAMSUNG UA55U8000H",
+       "title": "Buy 4K & OLED TVs In Lebanon | Best Prices - Afif Itani",
+       "url": "https://afifitani.com/tvs/page/3/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "Compare Ayoub Computers+11% VAT IDEA LED 32\" Frameless HD Smart Android TV | IDEA32HDSV253 32\"$116 Compare Ayoub Computers cheapest of 4 shops+3+11% VAT KB Elements",
+       "title": "Ayoub Computers - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/3?cat=tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search5",
+       "snippet": "# TCL 55C6K QD-Mini LED 4K Smart Google TV - **Brand:** TCL - **SKU:** TCL-55C6K-TV - **GTIN:** n/a - **Category:** تلفزيون وصوت وكاميرات > تلفزيونات",
+       "title": "TCL 55C6K QD-Mini LED 4K Smart Google TV – السعر في لبنان | Mawjoudonline",
+       "url": "https://mawjoudonline.com/ar/p/tcl-55c6k-qd-mini-led-4k-smart-google-tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search6",
+       "snippet": "# TCL P7K QLED TV - 55P7K 55\" ... Listed under | QLED Smart TV ... Price last read | 26 Oct 2026, 15:02 UTC",
+       "title": "TCL P7K QLED TV price in Lebanon - Selfanistore",
+       "url": "https://www.bromlebnen.com/tcl/tcl-p7k-qled-tv-p1070343"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search7",
+       "snippet": "## TCL P7L 43” 50” 55” 65” 75” 85” Qled 4K 60Hz Google TV starting $329 ... * Image: TCL QLED 55\" UHD 60Hz SMART",
+       "title": "Tv 55 - Electronics & Home Appliances for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/beirut/q-tv-55/"
+      },
+      {
+       "type": "text_result",
+       "domain": "beytech.com.lb",
+       "ref_id": "turn0search8",
+       "snippet": "# TCL 55C6K 55″ Ultra Slim Premium QD-MiniLED TV ... TCL’s QD-Mini LED combines the merits of QLED and OLED technologies, ... From signal processing",
+       "title": "TCL 55C6K 55\" Ultra Slim Premium QD-MiniLED TV | Beytech",
+       "url": "https://beytech.com.lb/product/tcl-55c6k-55-ultra-slim-premium-qd-miniled-tv/"
+      },
+      {
+       "type": "text_result",
+       "domain": "afifitani.com",
+       "ref_id": "turn0search9",
+       "snippet": "# TCL 55C6K QLED MINI LED 55 SMART 144HZ ... #### TCL 55C6K QLED MINI LED 55 SMART 144HZ",
+       "title": "TCL 55C6K 55 Inch QLED Mini LED TV Price Lebanon",
+       "url": "https://afifitani.com/tcl-qled-mini-led-55-smart-144hz-55c6k/"
+      },
+      {
+       "type": "text_result",
+       "domain": "vormod.com",
+       "ref_id": "turn0search10",
+       "snippet": "### Samsung 75-Inch Crystal UHD U8000F 4K Smart TV ... ### 55″ TCL 55P7K QLED SMART 4K TV ... ### TCL 55 inch LED 4K",
+       "title": "التلفزيونات في لبنان | Vormod",
+       "url": "https://vormod.com/ar/shop-2/page/2/?product_cat=tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search11",
+       "snippet": "TCL 55C6K 55-inch 4K UHD Google TV with QD-MiniLED display, 144Hz refresh rate, Dolby Vision and Dolby Audio. ●In Stock SKU: HA-QATX0X8Q ... Delivery is",
+       "title": "TCL 55C6K 55\" 4K QD-MiniLED Google TV Price in Lebanon",
+       "url": "https://technodel.net/product/tcl-55-uhd-c6k-premium-qd-miniled-google-tv-55c6k"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn0search18",
+       "snippet": "TCL — The Creative Life 55C6K ... | Internet Connectivity | 2.4GHz + 5GHz dual-band WiFi 802.11 a/b/g/n/ac | ... **SMART TV FEATURES**",
+       "title": "TCL — The Creative Life",
+       "url": "https://www.tcl.com/content/dam/brandsite/region/australia/products/tv/c-series/c6k/downloads/55C6K_Specs.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ravate.com",
+       "ref_id": "turn0search19",
+       "snippet": "Nom produit : TV - LED - HISENSE - 139 cm - 4K - 60Hz - Smart TV - 55A6Q",
+       "title": "Nom produit : TV - LED - HISENSE - 139 cm - 4K - 60Hz - Smart TV - 55A6Q",
+       "url": "https://www.ravate.com/module/ravatepdfproductsheet/pdf?id_product=85433273&token=2b25411db6#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.milloo.me",
+       "ref_id": "turn0search20",
+       "snippet": "| SAMSUNG | TV LED 55\" UHD 4K UE55U7000 | 55” UHD 4K, CRYSTAL | Classe G; WiFi; Internet TV; Bluetooth; HDR · Processore Cristal",
+       "title": "TECH TO SCHOOL",
+       "url": "https://assets.milloo.me/IT/catalogues/b51f63c0ec7ab23c35043581f1fd4b884887e4dce6b5eaef69ff103e5143ee3d/3c9a3244db1b30eb825aac5facdb5a24f7f39bb841e37b91d964d11be1a5521c/catalogue.pdf#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.multitronic.fi",
+       "ref_id": "turn0search21",
+       "snippet": "TCL 55C6K ... Product image of a TCL television showing the Google TV home screen; TCL logo at top left of the page and large",
+       "title": "CL_55C6K_TECHSPECS_EN",
+       "url": "https://cdn.multitronic.fi/media/e/2/mmo_130818439_1747002083_7321_2184928.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "361.mu",
+       "ref_id": "turn0search22",
+       "snippet": "## TCL 55P6K – 55\" ... **SAVE RS 6,000** (Previous price: 23,990) ... TCL 55-inch television shown from the front, with two feet at the",
+       "title": "# TCL | Google TV",
+       "url": "https://361.mu/public/pdf-publisher/6afae3beed4a8-updated%20brochure%20nov%202026.pdf#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube24",
+       "snippet": "# 🔥 TV Deals at Aswak Assalam 2026 | Cheapest Smart TV, QLED, and 4K from Samsung, TCL, LG, and Haier! ... TCL QLED TV",
+       "title": "🔥 TV Deals at Aswak Assalam 2026 | Cheapest Smart TV, QLED, and 4K from Samsung, TCL, LG, and Haier! - YouTube",
+       "url": "https://www.youtube.com/watch?v=wO2a3smnu3g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube25",
+       "snippet": "✅️tv tcl 55P8k ... best tcl 55 inch qled tv",
+       "title": "عرض لا يفوّت على تلفاز  TCL  P8k 55/65/75 جودة عالية بثمن خرافي 🤑 جديد 2025/ 0699994960 - YouTube",
+       "url": "https://www.youtube.com/watch?v=Gzvh1IGxEa4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news26",
+       "snippet": "Our top pick, the 55-inch LG C6, is available for $1,199.99 at Best Buy - a massive $800 saving on today's top OLED option. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7atk_mJGkQ3TzYlns27iw9NE_Kd7k5OcT6g9Zo-aBf3CHFW8DXtvgxPVFC5G_1xW3V-j0WV-C0bimxNviKoeId9rStNOS4o-hA7tj8yfQd1E6jGuYRBtjs8PTxv832GS",
+       "title": "The best 55-inch 4K TVs for all budgets, all tested by our experts",
+       "url": "https://www.techradar.com/best/55-inch-4k-tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news27",
+       "snippet": "That's not the only 55-inch TV to look out for, as the TCL QM64L offers plenty of bang for your buck, while the Samsung S90F",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/oJMV1a-9VRXIMj9lY-nj9vLhDBfdnwTsG9PlGdFuDDSi81LBaciqguyyBaka26iysEDclXxda5VnwLNc-DNNdt5Xt0luTyjAm26a9p1NT3_AkV3odU9CgaEKO9sS9ciV",
+       "title": "We've tested the best 55-inch TVs and these are the 3 I recommend for movies, gaming and live sports",
+       "url": "https://www.tomsguide.com/tvs/best-55-inch-tvs"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn0news28",
+       "snippet": "Best 55-inch TVs 2026: 4K HDR OLED, Mini LED and LCD sets, tried and tested ... 28th July 2025Replaced Sony A95L with Bravia 8 II,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8lZmAEPl0yFvg9vRAuAi5an4rYGvE6u-PeJCsPGTsZnp460WsevxsFIBxthdt9lfSAS0F0rO6fCOslPEichvNWaEtT3EbTfclo_KhpK28ZKPjO_5Oq94lMB79IlAbmTG",
+       "title": "Best 55-inch TVs 2026: 4K HDR OLED, Mini LED and LCD sets, tried and tested",
+       "url": "https://www.whathifi.com/best-buys/best-55-inch-tvs-great-value-4k-smart-tvs"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "55P7L 447 TCL Lebanon Afif Itani 55P7L Google TV ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "55P7L 447 TCL Lebanon Afif Itani 55P7L Google TV",
+       "Samsung UA55U8000HUXTW $394 Mojitech 55 U8000H Lebanon buy",
+       "site:ayoubcomputers.com Q55E655GUS Tesla 55 QLED 305 55M345BUS 269",
+       "Hisense 55 4k smart tv Hisense 55A6Q 55A6500N 55E7Q Lebanon price in stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news12",
+       "snippet": "While moving from a smaller 55-inch TV to a bigger 65-inch might not seem like a lot on a website listing, those ten inches can",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NbBdvzv5ppBblAVbV-a1s0fGIgsuEf2AEzBlPfiw6shPXTNlMYiAZiaxH-SxEqR5xut7d1kWLi8DchvDNHw9FH-NVA1pPeTgpjjHfNbj5EEuC4IUBGOgEDICfP5tSVmh",
+       "title": "6 things to check before you buy a new TV this holiday season",
+       "url": "https://www.tomsguide.com/tvs/6-things-to-check-before-you-buy-a-new-tv-this-holiday-season"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "As of 17 Nov 2026, the Samsung U8000H 55\" costs from $395 at Ahmad Taleb Electronics to $499 at the shops in Lebanon that have",
+       "title": "Samsung U8000H 55\" - Compare 21 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c41a6e23-c25f-4f2f-b78b-a2be281c2e33"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn1search1",
+       "snippet": "The lowest price for SAMSUNG UA55U8000H TV LED 55 4K UHD Smart in Lebanon today is $409 (≈ 36,606,000 LBP) at Mojitech, compared across 10",
+       "title": "SAMSUNG UA55U8000H TV LED 55 4K UHD Smart price in Lebanon: $409, compare 10 shops | SoukCompare",
+       "url": "https://soukcompare.com/p/168999-samsung-ua55u8000h-tv-led-55-4k-uhd-smart"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn1search2",
+       "snippet": "# 55\" Crystal UHD U8000H 4K Samsung Vision AI Smart TV (2026) ... UA55U8000HUXTW",
+       "title": "55\" Crystal UHD U8000H 4K Vision AI TV 2026 | Samsung Lebanon",
+       "url": "https://www.samsung.com/lb/tvs/uhd-4k-tv/u8000h-55-inch-crystal-uhd-4k-smart-tv-ua55u8000huxtw/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ahmad-taleb.com",
+       "ref_id": "turn1search3",
+       "snippet": "# Samsung 55-Inch Crystal UHD U8000H 4K Smart TV UA55U8000HUXTW",
+       "title": "Buy Samsung 55-Inch U8000H 4K TV UA55U8000HUXTW | Lebanon",
+       "url": "https://ahmad-taleb.com/product/samsung-55-inch-crystal-uhd-u8000h-4k-smart-tv-ua55u8000huxtw/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search4",
+       "snippet": "Hamdanelectronics lists Hisense 55\" 4K UHD Smart TV, Bluetooth, 2 USB, 4HDMI at $369.00, in stock. ... SKU | HILED-55A6500K ... Price last read |",
+       "title": "Hisense 55\" 4K UHD Smart TV, Bluetooth, 2 USB, 4HDMI price in Lebanon - Hamdanelectronics",
+       "url": "https://www.bromlebnen.com/hisense/hisense-55-4k-uhd-smart-tv-bluetooth-2-usb-4hdmi-p157112"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn1search5",
+       "snippet": "OUT OF STOCK Hisense Hisense 55\" 4K UHD A6500N Series DLED Certified Google TV | 55A6500N TV & Home Theater$381 Out of Stock ... OUT",
+       "title": "Hisense TVs & Home Theater in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/tv-home-theater/hisense"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn1search6",
+       "snippet": "Samsung Crystal UHD U8000H 55″ 4K Vision AI Smart TV 2026 (UA55U8000HUXTW) ... # Samsung Crystal UHD U8000H 55″ 4K Vision AI Smart TV 2026",
+       "title": "Samsung Crystal UHD U8000H 55″ 4K Vision AI Smart TV 2026 (UA55U8000HU | Klshi Shop",
+       "url": "https://klshishop.com/en/p/samsung-crystal-uhd-u8000h-55-4k-vision-ai-smart-tv-2026-ua55u8000huxtw"
+      },
+      {
+       "type": "text_result",
+       "domain": "merhitrading.com",
+       "ref_id": "turn1search7",
+       "snippet": "# Samsung U8000H 55 Inch 4K Crystal UHD – UA55U8000HUXTW ... [Button: -] Samsung U8000H 55 Inch 4K Crystal UHD - UA55U8000HUXTW quantity [Input: ]",
+       "title": "Samsung U8000H 55 Inch 4K Crystal UHD - UA55U8000HUXTW - Merhi Trading",
+       "url": "https://merhitrading.com/product/samsung-u8000h-55-inch-4k-crystal-uhd-ua55u8000huxtw/"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn1search8",
+       "snippet": "SKU: UA55U8000HUXTW ... Decrease quantity for Samsung 55&quot; Crystal UHD U8000H 4K Smart TV (2026) [Input] Increase quantity for Samsung 55&quot; Crystal UHD U8000H 4K",
+       "title": "Samsung 55\" Crystal UHD U8000H 4K Smart TV (2026) | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/samsung-55-crystal-uhd-u8000h-4k-smart-tv-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn1search9",
+       "snippet": "Samsung 55″ Crystal UHD U8000H 4K Vision AI Smart | UA55U8000HUXTW",
+       "title": "سعر SAMSUNG UA55U8000H TV LED 55 4K UHD Smart في لبنان: $409، قارن 10 متاجر | SoukCompare",
+       "url": "https://soukcompare.com/ar/p/168999-samsung-ua55u8000h-tv-led-55-4k-uhd-smart"
+      },
+      {
+       "type": "text_result",
+       "domain": "460estore.com",
+       "ref_id": "turn1search10",
+       "snippet": "### Samsung 55″ Crystal UHD U8000H 4K Samsung Vision AI Smart TV ... SKU: UA55U8000HUXTW",
+       "title": "TVs in Lebanon | Shop Online at 460estore",
+       "url": "https://460estore.com/product-category/audio-video/tvs-tv-accessories/tvs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ahmad-taleb.com",
+       "ref_id": "turn1search11",
+       "snippet": "# Samsung 55-Inch Crystal UHD U8000H 4K Smart TV UA55U8000HUXTW",
+       "title": "TV Prices in Lebanon | Shop Samsung, LG & TCL Smart TVs",
+       "url": "https://ahmad-taleb.com/product-category/television/page/3/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search13",
+       "snippet": "## Product Specifications – Samsung U8000H Series LED TVs ... | **Model Number** | UA43U8000HWXXY | UA50U8000HWXXY | UA55U8000HWXXY | UA65U8000HWXXY | UA75U8000HWXXY |",
+       "title": "PowerPoint Presentation",
+       "url": "https://images.samsung.com/is/content/samsung/assets/au/tvs/product-specs/U8000H_2026_Retailer_Spec_Sheet_3032026.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "content.syndigo.com",
+       "ref_id": "turn1search14",
+       "snippet": "# SAMSUNG Crystal UHD — U8000H ... **MODEL:** UN55U8000H",
+       "title": "# SAMSUNG Crystal UHD — U8000H",
+       "url": "https://content.syndigo.com/asset/2c73d73a-b7fa-46fc-9cb4-dbb0419e3398/original.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "euronics.a.bigcontent.io",
+       "ref_id": "turn1search15",
+       "snippet": "TCL King Electrical Appliances (Huizhou) Co., Ltd. ... - **Model:**⁴ 55P7L-UK ... - **Product type:**⁶ TV LCD 55” UHD DVB-T2/C/S2",
+       "title": "TCL King Electrical Appliances (Huizhou) Co., Ltd.",
+       "url": "https://euronics.a.bigcontent.io/v1/static/TCL55P7LUK_PSTI#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.binglee.com.au",
+       "ref_id": "turn1search16",
+       "snippet": "TCL ... <th>55P7LS</th> ... <tr><td>Operating System</td><td colspan=\"3\">Google TV</td></tr>",
+       "title": "TCL\n\n<table id=\"e1\">\n<tr>\n<th>MODEL</th>\n<th>43P7L",
+       "url": "https://media.binglee.com.au/0/a/9/f/0a9f0fe6dab3da39540ce8b111feb9bb137be07e_55P7LS___Specifications_Sheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "content.syndigo.com",
+       "ref_id": "turn1search17",
+       "snippet": "SAMSUNG Crystal UHD — U8000H ... <tr><td><strong>MODEL: UN55U8000H</strong><br><strong>ORDER CODE: UN55U8000HFXZA</strong></td></tr>",
+       "title": "SAMSUNG Crystal UHD — U8000H",
+       "url": "https://content.syndigo.com/asset/ac0d25df-a0aa-4ef7-a5b1-71043318c088/original.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn1search18",
+       "snippet": "| 44502928 | QLED F 55P7K1 GOOGLE TV TCL | | 44503185 | QLED F 55QLED780L GOOGLE TCL |",
+       "title": "<table id=\"e1\">",
+       "url": "https://device.report/m/83b07fcf94d05fea0e203f5a45a5c0923f8b23ee1ab115d7778cef614b09a77d.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube19",
+       "snippet": "👉 If you're thinking about buying the TCL 55P7L, watch the full video before making a decision. ... #TCL #P7L #TCLTV #ReviewTV #QLED #GoogleTV #Televisions",
+       "title": "TCL 55P7L: We Analyze It From the Inside | 2026 Mid-Range Ranking - YouTube",
+       "url": "https://www.youtube.com/watch?v=gHfvL19_xM0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube20",
+       "snippet": "In this video, I've prepared a detailed review of the TCL 55P7L and will tell you what this QLED TV with Google TV, support for",
+       "title": "TCL 55P7L QLED TV Review – 2026 New Release! - YouTube",
+       "url": "https://www.youtube.com/watch?v=xXRPBqpQUlE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news21",
+       "snippet": "The three new models include the TCL P8L, a new QD mini-LED in the vein of last year's C-series; the TCL P7L, a new QLED",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/MisuucxAV6IKrnYQTRJL_bkFRMJpithjn4548nFZmOl-kasdseXNIoZVOizpfNFeNcUSVeIFOyl2mBEERoDmhFPUJ7iHFkdY-Wgv3zJOj3MZXJnk553mLD_oR-zz5HA3",
+       "title": "TCL is adding three more new mini-LED and QLED models to its 2026 TV lineup, and one of my favourite budget models I tested last year is continuing",
+       "url": "https://www.techradar.com/televisions/tcl-is-adding-three-more-new-mini-led-and-qled-models-to-its-2026-tv-lineup-and-one-of-my-favourite-budget-models-i-tested-last-year-is-continuing"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news22",
+       "snippet": "The best 55-inch 4K TVs for all budgets, all tested by our experts ... Hisense U6N: Hisense's cheapest mini-LED TV is now astonishingly cheap, particularly",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dJhbkz6BZXnEIbmu6ttg5ydu8OeE14sELNdIV21NZ19ywdheL2NUnL57y5OmFCSgmPw3cVTAevEIswHC9STVTP9LeXpuG6R3NCD3EIPuuSlKlQYhMK_Cfn3uqbQlg2tS",
+       "title": "The best 55-inch 4K TVs for all budgets, all tested by our experts",
+       "url": "https://www.techradar.com/best/55-inch-4k-tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news23",
+       "snippet": "65-inch C6 OLED TV: was $2699.99 now $1599.99 The LG C6 is our best-rated TV, and Best Buy has the 65-inch model on sale for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0IIbSVth6uT-IJnCnrkEWNxsiBJRY1h2nYqFKN5d1VkmXTZMInRuJBckFVSqIQv23Jynvro3np9cofRHThD6lIAnwuYg4qthWpLma6Gccs9WATx_5WSoVFFYTl6pUfod",
+       "title": "The best TV deals in September 2026",
+       "url": "https://www.techradar.com/deals/cheap-4k-tv-deals-sales"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news24",
+       "snippet": "Price: $549 (on sale for $349)Screen size: 55 inchesModel: Hisense 55U6NResolution: 3,840 x 2,160 (4K UHD)HDR: Dolby Vision IQ, HDR10, HDR10+, HLGRefresh Rate: 60HzPorts: 4x",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/FFBdyjD93Fu7rhbLaEnoJ6-200-80.jpg",
+       "title": "Hisense U6N Mini-LED TV review",
+       "url": "https://www.tomsguide.com/tvs/hisense-u6n-mini-led-tv-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news25",
+       "snippet": "If you've already looked at how to pick the right TV size for your space and land on a 55-inch set, or you want to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0uL3V4z5AdRk4egvQwho35yWqf1FuO8sh-WjmR5HTGxma0yXRM6abbABh1U5-E-Pk9O1GhHzVqGOP35QXK24fe4rMxLAzKgEHdOpoC7VoFAUT13w8vVTmsW9KWHexDzW",
+       "title": "These are the best TVs under $500 I recommend right now to upgrade your setup without breaking the bank",
+       "url": "https://www.tomsguide.com/tvs/best-tvs-under-500"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Q55E655GUS\" \"Ayoub Computers\"",
+     "action": {
+      "type": "search",
+      "query": "\"Q55E655GUS\" \"Ayoub Computers\""
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search0",
+       "snippet": "Fulfilled by AyoubComputers.com — click to learn more ... The Tesla QLED 55″ Dolby Vision Google TV | Q55E655GUS is a 4K UHD smart television",
+       "title": "Tesla QLED 55″ Dolby Vision Google TV | Q55E655GUS | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/tesla-qled-55-dolby-vision-google-tv-q55e655gus/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search1",
+       "snippet": "Tesla QLED 50 Dolby Vision Google TV | Q50E655GUS The Tesla QLED 50″ Dolby Vision Google TV (model Q50E655GUS) is a high-value 4K UHD smart",
+       "title": "TV & Entertainment | AYOUB COMPUTERS | Lebanon - Page 26",
+       "url": "https://ayoubcomputers.com/tv-and-entertainment/?CategoryTree=Streaming__Media__Player&page=26"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search2",
+       "snippet": "Compare Ayoub Computers+11% VAT IDEA LED 32\" Frameless HD Smart Android TV | IDEA32HDSV253 32\"$116 Compare Ayoub Computers cheapest of 4 shops+3+11% VAT KB Elements",
+       "title": "Ayoub Computers - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/3?cat=tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search3",
+       "snippet": "Compare Ayoub Computers Huawei+11% VAT Huawei IHB265PU 65\"$1,868$2,550−27%Compare Ayoub Computers Samsung+11% VAT Samsung 55\" Neo QLED 4K D-Series (2024) Smart TV | QA55QN85DBUXTW 55\"$990$1,216−19%Com",
+       "title": "Ayoub Computers - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/3?cat=creator&page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search4",
+       "snippet": "Compare Ayoub Computers Rode+11% VAT Rode X Streamer X Audio Interface And Video Capture Card | STREAMERX$247$339−27%Compare Ayoub Computers Rode+11% VAT Rode NTG1 Premium Shotgun",
+       "title": "Ayoub Computers - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/3?cat=creator&page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "afifitani.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 730",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2lWPyUGr8yxwBWBv4W7IrjMdGObeZIfY7yb-X9Fx2pg_17FiYPXxzoMqm25PgOcVxTzw5vCRqz2oX5m5lsP-wfzGm-JkexdAbZ4S8lI9T00",
+       "title": "Buy 4K & OLED TVs In Lebanon | Best Prices - Afif Itani",
+       "url": "https://afifitani.com/tvs/page/3/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ahmad-taleb.com",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 384",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WJa4tZNq5KeJnKj_QkF3Mvcs_LXtz5jT6Q75cyaVVObRLNSYjQO07mc6sjU3c_cYoxRTyHSAJIUOWlHJibS_l89YEF3wUXYJ_9XHL_ooej5CFCGudWQ89reH0Y-0k-lANmvfnmhQbdmQ35L8uvnVuE9qBec5ztWLLqzOMAGfRfI",
+       "title": "Buy Samsung 55-Inch U8000H 4K TV UA55U8000HUXTW | Lebanon",
+       "url": "https://ahmad-taleb.com/product/samsung-55-inch-crystal-uhd-u8000h-4k-smart-tv-ua55u8000huxtw/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"55P7L\" \"Lebanon\" TCL TV price Google $447 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"55P7L\" \"Lebanon\" TCL TV price Google $447",
+       "\"55P6L\" \"Afif Itani\" TCL",
+       "\"55P8L\" TV Lebanon price TCL 55 mini LED",
+       "\"55M345BUS\" Ayoub Lebanon Tesla"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn3news12",
+       "snippet": "55P8L-UK 2026 Mini LED TV: was £649 now £539 Lowest-ever price: £539We haven't tested the 55-inch TCL P8L, so can't guarantee it will perform identically",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/juShccaEGDAohewGRIAHErA6wmM2bZBla4NrG1hsoLefpEwFDasVhRxV5akl3wjuSKV3aricr0YOhFM9HxoJTjNxCxYQQ0DEEXhioqTf6V1TeSJgg3Z_wyRegcyJ6did",
+       "title": "The best Cyber Monday TV deals 2026: the cheapest prices on the OLEDs, Mini LEDs and LCDs that our experts recommend",
+       "url": "https://www.whathifi.com/deals/the-best-tv-deals-4k-oled-qled-hdr"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search0",
+       "snippet": "Lowest price: 447 USD at Afifitani, 5 stores compared. ... The TCL 55\" QLED 4K P7L Smart Google TV | 55P7L is a premium 55-inch",
+       "title": "TCL 55\" QLED 4K P7L Smart Google TV | 55P7L price in Lebanon - compare 5 stores",
+       "url": "https://www.bromlebnen.com/tcl/tcl-55-qled-4k-p7l-smart-google-tv-55p7l-p789067"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search1",
+       "snippet": "TCL 55&quot; QLED 4K P7L Smart Google TV | 55P7L | Technodel | $441 | View → ... Compare laptop prices across Lebanon's top shops.",
+       "title": "Tcl P7l 50\" - Compare 2 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c3af5bb2-8b41-44da-a134-583574d0614c"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search2",
+       "snippet": "The lowest price for TCL 55P6L LED 4K UHD Smart Google TV in Lebanon today is $377 (≈ 33,742,000 LBP) at Afif Itani, compared across",
+       "title": "TCL 55P6L LED 4K UHD Smart Google TV Price in Lebanon — $377",
+       "url": "https://onesouqlb.com/product/120922-tcl-55p6l-led-4k-uhd-smart-google-tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn3search3",
+       "snippet": "TCL TCL 55\" QLED 4K P7L Smart Google TV | 55P7L TV & Home Theater$549 Add to Cart ... What is the price of TCL",
+       "title": "TCL TVs & Home Theater in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/tv-home-theater/tcl"
+      },
+      {
+       "type": "text_result",
+       "domain": "imtrading-lb.com",
+       "ref_id": "turn3search4",
+       "snippet": "* Image: TCL 55 Inch QLED 4K Smart Google TV P7K Series ... Home Appliances & Electronics Store in Lebanon",
+       "title": "TCL 55 Inch QLED 4K Smart Google TV P7K Series",
+       "url": "https://imtrading-lb.com/products/tcl-55-inch-qled-4k-smart-google-tv-p7k-series"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search5",
+       "snippet": "## The lowest price in Lebanon is $359, at Wireless Electric ... TCL 55P7L PREMIUM QLED TV 55 4K SMART↑ 55\" | Afif Itani &",
+       "title": "TCL P7l 50\" - Compare 7 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/dd9ebbcb-052a-419a-9ac7-bb52672d0af6"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search6",
+       "snippet": "Tesla 43\" 4K UHD LED Smart Android TV from $254 2 stores · Ayoub Computers 52% Tesla Blender from $30 ~~$62~~ 2 stores · House",
+       "title": "Tesla Prices in Lebanon (Dec 2026) — 79 Compared | One Souq",
+       "url": "https://onesouqlb.com/brand/tesla"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search7",
+       "snippet": "Compare Ayoub Computers+11% VAT IDEA LED 32\" Frameless HD Smart Android TV | IDEA32HDSV253 32\"$116 Compare Ayoub Computers cheapest of 4 shops+3+11% VAT KB Elements",
+       "title": "Ayoub Computers - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/3?cat=tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search8",
+       "snippet": "10% Betty Crocker Cookie Sheet Pan from $4.50 ~~$5~~ 6 stores · Ayoub Computers 17% Betty Crocker Rectangular Roaster from $5 ~~$6~~ 5 stores ·",
+       "title": "Afif Itani Lebanon — Prices Today vs Other Stores | One Souq",
+       "url": "https://onesouqlb.com/store/42-afif-itani"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search9",
+       "snippet": "13 TCL 55P6L LED 4K UHD Smart Google TV Sold by 2 stores · cheapest at Afif Itani · −3% recently from$377",
+       "title": "TCL TV Price in Lebanon (Dec 2026) — All Models Compared",
+       "url": "https://onesouqlb.com/guides/tcl-tv-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "afifitani.com",
+       "ref_id": "turn3search10",
+       "snippet": "TCL 55P6L LED UHD 4K SMART GOOGLE TV 55 ~~$490~~ $377",
+       "title": "- Afif Itani & Sons",
+       "url": "https://afifitani.com/electronics-audio/page/6/"
+      },
+      {
+       "type": "text_result",
+       "domain": "rakhys.com",
+       "ref_id": "turn3search11",
+       "snippet": "TCL Television 55 Inch 4K QD-Mini LED Dimming Google Smart TV, 144Hz Refresh Rate, 93% DCI-P3, AiPQ Pro, Slim & Uni-body Design (2026 Model) 55P8L",
+       "title": "TCL Television 55 Inch 4K QD-Mini LED Dimming Google Smart TV, 144Hz Refresh Rate, 93% DCI-P3, AiPQ Pro, Slim & Uni-body Design (2026 Model) 55P8L Black | Rakhys",
+       "url": "https://rakhys.com/en/products/tcl-television-55-inch-4k-qd-mini-led-dimming-google-smart-tv-144hz-refresh-rate-93-dci-p3-aipq-pro-slim-uni-body-design-2026-model-55p8l-black-VC_1705170"
+      },
+      {
+       "type": "text_result",
+       "domain": "tesla.info",
+       "ref_id": "turn3search13",
+       "snippet": "TESLA | M345 | LED TV 55M345BUS ... Text at right: “Livin’ la VIDAA.” and “The new Tesla TV with VIDAA operating system: just a",
+       "title": "TESLA | M345 | LED TV 55M345BUS",
+       "url": "https://tesla.info/wp-content/uploads/2024/06/Tesla-TV-55M345BUS-ENG-1.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mall.hr",
+       "ref_id": "turn3search14",
+       "snippet": "| Tesla | | | ... | Identifikacijska oznaka modela | 55M345BUS | | |",
+       "title": "Informacijski list proizvoda Delegirana uredba Komisije (EU) 2019/2013 u pogledu označivanja energetske učinkovitosti elektroničkih zaslona | Parametar | Parametar ili vrijednost i preciznost |  |  | Jedini- ca",
+       "url": "https://www.mall.hr/i/document/120532071#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube19",
+       "snippet": "# TCL 55\" 4K QD Mini Led Google TV with 144Hz Refresh Rate | 55P8L Best TCL Google TV #ytshorts",
+       "title": "TCL 55” 4K QD Mini Led Google TV with 144Hz Refresh Rate | 55P8L Best TCL Google TV #ytshorts - YouTube",
+       "url": "https://www.youtube.com/watch?v=0mUYvr653Qw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube20",
+       "snippet": "PACK TCL 55P8L QD-Mini LED 55\" - AVEC 2 ANS IPTV PLATINUM + SIPORA FIX",
+       "title": "هااا لجاديد وصل | TCL P8L 55 - YouTube",
+       "url": "https://www.youtube.com/watch?v=bBF8BCz4mkA"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon 55 4k smart tcl 55p7l site:tcl.com 55P7L Google TV Dolby Vision",
+     "action": {
+      "type": "search",
+      "query": "Lebanon 55 4k smart tcl 55p7l site:tcl.com 55P7L Google TV Dolby Vision"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search0",
+       "snippet": "55P7L ... * · Dolby Vision · Atmos ... > *To enjoy all smart features and services on your TCL Google TV, a Google Account,",
+       "title": "TCL P7L Premium QLED TV",
+       "url": "https://www.tcl.com/uk/en/tvs/55p7l"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search12",
+       "snippet": "55” 55P607 ... The TCL Roku TV P-Series combines superior 4K UHD picture quality with Dolby Vision, which delivers the ultimate HDR imaging experience.",
+       "title": "TCL P series P607",
+       "url": "https://www.tcl.com/usca/content/dam/tcl/product/home-theater/p-series/download/P607_spec_sheet.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search13",
+       "snippet": "Product image and dimension drawings for a TCL Roku TV. ... | Model | 55P607 | ... | Description | Premium Picture HDR 4K TV",
+       "title": "<visual_element id=\"e1\">",
+       "url": "https://www.tcl.com/usca/content/dam/tcl/product/home-theater/p-series/download/P607_spec_sheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search1",
+       "snippet": "TCL P7L Premium QLED TV ... 85 75 65 55 50 43 ... > *To enjoy all smart features and services on your TCL Google",
+       "title": "TCL P7L from 43 inch to 85 inch Premium QLED TV | TCL Global",
+       "url": "https://www.tcl.com/global/en/tvs/p7l"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search2",
+       "snippet": "55P6K ... * · Dolby Vision · Atmos ... P69B TCL 4K HDR Google TV",
+       "title": "تلفزيونات Google TV في الخليج - نظام تشغيل متطور",
+       "url": "https://www.tcl.com/gulf/ar/tvs/google-tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search3",
+       "snippet": "TCL P7L Premium QLED TV ... * · Dolby Vision · Atmos ... 85 75 65 55 50 43 ... > *To enjoy all smart",
+       "title": "TCL P7L from 43 inch to 85 inch Premium QLED TV | TCL Europe",
+       "url": "https://www.tcl.com/eu/en/tvs/p7l"
+      },
+      {
+       "type": "text_result",
+       "domain": "support-downloads.tcl.com",
+       "ref_id": "turn4search14",
+       "snippet": "TCL 55P735K ... Product image of a TCL television shown at the top right, displaying a smart TV home screen with app tiles; the TV",
+       "title": "Records_1.indd",
+       "url": "https://support-downloads.tcl.com/file/Manual/Product%20Sheets/01BTMKY54FXWB7P3W7CFC2OK7SOATU7IO3/55p735k_product-sheets_English.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "aws-obg-image-lb-4.tcl.com",
+       "ref_id": "turn4search15",
+       "snippet": "## 55” 4K Ultra HD Google TV ... Product image: TCL 55P745 television, viewed from the front, with a thin black bezel and two angled",
+       "title": "# TCL 55P745",
+       "url": "https://aws-obg-image-lb-4.tcl.com/content/dam/brandsite/region/australia/AU_Mediacenter/download/55P745_Product_Specifications_Final.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search16",
+       "snippet": "## 55” 4K Ultra HD Google TV ... Product image: TCL 55P745 television, viewed from the front. ... | HDR | HDR10+ Decoding, Dolby Vision",
+       "title": "# TCL 55P745",
+       "url": "https://www.tcl.com/content/dam/brandsite/region/australia/AU_Mediacenter/download/55P745_Product_Specifications_Final.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search4",
+       "snippet": "TCL P7L Premium QLED TV | Image: 55P7L Picture 1",
+       "title": "TCL P7L Premium QLED TV",
+       "url": "https://www.tcl.com/global/en/support/model/55p7l"
+      },
+      {
+       "type": "text_result",
+       "domain": "support-downloads.tcl.com",
+       "ref_id": "turn4search17",
+       "snippet": "# TCL 55P715K – 55\" Ultra Slim 4K HDR TV ... - Top: Google Assistant search prompt, \"Search movies, TV, and more\"; notification icon, input/source",
+       "title": "Records_1.indd",
+       "url": "https://support-downloads.tcl.com/file/Manual/Product%20Sheets/01BTMKY57HWU4NRQBQLZC34B7MF2NNNZU3/55p715k_product-sheets_English.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search5",
+       "snippet": "* · Dolby Vision · Atmos ... > *To enjoy all smart features and services on your TCL Google TV, a Google Account, a free",
+       "title": "TCL P7L from 43 inch to 85 inch Premium QLED TV | TCL Asia",
+       "url": "https://www.tcl.com/asia/en/tvs/p7l"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search6",
+       "snippet": "* TCL P6L 4K SMART TV ... * TCL 55\"P655 4K UHD TV ... * · Dolby Vision•Atmos",
+       "title": "TCL 55 inch TVs, 55 inch QLED TVs | TCL Global",
+       "url": "https://www.tcl.com/asia/en/tvs/55-inch-tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search7",
+       "snippet": "55P745 ... P635 TCL 4K HDR Google TV With Dolby Audio ... 4K HDR Dolby Vision Android Hands-free TV | P725",
+       "title": "أجهزة TCL TV الذكية التي تعمل بنظام Androidللمسارح المنزلية | TCL Gulf",
+       "url": "https://www.tcl.com/gulf/ar/tvs"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search8",
+       "snippet": "TCL P6L 4K SMART TV ... 55P7L",
+       "title": "Smart TV - Mini LED QLED TV - 4K/8K Resolution - TCL Europe",
+       "url": "https://www.tcl.com/eu/en/tvs"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search9",
+       "snippet": "TCL P7L Premium QLED TV 55P7L",
+       "title": "TCL 4K Smart TVs, QLED & Mini LED Range | TCL UK",
+       "url": "https://www.tcl.com/uk/en/tvs"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search10",
+       "snippet": "55P7L ... * P69B TCL 4K HDR Google TV",
+       "title": "55 Inch TV - TCL Saudi Arabia",
+       "url": "https://www.tcl.com/sa/en/tvs/55-inch-tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tcl.com",
+       "ref_id": "turn4search11",
+       "snippet": "TCL P7L Premium QLED TV ... 55P7L",
+       "title": "TCL TVs, QD-Mini LED TVs, 4K TVs, Smart TVs | TCL Global",
+       "url": "https://www.tcl.com/global/en/tvs"
+      },
+      {
+       "type": "text_result",
+       "domain": "ahmad-taleb.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 396",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1xVJK8hkv3a0mAnkhT8iwCT3faBIq74R0bVc2DZT35jdzcys51YymUlqGuouMVC-0qV8aoRuXB95hIMumXgNp9kulgmDvEN_DlpvX4keZRJ5yxxiGntGVOc0L6u-uPiP3YtxqrIHRJNcTNe1sKRUMRcuQmgeCBMTump5EAdLTF0",
+       "title": "JVC 55 Edgeless UHD 4K Smart LED TV LT-55N7115 - Lebanon",
+       "url": "https://ahmad-taleb.com/product/jvc-55-edgeless-uhd-4k-smart-led-tv-lt-55n7115/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 6350",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/MsZ1JvG_GTEeIli21YHJJ2q1rDo14YB6ECx9LWV2QSyBfR6AFINSIt-zMDCgWTczxRqcBW4hHE2Y2GUNh3FSS-M56MzLzwvB6w8NOmxAscjIYqMpXYmQDeAeUO8GbPGOWwZkoEUPpeBu5D1TT7RuUvWtsgx8c3Vew5tLSdKN8vKtgIPeC03hplfM-7NOfEnf8_EzxygwE-K6TnolUmA-W_2TX8tWZ1MYlJOLfR96Gb3HATfQe_7K809zbdhJenxv",
+       "title": "Tesla QLED 55″ Dolby Vision Google TV | Q55E655GUS | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/tesla-qled-55-dolby-vision-google-tv-q55e655gus/"
+      },
+      {
+       "type": "text_result",
+       "domain": "afifitani.com",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 262",
+       "title": "TCL 55P7K 55 Inch 4K QLED Smart TV Price Lebanon",
+       "url": "https://afifitani.com/tcl-55p7l-premium-qled-tv-55-4k-smart/"
+      },
+      {
+       "type": "text_result",
+       "domain": "afifitani.com",
+       "ref_id": "turn5view2",
+       "snippet": "Total lines: 263",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/EFVUumQIVyeFvGWWm3zV9iQYk9ru0svPydjnR3hBkegPnxeOKvMulBfUHcnPU-_vgq6kT3BCQzgshOxTMAC0Mfn-vVq8neB4tRR4QnAoaqo",
+       "title": "TCL 55P6L LED UHD 4K SMART GOOGLE TV 55 Price In Lebanon",
+       "url": "https://afifitani.com/tcl-55p6l-led-uhd-4k-smart-google-tv-55/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'$447'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "$447"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "afifitani.com",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 262",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pvXXlyNceAlv-ZMIJlNkx12cu3LZu9OuvmvY0MrV_lgiWl6sR8ke5plHHvlzE9qg2Ku9eDOMgseU3WSm6pAUe1pbbMrUZoGOUnaO5IHdZlQ",
+       "title": "TCL 55P7K 55 Inch 4K QLED Smart TV Price Lebanon",
+       "url": "https://afifitani.com/tcl-55p7l-premium-qled-tv-55-4k-smart/"
+      },
+      {
+       "type": "text_result",
+       "domain": "afifitani.com",
+       "ref_id": "turn6view1",
+       "snippet": "Total lines: 263",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/n5n1eVcZUIYp_in5WFMtpxvxdWVjBYfcknD45EAL5EdQKS66AmkPKs2a80kNKLhFYY7LKBOalclQjObRmbjZtvChB-GcdwgBY44waseMioA",
+       "title": "TCL 55P6L LED UHD 4K SMART GOOGLE TV 55 Price In Lebanon",
+       "url": "https://afifitani.com/tcl-55p6l-led-uhd-4k-smart-google-tv-55/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ahmad-taleb.com",
+       "ref_id": "turn6view2",
+       "snippet": "Total lines: 396",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NFxx_mn12xpNCFOV794z959gOJaTdcmN4gbWRPBiYBh3eaFZX2RSyeg4rHoiiA6uQAOI-CL-Tpr-3Aw8KRofmvwGAk-n1tN-eXfMKndbg9Hgjo6C8yyKiSbYaqJSB9y2V6xW6lJAgIBdc4I6GOpfaLOukF4cBjuxACs0FMmZSwo",
+       "title": "JVC 55 Edgeless UHD 4K Smart LED TV LT-55N7115 - Lebanon",
+       "url": "https://ahmad-taleb.com/product/jvc-55-edgeless-uhd-4k-smart-led-tv-lt-55n7115/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ahmad-taleb.com",
+       "ref_id": "turn6view3",
+       "snippet": "Total lines: 384",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lW3XJNdjQPINi7rLvVK417a2CXB7ZfoQdbmH3v9hMjO5Z8AV1SqDY5ymPpq08fuV2mRiBZHaa1i79WS-zoKffH73vUTp9DyCsMKXkjDmACFe4BzyKkTtqbctzhlB9Q983jljXU1VBd3JVI6cRn8iXKzBbOxfIloNVi4DW8wN_n4",
+       "title": "Buy Samsung 55-Inch U8000H 4K TV UA55U8000HUXTW | Lebanon",
+       "url": "https://ahmad-taleb.com/product/samsung-55-inch-crystal-uhd-u8000h-4k-smart-tv-ua55u8000huxtw/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "ahmad-taleb.com",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 384",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fuVA3od2m6DYPETgehXVHImWNiU_z6Aqlu74GOZ1nwUP417ZDQj4aZ_U0KhJS44ahRcWqblb0Bx62NdAaZOMECYSxknNtysc-6Okg9PPbAAiEY_OZ0FbIoFg0OikHP4WsVJZ2munBEHd_-9Wws3oALj4YbJio0ym7h3Wu64Xi-g",
+       "title": "Buy Samsung 55-Inch U8000H 4K TV UA55U8000HUXTW | Lebanon",
+       "url": "https://ahmad-taleb.com/product/samsung-55-inch-crystal-uhd-u8000h-4k-smart-tv-ua55u8000huxtw/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:mojitech.net UA55U8000HUXTW Samsung 55 Mojitech",
+     "action": {
+      "type": "search",
+      "query": "site:mojitech.net UA55U8000HUXTW Samsung 55 Mojitech"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn8search0",
+       "snippet": "# Samsung 43″ Crystal UHD U8000H 4K Vision AI Smart | UA43U8000HUXTW ... The Samsung 43″ Crystal UHD U8000H 4K Vision AI Smart TV provides",
+       "title": "Samsung 43 Crystal UHD U8000H 4K Vision AI Smart TV - Mojitech",
+       "url": "https://mojitech.net/shop/brands/samsung/samsung-43-crystal-uhd-u8000h-4k-vision-ai-smart-tv/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn8search1",
+       "snippet": "The Samsung 55″ OLED 4K S90F Vision AI Smart TV | QA55S90FAUXTW delivers strong picture quality with OLED technology.",
+       "title": "Samsung 55 OLED S90F 4K Vision AI Smart TV - Mojitech",
+       "url": "https://mojitech.net/shop/brands/samsung/samsung-55-oled-s90f-4k-vision-ai-smart-tv/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn8search2",
+       "snippet": "# SAMSUNG 75″ Crystal UHD 4K Smart TV – UE75TU8000UXCE",
+       "title": "SAMSUNG 75\" Crystal UHD 4K Smart TV - UE75TU8000UXCE - Mojitech",
+       "url": "https://mojitech.net/shop/electronics/tvs/samsung-crystal-uhd-4k-smart-tv-ue75tu8000uxce-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn8search3",
+       "snippet": "HP OmniBook 5 NGAI 16-BP0095CL (D43R0UA) | AMD Ryzen AI 9 465 – 32GB DDR5 – 1TB SSD – AMD RADEON 880M – 16″ 2K",
+       "title": "Mojitech - Mojitech",
+       "url": "https://mojitech.net/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn8search4",
+       "snippet": "# Samsung 55″ OLED 4K S85F Vision AI Smart TV | QA55S85FAEXTW ... Samsung 55″ S85F OLED 4K Vision AI Smart TV delivers true blacks,",
+       "title": "Samsung 55\" S85F OLED 4K Vision AI Smart TV - Mojitech",
+       "url": "https://mojitech.net/shop/brands/samsung/samsung-55-oled-4k-s85f-vision-ai-smart-tv-qa55s85faextw/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn8search5",
+       "snippet": "This Samsung Galaxy Watch 9 features an upgraded 445mAh battery supported by 10W wireless charging for reliable daily power. ... © Mojitech 2026.",
+       "title": "Samsung Galaxy Watch 9 Smartwatch Model - Mojitech",
+       "url": "https://mojitech.net/shop/brands/samsung/samsung-galaxy-watch-9-smartwatch-model/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn8search6",
+       "snippet": "# Samsung Galaxy SmartTag2 ... The device also includes a built-in buzzer and one physical button.",
+       "title": "Samsung Galaxy SmartTag2 Bluetooth 5.3 UWB Tracker - Mojitech",
+       "url": "https://mojitech.net/shop/brands/samsung/samsung-galaxy-smarttag2-bluetooth-53-uwb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn8search7",
+       "snippet": "# samsung 4K UHD Smart Signage QMB Series LH55QMBEBGCXUE",
+       "title": "samsung 4K UHD - Mojitech",
+       "url": "https://mojitech.net/shop/deals/samsung-4k-uhd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn8search8",
+       "snippet": "Samsung 25W Power Adapter provides Super Fast Charging with up to 25W output for compatible devices. ... However, charging speed depends on the device and",
+       "title": "Samsung 25W Power Adapter USB Type-C PD PPS - Mojitech",
+       "url": "https://mojitech.net/shop/brands/samsung/samsung-25w-power-adapter-usb-type-c/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn8search9",
+       "snippet": "Samsung Galaxy Buds 4 are wireless Bluetooth earbuds designed for everyday listening, calls, and smart features. ... They also include HD voice technology with multiple",
+       "title": "Samsung Galaxy Buds 4 Wireless Earbuds Bluetooth 6.1 AI - Mojitech",
+       "url": "https://mojitech.net/shop/brands/samsung/samsung-galaxy-buds-4-wireless-earbuds/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn8search10",
+       "snippet": "# Samsung 65” Micro RGB R85H 4K Vision AI Smart TV | MRA65R85HAUXTW ... First, innovative micro-sized RGB backlight technology provides true-to-life color accuracy across",
+       "title": "samsung 65 micro rgb r85h 4k smart tv - Mojitech",
+       "url": "https://mojitech.net/shop/brands/samsung/samsung-65-micro-rgb-r85h-4k-smart-tv/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn8search11",
+       "snippet": "# Samsung Galaxy Watch 8 Ultra 47mm ... © Mojitech 2026.",
+       "title": "Samsung Galaxy Watch 8 Ultra 47mm Smartwatch - Mojitech",
+       "url": "https://mojitech.net/shop/brands/samsung/samsung-galaxy-watch-8-ultra-47mm-smartwatch/"
+      },
+      {
+       "type": "text_result",
+       "domain": "afifitani.com",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 730",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/metFxj9Yr4kpZjIn6nOo_YEc_2ub4gOx35x49T4UUXcN9lTn0ib-yCBnK4Vyel2T8A4ZHKlsyOVbk9_-3SSldCQcMO6xlVv1ryzrzxgvJck",
+       "title": "Buy 4K & OLED TVs In Lebanon | Best Prices - Afif Itani",
+       "url": "https://afifitani.com/tvs/page/3/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view1",
+       "snippet": "Total lines: 216",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/GWDYEjP6906TbnXqvvpCwSsEvdpRIuh6XiGHAHqBCwWWXM-S6GVQ5JmPiMyAYWEGZWLNB7XuSEwS9JiGBJjrcKryLFqyZkrvtsYDxuf62jGI14Zy5AoEycRn4ffi0_0I71jQuT1HSvNVE-8SsOR6rbK4BRHrL93GD2cokxGJHNc",
+       "title": "Samsung U8000H 55\" - Compare 19 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c41a6e23-c25f-4f2f-b78b-a2be281c2e33"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "afifitani.com",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 274",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_tJDLoGKxq-qsnrtuCfkOBwo2-7nIENsHlrHnjdkZo5O39IxFKY1ltIGvlAXdqIYnJdpQwdpVV0LwgOKEQXE2_r_sYDw7Z-wW43giwecT3jzGPobQxe3oHQb-7vQaRaX",
+       "title": "SAMSUNG UA55U8000F TV LED 55 4K UHD Smart Price In Lebanon - Afif Itani",
+       "url": "https://afifitani.com/samsung-ua55u8000h-tv-led-55-4k-uhd-smart/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "Ra shouf l-as3ar 3and ma7allet bi Lebnen w shou fi options 55″ 4K ta7t $500."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:27:22.879Z",
+     "received": "2026-12-05T14:28:24.277Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:27:22.840Z",
+ "finished": "2026-12-05T14:28:24.309Z"
+}

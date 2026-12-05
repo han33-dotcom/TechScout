@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S03",
+ "run": 1,
+ "language": "en",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "I fly a lot and want noise-cancelling over-ear headphones, around $250, buying in Lebanon. Which should I get?",
+   "reply": "I’d get the Bose QuietComfort SC from Classic Phones for $190.00. They’re my pick for frequent flights: over-ear active noise cancellation, up to 24 hours of battery life, and an included soft case.\nIf you’d rather save money and pack lighter, the Soundcore Space One Pro at Classic Phones ($105.00) folds down compactly and has adaptive noise cancellation.\nIf you want a listing explicitly marked new, the JBL Live 770NC at IT Promax ($100.00) is an over-ear option with adaptive noise cancellation. Classic Phones doesn’t state the condition of either pair, so I’d confirm the Bose is new before ordering.\nAll three are listed in stock online. Prices are listed prices before delivery and VAT.\nI couldn't verify these are new; the shop doesn't say: Classic Phones.\nBest matches\n(1) [**JBL LIVE 770 NC Wireless Headphones | Lebanon | IT Promax - JBL LIVE 770 NC Wireless Over-Ear Headphones – Adaptive Noise Cancelling, 70H Battery, Smart Ambient & Bluetooth 5.3**](https://itpromax.store/en/p/jbl-live-770-nc-wireless-over-ear-headphones-adaptive-noise-cancelling-70h-batte): USD 100.00 (listed price, before VAT and delivery) · In stock · New · Open at IT Promax\n(2) [**Anker Soundcore Space One Pro - Black**](https://www.classic-phones.com/products/anker-soundcore-space-one-pro?variant=46193767973099): USD 105.00 (listed price, before VAT and delivery) · In stock · Condition not stated · Open at Classic Phones\n(3) [**Bose QuietComfort SC Headphones - Black**](https://www.classic-phones.com/products/bose-quietcomfort-sc-headphones?variant=46232446730475): USD 190.00 (listed price, before VAT and delivery) · In stock · Condition not stated · Open at Classic Phones",
+   "links": [
+    "https://itpromax.store/en/p/jbl-live-770-nc-wireless-over-ear-headphones-adaptive-noise-cancelling-70h-batte",
+    "https://www.classic-phones.com/products/anker-soundcore-space-one-pro?variant=46193767973099",
+    "https://www.classic-phones.com/products/bose-quietcomfort-sc-headphones?variant=46232446730475"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T13:20:57.251Z",
+   "replied_at": "2026-12-04T13:21:45.808Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T13:21:45.817Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T13:21:45Z",
+      "shop": "IT Promax",
+      "title": "JBL LIVE 770 NC Wireless Headphones | Lebanon | IT Promax",
+      "variant": "JBL LIVE 770 NC Wireless Over-Ear Headphones – Adaptive Noise Cancelling, 70H Battery, Smart Ambient & Bluetooth 5.3",
+      "price": "100.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/jbl-live-770-nc-wireless-over-ear-headphones-adaptive-noise-cancelling-70h-batte",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T13:21:45Z",
+      "shop": "Classic Phones",
+      "title": "Anker Soundcore Space One Pro",
+      "variant": "Black",
+      "price": "105.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.classic-phones.com/products/anker-soundcore-space-one-pro?variant=46193767973099",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T13:21:45Z",
+      "shop": "Classic Phones",
+      "title": "Bose QuietComfort SC Headphones",
+      "variant": "Black",
+      "price": "190.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.classic-phones.com/products/bose-quietcomfort-sc-headphones?variant=46232446730475",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "en"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T13:20:57.251Z",
+     "received": "2026-12-04T13:21:45.808Z",
+     "status": "ok",
+     "seconds": 48.554,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T13:20:57.247Z",
+ "finished": "2026-12-04T13:21:45.817Z",
+ "cost_usd": "0.0536293"
+}

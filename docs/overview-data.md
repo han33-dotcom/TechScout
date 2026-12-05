@@ -2,7 +2,7 @@
 
 `app/scout/overview.py` is one read-only entry point for the team's overview screens. It returns three views
 as plain JSON: the catalogue, the shop-review queue and spend. This page is the hand-off for whoever builds the
-screens (#315): what each call returns, an example of each, and what is deliberately left out.
+screens ([#315](https://github.com/han33-dotcom/TechScout/issues/315)): what each call returns, an example of each, and what is deliberately left out.
 
 The module makes no decision and writes nothing. Accepting, rejecting or stalling a shop stays in GitHub: the
 `shop-review` issue, its label and the Shop decision workflow, which re-runs the admission contract in code and
@@ -29,7 +29,7 @@ The data sources are passed in, so the screens and the tests choose them:
 | Shop directory | `shops.load()`: the catalogue database, written to `var/shop-directory/` on the first read, or a named folder | `TECHSCOUT_SHOPS_SOURCE` (`database` or `folder`), `TECHSCOUT_SHOPS_FILE` |
 | Catalogue store | `CatalogStore` (runs, snapshots, evaluation lock) | `TECHSCOUT_CATALOG_URL` (the read-only developer login is enough) |
 | Ledger | `LedgerReader.from_url(url, project)` | `TECHSCOUT_ACCOUNTING_URL`, `TECHSCOUT_ACCOUNTING_PROJECT` |
-| GitHub | `GitHubReader()`: `gh api --method GET` with your own `gh` login | `GITHUB_REPOSITORY` (default `han33-dotcom/TechScout`); `CATALOG_HEALTH_ISSUE` or `--issue` for the alert issue (default: the open issue labelled `catalogue-health`, #318) |
+| GitHub | `GitHubReader()`: `gh api --method GET` with your own `gh` login | `GITHUB_REPOSITORY` (default `han33-dotcom/TechScout`); `CATALOG_HEALTH_ISSUE` or `--issue` for the alert issue (default: the open issue labelled `catalogue-health`, [#318](https://github.com/han33-dotcom/TechScout/issues/318)) |
 | Admission records | The admission helpers (`admission.read_record`, `load_approved`, `load_blocked`): evidence records, team waivers and blocked hosts from the same source as the directory (`catalog.shop_admissions`, `catalog.blocked_hosts`) | as for the shop directory |
 
 For products, `latest_files(store, directory)` loads the latest snapshot of every enabled shop from the database
@@ -71,7 +71,7 @@ any write method, and the GitHub reader test checks every `gh` call is a GET.
 | --- | --- |
 | `window` | The days covered (`days`, `since`). The catalogue database keeps 7 days of runs, plus pinned runs. |
 | `evaluation_lock` | `{"active": false}`, the active lock (`issue`, `catalog_run`, `since`), or `null` if unknown |
-| `health_issue` | The alert issue read (#318) |
+| `health_issue` | The alert issue read ([#318](https://github.com/han33-dotcom/TechScout/issues/318)) |
 | `runs` | Catalogue runs in the window, newest first: mode, trigger, pinned, how many shops it recorded, how many were read fresh, run errors. A run records its shops when it publishes, so `shops`, `fresh` and `errors` are `null` while it has not finished (`finished_at` null). |
 | `shops[]` | One per directory shop, in directory order: `shop_id`, `name`, `origin`, `platform`, `enabled`, `trial`, `nightly_refresh`, `provenance`, `notes`, and `state` (`live`, `trial` or `disabled`) |
 | `shops[].runs[]` | Per run: `read` (the refresh report: `status`, `reason`, `rows`, `priced`, `partial`, `published` and so on; a missing key was not reported) and `snapshot` (`rows`, `priced`, `fresh`, `fetched_at`; `null` if no file was published) |
@@ -232,7 +232,7 @@ issue text.
 | Field | Meaning |
 | --- | --- |
 | `campaign` | The `project` scope against the USD 500 campaign budget: `charged_usd` (all time), `left_usd`, `paid_calls`, `fetches`, `calls`, and whether the campaign is `blocked`. Non-buyer work may use at most USD 499. |
-| `budgets[]` | Every ledger scope except the per-run `buyer:` scopes (those are the scout runs): `used` (`fetches`, `paid_calls`, `active_ms`, `usd`, `calls`) and `limits`, the capped dimensions only. Limits are today's values in the code; the catalogue's daily cap is calculated from today's directory, so an earlier day may have had another. `limits` is `null` for the one-time `catalogue:catch-up` scope used before #538. |
+| `budgets[]` | Every ledger scope except the per-run `buyer:` scopes (those are the scout runs): `used` (`fetches`, `paid_calls`, `active_ms`, `usd`, `calls`) and `limits`, the capped dimensions only. Limits are today's values in the code; the catalogue's daily cap is calculated from today's directory, so an earlier day may have had another. `limits` is `null` for the one-time `catalogue:catch-up` scope used before [#538](https://github.com/han33-dotcom/TechScout/issues/538). |
 | `catalogue_runs[]` | Per catalogue run, from its `catalogue:<run>:<shop>` jobs: page reads booked (`fetches`), bookings returned unused, reads per shop. Catalogue reads are never paid, so `usd` is `"0"` and `model_calls` is 0. |
 | `scout_runs[]` | Per scout run (a `buyer` job): `model_calls`, `calls`, `settled_usd` (completed calls, known), `unsettled_usd` (the whole bound held for calls whose answer was lost or that are still open), `charged_usd` (their sum, what the budget counts), `actual_usd` (`null` while any call is unsettled), `models`, and `shop_reads` |
 | `other_jobs[]` | Repair (`maintenance`), shop discovery and other jobs by kind, and shop discovery's admission reads (`discovery-reads`) |
@@ -286,7 +286,7 @@ Without the ledger (no setting, no connection, another campaign in the database)
 ## Deliberately left out
 
 - **The screens and decisions.** This module has none. The [team console](admin-console.md) (`/admin` on the
-  demo server) shows these views and sends approve, reject or block through the Shop decision workflow as the
+  TechScout page's server) shows these views and sends approve, reject or block through the Shop decision workflow as the
   signed-in member; this module stays read-only.
 - **Database health and model credits.** Not rebuilt: `dashboards` links to the Neon console and OpenRouter.
 - **Scheduling.** Every call is one fresh read. There is no cache, no polling and no recurring job.

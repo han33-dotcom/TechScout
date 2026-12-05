@@ -1,0 +1,1864 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "S02",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "I'm a civil engineering student in Lebanon and need a new laptop that runs AutoCAD and Revit smoothly. My hard limit is $900. 16GB RAM at least, and a dedicated graphics card if possible.",
+   "reply": "**Best fit under $900: Lenovo LOQ 15IAX9E — Core i5-12450HX, RTX 3050 6GB, 16GB RAM, 512GB SSD.** A Lebanese price tracker lists the exact model in stock at Multitech for **$660**; check the seller’s checkout total for VAT and delivery before buying. [Multitech listing](https://multitech-lb.com/product/lenovo-loq-15iax9e-83lk0070dp-intel-i5-12450hx-rtx-3050-6gb/) · [Lebanese price and stock comparison](https://lebtechlb.com/laptop/lenovo-loq-15iax9e-16gb)\n\nThat gives you a dedicated GPU with 6GB VRAM and meets your 16GB minimum. It should suit typical student AutoCAD and Revit work. For heavier Revit projects, plan to move to 32GB when you can: Autodesk lists 32GB as its recommendation, and Lenovo’s specifications say this model supports up to 32GB. [Autodesk Revit requirements](https://help.autodesk.com/view/RVT/2026/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FSystem-requirements-for-Revit-2026-products.html) · [Lenovo specifications](https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF)\n\n**My pick:** this LOQ, provided the final price stays below your $900 limit. Listings change; the 32GB upgrade can come later.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T11:47:39.285Z",
+   "replied_at": "2026-12-05T11:49:19.556Z",
+   "searches": 7,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon laptop RTX 4050 16GB price Lebanon laptop ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon laptop RTX 4050 16GB price Lebanon laptop",
+       "site:lb \"RTX 3050\" laptop Lebanon price",
+       "Revit 2025 system requirements official Autodesk",
+       "AutoCAD 2025 system requirements official Autodesk graphics"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news12",
+       "snippet": "Key specs: RTX 5060 (115 W) | Ryzen 7 260 | 16-inch | 1200p | 144 Hz | 16 GB DDR5 | 512 GB SSD",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UrHvAIPiuEgAzQU4pIdB0j1EIM6hzNuL4AbdcxR6uotzPyrunyLYCZ3ZFm93OIVvYS5ODmAXdJ-hWT_mGy_R_htWBT45X9IIjmDn3wk5hlaJlWONvsoitVd97J6vTfxM",
+       "title": "Here's every gaming laptop deal under $1500 that we'd recommend this Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/heres-every-gaming-laptop-deal-under-usd1500-that-wed-recommend-this-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news13",
+       "snippet": "Nitro V 16S | RTX 5070 (85 W) | 16 GB DDR5: was $1519.99 now $1499.99 In these RAMpocalypse-infested times, you have to sacrifice something",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FwKEgtxgAe0iiq64aAixaPeP_TW5FPoncredHJXHYB4C8RJwynfxooF9L_87DLfIBzJIYvbHFg5y7xhKIJNoRVr3Ht5V4WRkj6L9W3ycQ8Zu-jKwQi4KGFKOjHoowy6p",
+       "title": "Best deals on gaming laptops",
+       "url": "https://www.pcgamer.com/gaming-laptop-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news14",
+       "snippet": "Stand-alone RTX 5070 cards are selling for about the same price as this entire laptop, and yes, the desktop and laptop GPUs aren't identical, but",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nDBq7zorWmLmzPnjWhHWnFTUotTmSe9vSnlWgYXVjPy8nfAIi8oH2sfyE5bcJWLN74lfFNyjhQiHVV-08OUU676mFLfdbbix0vI8GuBsJpwHpOuf_fJKY2kgXYcP2zDy",
+       "title": "Best 'leftover' PC gaming deals for Cyber Monday in Australia - 50 discounts you can still take advantage of",
+       "url": "https://www.pcgamer.com/hardware/black-friday-is-underway-and-this-is-the-place-to-be-to-score-pc-gaming-deals-that-only-happen-once-a-year/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news15",
+       "snippet": "That's considerably higher than last year's $299 starting price for laptops, but the RAM crisis has caused laptop prices to soar. ... This gaming laptop",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CH3Wu-pU5F5si6J2pRFU7e5E6fJeF3Ov9h-jyCaZYavDLVcxdjsjbu0aa4RtJ42ttQCTd7f0rUM6-Rwea-E9CzIqGWOH4uMoU6YEE6zd8P0RVP5FM2RTENou3K4L0jWR",
+       "title": "Cyber Monday laptop deals are here - save up to $1,100 on MacBooks, Dell, HP, Acer and more",
+       "url": "https://www.tomsguide.com/computing/laptops/cyber-monday-laptop-deals-are-here-save-up-to-usd1-100-on-macbooks-dell-hp-acer-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "Cyborg 15.6: was $1299 now $943 Graphics card: RTX 5050Processor: Intel Core i5-13420HRAM: 16GBStorage: 512GB It's tough to find a good, cheap gaming laptop these",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JYRZlwAytbE2akZ70HMHixsZunx8DamWY-_RTusV8w5X58zOCFlpxJdLQGTm60VWHC34jeZbGhBFcr9c2D10zknpsJthtzNbBa_mAJo9Hsa3NtyAjVLo5hSCqBzrEO-X",
+       "title": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more!",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-laptop-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news17",
+       "snippet": "Legion Pro 5i Gen 10 gaming laptop: was $2308.99 now $1799.99 Graphics card - RTX 5060Processor - Intel Core i7-14650HXRAM - 16GBStorage - 1TB ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WfwzX4_WNr95UMgwpmxa_pF-p1POII83Or-4zCs8hmnAWZymr6GBewRjGn7CMJz1WDL9QXfh98GpNtcADUoTPD8KiIeroRGqxabzs7j_iSknb3X0EIrvVufJrcH1eJPo",
+       "title": "Cyber Week sales are still live: I've found the 55+ best deals on TVs, laptops, Apple products, and more from Amazon, Best Buy, and Walmart",
+       "url": "https://www.techradar.com/seasonal-sales/early-cyber-monday-sales-are-live-ive-found-the-55-best-deals-on-tvs-laptops-apple-products-appliances-and-more-from-amazon-best-buy-and-walmart"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Every RTX 4050 laptop for sale in Lebanon, compared cheapest-first across the shops we track daily - in USD, VAT noted. ... VAT ASUS Vivobook",
+       "title": "RTX 4050 Laptop Prices in Lebanon | Compare Shops | LebTech",
+       "url": "https://lebtechlb.com/laptops/rtx-4050"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn0search1",
+       "snippet": "System requirements for AutoCAD 2025 including Specialized Toolsets (Windows) ... Note: AutoCAD uses your computer's display card for a variety of essential graphics operations including",
+       "title": "System requirements for AutoCAD 2025 including Specialized Toolsets",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-AutoCAD-2025-including-Specialized-Toolsets.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn0search2",
+       "snippet": "Autodesk® Revit® 2025 Product Line System Requirements and Recommendations",
+       "title": "System requirements for Revit 2025 products",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-Revit-2025-products.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "Lenovo LOQ 15ARP9 15.6\" 144Hz Gaming Laptop, AMD Ryzen 5 7235HS 12GB RAM 512GB NVME SSD NVIDIA GeForce RTX 4050 6GB Wind 11↓ 12GB RAM",
+       "title": "Lenovo LOQ 15ARP9 RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/56074acd-fc95-4ddd-9736-3437c471c486"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "VAT Lenovo LOQ 15ARP9 83JC00LYUS Ryzen 5 7235HS with RTX 4050 15.6-inch Full HD Gaming Laptop Ryzen 5RTX 40508GB RAM$950Macrotronics Compare Out of stock Lenovo",
+       "title": "Lenovo LOQ 15ARP9 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-loq-15arp9-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search5",
+       "snippet": "As of 14 Nov 2026, the Lenovo LOQ 15IAX9E 16GB/512GB costs $1,017 at Mojitech, the lowest in-stock price we found in Lebanon. ... Lenovo LOQ",
+       "title": "Lenovo LOQ 15IAX9E RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a7e1d9d3-43ea-4066-9b51-7f9ff3e29d0b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "Lenovo LOQ 15ARP9 83JC00LYUS Gaming Laptop AMD Ryzen 5 7235HS 16GB DDR5 512GB SSD 15.6-inch FHD RTX 4050 6GB 144Hz (New)you're viewing this | Laptops",
+       "title": "Lenovo LOQ 15ARP9 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/ce9b402a-fe88-45e3-899c-9f4281007cbc"
+      },
+      {
+       "type": "text_result",
+       "domain": "ncslb.com",
+       "ref_id": "turn0search7",
+       "snippet": "The ASUS TUF Gaming A16 (FA607NUG-WH73) is a 16-inch gaming laptop with an AMD Ryzen 7 7445HS and NVIDIA GeForce RTX 4050 graphics, a solid",
+       "title": "ASUS TUF Gaming A16 Ryzen 7 RTX 4050 165Hz | NCS Lebanon",
+       "url": "https://ncslb.com/products/asus-tuf-gaming-a16-fa607nug-ryzen-7-7445hs-16gb-512gb-rtx-4050-165hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "As of 16 Nov 2026, the HP Victus FB3093DX 512GB costs from $1,039 at Mojitech to $1,232 at the shops in Lebanon that have it",
+       "title": "HP Victus FB3093DX RTX 4050, 512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/hp-victus-fb3093dx-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search9",
+       "snippet": "Image: Acer Nitro V15 ANV15-52-70SQ - 15.6\" - Core 7 240H - 16GB Ram - 512GB SSD - RTX 4050 6GB ... laptop | Shop",
+       "title": "Acer Nitro V15 RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c2fd15f6-b40d-4c70-a0f7-742e2dbbf3d6"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "Lenovo LOQ 15IRX9 83DV010SDP Core I7 13650HX 24GB RAM 512GB SSD 15.6 FHD 144HZ RTX 4050 6GB↑ 24GB RAM | ITWorks Lebanon | $999 |",
+       "title": "Lenovo LOQ 15IRX9 RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/32b4ecfc-d10c-4cd2-9642-7d3b458ac538"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search11",
+       "snippet": "ASUS TUF Gaming A16 16\" WUXGA Gaming Laptop - AMD Ryzen 7 170 - 16GB RAM - 512GB SSD - NVIDIA GeForce RTX 4050 6GB",
+       "title": "ASUS TUF A16 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/2462656b-0197-4e23-bff3-346e2b7970f9"
+      },
+      {
+       "type": "text_result",
+       "domain": "portal.icn.nl",
+       "ref_id": "turn0search18",
+       "snippet": "System requirements for AutoCAD 2025 including Specialized Toolsets (Windows) ... Note: AutoCAD uses your computer's display card for a variety of essential graphics operations including",
+       "title": "System requirements for AutoCAD 2025 including Specialized Toolsets",
+       "url": "https://portal.icn.nl/hubfs/pdf/2025-System-requirements-for-AutoCAD.pdf?hsLang=nl-nl#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn0search19",
+       "snippet": "512 GB NVME RTX 4050 6GB 16” 120HZ INDIE BLACK ... 16GB DDR5 512GB NVME RTX 4050 Win 11 16gb 144hz",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/liste-2024.pdf#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "icn.nl",
+       "ref_id": "turn0search20",
+       "snippet": "Operating System¹: 64-bit Microsoft® Windows® 10 or Windows 11. ... Autodesk® Revit® software products will use multiple cores for many tasks. ... Desktop Connector Version:",
+       "title": "Revit® 2025",
+       "url": "https://icn.nl/hubfs/pdf/2025-System-requirements-for-Revit-Revit-LT.pdf?hsLang=nl-nl#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "gdms-1.com",
+       "ref_id": "turn0search21",
+       "snippet": "| Requirement | Additional Requirements | ... | Display Card | 3840 x 2160 (4K) or greater True Color video display adapter; 12GB VRAM or",
+       "title": "System requirements for AutoCAD 2025 including Specialized Toolsets",
+       "url": "https://gdms-1.com/assets/System%20requirements%20for%20AutoCAD%202025.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit22",
+       "snippet": "Gigabyte Gaming Laptop ... \\-16GB Ram DDR5 5200Mhz (1 Stick) \\-RTX 4050 6GB Dedicated",
+       "title": "Gaming Laptop rtx 4050 i7 13th 900 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1x890f0/gaming_laptop_rtx_4050_i7_13th_900_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mum.ch",
+       "ref_id": "turn0search23",
+       "snippet": "Systemanforderungen AutoCAD 2025 Hardware- und Softwarevoraussetzungen ... <td>Weitere Support-Informationen finden Sie im Produktsupport-Lebenszyklus von Autodesk.</td>",
+       "title": "Systemanforderungen",
+       "url": "https://www.mum.ch/-/media/mum/downloads/produkte/hp-hardware/sytemanforderungen_2025-1.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mum.ch",
+       "ref_id": "turn0search24",
+       "snippet": "Revit 2025 Hardware- und Softwarevoraussetzungen Systemanforderungen ... <td>Autodesk Revit-Softwareprodukte verwenden für viele Aufgaben mehrere Kerne.</td>",
+       "title": "Revit 2025 Hardware- und Softwarevoraussetzungen",
+       "url": "https://www.mum.ch/-/media/mum/downloads/produkte/hp-hardware/systemanforderungen_2025-neu.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "MSI i5 13Th RTX 4050 16GB Ram 1TB SSD Open Box Gaming Laptop",
+       "title": "Gaming Laptop Rtx 4050 i5 13th 740 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1ubs4q3/gaming_laptop_rtx_4050_i5_13th_740_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit26",
+       "snippet": "Cheapest gaming laptop is a hp victus 15 rtx 3050 6vram, better than cheap msi and jst add 8gb ram if it has only 8.",
+       "title": "Laptop prices",
+       "url": "https://www.reddit.com/r/lebanon/comments/1y1qve8/laptop_prices/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "My current laptop is an ultra book HP envy X360 i5 8th gen, 16 gigs 256nvme touch screen 360 degrees flip, its been with me",
+       "title": "Your opinion regarding Hp omen before buying one",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1jrckbs"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit28",
+       "snippet": "So i live in lebanon and im trying to buy a laptop that is really good and my budget is 1100-->1400$. ... For that budget,",
+       "title": "Hello, I need help in picking a laptop",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1u08oi0/hello_i_need_help_in_picking_a_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit29",
+       "snippet": "System requirements from Autodesk.com are: ... When using Desktop Connector for Collaboration workflows - Revit LT 2025 requires Desktop Connector version 16.x or later.",
+       "title": "Need help finding a laptop",
+       "url": "https://www.reddit.com/r/Revit/comments/1s91vjq/need_help_finding_a_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "Honestly speaking I want the legion 5 the most, but idk if it's good for longevity and how well a 5060/5070 will perform, I mean",
+       "title": "Which gaming laptop should I buy? $2000 budget",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1y5szdj/which_gaming_laptop_should_i_buy_2000_budget/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube31",
+       "snippet": "Hello, this will be my first video in a series dedicated to Autodesk Revit, primarily for my students, but open to anyone who wants to",
+       "title": "Revit 001 Autodesk Revit: Installation, Interface, and Initial Configuration - YouTube",
+       "url": "https://www.youtube.com/watch?v=wJQS4GBwB2g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit32",
+       "snippet": "Looking for laptop with minim graphics 6gb but max budget 500. ... Aused 4050 laptob should be around that price tbh maybe alast gen loq",
+       "title": "Need laptop 500 usd max",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1t4x1x8/need_laptop_500_usd_max/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit33",
+       "snippet": "you got 3 laptops to look for Lenovo LOQ, Asus Tuf and HP Victus but I am not sure how the laptop market is there",
+       "title": "Buying a new laptop .",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1vzn721/buying_a_new_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit34",
+       "snippet": "Msi Cyborg 15 A13VE | Core i7-13620H – 16GB – 1000GB NVMe – RTX4050 – 15.6″ ... I'm located in Lebanon, and my budget is",
+       "title": "What should I buy?",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1jr7hz1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit35",
+       "snippet": "Acer Nitro Gaming Laptop i9 13900H RTX 4050 32GB Ram DDR5 1TB Nvme Like New ... -RTX 4050 6GB Dedicated",
+       "title": "Acer Nitro Gaming Laptop i9 13900H RTX 4050 32GB Ram DDR5 1TB Nvme Like New 900 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1kgz1d4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit36",
+       "snippet": "Open box laptop not used ... \\-Rtx 4060 \\-16gb rams ddr5 ... Price : 830",
+       "title": "Msi stealth i7 13th Rtx 4060 16gb rams ddr5 1tb nvme 840 usd new",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1r35tl1/msi_stealth_i7_13th_rtx_4060_16gb_rams_ddr5_1tb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube37",
+       "snippet": "AutoCAD is CAD computer software for 2-dimensional and 3-dimensional drawing developed by Autodesk. ... AutoCAD 2025 download link ... AutoCAD System Requirements (spec)",
+       "title": "Initial Settings Tutorial in AutoCAD 2025 - YouTube",
+       "url": "https://www.youtube.com/watch?v=hktkm3k5wZQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search38",
+       "snippet": "| Count, Floating Windows, Trace Markup Import and Markup Assist with text recognition, improved 3D Graphics ... * \"System requirements for AutoCAD 2015 | AutoCAD",
+       "title": "AutoCAD version history",
+       "url": "https://en.wikipedia.org/wiki/AutoCAD_version_history"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news39",
+       "snippet": "Price: For less than the £/$3,000 you'd have to pay for a computer with a 5080/5090 graphics card, the ASUS ProArt P16 (2025) is a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5ENqwZVWLmRpxgAHRHt4JM0kJ22YZQbyIyTS5D6Nx0-oUX3FTf0KQjBxEDJugCxfSMDFiFXh6pdIo_Rnf5BEj06NkbRg8SowJh0D99S5Avfr2CJr_gdM7zaWQZORg8L_",
+       "title": "Work with CAD and AutoCAD? These are the best laptop options out there",
+       "url": "https://www.creativebloq.com/buying-guides/best-laptop-for-cad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news40",
+       "snippet": "For engineers and architects, Autodesk's legendary software AutoCAD is essential - and you'll need a performance-driven machine for the workflows. ... We spent several hours",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Z3KahRwfrFpJHxQnhahJxOgSV1P4gPZp5TbYGsDK141Dw1mtqeIb17BpV2zp-uwha6FmuYzqcMaWVxf5l8BsjtBA_CfLo2D4VenD-VjERdLz6ikqsqM3YLSx4JEsdPF_",
+       "title": "Best laptop for AutoCAD deals in 2026",
+       "url": "https://www.techradar.com/best/best-laptop-for-autocad"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search41",
+       "snippet": "GeForce RTX 40 series ... 4050 Laptop | Feb 22, 2023 | AD107 ... (1605–2370) | 16 | 6 | 192 | 96 | 35–115",
+       "title": "GeForce RTX 40 series",
+       "url": "https://en.wikipedia.org/wiki/GeForce_RTX_40_series"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news42",
+       "snippet": "CPU: Intel Core 5 210H | Graphics: Nvidia RTX 4050 | RAM: 16GB DDR5 | Screen: 16-inch, WUXGA (1920 x 1200) 16:10, 144Hz, Anti-glare1 |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rYGNUEwPfYunT8F_GIlqxNsi-MEaZDK5t-YH8Y2jZl2Bv2jU3B7Y04Tsgwg5lB2aEA7knyoDU3aG2GGwBfYAt9IQyYdGlEFaO9StVew9WJ7qUNkr-pVFljsuK9eSCrBU",
+       "title": "The best gaming laptops 2026",
+       "url": "https://www.techradar.com/news/mobile-computing/laptops/best-gaming-laptops-top-5-gaming-notebooks-reviewed-1258471"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search43",
+       "snippet": "It was first released in December 1982 for the CP/M and IBM PC platforms as a desktop app running on microcomputers with internal graphics controllers.",
+       "title": "AutoCAD",
+       "url": "https://en.wikipedia.org/wiki/AutoCAD"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news44",
+       "snippet": "AI is now built into many of the big programs, with Autodesk adding AI animation and an AI assistant to Maya and 3ds Max, while",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1xgIIRZ4aoarSOm1nPKoRTbYSFYi4I1f9xnGLN-uEeI8_QqgdxU9j2_cE6b-a6t8Kz-XfWMPPsC4taGdQpM7aJxjWEsMe1RFDLV2Lu-wuUgdwa-_Wb4GFoy8wez7Ob1v",
+       "title": "The best 3D modelling software in 2026",
+       "url": "https://www.creativebloq.com/features/best-3d-modelling-software"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search47",
+       "snippet": "* RTX 4050 ... NVIDIA^{®} GeForce RTX™ 4050 Laptop GPU SKU",
+       "title": "Lenovo Legion",
+       "url": "https://en.wikipedia.org/wiki/Lenovo_Legion"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search48",
+       "snippet": "2026 (v2026.3) / September 2025 Operating system | 64-bit Windows ... The original software was developed by Charles River Software, founded in 1997, renamed Revit",
+       "title": "Autodesk Revit",
+       "url": "https://en.wikipedia.org/wiki/Autodesk_Revit"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search49",
+       "snippet": "AutoCAD Architecture | 2026.1.1 | 2025-11-06 | Proprietary | Yes | pt-BR, en, cs, fr, de, hu, it, ja, ko, pl, ru, zh-Hans, es, zh-Hant",
+       "title": "Comparison of computer-aided design software",
+       "url": "https://en.wikipedia.org/wiki/Comparison_of_computer-aided_design_software"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon laptop RTX 3050 16GB $800 laptop store Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon laptop RTX 3050 16GB $800 laptop store Lebanon",
+       "site:lebtechlb.com \"RTX 3050\" \"16GB RAM\" laptop Lebanon",
+       "site:pcandparts.com laptop RTX 3050 Lebanon 16GB",
+       "Lenovo LOQ 15ARP9 RTX 4050 12GB Safa Computers Lebanon 750"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news12",
+       "snippet": "Yoga Slim 7X 14.5-inch OLED | X Elite / 32GB / 1TB SSD: was $2799 now $1998 This Snapdragon-powered laptop has an impressive spec for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hvMFRfe9QnsTANpDh3_e5STIqQjSmNfxkk19d0vpKM5qo_134Ws7h3ccv5zmze047RrxVykBntz-j-vAFUbUPXtctCACl10F9FkSTckngQ71tL74qMx5E9ZN6w61npY1",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news13",
+       "snippet": "This RTX 5060-equipped Lenovo for $1,250 is one of the best gaming laptop deals I've seen in months ... Legion 5a | RTX 5060 (115",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/yXfgNrLCDop7xfu1HS9Fw5CxbuNf5xPIwg8VipG5WKn81xVPYYROiMDEeW1tty42flXjQNuMTRojRrJvXbUJDIcySoaKwAaxGPHjtESAMgTHb48DXGaHyy0Ak5mAlVmC",
+       "title": "This RTX 5060-equipped Lenovo for $1,250 is one of the best gaming laptop deals I've seen in months",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/this-oled-equipped-lenovo-for-usd1-250-is-the-best-gaming-laptop-deal-ive-seen-in-months-as-black-friday-bears-fruit-once-more/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news14",
+       "snippet": "This RTX 5070 gaming laptop just dropped in price again for Cyber Monday – Ryzen 7, 1 TB SSD, and 16 GB of DDR5",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KqM4mf9sh8nYnAt7wycA__CVqXMvwxtleXsND4A2CsZwC-vJD_7UaJ5-i8asGk0-GVGMxo-iSCnKkHwNzAlMKssrwUxgM1YE19PUG7_vHH8J3mV2a_6Kyv714sBx1sfI",
+       "title": "This RTX 5070 gaming laptop just dropped in price again for Cyber Monday - Ryzen 7, 1 TB SSD, and 16 GB of DDR5",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/forget-the-turkey-the-best-thing-on-your-plate-this-thanksgiving-is-this-rtx-5070-laptop-for-just-usd1-299/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn1news15",
+       "snippet": "IdeaPad Slim 3i 15.3\" 2K Touchscreen Laptop (Intel Core 7 350 2026 CPU, 16GB RAM, 512GB SSD): was $949.89 now $791.91 Meet your daily productivity",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SYZ-HqPHXNQOj9z0yF_rt_XEi2ZknO6LH1ymQWfYl--rShOdKtZmfPFCLNVZoF-YUO1qDYprL5UR-5hpNiXQp9Xlzi3Ma3yUP5mQJkysOPgLGDFOAv6LQ-wJTWx65WYf",
+       "title": "At $1,000, this Lenovo laptop was hard to recommend. But a 17% discount changes that",
+       "url": "https://www.windowscentral.com/hardware/laptops/i-wouldnt-recommend-this-lenovo-laptop-at-usd1-300-but-for-usd600-its-a-completely-different-story"
+      },
+      {
+       "type": "text_result",
+       "domain": "safalb.com",
+       "ref_id": "turn1search0",
+       "snippet": "Image: Lenovo LOQ 15ARP9 15.6\" 144Hz Gaming Laptop, AMD Ryzen 5 7235HS 12GB RAM 512GB NVME SSD NVIDIA GeForce RTX 4050 6GB Wind 11 4",
+       "title": "Lenovo LOQ 15ARP9 15.6\" 144Hz Gaming Laptop, AMD Ryzen 5 7235HS 12GB RAM 512GB NVME SSD NVIDIA GeForce RTX 4050 6GB Wind 11 | Safa Computers",
+       "url": "https://safalb.com/product-lenovo-loq-15arp9-15-6-144hz-gaming-laptop-amd-ryzen-5-7235hs-12gb-ram-512gb-nvme-ssd-nvidia-geforce-1482"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtech-store.com",
+       "ref_id": "turn1search1",
+       "snippet": "### HP Victus 15-fa2013dx | Intel i5-13420H | RTX 3050 6GB | 144Hz Gaming Laptop ... $800.00 USD ... ### Lenovo IdeaPad Slim 3 15IRU8",
+       "title": "Laptops Lebanon - Work & Gaming Laptops | LebTech Lebanon – LebTech store",
+       "url": "https://lebtech-store.com/collections/laptops-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "loyabi.com",
+       "ref_id": "turn1search2",
+       "snippet": "Image: MSI Gaming Laptop – Intel Core i5-13420H, NVIDIA RTX 3050 6GB, 16GB RAM, 512GB SSD, 15.6” FHD – Brand New ... ## Shipping (Lebanon):",
+       "title": "MSI Gaming Laptop – Intel Core i5-13420H, NVIDIA RTX 3050 6GB, 16GB RA – Loyabi",
+       "url": "https://loyabi.com/products/msi-gaming-laptop-intel-core-i5-13420h-nvidia-rtx-3050-6gb-16gb-ram-512gb-ssd-15-6-fhd-brand-new"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn1search3",
+       "snippet": "Lenovo LOQ 15IAX9E 83LK00CVUS Laptop Luna Grey – Intel Core i5-12450HX, 512GB NVMe SSD, 16GB DDR5, 15.6″ FHD (1920×1080) IPS 300nits Anti-glare, 100% sRGB, 144Hz,",
+       "title": "Lenovo LOQ 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/fd52d517-10b0-4eaa-908c-edc8d18000b0"
+      },
+      {
+       "type": "text_result",
+       "domain": "safalb.com",
+       "ref_id": "turn1search4",
+       "snippet": "## Lenovo LOQ 15ARP9 15.6\" 144Hz Gaming Laptop, AMD Ryzen 5 7235HS 12GB RAM 512GB NVME SSD NVIDIA GeForce RTX 4050 6GB Wind 11 ...",
+       "title": "New Laptops — Page 3 | Safa Computers",
+       "url": "https://safalb.com/subcategory-new-laptops-127?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "laptopsking.com",
+       "ref_id": "turn1search5",
+       "snippet": "* Image: Lenovo LOQ 15IRX9 83DV000EAX Gaming Laptop Core i7-13650HX 16GB DDR5 512GB NVMe 15.6-inch FHD RTX 3050 6GB 144Hz (New) Image ### Lenovo LOQ",
+       "title": "Entry Level Gaming Laptops – Laptops King | Lebanon",
+       "url": "https://laptopsking.com/collections/entry-level-gaming-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search6",
+       "snippet": "New Lenovo LOQ 15.6\" Gaming Laptop | Core i7-13650HX | 16GB RAM | 512GB SSD | RTX 3050 6GB | 15.6\"Core i7 | Technodel |",
+       "title": "Lenovo LOQ 15 RTX 3050, i5, 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e1840131-a299-4b66-8477-516993c9d9a9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpromax.store",
+       "ref_id": "turn1search7",
+       "snippet": "Cash on delivery available across Lebanon ... Asus TUF Gaming A15 FA506NCG-HN199W 90NR0JF7-M00FX0 Gaming Laptop – AMD Ryzen 7 7445HS 16GB RAM DDR5 512GB SSD",
+       "title": "Asus TUF Gaming A15 — $845 | IT Promax Store",
+       "url": "https://www.itpromax.store/product/asus-tuf-gaming-a15-ryzen-7-16gb-512gb-ssd-156-rtx-3050-win11-tax-included"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search8",
+       "snippet": "### Dell Inspiron 16 Plus 7640 Laptop- 16.0″ Display, Intel Core Ultra 7-155H, 16GB RAM, 1TB SSD, RTX 4060 8GB, Windows 11 ... ### Lenovo",
+       "title": "Laptops at Techzone - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/techzone.com.lb/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search9",
+       "snippet": "HP Victus 15 Gaming Laptop Intel Core i5-13420H NVIDIA RTX 3050 6GB - 16GB RAM, 512GB SSD | B96JBUA#ABL ... 2 Lebanese online stores list",
+       "title": "HP Victus 15 Gaming Laptop Intel Core i5-13420H NVIDIA RTX 3050 6GB - 16GB RAM, 512GB SSD | B96JBUA#ABL price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/compare/hp/hp-victus-15-gaming-laptop-intel-core-i5-13420h-nvidia-rtx-g101862"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search10",
+       "snippet": "Image: Lenovo LOQ 15AHP9 15.6\" FHD IPS 144Hz - 16GB - 512GB SSD - AMD Ryzen 7 7445HS - RTX 3050 6GB | 83DX00F1PB ...",
+       "title": "Lenovo LOQ 15AHP9 RTX 3050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0168bbb8-c6d9-4922-8b4f-0055e4da64e0"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search11",
+       "snippet": "LENOVO LOQ 15AHP9 Gaming Laptop – Ryzen 7 7445HS, RTX 3050 6GB, 16GB DDR5-5600, 512GB SSD, 15.6\" FHD 144Hz IPS | 83DX00F1PB | Lebanon Stores",
+       "title": "Lenovo LOQ 15AHP9 RTX 3050, 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b9c23c28-c426-4d9b-b407-04a1efd0c192"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search16",
+       "snippet": "LOQ 15ARP9 Lenovo PSREF — Product Specifications Reference ... | NVIDIA® GeForce RTX™ 4050 Laptop GPU | Discrete | 6GB GDDR6 | 2370 MHz |",
+       "title": "LOQ 15ARP9  \nLenovo PSREF — Product Specifications",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP9/LOQ_15ARP9_Spec.PDF?v=c881fd67-5a11-407d-ae55-e8a627b4fa7e#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search17",
+       "snippet": "LOQ 15ARP9 Lenovo PSREF ... <td>DLSS 2, Dynamic Boost 2.0, DirectX® 12 Ultimate</td> ... <td>NVIDIA® GeForce RTX™ 4050 Laptop GPU</td>",
+       "title": "LOQ 15ARP9\n\nLenovo PSREF  \nProduct Specifications",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15ARP9/LOQ_15ARP9_Spec.PDF?v=b9f15d70-90a0-4127-ab15-592992427b63#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn1search18",
+       "snippet": "### Laptop Offers ... - RTX 4050 6GB ... - discounted price: 800$ ... - 16gb Ram",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn1search19",
+       "snippet": "original price: 825$- discounted price:800$ ... Intel Core 7 240H 16GB DDR5 512 GB NVME RTX 5050 8GB DD7 RGB key.",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/liste-2024.pdf#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit20",
+       "snippet": "Lenovo LOQ i5 12th gen HX, RTX 3050 6gb Vram, 16gb Ram 755$ (im in Lebanon/Middle East so idk how prevalent motherboard issues are here)",
+       "title": "Looking for a budget gaming laptop, this is my best finds.",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1iknckf"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit21",
+       "snippet": "I buy a laptop used for my brother ken chi 400 m3 16Gb ram and 512 ssd bs to be honest ma 7bet el used",
+       "title": "Buying a laptop in Lebanon",
+       "url": "https://www.reddit.com/r/lebanonLounge/comments/1wzys5q/buying_a_laptop_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit22",
+       "snippet": "Lenovo Loq gaming laptop i5 12450Hx rtx 3050 6gb ... \\-Rtx 3050 6gb \\-16gb rams ddr5",
+       "title": "Lenovo loq i5 12450hx Rtx 3050 6gb 650 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1w1er5i/lenovo_loq_i5_12450hx_rtx_3050_6gb_650_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit23",
+       "snippet": "\\-RTX 3050 6GB Dedicated ... W it's worth it to go pc, pc li s3ro 700$ performs like 1300$ laptop bhal as3aar tb3un lyom ...",
+       "title": "Hp victus Rtx 3050 i5 13400 620 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1va2tfq/hp_victus_rtx_3050_i5_13400_620_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube24",
+       "snippet": "#lenovo #legion #legion5pro #legion5 #pro #laptop #16inch #165hz #refreshrate #laptops #corei7 #i7 #ram #ssd #rtx3050 #gaming #engineering #design #video_editing #programming #vram #windows #win10 #ms",
+       "title": "Lenovo Legion 5 Pro 82JF / 16ITH6 i7-11800H RTX 3050 165HZ 16\" GAMING LAPTOP PREVIEW - YouTube",
+       "url": "https://www.youtube.com/watch?v=2Z_GIiN5AR8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit25",
+       "snippet": "Acer Nitro V15 Core Ultra 5 Rtx 3050 6gb 16gb rams ddr5 ... \\-Rtx 3050 6gb",
+       "title": "Acer Nitro V15 core ultra 5 Rtx 3050 6gb 16gb rams ddr5 650 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1vivtns/acer_nitro_v15_core_ultra_5_rtx_3050_6gb_16gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube26",
+       "snippet": "#asus #rog #zephyrus #g15 #gaming_laptop #15inch #165hz #qhd #laptops #ryzen9 #r9 #16gbram #gamers #40gbram #asmr #1tbssdnvme #ssdnvme #rtx3080 #rgbkeyboard #gaming #engineering #design #video_editing",
+       "title": "Laptops King Lb - YouTube",
+       "url": "https://www.youtube.com/channel/UCn8RJS7R42aLmArHXHCmqFw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit27",
+       "snippet": "Does anyone know a good laptop store with good prices ? ... Cheapest gaming laptop is a hp victus 15 rtx 3050 6vram, better than",
+       "title": "Laptop prices",
+       "url": "https://www.reddit.com/r/lebanon/comments/1y1qve8/laptop_prices/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit28",
+       "snippet": "you got 3 laptops to look for Lenovo LOQ, Asus Tuf and HP Victus but I am not sure how the laptop market is there",
+       "title": "Buying a new laptop .",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1vzn721/buying_a_new_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit29",
+       "snippet": "Gaming Laptop Lenovo loq Rtx 3050 6gb Ryzen 5 7235HS 12gb rams ddr5 \\-Rtx 3050 6gb edition",
+       "title": "Gaming laptop lebovo loq Rtx 3050 6gb 550 usd new condition ob",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1tigq0p/gaming_laptop_lebovo_loq_rtx_3050_6gb_550_usd_new/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit30",
+       "snippet": "So I recently bought a \"Lenovo LOQ 15IRH8 GAMING i5-13TH 16GB 512SSD 15.6″ FHD RTX 3050 6g\", and it's going great. ... The Lenovo international",
+       "title": "Is my laptop in danger?",
+       "url": "https://www.reddit.com/r/LenovoLOQ/comments/1e3orsh"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit31",
+       "snippet": "Looking for laptop with minim graphics 6gb but max budget 500. ... Aused 4050 laptob should be around that price tbh maybe alast gen loq",
+       "title": "Need laptop 500 usd max",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1t4x1x8/need_laptop_500_usd_max/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news35",
+       "snippet": "No more boring back-to-school laptops: The 15.6\" Lenovo LOQ with Ryzen 5 processor and RTX 4050 graphics is $300 off — and it's a dream",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Vrl2tCjdVeMtOjEaFGdmbtGEK_AB_qpUOLqtcq-jyOvFhZMvag3GqXuB9VfiOZGyCbUqqXQJ-2Ci1UhWWaI2WcEfyLALb6vbVIB0v6mo6Vs35BgIGFgZtJ13-upt7sjL",
+       "title": "No more boring back-to-school laptops: The 15.6\" Lenovo LOQ with Ryzen 5 processor and RTX 4050 graphics is $300 off - and it's a dream for aspiring creators",
+       "url": "https://www.techradar.com/computing/storage-backup/no-more-boring-back-to-school-laptops-the-15-6-lenovo-loq-with-ryzen-5-processor-and-rtx-4050-graphics-is-usd300-off-and-its-a-dream-for-aspiring-creators"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news36",
+       "snippet": "NVIDIA GeForce RTX 3050, 6GB ... 16GB DDR5 ... MSI Cyborg 15The Cyborg 15 is another gaming laptop with an invitingly low price.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8Z6vil7_0k4VOvkVgJ0Oj4u1qAtcDJ8Up2u-RGgZbUg4Y4atRobcRdhTNF99NL4Zh6r6ztxXGte-pWmwkezcjRbjmD8VK8IAUvRSGCJxX35iIVGWVtFRsvY4ygggfA8C",
+       "title": "I've tested several of the latest budget gaming laptops recently, and the Lenovo LOQ Essential 15 is the best value of them all",
+       "url": "https://www.techradar.com/computing/gaming-laptops/lenovo-loq-essential-15-gen-9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news37",
+       "snippet": "CPU: Up to Intel Core 7 240H | Graphics: Up to Nvidia GeForce RTX 5070 | RAM: 16GB DDR5 | Screen: 16-inch WUXGA (1920 x",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qBq10paJGmV0d_iWnHWqM-FnBHi-bFBHj1nbiR_JUbgUmbafpZBODsx01Q7mCRsEsK3gvxy0G6InrMGaVbTJH8uPSfs9QSOhJ9n9ikud6A4nT44bEkrCHLiyNzuA9ZuH",
+       "title": "The best budget gaming laptop in 2026: TechRadar's top tested picks for affordable gaming on the go",
+       "url": "https://www.techradar.com/best/best-cheap-gaming-laptops-2020-the-5-top-affordable-gaming-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news38",
+       "snippet": "CPU: AMD Ryzen AI 9 365 | GPU: Nvidia GeForce RTX 5060 or 5070 | RAM: Up to 64 GB LPDDR5X-8000 | Screen: 14-inch 1800p",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/bNdPQYTtAtVvhR5fomr56o-1280-80.jpg",
+       "title": "Best gaming laptop in 2025: I've tested a ton of notebooks this generation and these are the best in every category",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/best-gaming-laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn1news39",
+       "snippet": "GPU: NVIDIA RTX 3050 (4GB) Laptop. ... Walmart has also dropped the price on an MSI Thin 15 with the same Core i5-13420H CPU, 16GB",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/hJujWJVTCMH9P2aPudrcmi-1280-80.jpg",
+       "title": "Want Battlefield 6 for free? Buy one of these RTX gaming laptops - starting at only $499 for a limited time.",
+       "url": "https://www.windowscentral.com/hardware/laptops/intel-gamer-days-rtx-laptops-free-battlefield-6"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 70",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/T2tFG6cIpjXuwO8qVhHd6jW96vuU_lMf34zR5wlD8MGRJtQCLWfovuhaWuGjK8JI8ogKkCtJ91i03tNJbgVpg1hWrIpDAn5X_WlPnGCm5bFT_uwryScbQ4ZI0Si3cdLBGd41Q8NZEPW3osZ9OJG4YzZk0DniFUksApuKGBTzMb7nNDKN_kt9keo8cxaFzonVpJFZBny913CiOmYLK1hF6WjIY0n4ASO3q87oMNDWC9s",
+       "title": "Lenovo LOQ 15ARP9 RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/56074acd-fc95-4ddd-9736-3437c471c486"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 0",
+       "title": "System requirements for AutoCAD 2025 including Specialized Toolsets",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-AutoCAD-2025-including-Specialized-Toolsets.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 0",
+       "title": "System requirements for Revit 2025 products",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-Revit-2025-products.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view3",
+       "snippet": "Total lines: 120",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qoEH3yQ8M7ewBvCLlx30EXF-EEPP60vFiwtbHHD_LeXrekG0xa0QUOrexPbA72Rkd4BROur2iuKuvoz1iKllVQ",
+       "title": "RTX 4050 Laptop Prices in Lebanon | Compare Shops | LebTech",
+       "url": "https://lebtechlb.com/laptops/rtx-4050"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn1view4",
+       "snippet": "Total lines: 186",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cvpzuP-teOG4PgV_HGTl0k6L89B0VlzQNMAIzH1gJHVU_7JFyVJldzBfBQ7HqGjqCQSRhBEN4E_Pdu8t3XoX0i943wrKSa7ncbqXuUZum1nY2Zox7MPDfUqprYRPlWqY",
+       "title": "ASUS TUF A16 Ryzen 5-7535HS 16GB 512GB NVME 16 WUXGA 144HZ RTX 4050 6GB Mecha Gray WIN 11 | Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/2462656b-0197-4e23-bff3-346e2b7970f9"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:autodesk.com Revit 2025 minimum recommended RAM 32GB graphics VRAM 6 GB ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:autodesk.com Revit 2025 minimum recommended RAM 32GB graphics VRAM 6 GB",
+       "site:autodesk.com/support \"Revit 2025\" \"32 GB\" RAM",
+       "site:technodel.com Lenovo LOQ RTX 3050 16GB 800 Lebanon",
+       "\"LOQ 15IRX9\" \"Technodel\" \"$800\""
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn2search0",
+       "snippet": "Autodesk® Revit® 2025 Product Line System Requirements and Recommendations ... Memory | 32-GB RAM",
+       "title": "System requirements for Revit 2025 products",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-Revit-2025-products.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn2search1",
+       "snippet": "# Recommended computer specifications for AutoCAD and Revit 2026-09-29 ... Compare the processor, memory, graphics card, storage, and operating system requirements with the specifications of",
+       "title": "Help | Recommended computer specifications for AutoCAD and Revit | Autodesk",
+       "url": "https://help.autodesk.com/view/RVT/2025/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FRecommended-computer-specifications-for-AutoCAD-and-Revit.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn2search2",
+       "snippet": "Autodesk® Revit® 2025 Product Line System Requirements and Recommendations ... Memory | 8 GB RAM | 16 GB RAM | 32 GB RAM",
+       "title": "Help | System requirements for Revit 2025 products | Autodesk",
+       "url": "https://help.autodesk.com/view/RVT/2025/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FSystem-requirements-for-Revit-2025-products.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn2search3",
+       "snippet": "2023-10-08 ... * Check the system requirements for Revit and have at least the recommended requirements. ... * The swap disk will help prevent instability",
+       "title": "Help | Instability in Revit due to low available RAM | Autodesk",
+       "url": "https://help.autodesk.com/view/RVT/2025/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FInstability-in-Revit-due-to-low-available-RAM.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn2search4",
+       "snippet": "Note: It is recommended your computer has the following to take advantage of Accelerated Graphics: ... * RAM shortages will impact all performance and display",
+       "title": "Enable Accelerated Graphics",
+       "url": "https://help.autodesk.com/cloudhelp/2027/ENU/RevitLT-DocumentPresent/files/GUID-0AD72A01-3100-4EB2-997A-1CA3F0982DAF.htm"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn2search5",
+       "snippet": "# What graphics card will provide the best performance in Revit? ... * RAM (the speed with which the RAM reads and writes memory will",
+       "title": "Help | What graphics card will provide the best performance in Revit? | Autodesk",
+       "url": "https://help.autodesk.com/view/RVT/2025/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FRevit-What-Graphics-card-will-give-the-best-performance.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn2search6",
+       "snippet": "Autodesk Support ... Autodesk® Revit® 2026 Product Line System Requirements and Recommendations ... Memory | 8 GB RAM | 16 GB RAM | 32 GB",
+       "title": "System requirements for Revit 2026 products",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-Revit-2026-products.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn2search7",
+       "snippet": "Autodesk® Revit® software products will use multiple cores for many tasks. Memory | 32 GB RAM or higher ... NET 8 Note: For versions 2026.5",
+       "title": "Help | System requirements for Revit 2026 products | Autodesk",
+       "url": "https://help.autodesk.com/view/RVT/2026/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FSystem-requirements-for-Revit-2026-products.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn2search8",
+       "snippet": "Nov 12, 2025 ... How much RAM memory will Revit project require? ... * (Amount of RAM on your computer) / 20 = (The maximum",
+       "title": "How to calculate RAM required for a specific project size in Revit",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Revit-How-to-calculate-required-RAM-specific-to-a-project-size.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn2search9",
+       "snippet": "22 octobre 2026 ... Carte graphique compatible DirectX® 11 avec Shader Model 5 et 4 Go minimum de mémoire vidéo ... Version de Desktop Connector",
+       "title": "Configuration requise pour les produits Revit 2025",
+       "url": "https://www.autodesk.com/fr/support/technical/article/caas/sfdcarticles/sfdcarticles/FRA/System-requirements-for-Revit-2025-products.html?msockid=27f407b2b2a2616614231103b39b609d"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search10",
+       "snippet": "Image: Technodel Computers ... * Image: Lenovo LOQ 15IRX9 USD 800 قابل للتفاوض",
+       "title": "Lenovo - لابتوب، تابلت و كمبيوتر للبيع في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/electronics-home-appliances/laptops-tablets-computers/q-lenovo/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn2search11",
+       "snippet": "* According to the system requirements for Revit 2026, 16 GB RAM is the minimum requirement to work with simple projects.",
+       "title": "High usage of RAM for some machines when working in Revit",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/High-usage-of-RAM-for-some-machines-when-working-in-Revit.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.autodesk.com",
+       "ref_id": "turn2search12",
+       "snippet": "- Minimum RAM is 1 GB, but 4GB is highly recommended. ... - The quantity of RAM available to the Revit platform is partially dependent",
+       "title": "Untitled",
+       "url": "https://images.autodesk.com/adsk/files/revit_tech_note.pdf#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "revit.downloads.autodesk.com",
+       "ref_id": "turn2search13",
+       "snippet": "- Minimum RAM is 4 GB but 16GB is recommended. ... - The quantity of RAM available to Revit is partially dependent on the Windows",
+       "title": "Autodesk Whitepaper A4 size",
+       "url": "https://revit.downloads.autodesk.com/download/2017RVT_RTM/Docs/InProd/Autodesk_Revit_2017_Model_Performance_Technical_Note.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "static.au-uw2-stg.autodesk.com",
+       "ref_id": "turn2search14",
+       "snippet": "Recommended PC Specs: ... CPU: Intel i5-4590 / AMD FX 8350 equivalent or greater ... Your Revit workstations can probably get by on less than",
+       "title": "AUTODESK UNIVERSITY",
+       "url": "https://static.au-uw2-stg.autodesk.com/handout_20890_AR20890_20-_20Revit_20to_20Real_20Time_20-_20Best_20Practices_20for_20Preparing_20Any_20Design_20for_20Virtual_20Exploration.pages.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.autodesk.com",
+       "ref_id": "turn2search15",
+       "snippet": "For the Windows operating system swap file, it is recommended that you set both the minimum and maximum settings to the same value, which should",
+       "title": "Untitled",
+       "url": "https://images.autodesk.com/adsk/files/revit_tech_note.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "static.au-uw2-prd.autodesk.com",
+       "ref_id": "turn2search16",
+       "snippet": "According to the Revit Help system, which has incorporated the Autodesk Revit Model Performance Technical Note⁹, Revit 2020 supports multithreading in certain operations: ... -",
+       "title": "Building the Best BIM, 3D, VR, and Reality Capture Workstations, 2019 Edition",
+       "url": "https://static.au-uw2-prd.autodesk.com/Additional_Class_Materials_AS322885_Matthew_Stachoni.pdf#page=22"
+      },
+      {
+       "type": "text_result",
+       "domain": "static.au-uw2-prd.autodesk.com",
+       "ref_id": "turn2search17",
+       "snippet": "A Hardware Wonk's Guide to Specifying the Best 3D and BIM Workstations, 2016 Edition ... With operating systems getting more complex and RAM being so",
+       "title": "IT10685 A Hardware Wonk's Guide to Specifying the Best 3D BIM Workstations, 2015 Edition",
+       "url": "https://static.au-uw2-prd.autodesk.com/handout_21325_IT21325-Stachoni-AU2016.pdf#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 142",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UcJ_VLr2cbuJxszSkwHO2ty0dCLYaPh3WC_l3Ieb-7D0v1VuFVOpFeqPWkYrXNoTnYbpQ30Fqy-ee9cNvGz2w0feDW0x2LnbFjVzeXzBaOcGEEVvEnJXiZ4WUz4CXr65axL3ahwj6C9nyAxIHKSTrbYQt6z0Hzf2auCnjk6P5kb-lYide2Ad-e76mkjxnDVIz0SGyXAA8L4Fx9kQOsjsh-v3IYWd6TTCIxcqJLcR1CGXkBPr7vaAx8DiSAg3F-jP",
+       "title": "Lenovo LOQ 15 RTX 3050, i5, 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e1840131-a299-4b66-8477-516993c9d9a9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpromax.store",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 233",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5JwM4-p8EP1cibhNSUwIQ5LWld_6UQVcnF7osyJn47fpdYlfNbrfSWgY7TVE83edwtawNrwfYM9S7105Yi7b7X3kFP7FjZ-ham1V-8Zm-S1vxSBa-LyHQGYMxIHPxZmg",
+       "title": "Asus TUF Gaming A15 — $845 | IT Promax Store",
+       "url": "https://www.itpromax.store/product/asus-tuf-gaming-a15-ryzen-7-16gb-512gb-ssd-156-rtx-3050-win11-tax-included"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtech-store.com",
+       "ref_id": "turn2view2",
+       "snippet": "Total lines: 318",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/OVU8vd4-VRTTPCXIy3G98v5YmdNcrQ6bsS8_DTq36lHkju8YHp3UyaC_XQfdlHiZq9_5KGNKN_UrgXkrA7D7yLjiHHy_fJm9IFgGg-RSMW7A_E1UYeoD_ne7dDxwA-yn_T67-MnCV7Dd2g4HT8me8_r0l9jI5lhwWkNDIcmTaRkNcXUhGiBVsKXfj0JfGnNV",
+       "title": "Laptops Lebanon - Work & Gaming Laptops | LebTech store Lebanon",
+       "url": "https://lebtech-store.com/collections/laptops-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "laptopsking.com",
+       "ref_id": "turn2view3",
+       "snippet": "Total lines: 181",
+       "title": "Entry Level Gaming Laptops in Lebanon | RTX 3050 & 4050 | Laptops King – Laptops King | Lebanon",
+       "url": "https://laptopsking.com/collections/entry-level-gaming-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "safalb.com",
+       "ref_id": "turn2view4",
+       "snippet": "Total lines: 222",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/n1KGG1Xw7adnWMKYURsGCFs7p_vszTQGl9YsLjWNPFDSdWJeBg-J4S6VHvzUkJT7hBbyWYN5trBE0-n_FPLknVAn1afMsIaKvguvlTirdglapVQ6VVvgZeiCe5ab_3g_",
+       "title": "Lenovo LOQ 15ARP9 15.6\" 144Hz Gaming Laptop, AMD Ryzen 5 7235HS 12GB RAM 512GB NVME SSD NVIDIA GeForce RTX 4050 6GB Wind 11 | Safa Computers",
+       "url": "https://safalb.com/product-lenovo-loq-15arp9-15-6-144hz-gaming-laptop-amd-ryzen-5-7235hs-12gb-ram-512gb-nvme-ssd-nvidia-geforce-1482"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"New Lenovo LOQ 15 Gaming Laptop\" \"Ryzen 7 7435HS\" \"$900\" Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"New Lenovo LOQ 15 Gaming Laptop\" \"Ryzen 7 7435HS\" \"$900\" Lebanon",
+       "site:technodel.com \"RTX 4060\" LOQ Ryzen 7 7435HS 16GB Lebanon",
+       "site:technodel.com \"RTX 3050 6GB\" \"i7-13650HX\" Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search0",
+       "snippet": "New Lenovo LOQ 15 Gaming Laptop | AMD Ryzen 7 7435HS | 16GB RAM | 512GB SSD | RTX 4060 | 15.6\"↓ 16GB RAM↓ 512GB",
+       "title": "Lenovo LOQ 15 RTX 5050, i7, 24GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/803b8916-53ff-40db-b76a-9248debb6bd7"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search1",
+       "snippet": "New Lenovo LOQ 15 Gaming Laptop | AMD Ryzen 7 7435HS | 16GB RAM | 512GB SSD | RTX 4060 | 15.6\"RTX 4060 | Technodel",
+       "title": "Lenovo LOQ 15 RTX 5050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/45379cf6-2de6-45eb-b449-7947979d8238"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search2",
+       "snippet": "Lenovo LOQ 15 i7-13650HX 24GB 1TB 15.6″ RTX 5050 8GB↑ 1TB RTX 5050 | ITWorks Lebanon | $900 | View → New Lenovo LOQ 15",
+       "title": "Lenovo LOQ 15 RTX 3050, i7, 24GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bf50f3eb-d477-4f51-a6bb-f27bc6d9a56a"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search3",
+       "snippet": "Lenovo LOQ 15 i7-13650HX 24GB 1TB 15.6″ RTX 5050 8GB↑ 24GB RAM RTX 5050 Core i7 | ITWorks Lebanon | $900 | View → New",
+       "title": "Lenovo LOQ 15 RTX 3050, i5, 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e1840131-a299-4b66-8477-516993c9d9a9"
+      },
+      {
+       "type": "text_result",
+       "domain": "ncslb.com",
+       "ref_id": "turn3search4",
+       "snippet": "Online store · delivered to your door$5 delivery anywhere in Lebanon · 1–3 days WhatsApp support Mon–Fri 10–6 · Sat 10–3 ... $900 Options ...",
+       "title": "Laptops in Lebanon – Gaming, Business & Student Laptops | NCS",
+       "url": "https://ncslb.com/collections/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "ncslb.com",
+       "ref_id": "turn3search5",
+       "snippet": "# Laptops in Lebanon ... $900 Options ... Lenovo LOQ Essential 15IRX11 83SC007RUS Gaming Laptop ... AMD Ryzen 7 7435HS 8GB RAM 512GB SSD",
+       "title": "Laptops in Lebanon – Gaming, Business & Student Laptops | NCS",
+       "url": "https://ncslb.com/collections/laptops?page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "slickdeals.net",
+       "ref_id": "turn3search6",
+       "snippet": "Lenovo LOQ Laptop: 15.6\" FHD 144Hz, Ryzen 7 74355HS, RTX 4070, 16GB RAM, 512GB SSD ... # Lenovo LOQ Laptop: 15.6\" FHD 144Hz, Ryzen 7",
+       "title": "Lenovo LOQ Laptop: 15.6\" FHD 144Hz, Ryzen 7 74355HS, RTX 4070, 16GB RAM, 512GB SSD $900",
+       "url": "https://slickdeals.net/f/17821206-lenovo-loq-15-15-6-144hz-fhd-ips-ryzzen-7-7435hs-rtx-4070-16gb-ddr5-512gb-gen4-ssd-899-99-f-s"
+      },
+      {
+       "type": "text_result",
+       "domain": "topbestlaptops.com",
+       "ref_id": "turn3search7",
+       "snippet": "Best Buy’s clearance listing for the LOQ 15 (Ryzen 7 7435HS, RTX 4060, 16GB, 512GB) now reads “this item is no longer available in new",
+       "title": "Best Gaming Laptop Under $1000 (2026) – Top Best Laptops",
+       "url": "https://topbestlaptops.com/best-gaming-laptop-under-1000/"
+      },
+      {
+       "type": "text_result",
+       "domain": "slickdeals.net",
+       "ref_id": "turn3search8",
+       "snippet": "Lenovo LOQ Laptop: 15.6\" FHD 144Hz, Ryzen 7 74355HS, RTX 4070, 16GB RAM, 512GB SSD ... # Lenovo LOQ Laptop: 15.6\" FHD 144Hz, Ryzen 7",
+       "title": "Lenovo LOQ Laptop: 15.6\" FHD 144Hz, Ryzen 7 74355HS, RTX 4070, 16GB RAM, 512GB SSD $900",
+       "url": "https://slickdeals.net/f/17821206-lenovo-loq-15-15-6-144hz-fhd-ips-ryzzen-7-7435hs-rtx-4070-16gb-ddr5-512gb-gen4-ssd-899-99-f-s?src=category_page"
+      },
+      {
+       "type": "text_result",
+       "domain": "bekam.ai",
+       "ref_id": "turn3search9",
+       "snippet": "Lenovo LOQ 15ARP9 83JC001HED GAMING LAPTOP AMD Ryzen 7 7435HS 12GB RAM 512GB SSD NVIDIA GeForce RTX 4060 15.6\" FHD IPS 1",
+       "title": "Compumarts: العروض والأسعار | بكام",
+       "url": "https://bekam.ai/stores/compumarts/"
+      },
+      {
+       "type": "text_result",
+       "domain": "sharpest.ai",
+       "ref_id": "turn3search10",
+       "snippet": "As of Nov 11, 2026, Lenovo LOQ 15 on eBay: used listings start at $524 (median $898); new from $1,000; refurb from $750. ... 7",
+       "title": "Lenovo LOQ 15 price: from $524 on eBay, typical $1,051",
+       "url": "https://sharpest.ai/laptops/lenovo-loq-15"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.newegg.com",
+       "ref_id": "turn3search11",
+       "snippet": "Lenovo LOQ Gaming Laptop, 15.6\" 144Hz FHD Display, AMD Ryzen 7 7435HS Upto 4.5GHz, 16GB RAM, 512GB SSD, NVIDIA GeForce RTX 4060, Backlit keys, Windows",
+       "title": "Lenovo Gaming Laptops | Newegg",
+       "url": "https://www.newegg.com/Lenovo-Gaming-Laptops/BrandSubCat/ID-10418-3365/Page-4?msockid=3cf7a72051ba61570e66b18450ac6005"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon laptop RTX 3050 16GB price in stock $700 laptop Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon laptop RTX 3050 16GB price in stock $700 laptop Lebanon",
+       "site:lebtechlb.com/laptop \"RTX 3050\" \"16GB RAM\" Lebanon $",
+       "site:ayoubcomputers.com RTX 3050 laptop 16GB Lebanon",
+       "site:pcandparts.com \"RTX 3050\" laptop 16GB Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news12",
+       "snippet": "You can also save $700 on the HyperX Omen 15 and a mind-blowing $1,100 off the HP OmniBook X! ... That's considerably higher than last",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ahHLSpVE-jnvadLlKqNaE7ZQ-dlj2vjvJsgmL9-XVhf0lsKRv7IeaVycCmRbb4X7Pcao_ltQERV9S-FRxF7Ka7B25H22lMewakd5ss2yZAvwYiTP8EGqF0hY0RcQYi1n",
+       "title": "Cyber Monday laptop deals are here - save up to $1,100 on MacBooks, Dell, HP, Acer and more",
+       "url": "https://www.tomsguide.com/computing/laptops/cyber-monday-laptop-deals-are-here-save-up-to-usd1-100-on-macbooks-dell-hp-acer-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn4news13",
+       "snippet": "Nitro V 16S | RTX 5070 (85 W) | 16 GB DDR5: was $1519.99 now $1499.99 In these RAMpocalypse-infested times, you have to sacrifice something",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fceqLAI84VuHwaskCzIsuj1yIDC5SRv6SxV1IojZZM3B42cYDlJjYct9ptK_nFhNkKQc7bLm72tczSy164wV8S_kpHLCCRJmOxDKJB57vfHyyX-UXSwb8sJOkvb3v82K",
+       "title": "Best deals on gaming laptops",
+       "url": "https://www.pcgamer.com/gaming-laptop-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn4news14",
+       "snippet": "There was a time when we'd recommend the Lenovo IdeaPad Slim 3x any day of the week for its snappy performance with Qualcomm's efficient Snapdragon",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TPpnSpS1ZgMbMMqUDd8FI0scjkQMJ1SqquBNJ3r_82jElrDeLMRuwB4KW5t0ekUcIXgbF-yRPbJo_vzo1C1Z4qdExZphrWig_3bCtjVSEg39Kg-3VlOsZChg4NFoXtNY",
+       "title": "Lenovo's IdeaPad Slim 3x price drop makes it a budget-friendly pick for Cyber Monday",
+       "url": "https://www.windowscentral.com/hardware/laptops/lenovo-ideapad-slim-3x-budget-friendly-early-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn4news15",
+       "snippet": "This RTX 5060-equipped Lenovo for $1,250 is one of the best gaming laptop deals I've seen in months ... Key specs: RTX 5060 (115 W)",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3DuOibsEZWeIQultqp5eKZHQ2-1mGNs-FC4ZJ0QZ0N_ivV_2pYhEFRAqW8eVCjbbxyceIYtfttNjkFcteFkExG2H4TcAhkg8yRw8ZuAfWnqI7NRuNkepbyuqIEUywS2e",
+       "title": "This RTX 5060-equipped Lenovo for $1,250 is one of the best gaming laptop deals I've seen in months",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/this-oled-equipped-lenovo-for-usd1-250-is-the-best-gaming-laptop-deal-ive-seen-in-months-as-black-friday-bears-fruit-once-more/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news16",
+       "snippet": "Yoga Slim 7X 14.5-inch OLED | X Elite / 32GB / 1TB SSD: was $2799 now $1998 This Snapdragon-powered laptop has an impressive spec for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/t9rBmJO4wiDYEKmZxmk7chRpXh7dRWLuzeb4us7WWU1nR_V_VVG67K8k9K3zhRPuPvOlnyR8Hb6FQE0kyiFQPfBOvdqJ-XhMgk3FpCjGuaswpZ97-_GOpQxnwNasLL4M",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn4news17",
+       "snippet": "IdeaPad Slim 3i 15.3\" 2K Touchscreen Laptop (Intel Core 7 350 2026 CPU, 16GB RAM, 512GB SSD): was $949.89 now $791.91 Meet your daily productivity",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/t68XO_Dq3groAeCzl-dztE-ukmW9nQnHQH8tfc1BBNTxbV04YbqUkzPuHhSWArm4MPupc3uMu6cZWGQ9GbF4m-cIgH8COvD-cCHvkENrSoAWYkxZjU_w0F_JlEaaxQZ3",
+       "title": "At $1,000, this Lenovo laptop was hard to recommend. But a 17% discount changes that",
+       "url": "https://www.windowscentral.com/hardware/laptops/i-wouldnt-recommend-this-lenovo-laptop-at-usd1-300-but-for-usd600-its-a-completely-different-story"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search0",
+       "snippet": "Multitech LB Cheapest Core i5 · RTX 3050 · 16GB RAM · 15\" | $660 | In stock | Visit shop →details ... Lowest price",
+       "title": "Lenovo LOQ 15iax9e 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-loq-15iax9e-16gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "telerock-lb.com",
+       "ref_id": "turn4search1",
+       "snippet": "Featured Most relevant Best selling Alphabetically, A-Z Alphabetically, Z-A Price, low to high Price, high to low Date, old to new Date, new to old",
+       "title": "New Laptops",
+       "url": "https://telerock-lb.com/collections/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn4search2",
+       "snippet": "Lenovo LOQ 15IAX9E 83LK00CVUS Laptop Luna Grey – Intel Core i5-12450HX, 512GB NVMe SSD, 16GB DDR5, 15.6″ FHD (1920×1080) IPS 300nits Anti-glare, 100% sRGB, 144Hz,",
+       "title": "Lenovo LOQ 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/fd52d517-10b0-4eaa-908c-edc8d18000b0"
+      },
+      {
+       "type": "text_result",
+       "domain": "abdlaptop.shop",
+       "ref_id": "turn4search3",
+       "snippet": "[Input] 16GB RAM / 512GB NVMe ... Brand new gaming laptop with an RTX 3050 and a fast 144Hz screen. ... 144hz, brand-new, core-i5, gaming-laptop,",
+       "title": "HP Victus 15-FA2013DX New — RTX 3050 144Hz | Lebanon – ABD LAPTOP",
+       "url": "https://abdlaptop.shop/products/hp-victus-15-fa2013dx"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search4",
+       "snippet": "Image: Lenovo LOQ 15AHP9 15.6\" FHD IPS 144Hz - 16GB - 512GB SSD - AMD Ryzen 7 7445HS - RTX 3050 6GB | 83DX00F1PB ...",
+       "title": "Lenovo LOQ 15AHP9 RTX 3050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0168bbb8-c6d9-4922-8b4f-0055e4da64e0"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search5",
+       "snippet": "LENOVO LOQ 15AHP9 Gaming Laptop – Ryzen 7 7445HS, RTX 3050 6GB, 16GB DDR5-5600, 512GB SSD, 15.6\" FHD 144Hz IPS | 83DX00F1PB | Lebanon Stores",
+       "title": "Lenovo LOQ 15AHP9 RTX 3050, 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b9c23c28-c426-4d9b-b407-04a1efd0c192"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search6",
+       "snippet": "### Dell Inspiron 16 Plus 7640 Laptop- 16.0″ Display, Intel Core Ultra 7-155H, 16GB RAM, 1TB SSD, RTX 4060 8GB, Windows 11 ... ### Lenovo",
+       "title": "Laptops at Techzone - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/techzone.com.lb/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search7",
+       "snippet": "Image: Lenovo LOQ 83DX00EYPB – Ryzen 7 16GB 512GB SSD RTX 3050 15.6″ (TAX included) ... As of 3 Dec 2026, the Lenovo LOQ 83DX00EYPB",
+       "title": "Lenovo LOQ 83DX00EYPB 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/772445e3-287f-483c-99bd-b886286b5c4d"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search8",
+       "snippet": "ASUS TUF Gaming A15 Laptop – Ryzen 7 7445HS, RTX 3050 4GB GDDR6, 16GB DDR5-5600, 512GB PCIe 4.0 SSD, 15.6\" FHD 144Hz, Windows 11 Home",
+       "title": "ASUS TUF A15 RTX 3050, 8GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/28c431da-fab5-4f0e-990b-8c4ae6cb5c4f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4search9",
+       "snippet": "# Rtx 3050 in Lebanon ... * Image: RTX3050 6GB HP Victus Laptop ... USD 700 Negotiable",
+       "title": "Rtx 3050 in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-rtx-3050/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn4search10",
+       "snippet": "LENOVO LOQ Intel Core I5 13450HX RTX 3050 6GB Core i5↑ 15.6\" | Multitech LB | $799 | View → ... Lenovo LOQ 15IRX9, Intel",
+       "title": "Lenovo LOQ 15IRX9 16GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/eb683f93-2a53-4a08-8719-0d96433a3cb4"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search11",
+       "snippet": "Full Specifications Model / MTM: 83LK00CVUS (Lenovo LOQ 15IAX9E) Operating System: Windows 11 Home Processor: Intel® Core™ i5-12450HX (8 Cores / 12 Threads, P-core up",
+       "title": "Lenovo LOQ 15IAX9E RTX 3050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ced76a0b-72b7-496c-b1e7-63ed0207f6de"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit18",
+       "snippet": "Lenovo Loq gaming laptop i5 12450Hx rtx 3050 6gb ... \\-16gb rams ddr5 ... Price: 650 + free bag",
+       "title": "Lenovo loq i5 12450hx Rtx 3050 6gb 650 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1w1er5i/lenovo_loq_i5_12450hx_rtx_3050_6gb_650_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ifixlb.com",
+       "ref_id": "turn4search19",
+       "snippet": "| DELL | VOSTRO 15 7510 | 15.6 INCH | C.I7-11TH | 16GB | 256GB | GeForce RTX 3050 4GB | 1 | $670 |",
+       "title": "CHECK MORE PAGES",
+       "url": "https://ifixlb.com/storage/2025/07/NEW-LIST-WIN.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit20",
+       "snippet": "\\-RTX 3050 6GB Dedicated ... W it's worth it to go pc, pc li s3ro 700$ performs like 1300$ laptop bhal as3aar tb3un lyom ...",
+       "title": "Hp victus Rtx 3050 i5 13400 620 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1va2tfq/hp_victus_rtx_3050_i5_13400_620_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit21",
+       "snippet": "Acer Nitro V15 Core Ultra 5 Rtx 3050 6gb 16gb rams ddr5 ... \\-Rtx 3050 6gb",
+       "title": "Acer Nitro V15 core ultra 5 Rtx 3050 6gb 16gb rams ddr5 650 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1vivtns/acer_nitro_v15_core_ultra_5_rtx_3050_6gb_16gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit22",
+       "snippet": "I'm thinking that after 1 or 2 month bdi jib laptop bs I don't know wen and chi jib my budget is between 700-800$ I",
+       "title": "Buying a laptop in Lebanon",
+       "url": "https://www.reddit.com/r/lebanonLounge/comments/1wzys5q/buying_a_laptop_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit23",
+       "snippet": "**Country**: Lebanon ... \\- a brand new Lenovo LOQ (i5-12450HX with 16GB RAM and RTX3050)for $700",
+       "title": "$500-$9000 Lebanon - Teacher + Moderate Gaming + Simple 3D Diagrams for Geometry Course",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1tp06kd/5009000_lebanon_teacher_moderate_gaming_simple_3d/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit24",
+       "snippet": "Budget : 700 -1000$ max ... you got 3 laptops to look for Lenovo LOQ, Asus Tuf and HP Victus but I am not sure",
+       "title": "Buying a new laptop .",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1vzn721/buying_a_new_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit25",
+       "snippet": "Lenovo LOQ i5 12th gen HX, RTX 3050 6gb Vram, 16gb Ram 755$ (im in Lebanon/Middle East so idk how prevalent motherboard issues are here)",
+       "title": "Looking for a budget gaming laptop, this is my best finds.",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1iknckf"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn4search26",
+       "snippet": "original price:1050$ - discounted price: 1000$ ... Intel Core 7 240H 16GB DDR5 512 GB NVME RTX 5050 8GB DD7 RGB key.",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/liste-2024.pdf#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube27",
+       "snippet": "#lenovo #legion #legion5pro #legion5 #pro #laptop #16inch #165hz #refreshrate #laptops #corei7 #i7 #ram #ssd #rtx3050 #gaming #engineering #design #video_editing #programming #vram #windows #win10 #ms",
+       "title": "Lenovo Legion 5 Pro 82JF / 16ITH6 i7-11800H RTX 3050 165HZ 16\" GAMING LAPTOP PREVIEW - YouTube",
+       "url": "https://www.youtube.com/watch?v=2Z_GIiN5AR8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit28",
+       "snippet": "Gaming Laptop Lenovo loq Rtx 3050 6gb Ryzen 5 7235HS 12gb rams ddr5 \\-Rtx 3050 6gb edition",
+       "title": "Gaming laptop lebovo loq Rtx 3050 6gb 550 usd new condition ob",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1tigq0p/gaming_laptop_lebovo_loq_rtx_3050_6gb_550_usd_new/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit29",
+       "snippet": "Cheapest gaming laptop is a hp victus 15 rtx 3050 6vram, better than cheap msi and jst add 8gb ram if it has only 8.",
+       "title": "Laptop prices",
+       "url": "https://www.reddit.com/r/lebanon/comments/1y1qve8/laptop_prices/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube30",
+       "snippet": "#asus #rog #zephyrus #g15 #gaming_laptop #15inch #165hz #qhd #laptops #ryzen9 #r9 #16gbram #gamers #40gbram #asmr #1tbssdnvme #ssdnvme #rtx3080 #rgbkeyboard #gaming #engineering #design #video_editing",
+       "title": "Laptops King Lb - YouTube",
+       "url": "https://www.youtube.com/channel/UCn8RJS7R42aLmArHXHCmqFw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit31",
+       "snippet": "Planning to buy a new laptop with a budget of $700 or less, main priorities a 15\" + screen with good quality and brightness, smooth",
+       "title": "Laptop Recommendations and where to buy in lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1qdf9uz/laptop_recommendations_and_where_to_buy_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "simonian.store",
+       "ref_id": "turn4search32",
+       "snippet": "# Lenovo LOQ 15 Gaming Laptop Ryzen 7 250, 16GB, 512GB SSD, 15.3\", RTX 5050, Surge Green, Windows 11 ... Scan for the price, every",
+       "title": "Lenovo LOQ 15 Gaming Laptop",
+       "url": "https://simonian.store/img/1794819415187-lenovo-loq-15-83tn006bpb-spec-sheet.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "simonian.store",
+       "ref_id": "turn4search33",
+       "snippet": "# MSI Katana 15 Gaming Laptop ... **Graphics:** RTX 4050 ... | RAM | 16 GB | ... Scan for the price, every version and",
+       "title": "MSI Katana 15 Gaming Laptop, Spec Sheet | SIMONIAN Store",
+       "url": "https://simonian.store/img/1795033829578-msi-katana-15-b13vek-spec-sheet-simonian-store.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news38",
+       "snippet": "As part of Best Buy's 'Black Friday in July' sale, the HP Victus 15.6in laptop has dropped to $700 (was $1250), saving you a chunky",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/H7zV9bGxe0Pp0VRg55p5otGbs6dIvvs1RKC4a1XaFV9djSbgAwo6l1ZwRBBYfAZqZO8PLCfZT8SioCZIFAIp7FajykA4-6Q_25hK1EOEi1RsWdraFBWXBChFTlgql4aB",
+       "title": "Best Buy Black Friday in July: Save $550 on the HP Victus, one of our our favorite budget laptops for creators with Ryzen 5 and RTX 3050 performance",
+       "url": "https://www.techradar.com/pro/best-buy-black-friday-in-july-save-usd550-on-the-hp-victus-one-of-our-our-favorite-budget-laptops-for-creators-with-ryzen-5-and-rtx-3050-performance"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news39",
+       "snippet": "The starting price on the LOQ Essential 15 is about as low as I've seen for a laptop of this quality. ... NVIDIA GeForce RTX",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KUC_VpgN2-9rmQu6PfqmYpbUetLfTWozvnXOYuL8lmwIsHhJ048yUcN_AklBDcSFrJx1iQcpuTiWL7atamlbagJdvfFg7JdBKzTHMb6ALEaPzLfSurVQYmYhOlND57v0",
+       "title": "I've tested several of the latest budget gaming laptops recently, and the Lenovo LOQ Essential 15 is the best value of them all",
+       "url": "https://www.techradar.com/computing/gaming-laptops/lenovo-loq-essential-15-gen-9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news40",
+       "snippet": "CPU: Up to Intel Core 7 240H | Graphics: Up to Nvidia GeForce RTX 5070 | RAM: 16GB DDR5 | Screen: 16-inch WUXGA (1920 x",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/aY8QdZjFzIwFSpYePnEpgEoSHq2I4mDckMtlt_gZQkZY7vhV83Gsd5gT56YCfl4QJniKkbyupNnk3mF61scMLWafzHc0WJNNONwsNJ6nxzCF6gR1hCx4foWw7Ui_f_g8",
+       "title": "The best budget gaming laptop in 2026: TechRadar's top tested picks for affordable gaming on the go",
+       "url": "https://www.techradar.com/best/best-cheap-gaming-laptops-2020-the-5-top-affordable-gaming-laptops"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 189",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6MdY3O4SSN5jqYf4fdC6vF8AwTMa8lISA-jRIGJ2eqRxO7AfFC_EZO3aNzNCVhzeDJN_ug0XlUYYGF_kIsKipLiJSJ3uBmTBm_iFC5WA-HMF386W9GDf720_6YTk8TCJ",
+       "title": "Lenovo LOQ 83LK00CVUS i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/fd52d517-10b0-4eaa-908c-edc8d18000b0"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 246",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xKVdBbP42U4HMA8zzRjItUFdHB7uIWha5AVZ2lpooUWlgbdY2U5LFfIdmmGTHoaZ_NRfg31rQBdS8F3PVZhgAweWvPhFpBi5_19_nFNTyewqMltUvmPYW4N7FyH-CtOh",
+       "title": "Lenovo LOQ 15IAX9E RTX 3050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ced76a0b-72b7-496c-b1e7-63ed0207f6de"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5view2",
+       "snippet": "Total lines: 147",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/eB26ymLnLYnprmWFp71eYs122cf1BEEpJHIHxJCmNzuG4bS1SukMpWONvoOi7iDv7mRp-gQ5iEa3IZDRMYOgKNjfEAgkRWXoqiN4wvDTSKH8vp-TE04z6U_fR08Rn0CKVo-OogUX0ypZnJ7RNQaK4eiGjiPtF3KHNn9PSqGpBwDXGLv1sm985jiLqhE-V1I0SFWnzkXRjAGoNQEyuxK81Q",
+       "title": "Lenovo LOQ 15iax9e 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-loq-15iax9e-16gb"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn6view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn6view1",
+       "snippet": "Total lines: 0",
+       "title": "mojitech.net",
+       "url": "https://mojitech.net/shop/brands/lenovo-brands/lenovo-loq-15iax9-83lk00cvus/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lenovo LOQ 15IAX9E 83LK0070DP memory slots upgrade 32 GB official PSREF ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lenovo LOQ 15IAX9E 83LK0070DP memory slots upgrade 32 GB official PSREF",
+       "Lenovo LOQ 15IAX9E i5-12450HX 16GB RTX 3050 6GB Lebanon Multitech"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "multitech-lb.com",
+       "ref_id": "turn7search0",
+       "snippet": "Image: LENOVO LOQ 15IAX9E 83LK0070DP Intel I5 12450HX RTX 3050 6GB",
+       "title": "LENOVO LOQ 15IAX9E 83LK0070DP Intel I5 12450HX RTX 3050 6GB - Multitech Computers Lebanon",
+       "url": "https://multitech-lb.com/product/lenovo-loq-15iax9e-83lk0070dp-intel-i5-12450hx-rtx-3050-6gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search1",
+       "snippet": "Multitech LB Cheapest Core i5 · RTX 3050 · 16GB RAM · 15\" | $660 | In stock | Visit shop →details ... ›What is",
+       "title": "Lenovo LOQ 15iax9e 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-loq-15iax9e-16gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search2",
+       "snippet": "LENOVO LOQ 15IAX9E 83LK0070DP Intel I5 12450HX RTX 3050 6GB Cheapest you're viewing this | Multitech LB | $660 | -",
+       "title": "Lenovo LOQ 15iax9e 16GB Price in Lebanon - 4 Shops | LebTech",
+       "url": "https://lebtechlb.com/product/43ddd9f6-9b4a-4782-90f4-ebdc48799b07"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.gtm.lenovo.com",
+       "ref_id": "turn7search12",
+       "snippet": "PSREF ... LOQ 15IAX9E ... [1] AI-Powered Gaming PCs feature Lenovo® AI Engine+ and NVIDIA® GeForce RTX™ GPUs to handle AI-driven tasks and ... Up",
+       "title": "PSREF\nProduct Specifications\nReference\nLOQ 15IAX9E",
+       "url": "https://psref.gtm.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn7search13",
+       "snippet": "LOQ 15IAX9E Lenovo PSREF Product Specifications Reference ... Up to 32GB DDR5-4800 **Memory Slots** One DDR5 SODIMM slot",
+       "title": "LOQ 15IAX9E",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.pdf?v=c3244069-8234-4ec6-8b57-ac877f99c7c3#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn7search3",
+       "snippet": "## LOQ 15IAX9E Lenovo LOQ 15IAX9E Marketing Name(Withdrawn)Image: Actions ... | Up to 32GB DDR5-4800 ... Model | 83LK00EYLM | 83LK00EWLM | 83LK00EXLM | 83LK00ESLM",
+       "title": "Product - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Product/LOQ_15IAX9E"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn7search4",
+       "snippet": "Image LENOVO LOQ 15IAX9E 83LK0070DP LAPTOP IN LEBANON ###### LENOVO LOQ Ai Core™ I5-12450HX 16GB DDR5 512ssd 15.6 144HZ RTX 3050 6GB call",
+       "title": "LENOVO LOQ Ai Core™ I5-12450HX 16GB DDR5 512ssd 15.6 144HZ RTX 3050 6GB call",
+       "url": "https://mediatechlb.com/product/lenovo-loq-15iax9e-83lk0070dp-2-years-warranty-core-i5-12450hx-16gb-ddr5-rtx-3050-6gb-laptop-in-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn7search5",
+       "snippet": "Lenovo LOQ 15IAX9E 83LK00CVUS Laptop Luna Grey – Intel Core i5-12450HX, 512GB NVMe SSD, 16GB DDR5, 15.6″ FHD (1920×1080) IPS 300nits Anti-glare, 100% sRGB, 144Hz,",
+       "title": "Lenovo LOQ 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/fd52d517-10b0-4eaa-908c-edc8d18000b0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.kingston.com",
+       "ref_id": "turn7search6",
+       "snippet": "# Lenovo - LOQ 15IAX9E ... 32 GB See memory upgrades ... 1 Slot(s) SD card ... 83LKxxx",
+       "title": "Memory for a Lenovo - LOQ 15IAX9E - Kingston Technology",
+       "url": "https://www.kingston.com/unitedkingdom/en/memory/search/model/110311/lenovo-loq-15iax9e?status=active"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search7",
+       "snippet": "LENOVO LOQ 15IAX9 83GS001CUS Intel I5 12450HX RTX 3050 6GB↓ 12GB RAM RTX 3050 | Multitech LB | $820 | View → Lenovo LOQ 15IAX9",
+       "title": "Lenovo LOQ 15IAX9 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d7295b0c-e6d8-47ff-b1e6-131ad505c733"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search8",
+       "snippet": "Full Specifications Model / MTM: 83LK00CVUS (Lenovo LOQ 15IAX9E) Operating System: Windows 11 Home Processor: Intel® Core™ i5-12450HX (8 Cores / 12 Threads, P-core up",
+       "title": "Lenovo LOQ 15IAX9E RTX 3050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ced76a0b-72b7-496c-b1e7-63ed0207f6de"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search9",
+       "snippet": "LENOVO LOQ 15IAX9E 83LK0070DP Intel I5 12450HX RTX 3050 6GB RTX 3050 Core i5↓ 15\" | Multitech LB | $660 | View →",
+       "title": "Lenovo LOQ 15iax9e 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/241a0418-cb08-4683-a1e0-b3b71887b024"
+      },
+      {
+       "type": "text_result",
+       "domain": "psreftest.lenovo.com",
+       "ref_id": "turn7search10",
+       "snippet": "Lenovo LOQ 15IAX9E Marketing Name ... Model | 83LK00EYLM | 83LK00EWLM | 83LK00EXLM | 83LK00ESLM | 83LK00ETLM | 83LK00EULM | 83LK00EVLM | 83LK00ERTA | 83LK0079FQ",
+       "title": "Product - Lenovo PSREF",
+       "url": "https://psreftest.lenovo.com/Product/LOQ/LOQ_15IAX9E?tab=model"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn7search11",
+       "snippet": "# LENOVO LOQ 15IAX9E 83LK00CVUS ... * Processor: Intel Core™ i5-12450HX ... * Graphics: NVIDIA RTX 3050 6GB ... Shop Lenovo laptops in Lebanon at",
+       "title": "LENOVO LOQ 15IAX9E 83LK00CVUS - Buy in Lebanon - CompuWorld",
+       "url": "https://www.compuworld.me/product/lenovo-loq-15iax9-83lk0062dp/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.regard.ru",
+       "ref_id": "turn7search14",
+       "snippet": "PSREF ... LOQ 15IAX9E 83LK003TPS ... Memory Slots ... Up to 32GB DDR5-4800 ... Storage Slot ... Please refer to the official Lenovo store website",
+       "title": "Document",
+       "url": "https://www.regard.ru/api/site/files/goodspdf/download/25230#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn7search15",
+       "snippet": "PSREF ... LOQ 15IAX9E ... [2] Installed memory is actually DDR5-5600 but may run as DDR5-4800 depending on the memory support capability of ... Storage",
+       "title": "PSREF\nProduct Specifications\nReference\nLOQ 15IAX9E",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IAX9E/LOQ_15IAX9E_Spec.PDF?v=f35e8b1e-54e4-4cb6-8b4d-b087dc99dde4#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube18",
+       "snippet": "# Lenovo LOQ: i5 12450HX | RTX 3050 6GB - Tested 17 Games in 2026 ... ● LAPTOP NAME: Lenovo LOQ 15IAX9",
+       "title": "Lenovo LOQ: i5 12450HX | RTX 3050 6GB - Tested 17 Games in 2026 - YouTube",
+       "url": "https://www.youtube.com/watch?v=hZhqu1B3z-s"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube19",
+       "snippet": "# Meccha Chameleon | Lenovo LOQ | RTX 3050 6GB | i5 12450HX | GameTest ... ● LAPTOP NAME: Lenovo LOQ 15IAX9",
+       "title": "Meccha Chameleon | Lenovo LOQ | RTX 3050 6GB | i5 12450HX | GameTest - YouTube",
+       "url": "https://www.youtube.com/watch?v=j41U8aFVT4s"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news31",
+       "snippet": "CPU: Intel Core i5-12450HX | Graphics: Nvidia GeForce RTX 3050, 6GB | RAM: 16GB DDR5 | Screen: 15.6-inch FHD (1920x1080), IPS, 144Hz, Anti-glare | Storage:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xww-5yLjmpIpOCSb0KmAf1bGWrwN7N5v8czC3mBx9Jjk9IHeGjw21QogP72ZPzr9MYgWIqJ-10TTMBJe9Cq3zi4TzUPQZcEOypksjn5bGJLyCd6N7EaFaUPKqA4otzTk",
+       "title": "The best laptops for kids in 2025: child-friendly laptops we've tested and reviewed",
+       "url": "https://www.techradar.com/news/best-laptops-for-kids"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news32",
+       "snippet": "Intel Core i5-12450HX (2.4GHz, 8 Cores) ... Geekbench 6 (Single Core): 2,207; (Multi Core): 8,297Cinebench R23 (Single Core): 1,588; (Multi Core): 9,774Cinebench R24 (Single Core):",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4e_rv8ZUU6Z2hnuNnvBHPTvEKc0S-A_82_w-nzXouTq2y0u6S3r5zkhYh6SZ3jnDXc1_TB9v_9dS_5DhJ0_NonlcSm5BL48u0bZk11lJ87pQzzv4-VhfaeBkEB-4a_Up",
+       "title": "I've tested several of the latest budget gaming laptops recently, and the Lenovo LOQ Essential 15 is the best value of them all",
+       "url": "https://www.techradar.com/computing/gaming-laptops/lenovo-loq-essential-15-gen-9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn7news33",
+       "snippet": "Compared with pretty much every other RTX 5060 gaming laptop we've tested, the Lenovo LOQ 15 comes out on top. ... It's also easily remedied",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/DCiNepmaTND9nr8XbeoY2C-1280-80.jpg",
+       "title": "This remains the best-value gaming laptop deal I've seen over Prime Day and I actually can't believe it's still available to buy",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/so-i-just-crowned-this-the-best-budget-gaming-laptop-and-lenovo-goes-and-cuts-the-price-by-usd500/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn7news34",
+       "snippet": "Model No: 15AHP10CPU: AMD Ryzen 7 250GPU: Nvidia RTX 5060 115WRAM: 16 GB DDR5-5600Storage: 512 GB PCIe 4.0 SSDScreen Size: 15.6-inch IPSRefresh Rate: 144 HzResolution:",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/zyNjRStgXyRN4yGhux3GYP-1280-80.jpg",
+       "title": "Lenovo LOQ 15 Gen10 review",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/lenovo-loq-15-gen10-review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news35",
+       "snippet": "Designed for affordable, entry-level gaming, this particular LOQ model sports an Intel Core i5-12450HX processor and Nvidia RTX 2050 GPU, underpinned by 16GB of RAM,",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/78KuL9L6xCzFLSEGcCFRHB-845-80.jpg",
+       "title": "Lenovo beats everyone to EOFY sales with huge early discounts on home, gaming and work laptops",
+       "url": "https://www.techradar.com/computing/windows-laptops/lenovo-beats-everyone-to-eofy-sales-with-huge-early-discounts-on-home-gaming-and-work-laptops"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:autodesk.com/support/technical/article AutoCAD 2026 system requirements 16 GB memory 32 GB ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:autodesk.com/support/technical/article AutoCAD 2026 system requirements 16 GB memory 32 GB",
+       "site:help.autodesk.com AutoCAD 2026 recommended 32 GB RAM graphics card system requirements"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn8search0",
+       "snippet": "System requirements for AutoCAD 2026 including Specialized Toolsets (Windows) ... Display Card | Recommended: Mac native installed graphics cards ... Memory | 32 GB RAM",
+       "title": "AutoCAD 2026 Help | System requirements for AutoCAD 2026 including Specialized Toolsets | Autodesk",
+       "url": "https://help.autodesk.com/view/ACD/2026/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FSystem-requirements-for-AutoCAD-2026-including-Specialized-Toolsets.html&utmsource=openai"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn8search1",
+       "snippet": "# System requirements for AutoCAD 2026 including Specialized Toolsets Autodesk Support ... Memory: basic: 16 GB, recommended: 32 GB",
+       "title": "System requirements for AutoCAD 2026 including Specialized Toolsets",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-AutoCAD-2026-including-Specialized-Toolsets.html?msockid=02529d6f696e62193ed88b8b684e638d"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn8search2",
+       "snippet": "2026-06-11 ... When trying to decide hardware components to run AutoCAD and AutoCAD specialized toolsets, it's best to refer to the System requirements for AutoCAD.",
+       "title": "AutoCAD 2026 Help | Which hardware components are important for the use of AutoCAD and AutoCAD specialized toolsets? | Autodesk",
+       "url": "https://help.autodesk.com/view/ACD/2026/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FWhich-hardware-components-are-significant-for-the-use-of-AutoCAD.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn8search3",
+       "snippet": "* Make sure your hardware exceeds the minimum system requirements for the AutoCAD-based product. ... Add up the amount of RAM and hard drive space",
+       "title": "FAQ: How Can I Improve the Performance of an AutoCAD-based Product?",
+       "url": "https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-Customization/files/GUID-7ACCD6D8-BCB2-477C-AB38-977A935F7C4D.htm"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn8search4",
+       "snippet": "* Computer specifications do not meet the criteria outlined in the System Requirements for the version of AutoCAD in use. This includes amount of RAM,",
+       "title": "AutoCAD 2026 Help | Guide: Slow or poor performance in AutoCAD | Autodesk",
+       "url": "https://help.autodesk.com/view/ACD/2026/ENU/?caas=caas%2Fguidedtroubleshooting%2Fcsp%2FKCjjXn3mS1rCI8FOR53az.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn8search5",
+       "snippet": "2026-02-12 ... * Using a graphics card that does not meet AutoCAD's system requirements. ... * Ensure enough memory is available on the system. 16gb",
+       "title": "Autodesk Civil 3D 2026 Help | Cursor flickers and unable to snap to geometry in AutoCAD products | Autodesk",
+       "url": "https://help.autodesk.com/view/CIV3D/2026/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FCursor-flickers-and-unable-to-snap-to-geometry-in-AutoCAD.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn8search6",
+       "snippet": "The tables below show the minimum, budget, and high-end system and hardware requirements for workstations and laptops necessary to achieve maximum performance with Autodesk Inventor",
+       "title": "System Requirements",
+       "url": "https://help.autodesk.com/cloudhelp/2026/ENU/NINCAD-Installation/files/GUID-D2868744-49CD-4D09-AB6C-DCB09ECAFBED.htm"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn8search7",
+       "snippet": "Technical Support This article provides the system requirements for AutoCAD products. ... * System requirements for AutoCAD 2026 including Specialized Toolsets",
+       "title": "AutoCAD 2026 Help | System requirements for AutoCAD | Autodesk",
+       "url": "https://help.autodesk.com/view/ACD/2026/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FSystem-requirements-for-AutoCAD.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn8search8",
+       "snippet": "# Installation Requirements ... * To install Autodesk ReCap Pro for AutoCAD 2026, download and install it from https://www.autodesk.com/products/recap/overview.",
+       "title": "Installation Requirements",
+       "url": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ReleaseNotes/files/installation/INSTALLATION_REQUIREMENTS_AUTOCAD_2026.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn8search9",
+       "snippet": "Autodesk Support ... * System requirements for AutoCAD 2026 including Specialized Toolsets",
+       "title": "System requirements for AutoCAD",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-AutoCAD.html?msockid=0e2322f29594666800413439949667f9"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn8search10",
+       "snippet": "AutoCAD-based products require at least 2 GB of physical memory (RAM) for working with 2D drawings, and 4 GB is recommended for working with 3D",
+       "title": "AutoCAD 2026 Help | About Memory Tuning | Autodesk",
+       "url": "https://help.autodesk.com/view/ACD/2026/ENU/?caas=caas%2Fdocumentation%2FCIV3D%2F2014%2FENU%2FfilesACD%2FGUID-4F5F6FBE-ABD0-473F-B065-2BF4C7FD242B-htm.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn8search11",
+       "snippet": "Select an appropriate configuration mode based on your graphic card. ... * Advanced Mode - Recommended for high end graphics cards that include a significant",
+       "title": "AutoCAD 2026 Help | Graphics Performance Dialog Box | Autodesk",
+       "url": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-14929CF2-8E39-4F87-B8C2-18440B12922E.htm"
+      },
+      {
+       "type": "text_result",
+       "domain": "static.au-uw2-prd.autodesk.com",
+       "ref_id": "turn8search12",
+       "snippet": "- 6-8GB of System RAM per session ... **2D/3D Design** (AutoCAD, Revit, BIM suites, etc.) ... - 16GB of System RAM per session",
+       "title": "PowerPoint Presentation",
+       "url": "https://static.au-uw2-prd.autodesk.com/Class_Presentation_AS322463_Jimmy_Rotella.pdf#page=30"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn8search13",
+       "snippet": "AutoCAD LT 2023 と AutoCAD 2023 の動作環境（Windows） | ... 推奨: 16 GB",
+       "title": "2022 年 6 月 16 日更新",
+       "url": "https://help.autodesk.com/sfdcarticles/attachments/Customer_FAQ_-_New_AutoCAD_Offering_Launch_in_Japan_June_2022.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "static.au-uw2-prd.autodesk.com",
+       "ref_id": "turn8search14",
+       "snippet": "**System Memory:** Most systems with equipped with 8 to 16GB will handle base AutoCAD and its vertical just fine. ... DWG files, so storage requirements",
+       "title": "A Hardware Wonk's Guide to Specifying the Best 3D and BIM Workstations, 2017 Edition",
+       "url": "https://static.au-uw2-prd.autodesk.com/Class_Handout_AS125648_A_Hardware_Wonks_Guide_to_Specifying_the_Best_BIM_and_3D_Workstations_2017_Edition_Matthew_Stachoni_1.pdf#page=29"
+      },
+      {
+       "type": "text_result",
+       "domain": "static.au-uw2-stg.autodesk.com",
+       "ref_id": "turn8search15",
+       "snippet": "- Verify that your hardware meets or exceeds AutoCAD's minimum system requirements. ... ¹⁹ [Optimizing AutoCAD performance in Windows](https://www.autodesk.com/)",
+       "title": "# Optimizing AutoCAD for the Windows Environment¹⁹",
+       "url": "https://static.au-uw2-stg.autodesk.com/Class_Handout_CP318857_Laura_Shrestha.pdf#page=26"
+      },
+      {
+       "type": "text_result",
+       "domain": "forums.autodesk.com",
+       "ref_id": "turn8search16",
+       "snippet": "The 2023 version of software has rich capabilities to operate with Autodesk Inventor for 3D electrical CAD and electromechanical models. ... But before we discuss",
+       "title": "AutoCAD_Electrical_2023_Black_Book.indb",
+       "url": "https://forums.autodesk.com/autodesk/attachments/autodesk/autocad-electrical-forum-en/7010/1/Sample_acad_e_2023.pdf#page=22"
+      },
+      {
+       "type": "text_result",
+       "domain": "static.au-uw2-stg.autodesk.com",
+       "ref_id": "turn8search17",
+       "snippet": "**Note:** If performance is poor after an operating system update, follow the guidelines in [Troubleshooting poor AutoCAD performance after an Operating System update](link). ... -",
+       "title": "# When AutoCAD Crashes and/or Freezes⁸",
+       "url": "https://static.au-uw2-stg.autodesk.com/Class_Handout_CP318857_Laura_Shrestha.pdf#page=8"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current laptop options and pricing, with Lebanon availability in mind, then narrow them to AutoCAD and Revit requirements under $900."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T11:47:39.285Z",
+     "received": "2026-12-05T11:49:19.556Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T11:47:39.262Z",
+ "finished": "2026-12-05T11:49:19.612Z"
+}

@@ -1,0 +1,41 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S21",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "Where can I buy a new Xiaomi Redmi Note 14 Pro+ 5G in Lebanon, and for how much?",
+   "reply": "There's one new 5G unit in stock right now: the Xiaomi Redmi Note 14 Pro+ 5G (12GB / 256GB) at $399 from Gadget LB. That's the only live listing we have for that exact model. You can browse all phones below if you want to compare.\nCheck another phone\nBrowse all phones\nBrowse all phones\n→\nXiaomi Redmi Note 14 Pro Plus · 12GB\n$399Gadget LB",
+   "links": [
+    "https://lebtechlb.com/phones",
+    "https://lebtechlb.com/product/eea7c0a0-52a8-4e26-afb8-813dd863cd91"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:45:13.765Z",
+   "replied_at": "2026-12-04T15:45:21.380Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nWhere can I buy a new Xiaomi Redmi Note 14 Pro+ 5G in Lebanon, and for how much?\nThere's one new 5G unit in stock right now: the Xiaomi Redmi Note 14 Pro+ 5G (12GB / 256GB) at $399 from Gadget LB. That's the only live listing we have for that exact model. You can browse all phones below if you want to compare.\nCheck another phone\nBrowse all phones\nBrowse all phones\n→\nXiaomi Redmi Note 14 Pro Plus · 12GB\n$399Gadget LB\nMode\nGuide me\nMarket options\nCheaper\nMore powerful\nMore RAM\nLighter\nBetter battery\nA different brand\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/phones",
+    "text": "Browse all phones\n→"
+   },
+   {
+    "href": "https://lebtechlb.com/product/eea7c0a0-52a8-4e26-afb8-813dd863cd91",
+    "text": "Xiaomi Redmi Note 14 Pro Plus · 12GB\n$399Gadget LB"
+   }
+  ]
+ }
+}

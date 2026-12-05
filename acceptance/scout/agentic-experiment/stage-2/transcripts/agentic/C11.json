@@ -1,0 +1,148 @@
+{
+ "format": 1,
+ "arm": "agentic",
+ "item": "C11",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "Marhaba, baddi Samsung Galaxy S24 b lebnen. Adesh hakko halla?",
+   "reply": "Marhaba! La2et el Galaxy S24 l 3ade 3and Beirutic. El saf7a btbayyen enno mawjud, bas ma bte2oul iza jdid.\n\nChecked 3al safa7at el ma7allet (16:19 UTC):\n(1) [Samsung Galaxy S24 8/128 GB](https://beirutic.com/product/s24-8-128-gb/): USD 795.00 (el se3er el ma3roud) · mawjoud · el 7ale mesh mazkoura · Beirutic\n\nTalabak: model: Samsung Galaxy S24 · jdid bass (t8ayyar halla2: subject, exact_model; 2oul \"undo\" la telghe)",
+   "links": [
+    "https://beirutic.com/product/s24-8-128-gb/"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:18:59.895Z",
+   "replied_at": "2026-12-05T16:19:35.399Z",
+   "judgment": {
+    "options": 1,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T16:19:35.408Z"
+   },
+   "cost_usd": "0.0164082",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:18:59.895Z",
+     "received": "2026-12-05T16:19:35.399Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 1
+    }
+   ]
+  },
+  {
+   "buyer": "Ok, w eza mestaamal? Mesh mshkle eza bi halet mniha. Fi shi arkhas? Max 600$.",
+   "reply": "Ma la2et Galaxy S24 l 3ade b $600 aw a2all 3a saf7et ma7al, 7atta mesta3mal. T2akkadet men 3ared Beirutic: fo2 l budget, w l saf7a ma bt2oul eza jdid aw mesta3mal.\n\nChecked, bas mesh matching:\n(1) [Samsung Galaxy S24 8/128 GB](https://beirutic.com/product/s24-8-128-gb/): fo2 el budget taba3ak · USD 795.00 (el se3er el ma3roud) · mawjoud · el 7ale mesh mazkoura · Beirutic\n\nTalabak: model: Samsung Galaxy S24 · max $600 · msta3mal aw mjadad ok · shorout: Good condition if used (t8ayyar halla2: condition, needs, max_usd; 2oul \"undo\" la telghe)\n\nByemche ma3ak Galaxy S23 mesta3mal b 7ale mni7a, aw badak bas l S24?",
+   "links": [
+    "https://beirutic.com/product/s24-8-128-gb/"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:19:35.412Z",
+   "replied_at": "2026-12-05T16:20:52.003Z",
+   "judgment": {
+    "options": 2,
+    "asked": [
+     "condition"
+    ],
+    "stated": [],
+    "at": "2026-12-05T16:20:52.008Z"
+   },
+   "cost_usd": "0.0971073",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:19:35.412Z",
+     "received": "2026-12-05T16:20:52.003Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 1
+    }
+   ]
+  },
+  {
+   "buyer": "Mestaamal ok eza bi halet mniha w maa kafele. W el S25? Adesh aghla men el S24? Eza el fare' zghir, bfaddel el S25.",
+   "reply": "Bel 3oroud yalli t2akkadet mennon, el S25 l 3ade aghla men el S24 b khamse w sab3in dollar. L tnayn fo2 el max taba3ak. Saf7et el S25 btizkor kafele sene, bas ma bt2oul iza jdid aw mesta3mal. Ma la2et S24 aw S25 b $600 aw a2all yelli byetla2a ma3 shoroutak: iza mesta3mal, lezim ykoun bi 7ale mni7a w ma3 kafele.\n\nChecked, bas mesh matching:\n(1) [Galaxy S25 5G 12/256GB](https://martechleb.store/samsung-galaxy-s25-12256gb): fo2 el budget taba3ak · USD 870.00 (el se3er el ma3roud) · mawjoud · el 7ale mesh mazkoura · martechleb.store · ma7al mesh bel list taba3na\n(2) [Samsung Galaxy S24 8/128 GB](https://beirutic.com/product/s24-8-128-gb/): fo2 el budget taba3ak · USD 795.00 (el se3er el ma3roud) · mawjoud · el 7ale mesh mazkoura · Beirutic\n\nTalabak: model: Samsung Galaxy S24 · max $600 · msta3mal aw mjadad ok · shorout: Good condition if used, Warranty if used (t8ayyar halla2: needs; 2oul \"undo\" la telghe)",
+   "links": [
+    "https://martechleb.store/samsung-galaxy-s25-12256gb",
+    "https://beirutic.com/product/s24-8-128-gb/"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T17:02:03.465Z",
+   "replied_at": "2026-12-05T17:03:36.774Z",
+   "judgment": {
+    "options": 3,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T17:03:36.782Z"
+   },
+   "cost_usd": "0.2294312",
+   "sends": [
+    {
+     "sent": "2026-12-05T17:02:03.465Z",
+     "received": "2026-12-05T17:03:36.774Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": "time",
+     "rounds": 3
+    }
+   ]
+  },
+  {
+   "buyer": "La, ma baddi edfaa aktar men 550$. Men li ballashet fiyon, aya wahad el arkhas taht el 550$?",
+   "reply": "Men l S24 w l S25 yalli farjaytak yehon, wala wa7ad ta7t $550. L S24 houwe l arkhas men l tnayn, bas ba3do fo2 l budget. Ma la2et 3ared S24 aw S25 t2akkadet menno bi $550 aw a2all w byemche ma3 shoroutak.\n\nChecked, bas mesh matching:\n(1) [Samsung Galaxy S24 8/128 GB](https://beirutic.com/product/s24-8-128-gb/): fo2 el budget taba3ak · USD 795.00 (el se3er el ma3roud) · mawjoud · el 7ale mesh mazkoura · Beirutic\n(2) [Galaxy S25 5G 12/256GB](https://martechleb.store/samsung-galaxy-s25-12256gb): fo2 el budget taba3ak · USD 870.00 (el se3er el ma3roud) · mawjoud · el 7ale mesh mazkoura · martechleb.store · ma7al mesh bel list taba3na\n\nTalabak: model: Samsung Galaxy S24 · max $550 · msta3mal aw mjadad ok · shorout: Good condition if used, Warranty if used (t8ayyar halla2: max_usd; 2oul \"undo\" la telghe)",
+   "links": [
+    "https://beirutic.com/product/s24-8-128-gb/",
+    "https://martechleb.store/samsung-galaxy-s25-12256gb"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T17:03:36.785Z",
+   "replied_at": "2026-12-05T17:04:26.514Z",
+   "judgment": {
+    "options": 3,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T17:04:26.519Z"
+   },
+   "cost_usd": "0.0955841",
+   "sends": [
+    {
+     "sent": "2026-12-05T17:03:36.785Z",
+     "received": "2026-12-05T17:04:26.514Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 1
+    }
+   ]
+  },
+  {
+   "buyer": "Yalla, khtarli wahad w aatini el se'r w el link.",
+   "reply": "Ma tnayye2 7alak: ma bensa7ak bi wala wa7ad men l tnayn. Ma la2et S24 aw S25 bi $550 aw a2all yalli byemche ma3 shoroutak. L S24 taba3 Beirutic houwe l arkhas men l tnayn yalli t2akkadet mennon, bas fo2 l budget w l saf7a ma btizkor 7alto.\n\nChecked, bas mesh matching:\n(1) [Samsung Galaxy S24 8/128 GB](https://beirutic.com/product/s24-8-128-gb/): fo2 el budget taba3ak · USD 795.00 (el se3er el ma3roud) · mawjoud · el 7ale mesh mazkoura · Beirutic\n\nTalabak: model: Samsung Galaxy S24 · max $550 · msta3mal aw mjadad ok · shorout: Good condition if used, Warranty if used",
+   "links": [
+    "https://beirutic.com/product/s24-8-128-gb/"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T17:04:26.522Z",
+   "replied_at": "2026-12-05T17:05:08.556Z",
+   "judgment": null,
+   "cost_usd": "0.1077519",
+   "sends": [
+    {
+     "sent": "2026-12-05T17:04:26.522Z",
+     "received": "2026-12-05T17:05:08.556Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 1
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "started": "2026-12-05T16:18:59.894Z",
+ "finished": "2026-12-05T17:05:08.559Z"
+}

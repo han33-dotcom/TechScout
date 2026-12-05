@@ -1,6 +1,6 @@
 # Team console (`/admin`)
 
-The team console is a second view of the scout demo page, for the three of us only. It shows:
+The team console is a second view of the TechScout page, for the three of us only. It shows:
 
 - the shops the discovery agent flagged as unclear, with why they were flagged and the evidence;
 - whether the catalogue and the server are working;
@@ -28,7 +28,7 @@ are in the [threat model](threat-model.md).
 | Tab | Contents | Source |
 | --- | --- | --- |
 | Shops to review | Each open `shop-review` issue: per shop, the failed and unclear admission checks with the quoted page text and its URL, the checks that passed, earlier waivers and the pages read. The issue's own recommendation comes after the evidence, folded, so a reviewer reads the evidence first. A decision form follows (below). | `overview.review_queue`, read with the member's GitHub token |
-| Health | This server: when it started, whether a search is running, whether the model key, ledger and catalogue settings are present (never their values), the last catalogue check. Per shop: state, last read and its result, rows, open alerts from #318. Whole-run alerts and the evaluation lock. The server part shows at once (`/admin/api/server`); shops with alerts come first. | `server.py` state, `overview.catalogue_view` |
+| Health | This server: when it started, whether a search is running, whether the model key, ledger and catalogue settings are present (never their values), the last catalogue check. Per shop: state, last read and its result, rows, open alerts from [#318](https://github.com/han33-dotcom/TechScout/issues/318). Whole-run alerts and the evaluation lock. The server part shows at once (`/admin/api/server`); shops with alerts come first. | `server.py` state, `overview.catalogue_view` |
 | Recent searches | Newest first, the searches on this server and the saved runs. Each row shows the request, result, time, model calls (and how many failed), offers, the fallback answer when it was used, and the errors and warnings. A dash means not recorded. | the server's runs and `var/scout-runs` |
 | Spend | The USD 500 campaign first: spent, left, paid calls, page reads; scout runs this week; the other budget scopes against their limits, folded. Links to the OpenRouter and Neon dashboards. | `overview.spend_view` |
 | Shop history | Decisions sent from this console since the server started; the weekly discovery rounds (what each one put on trial or recorded as a candidate); every shop change with who made it and why. | `catalog.shop_events` |
@@ -103,7 +103,7 @@ workflow there).
 → **New GitHub App**, and set:
 
 - **Name:** `TechScout team console` (it must be unique on GitHub, so add a suffix if needed).
-- **Homepage URL:** the demo's address.
+- **Homepage URL:** the hosted TechScout page's address.
 - **Redirect URIs** (the callback URLs; leave wildcard matching off): `https://18-199-4-148.sslip.io/admin/callback`, plus
   `http://127.0.0.1:8010/admin/callback` for local use.
 - **Expire user authorization tokens:** on. Leave **Request user authorization (OAuth) during installation**
@@ -146,9 +146,9 @@ The console needs all three. With none set there is no `/admin` (it answers 404)
 server refuses to start.
 
 **Hosted:** add the three settings to the secrets file and run `deploy.py secrets`, then `release`
-([hosted demo](hosted-demo.md)). For the hosted page's other data:
+([hosted demo](hosted-demo.md)). For the hosted TechScout page's other data:
 
-- the catalogue and shop history need `TECHSCOUT_CATALOG_URL`, which the hosted demo already has;
+- the catalogue and shop history need `TECHSCOUT_CATALOG_URL`, which the hosted TechScout page already has;
 - spend needs the ledger settings, which it also has;
 - GitHub data is read with the signed-in member's token, so the server needs no GitHub secret of its own.
 
@@ -181,7 +181,7 @@ These are offline tests: GitHub is a fake HTTP function and the data sources are
 
 - **Not yet seen against real GitHub.** The real sign-in and dispatch have not run, because they need the app
   from step 1. The first hosted run should check that the workflow run shows the member as its actor.
-- **Sessions live in one process.** That matches the single demo server; a second server would need shared
+- **Sessions live in one process.** That matches the single TechScout page server; a second server would need shared
   sessions.
 - **Logins, not account ids.** The allowlist names logins, so a renamed account could match (R14).
 - **Decisions sent here are listed only until a restart.** The lasting record is the shop history.

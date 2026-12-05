@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "arm": "scout_b1801f2",
+ "item": "S19",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "baddi Galaxy S26 Ultra 512GB jdid b lebnen, ma edfa3 aktar men 350$",
+   "reply": "Mla7aza men Scout, mesh m2akkade:\nMa le2it Galaxy S26 Ultra 512GB jdid b Lebnen b $350 aw a2al.\nClassic Phones ($1355.00) w Abed Tahan ($1389.00) 3andon l 512GB available online. MT Store ($1210.00) ma 3andon stock. L tleto fo2 budgetak, w ma 2dirt et2akkad ennon jded la2anno l listings ma bt2oul.\nHayde l as3ar metel ma 3ardina l ma7allet; ma checket l VAT wala l delivery.\nShelt jez2 ma 2deret akkdo men safa7at el mahallet.\nNfa7aso, bas mesh options:\n(1) [**Samsung Galaxy S26 ULTRA 12/512 | Buy in Lebanon | MT Store Lebanon**](https://mtstorelb.com/product/samsung-galaxy-s26-ultra-12512): USD 1210.00 · fo2 el max taba3ak · Efta7 3and MT Store (Xiaomi)\n(2) [**Samsung Galaxy S26 ultra phones**](https://www.classic-phones.com/products/samsung-galaxy-s26-ultra?variant=48160773144811): USD 1355.00 · fo2 el max taba3ak · Efta7 3and Classic Phones\n(3) [**Samsung Galaxy S26 Ultra 12GB - 512GB Titanium Violet**](https://abedtahan.com/products/samsung-galaxy-s26-ultra-12gb-512gb-titanium-violet?variant=45468377219251): USD 1389.00 · fo2 el max taba3ak · Efta7 3and Abed Tahan",
+   "links": [
+    "https://mtstorelb.com/product/samsung-galaxy-s26-ultra-12512",
+    "https://www.classic-phones.com/products/samsung-galaxy-s26-ultra?variant=48160773144811",
+    "https://abedtahan.com/products/samsung-galaxy-s26-ultra-12gb-512gb-titanium-violet?variant=45468377219251"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T19:58:00.673Z",
+   "replied_at": "2026-12-04T19:58:45.238Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T19:58:45.243Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "excluded",
+      "state": "unavailable",
+      "status": "fo2 el max taba3ak",
+      "read_at": "2026-12-04T19:58:44Z",
+      "shop": "MT Store (Xiaomi)",
+      "title": "Samsung Galaxy S26 ULTRA 12/512 | Buy in Lebanon | MT Store Lebanon",
+      "variant": "Samsung Galaxy S26 ULTRA 12/512",
+      "price": "1210.00",
+      "currency": "USD",
+      "in_stock": false,
+      "condition": "unknown",
+      "url": "https://mtstorelb.com/product/samsung-galaxy-s26-ultra-12512",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "excluded",
+      "state": "unchecked",
+      "status": "fo2 el max taba3ak",
+      "read_at": "2026-12-04T19:58:44Z",
+      "shop": "Classic Phones",
+      "title": "Samsung Galaxy S26 ultra phones",
+      "variant": "12/512gb",
+      "price": "1355.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.classic-phones.com/products/samsung-galaxy-s26-ultra?variant=48160773144811",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "excluded",
+      "state": "unchecked",
+      "status": "fo2 el max taba3ak",
+      "read_at": "2026-12-04T19:58:44Z",
+      "shop": "Abed Tahan",
+      "title": "Samsung Galaxy S26 Ultra 12GB - 512GB Titanium Violet",
+      "variant": "Default Title",
+      "price": "1389.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://abedtahan.com/products/samsung-galaxy-s26-ultra-12gb-512gb-titanium-violet?variant=45468377219251",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "arabizi"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T19:58:00.673Z",
+     "received": "2026-12-04T19:58:45.238Z",
+     "status": "ok",
+     "seconds": 44.563,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T19:58:00.671Z",
+ "finished": "2026-12-04T19:58:45.243Z",
+ "cost_usd": "0.0380318"
+}

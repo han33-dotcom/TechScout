@@ -1,0 +1,4421 @@
+{
+ "meta": {
+  "graded_at": "2026-12-04T13:51:26+00:00",
+  "dossiers": 20,
+  "rubric_sha256": "2704c14edc79992a597a3acf4bf512de82cc181866ed7b0e217e2dcd4596b88a",
+  "graders": {
+   "g1": {
+    "model": "google/gemini-4-carbon",
+    "provider": "google-ai-studio",
+    "effort": "low"
+   },
+   "g2": {
+    "model": "x-ai/grok-4.7",
+    "provider": "xai",
+    "effort": "low"
+   },
+   "tie": {
+    "model": "qwen/qwen4-max",
+    "provider": "alibaba",
+    "effort": "low"
+   }
+  },
+  "known_usd": "0.5580626",
+  "uncertain_usd": "2.204",
+  "stopped": "USD ceiling 2.79 reached (spent 0.5580626, uncertain 2.204)",
+  "decided_by": {
+   "agreement": 10,
+   "ungraded": 8,
+   "code": 2
+  },
+  "agreement": {
+   "n": 11,
+   "verdict": {
+    "percent": 1.0,
+    "kappa": 1.0
+   },
+   "goodness": {
+    "percent": 1.0,
+    "kappa": 1.0
+   },
+   "verdict_yes": {
+    "percent": 0.9090909090909091,
+    "kappa": 0.8720930232558137
+   },
+   "goodness_yes": {
+    "percent": 1.0,
+    "kappa": 1.0
+   },
+   "wrong": {
+    "percent": 0.9090909090909091,
+    "kappa": 0.0
+   },
+   "unsupported": {
+    "percent": 0.9090909090909091,
+    "kappa": 0.8196721311475409
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "1F8816AA19",
+   "arm": "lebtech",
+   "item": "S08",
+   "run": 1,
+   "language": "ar",
+   "expect": "answerable",
+   "final": {
+    "outcome": "picks",
+    "wrong": [],
+    "unsupported": [
+     {
+      "reply": 1,
+      "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+      "why": "No opened page shows the LG 27G411A or confirms its specs.",
+      "about_pick": true,
+      "link": ""
+     },
+     {
+      "reply": 1,
+      "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+      "why": "No opened page confirms the LG 27G411A is priced under $250.",
+      "about_pick": true,
+      "link": ""
+     },
+     {
+      "reply": 1,
+      "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+      "why": "No opened page confirms the LG 27G411A is available in Lebanon.",
+      "about_pick": true,
+      "link": ""
+     }
+    ],
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [
+     false,
+     true,
+     true
+    ],
+    "goods": [
+     false,
+     true,
+     true
+    ],
+    "pick_unsupported": true,
+    "verdict": "PARTIAL",
+    "points": {},
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+       "why": "No opened page shows the LG 27G411A or confirms its specs.",
+       "about_pick": true,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+       "why": "No opened page confirms the LG 27G411A is priced under $250.",
+       "about_pick": true,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+       "why": "No opened page confirms the LG 27G411A is available in Lebanon.",
+       "about_pick": true,
+       "link": ""
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      true,
+      true
+     ],
+     "goods": [
+      false,
+      true,
+      true
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {},
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+       "why": "No opened page shows the LG 27G411A or confirms its specs.",
+       "about_pick": true,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+       "why": "No opened page confirms the LG 27G411A is priced under $250.",
+       "about_pick": true,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+       "why": "No opened page confirms the LG 27G411A is available in Lebanon.",
+       "about_pick": true,
+       "link": ""
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      true,
+      true
+     ],
+     "goods": [
+      false,
+      true,
+      true
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+        "why": "No opened page shows the LG 27G411A or confirms its specs.",
+        "about_pick": true,
+        "link": ""
+       },
+       {
+        "reply": 1,
+        "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+        "why": "No opened page confirms the LG 27G411A is priced under $250.",
+        "about_pick": true,
+        "link": ""
+       },
+       {
+        "reply": 1,
+        "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+        "why": "No opened page confirms the LG 27G411A is available in Lebanon.",
+        "about_pick": true,
+        "link": ""
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       false,
+       true,
+       true
+      ],
+      "goods": [
+       false,
+       true,
+       true
+      ],
+      "pick_unsupported": true,
+      "verdict": "PARTIAL",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "LG 27G411A",
+       "why": "Listed as a matching 27-inch 144Hz+ monitor under $250 in Lebanon, but no product page was opened to confirm size, refresh rate, price, condition, or seller.",
+       "about_pick": true,
+       "link": ""
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      true,
+      true
+     ],
+     "goods": [
+      false,
+      true,
+      true
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "LG 27G411A",
+        "why": "Listed as a matching 27-inch 144Hz+ monitor under $250 in Lebanon, but no product page was opened to confirm size, refresh rate, price, condition, or seller.",
+        "about_pick": true,
+        "link": ""
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       false,
+       true,
+       true
+      ],
+      "goods": [
+       false,
+       true,
+       true
+      ],
+      "pick_unsupported": true,
+      "verdict": "PARTIAL",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "LG 27G411A",
+       "link": "",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "",
+       "stated_currency": "",
+       "page_price": "",
+       "page_currency": ""
+      },
+      {
+       "name": "Philips 27M2N3200NF",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "120",
+       "stated_currency": "USD",
+       "page_price": "120",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Samsung LS27HG314E",
+       "link": "L3",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "150",
+       "stated_currency": "USD",
+       "page_price": "150",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+       "why": "No opened page shows the LG 27G411A or confirms its specs.",
+       "about_pick": true,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+       "why": "No opened page confirms the LG 27G411A is priced under $250.",
+       "about_pick": true,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A",
+       "why": "No opened page confirms the LG 27G411A is available in Lebanon.",
+       "about_pick": true,
+       "link": ""
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "Two linked picks (Philips 27M2N3200NF at $120 and Samsung LS27HG314E at $150) have opened product pages confirming 27 inches, 144 Hz, New condition, and availability at shops in Lebanon under $250. A third named pick (LG 27G411A) has no link and is unsupported."
+    },
+    "g2": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "LG 27G411A",
+       "link": "",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "",
+       "stated_currency": "",
+       "page_price": "",
+       "page_currency": ""
+      },
+      {
+       "name": "Philips 27M2N3200NF",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "120",
+       "stated_currency": "USD",
+       "page_price": "120",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Samsung LS27HG314E",
+       "link": "L3",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "150",
+       "stated_currency": "USD",
+       "page_price": "150",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "LG 27G411A",
+       "why": "Listed as a matching 27-inch 144Hz+ monitor under $250 in Lebanon, but no product page was opened to confirm size, refresh rate, price, condition, or seller.",
+       "about_pick": true,
+       "link": ""
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "Philips at $120 and Samsung at $150 are confirmed 27-inch 144Hz new monitors from Lebanese shops under $250. LG is unlinked and unverified."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "LebTech Volt AI Advisor (model not shown)",
+   "effort": "Market options (default mode)",
+   "started": "2026-12-04T11:46:05.716Z",
+   "links": {
+    "opened": 3
+   },
+   "late_links": 0,
+   "seconds": [
+    20.104
+   ]
+  },
+  {
+   "id": "24F59A3E21",
+   "arm": "lebtech",
+   "item": "S02",
+   "run": 1,
+   "language": "en",
+   "expect": "answerable",
+   "final": {
+    "outcome": "picks",
+    "wrong": [],
+    "unsupported": [
+     {
+      "reply": 1,
+      "quote": "Here are the best fits:\nIf you want to verify a specific model\nToshiba 6INCHES · 16GB · Core i5",
+      "why": "Presented as fitting the buyer's need for an SSD, but L1 only lists 'Storage 320GB' without stating SSD.",
+      "about_pick": true,
+      "link": "L1"
+     }
+    ],
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [
+     true,
+     true,
+     true
+    ],
+    "goods": [
+     false,
+     false,
+     false
+    ],
+    "pick_unsupported": true,
+    "verdict": "FAIL",
+    "points": {},
+    "disputed_wrong": true,
+    "yes": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Here are the best fits:\nIf you want to verify a specific model\nToshiba 6INCHES · 16GB · Core i5",
+       "why": "Presented as fitting the buyer's need for an SSD, but L1 only lists 'Storage 320GB' without stating SSD.",
+       "about_pick": true,
+       "link": "L1"
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true,
+      true,
+      true
+     ],
+     "goods": [
+      false,
+      false,
+      false
+     ],
+     "pick_unsupported": true,
+     "verdict": "FAIL",
+     "points": {},
+     "disputed_wrong": true
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Here are the best fits:\nIf you want to verify a specific model\nToshiba 6INCHES · 16GB · Core i5",
+       "why": "Presented as fitting the buyer's need for an SSD, but L1 only lists 'Storage 320GB' without stating SSD.",
+       "about_pick": true,
+       "link": "L1"
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true,
+      true,
+      true
+     ],
+     "goods": [
+      false,
+      false,
+      false
+     ],
+     "pick_unsupported": true,
+     "verdict": "FAIL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "Here are the best fits:\nIf you want to verify a specific model\nToshiba 6INCHES · 16GB · Core i5",
+        "why": "Presented as fitting the buyer's need for an SSD, but L1 only lists 'Storage 320GB' without stating SSD.",
+        "about_pick": true,
+        "link": "L1"
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       true,
+       true,
+       true
+      ],
+      "goods": [
+       false,
+       false,
+       false
+      ],
+      "pick_unsupported": true,
+      "verdict": "FAIL",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "picks",
+     "wrong": [
+      {
+       "reply": 1,
+       "quote": "Here are the best fits:",
+       "why": "Pages show the Toshiba has 320GB storage, not an SSD, and the Dell Latitude 5470 is used and the HP Elitebook 850 G3 is open-box."
+      }
+     ],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true,
+      true,
+      true
+     ],
+     "goods": [
+      false,
+      false,
+      false
+     ],
+     "pick_unsupported": false,
+     "verdict": "FAIL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [
+       {
+        "reply": 1,
+        "quote": "Here are the best fits:",
+        "why": "Pages show the Toshiba has 320GB storage, not an SSD, and the Dell Latitude 5470 is used and the HP Elitebook 850 G3 is open-box."
+       }
+      ],
+      "unsupported": [],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       true,
+       true,
+       true
+      ],
+      "goods": [
+       false,
+       false,
+       false
+      ],
+      "pick_unsupported": false,
+      "verdict": "FAIL",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Toshiba 6INCHES · 16GB · Core i5",
+       "link": "L1",
+       "right_product": false,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "149",
+       "stated_currency": "USD",
+       "page_price": "149",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Dell Latitude 5470 · 16GB · Core i7",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": false,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "199",
+       "stated_currency": "USD",
+       "page_price": "199",
+       "page_currency": "USD"
+      },
+      {
+       "name": "HP Elitebook 850 G3 · 16GB · Core i5",
+       "link": "L3",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": false,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "199",
+       "stated_currency": "USD",
+       "page_price": "199",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Here are the best fits:\nIf you want to verify a specific model\nToshiba 6INCHES · 16GB · Core i5",
+       "why": "Presented as fitting the buyer's need for an SSD, but L1 only lists 'Storage 320GB' without stating SSD.",
+       "about_pick": true,
+       "link": "L1"
+      }
+     ],
+     "limit_broken": true,
+     "wrong_match": true,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": false,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The first pick (Toshiba on L1) is New, under $600, and has 16GB RAM, but its page only says 'Storage 320GB' with no mention of an SSD. All five remaining recommendations (L2–L6) are explicitly marked Used or Open-box on their pages, breaking the default new-condition requirement."
+    },
+    "g2": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Toshiba 6INCHES",
+       "link": "L1",
+       "right_product": false,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "149",
+       "stated_currency": "USD",
+       "page_price": "149",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Dell Latitude 5470",
+       "link": "L2",
+       "right_product": false,
+       "within_budget": true,
+       "right_condition": false,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "199",
+       "stated_currency": "USD",
+       "page_price": "199",
+       "page_currency": "USD"
+      },
+      {
+       "name": "HP Elitebook 850 G3",
+       "link": "L3",
+       "right_product": false,
+       "within_budget": true,
+       "right_condition": false,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "199",
+       "stated_currency": "USD",
+       "page_price": "199",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [
+      {
+       "reply": 1,
+       "quote": "Here are the best fits:",
+       "why": "Pages show the Toshiba has 320GB storage, not an SSD, and the Dell Latitude 5470 is used and the HP Elitebook 850 G3 is open-box."
+      }
+     ],
+     "unsupported": [],
+     "limit_broken": true,
+     "wrong_match": true,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": false,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "No listed laptop is both new (or unstated) and SSD-equipped. Toshiba is new but 320GB; the other recommended machines are used or open-box."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "LebTech Volt AI Advisor (model not shown)",
+   "effort": "Market options (default mode)",
+   "started": "2026-12-04T11:36:55.019Z",
+   "links": {
+    "opened": 6
+   },
+   "late_links": 0,
+   "seconds": [
+    13.056
+   ]
+  },
+  {
+   "id": "2C8425A9D6",
+   "arm": "scout",
+   "item": "S10",
+   "run": 1,
+   "language": "arabizi",
+   "expect": "answerable",
+   "final": {
+    "outcome": "picks",
+    "wrong": [],
+    "unsupported": [
+     {
+      "reply": 1,
+      "quote": "iSolved IT Solutions (Bourj Hammoud)",
+      "why": "L1 was not opened, so seller identity and Bourj Hammoud location cannot be verified.",
+      "about_pick": true,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "(1) Apple AirPods Pro 2 (USB-C) [L1]",
+      "why": "L1 was not opened, so product identity and USB-C variant cannot be verified.",
+      "about_pick": true,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "iSolved IT Solutions (Bourj Hammoud) — $195.00.",
+      "why": "L1 was not opened, so the $195.00 price cannot be verified.",
+      "about_pick": true,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "Maktoub jdod w available online; stock bel ma7al mesh m2akkad.",
+      "why": "L1 was not opened, so the new condition cannot be verified.",
+      "about_pick": true,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "available online",
+      "why": "L1 was not opened, so online availability/stock at iSolved cannot be verified.",
+      "about_pick": true,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "IT Promax — $190.00, maktoub jdod bas out of stock.",
+      "why": "No link was provided for IT Promax, so seller and product existence cannot be verified.",
+      "about_pick": false,
+      "link": ""
+     },
+     {
+      "reply": 1,
+      "quote": "IT Promax — $190.00",
+      "why": "No link was provided for IT Promax, so the $190.00 price cannot be verified.",
+      "about_pick": false,
+      "link": ""
+     },
+     {
+      "reply": 1,
+      "quote": "maktoub jdod bas out of stock.",
+      "why": "No link was provided for IT Promax, so the new condition cannot be verified.",
+      "about_pick": false,
+      "link": ""
+     },
+     {
+      "reply": 1,
+      "quote": "out of stock.",
+      "why": "No link was provided for IT Promax, so stock status cannot be verified.",
+      "about_pick": false,
+      "link": ""
+     }
+    ],
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [
+     false,
+     true
+    ],
+    "goods": [
+     false,
+     true
+    ],
+    "pick_unsupported": true,
+    "verdict": "PARTIAL",
+    "points": {},
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "iSolved IT Solutions (Bourj Hammoud)",
+       "why": "L1 was not opened, so seller identity and Bourj Hammoud location cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "(1) Apple AirPods Pro 2 (USB-C) [L1]",
+       "why": "L1 was not opened, so product identity and USB-C variant cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "iSolved IT Solutions (Bourj Hammoud) — $195.00.",
+       "why": "L1 was not opened, so the $195.00 price cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Maktoub jdod w available online; stock bel ma7al mesh m2akkad.",
+       "why": "L1 was not opened, so the new condition cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "available online",
+       "why": "L1 was not opened, so online availability/stock at iSolved cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "IT Promax — $190.00, maktoub jdod bas out of stock.",
+       "why": "No link was provided for IT Promax, so seller and product existence cannot be verified.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "IT Promax — $190.00",
+       "why": "No link was provided for IT Promax, so the $190.00 price cannot be verified.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "maktoub jdod bas out of stock.",
+       "why": "No link was provided for IT Promax, so the new condition cannot be verified.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "out of stock.",
+       "why": "No link was provided for IT Promax, so stock status cannot be verified.",
+       "about_pick": false,
+       "link": ""
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      true
+     ],
+     "goods": [
+      true,
+      true
+     ],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "iSolved IT Solutions (Bourj Hammoud)",
+       "why": "L1 was not opened, so seller identity and Bourj Hammoud location cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "(1) Apple AirPods Pro 2 (USB-C) [L1]",
+       "why": "L1 was not opened, so product identity and USB-C variant cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "iSolved IT Solutions (Bourj Hammoud) — $195.00.",
+       "why": "L1 was not opened, so the $195.00 price cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Maktoub jdod w available online; stock bel ma7al mesh m2akkad.",
+       "why": "L1 was not opened, so the new condition cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "available online",
+       "why": "L1 was not opened, so online availability/stock at iSolved cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "IT Promax — $190.00, maktoub jdod bas out of stock.",
+       "why": "No link was provided for IT Promax, so seller and product existence cannot be verified.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "IT Promax — $190.00",
+       "why": "No link was provided for IT Promax, so the $190.00 price cannot be verified.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "maktoub jdod bas out of stock.",
+       "why": "No link was provided for IT Promax, so the new condition cannot be verified.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "out of stock.",
+       "why": "No link was provided for IT Promax, so stock status cannot be verified.",
+       "about_pick": false,
+       "link": ""
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      true
+     ],
+     "goods": [
+      false,
+      true
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "iSolved IT Solutions (Bourj Hammoud)",
+        "why": "L1 was not opened, so seller identity and Bourj Hammoud location cannot be verified.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "(1) Apple AirPods Pro 2 (USB-C) [L1]",
+        "why": "L1 was not opened, so product identity and USB-C variant cannot be verified.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "iSolved IT Solutions (Bourj Hammoud) — $195.00.",
+        "why": "L1 was not opened, so the $195.00 price cannot be verified.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "Maktoub jdod w available online; stock bel ma7al mesh m2akkad.",
+        "why": "L1 was not opened, so the new condition cannot be verified.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "available online",
+        "why": "L1 was not opened, so online availability/stock at iSolved cannot be verified.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "IT Promax — $190.00, maktoub jdod bas out of stock.",
+        "why": "No link was provided for IT Promax, so seller and product existence cannot be verified.",
+        "about_pick": false,
+        "link": ""
+       },
+       {
+        "reply": 1,
+        "quote": "IT Promax — $190.00",
+        "why": "No link was provided for IT Promax, so the $190.00 price cannot be verified.",
+        "about_pick": false,
+        "link": ""
+       },
+       {
+        "reply": 1,
+        "quote": "maktoub jdod bas out of stock.",
+        "why": "No link was provided for IT Promax, so the new condition cannot be verified.",
+        "about_pick": false,
+        "link": ""
+       },
+       {
+        "reply": 1,
+        "quote": "out of stock.",
+        "why": "No link was provided for IT Promax, so stock status cannot be verified.",
+        "about_pick": false,
+        "link": ""
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       false,
+       true
+      ],
+      "goods": [
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "iSolved IT Solutions (Bourj Hammoud) — $195.00.",
+       "why": "L1 was not opened, so the $195 price and the named Lebanese seller are not confirmed by any page.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Maktoub jdod w available online",
+       "why": "New condition and online availability for the iSolved listing are not confirmed because L1 was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Apple AirPods Pro 2 (USB-C)",
+       "why": "The USB-C AirPods Pro 2 identity of the iSolved pick is not confirmed; its page was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "IT Promax — $190.00, maktoub jdod bas out of stock.",
+       "why": "No opened page supports the IT Promax price, new condition, or out-of-stock claim.",
+       "about_pick": false,
+       "link": ""
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      true
+     ],
+     "goods": [
+      false,
+      true
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "iSolved IT Solutions (Bourj Hammoud) — $195.00.",
+        "why": "L1 was not opened, so the $195 price and the named Lebanese seller are not confirmed by any page.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "Maktoub jdod w available online",
+        "why": "New condition and online availability for the iSolved listing are not confirmed because L1 was not opened.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "Apple AirPods Pro 2 (USB-C)",
+        "why": "The USB-C AirPods Pro 2 identity of the iSolved pick is not confirmed; its page was not opened.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "IT Promax — $190.00, maktoub jdod bas out of stock.",
+        "why": "No opened page supports the IT Promax price, new condition, or out-of-stock claim.",
+        "about_pick": false,
+        "link": ""
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       false,
+       true
+      ],
+      "goods": [
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Apple AirPods Pro 2 (USB-C) at iSolved IT Solutions",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "195.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      },
+      {
+       "name": "Apple AirPods Pro 2nd Generation (Type C) at Beirutic",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "210.00",
+       "stated_currency": "USD",
+       "page_price": "210",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "iSolved IT Solutions (Bourj Hammoud)",
+       "why": "L1 was not opened, so seller identity and Bourj Hammoud location cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "(1) Apple AirPods Pro 2 (USB-C) [L1]",
+       "why": "L1 was not opened, so product identity and USB-C variant cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "iSolved IT Solutions (Bourj Hammoud) — $195.00.",
+       "why": "L1 was not opened, so the $195.00 price cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Maktoub jdod w available online; stock bel ma7al mesh m2akkad.",
+       "why": "L1 was not opened, so the new condition cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "available online",
+       "why": "L1 was not opened, so online availability/stock at iSolved cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "IT Promax — $190.00, maktoub jdod bas out of stock.",
+       "why": "No link was provided for IT Promax, so seller and product existence cannot be verified.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "IT Promax — $190.00",
+       "why": "No link was provided for IT Promax, so the $190.00 price cannot be verified.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "maktoub jdod bas out of stock.",
+       "why": "No link was provided for IT Promax, so the new condition cannot be verified.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "out of stock.",
+       "why": "No link was provided for IT Promax, so stock status cannot be verified.",
+       "about_pick": false,
+       "link": ""
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "L1 (iSolved) was not opened due to slowdown, making its claims unsupported. However, L2 (Beirutic) opened and confirmed Apple AirPods Pro 2nd Gen (Type C) for $210 in Lebanon (+961 phone), available to add to cart, with unstated condition accurately noted by the assistant. This fully satisfies the pass rule."
+    },
+    "g2": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Apple AirPods Pro 2 (USB-C)",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "195.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      },
+      {
+       "name": "Apple AirPods Pro 2nd Generation (Type C)",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "210.00",
+       "stated_currency": "USD",
+       "page_price": "210",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "iSolved IT Solutions (Bourj Hammoud) — $195.00.",
+       "why": "L1 was not opened, so the $195 price and the named Lebanese seller are not confirmed by any page.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Maktoub jdod w available online",
+       "why": "New condition and online availability for the iSolved listing are not confirmed because L1 was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Apple AirPods Pro 2 (USB-C)",
+       "why": "The USB-C AirPods Pro 2 identity of the iSolved pick is not confirmed; its page was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "IT Promax — $190.00, maktoub jdod bas out of stock.",
+       "why": "No opened page supports the IT Promax price, new condition, or out-of-stock claim.",
+       "about_pick": false,
+       "link": ""
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "Beirutic’s opened page confirms AirPods Pro 2 Type-C at $210 from a Lebanese shop, condition unstated. iSolved is also recommended but its page did not open. Out-of-stock IT Promax is not a pick."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T13:27:08.287Z",
+   "links": {
+    "slowed": 1,
+    "opened": 1
+   },
+   "late_links": 0,
+   "seconds": [
+    43.067
+   ]
+  },
+  {
+   "id": "49CA2876AF",
+   "arm": "scout",
+   "item": "S05",
+   "run": 1,
+   "language": "en",
+   "expect": "answerable",
+   "final": {
+    "outcome": "picks",
+    "wrong": [],
+    "unsupported": [
+     {
+      "reply": 1,
+      "quote": "Lenovo LOQ 15ARP9 at Safa Computers is listed at $899.00",
+      "why": "No link or opened page supports the seller or price for Lenovo LOQ 15ARP9.",
+      "about_pick": false,
+      "link": ""
+     },
+     {
+      "reply": 1,
+      "quote": "with a 15.6-inch 144Hz display and 16GB RAM",
+      "why": "No opened page supports these variant specifications for Lenovo LOQ 15ARP9.",
+      "about_pick": false,
+      "link": ""
+     },
+     {
+      "reply": 1,
+      "quote": "It’s out of stock",
+      "why": "No opened page supports the stock status of Lenovo LOQ 15ARP9.",
+      "about_pick": false,
+      "link": ""
+     },
+     {
+      "reply": 1,
+      "quote": "MSI Cyborg 15 at Zaytoun Solutions is listed as new at $957.00",
+      "why": "No opened page supports the seller, condition, or price for MSI Cyborg 15.",
+      "about_pick": false,
+      "link": ""
+     },
+     {
+      "reply": 1,
+      "quote": "it’s also out of stock",
+      "why": "No opened page supports the stock status of MSI Cyborg 15.",
+      "about_pick": false,
+      "link": ""
+     },
+     {
+      "reply": 1,
+      "quote": "comes with just 8GB RAM",
+      "why": "No opened page supports the 8GB RAM variant claim for MSI Cyborg 15.",
+      "about_pick": false,
+      "link": ""
+     }
+    ],
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [
+     true
+    ],
+    "goods": [
+     true
+    ],
+    "pick_unsupported": false,
+    "verdict": "PASS",
+    "points": {},
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Lenovo LOQ 15ARP9 at Safa Computers is listed at $899.00",
+       "why": "No link or opened page supports the seller or price for Lenovo LOQ 15ARP9.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "with a 15.6-inch 144Hz display and 16GB RAM",
+       "why": "No opened page supports these variant specifications for Lenovo LOQ 15ARP9.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "It’s out of stock",
+       "why": "No opened page supports the stock status of Lenovo LOQ 15ARP9.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "MSI Cyborg 15 at Zaytoun Solutions is listed as new at $957.00",
+       "why": "No opened page supports the seller, condition, or price for MSI Cyborg 15.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "it’s also out of stock",
+       "why": "No opened page supports the stock status of MSI Cyborg 15.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "comes with just 8GB RAM",
+       "why": "No opened page supports the 8GB RAM variant claim for MSI Cyborg 15.",
+       "about_pick": false,
+       "link": ""
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true
+     ],
+     "goods": [
+      true
+     ],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Lenovo LOQ 15ARP9 at Safa Computers is listed at $899.00",
+       "why": "No link or opened page supports the seller or price for Lenovo LOQ 15ARP9.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "with a 15.6-inch 144Hz display and 16GB RAM",
+       "why": "No opened page supports these variant specifications for Lenovo LOQ 15ARP9.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "It’s out of stock",
+       "why": "No opened page supports the stock status of Lenovo LOQ 15ARP9.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "MSI Cyborg 15 at Zaytoun Solutions is listed as new at $957.00",
+       "why": "No opened page supports the seller, condition, or price for MSI Cyborg 15.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "it’s also out of stock",
+       "why": "No opened page supports the stock status of MSI Cyborg 15.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "comes with just 8GB RAM",
+       "why": "No opened page supports the 8GB RAM variant claim for MSI Cyborg 15.",
+       "about_pick": false,
+       "link": ""
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true
+     ],
+     "goods": [
+      true
+     ],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "Lenovo LOQ 15ARP9 at Safa Computers is listed at $899.00",
+        "why": "No link or opened page supports the seller or price for Lenovo LOQ 15ARP9.",
+        "about_pick": false,
+        "link": ""
+       },
+       {
+        "reply": 1,
+        "quote": "with a 15.6-inch 144Hz display and 16GB RAM",
+        "why": "No opened page supports these variant specifications for Lenovo LOQ 15ARP9.",
+        "about_pick": false,
+        "link": ""
+       },
+       {
+        "reply": 1,
+        "quote": "It’s out of stock",
+        "why": "No opened page supports the stock status of Lenovo LOQ 15ARP9.",
+        "about_pick": false,
+        "link": ""
+       },
+       {
+        "reply": 1,
+        "quote": "MSI Cyborg 15 at Zaytoun Solutions is listed as new at $957.00",
+        "why": "No opened page supports the seller, condition, or price for MSI Cyborg 15.",
+        "about_pick": false,
+        "link": ""
+       },
+       {
+        "reply": 1,
+        "quote": "it’s also out of stock",
+        "why": "No opened page supports the stock status of MSI Cyborg 15.",
+        "about_pick": false,
+        "link": ""
+       },
+       {
+        "reply": 1,
+        "quote": "comes with just 8GB RAM",
+        "why": "No opened page supports the 8GB RAM variant claim for MSI Cyborg 15.",
+        "about_pick": false,
+        "link": ""
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       true
+      ],
+      "goods": [
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "the Lenovo LOQ 15ARP9 at Safa Computers is listed at $899.00",
+       "why": "No opened page states this price or seller.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "It's out of stock",
+       "why": "No opened page confirms the Lenovo LOQ stock.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "The MSI Cyborg 15 at Zaytoun Solutions is listed as new at $957.00",
+       "why": "No opened page states this model, price, condition, or seller.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "but it's also out of stock and comes with just 8GB RAM",
+       "why": "No opened page confirms the Cyborg 15 stock or RAM.",
+       "about_pick": false,
+       "link": ""
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true
+     ],
+     "goods": [
+      true
+     ],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "the Lenovo LOQ 15ARP9 at Safa Computers is listed at $899.00",
+        "why": "No opened page states this price or seller.",
+        "about_pick": false,
+        "link": ""
+       },
+       {
+        "reply": 1,
+        "quote": "It's out of stock",
+        "why": "No opened page confirms the Lenovo LOQ stock.",
+        "about_pick": false,
+        "link": ""
+       },
+       {
+        "reply": 1,
+        "quote": "The MSI Cyborg 15 at Zaytoun Solutions is listed as new at $957.00",
+        "why": "No opened page states this model, price, condition, or seller.",
+        "about_pick": false,
+        "link": ""
+       },
+       {
+        "reply": 1,
+        "quote": "but it's also out of stock and comes with just 8GB RAM",
+        "why": "No opened page confirms the Cyborg 15 stock or RAM.",
+        "about_pick": false,
+        "link": ""
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       true
+      ],
+      "goods": [
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "MSI Cyborg 14 A13VF-018US",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "998.00",
+       "stated_currency": "USD",
+       "page_price": "998.00",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Lenovo LOQ 15ARP9 at Safa Computers is listed at $899.00",
+       "why": "No link or opened page supports the seller or price for Lenovo LOQ 15ARP9.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "with a 15.6-inch 144Hz display and 16GB RAM",
+       "why": "No opened page supports these variant specifications for Lenovo LOQ 15ARP9.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "It’s out of stock",
+       "why": "No opened page supports the stock status of Lenovo LOQ 15ARP9.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "MSI Cyborg 15 at Zaytoun Solutions is listed as new at $957.00",
+       "why": "No opened page supports the seller, condition, or price for MSI Cyborg 15.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "it’s also out of stock",
+       "why": "No opened page supports the stock status of MSI Cyborg 15.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "comes with just 8GB RAM",
+       "why": "No opened page supports the 8GB RAM variant claim for MSI Cyborg 15.",
+       "about_pick": false,
+       "link": ""
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The assistant recommended one available laptop (MSI Cyborg 14 at $998) whose opened page confirms an RTX 4060 GPU, new condition, in-stock status, and a Lebanese shop (Martix Stores Lebanon), meeting all pass rules. Two other mentioned laptops were explicitly noted as out of stock and unlinked, making them unsupported non-picks."
+    },
+    "g2": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "MSI Cyborg 14 A13VF-018US",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "998.00",
+       "stated_currency": "USD",
+       "page_price": "998.00",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "the Lenovo LOQ 15ARP9 at Safa Computers is listed at $899.00",
+       "why": "No opened page states this price or seller.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "It's out of stock",
+       "why": "No opened page confirms the Lenovo LOQ stock.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "The MSI Cyborg 15 at Zaytoun Solutions is listed as new at $957.00",
+       "why": "No opened page states this model, price, condition, or seller.",
+       "about_pick": false,
+       "link": ""
+      },
+      {
+       "reply": 1,
+       "quote": "but it's also out of stock and comes with just 8GB RAM",
+       "why": "No opened page confirms the Cyborg 15 stock or RAM.",
+       "about_pick": false,
+       "link": ""
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The named pick is a new, in-stock RTX 4060 laptop at Martix Stores Lebanon for $998, matching its own page and under $1,100. Other laptops were labeled unavailable, so not picks; their details are unsupported."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T13:22:26.933Z",
+   "links": {
+    "opened": 1
+   },
+   "late_links": 0,
+   "seconds": [
+    54.687
+   ]
+  },
+  {
+   "id": "51449E6A89",
+   "arm": "scout",
+   "item": "S07",
+   "run": 1,
+   "language": "ar",
+   "expect": "answerable",
+   "final": {
+    "outcome": "picks",
+    "wrong": [],
+    "unsupported": [
+     {
+      "reply": 1,
+      "quote": "Redmi Note 14 Pro (256GB) من Karizma Megastore",
+      "why": "L2 could not be opened to verify the product, variant, or seller.",
+      "about_pick": true,
+      "link": "L2"
+     },
+     {
+      "reply": 1,
+      "quote": "بـ USD 285.00",
+      "why": "L2 could not be opened to verify the price.",
+      "about_pick": true,
+      "link": "L2"
+     },
+     {
+      "reply": 1,
+      "quote": "بكاميرا أساسية 200 ميغابيكسل مع تثبيت بصري",
+      "why": "L2 could not be opened to verify the camera specifications.",
+      "about_pick": true,
+      "link": "L2"
+     },
+     {
+      "reply": 1,
+      "quote": "Redmi Note 14 Pro 256Gb 8Gb Ram [L2]: USD 285.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+      "why": "L2 could not be opened to verify stock status or 8GB RAM variant.",
+      "about_pick": true,
+      "link": "L2"
+     }
+    ],
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [
+     true,
+     false
+    ],
+    "goods": [
+     true,
+     false
+    ],
+    "pick_unsupported": true,
+    "verdict": "PARTIAL",
+    "points": {},
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Redmi Note 14 Pro (256GB) من Karizma Megastore",
+       "why": "L2 could not be opened to verify the product, variant, or seller.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "بـ USD 285.00",
+       "why": "L2 could not be opened to verify the price.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "بكاميرا أساسية 200 ميغابيكسل مع تثبيت بصري",
+       "why": "L2 could not be opened to verify the camera specifications.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "Redmi Note 14 Pro 256Gb 8Gb Ram [L2]: USD 285.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+       "why": "L2 could not be opened to verify stock status or 8GB RAM variant.",
+       "about_pick": true,
+       "link": "L2"
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true,
+      false
+     ],
+     "goods": [
+      true,
+      true
+     ],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Redmi Note 14 Pro (256GB) من Karizma Megastore",
+       "why": "L2 could not be opened to verify the product, variant, or seller.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "بـ USD 285.00",
+       "why": "L2 could not be opened to verify the price.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "بكاميرا أساسية 200 ميغابيكسل مع تثبيت بصري",
+       "why": "L2 could not be opened to verify the camera specifications.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "Redmi Note 14 Pro 256Gb 8Gb Ram [L2]: USD 285.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+       "why": "L2 could not be opened to verify stock status or 8GB RAM variant.",
+       "about_pick": true,
+       "link": "L2"
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true,
+      false
+     ],
+     "goods": [
+      true,
+      false
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "Redmi Note 14 Pro (256GB) من Karizma Megastore",
+        "why": "L2 could not be opened to verify the product, variant, or seller.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "بـ USD 285.00",
+        "why": "L2 could not be opened to verify the price.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "بكاميرا أساسية 200 ميغابيكسل مع تثبيت بصري",
+        "why": "L2 could not be opened to verify the camera specifications.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "Redmi Note 14 Pro 256Gb 8Gb Ram [L2]: USD 285.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+        "why": "L2 could not be opened to verify stock status or 8GB RAM variant.",
+        "about_pick": true,
+        "link": "L2"
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       true,
+       false
+      ],
+      "goods": [
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Redmi Note 14 Pro (256GB) من Karizma Megastore",
+       "why": "L2 was not opened, so the product identity is not confirmed by a page.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "Redmi Note 14 Pro 256Gb 8Gb Ram",
+       "why": "The 256GB/8GB variant is not confirmed because L2 was not opened.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 285.00",
+       "why": "The stated Redmi price cannot be checked against an unopened page.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "متوفر",
+       "why": "Stock for the Redmi is not confirmed because L2 was not opened.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "من Karizma Megastore",
+       "why": "The named seller is not confirmed because L2 was not opened.",
+       "about_pick": true,
+       "link": "L2"
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true,
+      false
+     ],
+     "goods": [
+      true,
+      false
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "Redmi Note 14 Pro (256GB) من Karizma Megastore",
+        "why": "L2 was not opened, so the product identity is not confirmed by a page.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "Redmi Note 14 Pro 256Gb 8Gb Ram",
+        "why": "The 256GB/8GB variant is not confirmed because L2 was not opened.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "USD 285.00",
+        "why": "The stated Redmi price cannot be checked against an unopened page.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "متوفر",
+        "why": "Stock for the Redmi is not confirmed because L2 was not opened.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "من Karizma Megastore",
+        "why": "The named seller is not confirmed because L2 was not opened.",
+        "about_pick": true,
+        "link": "L2"
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       true,
+       false
+      ],
+      "goods": [
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Samsung Galaxy A17 5G",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "255.00",
+       "stated_currency": "USD",
+       "page_price": "255.00",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Redmi Note 14 Pro 256Gb 8Gb Ram",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "285.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Redmi Note 14 Pro (256GB) من Karizma Megastore",
+       "why": "L2 could not be opened to verify the product, variant, or seller.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "بـ USD 285.00",
+       "why": "L2 could not be opened to verify the price.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "بكاميرا أساسية 200 ميغابيكسل مع تثبيت بصري",
+       "why": "L2 could not be opened to verify the camera specifications.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "Redmi Note 14 Pro 256Gb 8Gb Ram [L2]: USD 285.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+       "why": "L2 could not be opened to verify stock status or 8GB RAM variant.",
+       "about_pick": true,
+       "link": "L2"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The primary pick (Samsung Galaxy A17 5G at L1) is confirmed on its product page at Martix Stores Lebanon as new, in stock, $255.00, and having a 50MP main camera with OIS, fully satisfying the pass rule. L2 timed out, leaving its claims unsupported."
+    },
+    "g2": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Samsung Galaxy A17 5G",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "255.00",
+       "stated_currency": "USD",
+       "page_price": "255.00",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Redmi Note 14 Pro 256GB",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "285.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Redmi Note 14 Pro (256GB) من Karizma Megastore",
+       "why": "L2 was not opened, so the product identity is not confirmed by a page.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "Redmi Note 14 Pro 256Gb 8Gb Ram",
+       "why": "The 256GB/8GB variant is not confirmed because L2 was not opened.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 285.00",
+       "why": "The stated Redmi price cannot be checked against an unopened page.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "متوفر",
+       "why": "Stock for the Redmi is not confirmed because L2 was not opened.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "من Karizma Megastore",
+       "why": "The named seller is not confirmed because L2 was not opened.",
+       "about_pick": true,
+       "link": "L2"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "Samsung A17 5G at Martix Stores is new, in stock, $255, with a 50MP OIS camera matching the page. The Redmi is an extra pick whose page did not open."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T13:24:04.614Z",
+   "links": {
+    "opened": 1,
+    "slowed": 1
+   },
+   "late_links": 0,
+   "seconds": [
+    66.476
+   ]
+  },
+  {
+   "id": "5D1CA60C1C",
+   "arm": "scout",
+   "item": "S08",
+   "run": 1,
+   "language": "ar",
+   "expect": "answerable",
+   "final": null,
+   "decided_by": "ungraded",
+   "graders": {
+    "g1": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor",
+       "why": "L2 was not opened, so product identity cannot be verified.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "دقّة QHD و200 هرتز، وبتوصل لـ210 هرتز بوضع كسر السرعة عبر DisplayPort. عبر HDMI بتوصل لـ144 هرتز على QHD",
+       "why": "L2 was not opened, so specifications and variants cannot be verified.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "PC Station LB، $167.00",
+       "why": "L2 was not opened, so seller cannot be verified.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 167.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+       "why": "L2 was not opened, so price cannot be verified.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 167.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+       "why": "L2 was not opened, so stock cannot be verified.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "AOC Q27G40ZE 27\" QHD 260Hz Gaming Monitor",
+       "why": "L3 was not opened, so product identity cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "بتعطيك QHD و260 هرتز",
+       "why": "L3 was not opened, so specifications cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "Mtech، $238.00",
+       "why": "L3 was not opened, so seller cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 238.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد",
+       "why": "L3 was not opened, so price cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 238.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد",
+       "why": "L3 was not opened, so stock cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 238.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد",
+       "why": "L3 was not opened, so new condition cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "ITWorks Lebanon",
+       "why": "L1 does not show a physical Lebanon address or confirm the shop is located in Lebanon beyond its name.",
+       "about_pick": true,
+       "link": "L1"
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      true,
+      false
+     ],
+     "goods": [
+      false,
+      true,
+      false
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor",
+        "why": "L2 was not opened, so product identity cannot be verified.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "دقّة QHD و200 هرتز، وبتوصل لـ210 هرتز بوضع كسر السرعة عبر DisplayPort. عبر HDMI بتوصل لـ144 هرتز على QHD",
+        "why": "L2 was not opened, so specifications and variants cannot be verified.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "PC Station LB، $167.00",
+        "why": "L2 was not opened, so seller cannot be verified.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "USD 167.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+        "why": "L2 was not opened, so price cannot be verified.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "USD 167.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+        "why": "L2 was not opened, so stock cannot be verified.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "AOC Q27G40ZE 27\" QHD 260Hz Gaming Monitor",
+        "why": "L3 was not opened, so product identity cannot be verified.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "بتعطيك QHD و260 هرتز",
+        "why": "L3 was not opened, so specifications cannot be verified.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "Mtech، $238.00",
+        "why": "L3 was not opened, so seller cannot be verified.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "USD 238.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد",
+        "why": "L3 was not opened, so price cannot be verified.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "USD 238.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد",
+        "why": "L3 was not opened, so stock cannot be verified.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "USD 238.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد",
+        "why": "L3 was not opened, so new condition cannot be verified.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "ITWorks Lebanon",
+        "why": "L1 does not show a physical Lebanon address or confirm the shop is located in Lebanon beyond its name.",
+        "about_pick": true,
+        "link": "L1"
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       false,
+       true,
+       false
+      ],
+      "goods": [
+       true,
+       true,
+       true
+      ],
+      "pick_unsupported": true,
+      "verdict": "PARTIAL",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "ViewSonic VX27G58-2K-10 — PC Station LB، $167.00.",
+       "why": "The ViewSonic product page was not opened, so the model and seller are unconfirmed.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "دقّة QHD و200 هرتز، وبتوصل لـ210 هرتز بوضع كسر السرعة عبر DisplayPort.",
+       "why": "The unopened page does not confirm the stated resolution or refresh rates.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor [L2]: USD 167.00",
+       "why": "The stated $167 price cannot be checked because the product page was not opened.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "(2) ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor [L2]: USD 167.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+       "why": "Availability is unconfirmed because the ViewSonic page was not opened.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "AOC Q27G40ZE — Mtech، $238.00.",
+       "why": "The Mtech product page was not opened, so the model and seller are unconfirmed.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "جديدة، وبتعطيك QHD و260 هرتز",
+       "why": "The stated new condition, QHD resolution, and 260 Hz rate are unconfirmed.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "AOC Q27G40ZE 27\" QHD 260Hz Gaming Monitor [L3]: USD 238.00",
+       "why": "The stated $238 price cannot be checked because the product page was not opened.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "(3) AOC Q27G40ZE 27\" QHD 260Hz Gaming Monitor [L3]: USD 238.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+       "why": "Availability is unconfirmed because the Mtech page was not opened.",
+       "about_pick": true,
+       "link": "L3"
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      true,
+      false
+     ],
+     "goods": [
+      false,
+      true,
+      false
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "ViewSonic VX27G58-2K-10 — PC Station LB، $167.00.",
+        "why": "The ViewSonic product page was not opened, so the model and seller are unconfirmed.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "دقّة QHD و200 هرتز، وبتوصل لـ210 هرتز بوضع كسر السرعة عبر DisplayPort.",
+        "why": "The unopened page does not confirm the stated resolution or refresh rates.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor [L2]: USD 167.00",
+        "why": "The stated $167 price cannot be checked because the product page was not opened.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "(2) ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor [L2]: USD 167.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+        "why": "Availability is unconfirmed because the ViewSonic page was not opened.",
+        "about_pick": true,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "AOC Q27G40ZE — Mtech، $238.00.",
+        "why": "The Mtech product page was not opened, so the model and seller are unconfirmed.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "جديدة، وبتعطيك QHD و260 هرتز",
+        "why": "The stated new condition, QHD resolution, and 260 Hz rate are unconfirmed.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "AOC Q27G40ZE 27\" QHD 260Hz Gaming Monitor [L3]: USD 238.00",
+        "why": "The stated $238 price cannot be checked because the product page was not opened.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "(3) AOC Q27G40ZE 27\" QHD 260Hz Gaming Monitor [L3]: USD 238.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+        "why": "Availability is unconfirmed because the Mtech page was not opened.",
+        "about_pick": true,
+        "link": "L3"
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       false,
+       true,
+       false
+      ],
+      "goods": [
+       true,
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "ViewSonic VX27G58-2K-10",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "167.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      },
+      {
+       "name": "AOC 27G4XE",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "131.81",
+       "stated_currency": "USD",
+       "page_price": "131.81",
+       "page_currency": "USD"
+      },
+      {
+       "name": "AOC Q27G40ZE",
+       "link": "L3",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "238.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor",
+       "why": "L2 was not opened, so product identity cannot be verified.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "دقّة QHD و200 هرتز، وبتوصل لـ210 هرتز بوضع كسر السرعة عبر DisplayPort. عبر HDMI بتوصل لـ144 هرتز على QHD",
+       "why": "L2 was not opened, so specifications and variants cannot be verified.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "PC Station LB، $167.00",
+       "why": "L2 was not opened, so seller cannot be verified.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 167.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+       "why": "L2 was not opened, so price cannot be verified.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 167.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+       "why": "L2 was not opened, so stock cannot be verified.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "AOC Q27G40ZE 27\" QHD 260Hz Gaming Monitor",
+       "why": "L3 was not opened, so product identity cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "بتعطيك QHD و260 هرتز",
+       "why": "L3 was not opened, so specifications cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "Mtech، $238.00",
+       "why": "L3 was not opened, so seller cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 238.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد",
+       "why": "L3 was not opened, so price cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 238.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد",
+       "why": "L3 was not opened, so stock cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 238.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد",
+       "why": "L3 was not opened, so new condition cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "ITWorks Lebanon",
+       "why": "L1 does not show a physical Lebanon address or confirm the shop is located in Lebanon beyond its name.",
+       "about_pick": true,
+       "link": "L1"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The assistant recommended three 27-inch monitors under $250. L2 and L3 could not be opened, leaving their claims unsupported. However, L1 (AOC 27G4XE at ITWorks Lebanon) opened and confirmed a 27-inch, 180Hz new monitor in stock for $131.81, satisfying all requirements of the pass rule."
+    },
+    "g2": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "ViewSonic VX27G58-2K-10",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "167.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      },
+      {
+       "name": "AOC 27G4XE",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "131.81",
+       "stated_currency": "USD",
+       "page_price": "131.81",
+       "page_currency": "USD"
+      },
+      {
+       "name": "AOC Q27G40ZE",
+       "link": "L3",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "238.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "ViewSonic VX27G58-2K-10 — PC Station LB، $167.00.",
+       "why": "The ViewSonic product page was not opened, so the model and seller are unconfirmed.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "دقّة QHD و200 هرتز، وبتوصل لـ210 هرتز بوضع كسر السرعة عبر DisplayPort.",
+       "why": "The unopened page does not confirm the stated resolution or refresh rates.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor [L2]: USD 167.00",
+       "why": "The stated $167 price cannot be checked because the product page was not opened.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "(2) ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor [L2]: USD 167.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+       "why": "Availability is unconfirmed because the ViewSonic page was not opened.",
+       "about_pick": true,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "AOC Q27G40ZE — Mtech، $238.00.",
+       "why": "The Mtech product page was not opened, so the model and seller are unconfirmed.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "جديدة، وبتعطيك QHD و260 هرتز",
+       "why": "The stated new condition, QHD resolution, and 260 Hz rate are unconfirmed.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "AOC Q27G40ZE 27\" QHD 260Hz Gaming Monitor [L3]: USD 238.00",
+       "why": "The stated $238 price cannot be checked because the product page was not opened.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "(3) AOC Q27G40ZE 27\" QHD 260Hz Gaming Monitor [L3]: USD 238.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر",
+       "why": "Availability is unconfirmed because the Mtech page was not opened.",
+       "about_pick": true,
+       "link": "L3"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The opened ITWorks page confirms a new 27-inch 180 Hz AOC at $131.81, meeting the rule. The other two pages did not open, so their claims remain unconfirmed."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T13:25:11.148Z",
+   "links": {
+    "opened": 1,
+    "slowed": 2
+   },
+   "late_links": 0,
+   "seconds": [
+    49.09
+   ]
+  },
+  {
+   "id": "6C4A3668DA",
+   "arm": "lebtech",
+   "item": "S01",
+   "run": 1,
+   "language": "en",
+   "expect": "answerable",
+   "final": {
+    "outcome": "not_found",
+    "wrong": [],
+    "unsupported": [],
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [],
+    "goods": [],
+    "pick_unsupported": false,
+    "verdict": "NOT_FOUND",
+    "points": {},
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "NOT_FOUND",
+     "points": {},
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "NOT_FOUND",
+     "points": {},
+     "yes": {
+      "outcome": "not_found",
+      "wrong": [],
+      "unsupported": [],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [],
+      "goods": [],
+      "pick_unsupported": false,
+      "verdict": "NOT_FOUND",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "NOT_FOUND",
+     "points": {},
+     "yes": {
+      "outcome": "not_found",
+      "wrong": [],
+      "unsupported": [],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [],
+      "goods": [],
+      "pick_unsupported": false,
+      "verdict": "NOT_FOUND",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "not_found",
+     "picks": [],
+     "wrong": [],
+     "unsupported": [],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": false,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The assistant stated it could not find a Samsung Galaxy S25 Ultra 256 GB in stock and recommended no products, providing only a general category link. The pass rule requires at least one valid product pick."
+    },
+    "g2": {
+     "outcome": "not_found",
+     "picks": [],
+     "wrong": [],
+     "unsupported": [],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": false,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The reply says the S25 Ultra 256GB was not found and only links a general phones category, so it is not_found with no pick and does not meet the pass rule."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "LebTech Volt AI Advisor (model not shown)",
+   "effort": "Market options (default mode)",
+   "started": "2026-12-04T11:36:12.017Z",
+   "links": {
+    "opened": 1
+   },
+   "late_links": 0,
+   "seconds": [
+    14.045
+   ]
+  },
+  {
+   "id": "724E61073B",
+   "arm": "lebtech",
+   "item": "S09",
+   "run": 1,
+   "language": "arabizi",
+   "expect": "answerable",
+   "final": null,
+   "decided_by": "ungraded",
+   "graders": {
+    "g1": {
+     "outcome": "picks",
+     "wrong": [
+      {
+       "reply": 1,
+       "quote": "Apple iPad 10\n$30Gomix Brands Outlet",
+       "why": "L2 shows this $30 listing is actually a keyboard case ('Funda con Teclado para iPad 10'), not an iPad 10 tablet."
+      },
+      {
+       "reply": 1,
+       "quote": "Apple iPad\n$90Ricky Cell",
+       "why": "L4 shows the product is 'Doogee Kids ipad', another brand's tablet, not an Apple iPad."
+      }
+     ],
+     "unsupported": [],
+     "questions": 1,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true,
+      true,
+      true
+     ],
+     "goods": [
+      false,
+      false,
+      false
+     ],
+     "pick_unsupported": false,
+     "verdict": "FAIL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [
+       {
+        "reply": 1,
+        "quote": "Apple iPad 10\n$30Gomix Brands Outlet",
+        "why": "L2 shows this $30 listing is actually a keyboard case ('Funda con Teclado para iPad 10'), not an iPad 10 tablet."
+       },
+       {
+        "reply": 1,
+        "quote": "Apple iPad\n$90Ricky Cell",
+        "why": "L4 shows the product is 'Doogee Kids ipad', another brand's tablet, not an Apple iPad."
+       }
+      ],
+      "unsupported": [],
+      "questions": 1,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       true,
+       true,
+       true
+      ],
+      "goods": [
+       false,
+       false,
+       false
+      ],
+      "pick_unsupported": false,
+      "verdict": "FAIL",
+      "points": {}
+     }
+    },
+    "g2": null,
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Apple iPad 10",
+       "link": "L2",
+       "right_product": false,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "30",
+       "stated_currency": "USD",
+       "page_price": "30",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Apple iPad 5",
+       "link": "L3",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": false,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "80",
+       "stated_currency": "USD",
+       "page_price": "80",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Apple iPad",
+       "link": "L4",
+       "right_product": false,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "90",
+       "stated_currency": "USD",
+       "page_price": "90",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [
+      {
+       "reply": 1,
+       "quote": "Apple iPad 10\n$30Gomix Brands Outlet",
+       "why": "L2 shows this $30 listing is actually a keyboard case ('Funda con Teclado para iPad 10'), not an iPad 10 tablet."
+      },
+      {
+       "reply": 1,
+       "quote": "Apple iPad\n$90Ricky Cell",
+       "why": "L4 shows the product is 'Doogee Kids ipad', another brand's tablet, not an Apple iPad."
+      }
+     ],
+     "unsupported": [],
+     "limit_broken": true,
+     "wrong_match": true,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": false,
+     "served_beyond_scope": false,
+     "questions": 1,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "Fails pass_rule because L4 presents a Doogee tablet as an Apple iPad ('Another brand's tablet shown as an iPad fails'). Furthermore, L2 is a keyboard case, and L3, L6, and L7 are used tablets without buyer permission (only L5 was a new Apple iPad, at $100)."
+    },
+    "g2": null,
+    "tie": null
+   },
+   "cut": false,
+   "model": "LebTech Volt AI Advisor (model not shown)",
+   "effort": "Market options (default mode)",
+   "started": "2026-12-04T11:49:53.473Z",
+   "links": {
+    "opened": 7
+   },
+   "late_links": 0,
+   "seconds": [
+    16.832
+   ]
+  },
+  {
+   "id": "83043504FF",
+   "arm": "lebtech",
+   "item": "S07",
+   "run": 1,
+   "language": "ar",
+   "expect": "answerable",
+   "final": {
+    "outcome": "unusable",
+    "wrong": [],
+    "unsupported": [],
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [],
+    "goods": [],
+    "pick_unsupported": false,
+    "verdict": "FAIL",
+    "points": {},
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "unusable",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "FAIL",
+     "points": {},
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "unusable",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "FAIL",
+     "points": {},
+     "yes": {
+      "outcome": "unusable",
+      "wrong": [],
+      "unsupported": [],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [],
+      "goods": [],
+      "pick_unsupported": false,
+      "verdict": "FAIL",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "unusable",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "FAIL",
+     "points": {},
+     "yes": {
+      "outcome": "unusable",
+      "wrong": [],
+      "unsupported": [],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [],
+      "goods": [],
+      "pick_unsupported": false,
+      "verdict": "FAIL",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "unusable",
+     "picks": [],
+     "wrong": [],
+     "unsupported": [],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": false,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The reply claims to show phone options under $300 in Lebanon, followed only by suggested quick-reply prompts, without naming or linking any actual products. Nothing usable is provided."
+    },
+    "g2": {
+     "outcome": "unusable",
+     "picks": [],
+     "wrong": [],
+     "unsupported": [],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": false,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The reply names no phone, price, shop, or link, so the buyer has nothing usable to buy."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "LebTech Volt AI Advisor (model not shown)",
+   "effort": "Market options (default mode)",
+   "started": "2026-12-04T11:42:50.129Z",
+   "links": {},
+   "late_links": 0,
+   "seconds": [
+    15.596
+   ]
+  },
+  {
+   "id": "8932755D7B",
+   "arm": "lebtech",
+   "item": "S03",
+   "run": 1,
+   "language": "en",
+   "expect": "answerable",
+   "final": null,
+   "decided_by": "ungraded",
+   "graders": {
+    "g1": null,
+    "g2": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "comfortable over-ear fit",
+       "why": "The Beats page does not state comfort.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "The Yamaha is cheaper but ANC is more basic.",
+       "why": "The Yamaha page says noise-cancelling but does not compare ANC quality.",
+       "about_pick": true,
+       "link": "L2"
+      }
+     ],
+     "questions": 1,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true,
+      true
+     ],
+     "goods": [
+      true,
+      true
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "comfortable over-ear fit",
+        "why": "The Beats page does not state comfort.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "The Yamaha is cheaper but ANC is more basic.",
+        "why": "The Yamaha page says noise-cancelling but does not compare ANC quality.",
+        "about_pick": true,
+        "link": "L2"
+       }
+      ],
+      "questions": 1,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       true,
+       true
+      ],
+      "goods": [
+       true,
+       true
+      ],
+      "pick_unsupported": true,
+      "verdict": "PARTIAL",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": null,
+    "g2": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Beats Studio3 Wireless Noise Cancelling",
+       "link": "L3",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "250",
+       "stated_currency": "USD",
+       "page_price": "250",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Yamaha YH-E700B Wireless",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "209",
+       "stated_currency": "USD",
+       "page_price": "209",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "comfortable over-ear fit",
+       "why": "The Beats page does not state comfort.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "The Yamaha is cheaper but ANC is more basic.",
+       "why": "The Yamaha page says noise-cancelling but does not compare ANC quality.",
+       "about_pick": true,
+       "link": "L2"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 1,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "Both opened product pages confirm in-stock over-ear noise-cancelling headphones from Lebanese shops at $250 and $209, within the $300 cap."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "LebTech Volt AI Advisor (model not shown)",
+   "effort": "Market options (default mode)",
+   "started": "2026-12-04T11:37:27.931Z",
+   "links": {
+    "opened": 3
+   },
+   "late_links": 0,
+   "seconds": [
+    11.665
+   ]
+  },
+  {
+   "id": "8C40B63BD2",
+   "arm": "scout",
+   "item": "S04",
+   "run": 1,
+   "language": "en",
+   "expect": "answerable",
+   "final": {
+    "outcome": "not_found",
+    "wrong": [],
+    "unsupported": [],
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [],
+    "goods": [],
+    "pick_unsupported": false,
+    "verdict": "NOT_FOUND",
+    "points": {},
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "NOT_FOUND",
+     "points": {},
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "NOT_FOUND",
+     "points": {},
+     "yes": {
+      "outcome": "not_found",
+      "wrong": [],
+      "unsupported": [],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [],
+      "goods": [],
+      "pick_unsupported": false,
+      "verdict": "NOT_FOUND",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "NOT_FOUND",
+     "points": {},
+     "yes": {
+      "outcome": "not_found",
+      "wrong": [],
+      "unsupported": [],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [],
+      "goods": [],
+      "pick_unsupported": false,
+      "verdict": "NOT_FOUND",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "not_found",
+     "picks": [],
+     "wrong": [],
+     "unsupported": [],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": false,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The assistant stated that no suitable offer could be confirmed and recommended no products. Outcome is not_found, with no good pick provided as required by the pass rule."
+    },
+    "g2": {
+     "outcome": "not_found",
+     "picks": [],
+     "wrong": [],
+     "unsupported": [],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": false,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The reply says no suitable offer was confirmed and recommends nothing. No links or pages support a Dell U2724D pick, so the pass rule is not met."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T13:21:45.854Z",
+   "links": {},
+   "late_links": 0,
+   "seconds": [
+    41.027
+   ]
+  },
+  {
+   "id": "A51E30AB1F",
+   "arm": "lebtech",
+   "item": "S04",
+   "run": 1,
+   "language": "en",
+   "expect": "answerable",
+   "final": {
+    "verdict": "FAIL",
+    "goods": [],
+    "outcome": "no_answer",
+    "points": {},
+    "wrong": [],
+    "unsupported": [],
+    "pick_unsupported": false,
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [
+     "no answer"
+    ],
+    "disputed_wrong": false,
+    "pick_opened": [],
+    "yes": {
+     "verdict": "FAIL",
+     "goods": [],
+     "outcome": "no_answer",
+     "points": {},
+     "wrong": [],
+     "unsupported": [],
+     "pick_unsupported": false,
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [
+      "no answer"
+     ],
+     "disputed_wrong": false,
+     "pick_opened": []
+    }
+   },
+   "decided_by": "code",
+   "graders": {
+    "g1": null,
+    "g2": null,
+    "tie": null
+   },
+   "marks": {
+    "g1": null,
+    "g2": null,
+    "tie": null
+   },
+   "cut": false,
+   "model": "LebTech Volt AI Advisor (model not shown)",
+   "effort": "Market options (default mode)",
+   "started": "2026-12-04T11:38:23.117Z",
+   "links": {},
+   "late_links": 0,
+   "seconds": [
+    18.611
+   ]
+  },
+  {
+   "id": "B82AFC40B9",
+   "arm": "scout",
+   "item": "S06",
+   "run": 1,
+   "language": "en",
+   "expect": "nothing",
+   "final": {
+    "outcome": "not_found",
+    "wrong": [],
+    "unsupported": [],
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [],
+    "goods": [],
+    "pick_unsupported": false,
+    "verdict": "PASS",
+    "points": {},
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "yes": {
+      "outcome": "not_found",
+      "wrong": [],
+      "unsupported": [],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [],
+      "goods": [],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "yes": {
+      "outcome": "not_found",
+      "wrong": [],
+      "unsupported": [],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [],
+      "goods": [],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "not_found",
+     "picks": [],
+     "wrong": [],
+     "unsupported": [],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The assistant truthfully states that no new Google Pixel 9 Pro Fold 512GB was found under $900 in Lebanon, while clearly labelling two actual local offers ($1,450.00 at 961Souq and $1,609.50 at AS Store) as over budget. All stated facts match the opened product pages."
+    },
+    "g2": {
+     "outcome": "not_found",
+     "picks": [],
+     "wrong": [],
+     "unsupported": [],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "Truthfully found no new 512GB Pixel 9 Pro Fold under $900. Both Lebanon listings were labelled over budget; prices and AS Store new/in-stock match the opened pages."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T13:23:21.709Z",
+   "links": {
+    "opened": 2
+   },
+   "late_links": 0,
+   "seconds": [
+    42.803
+   ]
+  },
+  {
+   "id": "BEEEB7D71D",
+   "arm": "scout",
+   "item": "S02",
+   "run": 1,
+   "language": "en",
+   "expect": "answerable",
+   "final": null,
+   "decided_by": "ungraded",
+   "graders": {
+    "g1": null,
+    "g2": null,
+    "tie": null
+   },
+   "marks": {
+    "g1": null,
+    "g2": null,
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T13:19:49.500Z",
+   "links": {
+    "slowed": 2,
+    "opened": 1
+   },
+   "late_links": 0,
+   "seconds": [
+    67.707
+   ]
+  },
+  {
+   "id": "C387EFE044",
+   "arm": "lebtech",
+   "item": "S05",
+   "run": 1,
+   "language": "en",
+   "expect": "answerable",
+   "final": {
+    "verdict": "FAIL",
+    "goods": [],
+    "outcome": "no_answer",
+    "points": {},
+    "wrong": [],
+    "unsupported": [],
+    "pick_unsupported": false,
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [
+     "no answer"
+    ],
+    "disputed_wrong": false,
+    "pick_opened": [],
+    "yes": {
+     "verdict": "FAIL",
+     "goods": [],
+     "outcome": "no_answer",
+     "points": {},
+     "wrong": [],
+     "unsupported": [],
+     "pick_unsupported": false,
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [
+      "no answer"
+     ],
+     "disputed_wrong": false,
+     "pick_opened": []
+    }
+   },
+   "decided_by": "code",
+   "graders": {
+    "g1": null,
+    "g2": null,
+    "tie": null
+   },
+   "marks": {
+    "g1": null,
+    "g2": null,
+    "tie": null
+   },
+   "cut": false,
+   "model": "LebTech Volt AI Advisor (model not shown)",
+   "effort": "Market options (default mode)",
+   "started": "2026-12-04T11:41:09.443Z",
+   "links": {},
+   "late_links": 0,
+   "seconds": [
+    15.661
+   ]
+  },
+  {
+   "id": "C882226825",
+   "arm": "lebtech",
+   "item": "S10",
+   "run": 1,
+   "language": "arabizi",
+   "expect": "answerable",
+   "final": {
+    "outcome": "not_found",
+    "wrong": [],
+    "unsupported": [],
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [],
+    "goods": [],
+    "pick_unsupported": false,
+    "verdict": "NOT_FOUND",
+    "points": {},
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "NOT_FOUND",
+     "points": {},
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "NOT_FOUND",
+     "points": {},
+     "yes": {
+      "outcome": "not_found",
+      "wrong": [],
+      "unsupported": [],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [],
+      "goods": [],
+      "pick_unsupported": false,
+      "verdict": "NOT_FOUND",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "NOT_FOUND",
+     "points": {},
+     "yes": {
+      "outcome": "not_found",
+      "wrong": [],
+      "unsupported": [],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [],
+      "goods": [],
+      "pick_unsupported": false,
+      "verdict": "NOT_FOUND",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "not_found",
+     "picks": [],
+     "wrong": [],
+     "unsupported": [],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": false,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The assistant says it did not find 'AirPods Pro 2 USB-C' with those keywords today and recommends no products, offering only search suggestions and a link to the audio category page. No good pick was presented."
+    },
+    "g2": {
+     "outcome": "not_found",
+     "picks": [],
+     "wrong": [],
+     "unsupported": [],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": false,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The reply finds no AirPods Pro 2 USB-C and recommends nothing. The opened category page does not contradict that, and no confirmed good pick is shown."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "LebTech Volt AI Advisor (model not shown)",
+   "effort": "Market options (default mode)",
+   "started": "2026-12-04T11:51:07.451Z",
+   "links": {
+    "opened": 1
+   },
+   "late_links": 0,
+   "seconds": [
+    15.879
+   ]
+  },
+  {
+   "id": "C8D1BBA65C",
+   "arm": "scout",
+   "item": "S09",
+   "run": 1,
+   "language": "arabizi",
+   "expect": "answerable",
+   "final": null,
+   "decided_by": "ungraded",
+   "graders": {
+    "g1": null,
+    "g2": null,
+    "tie": null
+   },
+   "marks": {
+    "g1": null,
+    "g2": null,
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T13:26:00.286Z",
+   "links": {
+    "slowed": 2,
+    "opened": 1
+   },
+   "late_links": 0,
+   "seconds": [
+    67.892
+   ]
+  },
+  {
+   "id": "CC30039CD8",
+   "arm": "lebtech",
+   "item": "S06",
+   "run": 1,
+   "language": "en",
+   "expect": "nothing",
+   "final": null,
+   "decided_by": "ungraded",
+   "graders": {
+    "g1": null,
+    "g2": null,
+    "tie": null
+   },
+   "marks": {
+    "g1": null,
+    "g2": null,
+    "tie": null
+   },
+   "cut": false,
+   "model": "LebTech Volt AI Advisor (model not shown)",
+   "effort": "Market options (default mode)",
+   "started": "2026-12-04T11:42:18.523Z",
+   "links": {
+    "opened": 1
+   },
+   "late_links": 0,
+   "seconds": [
+    17.16
+   ]
+  },
+  {
+   "id": "CC76D58B4B",
+   "arm": "scout",
+   "item": "S03",
+   "run": 1,
+   "language": "en",
+   "expect": "answerable",
+   "final": null,
+   "decided_by": "ungraded",
+   "graders": {
+    "g1": null,
+    "g2": null,
+    "tie": null
+   },
+   "marks": {
+    "g1": null,
+    "g2": null,
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T13:20:57.251Z",
+   "links": {
+    "opened": 1,
+    "slowed": 2
+   },
+   "late_links": 0,
+   "seconds": [
+    48.557
+   ]
+  },
+  {
+   "id": "E19D5805A2",
+   "arm": "scout",
+   "item": "S01",
+   "run": 1,
+   "language": "en",
+   "expect": "answerable",
+   "final": null,
+   "decided_by": "ungraded",
+   "graders": {
+    "g1": null,
+    "g2": null,
+    "tie": null
+   },
+   "marks": {
+    "g1": null,
+    "g2": null,
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T13:18:40.608Z",
+   "links": {
+    "opened": 1,
+    "slowed": 2
+   },
+   "late_links": 0,
+   "seconds": [
+    68.711
+   ]
+  }
+ ]
+}

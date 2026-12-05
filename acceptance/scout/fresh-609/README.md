@@ -1,3 +1,5 @@
+> **Evidence index:** Fresh conversations for the live demo rehearsal (#609) · status: **development** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Fresh conversations for the live grader rehearsal (#609)
 
 Ten conversations in [`requests.json`](requests.json), written on 3 Dec 2026 for #609's rehearsal. They are new: none

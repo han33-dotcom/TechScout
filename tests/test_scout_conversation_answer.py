@@ -132,14 +132,14 @@ class AnswerTests(unittest.TestCase):
         shelf = default_shelf().put(1, 'Sony WH-CH720N', '110.00', description='Weight: 192 g')
         _, out, _, _ = ask(shelf, 'which is lighter?', references=['o1', 'o2'])
         text = out['messages'][0]['text']
-        self.assertIn("the shop page doesn't state its weight", text)
+        self.assertIn("I couldn't confirm its weight for this exact version from the shop page", text)
         self.assertIn("I can't compare their weight", text)
         self.assertNotIn('Lighter:', text)
 
     def test_the_second_ones_battery_not_stated(self):
         _, out, _, runner = ask(default_shelf(), "what about the second one's battery?", references=['o2'])
         text = out['messages'][0]['text']
-        self.assertIn("2. JBL Tune 770NC at Alpha Shop: the shop page doesn't state its battery", text)
+        self.assertIn("2. JBL Tune 770NC at Alpha Shop: I couldn't confirm its battery for this exact version from the shop page", text)
         self.assertNotIn('Sony', text)
         self.assertEqual(runner.requests, [])
 
@@ -148,7 +148,7 @@ class AnswerTests(unittest.TestCase):
         _, out, _, _ = ask(shelf, 'which one is cheaper?', references=['o1', 'o2'])
         text = out['messages'][0]['text']
         self.assertIn('Cheaper: 1. Sony WH-CH720N (USD 90).', text)
-        self.assertIn('listed before delivery and VAT', text)
+        self.assertIn('as listed (VAT and delivery not checked)', text)
         self.assertNotIn('110', text)
 
     def test_a_general_comparison_gives_price_stock_and_condition_of_this_read(self):
@@ -245,13 +245,13 @@ class FinalCardTests(unittest.TestCase):
         card = msg['card']
         self.assertEqual((card['offer'], card['shop'], card['price'], card['currency']), ('o1', 'Alpha Shop', '105.00',
                                                                                           'USD'))
-        self.assertEqual(card['price_note'], 'listed price before delivery and VAT')
+        self.assertEqual(card['price_note'], 'listed price; VAT and delivery not checked')
         self.assertEqual((card['in_stock'], card['condition'], card['condition_quote']), (True, 'unknown', None))
         self.assertTrue(card['url'].startswith('https://shop.example/products/p1'))
         self.assertIn("shop's site", card['buy_note'])
         self.assertEqual(card['read_at'], READ_AT)
         self.assertEqual(card['facts'], dict(stock='the shop shows it in stock',
-                                             condition="the shop doesn't state its condition"))
+                                             condition="I couldn't confirm its condition from the shop page"))
         # #658: one short line above the card, with the price read now and a Beirut time, never raw UTC.
         self.assertIn('USD 105', msg['text'])
         self.assertNotIn('https://', msg['text'])

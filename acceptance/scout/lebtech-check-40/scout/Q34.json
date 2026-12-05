@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S34",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "badde telefon Samsung jdid ma ykoun aktar men 250$ bi lebnen. fi shi? shu a7sanon?",
+   "reply": "Eh, ana bense7ak bel Samsung Galaxy A17 men IT Promax: jdid, in stock, w se3ro USD 215.00. Sheshet l A17 3and IT Promax 90Hz. Iza baddek twaffer, l Galaxy A16 men Karizma Megastore se3ro USD 140.00, bas l listing ma bi2oul iza jdid. Hayde l as3ar metel ma henne 3al listings, abel l VAT w l delivery.\nShelt jez2 ma 2deret akkdo men safa7at el mahallet.\nMesh m2akkad men safhet el mahal: Karizma Megastore: Jdid; Ma ykoun aktar men $250.\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: Karizma Megastore, Beirutic.\nA7san el khiyarat\n(1) [**Samsung Galaxy A17 price in Lebanon | Buy Samsung A17 | IT Promax**](https://itpromax.store/en/p/samsung-galaxy-a17): USD 215.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · Jdid · Efta7 3and IT Promax\n(2) [**Samsung Galaxy A16 - 128Gb/4Gb Ram**](https://www.karizmamegastore.com/products/samsung-galaxy-a16?variant=44878133919933): USD 140.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · El 7ale mesh mazkoura · Efta7 3and Karizma Megastore\n   mesh m2akkad: Jdid\n   mesh m2akkad: Ma ykoun aktar men $250\n(3) [**Samsung Galaxy A25 6/128 GB**](https://beirutic.com/product/a25-6-128-gb/): USD 200.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · El 7ale mesh mazkoura · Efta7 3and Beirutic\n   mesh m2akkad: Jdid\n   mesh m2akkad: Ma ykoun aktar men $250",
+   "links": [
+    "https://itpromax.store/en/p/samsung-galaxy-a17",
+    "https://www.karizmamegastore.com/products/samsung-galaxy-a16?variant=44878133919933",
+    "https://beirutic.com/product/a25-6-128-gb/"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T16:21:40.333Z",
+   "replied_at": "2026-12-04T16:22:37.353Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T16:22:37.362Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:22:29Z",
+      "shop": "IT Promax",
+      "title": "Samsung Galaxy A17 price in Lebanon | Buy Samsung A17 | IT Promax",
+      "variant": "Samsung Galaxy A17",
+      "price": "215.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/samsung-galaxy-a17",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:22:29Z",
+      "shop": "Karizma Megastore",
+      "title": "Samsung Galaxy A16",
+      "variant": "128Gb/4Gb Ram",
+      "price": "140.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a16?variant=44878133919933",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:22:29Z",
+      "shop": "Beirutic",
+      "title": "Samsung Galaxy A25 6/128 GB",
+      "variant": "Samsung Galaxy A25 6/128 GB",
+      "price": "200.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://beirutic.com/product/a25-6-128-gb/",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "arabizi"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T16:21:40.333Z",
+     "received": "2026-12-04T16:22:37.353Z",
+     "status": "ok",
+     "seconds": 57.015,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T16:21:40.308Z",
+ "finished": "2026-12-04T16:22:37.362Z",
+ "cost_usd": "0.0644754"
+}

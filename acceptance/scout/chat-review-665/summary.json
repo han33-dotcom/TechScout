@@ -1,0 +1,1958 @@
+{
+ "before": {
+  "rows": [
+   {
+    "conversation": "rima",
+    "turn": 1,
+    "sent": {
+     "text": "need cheap wireles earbuds for the gym asap"
+    },
+    "plan": "ask",
+    "seconds": 14.5,
+    "kinds": [
+     "question"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "no search",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     null
+    ],
+    "status": null,
+    "fallback": null,
+    "messages": null,
+    "warnings": [],
+    "search_usd": null,
+    "ledger_connections": 1,
+    "model_calls": []
+   },
+   {
+    "conversation": "rima",
+    "turn": 2,
+    "sent": {
+     "action": {
+      "type": "show_options"
+     }
+    },
+    "plan": "await_background",
+    "seconds": 98.5,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     3
+    ],
+    "reply": "no search",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     null
+    ],
+    "status": null,
+    "fallback": null,
+    "messages": null,
+    "warnings": [],
+    "search_usd": null,
+    "ledger_connections": 1,
+    "model_calls": []
+   },
+   {
+    "conversation": "rima",
+    "turn": 3,
+    "sent": {
+     "text": "which one wont fall out when i run? n why is the 12 dollar one last"
+    },
+    "plan": "run",
+    "seconds": 45.5,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     3
+    ],
+    "reply": "kept",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     null
+    ],
+    "status": "offers",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.0311249",
+    "ledger_connections": 2,
+    "model_calls": [
+     {
+      "input_tokens": 5507,
+      "cached_tokens": 0,
+      "cache_write_tokens": 5504,
+      "output_tokens": 175,
+      "actual_usd": "0.015516",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 7548,
+      "cached_tokens": 5504,
+      "cache_write_tokens": 2041,
+      "output_tokens": 995,
+      "actual_usd": "0.0156089",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "abukarim",
+    "turn": 1,
+    "sent": {
+     "text": "marhaba baddi telephone sahel la e7ke ma3 wlede video call, ma b3rf bel technology, ya3ne 150 dollar"
+    },
+    "plan": "first_search",
+    "seconds": 67.0,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     3
+    ],
+    "reply": "replaced",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     null
+    ],
+    "status": "offers",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [
+     "The model summary mentioned amounts that were not verified: $5.82"
+    ],
+    "search_usd": "0.0527755",
+    "ledger_connections": 4,
+    "model_calls": [
+     {
+      "input_tokens": 4750,
+      "cached_tokens": 2872,
+      "cache_write_tokens": 1875,
+      "output_tokens": 184,
+      "actual_usd": "0.0068207",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 14859,
+      "cached_tokens": 4747,
+      "cache_write_tokens": 10109,
+      "output_tokens": 179,
+      "actual_usd": "0.0275432",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 17907,
+      "cached_tokens": 14856,
+      "cache_write_tokens": 3048,
+      "output_tokens": 930,
+      "actual_usd": "0.0184116",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "abukarim",
+    "turn": 2,
+    "sent": {
+     "text": "shu ya3ne condition not stated? w ayya wa7ad btensa7ne ekhod"
+    },
+    "plan": "run",
+    "seconds": 39.9,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     3
+    ],
+    "reply": "replaced",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     null
+    ],
+    "status": "offers",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [
+     "The model summary mentioned amounts that were not verified: $5.82",
+     "The model summary made claims the checked offers do not support: spec: \"7 inch\""
+    ],
+    "search_usd": "0.0229074",
+    "ledger_connections": 6,
+    "model_calls": [
+     {
+      "input_tokens": 5498,
+      "cached_tokens": 3209,
+      "cache_write_tokens": 2286,
+      "output_tokens": 165,
+      "actual_usd": "0.0076919",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 7562,
+      "cached_tokens": 5495,
+      "cache_write_tokens": 2064,
+      "output_tokens": 950,
+      "actual_usd": "0.0152155",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "jad",
+    "turn": 1,
+    "sent": {
+     "text": "Samsung Galaxy S25 256GB, max $650"
+    },
+    "plan": "first_search",
+    "seconds": 89.2,
+    "kinds": [
+     "answer"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "kept",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     null
+    ],
+    "status": "checked_unavailable",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.0507675",
+    "ledger_connections": null,
+    "model_calls": [
+     {
+      "input_tokens": 4730,
+      "cached_tokens": 2872,
+      "cache_write_tokens": 1855,
+      "output_tokens": 137,
+      "actual_usd": "0.0063007",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 9974,
+      "cached_tokens": 4727,
+      "cache_write_tokens": 5244,
+      "output_tokens": 239,
+      "actual_usd": "0.0159787",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 17048,
+      "cached_tokens": 9971,
+      "cache_write_tokens": 7074,
+      "output_tokens": 980,
+      "actual_usd": "0.0284881",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "jad",
+    "turn": 2,
+    "sent": {
+     "text": "used is fine, but now max 600"
+    },
+    "plan": "ask",
+    "seconds": 9.8,
+    "kinds": [
+     "question"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "no search",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     null
+    ],
+    "status": null,
+    "fallback": null,
+    "messages": null,
+    "warnings": [],
+    "search_usd": null,
+    "ledger_connections": null,
+    "model_calls": []
+   },
+   {
+    "conversation": "jad",
+    "turn": 3,
+    "sent": {
+     "action": {
+      "question": "q1",
+      "type": "answer",
+      "value": "yes"
+     }
+    },
+    "plan": "search",
+    "seconds": 66.5,
+    "kinds": [
+     "answer"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "replaced",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     null
+    ],
+    "status": "no_match",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [
+     "The model summary made claims the checked offers do not support: spec: \"FE\""
+    ],
+    "search_usd": "0.0700183",
+    "ledger_connections": null,
+    "model_calls": [
+     {
+      "input_tokens": 5175,
+      "cached_tokens": 0,
+      "cache_write_tokens": 5172,
+      "output_tokens": 149,
+      "actual_usd": "0.014426",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 12549,
+      "cached_tokens": 5172,
+      "cache_write_tokens": 7374,
+      "output_tokens": 197,
+      "actual_usd": "0.0209282",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 18628,
+      "cached_tokens": 12546,
+      "cache_write_tokens": 6079,
+      "output_tokens": 164,
+      "actual_usd": "0.0180981",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 22663,
+      "cached_tokens": 18625,
+      "cache_write_tokens": 4035,
+      "output_tokens": 461,
+      "actual_usd": "0.016566",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "maya",
+    "turn": 1,
+    "sent": {
+     "text": "new laptop for mechanical engineering, SolidWorks, must have 32GB RAM and an RTX graphics card, up to $1400"
+    },
+    "plan": "first_search",
+    "seconds": 97.2,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     3
+    ],
+    "reply": "kept",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     null
+    ],
+    "status": "offers",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.1663498",
+    "ledger_connections": null,
+    "model_calls": [
+     {
+      "input_tokens": 4765,
+      "cached_tokens": 2872,
+      "cache_write_tokens": 1890,
+      "output_tokens": 202,
+      "actual_usd": "0.0070382",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 19278,
+      "cached_tokens": 4762,
+      "cache_write_tokens": 14513,
+      "output_tokens": 236,
+      "actual_usd": "0.0391247",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 27548,
+      "cached_tokens": 4762,
+      "cache_write_tokens": 22783,
+      "output_tokens": 183,
+      "actual_usd": "0.0592697",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 24459,
+      "cached_tokens": 4762,
+      "cache_write_tokens": 19694,
+      "output_tokens": 1120,
+      "actual_usd": "0.0609172",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "maya",
+    "turn": 2,
+    "sent": {
+     "text": "you said your pick is the ThinkPad but number 1 is the HP, which is it? is the RTX 4050 faster than the A500?"
+    },
+    "plan": "run",
+    "seconds": 31.4,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     1
+    ],
+    "reply": "kept",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     null
+    ],
+    "status": "offers",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.0189317",
+    "ledger_connections": null,
+    "model_calls": [
+     {
+      "input_tokens": 5791,
+      "cached_tokens": 3209,
+      "cache_write_tokens": 2579,
+      "output_tokens": 142,
+      "actual_usd": "0.0081944",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 6660,
+      "cached_tokens": 5788,
+      "cache_write_tokens": 869,
+      "output_tokens": 798,
+      "actual_usd": "0.0107373",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "nour",
+    "turn": 1,
+    "sent": {
+     "text": "is this a good price? https://www.classic-phones.com/products/xiaomi-redmi-buds-6-play?variant=45783201972459"
+    },
+    "plan": "ask",
+    "seconds": 22.8,
+    "kinds": [
+     "question"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "no search",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     null
+    ],
+    "status": null,
+    "fallback": null,
+    "messages": null,
+    "warnings": [],
+    "search_usd": null,
+    "ledger_connections": null,
+    "model_calls": []
+   }
+  ],
+  "counted_usd": "0.4927855",
+  "cache": {
+   "calls": 20,
+   "later_calls": 13,
+   "input": 242899,
+   "cached": 116751,
+   "later_input": 206683,
+   "later_cached": 101717,
+   "later_prefix_kept": 11
+  }
+ },
+ "after": {
+  "rows": [
+   {
+    "conversation": "rima",
+    "turn": 1,
+    "sent": {
+     "text": "need cheap wireles earbuds for the gym asap"
+    },
+    "plan": "ask",
+    "seconds": 12.6,
+    "kinds": [
+     "question"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "no search",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": null,
+    "fallback": null,
+    "messages": null,
+    "warnings": [],
+    "search_usd": null,
+    "ledger_connections": 1,
+    "model_calls": []
+   },
+   {
+    "conversation": "rima",
+    "turn": 2,
+    "sent": {
+     "action": {
+      "type": "show_options"
+     }
+    },
+    "plan": "await_background",
+    "seconds": 113.9,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     3
+    ],
+    "reply": "no search",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": null,
+    "fallback": null,
+    "messages": null,
+    "warnings": [],
+    "search_usd": null,
+    "ledger_connections": 1,
+    "model_calls": []
+   },
+   {
+    "conversation": "rima",
+    "turn": 3,
+    "sent": {
+     "text": "which one wont fall out when i run? n why is the 12 dollar one last"
+    },
+    "plan": "run",
+    "seconds": 40.1,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     3
+    ],
+    "reply": "shortened (1 left out)",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "offers",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [
+     "The model summary made claims the checked offers do not support: condition: \"brand new\"",
+     "The model summary was shortened: 1 sentence(s) that could not be confirmed were left out."
+    ],
+    "search_usd": "0.0322606",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 5664,
+      "cached_tokens": 0,
+      "cache_write_tokens": 5661,
+      "output_tokens": 166,
+      "actual_usd": "0.0158185",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 7568,
+      "cached_tokens": 5661,
+      "cache_write_tokens": 1904,
+      "output_tokens": 1111,
+      "actual_usd": "0.0164421",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "abukarim",
+    "turn": 1,
+    "sent": {
+     "text": "marhaba baddi telephone sahel la e7ke ma3 wlede video call, ma b3rf bel technology, ya3ne 150 dollar"
+    },
+    "plan": "first_search",
+    "seconds": 88.7,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     3
+    ],
+    "reply": "kept",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "arabizi"
+    ],
+    "status": "offers",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.0613912",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 4750,
+      "cached_tokens": 2872,
+      "cache_write_tokens": 1875,
+      "output_tokens": 182,
+      "actual_usd": "0.0068007",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 14791,
+      "cached_tokens": 4747,
+      "cache_write_tokens": 10041,
+      "output_tokens": 213,
+      "actual_usd": "0.0277132",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 20560,
+      "cached_tokens": 14788,
+      "cache_write_tokens": 5769,
+      "output_tokens": 1097,
+      "actual_usd": "0.0268773",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "abukarim",
+    "turn": 2,
+    "sent": {
+     "text": "shu ya3ne condition not stated? w ayya wa7ad btensa7ne ekhod"
+    },
+    "plan": "run",
+    "seconds": 55.8,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     3
+    ],
+    "reply": "kept",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "arabizi"
+    ],
+    "status": "offers",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.0212820",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 5671,
+      "cached_tokens": 3382,
+      "cache_write_tokens": 2286,
+      "output_tokens": 153,
+      "actual_usd": "0.0075892",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 7723,
+      "cached_tokens": 5668,
+      "cache_write_tokens": 2052,
+      "output_tokens": 799,
+      "actual_usd": "0.0136928",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "jad",
+    "turn": 1,
+    "sent": {
+     "text": "Samsung Galaxy S25 256GB, max $650"
+    },
+    "plan": "first_search",
+    "seconds": 76.5,
+    "kinds": [
+     "answer"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "kept",
+    "excluded": [
+     3
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "checked_unavailable",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.0561542",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 4730,
+      "cached_tokens": 2872,
+      "cache_write_tokens": 1855,
+      "output_tokens": 143,
+      "actual_usd": "0.0063607",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 12116,
+      "cached_tokens": 4727,
+      "cache_write_tokens": 7386,
+      "output_tokens": 189,
+      "actual_usd": "0.0208337",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 19221,
+      "cached_tokens": 12113,
+      "cache_write_tokens": 7105,
+      "output_tokens": 998,
+      "actual_usd": "0.0289598",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "jad",
+    "turn": 2,
+    "sent": {
+     "text": "used is fine, but now max 600"
+    },
+    "plan": "ask",
+    "seconds": 14.0,
+    "kinds": [
+     "question"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "no search",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": null,
+    "fallback": null,
+    "messages": null,
+    "warnings": [],
+    "search_usd": null,
+    "ledger_connections": 1,
+    "model_calls": []
+   },
+   {
+    "conversation": "jad",
+    "turn": 3,
+    "sent": {
+     "action": {
+      "question": "q1",
+      "type": "answer",
+      "value": "yes"
+     }
+    },
+    "plan": "search",
+    "seconds": 72.0,
+    "kinds": [
+     "answer"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "shortened (1 left out)",
+    "excluded": [
+     1
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "no_match",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [
+     "The model summary made claims the checked offers do not support: spec: \"FE\"",
+     "The model summary was shortened: 1 sentence(s) that could not be confirmed were left out."
+    ],
+    "search_usd": "0.0601769",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 5175,
+      "cached_tokens": 0,
+      "cache_write_tokens": 5172,
+      "output_tokens": 170,
+      "actual_usd": "0.014636",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 13770,
+      "cached_tokens": 5172,
+      "cache_write_tokens": 8595,
+      "output_tokens": 195,
+      "actual_usd": "0.0239607",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 19993,
+      "cached_tokens": 13767,
+      "cache_write_tokens": 6223,
+      "output_tokens": 464,
+      "actual_usd": "0.0215802",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "maya",
+    "turn": 1,
+    "sent": {
+     "text": "new laptop for mechanical engineering, SolidWorks, must have 32GB RAM and an RTX graphics card, up to $1400"
+    },
+    "plan": "first_search",
+    "seconds": 78.8,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     2
+    ],
+    "reply": "kept",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "offers",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.1122311",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 4745,
+      "cached_tokens": 2872,
+      "cache_write_tokens": 1870,
+      "output_tokens": 185,
+      "actual_usd": "0.0068182",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 19576,
+      "cached_tokens": 4742,
+      "cache_write_tokens": 14831,
+      "output_tokens": 284,
+      "actual_usd": "0.0403977",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 26703,
+      "cached_tokens": 4742,
+      "cache_write_tokens": 21958,
+      "output_tokens": 964,
+      "actual_usd": "0.0650152",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "maya",
+    "turn": 2,
+    "sent": {
+     "text": "you said your pick is the ThinkPad but number 1 is the HP, which is it? is the RTX 4050 faster than the A500?"
+    },
+    "plan": "run",
+    "seconds": 93.3,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     1
+    ],
+    "reply": "fallback",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     true
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "offers",
+    "fallback": true,
+    "messages": "append",
+    "warnings": [
+     "The model did not finish: the ledger refused a model call (spending limit reached); the answer lists related listings read in this run."
+    ],
+    "search_usd": "0.0079917",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 5896,
+      "cached_tokens": 3382,
+      "cache_write_tokens": 2511,
+      "output_tokens": 137,
+      "actual_usd": "0.0079917",
+      "status": "completed"
+     },
+     {
+      "input_tokens": null,
+      "cached_tokens": null,
+      "cache_write_tokens": null,
+      "output_tokens": null,
+      "actual_usd": null,
+      "status": "timeout"
+     }
+    ]
+   },
+   {
+    "conversation": "nour",
+    "turn": 1,
+    "sent": {
+     "text": "is this a good price? https://www.classic-phones.com/products/xiaomi-redmi-buds-6-play?variant=45783201972459"
+    },
+    "plan": "first_search",
+    "seconds": 121.8,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     3
+    ],
+    "reply": "kept",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "offers",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.0296122",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 4751,
+      "cached_tokens": 2872,
+      "cache_write_tokens": 1876,
+      "output_tokens": 161,
+      "actual_usd": "0.0065932",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 8875,
+      "cached_tokens": 4748,
+      "cache_write_tokens": 4124,
+      "output_tokens": 184,
+      "actual_usd": "0.0126308",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 10353,
+      "cached_tokens": 8872,
+      "cache_write_tokens": 1478,
+      "output_tokens": 580,
+      "actual_usd": "0.0103882",
+      "status": "completed"
+     }
+    ]
+   }
+  ],
+  "counted_usd": "0.8854565",
+  "cache": {
+   "calls": 21,
+   "later_calls": 13,
+   "input": 222631,
+   "cached": 107999,
+   "later_input": 181249,
+   "later_cached": 89747,
+   "later_prefix_kept": 11
+  }
+ },
+ "after-2": {
+  "rows": [
+   {
+    "conversation": "jad",
+    "turn": 1,
+    "sent": {
+     "text": "Samsung Galaxy S25 256GB, max $650"
+    },
+    "plan": "first_search",
+    "seconds": 319.0,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     1
+    ],
+    "reply": "kept",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "no_match",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.0411988",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 4730,
+      "cached_tokens": 2872,
+      "cache_write_tokens": 1855,
+      "output_tokens": 141,
+      "actual_usd": "0.0063407",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 10562,
+      "cached_tokens": 4727,
+      "cache_write_tokens": 5832,
+      "output_tokens": 238,
+      "actual_usd": "0.0174387",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 14205,
+      "cached_tokens": 10559,
+      "cache_write_tokens": 3643,
+      "output_tokens": 725,
+      "actual_usd": "0.0174194",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "jad",
+    "turn": 2,
+    "sent": {
+     "text": "used is fine, but now max 600"
+    },
+    "plan": "ask",
+    "seconds": 38.9,
+    "kinds": [
+     "question"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "no search",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": null,
+    "fallback": null,
+    "messages": null,
+    "warnings": [],
+    "search_usd": null,
+    "ledger_connections": 1,
+    "model_calls": []
+   },
+   {
+    "conversation": "jad",
+    "turn": 3,
+    "sent": {
+     "action": {
+      "question": "q1",
+      "type": "answer",
+      "value": "yes"
+     }
+    },
+    "plan": "search",
+    "seconds": 76.0,
+    "kinds": [
+     "answer"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "shortened (1 left out)",
+    "excluded": [
+     1
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "no_match",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [
+     "The model summary made claims the checked offers do not support: spec: \"FE\"",
+     "The model summary was shortened: 1 sentence(s) that could not be confirmed were left out."
+    ],
+    "search_usd": "0.0362084",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 5073,
+      "cached_tokens": 2996,
+      "cache_write_tokens": 2074,
+      "output_tokens": 151,
+      "actual_usd": "0.0070006",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 10716,
+      "cached_tokens": 5070,
+      "cache_write_tokens": 5643,
+      "output_tokens": 189,
+      "actual_usd": "0.0165105",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 13860,
+      "cached_tokens": 10713,
+      "cache_write_tokens": 3144,
+      "output_tokens": 376,
+      "actual_usd": "0.0126973",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "maya",
+    "turn": 1,
+    "sent": {
+     "text": "new laptop for mechanical engineering, SolidWorks, must have 32GB RAM and an RTX graphics card, up to $1400"
+    },
+    "plan": "first_search",
+    "seconds": 92.7,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     1
+    ],
+    "reply": "kept",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "offers",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.1092211",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 4745,
+      "cached_tokens": 2872,
+      "cache_write_tokens": 1870,
+      "output_tokens": 171,
+      "actual_usd": "0.0066782",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 19944,
+      "cached_tokens": 4742,
+      "cache_write_tokens": 15199,
+      "output_tokens": 249,
+      "actual_usd": "0.0409677",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 26699,
+      "cached_tokens": 4742,
+      "cache_write_tokens": 21954,
+      "output_tokens": 621,
+      "actual_usd": "0.0615752",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "maya",
+    "turn": 2,
+    "sent": {
+     "text": "you said your pick is the ThinkPad but number 1 is the HP, which is it? is the RTX 4050 faster than the A500?"
+    },
+    "plan": "run",
+    "seconds": 84.4,
+    "kinds": [
+     "answer"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "kept",
+    "excluded": [
+     1
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "checked_unavailable",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.0147557",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 5483,
+      "cached_tokens": 3382,
+      "cache_write_tokens": 2098,
+      "output_tokens": 94,
+      "actual_usd": "0.0065292",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 5960,
+      "cached_tokens": 5480,
+      "cache_write_tokens": 477,
+      "output_tokens": 648,
+      "actual_usd": "0.0082265",
+      "status": "completed"
+     }
+    ]
+   }
+  ],
+  "counted_usd": "0.3502383",
+  "cache": {
+   "calls": 11,
+   "later_calls": 7,
+   "input": 121977,
+   "cached": 58155,
+   "later_input": 101946,
+   "later_cached": 46033,
+   "later_prefix_kept": 6
+  }
+ },
+ "after-3": {
+  "rows": [
+   {
+    "conversation": "rima",
+    "turn": 1,
+    "sent": {
+     "text": "need cheap wireles earbuds for the gym asap"
+    },
+    "plan": "ask",
+    "seconds": 21.6,
+    "kinds": [
+     "question"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "no search",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": null,
+    "fallback": null,
+    "messages": null,
+    "warnings": [],
+    "search_usd": null,
+    "ledger_connections": 1,
+    "model_calls": []
+   },
+   {
+    "conversation": "rima",
+    "turn": 2,
+    "sent": {
+     "action": {
+      "type": "show_options"
+     }
+    },
+    "plan": "await_background",
+    "seconds": 271.9,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     3
+    ],
+    "reply": "kept",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "offers",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.0423322",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 5208,
+      "cached_tokens": 2996,
+      "cache_write_tokens": 2209,
+      "output_tokens": 135,
+      "actual_usd": "0.0071781",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 12544,
+      "cached_tokens": 5205,
+      "cache_write_tokens": 7336,
+      "output_tokens": 343,
+      "actual_usd": "0.0222965",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 14103,
+      "cached_tokens": 12541,
+      "cache_write_tokens": 1559,
+      "output_tokens": 770,
+      "actual_usd": "0.0128576",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "rima",
+    "turn": 3,
+    "sent": {
+     "text": "which one wont fall out when i run? n why is the 12 dollar one last"
+    },
+    "plan": "ask",
+    "seconds": 13.9,
+    "kinds": [
+     "question"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "no search",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": null,
+    "fallback": null,
+    "messages": null,
+    "warnings": [],
+    "search_usd": null,
+    "ledger_connections": 1,
+    "model_calls": []
+   },
+   {
+    "conversation": "jad",
+    "turn": 1,
+    "sent": {
+     "text": "Samsung Galaxy S25 256GB, max $650"
+    },
+    "plan": "first_search",
+    "seconds": 105.8,
+    "kinds": [
+     "answer"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "kept",
+    "excluded": [
+     2
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "checked_unavailable",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.0544323",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 4730,
+      "cached_tokens": 2872,
+      "cache_write_tokens": 1855,
+      "output_tokens": 150,
+      "actual_usd": "0.0064307",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 12522,
+      "cached_tokens": 4727,
+      "cache_write_tokens": 7792,
+      "output_tokens": 216,
+      "actual_usd": "0.0221187",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 19604,
+      "cached_tokens": 12519,
+      "cache_write_tokens": 7082,
+      "output_tokens": 692,
+      "actual_usd": "0.0258829",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "jad",
+    "turn": 2,
+    "sent": {
+     "text": "used is fine, but now max 600"
+    },
+    "plan": "ask",
+    "seconds": 10.3,
+    "kinds": [
+     "question"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "no search",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": null,
+    "fallback": null,
+    "messages": null,
+    "warnings": [],
+    "search_usd": null,
+    "ledger_connections": 1,
+    "model_calls": []
+   },
+   {
+    "conversation": "jad",
+    "turn": 3,
+    "sent": {
+     "action": {
+      "question": "q1",
+      "type": "answer",
+      "value": "yes"
+     }
+    },
+    "plan": "search",
+    "seconds": 75.7,
+    "kinds": [
+     "answer"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "replaced",
+    "excluded": [
+     1
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "no_match",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [
+     "The model summary made claims the checked offers do not support: spec: \"FE\""
+    ],
+    "search_usd": "0.0641835",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 5074,
+      "cached_tokens": 2996,
+      "cache_write_tokens": 2075,
+      "output_tokens": 146,
+      "actual_usd": "0.0069531",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 12354,
+      "cached_tokens": 5071,
+      "cache_write_tokens": 7280,
+      "output_tokens": 195,
+      "actual_usd": "0.0206631",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 18855,
+      "cached_tokens": 12351,
+      "cache_write_tokens": 6501,
+      "output_tokens": 193,
+      "actual_usd": "0.0194236",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 23028,
+      "cached_tokens": 18852,
+      "cache_write_tokens": 4173,
+      "output_tokens": 482,
+      "actual_usd": "0.0171437",
+      "status": "completed"
+     }
+    ]
+   }
+  ],
+  "counted_usd": "0.219687",
+  "cache": {
+   "calls": 10,
+   "later_calls": 7,
+   "input": 128022,
+   "cached": 80130,
+   "later_input": 113010,
+   "later_cached": 71266,
+   "later_prefix_kept": 7
+  }
+ },
+ "after-4": {
+  "rows": [
+   {
+    "conversation": "abukarim",
+    "turn": 1,
+    "sent": {
+     "text": "marhaba baddi telephone sahel la e7ke ma3 wlede video call, ma b3rf bel technology, ya3ne 150 dollar"
+    },
+    "plan": "first_search",
+    "seconds": 121.5,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     3
+    ],
+    "reply": "kept",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "arabizi"
+    ],
+    "status": "offers",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.0584005",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 4750,
+      "cached_tokens": 2872,
+      "cache_write_tokens": 1875,
+      "output_tokens": 160,
+      "actual_usd": "0.0065807",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 12959,
+      "cached_tokens": 4747,
+      "cache_write_tokens": 8209,
+      "output_tokens": 247,
+      "actual_usd": "0.0234732",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 20137,
+      "cached_tokens": 12956,
+      "cache_write_tokens": 7178,
+      "output_tokens": 910,
+      "actual_usd": "0.0283466",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "abukarim",
+    "turn": 2,
+    "sent": {
+     "text": "shu ya3ne condition not stated? w ayya wa7ad btensa7ne ekhod"
+    },
+    "plan": "run",
+    "seconds": 38.8,
+    "kinds": [
+     "options"
+    ],
+    "cards": [
+     3
+    ],
+    "reply": "shortened (2 left out)",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "arabizi"
+    ],
+    "status": "offers",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [
+     "The model summary mentioned amounts that were not verified: $5.82",
+     "The model summary was shortened: 2 sentence(s) that could not be confirmed were left out."
+    ],
+    "search_usd": "0.0306388",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 5671,
+      "cached_tokens": 0,
+      "cache_write_tokens": 5668,
+      "output_tokens": 153,
+      "actual_usd": "0.015706",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 7723,
+      "cached_tokens": 5668,
+      "cache_write_tokens": 2052,
+      "output_tokens": 923,
+      "actual_usd": "0.0149328",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "jad",
+    "turn": 1,
+    "sent": {
+     "text": "Samsung Galaxy S25 256GB, max $650"
+    },
+    "plan": "first_search",
+    "seconds": 74.1,
+    "kinds": [
+     "answer"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "kept",
+    "excluded": [
+     3
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "checked_unavailable",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [],
+    "search_usd": "0.0573460",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 4730,
+      "cached_tokens": 2872,
+      "cache_write_tokens": 1855,
+      "output_tokens": 145,
+      "actual_usd": "0.0063807",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 11759,
+      "cached_tokens": 4727,
+      "cache_write_tokens": 7029,
+      "output_tokens": 215,
+      "actual_usd": "0.0202012",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 19240,
+      "cached_tokens": 11756,
+      "cache_write_tokens": 7481,
+      "output_tokens": 1088,
+      "actual_usd": "0.0307641",
+      "status": "completed"
+     }
+    ]
+   },
+   {
+    "conversation": "jad",
+    "turn": 2,
+    "sent": {
+     "text": "used is fine, but now max 600"
+    },
+    "plan": "ask",
+    "seconds": 10.4,
+    "kinds": [
+     "question"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "no search",
+    "excluded": [
+     0
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": null,
+    "fallback": null,
+    "messages": null,
+    "warnings": [],
+    "search_usd": null,
+    "ledger_connections": 1,
+    "model_calls": []
+   },
+   {
+    "conversation": "jad",
+    "turn": 3,
+    "sent": {
+     "action": {
+      "question": "q1",
+      "type": "answer",
+      "value": "yes"
+     }
+    },
+    "plan": "search",
+    "seconds": 75.1,
+    "kinds": [
+     "answer"
+    ],
+    "cards": [
+     0
+    ],
+    "reply": "shortened (3 left out)",
+    "excluded": [
+     1
+    ],
+    "retry": [
+     null
+    ],
+    "lang": [
+     "en"
+    ],
+    "status": "no_match",
+    "fallback": false,
+    "messages": "append",
+    "warnings": [
+     "The model summary made claims the checked offers do not support: spec: \"FE\"",
+     "The model summary was shortened: 3 sentence(s) that could not be confirmed were left out."
+    ],
+    "search_usd": "0.0587108",
+    "ledger_connections": 1,
+    "model_calls": [
+     {
+      "input_tokens": 5175,
+      "cached_tokens": 2996,
+      "cache_write_tokens": 2176,
+      "output_tokens": 146,
+      "actual_usd": "0.0072056",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 11950,
+      "cached_tokens": 5172,
+      "cache_write_tokens": 6775,
+      "output_tokens": 185,
+      "actual_usd": "0.0193107",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 17031,
+      "cached_tokens": 11947,
+      "cache_write_tokens": 5081,
+      "output_tokens": 164,
+      "actual_usd": "0.0155432",
+      "status": "completed"
+     },
+     {
+      "input_tokens": 21384,
+      "cached_tokens": 17028,
+      "cache_write_tokens": 4353,
+      "output_tokens": 406,
+      "actual_usd": "0.0166513",
+      "status": "completed"
+     }
+    ]
+   }
+  ],
+  "counted_usd": "0.2151345",
+  "cache": {
+   "calls": 12,
+   "later_calls": 8,
+   "input": 142509,
+   "cached": 82741,
+   "later_input": 122183,
+   "later_cached": 74001,
+   "later_prefix_kept": 8
+  }
+ }
+}

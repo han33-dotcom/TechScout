@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S37",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "adde se3r l Samsung Odyssey G7 32 inch bi lebnen?",
+   "reply": "L Samsung Odyssey G7 G70D 32 inch (4K, 144Hz) la2ayto mawjud online bi Lebnen:\n• 961Souq — $640.00\n• Gadget LB — $689.00\n• AS Store — $710.40, maktoub enno jdid.\n961Souq 3ando ar5as se3r la2ayto. Bas 961Souq w Gadget LB ma bi2oulo iza jdid, fa t2akkad men hal shi abel ma teshtere.\nFi l Neo G7 32 inch curved 4K 3a 961Souq bi $850.00 ka badil, bas kamen ma maktoub iza jdid.\nHawdole l as3ar l maktoube 3al sites, abel l delivery w l VAT.\nShelt jez2 ma 2deret akkdo men safa7at el mahallet.\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: Gadget LB, 961Souq.\nA7san el khiyarat\n(1) [**Samsung 32\" Odyssey G7 G70D - 4K UHD 144Hz Smart Gaming Monitor - Default**](https://gadgetlb.com/products/samsung-32-odyssey-g7-g70d-4k-uhd-144hz-smart-gaming-monitor?variant=63063731110259): USD 689.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · El 7ale mesh mazkoura · Nafs el model · Efta7 3and Gadget LB\n(2) [**Samsung 32\" Odyssey G7 G70D Gaming Monitor | AS Store**](https://store.as.com.lb/product/samsung-32-odyssey-g7-g70d-gaming-monitor): USD 710.40 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · Jdid · Nafs el model · Efta7 3and AS Store\n(3) [**Samsung 32\" Odyssey G7 G70D Gaming Monitor | Lebanon | 961Souq**](https://961souq.com/products/samsung-32-odyssey-g7-g70d-uhd-144hz-gaming-monitor-ls32dg702e): USD 640.00 (el se3er el ma3roud, abel el TVA wel delivery) · El stock mesh mazkour · El 7ale mesh mazkoura · Nafs el model · Efta7 3and 961Souq\n   stock is not confirmed (the page says \"availability: check for availability\" while its structured data says in stock)",
+   "links": [
+    "https://gadgetlb.com/products/samsung-32-odyssey-g7-g70d-4k-uhd-144hz-smart-gaming-monitor?variant=63063731110259",
+    "https://store.as.com.lb/product/samsung-32-odyssey-g7-g70d-gaming-monitor",
+    "https://961souq.com/products/samsung-32-odyssey-g7-g70d-uhd-144hz-gaming-monitor-ls32dg702e"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T16:29:10.442Z",
+   "replied_at": "2026-12-04T16:29:54.105Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T16:29:54.114Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:29:53Z",
+      "shop": "Gadget LB",
+      "title": "Samsung 32\" Odyssey G7 G70D - 4K UHD 144Hz Smart Gaming Monitor",
+      "variant": "Default",
+      "price": "689.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://gadgetlb.com/products/samsung-32-odyssey-g7-g70d-4k-uhd-144hz-smart-gaming-monitor?variant=63063731110259",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:29:53Z",
+      "shop": "AS Store",
+      "title": "Samsung 32\" Odyssey G7 G70D Gaming Monitor | AS Store",
+      "variant": "Samsung 32\" Odyssey G7 G70D Gaming Monitor",
+      "price": "710.40",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://store.as.com.lb/product/samsung-32-odyssey-g7-g70d-gaming-monitor",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:29:53Z",
+      "shop": "961Souq",
+      "title": "Samsung 32\" Odyssey G7 G70D Gaming Monitor | Lebanon | 961Souq",
+      "variant": "Samsung 32\" Odyssey G7 G70D Gaming Monitor",
+      "price": "640.00",
+      "currency": "USD",
+      "in_stock": null,
+      "condition": "unknown",
+      "url": "https://961souq.com/products/samsung-32-odyssey-g7-g70d-uhd-144hz-gaming-monitor-ls32dg702e",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "arabizi"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T16:29:10.442Z",
+     "received": "2026-12-04T16:29:54.105Z",
+     "status": "ok",
+     "seconds": 43.658,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T16:29:10.291Z",
+ "finished": "2026-12-04T16:29:54.114Z",
+ "cost_usd": "0.0530361"
+}

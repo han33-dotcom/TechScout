@@ -21,13 +21,13 @@ Code: [`app/scout/discovery.py`](../app/scout/discovery.py). Sources and queries
 3. **Admit by code.** Up to `--max-collect` candidates (40 by default) go through the contract's own
    functions: `Collector.collect` reads the evidence, and `decide` re-derives every check from it.
    Candidates found by more sources go first, then those found in directories, then `.lb` domains. The rest
-   wait for a later round. Calling the public functions means changes to the contract, such as #402, apply
+   wait for a later round. Calling the public functions means changes to the contract, such as [#402](https://github.com/han33-dotcom/TechScout/issues/402), apply
    without changes here.
 4. **Record.** Every checked candidate's evidence record goes into `catalog.shop_admissions`.
    - **Passed:** the shop goes on trial in the directory at once (provenance `discovery-<day>`). The
      [same-day trial](shop-admission.md#adding-a-shop) (a first full read; a clean one takes the shop live)
      follows as for any addition.
-   - **Clearly failed (#575):** the shop is recorded with status `rejected`, with its failed checks and their
+   - **Clearly failed ([#575](https://github.com/han33-dotcom/TechScout/issues/575)):** the shop is recorded with status `rejected`, with its failed checks and their
      reasons, and no issue is opened. A platform, robots or product-count failure is not clear when one of the
      shop's pages could not be read (a 401, 403 or similar refusal, a bot challenge, a time-out, a server error, a rate
      limit): that is unclear. A 404 or 410 is an answer. The record's `refused` lists those requests (path and status). The team can
@@ -106,7 +106,7 @@ python -m app.scout.discovery --live [--max-searches 40] [--serp-max 12] [--max-
   writes the report.
 - The **workflow** (`Shop discovery`) runs weekly as a live round with the default limits: the Cloudflare timer
   (`ops/catalog-timer`) starts it on Mondays at 20:15 UTC (22:15 Beirut). GitHub's own schedule, at 21:45 UTC, is
-  the backup and skips when a live round succeeded in the last 20 hours. It was added after the supervised live round of 30 Nov 2026 (results on #434). It can also be
+  the backup and skips when a live round succeeded in the last 20 hours. It was added after the supervised live round of 30 Nov 2026 (results on [#434](https://github.com/han33-dotcom/TechScout/issues/434)). It can also be
   dispatched by hand, as a dry run or a live round. It uses the repository's secrets and
   variables, uploads the report as an artifact and writes counts to the job summary.
 

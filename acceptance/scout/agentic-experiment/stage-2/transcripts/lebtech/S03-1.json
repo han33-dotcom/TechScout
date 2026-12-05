@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S03",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "In Lebanon, which is the better buy for gaming on a PS5 and a PC: the LG UltraGear 27GS75Q or the Samsung Odyssey G5 27-inch (LS27CG510)? Please show me the prices of both.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T11:58:46.604Z",
+   "replied_at": "2026-12-05T11:59:01.657Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T11:58:22.795Z",
+     "received": "2026-12-05T11:58:46.592Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T11:58:46.604Z",
+     "received": "2026-12-05T11:59:01.657Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T11:58:22.756Z",
+ "finished": "2026-12-05T11:59:01.661Z"
+}

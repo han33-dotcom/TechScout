@@ -1,0 +1,532 @@
+{
+ "id": "G07",
+ "language": "ar",
+ "category": "laptop",
+ "behaviours": [
+  "vague first request",
+  "answers the budget question"
+ ],
+ "status": "done",
+ "spend_usd": "0.0311073",
+ "spend_upper_usd": "0.0311073",
+ "buyer_usd": "0.0001276",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "بدي لابتوب"
+   },
+   "seconds": 9.4,
+   "error": null,
+   "plan": "ask",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-03T13:04:08Z",
+     "changes": [
+      {
+       "after": "laptop",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "المنتج: لابتوب",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: لابتوب · جديد بس",
+     "kind": "question",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "شو أقصى مبلغ بدك تدفعه، بالدولار؟",
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": null,
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": {
+     "change": null,
+     "id": "q1",
+     "kind": "budget",
+     "previous": null,
+     "turn": 1
+    }
+   },
+   "spend_total_usd": "0.9500000"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "أكتر شي 700 دولار"
+   },
+   "seconds": 44.1,
+   "error": null,
+   "plan": "await_background",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-03T13:04:52Z",
+     "changes": [
+      {
+       "after": "700",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u2.1",
+       "op": "set",
+       "text": "الحد الأقصى 700$",
+       "undo": {
+        "change": "u2.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: لابتوب · الحد الأقصى 700$ · جديد بس",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T130417-d69356",
+     "text": "لقيت ٣ لابتوبات جداد وتحت سقف الـ700 دولار، وكلّن مبيّنين متوفّرين أونلاين:\n• ASUS Vivobook 15 — Cedar Tech، $589.00. هيدا خياري الأول للاستعمال اليومي: 16GB رام إذا بتفتح كتير تبويبات وبرامج سوا، و512GB SSD.\n• Lenovo IdeaPad Slim 5 — Jabal Computers، $649.00. خيار مناسب إذا بتتنقّل فيه كتير وبتفضّل شاشة أصغر (14 إنش)، مع 16GB رام.\n• Lenovo IdeaPad Slim 3 — Sahel Mobile، $429.00. أوفر خيار للتصفّح والدراسة والشغل المكتبي الخفيف، مع 8GB رام.\nهيدي الأسعار المعروضة قبل التوصيل والضريبة. إذا الـ700 دولار سقفك مع كل التكاليف، تأكّد من المجموع النهائي قبل ما تطلب.",
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "700",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "700",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0285846"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "باخد رقم 1"
+   },
+   "seconds": 9.4,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-03T13:05:12Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+       "stock": "المحل عارضه متوفر"
+      },
+      "in_stock": true,
+      "number": 1,
+      "offer": "o1",
+      "price": "429.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-03T13:05:12Z",
+      "shop": "Sahel Mobile",
+      "title": "Lenovo IdeaPad Slim 3 15 inch Laptop Ryzen 5 8GB RAM 512GB SSD",
+      "url": "https://sahelmobile.example/p/l11"
+     },
+     "changes": [],
+     "got_it": "تمام: لابتوب · الحد الأقصى 700$ · جديد بس",
+     "kind": "answer",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "اختيار منيح: Lenovo IdeaPad Slim 3 15 inch Laptop Ryzen 5 8GB RAM 512GB SSD عند Sahel Mobile. رجعت فحصته هلق (2026-12-03T13:05:12Z): USD 429، السعر المعروض قبل التوصيل والضريبة. اشتريه من موقع المحل: https://sahelmobile.example/p/l11\nالتوفر: المحل عارضه متوفر. الحالة: المحل كاتب إنه جديد (\"NewCondition\"). ما في شي انطلب من هون.",
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "700",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "700",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0311073"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "adaff040e89f2b5c5eb02c2e8e305930",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "l01",
+   "l02",
+   "l04",
+   "l11"
+  ],
+  "on_screen": [
+   "l11"
+  ],
+  "chosen": "l11",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 73.0,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-03T13:03:59Z",
+    "role": "buyer",
+    "text": "بدي لابتوب",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T13:04:08Z",
+    "changes": [
+     {
+      "after": "laptop",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "المنتج: لابتوب",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: لابتوب · جديد بس",
+    "kind": "question",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "شو أقصى مبلغ بدك تدفعه، بالدولار؟",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T13:04:09Z",
+    "role": "buyer",
+    "text": "أكتر شي 700 دولار",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T13:04:52Z",
+    "changes": [
+     {
+      "after": "700",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u2.1",
+      "op": "set",
+      "text": "الحد الأقصى 700$",
+      "undo": {
+       "change": "u2.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: لابتوب · الحد الأقصى 700$ · جديد بس",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T130417-d69356",
+    "text": "لقيت ٣ لابتوبات جداد وتحت سقف الـ700 دولار، وكلّن مبيّنين متوفّرين أونلاين:\n• ASUS Vivobook 15 — Cedar Tech، $589.00. هيدا خياري الأول للاستعمال اليومي: 16GB رام إذا بتفتح كتير تبويبات وبرامج سوا، و512GB SSD.\n• Lenovo IdeaPad Slim 5 — Jabal Computers، $649.00. خيار مناسب إذا بتتنقّل فيه كتير وبتفضّل شاشة أصغر (14 إنش)، مع 16GB رام.\n• Lenovo IdeaPad Slim 3 — Sahel Mobile، $429.00. أوفر خيار للتصفّح والدراسة والشغل المكتبي الخفيف، مع 8GB رام.\nهيدي الأسعار المعروضة قبل التوصيل والضريبة. إذا الـ700 دولار سقفك مع كل التكاليف، تأكّد من المجموع النهائي قبل ما تطلب.",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T13:05:03Z",
+    "role": "buyer",
+    "text": "باخد رقم 1",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T13:05:12Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+      "stock": "المحل عارضه متوفر"
+     },
+     "in_stock": true,
+     "number": 1,
+     "offer": "o1",
+     "price": "429.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-03T13:05:12Z",
+     "shop": "Sahel Mobile",
+     "title": "Lenovo IdeaPad Slim 3 15 inch Laptop Ryzen 5 8GB RAM 512GB SSD",
+     "url": "https://sahelmobile.example/p/l11"
+    },
+    "changes": [],
+    "got_it": "تمام: لابتوب · الحد الأقصى 700$ · جديد بس",
+    "kind": "answer",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "اختيار منيح: Lenovo IdeaPad Slim 3 15 inch Laptop Ryzen 5 8GB RAM 512GB SSD عند Sahel Mobile. رجعت فحصته هلق (2026-12-03T13:05:12Z): USD 429، السعر المعروض قبل التوصيل والضريبة. اشتريه من موقع المحل: https://sahelmobile.example/p/l11\nالتوفر: المحل عارضه متوفر. الحالة: المحل كاتب إنه جديد (\"NewCondition\"). ما في شي انطلب من هون.",
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"laptop\", \"\", [], []]",
+    "number": 1,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T13:05:12+00:00",
+       "read": "https://sahelmobile.example/p/l11",
+       "sha256": "1cea4d3553cb4bfd44aae1e18b84ae119fc55dd642c40106cf077cef067b61ea",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/l11"
+      }
+     ],
+     "gaps": [
+      "not confirmed: السعر المعروض ما يتخطّى 700 دولار"
+     ],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "429.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Lenovo IdeaPad Slim 3 15 inch Laptop Ryzen 5 8GB RAM 512GB SSD",
+       "requirement": "لابتوب",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "السعر المعروض ما يتخطّى 700 دولار",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "best",
+     "title": "Lenovo IdeaPad Slim 3 15 inch Laptop Ryzen 5 8GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/l11",
+     "variant": "Lenovo IdeaPad Slim 3 15 inch Laptop Ryzen 5 8GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-03T13:05:12Z",
+    "recheck": {
+     "at": "2026-12-03T13:05:12Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"laptop\", \"\", [], []]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P3",
+       "observed_at": "2026-12-03T13:04:26+00:00",
+       "read": "https://cedartech.example/p/l02",
+       "sha256": "429daddc3ad5833d13d7ea916a8d67bbf3d071bd56ad2d055b97737fc852ffe1",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/l02"
+      }
+     ],
+     "gaps": [
+      "not confirmed: السعر المعروض ما يتخطّى 700 دولار"
+     ],
+     "identity": "exact",
+     "identity_reason": "رام 16GB مناسبة لفتح عدّة برامج وتبويبات سوا.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "589.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P3",
+       "quote": "ASUS Vivobook 15 Laptop Core i5 16GB RAM 512GB SSD",
+       "requirement": "لابتوب",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "السعر المعروض ما يتخطّى 700 دولار",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "best",
+     "title": "ASUS Vivobook 15 Laptop Core i5 16GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/l02",
+     "variant": "ASUS Vivobook 15 Laptop Core i5 16GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-03T13:04:52Z",
+    "state": "current"
+   },
+   "o3": {
+    "need": "[\"laptop\", \"\", [], []]",
+    "number": 3,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-03T13:04:26+00:00",
+       "read": "https://jabalcomputers.example/p/l01",
+       "sha256": "ec96669f7d8af15eaac21ae7ce14cc9691ab782c764e38442654d761e6838fa9",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/l01"
+      }
+     ],
+     "gaps": [
+      "not confirmed: السعر المعروض ما يتخطّى 700 دولار"
+     ],
+     "identity": "exact",
+     "identity_reason": "شاشة 14 إنش مناسبة للتنقّل مع 16GB رام للاستعمال اليومي.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "649.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "Lenovo IdeaPad Slim 5 14 inch Laptop Ryzen 7 16GB RAM 512GB SSD",
+       "requirement": "لابتوب",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "السعر المعروض ما يتخطّى 700 دولار",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "best",
+     "title": "Lenovo IdeaPad Slim 5 14 inch Laptop Ryzen 7 16GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/l01",
+     "variant": "Lenovo IdeaPad Slim 5 14 inch Laptop Ryzen 7 16GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-03T13:04:52Z",
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

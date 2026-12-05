@@ -1,0 +1,249 @@
+{
+ "id": "G10",
+ "language": "ar",
+ "category": "laptop",
+ "behaviours": [
+  "nothing fits"
+ ],
+ "status": "done",
+ "spend_usd": "0.0406570",
+ "spend_upper_usd": "0.0406570",
+ "buyer_usd": "0.0000598",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "بدي ماك بوك اير M3 16GB جديد، أكتر شي 900 دولار"
+   },
+   "seconds": 33.6,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-03T13:08:14Z",
+     "changes": [
+      {
+       "after": "laptop",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "المنتج: لابتوب",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "ماك بوك اير M3 16GB",
+       "before": null,
+       "before_source": null,
+       "field": "exact_model",
+       "id": "u1.2",
+       "op": "set",
+       "text": "الموديل: ماك بوك اير M3 16GB",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "900",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.3",
+       "op": "set",
+       "text": "الحد الأقصى 900$",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: ماك بوك اير M3 16GB · الحد الأقصى 900$ · جديد بس",
+     "kind": "answer",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T130749-b3faf2",
+     "text": "لم أتمكن من تأكيد أي عرض مناسب في المتاجر التي تحققت منها.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "900",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": "ماك بوك اير M3 16GB",
+    "max_usd": "900",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0405972"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "a163e7259f0afcfb7d5e7b5bcc1a154f",
+ "end": {
+  "reached": true,
+  "kind": "correct nothing found",
+  "fits": [],
+  "on_screen": [],
+  "chosen": null,
+  "chosen_suitable": null,
+  "confirmed": false
+ },
+ "inputs": 1,
+ "typed": 1,
+ "taps": 0,
+ "seconds": 39.9,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-03T13:07:40Z",
+    "role": "buyer",
+    "text": "بدي ماك بوك اير M3 16GB جديد، أكتر شي 900 دولار",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T13:08:14Z",
+    "changes": [
+     {
+      "after": "laptop",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "المنتج: لابتوب",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "ماك بوك اير M3 16GB",
+      "before": null,
+      "before_source": null,
+      "field": "exact_model",
+      "id": "u1.2",
+      "op": "set",
+      "text": "الموديل: ماك بوك اير M3 16GB",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "900",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.3",
+      "op": "set",
+      "text": "الحد الأقصى 900$",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: ماك بوك اير M3 16GB · الحد الأقصى 900$ · جديد بس",
+    "kind": "answer",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T130749-b3faf2",
+    "text": "لم أتمكن من تأكيد أي عرض مناسب في المتاجر التي تحققت منها.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+    "turn": 1
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"laptop\", \"ماك بوك اير m3 16gb\", [], []]",
+    "number": 1,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "does not meet: السعر ما يتخطّى 900 دولار"
+     ],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T13:07:57+00:00",
+       "read": "https://cedartech.example/p/l07",
+       "sha256": "aee865800c590aa6749b0707daeb76b0354ff0a7e81c6b764ff3319bbcbc9190",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/l07"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "نفس الـMacBook Air M3 بذاكرة 16GB، بس سعره فوق السقف.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "1149.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Apple MacBook Air 13 inch M3 Laptop 16GB RAM",
+       "requirement": "MacBook Air M3 بذاكرة 16GB",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Brand new",
+       "requirement": "جديد",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "السعر ما يتخطّى 900 دولار",
+       "status": "unmet"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "rejected",
+     "title": "Apple MacBook Air 13 inch M3 Laptop 16GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/l07",
+     "variant": "Apple MacBook Air 13 inch M3 Laptop 16GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-03T13:08:14Z",
+    "state": "unchecked"
+   }
+  }
+ },
+ "pass": true
+}

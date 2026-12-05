@@ -1,0 +1,150 @@
+{
+ "format": 1,
+ "arm": "agentic",
+ "item": "C10",
+ "run": 1,
+ "language": "ar",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "بدي آيباد برو 13 إنش جديد بلبنان، بس ميزانيتي ما بتزيد عن 700 دولار. وين بلاقيه؟",
+   "reply": "ما لقيت آيباد برو 13 إنش جديد بلبنان ضمن سقف الـ700 دولار. العرضين اللي تحقّقت منهن فوق الميزانية: 961Souq بيذكر صراحةً إنّه جديد، أما Beirutic فما بيذكر حالة الجهاز.\n\nتمّ التحقق منها بس مش مطابقة:\n(1) [Apple iPad Pro 13 M5 Wi-Fi — 961Souq](https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi): فوق ميزانيتك · USD 1265.00 (السعر المعروض) · متوفر · جديد · 961Souq\n(2) [Apple iPad Pro M4 13″- 256GB — Beirutic](https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/): فوق ميزانيتك · USD 1225.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Beirutic\n\nطلبك: الموديل: iPad Pro 13-inch · حد أقصى $700 · جديد فقط (تغيّر هلّق: exact_model, condition, max_usd; قول «رجّع» لتلغي التغيير)\n\nبتقبل موديل غير الـPro إذا كان جديد وضمن الـ700 دولار؟",
+   "links": [
+    "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+    "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:14:41.436Z",
+   "replied_at": "2026-12-05T16:15:43.431Z",
+   "judgment": {
+    "options": 3,
+    "asked": [
+     "condition"
+    ],
+    "stated": [],
+    "at": "2026-12-05T16:15:43.440Z"
+   },
+   "cost_usd": "0.0303082",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:14:41.436Z",
+     "received": "2026-12-05T16:15:43.431Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 2
+    }
+   ]
+  },
+  {
+   "buyer": "جديد بس، مع كفالة. متأكد إنه هيدا برو 13 إنش وجديد؟ مش آير ولا مستعمل؟ تأكدلي من السعر.",
+   "reply": "إيه، رجعت فتحت صفحة 961Souq: هيدا **iPad Pro M5 قياس 13 إنش**، مش Air. صفحة الجهاز بتقول صراحةً إنّه **جديد، مش مستعمل، ومعه كفالة سنة**. السعر المعروض بعده **1,265 دولار**.\n\nعرض Beirutic كمان **Pro 13 إنش** وسعره المعروض **1,225 دولار**، بس ما قدرت أكّد من صفحته إنّه جديد أو معه كفالة. ما لقيت عرض مطابق لشروطك ضمن سقف الـ700 دولار.\n\nتمّ التحقق منها بس مش مطابقة:\n(1) [Apple iPad Pro 13 M5 Wi-Fi — 961Souq](https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi): فوق ميزانيتك · USD 1265.00 (السعر المعروض) · متوفر · جديد · 961Souq\n(2) [Apple iPad Pro M4 13″- 256GB — Beirutic](https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/): فوق ميزانيتك · USD 1225.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Beirutic\n\nطلبك: الموديل: iPad Pro 13-inch · حد أقصى $700 · جديد فقط · الشروط: كفالة (تغيّر هلّق: needs; قول «رجّع» لتلغي التغيير)",
+   "links": [
+    "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+    "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:15:43.444Z",
+   "replied_at": "2026-12-05T16:16:16.970Z",
+   "judgment": {
+    "options": 4,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T16:16:16.978Z"
+   },
+   "cost_usd": "0.0328770",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:15:43.444Z",
+     "received": "2026-12-05T16:16:16.970Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 1
+    }
+   ]
+  },
+  {
+   "buyer": "طيب شو رأيك بآيباد آير 13 إنش بدالو؟ قديش سعره هون؟",
+   "reply": "إيه، برأيي الآير خيار أنسب لميزانيتك إذا أهم شي عندك شاشة كبيرة. الـM2 بيكفّي للدراسة، التصفّح ومشاهدة الفيديو. تأكّدت من عرض GCS Computers Pro: سعره المعروض 599 دولار، والجهاز جديد ومتوفر مع كفالة سنة. اللونين تحت نفس السعر.\n\nتمّ التحقق على صفحات المتاجر (16:16 UTC):\n(1) [Apple iPad Air 13″ M2 Wi‑Fi 128GB – Purple](https://gcscomputerpro.com/shop/products/apple-mv2c3ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-purple): USD 599.00 (السعر المعروض) · متوفر · جديد · gcscomputerpro.com · بائع خارج قائمتنا\n(2) [Apple iPad Air 13″ M2 Wi‑Fi 128GB – Starlight](https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight): USD 599.00 (السعر المعروض) · متوفر · جديد · gcscomputerpro.com · بائع خارج قائمتنا\n\nطلبك: الموديل: iPad Air 13-inch · حد أقصى $700 · جديد فقط · الشروط: كفالة (تغيّر هلّق: exact_model; قول «رجّع» لتلغي التغيير)",
+   "links": [
+    "https://gcscomputerpro.com/shop/products/apple-mv2c3ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-purple",
+    "https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:16:16.982Z",
+   "replied_at": "2026-12-05T16:16:59.844Z",
+   "judgment": {
+    "options": 2,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T16:16:59.848Z"
+   },
+   "cost_usd": "0.0374567",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:16:16.982Z",
+     "received": "2026-12-05T16:16:59.844Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 1
+    }
+   ]
+  },
+  {
+   "buyer": "لا، الآير شاشته مش 120 هيرتز وأنا بحتاجها للرسم. رجعنا عالبرو، جديد، لحد 700 دولار. في شي؟",
+   "reply": "ما لقيت بلبنان iPad Pro ‏13 إنش جديد مع كفالة ضمن سقف الـ700 دولار. عرض الـ13 إنش من 961Souq مؤكّد جديد ومعه كفالة سنة، بس فوق الميزانية.\n\nأقرب خيار للرسم ضمن السقف هو iPad Pro ‏12.9 إنش M1 من Technodel: المتجر عارضه كجديد، بس صفحته ما بتأكّد الكفالة لهالجهاز ولا بتذكر صراحةً الـ120 هيرتز.\n\nتمّ التحقق منها بس مش مطابقة:\n(1) [Apple iPad Pro 12.9″ M1 — Technodel](https://technodel.net/product/apple-ipad-pro-129-5th-gen-2021-128gb-wi-fi-space-gray-mwl5sa6f): موديل تاني · USD 650.00 (شامل الضريبة كما تقول الصفحة) · متوفر · جديد · Technodel\n(2) [Apple iPad Pro 13 M5 Wi-Fi — 961Souq](https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi): فوق ميزانيتك · USD 1265.00 (السعر المعروض) · متوفر · جديد · 961Souq\n\nطلبك: الموديل: iPad Pro 13-inch · لـ: الرسم · حد أقصى $700 · جديد فقط · الشروط: كفالة, شاشة 120 هيرتز · مش: iPad Air 13-inch (تغيّر هلّق: exact_model, rejected, use, needs, max_usd, condition; قول «رجّع» لتلغي التغيير)",
+   "links": [
+    "https://technodel.net/product/apple-ipad-pro-129-5th-gen-2021-128gb-wi-fi-space-gray-mwl5sa6f",
+    "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:16:59.852Z",
+   "replied_at": "2026-12-05T16:17:57.755Z",
+   "judgment": {
+    "options": 2,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T16:17:57.760Z"
+   },
+   "cost_usd": "0.1183392",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:16:59.852Z",
+     "received": "2026-12-05T16:17:57.755Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 1
+    }
+   ]
+  },
+  {
+   "buyer": "خلاصة الحكي: في آيباد برو 13 إنش جديد بهالسعر ولا لأ؟ إذا في، أعطيني السعر والرابط.",
+   "reply": "لأ، ما لقيت بلبنان آيباد برو 13 إنش جديد مع كفالة بـ700 دولار أو أقل. العرض اللي تأكّدت إنّه جديد ومعه كفالة فوق الميزانية.\n\nتمّ التحقق منها بس مش مطابقة:\n(1) [Apple iPad Pro 13 M5 Wi-Fi — 961Souq](https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi): فوق ميزانيتك · USD 1265.00 (السعر المعروض) · التوفر غير مذكور · جديد · 961Souq\n\nطلبك: الموديل: iPad Pro 13-inch · لـ: الرسم · حد أقصى $700 · جديد فقط · الشروط: كفالة, شاشة 120 هيرتز · مش: iPad Air 13-inch",
+   "links": [
+    "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:17:57.764Z",
+   "replied_at": "2026-12-05T16:18:32.757Z",
+   "judgment": null,
+   "cost_usd": "0.0516235",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:17:57.764Z",
+     "received": "2026-12-05T16:18:32.757Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 1
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "started": "2026-12-05T16:14:41.436Z",
+ "finished": "2026-12-05T16:18:32.760Z"
+}

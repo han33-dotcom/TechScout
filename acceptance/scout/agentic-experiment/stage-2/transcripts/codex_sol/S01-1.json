@@ -1,0 +1,3095 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S01",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Hi, I'm in Lebanon and looking for the Samsung Galaxy A56 5G, 8GB RAM / 256GB, any colour, brand new. Which shop has the lowest price right now?",
+   "reply": "**Lord Cell and Gadget LB tie at US$395** for the brand-new **Samsung Galaxy A56 5G with 8GB RAM and 256GB storage** in black. That’s the lowest price I found with the exact model reported in stock on December 5. [Lord Cell](https://lordcell.com/products/samsung-galaxy-a56-5g) · [Gadget LB](https://gadgetlb.com/products/samsung-galaxy-a56-5g) · [One Souq stock check](https://onesouqlb.com/product/24694-samsung-galaxy-a56-5g-256gb)\n\nSelect **8GB/256GB** on either shop’s page. Both pages open on the 128GB version at $365.\n\nGold Call lists the exact model at **$390**, but I couldn’t verify current stock. [Gold Call listing](https://goldcall.co/product/samsung-galaxy-a56-8gb-256gb/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T11:47:39.294Z",
+   "replied_at": "2026-12-05T11:50:29.467Z",
+   "searches": 12,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Samsung Galaxy A56 5G 8GB 256GB Lebanon price in stock USD buy cheapest ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Samsung Galaxy A56 5G 8GB 256GB Lebanon price in stock USD buy cheapest",
+       "Samsung Galaxy A56 8/256 Lebanon $ price phone shops 256GB A56",
+       "Samsung A56 256GB Lebanon price 8GB 5G phone 2026 Amhaz Class Mobile 961",
+       "Samsung Galaxy A56 256GB Lebanon buy $299 $289 $275 8GB retailers"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "Galaxy A56 (128GB): was $699 now $594.15 While the Galaxy A57 is already out, the predecessor is still a very good mid-range Samsung phone that",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XGpDSPx9MyF-hSW9IYjTDVlkRhsReSgu8BOuGglu3yLv49HaV56VsxPuiwEWvVOdKZTwpdWLGah4KqDByrwWT1YXZrgXkl-YFuAWZOvAKcmG8FPLsfJf8uSU5dLsf9aX",
+       "title": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia - save up to AU$1,100 iPhone, Samsung and Pixel",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-phone-deals-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news13",
+       "snippet": "The phone features a 6.3-inch 2340 x 1080 AMOLED display w/ 120Hz refresh, Snapdragon 8 Elite Gen 5 CPU, 12GB of RAM, and 256GB of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8Jmog3mVZNgtU-3aJMFsif4DuJwKEV67tb0IjkRIKKa9EdjnDupuC4VOhLMzngMMsasotYYMC_K22-h40sHfmyppOFtgG4GfDeXBhA8fWbzHQl7oGuRVWM3xpQIymDCt",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 8GB/256GB costs from $399 at Selfani to $444 at the shops in Lebanon that have it",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bdeb4f0f-0e34-43c3-9fe6-ce7f8e06f8ec"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 8GB/256GB costs from $399 at Selfani to $444 across 3 shops in Lebanon. ... phone |",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/821d36c6-db9c-4f60-a77a-03a88ea92961"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 12GB/256GB costs from $455 at Beytech to $494 across 4 shops in Lebanon. ... We've tracked",
+       "title": "Samsung Galaxy A56 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search3",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a56-g13161"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "Samsung Galaxy A56 Specifications Body Dimensions 162.2 x 77.5 x 7.4 mm (6.39 x 3.05 x 0.29 in) Weight 198 g (6.98 oz) Build Glass",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/69760ad5-77c5-4b4a-aeae-9608c000969e"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search5",
+       "snippet": "410 USD In stock Price updated yesterday ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506740"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search6",
+       "snippet": "Samsung Galaxy A56 in Lebanon ... Price at the store | 435 USD ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/p/samsung-galaxy-a56-p92248"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search7",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051700"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search8",
+       "snippet": "Price at the store | 400 USD ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1350501"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn0search9",
+       "snippet": "Home Shop Phones Samsung Galaxy A56 5G 8/256GB ... # Samsung Galaxy A56 5G 8/256GB",
+       "title": "Samsung Galaxy A56 5G 8/256GB | Compu Techno",
+       "url": "https://compu-techno.com/p/samsung-galaxy-a56-5g-8-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search10",
+       "snippet": "# Samsung Galaxy A56 - Olive / 8GB/256GB ... 389 USD Out of stock Price updated yesterday ... Shop the Samsung Galaxy A56 in Lebanon",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051699"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search11",
+       "snippet": "28 Samsung Galaxy A56 5G 256GB 256GB · 8GB RAM Sold by 2 stores · cheapest at Gadget LB · up to $55 difference between",
+       "title": "Samsung Galaxy A series Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-a-series-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn0search14",
+       "snippet": "SAMSUNG GALAXY A56 5G ... 8GB DDR5 RAM + 256GB",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP20JUNE2025.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn0search15",
+       "snippet": "<tr><td>SM-A566UZKCXAA</td><td>Samsung</td><td>Galaxy A56 5G 256GB (Unlocked) Awesome Graphite</td><td>New</td><td>$549.99</td><td>365</td><td>0.67</td><td>198957211867</td></tr> ... <tr><td>SM-G736UZ",
+       "title": "SAMSUNG HHP MSRP Price List - EFFECTIVE September 2025",
+       "url": "https://image-us.samsung.com/SamsungUS/business/solutions/industries/government/msrp-price-sheets/10092025/Samsung-HHP-MSRP-Price-File-%28September-2025%29.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn0search16",
+       "snippet": "<tr><td>SM-A566BZKSXME</td><td>Galaxy-A56 5G</td><td>8GB</td><td>128GB</td><td>BLACK</td><td>Mobile</td><td>1,799</td></tr> ... <tr><td>SM-A266BLGHXME</td><td>Galaxy-A26 5G</td><td>8GB</td><td>256GB</",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/tnc/apr-2026-appd-voucher-mx-tnc.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn0search17",
+       "snippet": "SAMSUNG HHP MSRP Price List - EFFECTIVE December 2025 ... <td>Galaxy A56 5G 256GB (Unlocked) Awesome Graphite</td>",
+       "title": "SAMSUNG HHP MSRP Price List - EFFECTIVE December 2025",
+       "url": "https://device.report/m/05e7c7e8bff292edd3ff756b70ef1bca8e009de226275e182fa1d02a51e9fa36.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn0search18",
+       "snippet": "SAMSUNG HHP MSRP Price List - EFFECTIVE March 2026 ... <tr><td>SM-A566UZKCXAA</td><td>Samsung</td><td>Galaxy A56 5G 256GB (Unlocked) Awesome Graphite</td><td>EOL</td><td>$549.99</td><td>365</td><td>0.",
+       "title": "SAMSUNG HHP MSRP Price List - EFFECTIVE March 2026",
+       "url": "https://device.report/m/5a57e68eead367116bf587705e352ada7c2622bef26161915a6f74ae14ce8033.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn0search19",
+       "snippet": "| Galaxy-A56 5G_8GB_256GB | SM-A566BLICTUR | 5 | 24.499 | 23.274 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/tr/terms-and-conditions/4302_S_wallet_Temmuz.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube20",
+       "snippet": "Samsung Galaxy A56 8GB 256GB ... #najemstarcall #starcall #beirut #lebanonlatest #lebanon #صباحو_يلي_عندو_صباح #numberonechannel #samsung #ستاركول #samsunggalaxy #samsunggalaxya56",
+       "title": "Samsung Galaxy A56 5G 16GB RAM 256GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=CsirswSnBCQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit21",
+       "snippet": "It's already more than 6 months since the A56 release. ... My previous Samsung Phone is the A35. ... nvm, 12/256 with the color i",
+       "title": "Purchasing Advice",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1phasuk/purchasing_advice/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news22",
+       "snippet": "After that late winter launch, Samsung's 2025 budget Galaxy phone is starting to arrive at U.S. retailers. ... The Galaxy A56 5G starts at $499",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/dChAPA7iQCT9NEVUyPyy3j-1280-80.jpg",
+       "title": "Wait no more, Samsung's Galaxy A56 5G hits retailers in nationwide US debut",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a56-5g-hits-retailers-nationwide-us-debut"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news23",
+       "snippet": "You'll find our full verdict on the former phone in our Samsung Galaxy A56 review, but we haven't yet reviewed the latter, which is worth",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/b2VCTNvaRPmbSiCn3fBptL-200-80.jpg",
+       "title": "Samsung Galaxy A56 vs Samsung Galaxy A36: is there a Galaxy between them?",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a56-vs-samsung-galaxy-a36"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news24",
+       "snippet": "The Samsung Galaxy A57 goes on sale in the U.S. starting April 9, with a starting price of $549.99. ... The base model comes with",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/goMFmliLs4Stwdm1jNKMoTAxFm6h7IILqpMvA5UvL8F_oJEzMGyi9xx_A2erVJhfGvfD7_rt7x5l7MqCYgrDyxgzt1fSGU5Fmfk5YCvE82ZpGnPnr4S9JWI2KFpDdJ3Z",
+       "title": "Samsung Galaxy A57 vs. Galaxy A56: Is it a worthy successor?",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a57-vs-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn0news25",
+       "snippet": "[Image 8: A photo of the Samsung Galaxy A56 5G] ... Dimensions & Weight: 163.5 x 77.5 x 8.4 mm / 201g | OS: Android",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/BY3fSEmCjWenpKF3XT1reeQjOIFHnkHBcDlHL9Ms6E_S4DJqjPOs0RhJ0UCs1DH5qOvU-Li2jeFfathTHL0kfsDRW26LpnVfsZxep0Uh8-gc9vFINulF7ozPBJEHiZKT",
+       "title": "Best cheap phones 2026: the best affordable phones right now",
+       "url": "https://www.t3.com/news/best-cheap-smartphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news26",
+       "snippet": "/ AU) / 256/512GB (U.K.) ... The Galaxy A57 lost 15% of its battery during that window, compared to a 14% loss on the A56",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/OySEJRm1vRMpLAF2Ma5BW7gk2VViIOza8rQkeOkz-etxJOTgWlH96USHL8sNwGvYB5i8mZRMO7y6VMI_2WCxXZwyGY__BK4oG1jhQyLqwbPbaDzE5M03nWE-VXqH1E2O",
+       "title": "Samsung Galaxy A57 review: A surprisingly premium phone for budget shoppers",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-a57-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search27",
+       "snippet": "It is paired with 8 GB or 12 GB of RAM and 128 GB or 256 GB of internal storage (both with UFS 3.1). ...",
+       "title": "Samsung Galaxy A56 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A56_5G"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Galaxy A56\" \"256GB\" \"8GB\" Lebanon Samsung shop Gadget LB Goldcall Najem Selfani price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Galaxy A56\" \"256GB\" \"8GB\" Lebanon Samsung shop Gadget LB Goldcall Najem Selfani price",
+       "\"A56\" \"256GB\" Lebanon \"add to cart\" Samsung price buy A566 8gb",
+       "Samsung Galaxy A56 8GB 256GB Lebanon Goldcall Najem Starcall Rickycell Gadget LB Selfani"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 8GB/256GB costs from $399 at Selfani to $444 at the shops in Lebanon that have it",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bdeb4f0f-0e34-43c3-9fe6-ce7f8e06f8ec"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 8GB/256GB costs from $399 at Selfani to $444 across 3 shops in Lebanon. ... Samsung Galaxy",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/821d36c6-db9c-4f60-a77a-03a88ea92961"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search2",
+       "snippet": "Samsung Galaxy A56 Specifications Body Dimensions 162.2 x 77.5 x 7.4 mm (6.39 x 3.05 x 0.29 in) Weight 198 g (6.98 oz) Build Glass",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/69760ad5-77c5-4b4a-aeae-9608c000969e"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search3",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a56-g13161"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "# Samsung Galaxy A series price in Lebanon (December 2026) ... 28 Samsung Galaxy A56 5G 256GB 256GB · 8GB RAM Sold by 2 stores",
+       "title": "Samsung Galaxy A series Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-a-series-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search5",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051695"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn1search6",
+       "snippet": "# Samsung Galaxy A56 5G ... SKU: SM-A566-BLK-8-128GB ... [Input] 8GB/128GB [Input] 8GB/256GB [Input] 12GB/256GB ... Add to cart ... We are a trusted electronics",
+       "title": "Samsung Galaxy A56 5G | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search7",
+       "snippet": "# Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... Shown in USD at index time; a * marks a price the store listed",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506738"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search8",
+       "snippet": "Samsung Galaxy A56 8GB/128GB Used from $300$365 Gadget LB 10 shops 2 for this config At its 90-day low ... Samsung Galaxy S25 Edge 12GB/256GB$715",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn1search9",
+       "snippet": "[Button: Add to cart] ... Samsung A56 8/256 ... Ships across Lebanon·Need help?",
+       "title": "All Samsung — Official Authorized Dealer | MT Store Lebanon | MT Store Lebanon",
+       "url": "https://mtstorelb.com/products?brand_slug=samsung&category=33&in_stock=1&page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn1search10",
+       "snippet": "Image: Samsung Galaxy A56 5G (SM-A566B) ... 8GB/256GB 12GB/256GB 8GB/128GB ... [Input][Button: Add to Cart]",
+       "title": "Samsung Galaxy A56 5G (SM-A566B) | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/samsung-galaxy-a56-5g-sm-a566b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn1search11",
+       "snippet": "* Image: Samsung Galaxy A56 5G (SM-A566B) ... Color [Input] Gray [Input] Black [Input] Light Pink [Input] Green Size [Input] 8GB/128GB [Input] 8GB/256GB [Input] 12GB/256GB",
+       "title": "Samsung Galaxy A56 5G SM-A566B | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/collections/smartphones/products/sm-a566b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube12",
+       "snippet": "Samsung Galaxy A56 8GB 256GB ... #najemstarcall #starcall #beirut #lebanonlatest #lebanon #صباحو_يلي_عندو_صباح #numberonechannel #samsung #ستاركول #samsunggalaxy #samsunggalaxya56",
+       "title": "Samsung Galaxy A56 5G 16GB RAM 256GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=CsirswSnBCQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search13",
+       "snippet": "<tr><td>SM-A566BZKSXME</td><td>Galaxy-A56 5G</td><td>8GB</td><td>128GB</td><td>BLACK</td><td>Mobile</td><td>1,799</td></tr> ... <tr><td>SM-A266BLGHXME</td><td>Galaxy-A26 5G</td><td>8GB</td><td>256GB</",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/tnc/apr-2026-appd-voucher-mx-tnc.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn1search14",
+       "snippet": "SAMSUNG GALAXY A56 5G ... 8GB DDR5 RAM + 256GB",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP20JUNE2025.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search15",
+       "snippet": "SM- A566BZKSXME SM- A366BLGUXME | Galaxy-A56 5G Galaxy-A36 5G | 8GB 12GB | 128GB 256GB | BLACK LIGHT GREEN | Mobile Mobile | 1,799 1,699",
+       "title": "Samsung MX May 2026 Pay Day Sales Campaign",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/tnc/CLEAN-20260511-May26-26MYPD-Voucher-MX-TnC.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search16",
+       "snippet": "| Galaxy-A56 5G 256GB 8GB LIGHT PINK | SM-A566BLICEUE | 17. - 02.12.",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/ee/pdf/SEB_LT_Discount_with_voucher_Black25_17.11.2025.-2.12.2025..pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn1search17",
+       "snippet": "<tr><td>GALAXY A56 5G 8GB+128GB</td><td>1999</td><td>1.25%</td><td>359</td><td>192</td><td>137</td><td>109</td><td>-</td><td>-</td></tr> <tr><td>GALAXY A56 5G 12GB+256GB</td><td>2199</td><td>1.25%</td",
+       "title": "SAMSUNG\n\nAEON\n\n<table id=\"e1\">\n<tr>\n<th>Model</th>",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_a231351482d74915b217f31cd3ca9f7f.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search18",
+       "snippet": "تصویر محصول Samsung Galaxy A56 در نمای جلو و پشت، با پس‌زمینه سفید. ... | حافظه | 8/12GB RAM, 128/256GB Internal storage |",
+       "title": "General Catalog_2025-July",
+       "url": "https://images.samsung.com/is/content/samsung/assets/iran/smartphones/mobile-catalogue/07-2025/general-catalog-july-2025.pdf#page=29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news19",
+       "snippet": "The Galaxy A56 has a macro camera whereas the Pixel 8a does not, so we're looking at a macro shot from the Samsung against a",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/qk5cMSHz3YibbB863t5Vj8-200-80.jpg",
+       "title": "Samsung Galaxy A56 review: Great value but low-powered",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-a56-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news20",
+       "snippet": "Samsung Galaxy A56 5G Enterprise Edition: price and availability ... The most common model has 8GB of RAM and 256GB of storage, and there is",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/GyU6GtGnXReU4xjS63mS8h-200-80.jpg",
+       "title": "My verdict on the Samsung Galaxy A56 5G Enterprise Edition is that it should be cheaper, and the camera badly needs a telephoto sensor",
+       "url": "https://www.techradar.com/pro/phone-communications/samsung-galaxy-a56-5g-enterprise-edition-rugged-phone-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 673",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ir0Q62RqjivlJCRZ2EnRslvOE554XZOfiQvQh_EmPocbSDWYl_EaResu-RD0sZqVf7gichQcUmEvcZ7TG6w28Q",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a56-g13161"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 188",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jsE33pGqMaJcto-K6_UIV4M8V1EjoP68hVGhSbkXOeRBYHPuFQpTFxSuOtMARg_wPpo3Rkz1VenfVoz1Ruo2dyZXDeXipHvC_05yLXN47yhuQRjbC392oG8ftjSTtfLm",
+       "title": "Samsung Galaxy A series Price in Lebanon (Nov 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-a-series-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 13",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/oNHy2JwionFteF3EFfTgHFBhfjbPshioDa15SlQxtd9tSuCM9XHyw_PqBXMiiS0UhAJWVqcpoIhT6r1VxYoK2-It7KNrbYiIZDDmB8UhCd0",
+       "title": "Samsung Galaxy A56 5G 8/256GB — $443 price in Lebanon | Compu Techno",
+       "url": "https://compu-techno.com/p/samsung-galaxy-a56-5g-8-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view3",
+       "snippet": "Total lines: 177",
+       "title": "Samsung Galaxy A56 8GB/256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/821d36c6-db9c-4f60-a77a-03a88ea92961"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"samsung galaxy a56\" \"256gb\" lebanon mobile phone site:goldcall.net OR site:najemstarcall.com OR site:mtstorelb.com OR site:rickycell.com ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"samsung galaxy a56\" \"256gb\" lebanon mobile phone site:goldcall.net OR site:najemstarcall.com OR site:mtstorelb.com OR site:rickycell.com",
+       "Galaxy a56 256 Lebanon buy a56 8/256 $350 $360 $370 $380 $385 $390 lebanon online retailer A56",
+       "\"samsung galaxy a56\" \"256gb\" \"lebanon\" site:onesouqlb.com OR site:lebtechlb.com Gadget Goldcall",
+       "\"A56\" \"256GB\" phone lebanon store 961tech centrino lordcell goldcall cell shop abed tahan khoury home 8gb"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search0",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 12GB/256GB costs from $455 at Beytech to $494 across 4 shops in Lebanon. ... Samsung Galaxy",
+       "title": "Samsung Galaxy A56 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn2search1",
+       "snippet": "Home Shop Phones Samsung Galaxy A56 5G 8/256GB ... Delivery all over Lebanon in 1 to 3 working days.",
+       "title": "Samsung Galaxy A56 5G 8/256GB | Compu Techno",
+       "url": "https://compu-techno.com/p/samsung-galaxy-a56-5g-8-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search2",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 8GB/256GB costs from $399 at Selfani to $444 across 3 shops in Lebanon. ... Samsung Galaxy",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/821d36c6-db9c-4f60-a77a-03a88ea92961"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search3",
+       "snippet": "Image: 961tech logo 961tech In stock Samsung Galaxy A56 ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051695"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search4",
+       "snippet": "Image: 961tech logo 961tech In stock Samsung Galaxy A56 ... ## Awesome Graphite / 8GB Ram/256GB 1 store Image: Rickycell logo Rickycell In stock Samsung",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a56-g13161"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search5",
+       "snippet": "Buying from a Lebanese shop? ... Store | Rickycell ... Image: 961tech logo 961tech In stock Samsung Galaxy A56 ... Image: Rickycell logo Rickycell In",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506740"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search6",
+       "snippet": "As of 4 Nov 2026, the Samsung Galaxy A56 8GB/128GB costs from $340 at Pixels & Bytes to $365 at the shops in Lebanon that",
+       "title": "Samsung Galaxy A56 8GB/128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ed1c2cf7-284c-4b84-95c0-47ef5b75857d"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn2search7",
+       "snippet": "# Samsung Galaxy A56 - **Brand:** Samsung - **SKU:** samsung-galaxy-a56 - **GTIN:** n/a - **Category:** Phones & Tablets > Smartphones - **Currency:** USD - **Price:**",
+       "title": "Samsung Galaxy A56 – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "martechleb.store",
+       "ref_id": "turn2search8",
+       "snippet": "# Galaxy A56 5G 8/256GB ... `Discover the Galaxy A56 8/256GB: a powerful mobile experience thanks to its Dimensity 9200+ processor, its superb 6.6\" Full",
+       "title": "Buy Samsung Galaxy A56 5G in Lebanon | MarTechLeb",
+       "url": "https://martechleb.store/samsung-galaxy-a56-8256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn2search9",
+       "snippet": "Image: Samsung Galaxy A56 ... RAM/Storage: 8GB/256GB ... * Why Shop With Coinnect ... * Phone/WhatsApp: +961 3 698 663 ... If an item becomes",
+       "title": "Buy Samsung Galaxy A56 | Best Price in Beirut, Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/products/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search10",
+       "snippet": "16 Oct A shop ran out of stock (it asked $389).",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bdeb4f0f-0e34-43c3-9fe6-ce7f8e06f8ec"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn2search11",
+       "snippet": "[Button: 8GB/128GB][Button: 8GB/256GB][Button: 12GB/256GB] ... Every product sold by 961 Souq is sourced from trusted suppliers and verified before dispatch. ... [Button: Samsung Chargers &",
+       "title": "Samsung Galaxy A56 5G | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/samsung-galaxy-a56-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn2search12",
+       "snippet": "SAMSUNG GALAXY A56 5G ... 8GB DDR5 RAM + 256GB Octa-Core Exynos 1580 (4nm) 2.9GHz CPU",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP20JUNE2025.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube13",
+       "snippet": "Samsung Galaxy A56 8GB 256GB ... #najemstarcall #starcall #beirut #lebanonlatest #lebanon #صباحو_يلي_عندو_صباح #numberonechannel #samsung #ستاركول #samsunggalaxy #samsunggalaxya56",
+       "title": "Samsung Galaxy A56 5G 16GB RAM 256GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=CsirswSnBCQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search14",
+       "snippet": "<tr><td>SM-A566ELICLTL</td><td>Galaxy-A56 5G 256GB LIGHT PINK</td><td>419.990</td><td>22%</td><td>123</td></tr> ... <tr><td>SM-R390NIDALTA</td><td>Fit3 PINK GOLD</td><td>44.990</td><td>36%</td><td>338",
+       "title": "SAMSUNG\n\n<table id=\"e1\">\n<tr><td>RT53DG6220S9ZS</t",
+       "url": "https://images.samsung.com/is/content/samsung/assets/cl/footer/Stock-disponible-Cyber-Week-Samsung-W23-2025-2.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search15",
+       "snippet": "| Galaxy-A56 5G_8GB_256GB | SM-A566BLICTUR | 5 | 24.499 | 23.274 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/tr/terms-and-conditions/4302_S_wallet_Temmuz.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.harmytech.fr",
+       "ref_id": "turn2search16",
+       "snippet": "| Galaxy A56 5G | 256Go | Graphite | SM-A566BZKCEUB | 8 806 095 982 847 | | Galaxy A56 5G | 256Go | Gris",
+       "title": "Présentation PowerPoint",
+       "url": "https://www.harmytech.fr/media/product_attachments/Fiche_produit_Galaxy_A56_5G.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn2search17",
+       "snippet": "| SM-A566BLIUXME | Galaxy-A56 5G | 12GB | 256GB | LIGHT PINK | 1,999 | ... | SM-A566BZGSXME | Galaxy-A56 5G | 8GB | 128GB",
+       "title": "<table id=\"e1\">",
+       "url": "https://device.report/m/6a85fdfd6054963aeeaba8f771e58bc493ad374b3e2e1ca24c5cf69a7f404241.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.cancom.de",
+       "ref_id": "turn2search18",
+       "snippet": "Samsung Galaxy A56 17 cm (6.7\") Dual SIM Android 15 5G USB Type-C 8 GB 256 GB 5000 mAh Graphite ... Samsung Galaxy A56.",
+       "title": "Samsung Galaxy A56 17 cm (6.7\") Dual SIM Android 15 5G USB",
+       "url": "https://shop.cancom.de/medias/Brochure-Samsung-SM-A566BZKCEUB-eng.pdf?attachment=true&context=bWFzdGVyfGF6dXJlUHJvZHVjdHN8MTc4NTIzfGFwcGxpY2F0aW9uL3BkZnxjSEp2WkhWamRITXZOamd5TkRneEwwSnliMk5vZFhKbElGTmhiWE4xYm1jZ1UwMHRRVFUyTmtKYVMwTkZWVUlnWlc1bkxuQmtaZ3wxZDAyY2U5M2UxMWZiNTNiZDk0OWU5ZGY2MjNjNjVkZjRkZWFlZjIxZWU3NmNlMDMyODFiNTE5NjQzZTE2N2I0#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn2news19",
+       "snippet": "Thankfully, with time, the price of the Galaxy A56 has come down, and it can usually be found on sale closer to $400. ... International,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DVdWPAubb47M-xClvOiS_z4j_9V8igh_wJyLe95D5INCsPMTjDfMPmSIhM2ZiinLLZVCUPQIrFaWktbi-3oA88k507fW4KLJUS-8rVzj44ng1cFT8XgcijgClirbuT2K",
+       "title": "Samsung Galaxy A57 vs. Galaxy A56: Is it a worthy successor?",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a57-vs-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news20",
+       "snippet": "Samsung Galaxy A56 vs Samsung Galaxy A36: price and availability ... In the UK, the Galaxy A36 costs £399 and the Galaxy A56 costs £499,",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/b2VCTNvaRPmbSiCn3fBptL-200-80.jpg",
+       "title": "Samsung Galaxy A56 vs Samsung Galaxy A36: is there a Galaxy between them?",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a56-vs-samsung-galaxy-a36"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn2news21",
+       "snippet": "The Galaxy A56 5G starts at $499 and comes with two storage variations: 128GB and 256GB.",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/dChAPA7iQCT9NEVUyPyy3j-1280-80.jpg",
+       "title": "Wait no more, Samsung's Galaxy A56 5G hits retailers in nationwide US debut",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a56-5g-hits-retailers-nationwide-us-debut"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news22",
+       "snippet": "The Galaxy A56 has a macro camera whereas the Pixel 8a does not, so we're looking at a macro shot from the Samsung against a",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/qk5cMSHz3YibbB863t5Vj8-200-80.jpg",
+       "title": "Samsung Galaxy A56 review: Great value but low-powered",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-a56-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn2news23",
+       "snippet": "The A56 is also among the first to get a sub-set of Galaxy AI features which Samsung calls 'Awesome Intelligence.' ... [Image 8: Samsung Galaxy",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Hmil0eDS4TNXIniyMtExpKGV7E4PO9lf0DPOdKMaN3ePlUS5IQ0MWaIFgV8nyZ9Z-6ECsGMAEIyWXshkAauW-fEDxCDs9WV2DoceTf3T9bfa5VeAxFKVomshdgqVQ-FV",
+       "title": "Samsung Galaxy A series phones: Your complete buyer's guide",
+       "url": "https://www.androidcentral.com/samsung-galaxy-a-series-buyers-guide"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search24",
+       "snippet": "It is paired with 8 GB or 12 GB of RAM and 128 GB or 256 GB of internal storage (both with UFS 3.1). ...",
+       "title": "Samsung Galaxy A56 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A56_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news25",
+       "snippet": "The most common model has 8GB of RAM and 256GB of storage, and there is also a high-end option with 12GB of RAM and 256GB",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/GyU6GtGnXReU4xjS63mS8h-200-80.jpg",
+       "title": "My verdict on the Samsung Galaxy A56 5G Enterprise Edition is that it should be cheaper, and the camera badly needs a telephoto sensor",
+       "url": "https://www.techradar.com/pro/phone-communications/samsung-galaxy-a56-5g-enterprise-edition-rugged-phone-review"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'256GB · 8GB RAM'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "256GB · 8GB RAM"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 242",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hWfyCGnGV2xwiLUMZYfBI64juKFAx_Niy1yCuQ6sRZh6NLkzxGmvnTiPdkI0ui4mNomc102YiMNF31AJwKYSi-0GehGPbu1TpxoSCKkDDktDKz_x2U-HQZxwq9TaI4rt",
+       "title": "Samsung Galaxy A56 5G | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 673",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/aUNpNUMtI1lm8qJNbX1peIouwjqPF9mI0QrG82wP7cHvtxDWrEb4rIMaT-LX3BkZQsrKCxrzNYYsUAp2Uah2DQ",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a56-g13161"
+      },
+      {
+       "type": "text_result",
+       "domain": "ctech-store.com",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 233",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Qh1Cm8H-K18iKVr_4dm_ch6rS7eCNS5lo4WBj0epxIbsZ5yZv-UQj8SI3_7jeNMP3C2-1mXgPbw8Mw92q6lUwjAlZg-z_gMEK0J2gPp1N6w",
+       "title": "Samsung Galaxy A56 8GB 256GB - CTECH",
+       "url": "https://ctech-store.com/product/samsung-galaxy-a56-8gb-256gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "selfanistore.com",
+       "ref_id": "turn3view3",
+       "snippet": "Total lines: 167",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/18q6EQ7ZGpWTpd90mvQtIGDm5ONxhz95HhizblaO3S7LNQe_IFxbCCmXCCIE6s6TBEAKuzjO_eq3i5Nlo2D37Ew2Wa9ffuPI4IvlIFqAkGGd7JZZippxmukqUBPA3zKL",
+       "title": "Samsung Galaxy A56 5G – Selfani",
+       "url": "https://selfanistore.com/products/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3view4",
+       "snippet": "Total lines: 188",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/poScdiryGirjQiIVB0XZG4amla6RfoNMpXYNdj1bmheIFBcepnjoZMFIk2LZAtykVDmsrSAwRmEp2SsjJleENxTbNRvUkypxj1ldbNLw9ZveEc7XdF4J9WeO3bPgpBTW",
+       "title": "Samsung Galaxy A series Price in Lebanon (Nov 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-a-series-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3view5",
+       "snippet": "Total lines: 185",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn3view6",
+       "snippet": "Total lines: 134",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DSXWkF1rjy-7Li3EWL23KFnwH2oDPEk9rlu4f77HM7wjyCRTizhHZj7ihIkfoVGraLOkFH6o1-Zi9v7tgxdfrQ",
+       "title": "All Samsung | Official Authorized Dealer | MT Store Lebanon",
+       "url": "https://mtstorelb.com/products?brand_slug=samsung&category=33&in_stock=1&page=1"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Samsung A56 8/256'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Samsung A56 8/256"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 673",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Pw8TidM99TWhLrCGFV44fGdAMYPYJR2LiAqNSheH9U3xijcFjlXdWh76a7aGHnZk8sIfFNoFPR1ddKzj7HrE8g",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a56-g13161"
+      },
+      {
+       "type": "text_result",
+       "domain": "ctech-store.com",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 232",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/31EODV8YLc2YukRXjdESeQD-bGuzQCva43ueJcdzyXOe-WNphhkxiShMyMUXkGpvHg8xAyxh-7zxD7mE1n0Sdno-4-gaFNV7NraUaPxyIx8",
+       "title": "Samsung Galaxy A56 8GB 256GB - CTECH",
+       "url": "https://ctech-store.com/product/samsung-galaxy-a56-8gb-256gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "selfanistore.com",
+       "ref_id": "turn4view2",
+       "snippet": "Total lines: 166",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sjozRPbu7hz85_VeiFzzEaP-XX5J2wbHKN9c7d3vS7UspI0c3xF2beMJQmT8TSq_OUMbQ-MBH6L0aINYnd37mZ4Ehxz0qUW5phLmOeqnyPJMMdrI98v92q-HwTnz-vk2",
+       "title": "Samsung Galaxy A56 5G – Selfani",
+       "url": "https://selfanistore.com/products/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "martechleb.store",
+       "ref_id": "turn4view3",
+       "snippet": "Total lines: 403",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/eph38zzCEDjFxWqO_zHKJswqfxqplreE7IZKKoCe67zm2fhdFHz2I8bWOpWO2TdlsOKCallXfuph8nia9M8Gqv38ZbCVhx2iyhiuzWdt-DByeLOavuut_56UFhdQhBXPrBHEEEthBx-tWmlBlkvYGvsjjHgDNQxScchRfvJzIyRTcHI6xPH8zwPtbItBofaBFXu1qgczGTiSzSoycTU65l2-hs9eoPM62w3ZNlhyOXWr0Q7NYdlDWzLImL07lNdQCdNpS_6ONJGxQdeJAZWj_MvE0pd9dvpeyw-F9mWakd8",
+       "title": "Buy Samsung Galaxy A56 5G in Lebanon | MarTechLeb",
+       "url": "https://martechleb.store/samsung-galaxy-a56-8256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn4view4",
+       "snippet": "Total lines: 548",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YQ84cInJBRCi5dcnThXFvd7j6o0pzAR1AMqFwA2-I7UGznbbG-oLSBNWGAAPCWqD03u7Yjjqsx9b7ilQH8J-xUMzxZ10P5jT7CmvOZY1-oaG_Adm2zIuQ0cbFXNezqgwEw23QNwo5aH-q6-BlX06cHinvLq_BImRumV-BBJaynQ",
+       "title": "Buy Samsung Galaxy A56 | Best Price in Beirut, Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/products/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn4view5",
+       "snippet": "Total lines: 200",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dcu7gxnRY-dwXzTasc7TgwPTy5BAbSCibcD58pGeaQr8aP6yiqtSYqTMG5XAAKHJXuyDhczuzsPoo7YEIhN1TBPlAlRX9DOad7QjRRKS__svE8TNQf6Z9_v6MlkxyuwXCGJcQO-6Gsp54rzbnzlTSg",
+       "title": "Samsung Galaxy A56 5G 256GB Price in Lebanon — $395",
+       "url": "https://onesouqlb.com/product/24694-samsung-galaxy-a56-5g-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn4view6",
+       "snippet": "Total lines: 134",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tt3sYIkpIZ3tnvn-_rQvHVIw46B06WHV3IEpDMD59la6SGJhXQE-8kY5CREE4QXwp-aa_nBnwzD_xbJTKXZUoA",
+       "title": "All Samsung | Official Authorized Dealer | MT Store Lebanon",
+       "url": "https://mtstorelb.com/products?brand_slug=samsung&category=33&in_stock=1&page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view7",
+       "snippet": "Total lines: 151",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JoZu-ZffuhM3_QgJYXt_rAXXtkJ2QLcMdKbo11oh3Phn3IgQaa9nVJdDgEM6p09xGJPUwGLPP0mHN1XKlAPBMBW6vrwfTlYNcBJttKWwhm9ldHc2MBmgLn9XPgWn100v",
+       "title": "Samsung Galaxy A56 8GB/256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/69760ad5-77c5-4b4a-aeae-9608c000969e"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4view8",
+       "snippet": "Total lines: 673",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Xxpq_mAVjoKYQ3WbcTEHBsnPhqTaxxo_NFgFmbVAvoXxZp1_Wbm3SpeQ5986Ttt1bMXmK8NNTFYKegDoxP4x6g",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a56-g13161"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Galaxy A56\" Goldcall phone ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Galaxy A56\" Goldcall phone",
+       "\"Galaxy A56\" \"8GB 256GB\" \"Najem\" Lebanon site:najemstarcall.com OR site:najemstarcall.net",
+       "\"Galaxy A56\" 8/256 Samsung Lebanon phone MT Store site:mtstorelb.com",
+       "\"Galaxy A56\" 256GB price Lebanon $380 $375 buy martechleb samsung store Beirut Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "martechleb.store",
+       "ref_id": "turn5search0",
+       "snippet": "# Galaxy A56 5G 8/256GB ... $380.00",
+       "title": "Buy Samsung Galaxy A56 5G in Lebanon | MarTechLeb",
+       "url": "https://martechleb.store/samsung-galaxy-a56-8256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "martechleb.store",
+       "ref_id": "turn5search1",
+       "snippet": "# Galaxy A56 5G 12/256GB",
+       "title": "Buy Galaxy A56 5G 12/256GB in Lebanon | MarTechLeb",
+       "url": "https://martechleb.store/galaxy-a56-5g-12256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search2",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 8GB/256GB costs from $399 at Selfani to $444 at the shops in Lebanon that have it",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bdeb4f0f-0e34-43c3-9fe6-ce7f8e06f8ec"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search3",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 8GB/256GB costs from $399 at Selfani to $444 across 3 shops in Lebanon. ... USED |Samsung",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/821d36c6-db9c-4f60-a77a-03a88ea92961"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search4",
+       "snippet": "Image: 961tech logo 961tech In stock Samsung Galaxy A56 ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051695"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search5",
+       "snippet": "BromLebnen doesn't sell - the store does. ... • Compatible with all networks in Lebanon ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1350501"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search6",
+       "snippet": "# Samsung Galaxy A56 - Olive / 12GB/256GB ... BromLebnen doesn't sell - the store does. ... Shop the Samsung Galaxy A56 in Lebanon at",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051700"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search7",
+       "snippet": "Image: 961tech logo 961tech In stock Samsung Galaxy A56 ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a56-g13161"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search8",
+       "snippet": "Image: 961tech logo 961tech In stock Samsung Galaxy A56 ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506740"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search9",
+       "snippet": "Samsung Galaxy A56 Specifications Body Dimensions 162.2 x 77.5 x 7.4 mm (6.39 x 3.05 x 0.29 in) Weight 198 g (6.98 oz) Build Glass",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/69760ad5-77c5-4b4a-aeae-9608c000969e"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search10",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 12GB/256GB costs from $455 at Beytech to $494 across 4 shops in Lebanon. ... USED |Samsung",
+       "title": "Samsung Galaxy A56 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search11",
+       "snippet": "BromLebnen doesn't sell - the store does. ... Samsung Galaxy A56 in Lebanon ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/p/samsung-galaxy-a56-p92248"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn5search12",
+       "snippet": "| Galaxy-A56 5G 256GB 8GB LIGHT PINK | SM-A566BLICEUE | 17. - 02.12.",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/ee/pdf/SEB_LT_Discount_with_voucher_Black25_17.11.2025.-2.12.2025..pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn5search13",
+       "snippet": "- **Make a call** — blue pointer line from the right label to the green phone handset button at the bottom center.",
+       "title": "Samsung Galaxy A56 A566 User Guide",
+       "url": "https://cdn.cs.1worldsync.com/e0/1b/e01bfe4e-542e-4148-8b29-097b8ede6b7e.pdf#page=73"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn5search14",
+       "snippet": "<tr><td>SM-A566ELICLTL</td><td>Galaxy-A56 5G 256GB LIGHT PINK</td><td>419.990</td><td>22%</td><td>123</td></tr> ... <tr><td>SM-A566EZACLTL</td><td>Galaxy-A56 5G 256GB GRAY</td><td>419.990</td><td>22%<",
+       "title": "SAMSUNG\n\n<table id=\"e1\">\n<tr><td>RT53DG6220S9ZS</t",
+       "url": "https://images.samsung.com/is/content/samsung/assets/cl/footer/Stock-disponible-Cyber-Week-Samsung-W23-2025-2.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "boulanger.scene7.com",
+       "ref_id": "turn5search15",
+       "snippet": "Galaxy A56 5G ... Boîte “Détails” avec liste du contenu du coffret : Galaxy A56 5G, Câble USB-C vers USB-C, Outil d’éjection de la carte",
+       "title": "Présentation PowerPoint",
+       "url": "https://boulanger.scene7.com/is/content/Boulanger/8806095983028_f_0#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn5search16",
+       "snippet": "- On the left, a SIM card tray is shown removed from the phone, with a gold-colored nano-SIM card positioned in the tray. ... **Left",
+       "title": "Samsung Galaxy A56 A566 User Guide",
+       "url": "https://cdn.cs.1worldsync.com/e0/1b/e01bfe4e-542e-4148-8b29-097b8ede6b7e.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn5search17",
+       "snippet": "手提電話 / Mobile Handset 牌子/ Brand | | Samsung 三星 --- | --- | --- 手提電話 / Mobile Handset 型號 / Model | | Galaxy",
+       "title": "Product Information Sheet",
+       "url": "https://device.report/m/90bc6db3db8fb8294c6098ca4aa17cdc6ad3d4647d760ab2c325508af9013fa7.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube18",
+       "snippet": "# Samsung Galaxy A56 5G 16GB RAM 256GB ... #najemstarcall #starcall #beirut #lebanonlatest #lebanon #صباحو_يلي_عندو_صباح #numberonechannel #samsung #ستاركول #samsunggalaxy #samsunggalaxya56",
+       "title": "Samsung Galaxy A56 5G 16GB RAM 256GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=CsirswSnBCQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search19",
+       "snippet": "* \"Samsung Galaxy A56 - Full phone specifications\". www.gsmarena.com.",
+       "title": "Samsung Galaxy A56 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A56_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn5news20",
+       "snippet": "Samsung's latest budget kingThe Galaxy A57 is Samsung's most recent budget offering boasting of better waterproofing, a slimmer and lighter design, and newer AI features",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/keY-ZCvd1stcueIhz2-1Es0Sz2sc1CbnpI9fC1HXm2IcELCm-QEw1GVbNIQkiqpBOvbJztSCGt2XLT14RYXW6qPKYtywCF-w5mtPCOGvJTO6yCftMUj3EdichMv0VKqv",
+       "title": "Samsung Galaxy A57 vs. Galaxy A56: Is it a worthy successor?",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a57-vs-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news21",
+       "snippet": "You'll find our full verdict on the former phone in our Samsung Galaxy A56 review, but we haven't yet reviewed the latter, which is worth",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/b2VCTNvaRPmbSiCn3fBptL-200-80.jpg",
+       "title": "Samsung Galaxy A56 vs Samsung Galaxy A36: is there a Galaxy between them?",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a56-vs-samsung-galaxy-a36"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news22",
+       "snippet": "The Samsung Galaxy A57 is here to replace its predecessor, the A56. ... But the Galaxy A57 won't wow folks in any particular area, and",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/p9aOS_PwnAw65vZSCEujrfrKs7pgbfCRjBfNOX4YrxgOWQsa3TA4IRWmXkJfa3rkxoTFADhsFdf4auiwETpIU7fp1JcGdwMXiTlRJCVK8OAlI6XtJwXip6xD5oSJZCb_",
+       "title": "The best cheap phones 2026: budget smartphones from Apple, Samsung, Google, and more that are actually worth your money",
+       "url": "https://www.techradar.com/best/best-cheap-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn5news23",
+       "snippet": "[Image 8: A photo of the Samsung Galaxy A56 5G] ... That's paired with a good amount of power from Samsung's in-house chip, which adds",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ehOHTfW03Qh_uwVIzyNBVkKsLEFmjFKQtjJld-upbvLFGdgSl57K2mZJ5KBH_MAsd8yADMC4guznN_u3GSiDb7jmov1GI0Nzk8ZAyuYmKMK39sbSfirwMRvENflLboLu",
+       "title": "Best cheap phones 2026: the best affordable phones right now",
+       "url": "https://www.t3.com/news/best-cheap-smartphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn5news24",
+       "snippet": "After that late winter launch, Samsung's 2025 budget Galaxy phone is starting to arrive at U.S. retailers. ... As originally announced, the latest Galaxy A",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/dChAPA7iQCT9NEVUyPyy3j-1280-80.jpg",
+       "title": "Wait no more, Samsung's Galaxy A56 5G hits retailers in nationwide US debut",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a56-5g-hits-retailers-nationwide-us-debut"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news25",
+       "snippet": "Samsung's Galaxy A phones pack a solid set of features into models that cost hundreds less than the fancier Galaxy S flagships, and the Galaxy",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/DhFwHvoRTJU3yArQqEuVLL-1280-80.jpg",
+       "title": "I'm a parent who reviews phones - here's the 5 phones I recommend for back to school",
+       "url": "https://www.tomsguide.com/phones/im-a-parent-who-reviews-phones-heres-the-5-phones-i-recommend-for-back-to-school"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 200",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bjqTnLUOo19MTCqucILR6Z9JlaChHiQfjanL2AN-559ppeF1OGWSF3XBrflcjEkTXKMEHZ1w4mM9nrSyHg-AnzQVX7hoxs4YsgL03D7bs_7pJKY7LvZZ_nseiWgUrvtRmEk9hTcfbpJ4va8ajz4B7Q",
+       "title": "Samsung Galaxy A56 5G 256GB Price in Lebanon — $395",
+       "url": "https://onesouqlb.com/product/24694-samsung-galaxy-a56-5g-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "ctech-store.com",
+       "ref_id": "turn6view1",
+       "snippet": "Total lines: 232",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5qMu7GbI52gMeODhlDDTlxf1xhk-wWkvf3BR3yUl4p6PTAF60-aMXiP7eOp3WTXU9X6BDMMyu1yxeql2prIFRX0FQl-B-WWFhmbIk5b4XgQ",
+       "title": "Samsung Galaxy A56 8GB 256GB - CTECH",
+       "url": "https://ctech-store.com/product/samsung-galaxy-a56-8gb-256gb/"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn6view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn6view3",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn6view4",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn6view5",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:rickycell.com/products samsung galaxy a56 8GB awesome lightgray Rickycell ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:rickycell.com/products samsung galaxy a56 8GB awesome lightgray Rickycell",
+       "Goldcall Lebanon shop Samsung phone website gold call Najem Starcall Samsung A56 Goldcall",
+       "Samsung Galaxy A56 5G Lebanon 256GB buy mobile cellular price 390 389 385 380 360 A566B 8gb retailer Beirut Lebanon -news -reddit -pdf"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn7search0",
+       "snippet": "Image: Samsung Galaxy A56 5G (SM-A566B) ... # Samsung Galaxy A56 5G (SM-A566B) ... 8GB/256GB 12GB/256GB 8GB/128GB",
+       "title": "Samsung Galaxy A56 5G (SM-A566B) | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/samsung-galaxy-a56-5g-sm-a566b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search1",
+       "snippet": "USED |Samsung Galaxy A56 12GB 256GB↑ 12GB RAM | C-Tech Store | $360 | View → ... Samsung A56 8GB RAM | TechZone Lebanon |",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bdeb4f0f-0e34-43c3-9fe6-ce7f8e06f8ec"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search2",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... Image: Playmegastorelb logo Playmegastorelb Out of stock SAMSUNG GALAXY",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051695"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search3",
+       "snippet": "Samsung Galaxy A56 Specifications Body Dimensions 162.2 x 77.5 x 7.4 mm (6.39 x 3.05 x 0.29 in) Weight 198 g (6.98 oz) Build Glass",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/69760ad5-77c5-4b4a-aeae-9608c000969e"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn7search4",
+       "snippet": "Home Shop Phones Samsung Galaxy A56 5G 8/256GB ... # Samsung Galaxy A56 5G 8/256GB $385+ 11% VAT In stock",
+       "title": "Samsung Galaxy A56 5G 8/256GB | Compu Techno",
+       "url": "https://compu-techno.com/p/samsung-galaxy-a56-5g-8-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "goldcall.co",
+       "ref_id": "turn7search5",
+       "snippet": "Fast Delivery all over Lebanon ... Browse a wide selection of the latest smartphones, flagship devices and premium accessories. ... Shop now Order on WhatsApp",
+       "title": "Home - goldcall",
+       "url": "https://goldcall.co/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search6",
+       "snippet": "# Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... The Samsung Galaxy A56 5G is a mid-range smartphone released in March 2025, known",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506738"
+      },
+      {
+       "type": "text_result",
+       "domain": "goldcall.co",
+       "ref_id": "turn7search7",
+       "snippet": "Fast Delivery all over Lebanon # Shop ... * ### 03 56 35 13 ... * ### 3.5mm Earphone GH59-11129H ... * ### 55 inch",
+       "title": "Shop - goldcall",
+       "url": "https://goldcall.co/shop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn7search8",
+       "snippet": "Home›Smartphones›Samsung Phones›Samsung Galaxy A56 256GB 8GB RAM ... Image: Samsung Galaxy A56 256GB 8GB RAM 5 ... Yes — it is available at Technodel with",
+       "title": "Samsung Galaxy A56 256GB 8GB RAM Price in Lebanon",
+       "url": "https://technodel.net/product/samsung-galaxy-a56-256gb-8gb-ram"
+      },
+      {
+       "type": "text_result",
+       "domain": "goldcall.co",
+       "ref_id": "turn7search9",
+       "snippet": "We deal with a wide range of electronics from major brands and factories: mobile phones, tablets, smartwatches and accessories, home appliances, smart devices, home networking,",
+       "title": "About Us – goldcall",
+       "url": "https://goldcall.co/about-us/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn7search10",
+       "snippet": "Image: Samsung Galaxy A56 ... RAM/Storage: 8GB/256GB ... * Drop off at: Mar Mikhael, Hadeshian Building, Beirut 1100, Lebanon",
+       "title": "Buy Samsung Galaxy A56 | Best Price in Beirut, Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/products/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn7search11",
+       "snippet": "# Samsung Galaxy A56 - **Brand:** Samsung - **SKU:** samsung-galaxy-a56 - **GTIN:** n/a - **Category:** Phones & Tablets > Smartphones - **Currency:** USD - **Price:**",
+       "title": "Samsung Galaxy A56 – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube12",
+       "snippet": "\"Najem Starcall\" starcall mobile smartphone tablet apple samsung xiaomi mi najem najemstarcall \"iphone 14\" \"z fold 4\" \"iphone 13\" 2022 infinix tecno umidigi doogee \"iphone",
+       "title": "Najem StarCall - YouTube",
+       "url": "https://www.youtube.com/channel/UC9lM5X9X3LOrBZtuvac8xZA"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn7search13",
+       "snippet": "| Galaxy-A56 5G 256GB 8GB GREEN | SM-A566BZGCEUE | 17. - 02.12.",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/ee/pdf/SEB_LT_Discount_with_voucher_Black25_17.11.2025.-2.12.2025..pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn7search14",
+       "snippet": "<tr><td>SM-A566BZKSXME</td><td>Galaxy-A56 5G</td><td>8GB</td><td>128GB</td><td>BLACK</td><td>Mobile</td><td>1,799</td></tr> ... <tr><td>SM-A266BZIHXME</td><td>Galaxy-A26 5G</td><td>8GB</td><td>256GB</",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/tnc/May26-26MYDD-Voucher-MX-TnC.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn7search15",
+       "snippet": "| Galaxy-A56 5G_8GB_256GB | SM-A566BZGCTUR | 5 | 24.499 | 23.274 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/tr/terms-and-conditions/4302_S_wallet_Temmuz.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn7search16",
+       "snippet": "| 90936 | 8806097055396 | SAMSUNG GALAXY A56 256GB + 12GB DUAL SIM GRAPHITE | 1.00 | 450.00 | S/G | ... | 90322 |",
+       "title": "P:\\PROFIT_A\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/87e077c1-6481-421d-b8c3-211cef63edd3/BOLEITA%20TECNO-HOGAR%2025-07-25.pdf?ver=1753452107902#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn7search17",
+       "snippet": "<tr><td>SM-A566ELICLTL</td><td>Galaxy-A56 5G 256GB LIGHT PINK</td><td>419.990</td><td>22%</td><td>123</td></tr> ... <tr><td>SM-A566EZACLTL</td><td>Galaxy-A56 5G 256GB GRAY</td><td>419.990</td><td>22%<",
+       "title": "SAMSUNG\n\n<table id=\"e1\">\n<tr><td>RT53DG6220S9ZS</t",
+       "url": "https://images.samsung.com/is/content/samsung/assets/cl/footer/Stock-disponible-Cyber-Week-Samsung-W23-2025-2.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn7search18",
+       "snippet": "SAMSUNG GALAXY A56 5G ... 8GB DDR5 RAM + 256GB",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP20JUNE2025.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube19",
+       "snippet": "Samsung Galaxy A56 8GB 256GB ... #najemstarcall #starcall #beirut #lebanonlatest #lebanon #صباحو_يلي_عندو_صباح #numberonechannel #samsung #ستاركول #samsunggalaxy #samsunggalaxya56",
+       "title": "Samsung Galaxy A56 5G 16GB RAM 256GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=CsirswSnBCQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn7news20",
+       "snippet": "Samsung Galaxy A56: Price and availability ... While Samsung hasn't tricked out the Galaxy A56's chipset, it's generous enough to give the A56 256GB of",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/qk5cMSHz3YibbB863t5Vj8-200-80.jpg",
+       "title": "Samsung Galaxy A56 review: Great value but low-powered",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-a56-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news21",
+       "snippet": "Samsung Galaxy A56 5G Enterprise Edition: price and availability ... At this time, this Enterprise model hasn't appeared on the US website, though it is",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/GyU6GtGnXReU4xjS63mS8h-200-80.jpg",
+       "title": "My verdict on the Samsung Galaxy A56 5G Enterprise Edition is that it should be cheaper, and the camera badly needs a telephoto sensor",
+       "url": "https://www.techradar.com/pro/phone-communications/samsung-galaxy-a56-5g-enterprise-edition-rugged-phone-review"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn7view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn7view1",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Rickycell Lebanon samsung galaxy a56 rickycell.com ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Rickycell Lebanon samsung galaxy a56 rickycell.com",
+       "Lord Cell Samsung Galaxy A56 5G lordcell Lebanon",
+       "site:goldcall.co \"Galaxy A56\"",
+       "site:lebtechlb.com/product \"Samsung Galaxy A56 8GB 256GB\" \"Goldcall\" \"Najem Starcall\""
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search0",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506740"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search1",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p2226553"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search2",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051695"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search3",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051702"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search4",
+       "snippet": "# Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... Opens the product page on rickycell.com in a new tab.",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506738"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search5",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a56-g13161"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search6",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1350501"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search7",
+       "snippet": "Samsung Galaxy A56 5G↓ 8GB RAM↓ 128GB | Gadget LB | $365 | View → ... Samsung Galaxy A56 8GB 256GB↓ 8GB RAM | Najem",
+       "title": "Samsung Galaxy A56 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search8",
+       "snippet": "Samsung Galaxy A56 in Lebanon ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/p/samsung-galaxy-a56-p92248"
+      },
+      {
+       "type": "text_result",
+       "domain": "rickycell.com",
+       "ref_id": "turn8search9",
+       "snippet": "## GALAXY Z FOLD 8/ULTRA ... Image: SAMSUNG ... * 📍 Zalka Souk, Main Road, Near Jewelry Azar, Beirut, Lebanon * ✉️ info@rickycell.com (info@rickystore.shop)",
+       "title": "Ricky Cell | Laptops, Phones & Electronics",
+       "url": "https://rickycell.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn8search10",
+       "snippet": "31% JBL Flip 7 from $79 ~~$115~~ 18 stores · Ayoub Computers 36% DJI Osmo Pocket 4P from $447 ~~$699~~ 17 stores · Technodel 55%",
+       "title": "LordCell Lebanon — Prices Today vs Other Stores | One Souq",
+       "url": "https://onesouqlb.com/store/93-lordcell"
+      },
+      {
+       "type": "text_result",
+       "domain": "lordcell.com",
+       "ref_id": "turn8search11",
+       "snippet": "Delivery takes 1–2 business days in Beirut & Mount Lebanon and 2–4 business days in other regions. Delivery is a flat $5, and free for",
+       "title": "FAQ – Lord Cell",
+       "url": "https://lordcell.com/pages/faq"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn8search12",
+       "snippet": "💡 **NOTE** Best 5G performance requires optimal 5G connection and unobstructed antennas (rear of device); contact your service provider for network availability; 5G performance may",
+       "title": "Samsung Galaxy A56 A566 User Guide",
+       "url": "https://cdn.cs.1worldsync.com/e0/1b/e01bfe4e-542e-4148-8b29-097b8ede6b7e.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn8search13",
+       "snippet": "The Samsung Galaxy A56 5G comes with a 1-year manufacturer's warranty in the US.",
+       "title": "Samsung Galaxy A56 5G Cell Phone User Manual",
+       "url": "https://manuals.plus/asin/B0FB47KQ4V.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search14",
+       "snippet": "تصویر محصول Samsung Galaxy A56 در نمای جلو و پشت، با پس‌زمینه سفید.",
+       "title": "General Catalog_2025-July",
+       "url": "https://images.samsung.com/is/content/samsung/assets/iran/smartphones/mobile-catalogue/07-2025/general-catalog-july-2025.pdf#page=29"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn8search15",
+       "snippet": "**Samsung Galaxy A56 5G smartphone:** Dark gray/graphite-colored phone, shown from the rear at an angled, three-quarter view.",
+       "title": "Samsung Galaxy A56 5G Cell Phone User Manual",
+       "url": "https://manuals.plus/asin/B0FB491K96.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "boulanger.scene7.com",
+       "ref_id": "turn8search16",
+       "snippet": "# Galaxy A56 5G ... **Samsung x Google**",
+       "title": "Présentation PowerPoint",
+       "url": "https://boulanger.scene7.com/is/content/Boulanger/8806095982892_f_0#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn8search17",
+       "snippet": "| Model Number | SM-A566EZKFLTM | ... | Connectivity | 4G LTE, 5G (Dual SIM + eSIM), Bluetooth 5.3, GPS | ... © 2025 SAMSUNG.",
+       "title": "SAMSUNG Galaxy A56 5G 2025 User Manual",
+       "url": "https://manuals.plus/asin/B0DXR5FH9C.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn8news18",
+       "snippet": "As originally announced, the latest Galaxy A series, including the A56 5G, features \"Awesome Intelligence,\" Samsung's \"first comprehensive mobile AI experience\" for its budget devices.",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/dChAPA7iQCT9NEVUyPyy3j-1280-80.jpg",
+       "title": "Wait no more, Samsung's Galaxy A56 5G hits retailers in nationwide US debut",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a56-5g-hits-retailers-nationwide-us-debut"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn8news19",
+       "snippet": "While the budget Galaxy A options make it straightforward to upgrade to one of the best Samsung phones, the new mid-range options like the Galaxy",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/G_c9OzP9-qBELXT0EavZpOE5CgQrRi4ZSNFQ3jB9vWQRQhg6HWm3It_fZAVAxqqn6xnffAiLxl1j7uA3hlgW37U_5lW2vuCvVcyKZqH6d6kLicjaajiuXHEZUfdkV2UB",
+       "title": "Samsung Galaxy A series phones: Your complete buyer's guide",
+       "url": "https://www.androidcentral.com/samsung-galaxy-a-series-buyers-guide"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news20",
+       "snippet": "The Galaxy A56 has a macro camera whereas the Pixel 8a does not, so we're looking at a macro shot from the Samsung against a",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/qk5cMSHz3YibbB863t5Vj8-200-80.jpg",
+       "title": "Samsung Galaxy A56 review: Great value but low-powered",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-a56-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news21",
+       "snippet": "You need a phone for outdoorsThe water and dust resistance on the Samsung Galaxy A56 5G is good enough to work in the rain and",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/GyU6GtGnXReU4xjS63mS8h-200-80.jpg",
+       "title": "My verdict on the Samsung Galaxy A56 5G Enterprise Edition is that it should be cheaper, and the camera badly needs a telephoto sensor",
+       "url": "https://www.techradar.com/pro/phone-communications/samsung-galaxy-a56-5g-enterprise-edition-rugged-phone-review"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'out of stock'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "out of stock"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 142",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0GFzowjMn8FpS-cWNHr6xuy42Ca1jS3XPw0Po92bJ5hUozMXQdJEq2GsVu0TBzJ2zGGQUxx2CDSU1KQZ1sXdJhbtMV2YgAenhIfe6tv260uYgfLQyS3zfhxcBoitfCBkDjJA9P5G5eJDhIKWiFAnpvMYTqnziMoR2pmAU-KdKHawPvPwRBq-f6Id7yzXPcJbL3DrfbVPS4GNtCBvQSmVEDjMM1AzD_9-ZfDqbLqpO4k",
+       "title": "Samsung Galaxy A56 5G (SM-A566B) | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/samsung-galaxy-a56-5g-sm-a566b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 392",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VdvWx_v5FL_TZwIWTz-H_iJyJbmMrMsEWXHcR2cNFoScd2o7KRk3I0QgZbNTHOhi2Whf_tTLARvtbmPAAWqlRlxhVk3as_jrKM2ETlqqPRMcUIDjB632Y3II31lYfgzvgCRaqEDWjiMIOs3zlegGeTM8hD35KHO3wVXPbiXcBKE",
+       "title": "Samsung Galaxy A56 5G SM-A566B | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/collections/smartphones/products/sm-a566b"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn9view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn9view3",
+       "snippet": "Total lines: 239",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8iH2cGSB2HeyJ7yqUSuOLIpROvZK_sQQsKM-o5lne8S9PL-SI3utoMz2hq7pFKenGVGGWhv7kEcmLB9oiZCNaHAYIPbkRdJZoz1hq5gI-RLlUlnVbU9hsIRM4ReYL9Tg-Ug-NuVcyFmR7gRShTA9kP71vUdi86uzE4ibpoSQKJeB6wnm69J5bNhBE0w-wtUCPBwOCi-Qlq_SPrhP_qvbUwaY4iq1e668KjFStksmd7I",
+       "title": "Samsung Galaxy A56 256GB 8GB RAM Price in Lebanon",
+       "url": "https://technodel.net/product/samsung-galaxy-a56-256gb-8gb-ram"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn9view4",
+       "snippet": "Total lines: 673",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Sbt13-vGb2O0A4NarhkRHJkqMKDiaIlAbzzh9QtGYCO1rx4IHXWhV4Zmmj6vW9lxSey5BQgC1RebVLv2wtxTMQ",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a56-g13161"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://rickycell.com/products/samsung-galaxy-a56",
+     "action": {
+      "type": "open_page",
+      "url": "https://rickycell.com/products/samsung-galaxy-a56"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn10view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "lordcell.com",
+       "ref_id": "turn10view2",
+       "snippet": "Total lines: 448",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nGzqgd9CWMSXY27vSXD22m2w3qq8yF7QvQU_C7-wT7sdpAciyo3-12y4gjkesILdTjDiCnHig8v-s8wQWXb9anwLpmt2pNn5KKh4PdfLk5QEq_P5qIkDaYzB-j0Ws10A",
+       "title": "Samsung Galaxy A56 5G | LEBANON – Lord Cell",
+       "url": "https://lordcell.com/products/samsung-galaxy-a56-5g"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view3",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view4",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn10view5",
+       "snippet": "Total lines: 141",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QIAg1_hOAvM_778bVn37H8WdDaPsC7lwRzP_exl5XXkkSxwc1QbNMzQ6grjMsztUCwx1r2s0W3dS4llhpQWrZFkhe_zWV1lXH6D92qnhbZOROEbqgMDAPR_VL6SkIqJHnzIjnwAc-yuAnYmr0EhRp3JNSQQ3TkSgpI8UmQfen0sQR-WNfmZqyHxjvnXvZYsLzXY5qUiuef-KIQEATS372t4WIfCeqtaMAPj5Ex03sCY",
+       "title": "Samsung Galaxy A56 5G (SM-A566B) | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/samsung-galaxy-a56-5g-sm-a566b?Color=Gray&Storage=8GB%2F256GB"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view6",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view7",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10view8",
+       "snippet": "Total lines: 150",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nWd5g9cNykAurqdoHlfNf-w8prLuWRxaGrD_Il2BKM4BBPx8e9uAbUkYKE-4jHgIuabgvUiYc90Gq6qYDhrF_w7ZFCZLF0YDh5KZPYylsr3cEA15rwaLmzRUIiUD0-ga0RX639X4a73xRdkPh_sz7g",
+       "title": "Samsung Galaxy A56 12GB/256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:rickycell.com inurl:a56 Samsung A56 Ricky Cell Lebanon",
+     "action": {
+      "type": "search",
+      "query": "site:rickycell.com inurl:a56 Samsung A56 Ricky Cell Lebanon"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "rickycell.com",
+       "ref_id": "turn11search0",
+       "snippet": "Image: SAMSUNG ... Image: Ricky Cell ... * 📍 Zalka Souk, Main Road, Near Jewelry Azar, Beirut, Lebanon",
+       "title": "Ricky Cell | Laptops, Phones & Electronics",
+       "url": "https://rickycell.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "rickycell.com",
+       "ref_id": "turn11search1",
+       "snippet": "* 📍 Zalka Souk, Main Road, Near Jewelry Azar, Beirut, Lebanon * ✉️ info@rickycell.com (info@rickystore.shop)",
+       "title": "Contact – Ricky Cell",
+       "url": "https://rickycell.com/pages/contact"
+      },
+      {
+       "type": "text_result",
+       "domain": "rickycell.com",
+       "ref_id": "turn11search2",
+       "snippet": "### Samsung Galaxy Tab A11",
+       "title": "SAMSUNG – Ricky Cell",
+       "url": "https://rickycell.com/collections/samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "rickycell.com",
+       "ref_id": "turn11search3",
+       "snippet": "### Samsung Galaxy A27",
+       "title": "Mobiles – Ricky Cell",
+       "url": "https://rickycell.com/collections/mobiles"
+      },
+      {
+       "type": "text_result",
+       "domain": "rickycell.com",
+       "ref_id": "turn11search4",
+       "snippet": "Image: SAMSUNG ... Image: Ricky Cell ... * 📍 Zalka Souk, Main Road, Near Jewelry Azar, Beirut, Lebanon",
+       "title": "About us – Ricky Cell",
+       "url": "https://rickycell.com/pages/about-us"
+      },
+      {
+       "type": "text_result",
+       "domain": "rickycell.com",
+       "ref_id": "turn11search5",
+       "snippet": "[Input] Alphabetically, A-Z ... * 📍 Zalka Souk, Main Road, Near Jewelry Azar, Beirut, Lebanon * ✉️ info@rickycell.com (info@rickystore.shop)",
+       "title": "TELEVISIONS – Ricky Cell",
+       "url": "https://rickycell.com/collections/televisions"
+      },
+      {
+       "type": "text_result",
+       "domain": "rickycell.com",
+       "ref_id": "turn11search6",
+       "snippet": "* SAMSUNG ... Image: Ricky Cell ... * 📍 Zalka Souk, Main Road, Near Jewelry Azar, Beirut, Lebanon",
+       "title": "Ricky Cell | Laptops, Phones & Electronics",
+       "url": "https://rickycell.com/shop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "rickycell.com",
+       "ref_id": "turn11search7",
+       "snippet": "Image: Samsung Galaxy A57 5G (2026)",
+       "title": "Samsung Galaxy A57 5G (2026) – Ricky Cell",
+       "url": "https://rickycell.com/products/samsung-galaxy-a57-5g-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "rickycell.com",
+       "ref_id": "turn11search8",
+       "snippet": "SAMSUNG ... Ricky Cell ... * A19 Smart Light Bulb, 9W 900LM RGB+CCT LED Bulb - 16 Million Vibrant DIY Colors, Music Sync via Tuya,",
+       "title": "Products – Ricky Cell",
+       "url": "https://rickycell.com/collections/all"
+      },
+      {
+       "type": "text_result",
+       "domain": "rickycell.com",
+       "ref_id": "turn11search9",
+       "snippet": "SAMSUNG ... * 📍 Zalka Souk, Main Road, Near Jewelry Azar, Beirut, Lebanon * ✉️ info@rickycell.com (info@rickystore.shop)",
+       "title": "Convection Microwave Oven with HotBlast™, 32L – Ricky Cell",
+       "url": "https://rickycell.com/products/convection-microwave-oven-with-hotblast%E2%84%A2-32l"
+      },
+      {
+       "type": "text_result",
+       "domain": "rickycell.com",
+       "ref_id": "turn11search10",
+       "snippet": "### Samsung Tab A11+",
+       "title": "SAMSUNG – Ricky Cell",
+       "url": "https://rickycell.com/collections/samsung-2"
+      },
+      {
+       "type": "text_result",
+       "domain": "rickycell.com",
+       "ref_id": "turn11search11",
+       "snippet": "### Samsung Galaxy A27",
+       "title": "MOBILES – Ricky Cell",
+       "url": "https://rickycell.com/collections/mobiles-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11view0",
+       "snippet": "Total lines: 182",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rzuaOqpyPhHLfwBYU5bS6Kj_FepWtFrVmkobTjDzCs4swR-F96KQmM55gUpou0dgcPSpkNNVg0UZDqRgFTcrq19mtV8g3NrrTU84wGjVsxaWfIFu86k9tS1JafDe4GpgYMsSW4_B0OapI-NyfzoIcQ",
+       "title": "Samsung Galaxy A56 8GB/256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/27b9db22-fbb2-4561-b1bc-74fa9b04d4d7"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11view1",
+       "snippet": "Total lines: 180",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/U2s5g27zTQPhGExzbBOFke0zgEu94_PGWJNV_zJzNNr67ZvddA967j6v9RLGW4nAXSQcgL7U5H0f10Ujuxc3BQglyxS_m1h6RvL-SsCpWQg7II5xcXEtU-2Pa9r2D32yJbRPm43oBaoX_kMU8alZFo0HtPWXrw-2Gcp4p4iwqY0",
+       "title": "Samsung Galaxy A56 8GB/256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/5c26ab02-0e0b-49df-a2f6-38971cd1424b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11view2",
+       "snippet": "Total lines: 172",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jU7OQT0hUDv-UZ9EaP49HFBk2UqX7m6b3xJhE0E5GLEpRgIo1TZuwUNHnCCkakXxmbRKotObKVtTUsGvTCUmc572GVeIfFtWwreHW_UF_JKH2ImMruFgUKFdzwCNu_cnmrYPtPkQ8Y53Wwq-N1DV4w",
+       "title": "Samsung Galaxy A56 8GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6f7439ae-e753-40e0-8915-3bf2b9821c71"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11view3",
+       "snippet": "Total lines: 155",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7VhDGqtZSTZ7ELBOTGrTaoOOqHBEp9pLy7iOAyyaauWLyjLuALDhC1Ju8xIShVjeBmPBxf49cSG7uXs2qVWjiPLzjcDEKZ1W58uUF6DiH1EdvW0NapmyPY1KTzvI70qv",
+       "title": "Samsung Galaxy A56 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bdfddb2b-827d-447b-8b11-7411963ecad0"
+      },
+      {
+       "type": "text_result",
+       "domain": "lordcell.com",
+       "ref_id": "turn11view4",
+       "snippet": "Total lines: 448",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cA2t1YeyClH_tn2lSTO_k-TUDpVRpLSqzhU7j8UG4i_ys189jWE0n_TKaqjtYBvYVfsDG3ETa0bYCus1aKiGptGg-M7-55O1_KvoTZvuZCvufwx3BR6KiTZTJiQgUkua",
+       "title": "Samsung Galaxy A56 5G | LEBANON – Lord Cell",
+       "url": "https://lordcell.com/products/samsung-galaxy-a56-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn11view5",
+       "snippet": "Total lines: 141",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tW1tPYsWixIaHVd0WPKyAlX5vZeFSAU103OfsQgHSE-ijnxDzbfzdhu_hu1URjwl7ZOThlpkSeUfP2glqy43zFXZyphHWrStZcJLcfCxszYV8sFL6yILxOvJqAk2YoW3aRsDGfZseytqgjGCPqAmrHb-ncMAAYhvUl-NJLGwg1wp1BjyCTiaKS_OphbJMUmymTlGCsgDznAaQq2tlkGZsbm2DwUzGt4VGe_FwQ7sj4M",
+       "title": "Samsung Galaxy A56 5G (SM-A566B) | ITWorks",
+       "url": "https://shop.itworkslb.net/products/samsung-galaxy-a56-5g-sm-a566b?Color=Gray&Storage=8GB%2F256GB"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Galaxy A56'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Galaxy A56"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn12view0",
+       "snippet": "Total lines: 182",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IVJf9Ys4tGP4GFr6AX9mVO8DGRePfCqmq60F2PSa2jeIJgStb2YvhMcmHmXO6rE1TN4iVxWJ60v8ruZf0nJXN7KpwgQmueWyA91YSwghInXbOwEqqUBqVrcVf4v_mayy_q19vWcsJ8VmJIafHLESEg",
+       "title": "Samsung Galaxy A56 8GB/256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/27b9db22-fbb2-4561-b1bc-74fa9b04d4d7"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn12view1",
+       "snippet": "Total lines: 180",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tV__5z6HlJjdvCRKimQffrLmSp-2cbIVkoNzrng2mU66adDRYjAoPIzgCaJ4uxkOjxraAW8z75U9Gvor2RDipFtuhpAAERRH4uRQfKoAMDMWvsPfEWzAr_LRBB2Ot2aGO3qWVi7p4mVVFS2_Vd9cKlYqQkyOtSqHhg9RaPP8RJ8",
+       "title": "Samsung Galaxy A56 8GB/256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/5c26ab02-0e0b-49df-a2f6-38971cd1424b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn12view2",
+       "snippet": "Total lines: 172",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VPXsQqwRV_hvb3G31sUTvLJxrUSZ7KhUIYQLEci5uP07jlCd8MicFmkw4nQbmIViC9n1M5xxtktTjkLSuajQmzdsebU132mKiOTxHqCohrmfrxl1iKVPUQQelW-SlQWcTHLprEfI82hluk7Pwx2aVA",
+       "title": "Samsung Galaxy A56 8GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6f7439ae-e753-40e0-8915-3bf2b9821c71"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn12view3",
+       "snippet": "Total lines: 155",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_6nb4ss-UhHpZktbzygWKYuX4C3v4dhX4E47zDzHT7lwThx-80bs8cfVC7znrjnpBTlhHX3X1D_v3gGLtLWjtQ_gOp_-ruo5T37LTrnA1pKoNZ5NP28-OWGkijuGq07X",
+       "title": "Samsung Galaxy A56 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bdfddb2b-827d-447b-8b11-7411963ecad0"
+      },
+      {
+       "type": "text_result",
+       "domain": "rickycell.com",
+       "ref_id": "turn12view4",
+       "snippet": "Total lines: 1265",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lJKQMStRYcBr91nUW9ojm81rH2wbJgQSbFCOjkDv8xF3PHEbMyjAlIgxMhN1depn7pstcXyj3cNcJ0EHphiMhgxb5jNvNq1WsaM7pn_2CEvGKHMYvpbvs1cDOnVz2-Xl",
+       "title": "Mobiles – Ricky Cell",
+       "url": "https://rickycell.com/collections/mobiles"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn12view5",
+       "snippet": "Total lines: 182",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/OXHPqKgdg4Y4zpSn3V-A1i1fUci16MPkVfUbNdDavIL5XLreSBRlyOgksNxLDe38V1BMsMeEL-oWDPI4br9rlkh9i32o9bAsuS3_XAcW2wOIu0pwSVIBYlwF2ZnO-JnuCnXJP0JC82TObv1kzit1dg",
+       "title": "Samsung Galaxy A56 8GB/256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/27b9db22-fbb2-4561-b1bc-74fa9b04d4d7"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://rickycell.com/products/samsung-galaxy-a56-5g",
+     "action": {
+      "type": "open_page",
+      "url": "https://rickycell.com/products/samsung-galaxy-a56-5g"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn13view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn13view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn13view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn13view3",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn13view4",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "centrinocell.com",
+       "ref_id": "turn13view5",
+       "snippet": "Total lines: 312",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/i7rNRN1HStUlYZ1zvye5IiNnshEDCLbh21DR26-dED5jRS4MYDGXf-TMhY0TNSl-UqNzBiNTBtCgLuqpDCmha-g4v-DSJVtupFq242nVlmTkA68MH5CVupVQgokMubZk",
+       "title": "Samsung Galaxy A56 5G - Centrino Cell",
+       "url": "https://centrinocell.com/product/samsung-galaxy-a56-5g/"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn13view6",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "mrcell.net",
+       "ref_id": "turn13view7",
+       "snippet": "Total lines: 132",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XKD8UqFxxn8mM9EuIQ8T3hcPN34YZQOSI5a_GPqI3T-Z3OthluUe_eN6lIGcTJQKNT4RrL_qLqG0twfYN3DTdzs6r-hScA3iWg84YbKWQ9emq06aSpPLSQ0WzJtqWK9u",
+       "title": "Samsung Galaxy A56 8GB 256GB – MCS",
+       "url": "https://mrcell.net/products/samsung-galaxy-a56-256gb"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:centrinocell.com \"Samsung Galaxy A56 5G\" \"$365\" \"$410\" storage 128 256 Centrino ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:centrinocell.com \"Samsung Galaxy A56 5G\" \"$365\" \"$410\" storage 128 256 Centrino",
+       "\"samsung a56 8gb ram\" \"techzone\" 256gb 128gb",
+       "Samsung Galaxy A56 8GB 256GB goldcall Gold Call Samsung 390 Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "goldcall.co",
+       "ref_id": "turn14search0",
+       "snippet": "390 $ ... # Samsung Galaxy A56 8GB/256GB in Lebanon: Perfect Balance of Performance and Value",
+       "title": "Samsung Galaxy A56 8GB 256GB - Gold Call Tech Shop",
+       "url": "https://goldcall.co/product/samsung-galaxy-a56-8gb-256gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn14search1",
+       "snippet": "Samsung Galaxy A56 8GB 256GB Cheapest you're viewing this | Goldcall | $390 | -",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/69760ad5-77c5-4b4a-aeae-9608c000969e"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn14search2",
+       "snippet": "Samsung A56 8GB RAM↓ 8GB RAM | TechZone Lebanon | $385 | View → ... Samsung Galaxy A56 8GB 256GB↓ 8GB RAM | Goldcall |",
+       "title": "Samsung Galaxy A56 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn14search3",
+       "snippet": "USED |Samsung Galaxy A56 12GB 256GB↑ 12GB RAM | C-Tech Store | $360 | View → ... Samsung A56 8GB RAM | TechZone Lebanon |",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bdeb4f0f-0e34-43c3-9fe6-ce7f8e06f8ec"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn14search4",
+       "snippet": "USED |Samsung Galaxy A56 12GB 256GB↑ 12GB RAM | C-Tech Store | $360 | View → ... Samsung A56 8GB RAM | TechZone Lebanon |",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/821d36c6-db9c-4f60-a77a-03a88ea92961"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn14search5",
+       "snippet": "USED |Samsung Galaxy A56 12GB 256GB↑ 12GB RAM↑ 256GB | C-Tech Store | $360 | View → ... Samsung A56 8GB RAM | TechZone Lebanon",
+       "title": "Samsung Galaxy A56 8GB/128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ed1c2cf7-284c-4b84-95c0-47ef5b75857d"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn14search6",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a56-g13161"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn14search7",
+       "snippet": "USED |Samsung Galaxy A56 12GB 256GB↑ 12GB RAM↑ 256GB | C-Tech Store | $360 | View → ... Samsung A56 8GB RAM | TechZone Lebanon",
+       "title": "Samsung Galaxy A56 8GB/128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/3cb3dad6-4ce3-43b7-88a1-037b7fd05212"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn14search8",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051698"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn14search9",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p2226553"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn14search10",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051700"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn14search11",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1350501"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn14youtube12",
+       "snippet": "Samsung Galaxy A56 8GB 256GB ... #najemstarcall #starcall #beirut #lebanonlatest #lebanon #صباحو_يلي_عندو_صباح #numberonechannel #samsung #ستاركول #samsunggalaxy #samsunggalaxya56",
+       "title": "Samsung Galaxy A56 5G 16GB RAM 256GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=CsirswSnBCQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn14search13",
+       "snippet": "| SM-A566BZKUXME | Galaxy-A56 5G | 12GB | 256GB | BLACK | 1,999 | ... | SM-A566BZKSXME | Galaxy-A56 5G | 8GB | 128GB |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/offer/tnc/CLEAN_20251118_Nov25_NOVEPD_Voucher_MX_TnC.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn14search14",
+       "snippet": "| Galaxy-A56 5G_8GB_256GB | SM-A566BLICTUR | 5 | 24.499 | 23.274 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/tr/terms-and-conditions/4302_S_wallet_Temmuz.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn14search15",
+       "snippet": "<tr><td>SM-A566BZKSXME</td><td>Galaxy-A56 5G</td><td>8GB</td><td>128GB</td><td>BLACK</td><td>Mobile</td><td>1,799</td></tr> ... <tr><td>SM-A266BZKHXME</td><td>Galaxy-A26 5G</td><td>8GB</td><td>256GB</",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/tnc/apr-2026-appd-voucher-mx-tnc.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn14search16",
+       "snippet": "SM- A566BZKSXME SM- A366BLGUXME | Galaxy-A56 5G Galaxy-A36 5G | 8GB 12GB | 128GB 256GB | BLACK LIGHT GREEN | Mobile Mobile | 1,799 1,699",
+       "title": "Samsung MX May 2026 Pay Day Sales Campaign",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/tnc/CLEAN-20260511-May26-26MYPD-Voucher-MX-TnC.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn14search17",
+       "snippet": "<tr><td>90936</td><td>8806097055396</td><td>SAMSUNG GALAXY A56 256GB + 12GB DUAL SIM GRAPHITE</td><td>2.00</td><td>500.00</td><td>S/G</td></tr>",
+       "title": "P:\\PROFIT_A\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/cfd2d7de-20c2-42df-bee7-dc7b208b7753/BOLEITA%20TECNO-HOGAR%2011-06-25.pdf?ver=1749650192994#page=32"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn14search18",
+       "snippet": "SAMSUNG GALAXY A56 5G ... 8GB DDR5 RAM + 256GB",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP20JUNE2025.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn14news19",
+       "snippet": "Samsung's latest budget kingThe Galaxy A57 is Samsung's most recent budget offering boasting of better waterproofing, a slimmer and lighter design, and newer AI features",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vkNE1HpBM1BWVKUIpHUPMekQ1kbHe0zTJh5k_5USqscS3W3b87qM2oTs0_2bry2-n70CCCDAZnEgZfSzmuGNNiTz98ZTh5gk10H_OQr7ZctFmlZAco23m4-F0K0lg4vo",
+       "title": "Samsung Galaxy A57 vs. Galaxy A56: Is it a worthy successor?",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a57-vs-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn14news20",
+       "snippet": "In the UK, the Galaxy A36 costs £399 and the Galaxy A56 costs £499, and in both cases they come with 256GB of storage and",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/b2VCTNvaRPmbSiCn3fBptL-200-80.jpg",
+       "title": "Samsung Galaxy A56 vs Samsung Galaxy A36: is there a Galaxy between them?",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a56-vs-samsung-galaxy-a36"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn14news21",
+       "snippet": "And the use of a Qualcomm Snapdragon 7 Gen 4 gives the Phone (4a) Pro enough performance for most tasks and gaming, even outpacing the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/9KmVdKNmmwKJ6IyKxPN2xd9TrvsAw0cyH2crIfNsdR4Ob8w_T-NjhUzjw57nrrYxV0WtuC30zZiRt9wgJihBZfwQ_n0DTsf59yOsSq7aZgsl1Rj1FvI_10xEGZDLM_l2",
+       "title": "The best cheap phones 2026: budget smartphones from Apple, Samsung, Google, and more that are actually worth your money",
+       "url": "https://www.techradar.com/best/best-cheap-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn14news22",
+       "snippet": "In an email received today (July 18), Samsung announced that its Galaxy A56 5G is available now in retailers nationwide in the U.S. ... The",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/dChAPA7iQCT9NEVUyPyy3j-1280-80.jpg",
+       "title": "Wait no more, Samsung's Galaxy A56 5G hits retailers in nationwide US debut",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a56-5g-hits-retailers-nationwide-us-debut"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn14news23",
+       "snippet": "[Image 8: A photo of the Samsung Galaxy A56 5G] ... Dimensions & Weight: 163.5 x 77.5 x 8.4 mm / 201g | OS: Android",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iqzdJj3C2oKfR536ptmy1dgiI3JIDa5g3zfmiRKzpIXjOEsaol10DMBTWNYh3VRqNWfEDbMeWTBwcD3hlDy-_P6OJ7gespbINAWMqVI1pxHhaJJT6dbm0-0T7zGC9L2k",
+       "title": "Best cheap phones 2026: the best affordable phones right now",
+       "url": "https://www.t3.com/news/best-cheap-smartphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn14news24",
+       "snippet": "While it's true that the Samsung Galaxy A56 isn't a particularly exciting phone, it does work quite well for everyday usage. ... Display: 6.7-inch Super",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Upm-_w_RuvygRf2u9sRcK4DxoW5KIpsod2U5t3dsf6_doXq4-_z9hijugOpSpkOerb7rYmF2VKqLJGYyHugc9vh-rQ6j60eUlHAKgiGroNcVbSwDp_0tfn8wbkhJJdN-",
+       "title": "Best T-Mobile phones",
+       "url": "https://www.androidcentral.com/best-t-mobile-phones"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn14view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn14view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn14view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn14view3",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Galaxy A56 5G\" \"256GB\" \"Lebanon\" \"in stock\" \"8GB\" Samsung shop price -bromlebnen -lebtechlb -pdf ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Galaxy A56 5G\" \"256GB\" \"Lebanon\" \"in stock\" \"8GB\" Samsung shop price -bromlebnen -lebtechlb -pdf",
+       "\"Galaxy A56\" 256gb Lebanon $350 OR $355 OR $360 OR $365 OR $370 OR $375 samsung phone -reddit -pdf",
+       "\"A56\" site:centrinocell.com 128GB 256GB samsung galaxy popular price",
+       "\"Galaxy A56\" site:martechleb.store 380 390 stock December"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn15search0",
+       "snippet": "# Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB 410 USD In stock Price updated yesterday ... The Samsung Galaxy A56 5G is a",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506738"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn15search1",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 12GB/256GB costs from $455 at Beytech to $494 across 4 shops in Lebanon. ... * Image",
+       "title": "Samsung Galaxy A56 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn15search2",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051695"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn15search3",
+       "snippet": "Home Shop Phones Samsung Galaxy A56 5G 8/256GB ... Delivery all over Lebanon in 1 to 3 working days.",
+       "title": "Samsung Galaxy A56 5G 8/256GB | Compu Techno",
+       "url": "https://compu-techno.com/p/samsung-galaxy-a56-5g-8-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search4",
+       "snippet": "# A56 in Lebanon ... * Image: Samsung Galaxy A56 5G ( 16 Gb Ram and 256 GB Memory) used like New",
+       "title": "A56 - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-a56/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn15search5",
+       "snippet": "5 Samsung Galaxy A07 4G Brand 64GB 64GB · 4GB RAM At 1 store · cheapest at Mobileleb $144 ... 28 Samsung Galaxy A56 5G",
+       "title": "Samsung Galaxy A series Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-a-series-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn15search6",
+       "snippet": "Samsung Galaxy A56 8GB/128GB Used from $300$365 Gadget LB 10 shops 2 for this config At its 90-day low ... ›How much does a Samsung",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search7",
+       "snippet": "Lebanon ... * Image: Samsung A56 8/256 Gb USD 350 ... Image: Classic Phone Image: Verified Badge Verified Business",
+       "title": "8 256 - Mobile Phones for sale in Dekwaneh | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/dekwaneh/q-8-256/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vivadoo.com",
+       "ref_id": "turn15search8",
+       "snippet": "سامسونج جالكسي A56 5G سعة 256 جيجابايت لون جرافيت | Samsung Galaxy A56 5G 256GB Awesome Graphite ... $360",
+       "title": "Samsung for sale in Lebanon — Page 3 — Vivadoo",
+       "url": "https://www.vivadoo.com/en/for-sale/phones-mobile-phones-telecoms/s-samsung?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn15search9",
+       "snippet": "Image: A56 5g 12gram + 256gb 13 ... Selling my Samsung Galaxy A56 in excellent condition. ... Price: [360$] Location: [saida] Contact me by chat",
+       "title": "A56 5g 12gram + 256gb - Mobile Phones - 117179045",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/ad/a56-5g-12gram-256gb-ID117179045.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lordcell.com",
+       "ref_id": "turn15search10",
+       "snippet": "Image: Samsung Galaxy A56 5G Black ... 8GB/128GB 8GB/256GB 12GB/256GB In stock",
+       "title": "Samsung Galaxy A56 5G | LEBANON – Lord Cell",
+       "url": "https://lordcell.com/products/samsung-galaxy-a56-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "olx.com.lb",
+       "ref_id": "turn15search11",
+       "snippet": "أ 350 # Samsung Galaxy A56 8GB RAM / 256GB + Mietubl screen protector + case",
+       "title": "Samsung Galaxy A56 8GB RAM / 256GB + Mietubl screen protector + case - موبايلات - 117118128",
+       "url": "https://olx.com.lb/ar/ad/samsung-galaxy-a56-8gb-ram-256gb-mietubl-screen-protector-case-ID117118128.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn15reddit12",
+       "snippet": "I’m trying to get a good deal on a Samsung device preferably a35 and above (a56 is the ideal choice) ... A store offered me",
+       "title": "Looking for a android phone low budget [1USD]",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1ttobyi/looking_for_a_android_phone_low_budget_1usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn15search13",
+       "snippet": "SAMSUNG HHP MSRP Price List - EFFECTIVE December 2025 ... <td>365</td> ... <td>Galaxy A56 5G 256GB (Unlocked) Awesome Graphite</td>",
+       "title": "SAMSUNG HHP MSRP Price List - EFFECTIVE December 2025",
+       "url": "https://device.report/m/05e7c7e8bff292edd3ff756b70ef1bca8e009de226275e182fa1d02a51e9fa36.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn15reddit14",
+       "snippet": "a56 is now 350$ for 256gb model. it worth the price now ... If you want a phone with ONE OF; any amount of reasonable",
+       "title": "Samsung Galaxy A56 5G, Galaxy A36 5G and Galaxy A26 5G Are Now Available Worldwide",
+       "url": "https://www.reddit.com/r/Android/comments/1jlvnzn/samsung_galaxy_a56_5g_galaxy_a36_5g_and_galaxy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cora.vecernji.hr",
+       "ref_id": "turn15search15",
+       "snippet": "<td><b>IPHONE 17 512GB Black Zapakirano 959 €</b><br>saznaj više:49366823<br><br><b>IPHONE 17 512GB NOVO, CRNA BOJA, POKLON BRZI PUNJAČ 1.050 €</b><br>saznaj više:49284588<br><br><b>IPHONE 17 900 €</b",
+       "title": "22 Večernji list — četvrtak, 22. siječnja 2026.",
+       "url": "https://cora.vecernji.hr/media/files/2026-03/02-2026-01-22-22.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn15reddit16",
+       "snippet": "Huge difference in prices though - a quick Google search shows Walmart has the A56 256gb at $365 and the S24fe with half the storage",
+       "title": "My first Galaxy phone",
+       "url": "https://www.reddit.com/r/samsunggalaxy/comments/1k22id9"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn15search17",
+       "snippet": "| **128GB:**<br>VERDE<br>GRIS<br>BLANCO<br><br>**256GB:**<br>VERDE | **128GB: $280**<br><br>**256GB: $355** | | **SAMSUNG A56 5G**<br>Pantalla 6.7” Camara 50+12+5MP Frontal 12MP<br>Bateria 5000mAh 45W",
+       "title": "<table id=\"e1\">",
+       "url": "https://img1.wsimg.com/blobby/go/39e9aafd-c1f2-4536-8d52-f661b28165c3/downloads/6cc34043-6104-462b-898a-c116f54077a9/CATALOGO%20BM%2016.10.26.pdf?ver=1792162020917#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn15reddit18",
+       "snippet": "hi, i need help, do any of you know if 450€ is a good price for a samsung galaxy a56 in the 256gb version,for context,",
+       "title": "a56 buying advice",
+       "url": "https://www.reddit.com/r/samsunggalaxy/comments/1k5dsgv"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn15reddit19",
+       "snippet": "Grew up with Samsung, switched to iPhone because I got bullied by it. ... For the 200$ price I paid for brand new 256gb model,",
+       "title": "A56 owners, you happy with your phone?",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1qzstju/a56_owners_you_happy_with_your_phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cms-assets.mmst.eu",
+       "ref_id": "turn15search20",
+       "snippet": "<tr><td>1493170</td><td>YOGA 7 2W1 16AKP10 83JU000SPB AI R7 350/16/512/+RY</td><td>24</td><td>327</td><td>URZĄDZENIA HYBRYDOWE &gt;13.3\"</td><td>LENOVO</td></tr> ... <tr><td>1490749</td><td>GALAXY A56",
+       "title": "<table id=\"e1\">",
+       "url": "https://cms-assets.mmst.eu/4lyxhctxrf55/65sqJMF033qDxIL6mE1Wwf/9db5752f11d8bbde34b033591b2b82cb/5951_Aneks_nr_3__2_i_1_AI_Days_%C3%A2___60_PLN_za_ka%C3%85_de_wydane_500_PLN_przy_zakupie_min._2_sztuk.pdf?q=80#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn15search21",
+       "snippet": "| Smartphone | Samsung Galaxy A56 (SM-A566B) 256GB | 290 | ... | Smartphone | Samsung Galaxy Z Flip6 5G (SM-F741B) 256GB | 360 |",
+       "title": "July'25 Trade-In Program Price List",
+       "url": "https://device.report/m/52f5dfaf137fc8e8ca172dc7642c4427250d52a4f999cddc3d6b176f8112eae8.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "static-assets-x.mobilephonesfactory.com",
+       "ref_id": "turn15search22",
+       "snippet": "| 350 | Apple iPhone SE 3rd Gen 2022 64GB | AB | £85 | € 100 | ... | 80 | Samsung Galaxy A56",
+       "title": "<table id=\"e1\">",
+       "url": "https://static-assets-x.mobilephonesfactory.com/stock-lists/90112f5f-2989-456d-80d4-d8c485299636/marginal-vat-stock-list-file-1-4F5Dk0Qz.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn15reddit23",
+       "snippet": "The price of the A56 in my country is around 310 dollars (8/128) and around 350 dollars and at that price, I think the Galaxy",
+       "title": "Should i change my iphone 12 pro to a56 8gb ram 256gb rom or s24fe 8gb ram 128gb rom",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1ow49ok"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn15youtube24",
+       "snippet": "| Galaxy A56 Review ... But after trying it for €350, my opinion changed quite a bit. Although Samsung has recycled much of the design",
+       "title": "BETTER THAN IT LOOKS! | Galaxy A56 Review - YouTube",
+       "url": "https://www.youtube.com/watch?v=9Ux5OLT5IeM"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn15youtube27",
+       "snippet": "The Samsung Galaxy A56, launched in March 2025 at €350, offers strong value for its mid-range price.",
+       "title": "Samsung A56 Review - Three Months Later - YouTube",
+       "url": "https://www.youtube.com/watch?v=ubi38d7c9W0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn15news28",
+       "snippet": "You can now get all this for under $350, making it a great bargain. ... Best mid-rangeThe Samsung Galaxy A57 is good upgrade over the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/awU2nmXVMPsG5zNe_L6rBPsCbGUxpcB4KsKvPTqC2b5umGXKwS801Gr7oZQEVZKKv-6UO-jyZubL-09WiYeyiCBmsyRmH6dW5FGXUT-SDfJ1LSlB9AabDAyVk4n_hpct",
+       "title": "Best cheap Samsung phones 2026",
+       "url": "https://www.androidcentral.com/cheapest-samsung-phones-you-can-buy-today"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Out of stock'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Out of stock"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "goldcall.co",
+       "ref_id": "turn16view0",
+       "snippet": "Total lines: 524",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ds7Jqz55dS_supMTGD8hI2pOw3IZqbHC-zOXNySYgdnAUGqkoGs7GDUNBM_ClfzhpLqoBkIuSGTSZSaSZRoT5XVYgF8Yihdgn6dWm48WTpnZWk-CCkV0el7mI573JWIy",
+       "title": "Samsung Galaxy A56 8GB 256GB - Gold Call Tech Shop",
+       "url": "https://goldcall.co/product/samsung-galaxy-a56-8gb-256gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn16view1",
+       "snippet": "Total lines: 151",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qOljYBNLZHJf6rDDycYjp2wMUO__7HVHYaJlXEUwcy_XHLcVorlIyjorbs0zCCirzg2BpiG90a1DupBuHoFbbcLeRexC0o4rwD_uaVJ_gsxXHHxc3j2H45RGXq7pDy0E",
+       "title": "Samsung Galaxy A56 8GB/256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/69760ad5-77c5-4b4a-aeae-9608c000969e"
+      },
+      {
+       "type": "text_result",
+       "domain": "goldcall.co",
+       "ref_id": "turn16view2",
+       "snippet": "Total lines: 524",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hajS4Qf8Wq-WdroHADj0T3Tq-CYnhbfEZ28D-LtMXO3ixhyxWZQrxLgC5O-5F-uoHa7X4JbBT0VDDBqr3Q976ihCj6iZGQi6wv0lTSdJeSw0qXkZ34C6w0TPA7PfOilh",
+       "title": "Samsung Galaxy A56 8GB 256GB - Gold Call Tech Shop",
+       "url": "https://goldcall.co/product/samsung-galaxy-a56-8gb-256gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vivadoo.com",
+       "ref_id": "turn16view3",
+       "snippet": "Total lines: 618",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sP2HGxccdANyQQN_r1W5pOaaQkW5-bbxkRV1JcVS2r1T5_HJ1CFxiHCJGFc0Z503Qs8I9PTCWbTYAHRffl6RAVyXwI0GihERUVN9a1i-yyjABF4lJBU8NjMbIaUnbnIPRPZH7WQbeNwMJg8kj61Ce5MHkr-orQNXqNmAQ5iJLwvlrgdi79zrv8d4QIZ5IS6CZM57MK167SOp0saP1TgiUw",
+       "title": "Samsung for sale in Lebanon — Page 3 — Vivadoo",
+       "url": "https://www.vivadoo.com/en/for-sale/phones-mobile-phones-telecoms/s-samsung?page=3"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn16view4",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "centrinocell.com",
+       "ref_id": "turn16view5",
+       "snippet": "Total lines: 311",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zYt9PD6OGRyDCi2v-MjVi5DAGi6XD8wIt8JmPH5fcZEvDeh-S7BJxg8Eq3l_ph9All7g4-0yWVUE7VcubrxVEmmo32I9kEj5eWDslVuu3xefbVRkJEk4cs8qZiYDfRUz",
+       "title": "Samsung Galaxy A56 5G - Centrino Cell",
+       "url": "https://centrinocell.com/product/samsung-galaxy-a56-5g/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://centrinocell.com/product/samsung-galaxy-a56-5g/?attribute_pa_ram=8gb",
+     "action": {
+      "type": "open_page",
+      "url": "https://centrinocell.com/product/samsung-galaxy-a56-5g/?attribute_pa_ram=8gb"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn17view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn17view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vivadoo.com",
+       "ref_id": "turn17view2",
+       "snippet": "Total lines: 206",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XYZ6W4RBMQ-5fzdn3lGcCITYOKawbqOLMFaSRhwcaS8ZYeh5n3IOo45Lu_bmt0bWpRkFn4oI21qLlGThZtifSDzYyPo5VziOZD40YxTg4ezExa_ZjbVjtHjhT5eKO3Aldy1UN44BwcmsY-t4aHrTMnBAy9R2Uvf6SK-OxYawXi3UreXcEBtY_Bk4Au7W2aGgsliEzyhA4edd96yfF209aw",
+       "title": "Samsung Galaxy A56 · $305 · Beirut City — Vivadoo",
+       "url": "https://www.vivadoo.com/en/classifieds/beirut-governorate/beirut-downtown/for-sale-phones-mobile-phones-telecoms/mobile-phones/1006261/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "goldcall.co",
+       "ref_id": "turn17view3",
+       "snippet": "Total lines: 524",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6E7sKitwd_TElC1oUVIrCXbbUkuZxXUM5FPQ7oCsaoFG-q22XfNU5fEX4HGmD9602cNbiSe2OlK5hirdU1rIIZOykR_snYDleaDYnhRDYcLtNOCbIIyXGjEqzCntKEbN",
+       "title": "Samsung Galaxy A56 8GB 256GB - Gold Call Tech Shop",
+       "url": "https://goldcall.co/product/samsung-galaxy-a56-8gb-256gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "goldcall.co",
+       "ref_id": "turn17view4",
+       "snippet": "Total lines: 524",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Pi1GXnrciJlDfDn_35-jOreCljUZk_tE9_Px8y8pf-DKY8qdspsXsnO0YEuFC5KsTKm2-0gqnhoYI9FZaplTHnKOA82FHjqKs8aK9vLaIyl9v7nHySneHZLZ1D5jalhF",
+       "title": "Samsung Galaxy A56 8GB 256GB - Gold Call Tech Shop",
+       "url": "https://goldcall.co/product/samsung-galaxy-a56-8gb-256gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "goldcall.co",
+       "ref_id": "turn17view5",
+       "snippet": "Total lines: 524",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Z7KfccFW8oxR5lvsW0WsrJd2onHl_VsrhzsQDbcjE18EpDio8OCSXyMx0gtitPjjkhc2FvgvAbtBoHmerW0zB44NN4zu0IT-Bu0Qmm__MvzFLw5csTJrmWIPdXL1Yyvv",
+       "title": "Samsung Galaxy A56 8GB 256GB - Gold Call Tech Shop",
+       "url": "https://goldcall.co/product/samsung-galaxy-a56-8gb-256gb/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Samsung Galaxy A56 5G\" \"Centrino Cell\" 8GB 256GB $365 black white ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Samsung Galaxy A56 5G\" \"Centrino Cell\" 8GB 256GB $365 black white",
+       "\"Samsung Galaxy A56\" 256GB \"in stock\" Lebanon 8GB $380 $390 filter Samsung goldcall MarTech sealed",
+       "\"Galaxy A56\" \"256GB\" \"Classic Phone\" Lebanon Samsung"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn18search0",
+       "snippet": "Home Shop Phones Samsung Galaxy A56 5G 8/256GB ... # Samsung Galaxy A56 5G 8/256GB ... Delivery all over Lebanon in 1 to 3 working",
+       "title": "Samsung Galaxy A56 5G 8/256GB | Compu Techno",
+       "url": "https://compu-techno.com/p/samsung-galaxy-a56-5g-8-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn18search1",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 12GB/256GB costs from $455 at Beytech to $494 across 4 shops in Lebanon. ... Samsung Galaxy",
+       "title": "Samsung Galaxy A56 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn18search2",
+       "snippet": "Home›Smartphones›Samsung Phones›Samsung Galaxy A56 256GB 8GB RAM Image: Samsung Galaxy A56 256GB 8GB RAM ... ●In Stock SKU: HF-E83QTY5Z ... Delivery is a flat $4",
+       "title": "Samsung Galaxy A56 256GB 8GB RAM Price in Lebanon",
+       "url": "https://technodel.net/product/samsung-galaxy-a56-256gb-8gb-ram"
+      },
+      {
+       "type": "text_result",
+       "domain": "centrinocell.com",
+       "ref_id": "turn18search3",
+       "snippet": "# Samsung Galaxy A56 5G $365.00 – $410.00 ... With robust 5G connectivity and a generous 256 GB of internal storage, you’ll enjoy fast downloads,",
+       "title": "Samsung Galaxy A56 5G - Centrino Cell",
+       "url": "https://centrinocell.com/product/samsung-galaxy-a56-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn18search4",
+       "snippet": "# Samsung Galaxy A56 - **Brand:** Samsung - **SKU:** samsung-galaxy-a56 - **GTIN:** n/a - **Category:** Phones & Tablets > Smartphones - **Currency:** USD - **Price:**",
+       "title": "Samsung Galaxy A56 – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn18search5",
+       "snippet": "Image: 961tech logo 961tech In stock Samsung Galaxy A56 ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051695"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn18search6",
+       "snippet": "# Samsung Galaxy A56 - Awesome Olive / 8GB Ram/256GB ... 6 stores carry it, $389.00 to $475.00, lowest in stock $400.00 at 961tech, checked",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506740"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn18search7",
+       "snippet": "We've tracked the best price for this phone across 4 shops since August 8. ... Lowest price across shops that sell this phone, updated daily",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bdeb4f0f-0e34-43c3-9fe6-ce7f8e06f8ec"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn18search8",
+       "snippet": "In stock Under $500 Under $1,000 Under $2,000 16GB+ RAM ... ### Samsung Galaxy A56 ... 8GB/256GB · 12GB/256GB · 4 colours ... ## What",
+       "title": "Samsung Price in Lebanon | Galaxy Phones, Tablets & Watches – OutGeeked",
+       "url": "https://outgeeked.net/collections/samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "centrinocell.com",
+       "ref_id": "turn18search9",
+       "snippet": "Capacity | 128GB 256GB [Select] RAM | 8GB 6GB [Select]Clear ... ### Samsung Galaxy A56 5G ... $365.00 – $410.00",
+       "title": "Black - Centrino Cell",
+       "url": "https://centrinocell.com/color/black/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lordcell.com",
+       "ref_id": "turn18search10",
+       "snippet": "Image: Samsung Galaxy A56 5G Black ... 8GB/128GB 8GB/256GB 12GB/256GB In stock",
+       "title": "Samsung Galaxy A56 5G | LEBANON – Lord Cell",
+       "url": "https://lordcell.com/products/samsung-galaxy-a56-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn18search11",
+       "snippet": "28 Samsung Galaxy A56 5G 256GB 256GB · 8GB RAM Sold by 2 stores · cheapest at Gadget LB · up to $55 difference between",
+       "title": "Samsung Galaxy A series Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-a-series-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "shoptic.com.bo",
+       "ref_id": "turn18search12",
+       "snippet": "SAMSUNG GALAXY A56 5G ... Almacenamiento: 256GB ... Image | SKU AAIT-1208 | Stock Status In stock | Color Rosa | Price Bs.5,060.00 Original price",
+       "title": "Page: 2\nSamsung Shoptic\n#Tecnología a tu alcance\nS",
+       "url": "https://shoptic.com.bo/product-category/smartphone/?pdf-catalog=53#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "shoptic.com.bo",
+       "ref_id": "turn18search13",
+       "snippet": "SAMSUNG GALAXY A56 5G ... RAM: 8GB Almacenamiento: 256GB ... Image | SKU AAIT-1205 | Stock Status In stock | Color Graphite | Price Bs.7,130.00",
+       "title": "Page: 1\nSamsung Shoptic\n#Tecnología a tu alcance\nP",
+       "url": "https://shoptic.com.bo/product-tag/blue-days/?pdf-catalog=full#page=32"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vivadoo.com",
+       "ref_id": "turn18view0",
+       "snippet": "Total lines: 207",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5lWuwMq-fx-JaN_197eM3P0MxOoXLL-dcf-vQ7RraALNBI24tfqhpx1yxP2JE9L8Ad0nLqq_1nKpQJL6U-xtf2z769e2jjjAum2Qa-5m2V9-n--kYeWj38NSeKESWXnfA10wsoqBFE7_36locttpL9qrz-UIzZCzujmHfLxhbxSLSS7yEOLq1wXC354GAE6KkeErYtnHisUOTAExkdAQzA",
+       "title": "Samsung Galaxy A56 · $305 · Beirut City — Vivadoo",
+       "url": "https://www.vivadoo.com/en/classifieds/beirut-governorate/beirut-downtown/for-sale-phones-mobile-phones-telecoms/mobile-phones/1006261/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn18view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn18view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn18view3",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Samsung Galaxy A56 5G 8 256 price Lebanon shop SM-A566B $369 $379 Amhaz phonefinity Mobileleb ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Samsung Galaxy A56 5G 8 256 price Lebanon shop SM-A566B $369 $379 Amhaz phonefinity Mobileleb",
+       "\"SM-A566\" 256 Galaxy A56 Lebanon price Samsung retailers local phone stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn19search0",
+       "snippet": "# Samsung Galaxy A56 5G (SM-A566B) ... phone | Shop | Price | ... Samsung Galaxy A56 8GB 256GB↑ 256GB | Goldcall | $390 |",
+       "title": "Samsung Galaxy A56 8GB/128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ed1c2cf7-284c-4b84-95c0-47ef5b75857d"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn19search1",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 12GB/256GB costs from $455 at Beytech to $494 across 4 shops in Lebanon. ... phone |",
+       "title": "Samsung Galaxy A56 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn19search2",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 8GB/256GB costs from $399 at Selfani to $444 across 3 shops in Lebanon. ... phone |",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/821d36c6-db9c-4f60-a77a-03a88ea92961"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn19search3",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... Image: Playmegastorelb logo Playmegastorelb Out of stock SAMSUNG GALAXY",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1350501"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn19search4",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... Image: Playmegastorelb logo Playmegastorelb Out of stock SAMSUNG GALAXY",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a56-g13161"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn19search5",
+       "snippet": "The Samsung Galaxy A56 5G is built for those who want high-end features without the high-end price tag. ... Shop the Samsung Galaxy A56 in",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051700"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn19search6",
+       "snippet": "Image: Samsung Galaxy A56 5G (SM-A566B) ... 8GB/256GB 12GB/256GB 8GB/128GB ... The Samsung A56 5G features a 6.7-inch Super AMOLED Infinity-O Display with a 120Hz",
+       "title": "Samsung Galaxy A56 5G (SM-A566B) | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/samsung-galaxy-a56-5g-sm-a566b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn19search7",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... Image: Playmegastorelb logo Playmegastorelb Out of stock SAMSUNG GALAXY",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506740"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn19search8",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... Image: Playmegastorelb logo Playmegastorelb Out of stock SAMSUNG GALAXY",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051699"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn19search9",
+       "snippet": "Home Shop Phones Samsung Galaxy A56 5G 8/256GB ... # Samsung Galaxy A56 5G 8/256GB",
+       "title": "Samsung Galaxy A56 5G 8/256GB | Compu Techno",
+       "url": "https://compu-techno.com/p/samsung-galaxy-a56-5g-8-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn19search10",
+       "snippet": "We've tracked the best price for this phone across 4 shops since August 8. ... 16 Oct A shop ran out of stock (it asked",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bdeb4f0f-0e34-43c3-9fe6-ce7f8e06f8ec"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn19search11",
+       "snippet": "Samsung Galaxy A56 Specifications Body Dimensions 162.2 x 77.5 x 7.4 mm (6.39 x 3.05 x 0.29 in) Weight 198 g (6.98 oz) Build Glass",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/69760ad5-77c5-4b4a-aeae-9608c000969e"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn19search12",
+       "snippet": "| Galaxy-A56 5G 256GB 8GB LIGHT PINK | SM-A566BLICEUE | 17. - 02.12. ... | Galaxy-A56 5G 256GB 8GB GREEN | SM-A566BZGCEUE | 17. -",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/ee/pdf/SEB_LT_Discount_with_voucher_Black25_17.11.2025.-2.12.2025..pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tiendacel.com",
+       "ref_id": "turn19search13",
+       "snippet": "<tr><td>SAMSUNG GALAXY A56 5G SM-A566 256 GB + 12 GB DUAL S</td><td>SAMSUNG</td><td>502</td></tr>",
+       "title": "TIENDACEL.COM",
+       "url": "https://www.tiendacel.com/common/domain/tiendacel/pdfcatalog/tiendacel.com_catalogo_3.pdf#page=1378"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn19search14",
+       "snippet": "<tr><td>SM-A566ELIALTL</td><td>Galaxy-A56 5G 128GB LIGHT PINK</td><td>379.990</td><td>24%</td><td>102</td></tr> <tr><td>SM-A566ELICLTL</td><td>Galaxy-A56 5G 256GB LIGHT PINK</td><td>419.990</td><td>22",
+       "title": "SAMSUNG\n\n<table id=\"e1\">\n<tr><td>RT53DG6220S9ZS</t",
+       "url": "https://images.samsung.com/is/content/samsung/assets/cl/footer/Stock-disponible-Cyber-Week-Samsung-W23-2025-2.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn19search15",
+       "snippet": "| Galaxy-A56 5G_8GB_256GB | SM-A566BZGCTUR | 5 | 24.499 | 23.274 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/tr/terms-and-conditions/4302_S_wallet_Temmuz.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn19search16",
+       "snippet": "SAMSUNG GALAXY A56 5G ... 8GB DDR5 RAM + 256GB ... ART.4699 256GB 379$",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP20JUNE2025.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn19search17",
+       "snippet": "<tr><td>SM-A566BZKSXME</td><td>Galaxy-A56 5G</td><td>8GB</td><td>128GB</td><td>BLACK</td><td>Mobile</td><td>1,799</td></tr> ... <tr><td>SM-A266BZIHXME</td><td>Galaxy-A26 5G</td><td>8GB</td><td>256GB</",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/tnc/May26-26MYDD-Voucher-MX-TnC.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn19youtube18",
+       "snippet": "# Samsung Galaxy A56 5G 16GB RAM 256GB ... #najemstarcall #starcall #beirut #lebanonlatest #lebanon #صباحو_يلي_عندو_صباح #numberonechannel #samsung #ستاركول #samsunggalaxy #samsunggalaxya56",
+       "title": "Samsung Galaxy A56 5G 16GB RAM 256GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=CsirswSnBCQ"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn19view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn19view1",
+       "snippet": "Total lines: 4092",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/EwfGB4xpKsAHqVj66YHSxPjyk-ngHw1OhyGWu4gwmpIos79ZvyP9d2MCqA-aTe3czSyisFC583a-cnRxj7do9q1gH_o9DKpSqI1EErfUtWHa3__kATNsuaTRXsJ-xANQ8QCogJFv--wb992OklZ_WG5eo-yzgzayKXge2fW4WzHbKli5f3kC1jPadu5KRGlg-aXd10IyaK-lb0d7LlKKQQ",
+       "title": "Samsung Galaxy A56 5G | Features & Specs | Samsung UK",
+       "url": "https://www.samsung.com/uk/smartphones/galaxy-a/galaxy-a56-5g-awesome-graphite-256gb-sm-a566bzkceub/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vivadoo.com",
+       "ref_id": "turn19view2",
+       "snippet": "Total lines: 207",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PD0-7X_shS7YADniN0Zm9m2H4Uuy7UXGOhaRGPEV9eak3pxnWglVPR-OaeQNqXLxuZxvg-64c825Pc4S0YnygVxoPoE4pPcloDxjY38j9SzS_EAY7nKZkflY3kZ9xP8tNP59WSYYL7aqvpfbFm_XSmO5Zba_R4aWF6U0-jT789jZXFGiPg3DDA3Lxv5z-R6SCQjk4EXYUhmzlVnreXlHFw",
+       "title": "Samsung Galaxy A56 · $305 · Beirut City — Vivadoo",
+       "url": "https://www.vivadoo.com/en/classifieds/beirut-governorate/beirut-downtown/for-sale-phones-mobile-phones-telecoms/mobile-phones/1006261/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn19view3",
+       "snippet": "Total lines: 714",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ba7244RLErACdaRVJ8HSblcd2FbJgfbCj34lD7ypFk-EYPzZZKFRGPqc9G2uDI1Ic8cAdERLDBZxia9kv7DcWgo6o5Ni7SIrHmUDhGLjwff6YFShfSBXeSQyL_mgCwfQwRxWMrHhfA7vfpQ-zEXmeA",
+       "title": "Samsung Price in Lebanon | Galaxy Phones, Tablets & Watches – OutGeeked",
+       "url": "https://outgeeked.net/collections/samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "selfanistore.com",
+       "ref_id": "turn19view4",
+       "snippet": "Total lines: 166",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7hxJ-hjRDo9RTzrLu16K5gG1gyygyEQ0cIYa--uYJSVfc2rF87uHCaz3jHft2S29ost0tD4m_WvvUL5AiV_lFpsmf-fhAvWo12UYUA0UV4ncXNZf47e2E1lE-ZDnXF7g",
+       "title": "Samsung Galaxy A56 5G – Selfani",
+       "url": "https://selfanistore.com/products/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "martechleb.store",
+       "ref_id": "turn19view5",
+       "snippet": "Total lines: 403",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hWtYQo7SH6s_CsQ0pX_klNSZ3psN3OZdhEJfPFNEc9LDJuUUH_uUuvayKsa2yUmJSiladfCw3yLp3LP9pCxJv3vx-4ro0OfMwSa9FegjG2bPrL7ISYCLuaFQlGWTvm6S1qyM5YQBC77yBrdMPCr1NNbhO4XfJuND7rqchncC90dkQcsMcupwaPBAZRUox55XO0XniHytmYj7XXlRmSa5-tPn4DsgZ9iyYy5sF-9Z2RDRy479ilFS0MyMv75B5LmhjfyTYsf9d5Qhwk2c6TWHtVxt_i32AZQAULPbT1JyXWc",
+       "title": "Buy Samsung Galaxy A56 5G in Lebanon | MarTechLeb",
+       "url": "https://martechleb.store/samsung-galaxy-a56-8256gb"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:techzone.com.lb/product/samsung-a56-8gb-ram Samsung A56 8GB 256 Techzone $385 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:techzone.com.lb/product/samsung-a56-8gb-ram Samsung A56 8GB 256 Techzone $385",
+       "\"samsung galaxy a56 8gb 256gb\" Lebanon December 2026 unsold new shopping Goldcall Mr Cell $390 $395",
+       "site:centrinocell.com/product/samsung-galaxy-a56-5g 8gb 365 256GB \"Black\" price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn20search0",
+       "snippet": "# Samsung A56 8GB RAM ... 385.00 $ – 445.00 $ ... * Storage (GB) 128 – 256",
+       "title": "Samsung A56 8GB RAM - Tech Zone",
+       "url": "https://techzone.com.lb/product/samsung-a56-8gb-ram/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn20search1",
+       "snippet": "Samsung Galaxy A56 Specifications Body Dimensions 162.2 x 77.5 x 7.4 mm (6.39 x 3.05 x 0.29 in) Weight 198 g (6.98 oz) Build Glass",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/69760ad5-77c5-4b4a-aeae-9608c000969e"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn20search2",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 8GB/256GB costs from $399 at Selfani to $444 at the shops in Lebanon that have it",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bdeb4f0f-0e34-43c3-9fe6-ce7f8e06f8ec"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn20search3",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 12GB/256GB costs from $455 at Beytech to $494 across 4 shops in Lebanon. ... * Image",
+       "title": "Samsung Galaxy A56 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn20search4",
+       "snippet": "# Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... Opens the product page on rickycell.com in a new tab. ... The Samsung Galaxy",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506738"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn20search5",
+       "snippet": "Shop the Samsung Galaxy A56 in Lebanon at OutGeeked. ... Price last read | 02 Dec 2026, 19:43 UTC ... Image: Rickycell logo Rickycell In",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051700"
+      },
+      {
+       "type": "text_result",
+       "domain": "centrinocell.com",
+       "ref_id": "turn20search6",
+       "snippet": "$365.00 – $410.00 The Samsung Galaxy A56 5G is a premium mid-range Android smartphone that balances powerful performance, long-lasting battery life, and advanced camera capabilities",
+       "title": "Samsung Galaxy A56 5G - Centrino Cell",
+       "url": "https://centrinocell.com/product/samsung-galaxy-a56-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn20search7",
+       "snippet": "### Samsung A56 8GB RAM ... 385.00 $ – 445.00 $ ... ### Tecno Spark 50 4+8 256GB Ink Black",
+       "title": "Phones and Tablets - Page 2 of 3 - Tech Zone",
+       "url": "https://techzone.com.lb/product-category/phone-and-tablets/page/2/?filter_phone-storage=2-5-6-g-b&per_page=24&shop_view=list"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn20search8",
+       "snippet": "* 256 GB 8 ... ### Samsung A56 8GB RAM ... 385.00 $ – 445.00 $",
+       "title": "Phones and Tablets - Page 2 of 2 - Tech Zone",
+       "url": "https://techzone.com.lb/product-category/phone-and-tablets/page/2/?add-to-cart=31590&filter_phone-storage=1-2-8-g-b&per_page=24"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn20search9",
+       "snippet": "On 5 December 2026, 43 shops in Lebanon listed 675 new Samsung Galaxy phones that we could compare. ... Budget pick Samsung Galaxy A07$110 at",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "mrcell.net",
+       "ref_id": "turn20search10",
+       "snippet": "* Image: Samsung Galaxy A56 8GB 256GB ### Samsung Galaxy A56 8GB 256GB ... $395.00",
+       "title": "Samsung Mobile – MCS",
+       "url": "https://mrcell.net/collections/samsung-mobile"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn20search11",
+       "snippet": "# Samsung Phones in Lebanon ... New OUT OF STOCK Samsung Samsung Galaxy A56 256GB 8GB RAM Smartphones$405 Out of Stock ... OUT OF STOCK",
+       "title": "Samsung Phones in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/smartphones/samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "i5.walmartimages.com",
+       "ref_id": "turn20search12",
+       "snippet": "| 00880609704748 | Smartphone Samsung Galaxy A56 8GB RAM 256GB ROM Gris Desbloqueado | ... | 00693255440884 | Smartphone Xiaomi Poco X7 Pro Amarillo 256Gb",
+       "title": "<table id=\"e1\">",
+       "url": "https://i5.walmartimages.com/dfw/fc2bdac6-139d/k2-_747b254f-2a8d-450b-b203-6cc848af9334.v1.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn20search13",
+       "snippet": "| 90523 | | FUENTE DE PODER MODULAR FONTE 850W PLUS GOLD | 5.00 | 69.99 | 2 DÍAS | ... | 9824 | 887276395081",
+       "title": "P:\\PROFIT_A\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/83144db5-a2b4-4a7f-9c7c-6c259bf77973/BOLEITA%20TECNO%20HOGAR%2014-07-25.pdf?ver=1752501771066#page=31"
+      },
+      {
+       "type": "text_result",
+       "domain": "cora.vecernji.hr",
+       "ref_id": "turn20search14",
+       "snippet": "<tr><td>11 Volkswagen</td><td><img> VW Amarok Aventura 3.0 V6 automatik 46900eura bez pdv-a 2024g, 25000km, prvi vlasnik, garancija T: 385992129692 saznaj više:49511261</td></tr> ... <tr><td>SAMSUNG g",
+       "title": "Večernji list — četvrtak, 29. siječnja 2026.",
+       "url": "https://cora.vecernji.hr/media/files/2026-04/02-2026-01-29-22.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn20search15",
+       "snippet": "| 90523 | | FUENTE DE PODER MODULAR FONTE 850W PLUS GOLD | 6.00 | 85.00 | 2 DIAS | ... | 9824 | 887276395081",
+       "title": "P:\\PROFIT_A\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/c3a74d3a-d67d-40c3-b523-147455824171/BOLEITA%20TECNO-HOGAR%2015-06-25.pdf?ver=1749998281511#page=31"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn20view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vivadoo.com",
+       "ref_id": "turn20view1",
+       "snippet": "Total lines: 207",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0FpmQ70MweW0GC4-ZjACJ34ZwWIoR5KsrW48t8BERpfKCmxfFFyjQBaOLya1lNN1FnJAcKUy-UYhrGZjuDJqQ-QQHZX3C9FDSZvg6pWJjz2t1xrou-0ikdHzWDyqr1HSqJdiV9vBalAaozYH5hQxnb5pJD-nJSX97l-VjKHi7BzyIcPtAIZgdwPqvU7eTQu7sEG1ZdeOC-gwA2KTyQi3cQ",
+       "title": "Samsung Galaxy A56 · $305 · Beirut City — Vivadoo",
+       "url": "https://www.vivadoo.com/en/classifieds/beirut-governorate/beirut-downtown/for-sale-phones-mobile-phones-telecoms/mobile-phones/1006261/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn20view2",
+       "snippet": "Total lines: 392",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DnIupmHlLonnZ0vTLQ7mJvm3oTUAqCJpTXi1aih7WeiDC2AtDzMMpYhfIyyMPiJ4gucte6In-kpUee4NpVWV7HBWx9GQFcqgvh9ICSpE_HjMWGlb6sEoHV9PCiuMlX51e2EfzUHBwBBvUcW-1QmvJQ",
+       "title": "Samsung Galaxy A56 5G Price in Lebanon | OutGeeked",
+       "url": "https://outgeeked.net/products/samsung-galaxy-a56-5g"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check Lebanese retailers for the exact 8GB/256GB model and compare prices on listings that show it in stock."
+    },
+    {
+     "type": "progress_message",
+     "text": "Some lower prices lead to sold-out listings or a different storage option. I’m checking the exact variants on the shops’ own pages."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T11:47:39.294Z",
+     "received": "2026-12-05T11:50:29.467Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T11:47:39.274Z",
+ "finished": "2026-12-05T11:50:29.520Z"
+}

@@ -1,0 +1,40 @@
+{
+ "format": 1,
+ "arm": "agentic",
+ "item": "S07",
+ "run": 1,
+ "language": "ar",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "بلبنان، وين فيني لاقي إيربودز برو 3 من آبل، أصلية وجديدة بعلبتها المسكّرة؟ بدي أرخص سعر موجود.",
+   "reply": "أرخص عرض شفتُه مذكور إنّه جديد هو عند Al Dealer Telecom بحارة حريك. بس الصفحة ما بتقول إنّ العلبة بعدها مختومة من المصنع، وما قدرت أتأكّد من الأصالة بشكل مستقل. قبل ما تدفع، خلّي المحل يأكّدلك إنّها أصلية وإنّ أختام آبل بعدها سليمة.\n\nتمّ التحقق منها بس مش مطابقة:\n(1) [AirPods Pro 3 Price in Lebanon | Al Dealer Telecom](https://aldealerlb.com/audio/apple-airpods-pro-3): مش مطابق تماماً · USD 199.00 (السعر المعروض) · متوفر · جديد · aldealerlb.com · بائع خارج قائمتنا\n(2) [Apple AirPods Pro 3](https://mobileleb.com/products/apple-airpods-pro-3): مش مطابق تماماً · USD 208.00 (السعر المعروض) · متوفر · جديد · Mobileleb\n\nطلبك: الموديل: Apple AirPods Pro 3 · جديد فقط · الشروط: Genuine Apple, Factory-sealed box (تغيّر هلّق: exact_model, condition, needs; قول «رجّع» لتلغي التغيير)",
+   "links": [
+    "https://aldealerlb.com/audio/apple-airpods-pro-3",
+    "https://mobileleb.com/products/apple-airpods-pro-3"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:37:37.963Z",
+   "replied_at": "2026-12-05T01:39:19.193Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-05T01:39:19.198Z"
+   },
+   "cost_usd": "0.0818928",
+   "sends": [
+    {
+     "sent": "2026-12-05T01:37:37.963Z",
+     "received": "2026-12-05T01:39:19.193Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": "time",
+     "rounds": 1
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "started": "2026-12-05T01:37:37.963Z",
+ "finished": "2026-12-05T01:39:19.198Z"
+}

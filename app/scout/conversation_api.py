@@ -133,6 +133,7 @@ INVALID_ACTION = 'invalid action'
 # The same notices in the conversation's language (#658, Hasan's go/no-go: they were English only in Arabic
 # conversations), keyed by the English text. Each keeps the English meaning exactly; Arabizi is Lebanese Arabic in Latin
 # letters, as the rest of the conversation writes it. A text not listed here (an internal error) stays as it is.
+RETRY_NOTICES = frozenset({READER_FAILED, QUICK_FAILED, SEARCH_FAILED})
 NOTICES = {
     READER_FAILED: ('ما قدرت إقرا رسالتك هلق. جرّب مرة تانية.', 'Ma 2deret e2ra risaltak halla2. Jarreb kamen marra.'),
     QUICK_FAILED: ('ما قدرت كمّل هيدا هلق. جرّب مرة تانية.', 'Ma 2deret kammel hayda halla2. Jarreb kamen marra.'),
@@ -581,8 +582,10 @@ class ConversationService:
             queue = self._position(turn) if turn is not None else 0
             error = self._broken.get(conv.id)
             day_left = self.day.left()
+        named_model = False
         try:
-            chips = Brief.from_dict(conv.brief).chips()
+            brief = Brief.from_dict(conv.brief)
+            chips, named_model = brief.chips(), brief.exact_model is not None
         except BriefError:   # pragma: no cover - the store validates the brief on every read
             chips = []
         reached = _limit_reached(conv)
@@ -595,7 +598,10 @@ class ConversationService:
         return dict(id=conv.id, version=conv.version, status=status, can_write=conv.can_write(key), turn=conv.turn,
                     messages=conv.messages, chips=chips, offers=conv.offers,
                     progress=dict(kind=kind, queue=queue, events=new, last=last), limits=limits,
-                    error=say(error, conversation_language(conv)), background=background)
+                    error=say(error, conversation_language(conv)), background=background,
+                    # For the page's own labels (#665): the language Scout answers in, and whether "Exact match" means
+                    # anything (the buyer named a model).
+                    language=conversation_language(conv), named_model=named_model)
 
     def _position(self, turn: _Turn) -> int:
         for q in (self._search, self._quick):
@@ -605,7 +611,15 @@ class ConversationService:
         return 0
 
     def recent(self) -> list[dict]:
-        return self.store.recent(100)
+        """The shared Recent list. A row says queued or running only while this server has that turn (the page marks
+        such a row without opening it, #665); a file left that way by a restart is 'interrupted', as its state says."""
+        rows = self.store.recent(100)
+        with self._lock:
+            active = {cid: turn.state for cid, turn in self._active.items()}
+        for row in rows:
+            if row.get('status') in ('queued', 'running'):
+                row['status'] = active.get(row.get('id'), 'interrupted')
+        return rows
 
     # -- accepting a turn -------------------------------------------------------------------------------------------
     def create(self, text: str, client_id: str) -> dict:
@@ -838,7 +852,7 @@ class ConversationService:
         try:
             prepared = self.runner.prepare(data, dict(n=turn.n, text=turn.text, action=turn.action))
         except Exception as exc:  # noqa: BLE001 - the buyer sees section 7's wording
-            log.warning('prepare failed: %s', type(exc).__name__)
+            log.warning('conversation %s turn %d: prepare failed: %s', turn.cid, turn.n, why(exc), exc_info=True)
             self._finish(turn, notice=READER_FAILED, spend=_dec(getattr(exc, 'spend_usd', None)))
             return
         turn.prepared = prepared
@@ -938,7 +952,7 @@ class ConversationService:
         try:
             output = turn.prepared.run(lambda e: self.emit(turn, e), turn.cancelled.is_set)
         except Exception as exc:  # noqa: BLE001
-            log.warning('run failed: %s', type(exc).__name__)
+            log.warning('conversation %s turn %d: run failed: %s', turn.cid, turn.n, why(exc), exc_info=True)
             turn.failed_shop_requests = getattr(exc, 'shop_requests', 0) if isinstance(exc, TurnFailed) else 0
             self._finish(turn, notice=failed, spend=_dec(getattr(exc, 'spend_usd', None)))
             return
@@ -1017,7 +1031,8 @@ class ConversationService:
                     c.counters['shop_requests'] += output['shop_requests']
                 else:
                     c.brief = dict(c.brief_done)
-                    c.messages.append(dict(turn=turn.n, role='scout', kind='notice', text=say(notice, lang), at=now))
+                    c.messages.append(dict(turn=turn.n, role='scout', kind='notice', text=say(notice, lang), at=now,
+                                           lang=lang, **({'retry': True} if notice in RETRY_NOTICES else {})))
                     # Shop pages read while preparing (a re-check, #587 task 4.2) count even when the turn ends here
                     # (a refused search, Stop, a failure); with an output they are in its shop_requests.
                     c.counters['shop_requests'] += _prepared_requests(turn.prepared)
@@ -1155,6 +1170,15 @@ class ConversationService:
 
 # --------------------------------------------------------------------------------------------------------------------
 # Checks
+
+
+SECRET_IN_URL = re.compile(r'://[^/@\s]+@')
+
+
+def why(exc: BaseException) -> str:
+    """An exception for the server log: its type and the start of its message, with any login inside a URL removed."""
+    text = SECRET_IN_URL.sub('://***@', ' '.join(str(exc).split()))
+    return f'{type(exc).__name__}: {text[:300]}' if text else type(exc).__name__
 
 
 def _clean_text(text: str) -> str:

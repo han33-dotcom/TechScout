@@ -76,8 +76,8 @@ thread cannot forcibly terminate a remote request already dispatched.
 ## Worker controller
 
 No buyer controller is installed on main. The earlier controllers (`app.buyer_flow:run` and the
-single shopping agent) were retired and remain inspectable at the `baseline/pre-scout` tag. The
-[scout agent](scout-agent.md) runs as the hosted scout page (`python -m app.scout.server`), which is the
+Shopping agent) were retired and remain inspectable at the `baseline/pre-scout` tag. The
+[scout agent](scout-agent.md) runs as the hosted TechScout page (`python -m app.scout.server`), which is the
 product. This worker belongs to the retired flow and is not extended (decision of 1 Dec 2026); a
 controller would be connected with:
 
@@ -85,7 +85,7 @@ controller would be connected with:
 python -m app.run_worker --controller <module:function>
 ```
 
-Until then, the buyer workspace does not submit searches: its form links to the scout demo page. A
+The buyer workspace was removed on 1 Dec 2026 (kept at the `archive/react-ui` tag); buyers use the TechScout page. A
 search queued through the API directly stays queued.
 
 ## Clients and validation

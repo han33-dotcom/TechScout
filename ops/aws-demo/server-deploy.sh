@@ -25,16 +25,19 @@ aws ssm get-parameters-by-path --region "$REGION" --path /techscout-demo/ --with
 for name in TECHSCOUT_DEMO_PASSCODE OPENROUTER_API_KEY; do
   grep -q "^$name=" "$STATE/demo.env.new" || { echo "missing secret: $name" >&2; rm -f "$STATE/demo.env.new"; exit 1; }
 done
-# TECHSCOUT_DAY_USD=10: the page's spending cap per UTC day, raised from USD 5 for the 5 Dec grading session
+# TECHSCOUT_DAY_USD=10: the page's spending cap per UTC day, raised from USD 5 while the project is graded
 # (#609, Hasan's request). Delete the line after the session to go back to USD 5; the key's own limit still applies.
 # TECHSCOUT_SCOUT_MESSAGES=append: a search sends its run state as messages that only grow, so the model route
 # reuses the earlier ones from its prompt cache (#412, docs/hosted-demo.md). Delete the line to switch it off.
+# TECHSCOUT_ENGINE picks who answers conversations: scout (Scout, as before) or agentic (the agentic experiment,
+# app/scout/agentic_turns.py). Change the word to switch; docs/hosted-demo.md says how to switch back.
 cat >> "$STATE/demo.env.new" <<EOF
 TECHSCOUT_DEMO_BIND=0.0.0.0
 PORT=8080
 TECHSCOUT_DEMO_ORIGIN=https://$HOST
 TECHSCOUT_SCOUT_MESSAGES=append
 TECHSCOUT_CONVERSATION=on
+TECHSCOUT_ENGINE=agentic
 TECHSCOUT_DAY_USD=10
 EOF
 mv "$STATE/demo.env.new" "$STATE/demo.env"

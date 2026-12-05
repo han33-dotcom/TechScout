@@ -190,7 +190,7 @@ ul.gaps{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--warning-text)}
 <textarea id="text" dir="auto" rows="1" placeholder="Find me the cheapest iPhone 17 under $1,000" required maxlength="1500" enterkeyhint="send"></textarea>
 <button id="go" class="send" type="submit" aria-label="Search"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#i-send"/></svg></button></form>
 <div id="state" class="state" role="status"></div>
-<p class="disclaimer">Prices are the shops' listed prices, before VAT and delivery.</p>
+<p class="disclaimer">Prices are the shops' listed prices as shown. We don't check VAT or delivery.</p>
 </section>
 <section class="chat" id="view-chat" aria-labelledby="chat-title" hidden>
 <h1 id="chat-title" class="sr-only" tabindex="-1">Scout conversation</h1>
@@ -222,7 +222,7 @@ const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined&&text!==null)e.textContent=String(text);return e}
 function link(url,label){if(!/^https:\/\//.test(url||''))return el('span','',label);const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 function fact(text,kind){return el('span',kind||'',text)}
-const CONDITIONS={new:['New'],unknown:['Condition not stated','caution'],used:['Used','caution'],refurbished:['Refurbished','caution'],open_box:['Open box','caution']};
+const CONDITIONS={new:['New'],unknown:['Condition not confirmed','caution'],used:['Used','caution'],refurbished:['Refurbished','caution'],open_box:['Open box','caution']};
 const STAGES={plan:'Read the request',search:'Searched the shops',choose:'Chose listings to open',open:'Opened listings',verify:'Checked listings',review:'Reviewed the checked offers',second_round:'Searching again'};
 const NEW_PLACEHOLDER='Start a new search...';
 const MAX_ALTERNATIVES=3,MAX_RECENT=10;
@@ -287,7 +287,7 @@ function renderRecent(){$('busy-dot').hidden=!searching();const box=$('recent');
  const match=x=>!q||(x.text||'').toLowerCase().includes(q),all=rows();
  const list=all.filter(x=>x.index===undefined&&match(x)).concat(all.filter(x=>x.index!==undefined&&match(x)).slice(0,MAX_RECENT));
  if(!list.length)box.appendChild(el('span','recent',q?'No matching searches':'No searches yet'));
- for(const x of list){const on=searching()&&x.run_id===live.id;const b=el('button',on?'recent running':'recent',x.text);b.type='button';b.dir='auto';
+ for(const x of list){const on=searching()&&x.run_id===live.id||x.running===true;const b=el('button',on?'recent running':'recent',x.text);b.type='button';b.dir='auto';
   b.title=(on?'Searching now: ':'')+x.text;if(x.run_id&&x.run_id===openRun)b.setAttribute('aria-current','true');b.addEventListener('click',()=>openRow(x));box.appendChild(b)}
  renderSaved(all)}
 function renderSaved(list){const box=$('saved-list');box.textContent='';
@@ -351,7 +351,7 @@ function shown(o,r){return ['best','alternative','buyer_listing'].includes(o.tie
 function showVariant(o){const v=(o.variant||'').trim();return v&&v!=='Default Title'&&!(o.title||'').toLowerCase().includes(v.toLowerCase())}
 function card(o){const c=el('article','card'),info=el('div','info'),buy=el('div','buy');c.appendChild(info);c.appendChild(buy);
  info.appendChild(el('div','shop',o.shop));info.appendChild(el('div','title',o.title+(showVariant(o)?' - '+o.variant:'')));
- buy.appendChild(el('div','price',o.price?(o.currency||'')+' '+o.price:'No price'));buy.appendChild(el('div','basis',o.price?'listed price, before VAT and delivery':'the shop shows no price'));
+ buy.appendChild(el('div','price',o.price?(o.currency||'')+' '+o.price:'No price'));buy.appendChild(el('div','basis',o.price?'listed price; VAT and delivery not checked':'the shop shows no price'));
  const f=el('div','facts');f.appendChild(o.in_stock===true?fact('In stock'):o.in_stock===false?fact('Out of stock','stop'):fact('Stock not published','caution'));
  f.appendChild(fact(...(CONDITIONS[o.condition]||[o.condition,'caution'])));
  if(!(o.tier==='alternative'&&o.identity==='near'))f.appendChild(o.identity==='exact'?fact('Exact match'):o.identity==='near'?fact('Similar model'):fact('Different product','caution'));info.appendChild(f);
@@ -406,6 +406,7 @@ TALK_STYLE = r"""#view-chat.talk>.answer{display:none}
 .reply h2{font-size:16px;letter-spacing:-.3px;margin:16px 0 10px}
 .working{display:flex;align-items:center;color:var(--muted)}
 .working.running::before{margin-inline-end:10px;width:13px;height:13px;flex:none}
+.working .waited{margin-inline-start:6px;font-variant-numeric:tabular-nums}
 .steps{margin:6px 0 14px;padding:0;list-style:none;font-size:13px;color:var(--muted)}
 .card .num{display:inline-block;margin-inline-end:8px;color:var(--muted);font-weight:600}
 .content{position:relative}
@@ -433,29 +434,48 @@ TALK_SCRIPT = r"""
 // Every string from the server is drawn with textContent; links go through link(), which only opens https.
 const WORDS={
 en:{you:'You: ',undo:'Undo',open:'Open at ',rejected:'Not this one',
- best:'Best matches',alternative:'Close alternatives',buyer_listing:'Your link: a seller TechScout has not reviewed',rejected_link:'Your link: checked and excluded',chosen:'Your pick',
- basis:'listed price, before VAT and delivery',noPrice:'No price',noPriceBasis:'the shop shows no price',inStock:'In stock',out:'Out of stock',noStock:'Stock not published',
- cond:{new:'New',unknown:'Condition not stated',used:'Used',refurbished:'Refurbished',open_box:'Open box'},exact:'Exact match',near:'Similar model',different:'Different product',
+ best:'Best matches',alternative:'Close alternatives',notMatch:'Checked, but not a match',buyer_listing:'Your link: a seller TechScout has not reviewed',rejected_link:'Your link: checked and excluded',chosen:'Your pick',
+ basis:'listed price; VAT and delivery not checked',noPrice:'No price',noPriceBasis:'the shop shows no price',inStock:'In stock',out:'Out of stock',noStock:'Stock not published',
+ cond:{new:'New',unknown:'Condition not confirmed',not_stated:'Condition not stated',used:'Used',refurbished:'Refurbished',open_box:'Open box'},exact:'Exact match',near:'Similar model',different:'Different product',
  unreviewed:'Seller not reviewed by TechScout',note:"Scout's note, not checked: ",
  listing:'Not a recommendation. This seller is outside the shop directory: its merchant, location and stock have not been checked. Its price and stock are as read from the page in this search.',
- asOf:'As read at ',unchecked:"Couldn't re-check this one just now",gone:'No longer available',recheck:{failed:"Couldn't re-check this one just now",unmatched:'The listing changed',out_of_stock:'Out of stock now',over_max:'Over your maximum now',not_suitable:'No longer fits your list'},
+ asOf:'As read at ',unconfirmed:'not confirmed: ',checks:'Checks: ',gaps:{'new condition is not stated by the shop':'new condition not confirmed on the shop page','no current price published':'no current price published','currency is not published':'currency is not published','stock is not published':'stock is not published','seller location not established':'seller location not established'},unchecked:"Couldn't re-check this one just now",gone:'No longer available',recheck:{failed:"Couldn't re-check this one just now",unmatched:'The listing changed',out_of_stock:'Out of stock now',over_max:'Over your maximum now',not_suitable:'No longer fits your list'},
  reading:'Reading your message...',rechecking:'Checking prices again...',searching:'Searching the shops...',writing:'Writing the answer...',
  wait1:'Waiting for another search to finish...',waitA:'Waiting. You are number ',waitB:' in line...',
  stop:'Stop',send:'Send',again:'Try again',fresh:'New search',cut:'Scout was interrupted before it finished.',stopped:'Stopped.',limit:'This conversation has reached its limit.',
  daily:'Scout has reached its limit for today. Please come back tomorrow.',readonly:'This conversation was started in another browser.',
- offline:'Could not reach TechScout.',failed:'Something went wrong.',changed:'This conversation changed in another tab.',message:'Message Scout',show:'Just show me options',replied:'Scout replied.',full:'Scout is busy. Try again in a moment.',gone404:'This conversation is no longer available.',unverified:"Scout's note, not checked:"},
+ offline:'Could not reach TechScout.',failed:'Something went wrong.',changed:'This conversation changed in another tab.',message:'Message Scout',show:'Just show me options',replied:'Scout replied.',full:'Scout is busy. Try again in a moment.',gone404:'This conversation is no longer available.',unverified:"Scout's note, not checked:",
+ excluded:'Checked, not an option:',why:{over_max:'over your maximum',different:'a different model',not_new:'not new',unmet:'does not meet what you need',out_of_stock:'out of stock',other:"did not pass TechScout's checks"},
+ slow:'This is taking longer than usual. You can wait, or stop and try again.'},
 ar:{you:'أنت: ',undo:'تراجع',open:'افتح لدى ',rejected:'ليس هذا',
- best:'أفضل النتائج',alternative:'بدائل قريبة',buyer_listing:'رابطك: بائع لم تراجعه TechScout',rejected_link:'رابطك: تم فحصه واستبعاده',chosen:'اختيارك',
- basis:'السعر المعلن، قبل الضريبة والتوصيل',noPrice:'لا سعر',noPriceBasis:'المتجر لا يعرض السعر',inStock:'متوفر',out:'غير متوفر',noStock:'التوفر غير مذكور',
- cond:{new:'جديد',unknown:'الحالة غير مذكورة',used:'مستعمل',refurbished:'مجدد',open_box:'علبة مفتوحة'},exact:'مطابق تماماً',near:'طراز مشابه',different:'منتج مختلف',
+ best:'أفضل النتائج',alternative:'بدائل قريبة',notMatch:'تمّ التحقق منها بس مش مطابقة',buyer_listing:'رابطك: بائع لم تراجعه TechScout',rejected_link:'رابطك: تم فحصه واستبعاده',chosen:'اختيارك',
+ basis:'السعر المعلن، من دون التحقق من الضريبة والتوصيل',noPrice:'لا سعر',noPriceBasis:'المتجر لا يعرض السعر',inStock:'متوفر',out:'غير متوفر',noStock:'التوفر غير مذكور',
+ cond:{new:'جديد',unknown:'الحالة غير مؤكدة',not_stated:'الحالة غير مذكورة',used:'مستعمل',refurbished:'مجدد',open_box:'علبة مفتوحة'},exact:'مطابق تماماً',near:'طراز مشابه',different:'منتج مختلف',
  unreviewed:'بائع لم تراجعه TechScout',note:'ملاحظة من Scout، غير مؤكدة: ',
  listing:'ليست توصية. هذا البائع خارج قائمة المتاجر: لم يتم التحقق من هويته أو موقعه أو مخزونه. السعر والتوفر كما وردا في الصفحة خلال هذا البحث.',
- asOf:'كما قُرئ عند ',unchecked:'تعذر التحقق منه الآن',gone:'لم يعد متوفراً',recheck:{failed:'تعذر التحقق منه الآن',unmatched:'تغيرت الصفحة',out_of_stock:'نفد من المتجر الآن',over_max:'فوق الحد الأقصى الآن',not_suitable:'لم يعد مناسباً لطلبك'},
+ asOf:'كما قُرئ عند ',unconfirmed:'غير مؤكد: ',checks:'الفحوصات: ',gaps:{'new condition is not stated by the shop':'لم نتأكد من صفحة المتجر أنه جديد','no current price published':'لا سعر حالي معلن','currency is not published':'العملة غير مذكورة','stock is not published':'التوفر غير مذكور','seller location not established':'موقع البائع غير مؤكد'},unchecked:'تعذر التحقق منه الآن',gone:'لم يعد متوفراً',recheck:{failed:'تعذر التحقق منه الآن',unmatched:'تغيرت الصفحة',out_of_stock:'نفد من المتجر الآن',over_max:'فوق الحد الأقصى الآن',not_suitable:'لم يعد مناسباً لطلبك'},
  reading:'أقرأ رسالتك...',rechecking:'أتحقق من الأسعار مجدداً...',searching:'أبحث في المتاجر...',writing:'أكتب الجواب...',
  wait1:'بانتظار انتهاء بحث آخر...',waitA:'بالانتظار. رقمك ',waitB:' في الدور...',
  stop:'إيقاف',send:'إرسال',again:'حاول مجدداً',fresh:'بحث جديد',cut:'انقطع Scout قبل أن ينتهي.',stopped:'تم الإيقاف.',limit:'وصلت هذه المحادثة إلى حدها الأقصى.',
  daily:'وصل Scout إلى حده اليومي. عد غداً من فضلك.',readonly:'بدأت هذه المحادثة في متصفح آخر.',
- offline:'تعذر الوصول إلى TechScout.',failed:'حدث خطأ ما.',changed:'تغيرت هذه المحادثة في نافذة أخرى.',message:'اكتب إلى Scout',show:'أرني الخيارات',replied:'أجاب Scout.',full:'Scout مشغول. حاول بعد قليل.',gone404:'لم تعد هذه المحادثة متاحة.',unverified:'ملاحظة من Scout، غير مؤكدة:'}};
+ offline:'تعذر الوصول إلى TechScout.',failed:'حدث خطأ ما.',changed:'تغيرت هذه المحادثة في نافذة أخرى.',message:'اكتب إلى Scout',show:'أرني الخيارات',replied:'أجاب Scout.',full:'Scout مشغول. حاول بعد قليل.',gone404:'لم تعد هذه المحادثة متاحة.',unverified:'ملاحظة من Scout، غير مؤكدة:',
+ excluded:'تم فحصها وليست خياراً:',why:{over_max:'فوق الحد الأقصى',different:'طراز مختلف',not_new:'ليس جديداً',unmet:'لا يلبي ما تحتاجه',out_of_stock:'غير متوفر',other:'لم يجتز فحوصات TechScout'},
+ slow:'يستغرق هذا وقتاً أطول من المعتاد. يمكنك الانتظار، أو الإيقاف والمحاولة مجدداً.'},
+// Lebanese Arabic in Latin letters (#665): the labels of a conversation Scout answers in Arabizi. Left to right.
+arabizi:{you:'Enta: ',undo:'Rajje3',open:'Efta7 3and ',rejected:'Mesh hayda',
+ best:'A7san el khiyarat',alternative:'Badayel 2aribe',notMatch:'Checked, bas mesh matching',buyer_listing:'El link taba3ak: baye3 ma raja3o TechScout',rejected_link:'El link taba3ak: nfa7as w nshel',chosen:'Ekhtiyarak',
+ basis:'el se3er el ma3roud, bala ma net2akkad men el TVA wel delivery',noPrice:'Ma fi se3er',noPriceBasis:'el mahal ma 3am ye3rod se3er',inStock:'Mawjoud',out:'Mesh mawjoud',noStock:'El stock mesh mazkour',
+ cond:{new:'Jdid',unknown:'El 7ale mesh m2akkade',not_stated:'El 7ale mesh mazkoura',used:'Mosta3mal',refurbished:'Mjadded',open_box:'3elbe maftou7a'},exact:'Nafs el model',near:'Model 2arib',different:'Product ghayr',
+ unreviewed:'Baye3 ma raja3o TechScout',note:'Mla7aza men Scout, mesh m2akkade: ',
+ listing:'Mesh tawsiye. Hal baye3 barrat list el mahallet: ma t2akkadna men el tejer, el makan aw el stock. El se3er wel stock metel ma n2aro men el page b hal ba7s.',
+ asOf:'Metel ma n2ara 3al ',unconfirmed:'mesh m2akkad: ',checks:'El fu7usat: ',gaps:{'new condition is not stated by the shop':'ma t2akkadna men safhet el mahal enno jdid','no current price published':'ma fi se3er ma3roud','currency is not published':'el 3emle mesh mazkoura','stock is not published':'el stock mesh mazkour','seller location not established':'makan el baye3 mesh m2akkad'},unchecked:'Ma 2derna nerja3 nefa7so halla2',gone:'Ma 3ad mawjoud',recheck:{failed:'Ma 2derna nerja3 nefa7so halla2',unmatched:'El listing tghayyar',out_of_stock:'Khalas men el mahal halla2',over_max:'Sar fo2 el max taba3ak',not_suitable:'Ma 3ad byenseb el list taba3ak'},
+ reading:'3am be2ra risaltak...',rechecking:'3am erja3 efa7es el as3ar...',searching:'3am dawwer bel mahallet...',writing:'3am ektob el jaweb...',
+ wait1:'Natir ba7s tene ta yekhlas...',waitA:'Natir. Ra2mak ',waitB:' bel dor...',
+ stop:'Stop',send:'Send',again:'Jarreb kamen marra',fresh:'Ba7s jdid',cut:'Scout t2ata3 abel ma yekhlas.',stopped:'Wa2af.',limit:'Hal conversation woslet lal 7ad taba3a.',
+ daily:'Scout wosel lal 7ad taba3 el yom. Rja3 bukra iza betrid.',readonly:'Hal conversation ballashet b browser tene.',
+ offline:'Ma 2derna nousal la TechScout.',failed:'Sar fi ghalat.',changed:'Hal conversation tghayyaret b tab tene.',message:'Ktob la Scout',show:'Warjine el options',replied:'Scout jeweb.',full:'Scout mashghoul. Jarreb ba3d shway.',gone404:'Hal conversation ma 3adet mawjoude.',unverified:'Mla7aza men Scout, mesh m2akkade:',
+ excluded:'Nfa7aso, bas mesh options:',why:{over_max:'fo2 el max taba3ak',different:'model ghayr',not_new:'mesh jdid',unmet:'ma byilabbi li baddak yeh',out_of_stock:'mesh mawjoud',other:'ma mere2 b fu7usat TechScout'},
+ slow:'3am tekhod wa2t aktar men el 3ade. Fik tentor, aw twa22ef w tjarreb kamen marra.'}};
 // chat: the conversation on screen, as the server sent it. waiting: the message being sent. problem: what went wrong.
 let chat=null,waiting=null,problem=null,drawn=new Map(),scrolledTo=null,wasOn=false,stopped='';
 function working(){return !!waiting&&!waiting.failed||!!chat&&(chat.status==='queued'||chat.status==='running')}
@@ -464,7 +484,11 @@ function running(){return !!chat&&(chat.status==='queued'||chat.status==='runnin
 function writable(){return !chat||chat.can_write!==false&&!chat.error&&(running()||chat.status!=='limit'&&!(chat.limits||{}).reached)}
 // Arabic letters select Arabic, clear Latin words switch back, a short reply keeps what was there (design section 5).
 function language(text,before){if(/[؀-ۿ]/.test(text))return 'ar';return (text.match(/[A-Za-z]{2,}/g)||[]).length>2?'en':before}
-function talkLanguage(){let l='en';for(const m of ((chat&&chat.messages)||[]).concat(waiting&&waiting.text?[{role:'buyer',text:waiting.text}]:[]))if(m.role==='buyer')l=language(m.text||'',l);return l}
+// The server names the conversation's language (Arabizi cannot be told from English here); a message being sent in
+// Arabic letters switches at once.
+function talkLanguage(){let l='en';for(const m of (chat&&chat.messages)||[])if(m.role==='buyer')l=language(m.text||'',l);
+ if(chat&&WORDS[chat.language])l=chat.language;
+ if(waiting&&waiting.text)l=WORDS[chat&&chat.language]?(/[\u0600-\u06ff]/.test(waiting.text)?'ar':l):language(waiting.text,l);return l}
 function clock(iso){const d=new Date(iso);if(!iso||isNaN(d))return '';const t=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
  return d.toDateString()===new Date().toDateString()?t:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+t}
 function button(cls,text,run,key){const b=el('button',cls,text);b.type='button';if(key)b.dataset.k=key;b.addEventListener('click',run);return b}
@@ -472,40 +496,70 @@ function stamp(m){return m.read_at||m.at}
 function older(rec,m){const a=Date.parse(rec.read_at),b=Date.parse(stamp(m));return !(b-a<120000)}
 // The final card of a confirmed choice holds only what was read in that turn, so it wins over the stored offer.
 function picked(id,m){const c=m.card;if(!c||c.offer!==id)return null;const x={};for(const k of ['title','shop','price','currency','condition','url','in_stock'])if(k in c)x[k]=c[k];return x}
+// The checker writes its notes in English: the ones buyers see most are shown in the conversation's language (#665).
+// Which group a card is in already says that it is another option.
+const INNER=['not among the three picks for your needs: listed as another option','no reason tied to your stated use: listed as another option'];
+function gapText(g,w){const p='not confirmed: ';return g.startsWith(p)?w.unconfirmed+g.slice(p.length):(w.gaps||{})[g]||g}
 function offerCard(id,rec,m,w,newest){const pick=picked(id,m),current=newest&&(rec.state==='current'||rec.state==='buyer_link'),o=pick?{...rec.offer,...pick}:(m.cards||{})[id]||rec.offer||{},n=rec.number,name=(o.shop||'')+', '+(o.title||'');
  const slim=text=>{const c=el('article','card slim'),i=el('div','info');if(n)i.appendChild(el('span','num',n));i.appendChild(el('bdi','',name));i.appendChild(document.createTextNode(' · '));i.appendChild(text);c.appendChild(i);return c};
  if(rec.state==='rejected'){const c=slim(el('span','',w.rejected));if(newest&&writable()){const b=button('textbtn',w.undo,()=>act({type:'undo_reject',offer:id}),'back-'+id);b.setAttribute('aria-label',w.undo+': '+name);b.disabled=working();c.appendChild(b)}return c}
- if(!pick&&(rec.state==='unchecked'||rec.state==='unavailable')){const why=(rec.recheck||{}).outcome;return slim(el('span','caution',w.recheck[why]||(rec.state==='unchecked'?w.unchecked:w.gone)))}
+ // A card a later search read again and excluded (its tier is now 'rejected') no longer fits the list; it was checked.
+ if(!pick&&(rec.state==='unchecked'||rec.state==='unavailable')){const why=(rec.recheck||{}).outcome;return slim(el('span','caution',w.recheck[why]||(rec.state==='unchecked'?((rec.offer||{}).tier==='rejected'?w.recheck.not_suitable:w.unchecked):w.gone)))}
  const c=el('article',current?'card':'card old'),info=el('div','info'),buy=el('div','buy');c.setAttribute('aria-label',(n?n+', ':'')+name);c.appendChild(info);c.appendChild(buy);
  const s=el('div','shop');if(n)s.appendChild(el('span','num',n));s.appendChild(el('bdi','',o.shop));info.appendChild(s);
  const t=el('div','title');t.appendChild(el('bdi','',(o.title||'')+(showVariant(o)?' - '+o.variant:'')));info.appendChild(t);
- const p=el('div','price');p.appendChild(el('bdi','',o.price?(o.currency||'')+' '+o.price:w.noPrice));buy.appendChild(p);buy.appendChild(el('div','basis',o.price?w.basis:w.noPriceBasis));
+ const p=el('div','price');p.appendChild(el('bdi','',o.price?(o.currency||'')+' '+o.price:w.noPrice));buy.appendChild(p);buy.appendChild(el('div','basis',o.price?(o.engine==='agentic'&&o.price_note||w.basis):w.noPriceBasis));
  const f=el('div','facts');f.appendChild(o.in_stock===true?fact(w.inStock):o.in_stock===false?fact(w.out,'stop'):fact(w.noStock,'caution'));
  f.appendChild(fact(w.cond[o.condition]||o.condition,o.condition==='new'?'':'caution'));
- if(!(o.tier==='alternative'&&o.identity==='near'))f.appendChild(o.identity==='exact'?fact(w.exact):o.identity==='near'?fact(w.near):fact(w.different,'caution'));info.appendChild(f);
+ // "Exact match" says the listing is the model the buyer named; with no model named it says nothing (#665).
+ if(o.engine!=='agentic'&&!(o.tier==='alternative'&&o.identity==='near')&&!(o.identity==='exact'&&chat&&chat.named_model===false))f.appendChild(o.identity==='exact'?fact(w.exact):o.identity==='near'?fact(w.near):fact(w.different,'caution'));info.appendChild(f);
  if(!current||older(rec,m)||pick)info.appendChild(el('div','meta',w.asOf+clock(pick?m.card.read_at||stamp(m):(m.cards||{})[id]?stamp(m):rec.read_at||stamp(m))));
  if(o.outside_directory){const x=el('div','seller-note caution');x.appendChild($('warn-icon').content.cloneNode(true));x.appendChild(el('span','',w.unreviewed));info.appendChild(x)}
  if(o.identity_reason&&o.identity!=='exact'){const r=el('div','title',w.note+o.identity_reason);r.dir='auto';info.appendChild(r)}
  const gaps=(o.gaps||[]).filter(g=>!(o.condition==='unknown'&&g==='new condition is not stated by the shop'));
- if(gaps.length){const ul=el('ul','gaps');for(const g of gaps)ul.appendChild(el('li','',g));info.appendChild(ul)}
- if((o.downgrades||[]).length)info.appendChild(el('div','meta','Checks: '+o.downgrades.join('; ')));
+ if(gaps.length){const ul=el('ul','gaps');for(const g of gaps){const li=el('li','',gapText(g,w));li.dir='auto';ul.appendChild(li)}info.appendChild(ul)}
+ const downs=(o.downgrades||[]).filter(x=>!INNER.includes(x));if(downs.length){const d=el('div','meta',w.checks+downs.join('; '));d.dir='auto';info.appendChild(d)}
  const go=link(o.url,w.open+o.shop);go.classList.add('view');buy.appendChild(go);return c}
 function cardGroups(ids,m,w,current){const box=el('div'),rows=ids.map(id=>[id,((chat&&chat.offers)||{})[id]]).filter(x=>x[1]&&(x[1].offer||(m.cards||{})[x[0]]));
- const tier=([id,r])=>picked(id,m)?'chosen':((m.cards||{})[id]||r.offer).tier;
+ // Only the buyer's own link belongs under "Your link: checked and excluded": an option of an earlier turn that a later
+ // search excluded stays in its place, as a card that no longer fits (#665).
+ const tier=([id,r])=>{const t=picked(id,m)?'chosen':((m.cards||{})[id]||{}).tier||(m.tiers||{})[id]||(r.offer||{}).tier;return t==='rejected'&&r.state!=='buyer_link'?'best':t};
  for(const t of ['chosen','best','alternative','buyer_listing','rejected']){const list=rows.filter(r=>tier(r)===t);if(!list.length)continue;
-  box.appendChild(el('h2','',t==='rejected'?w.rejected_link:w[t]));if(t==='buyer_listing')box.appendChild(el('p','ev',w.listing));
+  const agentic=list.every(([,r])=>(r.offer||{}).engine==='agentic');
+  if(!(agentic&&t==='best'))box.appendChild(el('h2','',t==='rejected'?w.rejected_link:agentic&&t==='alternative'?w.notMatch:w[t]));if(t==='buyer_listing')box.appendChild(el('p','ev',w.listing));
   const g=el('div','cards');for(const [id,rec] of list)g.appendChild(offerCard(id,rec,m,w,current));box.appendChild(g)}
  return box}
+// Offers the search read and the checker excluded, under an answer that shows no option (#665): what it is, why it
+// is not an option, and its page. Never one the buyer rejected.
+function excludedBox(list,w){const box=el('div'),g=el('div','cards');
+ for(const x of list){const rec=((chat&&chat.offers)||{})[x&&x.offer];if(!rec||!rec.offer||rec.state==='rejected')continue;
+  const o=rec.offer,c=el('article','card slim'),i=el('div','info');if(rec.number)i.appendChild(el('span','num',rec.number));
+  i.appendChild(el('bdi','',(o.shop||'')+', '+(o.title||'')));i.appendChild(document.createTextNode(' · '+(o.price?(o.currency||'')+' '+o.price+' · ':'')));
+  i.appendChild(el('span','caution',w.why[x.why]||w.why.other));i.appendChild(document.createTextNode(' · '));i.appendChild(link(o.url,w.open+o.shop));c.appendChild(i);g.appendChild(c)}
+ if(g.childElementCount){box.appendChild(el('h2','',w.excluded));box.appendChild(g)}return box}
 function head(){const h=el('div','answer-head'),l=el('span','logo');l.appendChild($('logo-icon').content.cloneNode(true));h.appendChild(l);h.appendChild(el('strong','','Scout'));return h}
 function lineBox(text,bad,action,key){const d=el('div',bad?'line bad':'line'),s=el('span','',text);s.dir='auto';d.appendChild(s);if(action)d.appendChild(button('act',action[0],action[1],key||'line'));return d}
 function progressText(w){const p=(chat&&chat.progress)||{};if(chat&&(p.queue>0||chat.status==='queued'))return p.queue>1?w.waitA+p.queue+w.waitB:w.wait1;return w[p.kind]||w.reading}
 // What the turn has done so far: plain lines, then the cards that code has already checked. A dropped card goes away.
+// Since when the newest turn has been waiting: the server's time of the buyer's message when this page's clock agrees
+// with it (a reload in the middle of a search), else when this page first saw the turn working.
+let began=0,beganFor='',waitNode=null,slowNode=null,slowText='';
+// Each turn has its own start: the conversation on screen and how many buyer inputs it has, the one being sent included.
+function since(){const said=((chat&&chat.messages)||[]).filter(x=>x.role==='buyer'),m=said[said.length-1],t=Date.parse(m&&m.at||''),key=opened+'/'+(said.length+(waiting?1:0));
+ if(!began||beganFor!==key){began=Date.now();beganFor=key}
+ return !waiting&&!isNaN(t)&&began-t>=0&&began-t<600000?t:began}
+function waitedText(){const s=Math.max(0,Math.floor((Date.now()-since())/1000));return ' '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function updateWait(){if(!working()){began=0;waitNode=slowNode=null;return}if(waitNode)waitNode.textContent=waitedText();
+ if(slowNode&&!slowNode.textContent&&Date.now()-since()>=75000)slowNode.textContent=slowText}
 function progressBox(w){const box=el('div'),events=(((chat&&chat.progress)||{}).events||[]).filter(e=>!e.turn||e.turn===lastTurn()),found=new Map();
- box.appendChild(el('div','working running',progressText(w)));
+ const line=el('div','working running',progressText(w));waitNode=el('span','waited',waitedText());line.appendChild(waitNode);box.appendChild(line);
+ slowText=w.slow;slowNode=el('div','meta','');box.appendChild(slowNode);updateWait();
  const ul=el('ul','steps');for(const x of events){const n=x.entry||{},e={kind:x.type||x.kind,offer:x.id||x.offer,card:x.card||n.offer,read_at:x.read_at||n.read_at,number:x.number||n.number,text:x.text};if(e.kind==='offer'||e.kind==='card')found.set(e.offer,e);if(e.kind==='drop')found.delete(e.offer);if(e.text){const li=el('li','',e.text);li.dir='auto';ul.appendChild(li)}}
  if(ul.childElementCount)box.appendChild(ul);
  if(found.size){const g=el('div','cards');for(const e of found.values()){const r=((chat&&chat.offers)||{})[e.offer]||{},o=e.card||r.offer,at=e.read_at||r.read_at;if(o)g.appendChild(offerCard(e.offer,{number:e.number||r.number,state:'current',offer:o,read_at:at},{read_at:at},w,true))}if(g.childElementCount)box.appendChild(g)}
  return box}
+// Scout's reply is plain text: the marks of a bold phrase (**like this**) are not drawn, the words stay (#665).
+function plainText(t){return typeof t==='string'?t.replace(/\*\*([^\s*](?:[^*\n]*[^\s*])?)\*\*/g,'$1'):t}
 function messageLines(m,w){if(Array.isArray(m.lines))return m.lines;const cards=(m.offers||[]).length;
  let t=(m.text||'').split('\n');
  // A refine lists the cards again as numbered lines: the ones with a card below go; answers and gone offers stay.
@@ -522,7 +576,7 @@ function buyerText(m,w){const a=m.action;if(m.text||!a)return m.text||'';if(a.ty
  return a.value||''}
 // Only the newest change of each thing can be undone; the server refuses the older ones.
 function undoable(){const last=new Map();for(const m of (chat&&chat.messages)||[])for(const x of m.changes||[])last.set(x.field+'/'+JSON.stringify(x.item===undefined?null:x.item&&x.item.offer||x.item),x.id);return new Set(last.values())}
-function turnBox(list,w,lang,last,latest){const t=el('section','turn');t.dir=lang==='ar'?'rtl':'ltr';t.lang=lang;
+function turnBox(list,w,lang,last,latest){const t=el('section','turn');t.dir=lang==='ar'?'rtl':'ltr';t.lang=lang==='arabizi'?'ar-Latn':lang;
  for(const m of list.filter(x=>x.role==='buyer')){const text=buyerText(m,w);if(!text)continue;const b=el('div','bubble');b.dir='auto';b.appendChild(el('span','sr-only',w.you));b.appendChild(document.createTextNode(text));t.appendChild(b)}
  const did=list.flatMap(m=>m.changes||[]).filter(x=>x.text);
  if(did.length&&list[0].turn!==1){const c=el('div','changes');for(const x of did){const s=el('span');s.appendChild(el('bdi','',x.text));
@@ -531,17 +585,23 @@ function turnBox(list,w,lang,last,latest){const t=el('section','turn');t.dir=lan
  const said=list.filter(x=>x.role==='scout'),busyHere=last&&working(),cut=last&&chat&&chat.status==='interrupted';
  if(!said.length&&!busyHere&&!cut&&!(last&&problem))return t;
  const r=el('article','reply');r.setAttribute('aria-label','Scout');r.appendChild(head());t.appendChild(r);
- for(const m of said){for(const x of messageLines(m,w)){const p=el('div','msg',x);p.dir='auto';r.appendChild(p)}
+ for(const m of said){for(const x of messageLines(m,w)){const p=el('div','msg',plainText(x));p.dir='auto';r.appendChild(p)}
   if((m.offers||[]).length)r.appendChild(cardGroups(m.offers,m,w,m===latest));
+  if((m.excluded||[]).length)r.appendChild(excludedBox(m.excluded,w));
   if(last&&!working()&&writable()&&m.kind==='question'&&answers(m,w).length){const q=el('div','quick');
    answers(m,w).forEach((x,i)=>{const b=button('chip',x.text,()=>act(x.action,x.text),'quick-'+i);q.appendChild(b)});r.appendChild(q)}}
  if(busyHere)r.appendChild(progressBox(w));
+ // A turn that failed or ran out of time (the server marks its message) can be sent again: the same words; after a
+ // click, the same click when the turn changed nothing, else a search with the list as it stands (retry 'list').
+ const mark=said.length&&said[said.length-1].retry,input=mark&&retryInput(mark,said.some(x=>(x.changes||[]).length));
+ if(last&&!busyHere&&!cut&&!problem&&writable()&&input)r.appendChild(lineBox('',false,[w.again,()=>{if(!working())send({...input,client_id:clientId(),expects:chat.version})}],'again'));
  if(cut)r.appendChild(lineBox(stopped===chat.id+'/'+lastTurn()?w.stopped:w.cut,false,writable()&&lastText()?[w.again,tryAgain]:null));
  if(last&&problem)r.appendChild(lineBox(problem.text,true,problem.again?[problem.label||w.again,problem.again]:null));
  return t}
 function drawChat(){const box=$('conv'),turns=new Map(),langs=new Map();let lang='en';
  const all=((chat&&chat.messages)||[]).concat(waiting?[{turn:'new',role:'buyer',text:waiting.text||'',action:waiting.action}]:[]);
  for(const m of all){if(!m||!['buyer','scout'].includes(m.role))continue;if(!turns.has(m.turn))turns.set(m.turn,[]);turns.get(m.turn).push(m);if(m.role==='buyer')lang=language(m.text||'',lang);langs.set(m.turn,lang)}
+ for(const [k,list] of turns){const s=list.find(x=>x.role==='scout'&&WORDS[x.lang]);if(s)langs.set(k,s.lang)}
  const ids=[...turns.keys()],shownOffers=all.filter(m=>m.role==='scout'&&(m.offers||[]).length),latest=shownOffers[shownOffers.length-1];
  for(const k of [...drawn.keys()])if(!turns.has(k)){drawn.get(k).node.remove();drawn.delete(k)}
  const c=$('content'),still=scrolledTo!==null&&Math.abs(c.scrollTop-scrolledTo)<4,f=document.activeElement,key=f&&f.dataset?f.dataset.k:null;let added=false;
@@ -569,19 +629,26 @@ async function ask(path,id,body){const o={headers:headers(id)};if(body){o.method
 function path(id){return '/api/conversations/'+encodeURIComponent(id)}
 function lastTurn(){return ((chat&&chat.messages)||[]).reduce((a,m)=>Math.max(a,m.turn||0),chat&&chat.turn||0)}
 function lastText(){const m=((chat&&chat.messages)||[]).filter(x=>x.role==='buyer').pop();return m&&m.text||''}
+// What Try again sends. The turn changed nothing (retry true): the same words or the same click. The list was saved
+// before the search failed (retry 'list'): the same words when they changed nothing in the list (a question), else a
+// search with the list as it stands, so a change ("$30 cheaper", a tapped Yes) is never applied twice.
+function retryInput(mark,changed){const b=((chat&&chat.messages)||[]).filter(x=>x.role==='buyer').pop();if(!b)return null;
+ if(mark==='list'&&(changed||!b.text))return {action:{type:'show_options'}};
+ return b.text?{text:b.text}:b.action?{action:b.action}:{action:{type:'show_options'}}}
 function clientId(){const c=globalThis.crypto;return c&&c.randomUUID?c.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
 function talkView(){$('view-chat').classList.add('talk');$('which').hidden=true;$('progress-box').hidden=true;clearAnswer();if($('view-chat').hidden)show('chat',false)}
 function wipe(){chat=waiting=problem=null;drawn=new Map();scrolledTo=null;$('conv').textContent='';$('talk-note').textContent='';$('f2').hidden=false}
 // The newest state wins: an answer that was on its way while a newer one arrived is dropped.
+function remember(id){try{history.replaceState(null,'',location.pathname+(id?'#c='+encodeURIComponent(id):''))}catch(e){}}
 function take(j,at){if(at!==opened||!j||!j.id)return;if(chat&&chat.id===j.id&&(chat.version||0)>(j.version||0))return;
- chat=j;openRun=j.id;mark(j);drawChat()}
+ chat=j;openRun=j.id;remember(j.id);mark(j);drawChat()}
 function mark(j){const on=j.status==='queued'||j.status==='running';
  if(on)live={id:j.id,text:((j.messages||[]).find(m=>m.role==='buyer')||{}).text||'',status:j.status};
  else if(live&&live.id===j.id){live=null;loadSaved();return}
  renderRecent();if(on)tick()}
 async function refresh(id,at){try{const r=await ask(path(id),id);if(r.ok)take(r.j,at);else if(r.status===404&&at===opened){if(live&&live.id===id)live=null;chat.status='idle';chat.can_write=false;problem={text:words().gone404,again:fresh,label:words().fresh};drawChat();renderRecent()}return r.ok}catch(e){return false}}
 function words(){return WORDS[talkLanguage()]}
-function tick(){if(ticking)return;ticking=true;setTimeout(async()=>{ticking=false;const on=chat&&(chat.status==='queued'||chat.status==='running')?chat.id:null;
+function tick(){if(ticking)return;ticking=true;setTimeout(async()=>{ticking=false;updateWait();const on=chat&&(chat.status==='queued'||chat.status==='running')?chat.id:null;
  if(on)await refresh(on,opened);
  if(live&&live.id!==on){const id=live.id;try{const r=await ask(path(id),id);if(r.ok)mark(r.j);else if(r.status===404){live=null;renderRecent()}}catch(e){}}
  if(live||chat&&(chat.status==='queued'||chat.status==='running'))tick()},1000)}
@@ -593,7 +660,7 @@ async function send(w){const at=opened,id=chat&&chat.id,first=!id;problem=null;w
  if(!r||r.status>=500){w.failed=true;problem={text:r?detail(r.j)||words().failed:words().offline,again:()=>send(w)};drawChat();if(r&&chat)await refresh(chat.id,at);return}
  waiting=null;
  if(r.ok){const turn=r.j.turn||lastTurn()+1;
-  if(first)chat={id:r.j.conversation,version:0,status:'queued',can_write:true,messages:[],offers:{}};
+  if(first){chat={id:r.j.conversation,version:0,status:'queued',can_write:true,messages:[],offers:{}};remember(chat.id)}
   else chat={...chat,status:'queued',progress:null};
   chat.turn=turn;chat.messages=chat.messages.concat([{turn,role:'buyer',text:w.text||'',action:w.action}]);openRun=chat.id;mark(chat);drawChat();await refresh(chat.id,at);return}
  const said=detail(r.j)||(r.status===429?words().full:words().failed);
@@ -614,16 +681,20 @@ async function stop(){if(!chat||waiting)return;const id=chat.id,at=opened,turn=l
 function fresh(){$('top-new').click()}
 function replyMode(){follows=null}
 $('go2').addEventListener('click',ev=>{if(chat&&(chat.status==='queued'||chat.status==='running')){ev.preventDefault();stop()}});
-document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b&&b.hasAttribute('data-new')){opened++;wipe();$('reply').value='';drawBottom()}});
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b&&b.hasAttribute('data-new')){opened++;wipe();remember(null);$('reply').value='';drawBottom()}});
 // Recent: conversations first, then the searches saved before there were conversations.
-function rows(){const list=conversations.map(c=>({index:'talk-'+c.id,run_id:c.id,text:c.first||'',talk:c.id}));
+function rows(){const list=conversations.map(c=>({index:'talk-'+c.id,run_id:c.id,text:c.first||'',talk:c.id,running:c.status==='queued'||c.status==='running'}));
  return (live&&!list.some(x=>x.talk===live.id)?[{index:'talk-'+live.id,run_id:live.id,text:live.text,talk:live.id}]:[]).concat(list,saved)}
 async function loadSaved(){let a=[],b=[];try{const r=await ask('/api/conversations');if(r.ok)a=Array.isArray(r.j)?r.j:r.j.conversations||[]}catch(e){}
- try{const r=await ask('/api/saved');if(r.ok&&Array.isArray(r.j))b=r.j}catch(e){}conversations=a;saved=b;renderRecent()}
-async function openTalk(id){const at=++opened;let r;try{r=await ask(path(id),id)}catch(e){return}if(!r.ok||at!==opened)return;
+ try{const r=await ask('/api/saved');if(r.ok&&Array.isArray(r.j))b=r.j}catch(e){}conversations=a;saved=b;renderRecent();
+ if(!reloading&&a.some(c=>(c.status==='queued'||c.status==='running')&&!(live&&live.id===c.id))){reloading=true;setTimeout(()=>{reloading=false;loadSaved()},5000)}}
+let reloading=false;
+async function openTalk(id){const at=++opened;let r;try{r=await ask(path(id),id)}catch(e){return}if(!r.ok&&at===opened&&r.status===404)remember(null);if(!r.ok||at!==opened)return;
  wipe();$('reply').value='';openRun=id;show('chat');talkView();grow($('reply'));take(r.j,at)}
-function openRow(x){if(x.talk)return openTalk(x.talk);opened++;wipe();drawBottom();$('view-chat').classList.toggle('talk',false);return replay(x.index)}
+function openRow(x){if(x.talk)return openTalk(x.talk);opened++;wipe();remember(null);drawBottom();$('view-chat').classList.toggle('talk',false);return replay(x.index)}
 drawBottom();loadSaved();
+// A reload in the middle of a conversation comes back to it (#665): its id is kept in the address.
+try{const c=new URLSearchParams(location.hash.slice(1)).get('c');if(c&&/^[A-Za-z0-9_-]{1,64}$/.test(c))openTalk(c)}catch(e){}
 """
 
 STOP_ICON = ('<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" '

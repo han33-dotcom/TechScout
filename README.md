@@ -1,45 +1,84 @@
-**Graders: start here → [GRADING.md](GRADING.md)** (EECE 503P, Application path) · [Course report](docs/report.md)
+**Graders: start here → [GRADING.md](GRADING.md)** (EECE 503P, Application path) · [Course report](docs/report.md) · [Glossary](docs/glossary.md)
 
 # TechScout
 
-TechScout helps buyers in Lebanon compare phones, laptops, tablets, monitors and audio products from Lebanese sellers. A buyer can name a model, paste a listing or describe what they need. TechScout answers with the matching offers, their current listed prices (before VAT and delivery) and links to the exact listings. The buyer completes the purchase on the retailer's site.
+TechScout helps buyers in Lebanon find the phone, laptop, tablet, monitor or pair of headphones they want at the
+lowest listed price from a Lebanese seller. A buyer names a model, pastes a listing or describes what they need, in
+English, Arabic or Arabizi. TechScout answers with the matching offers, each shop's listed price and a link to the exact
+listing. The buyer buys on the shop's own site; TechScout does not check VAT or delivery and never handles payment.
 
-The implementation is the **scout agent** (`app/scout`). An LLM plans the search, reads the buyer's words and judges which listings match. Code reads each shop's own published data, checks every claim and handles the money. [Scout agent design](docs/scout-agent.md) · [Buyer product contract](docs/buyer-product-contract.md) · [Project board](https://github.com/users/han33-dotcom/projects/3)
+**How it works.** A model plans the search, reads the buyer's words and judges which listings match. Code reads each
+shop's own published data, checks every price, stock, condition and identity claim against a page read in the same
+turn, and handles the money as exact decimals. *The model proposes; code decides what is true.*
+[Scout design](docs/scout-agent.md) · [Architecture](docs/architecture.md) · [Buyer product contract](docs/buyer-product-contract.md)
 
-**Current status.** The hosted scout page is the product buyers and graders use (team decision, 1 Dec 2026); the scout also runs from its CLI. The buyer API and run worker belong to the retired flow and are not extended. Two flows are kept, both on Sol 6.2 at medium effort: the tool loop (design A, `app/scout/agent.py`) and the team (design C, `app/scout/pipeline.py` with an LLM orchestrator). The code-orchestrated pipeline (design B) was dropped after the [#272 evaluation](https://github.com/han33-dotcom/TechScout/issues/272); the fixes it found are tracked on the board.
+## Try it
 
-**Earlier implementations** are retired. They are kept only as baselines for comparison and inspection:
-- [`baseline/pre-scout`](https://github.com/han33-dotcom/TechScout/tree/baseline/pre-scout): main before the cleanup, including the deterministic control flow, the single shopping agent and their evaluations.
-- [`archive/test/two-agent`](https://github.com/han33-dotcom/TechScout/tree/archive/test/two-agent): the two-agent experiment.
-- `archive/<branch>`: every other unmerged branch.
+- **The TechScout page (hosted):** `https://18-199-4-148.sslip.io`. It asks for a passcode, which is given with the
+  course submission, not in this repository. Each conversation and day has a spend cap ([hosted demo](docs/hosted-demo.md)).
+- **Locally:** `python -m app.scout.server` serves the same page at http://127.0.0.1:8010. It needs model and ledger
+  settings (see [Run the scout](#run-the-scout)).
+- **Without any keys:** the offline test suite, the trace viewer and the result tables all run from committed files
+  ([what runs offline](GRADING.md#what-runs-offline-and-what-needs-credentials)).
+
+**Which engine answers on the page.** Since 5 Dec 2026 the page's conversations are answered by the **Agentic engine**
+([`experiments/agentic`](experiments/agentic/README.md)): the model runs the whole turn and code checks what it writes.
+The evaluated system is **Scout** ([`app/scout`](app/scout/)): its last evaluated version is `437c4ba`, and `main` adds the fixes made after the sealed comparison's grades ([#689](https://github.com/han33-dotcom/TechScout/pull/689)), checked on development requests only. One setting, `TECHSCOUT_ENGINE`,
+switches between them ([decision](docs/decisions.md), [hosted demo](docs/hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
+Scout's results below were measured on Scout; the Agentic engine's on the Agentic engine (last row).
+
+## What we found
+
+All numbers below come from committed files; the [evidence index](acceptance/scout/README.md) lists every evaluation
+and its status.
+
+| Result | What it shows |
+| --- | --- |
+| **Holdout evaluation** ([#289](https://github.com/han33-dotcom/TechScout/issues/289)), 20 fresh requests, graded blind | Scout Loop 17 PASS of 20, Scout Orchestrator 15. The best of five baselines got 3 (One Souq search 3 of 20, One Souq Ask AI 3 of 18); ChatGPT search 2, Claude web search 2, Rules only 0. Scout Loop against One Souq search: exact McNemar p = 0.0005, paired difference +0.70 (95% interval +0.45 to +0.90) ([tables](acceptance/scout/eval-289/grades/tables.md#holdout-20-fresh-the-headline), [paired test](acceptance/scout/eval-289/threshold-381-384/results.md)) |
+| **Pass bar fixed in advance** ([#381](https://github.com/han33-dotcom/TechScout/issues/381)) | **Not met.** Rule T1 allowed no misleading answer; Scout Loop gave one (H03, an unsupported "Windows 11 Pro" claim) and Scout Orchestrator two. Both met the PASS-rate rules T2 and T3 ([verdict](docs/grading/acceptance-threshold.md#part-2-applied-to-holdout-20-after-308)) |
+| **Live check** ([#384](https://github.com/han33-dotcom/TechScout/issues/384)) | 39 sampled offers re-opened about 24 hours later: 38 matched the answer (97%, interval 87-100%); the one error was USD 0.01 ([results](acceptance/scout/eval-289/live-check/results.md)) |
+| **Sealed comparison** ([#610](https://github.com/han33-dotcom/TechScout/issues/610)), Scout against ChatGPT (strongest), Claude (strongest) and Same model alone | **No paired test supports "better than" in either direction**, so "Scout adds value beyond its model" is not supported. Scout made the most wrong claims on single requests (6 of 18). This result led to the Agentic engine ([results](acceptance/scout/comparison-610/grades/README.md)) |
+| **Agentic engine evaluation** ([#614](https://github.com/han33-dotcom/TechScout/issues/614), stage 2), 30 new sealed requests, six arms, graded blind | Safe answers (PASS or PARTIAL): Agentic engine 28 of 30 (79-98%); GPT-6.2 Sol in Codex at high effort 20, GPT-6.1 Terra 17, GPT-6 Luna 17, Claude Fable 5.2 9, LebTech Volt 5. **Better than each of the five by the test fixed before the run**; the closest is GPT-6.2 Sol (Holm p 0.02, difference +10% to +47%). "Safe" became the claim measure after stage 1's results, before any stage 2 request existed ([results](acceptance/scout/agentic-experiment/stage-2/RESULTS.md), [protocol](acceptance/scout/agentic-experiment/PROTOCOL.md)) |
+
+How the design got here, from a rules controller to the Agentic engine, and why each step was taken:
+[design history](docs/design-history.md).
 
 ## Run the scout
 
-The scout needs `OPENROUTER_API_KEY` in `.env`, `var/inference.json` (copy `config/inference.example.json`) and the shared ledger settings. See [OpenRouter](docs/openrouter.md) and the [shared ledger](docs/shared-accounting.md).
+Use Python 3.11 (the CI version). Live runs need `OPENROUTER_API_KEY` in `.env`, `var/inference.json` (copy
+`config/inference.example.json`) and the shared ledger settings ([OpenRouter](docs/openrouter.md),
+[shared ledger](docs/shared-accounting.md)).
 
 ```sh
+python -m pip install -r requirements.txt
 python -m app.scout "How much is a new Samsung Galaxy A56 5G with 256 GB?"
-python -m app.scout.server                     # local demo page at http://127.0.0.1:8010
+python -m app.scout.server                     # the TechScout page at http://127.0.0.1:8010
 python eval/run_scout.py acceptance/scout/requests/development.json --out var/scout-eval/dev
 ```
 
-Offline tests use synthetic shops and a scripted model:
+The offline tests use synthetic shops and a scripted model, with no network and no keys (about 3,300 tests, about
+12 minutes):
 
 ```sh
 python -m unittest discover -s tests -v
 ```
 
-## Run the application stack
+## Where things are
 
-Docker Compose v2 starts Postgres, migrations, the API and the ingestion heartbeat. Copy `.env.example` to `.env` and set `POSTGRES_PASSWORD` first.
+| Folder | What it holds |
+| --- | --- |
+| [`app/scout/`](app/scout/) | Scout, the conversation layer, the TechScout page server, shop reads, the checker, the catalogue and shop directory |
+| [`experiments/agentic/`](experiments/agentic/README.md) | The Agentic engine |
+| [`acceptance/scout/`](acceptance/scout/README.md) | Every evaluation: requests, run records, grades and results, with an index |
+| [`eval/`](eval/README.md) | The scripts that run, grade and tabulate the evaluations |
+| [`tests/`](tests/) | The offline test suite |
+| [`docs/`](docs/README.md) | Design, grading evidence, operations and the [decision log](docs/decisions.md) |
+| `app/` (other modules), `migrations/`, `compose.yaml` | The retired buyer flow of the earlier designs. Kept, not extended or deployed ([local development](docs/local-development.md)) |
 
-```sh
-docker compose up --build --wait
-docker compose exec app python -m app.storage load-fixtures
-```
-
-Check [database health](http://127.0.0.1:8000/health). Buyers use the hosted scout page, which is the product. The buyer API has no search controller because it belongs to the retired flow. The React UI of the retired flow was removed on 1 Dec 2026 and is kept at the `archive/react-ui` tag. [Local development and recovery](docs/local-development.md)
+The retired designs themselves are kept at the [`baseline/pre-scout`](https://github.com/han33-dotcom/TechScout/tree/baseline/pre-scout)
+and [`archive/test/two-agent`](https://github.com/han33-dotcom/TechScout/tree/archive/test/two-agent) tags.
 
 ## Project guides
 
-[Documentation index](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Team workflow](docs/team-workflow.md) · [Agent rules](AGENTS.md)
+[Documentation index](docs/README.md) · [Glossary](docs/glossary.md) · [Contributing](CONTRIBUTING.md) ·
+[Team workflow](docs/team-workflow.md) · [Agent rules](AGENTS.md) · [Project board](https://github.com/users/han33-dotcom/projects/3)

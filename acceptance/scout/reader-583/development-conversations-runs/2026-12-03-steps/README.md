@@ -1,3 +1,5 @@
+> **Evidence index:** Development conversations on steps, live runs (#585) · status: **development** · [all evaluations](../../../README.md) · names: [glossary](../../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Development conversations on `steps`, live: 3 December 2026 (#585)
 
 The same six development conversations as the `table` runs of #650

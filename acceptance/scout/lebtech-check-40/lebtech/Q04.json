@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S04",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "What's the price of the LG UltraGear 27GP850-B monitor in Lebanon?",
+   "reply": "Nothing matches those words right now. You can browse the monitors page for options.\nBrowse all monitors\n→",
+   "links": [
+    "https://lebtechlb.com/monitors"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:02:26.354Z",
+   "replied_at": "2026-12-04T15:02:33.944Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nWhat's the price of the LG UltraGear 27GP850-B monitor in Lebanon?\nNothing matches those words right now. You can browse the monitors page for options.\nBrowse all monitors\n→\nMode\nGuide me\nMarket options\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/monitors",
+    "text": "Browse all monitors\n→"
+   }
+  ]
+ }
+}

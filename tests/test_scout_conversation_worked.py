@@ -292,7 +292,7 @@ class EnglishTests(WorkedCase):
         self.assertEqual((msg['card']['price'], msg['card']['shop']), ('950.00', 'Lap Store'))
         self.assertTrue(msg['card']['url'].startswith(url(4)))
         self.assertIn("Buy it on the shop's site", msg['text'])
-        self.assertIn('USD 950, before delivery and VAT', msg['text'])
+        self.assertIn('USD 950, as listed (VAT and delivery not checked)', msg['text'])
         self.assertEqual(self.searches, [])   # every scripted search ran
         self.assertEqual(chat.counters()['searches'], 5)
 
@@ -389,10 +389,11 @@ class ArabiziTests(WorkedCase):
         self.assertEqual((b['max_usd'], b['condition']), ('600', 'new_only'))
         self.assertEqual(current(s), [])
 
-        # 5. "eh 3ade iza mosta3mal": used items open only with a tap (revision row 13).
-        self.read(answer('need', [ch('condition', 'set', 'eh 3ade iza mosta3mal', value_text='used_ok')],
+        # 5. "yimken mosta3mal 3ade": a doubtful opt-in opens used items only with a tap (a plain one applies at once,
+        #    4 Dec 2026).
+        self.read(answer('need', [ch('condition', 'set', 'mosta3mal 3ade', value_text='used_ok')],
                          language='arabizi'))
-        s = chat.say('eh 3ade iza mosta3mal')
+        s = chat.say('yimken mosta3mal 3ade')
         q = last(s)
         self.assertEqual((q['kind'], q['text']), ('question', QUESTIONS['used']['arabizi']))
         self.assertEqual(chat.brief()['condition'], 'new_only')
@@ -412,9 +413,10 @@ class ArabiziTests(WorkedCase):
         self.assertEqual(chat.brief()['condition'], 'new_only')
         self.assertEqual(current(s), [])
 
-        # 7. "fiyyi etla3 la 690$": a raise is asked with one tap; Eh applies it; o2 stays out; Slim 13 not called new.
+        # 7. "fiyyi etla3 la 690$ iza lezem": a raise under a condition is asked with one tap; Eh applies it; o2 stays
+        #    out; Slim 13 not called new.
         self.read(answer('need', [ch('max_usd', 'set', 'etla3 la 690$', value_text='690')], language='arabizi'))
-        s = chat.say('fiyyi etla3 la 690$')
+        s = chat.say('fiyyi etla3 la 690$ iza lezem')
         q = last(s)
         self.assertEqual(q['text'], QUESTIONS['raise_max']['arabizi'].format(amount='690'))
         self.assertEqual(chat.brief()['max_usd'], '600')

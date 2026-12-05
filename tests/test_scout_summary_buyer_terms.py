@@ -146,7 +146,7 @@ class FallbackKeepsTheAnswerTests(unittest.TestCase):
         self.assertEqual([line.split(':')[0] for line in lines], ['- East Tech', '- North Mobile', '- South Phones'])
         self.assertIn('warranty 3 years (as listed)', lines[0])
         self.assertIn('warranty 1 year (as listed)', lines[1])
-        self.assertIn('warranty not stated on the listing', lines[2])
+        self.assertIn('warranty not confirmed on the listing', lines[2])
 
     def test_cheapest_first_for_an_exact_request(self):
         offers = [offer('best', 'North Mobile', 'Nova S5 256GB', '820.00'),

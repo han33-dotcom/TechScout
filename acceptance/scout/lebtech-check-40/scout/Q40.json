@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S40",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "badde sama3at lal shoghol, lal mokalamet, ykoun fiyon mic mni7, la7ad 120$ bi lebnen. shu bt2elle?",
+   "reply": "Hayda li bi2akkdo safa7at el mahallet.\nA2al se3er ma3roud ben a7san el khiyarat howwe USD 23.00, 3and Martix Stores.\nHayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.\nA7san el khiyarat\n(1) [**Logitech H390 USB Computer Headset With Digital Stereo Sound, 30mm Drivers, Noise-Canceling Rotating Microphone, Inline Volume & Mute Controls, Leatherette Cushions, Plug-And-Play USB Connection, PC/M**](https://martixstores.com/products/logitech-h390-usb-computer-headset-with-digital-stereo-sound-30mm-drivers-noise-canceling-rotating-microphone-inline-volume-mute-controls-leatherette-cushions-plug-and-play-usb-connection-pc-m): USD 23.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · Jdid · Efta7 3and Martix Stores\n(2) [**Logitech H390 USB Computer Headset With Digital Stereo Sound - Logitech H390 USB Computer Headset With Digital Stereo Sound, 30mm Drivers, Noise-Canceling Rotating Microphone**](https://technodel.net/product/logitech-h390-usb-computer-headset-with-digital-stereo-sound-30mm-drivers-noise-canceling-rotating-m): USD 23.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · Jdid · Efta7 3and Technodel\n(3) [**Logitech Zone 300 Wireless Bluetooth Headset | 981-001407 by Logitech - On Sale | Buy in Lebanon | Zaytoun Solutions**](https://www.zaytounsolutions.com/store/products/148bd299-aa19-46d8-9d31-39831190bd61): USD 99.57 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · Jdid · Efta7 3and Zaytoun Solutions\nBadayel 2aribe\n(4) [**Logitech Zone Wired Headset with Noise Canceling Mic | 981-000875**](https://technodel.net/product/logitech-zone-wired-headset-with-noise-canceling-mic-981-000875): USD 104.50 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · Jdid · Efta7 3and Technodel",
+   "links": [
+    "https://martixstores.com/products/logitech-h390-usb-computer-headset-with-digital-stereo-sound-30mm-drivers-noise-canceling-rotating-microphone-inline-volume-mute-controls-leatherette-cushions-plug-and-play-usb-connection-pc-m",
+    "https://technodel.net/product/logitech-h390-usb-computer-headset-with-digital-stereo-sound-30mm-drivers-noise-canceling-rotating-m",
+    "https://www.zaytounsolutions.com/store/products/148bd299-aa19-46d8-9d31-39831190bd61",
+    "https://technodel.net/product/logitech-zone-wired-headset-with-noise-canceling-mic-981-000875"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T16:36:40.294Z",
+   "replied_at": "2026-12-04T16:37:26.536Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T16:37:26.544Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:37:26Z",
+      "shop": "Martix Stores",
+      "title": "Logitech H390 USB Computer Headset With Digital Stereo Sound, 30mm Drivers, Noise-Canceling Rotating Microphone, Inline Volume & Mute Controls, Leatherette Cushions, Plug-And-Play USB Connection, PC/M",
+      "variant": "Logitech H390 USB Computer Headset With Digital Stereo Sound, 30mm Drivers, Noise-Canceling Rotating Microphone, Inline Volume & Mute Controls, Leatherette Cushions, Plug-And-Play USB Connection, PC/M",
+      "price": "23.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://martixstores.com/products/logitech-h390-usb-computer-headset-with-digital-stereo-sound-30mm-drivers-noise-canceling-rotating-microphone-inline-volume-mute-controls-leatherette-cushions-plug-and-play-usb-connection-pc-m",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:37:26Z",
+      "shop": "Technodel",
+      "title": "Logitech H390 USB Computer Headset With Digital Stereo Sound",
+      "variant": "Logitech H390 USB Computer Headset With Digital Stereo Sound, 30mm Drivers, Noise-Canceling Rotating Microphone",
+      "price": "23.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://technodel.net/product/logitech-h390-usb-computer-headset-with-digital-stereo-sound-30mm-drivers-noise-canceling-rotating-m",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:37:26Z",
+      "shop": "Zaytoun Solutions",
+      "title": "Logitech Zone 300 Wireless Bluetooth Headset | 981-001407 by Logitech - On Sale | Buy in Lebanon | Zaytoun Solutions",
+      "variant": "Logitech Zone 300 Wireless Bluetooth Headset | 981-001407",
+      "price": "99.57",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://www.zaytounsolutions.com/store/products/148bd299-aa19-46d8-9d31-39831190bd61",
+      "identity": "exact"
+     },
+     {
+      "id": "o4",
+      "number": 4,
+      "group": "alternative",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:37:26Z",
+      "shop": "Technodel",
+      "title": "Logitech Zone Wired Headset with Noise Canceling Mic | 981-000875",
+      "variant": "Logitech Zone Wired Headset with Noise Canceling Mic | 981-000875",
+      "price": "104.50",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://technodel.net/product/logitech-zone-wired-headset-with-noise-canceling-mic-981-000875",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "arabizi"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T16:36:40.294Z",
+     "received": "2026-12-04T16:37:26.536Z",
+     "status": "ok",
+     "seconds": 46.24,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T16:36:40.291Z",
+ "finished": "2026-12-04T16:37:26.544Z",
+ "cost_usd": "0.0574879"
+}

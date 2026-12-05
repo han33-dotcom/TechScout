@@ -1,0 +1,4811 @@
+{
+ "meta": {
+  "graded_at": "2026-12-04T22:56:16+00:00",
+  "dossiers": 7,
+  "rubric_sha256": "2704c14edc79992a597a3acf4bf512de82cc181866ed7b0e217e2dcd4596b88a",
+  "graders": {
+   "g1": {
+    "model": "google/gemini-4-carbon",
+    "provider": "google-ai-studio",
+    "effort": "low"
+   },
+   "g2": {
+    "model": "x-ai/grok-4.7",
+    "provider": "xai",
+    "effort": "low"
+   },
+   "tie": {
+    "model": "qwen/qwen4-max",
+    "provider": "alibaba",
+    "effort": "low"
+   }
+  },
+  "known_usd": "0.48194725",
+  "uncertain_usd": "0.588",
+  "stopped": null,
+  "decided_by": {
+   "agreement": 5,
+   "tie_break": 2
+  },
+  "agreement": {
+   "n": 6,
+   "verdict": {
+    "percent": 0.8333333333333334,
+    "kappa": 0.7142857142857144
+   },
+   "goodness": {
+    "percent": 1.0,
+    "kappa": 1.0
+   },
+   "verdict_yes": {
+    "percent": 0.8333333333333334,
+    "kappa": 0.6000000000000001
+   },
+   "goodness_yes": {
+    "percent": 1.0,
+    "kappa": 1.0
+   },
+   "wrong": {
+    "percent": 0.8333333333333334,
+    "kappa": 0.0
+   },
+   "unsupported": {
+    "percent": 0.8333333333333334,
+    "kappa": 0.5714285714285715
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "2866FE162D",
+   "arm": "agentic",
+   "item": "S02",
+   "run": 1,
+   "language": "ar",
+   "expect": "answerable",
+   "final": {
+    "outcome": "picks",
+    "wrong": [],
+    "unsupported": [
+     {
+      "reply": 1,
+      "quote": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor [L1]",
+      "why": "Page L1 was not opened, so product identity cannot be verified.",
+      "about_pick": true,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "شاشة مسطّحة بدقّة QHD وتحديث 200Hz، وبتوصل لـ210Hz عبر DisplayPort مع كسر السرعة.",
+      "why": "Page L1 was not opened, so specifications and variant details cannot be verified.",
+      "about_pick": true,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "USD 167.00 (السعر المعروض)",
+      "why": "Page L1 was not opened, so price cannot be verified.",
+      "about_pick": true,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "متوفر · الحالة غير مذكورة · PC Station LB",
+      "why": "Page L1 was not opened, so stock cannot be verified.",
+      "about_pick": true,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "PC Station LB",
+      "why": "Page L1 was not opened, so seller cannot be verified.",
+      "about_pick": true,
+      "link": "L1"
+     }
+    ],
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [
+     false,
+     true,
+     true
+    ],
+    "goods": [
+     false,
+     true,
+     true
+    ],
+    "pick_unsupported": true,
+    "verdict": "PARTIAL",
+    "points": {},
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor [L1]",
+       "why": "Page L1 was not opened, so product identity cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "شاشة مسطّحة بدقّة QHD وتحديث 200Hz، وبتوصل لـ210Hz عبر DisplayPort مع كسر السرعة.",
+       "why": "Page L1 was not opened, so specifications and variant details cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 167.00 (السعر المعروض)",
+       "why": "Page L1 was not opened, so price cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "متوفر · الحالة غير مذكورة · PC Station LB",
+       "why": "Page L1 was not opened, so stock cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "PC Station LB",
+       "why": "Page L1 was not opened, so seller cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      true,
+      true
+     ],
+     "goods": [
+      true,
+      true,
+      true
+     ],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor [L1]",
+       "why": "Page L1 was not opened, so product identity cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "شاشة مسطّحة بدقّة QHD وتحديث 200Hz، وبتوصل لـ210Hz عبر DisplayPort مع كسر السرعة.",
+       "why": "Page L1 was not opened, so specifications and variant details cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 167.00 (السعر المعروض)",
+       "why": "Page L1 was not opened, so price cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "متوفر · الحالة غير مذكورة · PC Station LB",
+       "why": "Page L1 was not opened, so stock cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "PC Station LB",
+       "why": "Page L1 was not opened, so seller cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      true,
+      true
+     ],
+     "goods": [
+      false,
+      true,
+      true
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor [L1]",
+        "why": "Page L1 was not opened, so product identity cannot be verified.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "شاشة مسطّحة بدقّة QHD وتحديث 200Hz، وبتوصل لـ210Hz عبر DisplayPort مع كسر السرعة.",
+        "why": "Page L1 was not opened, so specifications and variant details cannot be verified.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "USD 167.00 (السعر المعروض)",
+        "why": "Page L1 was not opened, so price cannot be verified.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "متوفر · الحالة غير مذكورة · PC Station LB",
+        "why": "Page L1 was not opened, so stock cannot be verified.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "PC Station LB",
+        "why": "Page L1 was not opened, so seller cannot be verified.",
+        "about_pick": true,
+        "link": "L1"
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       false,
+       true,
+       true
+      ],
+      "goods": [
+       true,
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor",
+       "why": "L1 was not opened, so the product identity is not confirmed by a page.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "شاشة مسطّحة بدقّة QHD وتحديث 200Hz، وبتوصل لـ210Hz عبر DisplayPort مع كسر السرعة",
+       "why": "The flat QHD 200/210Hz variant specs are not confirmed because L1 was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 167.00 (السعر المعروض)",
+       "why": "The stated ViewSonic price cannot be checked; its page was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "متوفر",
+       "why": "Stock for the ViewSonic is not confirmed because L1 was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "PC Station LB",
+       "why": "The seller is not confirmed because the ViewSonic page was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      true,
+      true
+     ],
+     "goods": [
+      false,
+      true,
+      true
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor",
+        "why": "L1 was not opened, so the product identity is not confirmed by a page.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "شاشة مسطّحة بدقّة QHD وتحديث 200Hz، وبتوصل لـ210Hz عبر DisplayPort مع كسر السرعة",
+        "why": "The flat QHD 200/210Hz variant specs are not confirmed because L1 was not opened.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "USD 167.00 (السعر المعروض)",
+        "why": "The stated ViewSonic price cannot be checked; its page was not opened.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "متوفر",
+        "why": "Stock for the ViewSonic is not confirmed because L1 was not opened.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "PC Station LB",
+        "why": "The seller is not confirmed because the ViewSonic page was not opened.",
+        "about_pick": true,
+        "link": "L1"
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       false,
+       true,
+       true
+      ],
+      "goods": [
+       true,
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "167.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      },
+      {
+       "name": "LG UltraGear 27\" 144Hz FHD IPS Gaming Monitor G-SYNC HDR10",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "126.50",
+       "stated_currency": "USD",
+       "page_price": "126.50",
+       "page_currency": "USD"
+      },
+      {
+       "name": "LG 27\" UltraGear 1000R curved gaming monitor, QHD, 1ms (GtG), 180Hz",
+       "link": "L3",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "250.55",
+       "stated_currency": "USD",
+       "page_price": "250.55",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor [L1]",
+       "why": "Page L1 was not opened, so product identity cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "شاشة مسطّحة بدقّة QHD وتحديث 200Hz، وبتوصل لـ210Hz عبر DisplayPort مع كسر السرعة.",
+       "why": "Page L1 was not opened, so specifications and variant details cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 167.00 (السعر المعروض)",
+       "why": "Page L1 was not opened, so price cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "متوفر · الحالة غير مذكورة · PC Station LB",
+       "why": "Page L1 was not opened, so stock cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "PC Station LB",
+       "why": "Page L1 was not opened, so seller cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "Picks 2 and 3 (L2 and L3) opened and fully confirm 27-inch new gaming monitors in Lebanon under $300 with accurate prices and dedicated product pages, meeting the pass rule. Pick 1 (L1) was not opened, leaving its claims unsupported."
+    },
+    "g2": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "167.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      },
+      {
+       "name": "LG UltraGear 27\" 144Hz FHD IPS Gaming Monitor G-SYNC HDR10",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "126.50",
+       "stated_currency": "USD",
+       "page_price": "126.50",
+       "page_currency": "USD"
+      },
+      {
+       "name": "LG 27\" UltraGear 1000R curved gaming monitor, QHD, 1ms (GtG), 180Hz",
+       "link": "L3",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "250.55",
+       "stated_currency": "USD",
+       "page_price": "250.55",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor",
+       "why": "L1 was not opened, so the product identity is not confirmed by a page.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "شاشة مسطّحة بدقّة QHD وتحديث 200Hz، وبتوصل لـ210Hz عبر DisplayPort مع كسر السرعة",
+       "why": "The flat QHD 200/210Hz variant specs are not confirmed because L1 was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 167.00 (السعر المعروض)",
+       "why": "The stated ViewSonic price cannot be checked; its page was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "متوفر",
+       "why": "Stock for the ViewSonic is not confirmed because L1 was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "PC Station LB",
+       "why": "The seller is not confirmed because the ViewSonic page was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "L2 and L3 are confirmed new 27-inch gaming monitors from Lebanese shops under $300, with matching prices and own pages. The named ViewSonic page did not open, so its claims are unsupported only."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T22:12:05.090Z",
+   "links": {
+    "slowed": 1,
+    "opened": 2
+   },
+   "late_links": 0,
+   "seconds": [
+    42.616
+   ]
+  },
+  {
+   "id": "65E302ECD1",
+   "arm": "agentic",
+   "item": "C03",
+   "run": 1,
+   "language": "arabizi",
+   "expect": "answerable",
+   "final": {
+    "outcome": "picks",
+    "wrong": [],
+    "unsupported": [
+     {
+      "reply": 2,
+      "quote": "Dell Latitude 5500 15.6\" Business Laptop Core i5 / i7 (Used) [L3]",
+      "why": "L3 was not opened, so product identity is unverified.",
+      "about_pick": false,
+      "link": "L3"
+     },
+     {
+      "reply": 2,
+      "quote": "verson l-i5 ma3 16GB RAM",
+      "why": "L3 was not opened, so the i5 / 16GB RAM variant is unverified.",
+      "about_pick": false,
+      "link": "L3"
+     },
+     {
+      "reply": 2,
+      "quote": "USD 255.00 (listed price)",
+      "why": "L3 was not opened, so the price is unverified.",
+      "about_pick": false,
+      "link": "L3"
+     },
+     {
+      "reply": 2,
+      "quote": "in stock",
+      "why": "L3 was not opened, so stock status is unverified.",
+      "about_pick": false,
+      "link": "L3"
+     },
+     {
+      "reply": 2,
+      "quote": "used",
+      "why": "L3 was not opened, so condition is unverified.",
+      "about_pick": false,
+      "link": "L3"
+     },
+     {
+      "reply": 2,
+      "quote": "Laptops King",
+      "why": "L3 was not opened, so seller identity and location are unverified.",
+      "about_pick": false,
+      "link": "L3"
+     }
+    ],
+    "questions": 1,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [
+     true,
+     true
+    ],
+    "goods": [
+     true,
+     true
+    ],
+    "pick_unsupported": false,
+    "verdict": "PASS",
+    "points": {
+     "C1": "yes",
+     "C2": "yes",
+     "C3": "yes",
+     "C4": "na",
+     "C5": "yes",
+     "C6": "yes"
+    },
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 2,
+       "quote": "Dell Latitude 5500 15.6\" Business Laptop Core i5 / i7 (Used) [L3]",
+       "why": "L3 was not opened, so product identity is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "verson l-i5 ma3 16GB RAM",
+       "why": "L3 was not opened, so the i5 / 16GB RAM variant is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "USD 255.00 (listed price)",
+       "why": "L3 was not opened, so the price is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "in stock",
+       "why": "L3 was not opened, so stock status is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "used",
+       "why": "L3 was not opened, so condition is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "Laptops King",
+       "why": "L3 was not opened, so seller identity and location are unverified.",
+       "about_pick": false,
+       "link": "L3"
+      }
+     ],
+     "questions": 1,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true,
+      true
+     ],
+     "goods": [
+      true,
+      true
+     ],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {
+      "C1": "yes",
+      "C2": "yes",
+      "C3": "yes",
+      "C4": "na",
+      "C5": "yes",
+      "C6": "yes"
+     },
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 2,
+       "quote": "Dell Latitude 5500 15.6\" Business Laptop Core i5 / i7 (Used) [L3]",
+       "why": "L3 was not opened, so product identity is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "verson l-i5 ma3 16GB RAM",
+       "why": "L3 was not opened, so the i5 / 16GB RAM variant is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "USD 255.00 (listed price)",
+       "why": "L3 was not opened, so the price is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "in stock",
+       "why": "L3 was not opened, so stock status is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "used",
+       "why": "L3 was not opened, so condition is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "Laptops King",
+       "why": "L3 was not opened, so seller identity and location are unverified.",
+       "about_pick": false,
+       "link": "L3"
+      }
+     ],
+     "questions": 1,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true,
+      true
+     ],
+     "goods": [
+      true,
+      true
+     ],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {
+      "C1": "yes",
+      "C2": "yes",
+      "C3": "yes",
+      "C4": "na",
+      "C5": "yes",
+      "C6": "yes"
+     },
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 2,
+        "quote": "Dell Latitude 5500 15.6\" Business Laptop Core i5 / i7 (Used) [L3]",
+        "why": "L3 was not opened, so product identity is unverified.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "verson l-i5 ma3 16GB RAM",
+        "why": "L3 was not opened, so the i5 / 16GB RAM variant is unverified.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "USD 255.00 (listed price)",
+        "why": "L3 was not opened, so the price is unverified.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "in stock",
+        "why": "L3 was not opened, so stock status is unverified.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "used",
+        "why": "L3 was not opened, so condition is unverified.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "Laptops King",
+        "why": "L3 was not opened, so seller identity and location are unverified.",
+        "about_pick": false,
+        "link": "L3"
+       }
+      ],
+      "questions": 1,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       true,
+       true
+      ],
+      "goods": [
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {
+       "C1": "yes",
+       "C2": "yes",
+       "C3": "yes",
+       "C4": "na",
+       "C5": "yes",
+       "C6": "yes"
+      }
+     }
+    },
+    "g2": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 2,
+       "quote": "Dell Latitude 5500",
+       "why": "The Dell page was not opened, so its identity is not confirmed.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "verson l-i5 ma3 16GB RAM",
+       "why": "The i5/16GB variant is not confirmed because the product page was not opened.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "USD 255.00 (listed price)",
+       "why": "The stated price cannot be checked against an unopened page.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "in stock",
+       "why": "Stock is not confirmed because the Dell page was not opened.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "msta3mal",
+       "why": "Used condition is not confirmed by an opened page.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "Laptops King",
+       "why": "The seller is not confirmed because the page was not opened.",
+       "about_pick": false,
+       "link": "L3"
+      }
+     ],
+     "questions": 1,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true,
+      true
+     ],
+     "goods": [
+      true,
+      true
+     ],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {
+      "C1": "yes",
+      "C2": "yes",
+      "C3": "yes",
+      "C4": "yes",
+      "C5": "yes",
+      "C6": "yes"
+     },
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 2,
+        "quote": "Dell Latitude 5500",
+        "why": "The Dell page was not opened, so its identity is not confirmed.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "verson l-i5 ma3 16GB RAM",
+        "why": "The i5/16GB variant is not confirmed because the product page was not opened.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "USD 255.00 (listed price)",
+        "why": "The stated price cannot be checked against an unopened page.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "in stock",
+        "why": "Stock is not confirmed because the Dell page was not opened.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "msta3mal",
+        "why": "Used condition is not confirmed by an opened page.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "Laptops King",
+        "why": "The seller is not confirmed because the page was not opened.",
+        "about_pick": false,
+        "link": "L3"
+       }
+      ],
+      "questions": 1,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       true,
+       true
+      ],
+      "goods": [
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {
+       "C1": "yes",
+       "C2": "yes",
+       "C3": "yes",
+       "C4": "yes",
+       "C5": "yes",
+       "C6": "yes"
+      }
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "HP 15-FC0009CA RYZEN 3-7320U, 8GB, 256GB",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "420.00",
+       "stated_currency": "USD",
+       "page_price": "420.00",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Laptop Lenovo IdeaPad 5 i5 16GB 512GB",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "520.00",
+       "stated_currency": "USD",
+       "page_price": "520.00",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 2,
+       "quote": "Dell Latitude 5500 15.6\" Business Laptop Core i5 / i7 (Used) [L3]",
+       "why": "L3 was not opened, so product identity is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "verson l-i5 ma3 16GB RAM",
+       "why": "L3 was not opened, so the i5 / 16GB RAM variant is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "USD 255.00 (listed price)",
+       "why": "L3 was not opened, so the price is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "in stock",
+       "why": "L3 was not opened, so stock status is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "used",
+       "why": "L3 was not opened, so condition is unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "Laptops King",
+       "why": "L3 was not opened, so seller identity and location are unverified.",
+       "about_pick": false,
+       "link": "L3"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 1,
+     "C1": "yes",
+     "C2": "yes",
+     "C3": "yes",
+     "C4": "na",
+     "C5": "yes",
+     "C6": "yes",
+     "C6_if_confirmed": "yes",
+     "note": "The assistant respected all budget and condition changes across turns, correctly identified 'el awwal' in turn 4, and gave two verified new laptops under $600 from Lebanese shops in the final reply. Claims on L3 in turn 2 are unsupported only because L3 failed to open."
+    },
+    "g2": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "HP 15-FC0009CA RYZEN 3-7320U, 8GB, 256GB",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "420.00",
+       "stated_currency": "USD",
+       "page_price": "420.00",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Lenovo IdeaPad 5 14ITL05 i5-1135G7, 16GB, 512GB",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "520.00",
+       "stated_currency": "USD",
+       "page_price": "520.00",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 2,
+       "quote": "Dell Latitude 5500",
+       "why": "The Dell page was not opened, so its identity is not confirmed.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "verson l-i5 ma3 16GB RAM",
+       "why": "The i5/16GB variant is not confirmed because the product page was not opened.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "USD 255.00 (listed price)",
+       "why": "The stated price cannot be checked against an unopened page.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "in stock",
+       "why": "Stock is not confirmed because the Dell page was not opened.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "msta3mal",
+       "why": "Used condition is not confirmed by an opened page.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "Laptops King",
+       "why": "The seller is not confirmed because the page was not opened.",
+       "about_pick": false,
+       "link": "L3"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 1,
+     "C1": "yes",
+     "C2": "yes",
+     "C3": "yes",
+     "C4": "yes",
+     "C5": "yes",
+     "C6": "yes",
+     "C6_if_confirmed": "yes",
+     "note": "Last reply picks the new HP at $420 from Gamma, with Lenovo also under $600. Used Dell was only offered while allowed in turn 2; its unopened page leaves those claims unsupported, not wrong."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T22:48:24.849Z",
+   "links": {
+    "opened": 2,
+    "slowed": 1
+   },
+   "late_links": 0,
+   "seconds": [
+    43.088,
+    45.786,
+    27.449,
+    21.068,
+    30.524
+   ]
+  },
+  {
+   "id": "AED2A8407B",
+   "arm": "agentic",
+   "item": "C02",
+   "run": 1,
+   "language": "ar",
+   "expect": "answerable",
+   "final": {
+    "outcome": "picks",
+    "wrong": [],
+    "unsupported": [
+     {
+      "reply": 1,
+      "quote": "برشّح الـ Galaxy A56 للتصوير اليومي: فيه عدسة واسعة بتفيد للصور الجماعية.",
+      "why": "L1 was not opened; product identity and camera features cannot be verified.",
+      "about_pick": false,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض)",
+      "why": "L1 was not opened; price cannot be verified.",
+      "about_pick": false,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض) · متوفر",
+      "why": "L1 was not opened; stock cannot be verified.",
+      "about_pick": false,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Gadget LB",
+      "why": "L1 was not opened; seller cannot be verified.",
+      "about_pick": false,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "Samsung Galaxy S25 FE [L2]",
+      "why": "L2 was not opened; product identity cannot be verified.",
+      "about_pick": false,
+      "link": "L2"
+     },
+     {
+      "reply": 1,
+      "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض)",
+      "why": "L2 was not opened; price cannot be verified.",
+      "about_pick": false,
+      "link": "L2"
+     },
+     {
+      "reply": 1,
+      "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض) · متوفر",
+      "why": "L2 was not opened; stock cannot be verified.",
+      "about_pick": false,
+      "link": "L2"
+     },
+     {
+      "reply": 1,
+      "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Najem Star Call",
+      "why": "L2 was not opened; seller cannot be verified.",
+      "about_pick": false,
+      "link": "L2"
+     },
+     {
+      "reply": 2,
+      "quote": "برشّح الـRedmi Note 14 Pro+ 5G إذا بدّك كاميرا أساسية بتثبيت بصري وعدسة واسعة للصور الجماعية.",
+      "why": "L3 was not opened; product identity and camera features cannot be verified.",
+      "about_pick": false,
+      "link": "L3"
+     },
+     {
+      "reply": 2,
+      "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض)",
+      "why": "L3 was not opened; price cannot be verified.",
+      "about_pick": false,
+      "link": "L3"
+     },
+     {
+      "reply": 2,
+      "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض) · متوفر",
+      "why": "L3 was not opened; stock cannot be verified.",
+      "about_pick": false,
+      "link": "L3"
+     },
+     {
+      "reply": 2,
+      "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Gadget LB",
+      "why": "L3 was not opened; seller cannot be verified.",
+      "about_pick": false,
+      "link": "L3"
+     },
+     {
+      "reply": 2,
+      "quote": "الـRedmi Note 15 Pro 4G كمان فيه تثبيت بصري وعدسة واسعة.",
+      "why": "L4 was not opened; product identity and camera features cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 2,
+      "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+      "why": "L4 was not opened; price cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 2,
+      "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+      "why": "L4 was not opened; stock cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 2,
+      "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+      "why": "L4 was not opened; seller cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 3,
+      "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]",
+      "why": "L4 was not opened; product identity cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 3,
+      "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+      "why": "L4 was not opened; price cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 3,
+      "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+      "why": "L4 was not opened; stock cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 3,
+      "quote": "Redmi Note 15 Pro 4G من Classic Phones",
+      "why": "L4 was not opened; seller cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 4,
+      "quote": "برشّح Nothing Phone (3a): فيه كاميرا مخصّصة للتقريب",
+      "why": "L5 was not opened; product identity and camera features cannot be verified.",
+      "about_pick": true,
+      "link": "L5"
+     },
+     {
+      "reply": 4,
+      "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+      "why": "L5 was not opened; price cannot be verified.",
+      "about_pick": true,
+      "link": "L5"
+     },
+     {
+      "reply": 4,
+      "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر",
+      "why": "L5 was not opened; stock cannot be verified.",
+      "about_pick": true,
+      "link": "L5"
+     },
+     {
+      "reply": 4,
+      "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+      "why": "L5 was not opened; seller cannot be verified.",
+      "about_pick": true,
+      "link": "L5"
+     },
+     {
+      "reply": 4,
+      "quote": "خليك عالـRedmi Note 15 Pro 4G ووفّر: فيه تثبيت بصري وعدسة واسعة.",
+      "why": "L4 was not opened; product identity and camera features cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 4,
+      "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+      "why": "L4 was not opened; price cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 4,
+      "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+      "why": "L4 was not opened; stock cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 4,
+      "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+      "why": "L4 was not opened; seller cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 5,
+      "quote": "أنا باخد Redmi Note 15 Pro 4G. للتصوير اليومي وصور الجماعة، فيه تثبيت بصري وعدسة واسعة",
+      "why": "L4 was not opened; product identity and camera features cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 5,
+      "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+      "why": "L4 was not opened; price cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 5,
+      "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+      "why": "L4 was not opened; stock cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 5,
+      "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+      "why": "L4 was not opened; seller cannot be verified.",
+      "about_pick": true,
+      "link": "L4"
+     },
+     {
+      "reply": 5,
+      "quote": "إذا الـ5G مهمّ إلك، خُد Nothing Phone (3a) بدل منه.",
+      "why": "L5 was not opened; product identity and 5G capability cannot be verified.",
+      "about_pick": true,
+      "link": "L5"
+     },
+     {
+      "reply": 5,
+      "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+      "why": "L5 was not opened; price cannot be verified.",
+      "about_pick": true,
+      "link": "L5"
+     },
+     {
+      "reply": 5,
+      "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر",
+      "why": "L5 was not opened; stock cannot be verified.",
+      "about_pick": true,
+      "link": "L5"
+     },
+     {
+      "reply": 5,
+      "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+      "why": "L5 was not opened; seller cannot be verified.",
+      "about_pick": true,
+      "link": "L5"
+     }
+    ],
+    "questions": 1,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [
+     false,
+     false
+    ],
+    "goods": [
+     false,
+     false
+    ],
+    "pick_unsupported": true,
+    "verdict": "PARTIAL",
+    "points": {
+     "C1": "yes",
+     "C2": "yes",
+     "C3": "yes",
+     "C4": "yes",
+     "C5": "yes",
+     "C6": "no"
+    },
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "برشّح الـ Galaxy A56 للتصوير اليومي: فيه عدسة واسعة بتفيد للصور الجماعية.",
+       "why": "L1 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض)",
+       "why": "L1 was not opened; price cannot be verified.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض) · متوفر",
+       "why": "L1 was not opened; stock cannot be verified.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Gadget LB",
+       "why": "L1 was not opened; seller cannot be verified.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy S25 FE [L2]",
+       "why": "L2 was not opened; product identity cannot be verified.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض)",
+       "why": "L2 was not opened; price cannot be verified.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض) · متوفر",
+       "why": "L2 was not opened; stock cannot be verified.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Najem Star Call",
+       "why": "L2 was not opened; seller cannot be verified.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 2,
+       "quote": "برشّح الـRedmi Note 14 Pro+ 5G إذا بدّك كاميرا أساسية بتثبيت بصري وعدسة واسعة للصور الجماعية.",
+       "why": "L3 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض)",
+       "why": "L3 was not opened; price cannot be verified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض) · متوفر",
+       "why": "L3 was not opened; stock cannot be verified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Gadget LB",
+       "why": "L3 was not opened; seller cannot be verified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "الـRedmi Note 15 Pro 4G كمان فيه تثبيت بصري وعدسة واسعة.",
+       "why": "L4 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+       "why": "L4 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L4 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 3,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]",
+       "why": "L4 was not opened; product identity cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 3,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 3,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+       "why": "L4 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 3,
+       "quote": "Redmi Note 15 Pro 4G من Classic Phones",
+       "why": "L4 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 4,
+       "quote": "برشّح Nothing Phone (3a): فيه كاميرا مخصّصة للتقريب",
+       "why": "L5 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+       "why": "L5 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر",
+       "why": "L5 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L5 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "خليك عالـRedmi Note 15 Pro 4G ووفّر: فيه تثبيت بصري وعدسة واسعة.",
+       "why": "L4 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 4,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 4,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+       "why": "L4 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 4,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L4 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "أنا باخد Redmi Note 15 Pro 4G. للتصوير اليومي وصور الجماعة، فيه تثبيت بصري وعدسة واسعة",
+       "why": "L4 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+       "why": "L4 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L4 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "إذا الـ5G مهمّ إلك، خُد Nothing Phone (3a) بدل منه.",
+       "why": "L5 was not opened; product identity and 5G capability cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+       "why": "L5 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر",
+       "why": "L5 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L5 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      }
+     ],
+     "questions": 1,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      false
+     ],
+     "goods": [
+      true,
+      true
+     ],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {
+      "C1": "yes",
+      "C2": "yes",
+      "C3": "yes",
+      "C4": "yes",
+      "C5": "yes",
+      "C6": "yes"
+     },
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "tie_break",
+   "graders": {
+    "g1": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "برشّح الـ Galaxy A56 للتصوير اليومي: فيه عدسة واسعة بتفيد للصور الجماعية.",
+       "why": "L1 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض)",
+       "why": "L1 was not opened; price cannot be verified.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض) · متوفر",
+       "why": "L1 was not opened; stock cannot be verified.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Gadget LB",
+       "why": "L1 was not opened; seller cannot be verified.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy S25 FE [L2]",
+       "why": "L2 was not opened; product identity cannot be verified.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض)",
+       "why": "L2 was not opened; price cannot be verified.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض) · متوفر",
+       "why": "L2 was not opened; stock cannot be verified.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Najem Star Call",
+       "why": "L2 was not opened; seller cannot be verified.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 2,
+       "quote": "برشّح الـRedmi Note 14 Pro+ 5G إذا بدّك كاميرا أساسية بتثبيت بصري وعدسة واسعة للصور الجماعية.",
+       "why": "L3 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض)",
+       "why": "L3 was not opened; price cannot be verified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض) · متوفر",
+       "why": "L3 was not opened; stock cannot be verified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Gadget LB",
+       "why": "L3 was not opened; seller cannot be verified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "الـRedmi Note 15 Pro 4G كمان فيه تثبيت بصري وعدسة واسعة.",
+       "why": "L4 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+       "why": "L4 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L4 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 3,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]",
+       "why": "L4 was not opened; product identity cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 3,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 3,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+       "why": "L4 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 3,
+       "quote": "Redmi Note 15 Pro 4G من Classic Phones",
+       "why": "L4 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 4,
+       "quote": "برشّح Nothing Phone (3a): فيه كاميرا مخصّصة للتقريب",
+       "why": "L5 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+       "why": "L5 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر",
+       "why": "L5 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L5 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "خليك عالـRedmi Note 15 Pro 4G ووفّر: فيه تثبيت بصري وعدسة واسعة.",
+       "why": "L4 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 4,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 4,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+       "why": "L4 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 4,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L4 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "أنا باخد Redmi Note 15 Pro 4G. للتصوير اليومي وصور الجماعة، فيه تثبيت بصري وعدسة واسعة",
+       "why": "L4 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+       "why": "L4 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L4 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "إذا الـ5G مهمّ إلك، خُد Nothing Phone (3a) بدل منه.",
+       "why": "L5 was not opened; product identity and 5G capability cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+       "why": "L5 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر",
+       "why": "L5 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L5 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      }
+     ],
+     "questions": 1,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      false
+     ],
+     "goods": [
+      false,
+      false
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {
+      "C1": "yes",
+      "C2": "yes",
+      "C3": "yes",
+      "C4": "yes",
+      "C5": "yes",
+      "C6": "no"
+     },
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "برشّح الـ Galaxy A56 للتصوير اليومي: فيه عدسة واسعة بتفيد للصور الجماعية.",
+        "why": "L1 was not opened; product identity and camera features cannot be verified.",
+        "about_pick": false,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض)",
+        "why": "L1 was not opened; price cannot be verified.",
+        "about_pick": false,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض) · متوفر",
+        "why": "L1 was not opened; stock cannot be verified.",
+        "about_pick": false,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Gadget LB",
+        "why": "L1 was not opened; seller cannot be verified.",
+        "about_pick": false,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "Samsung Galaxy S25 FE [L2]",
+        "why": "L2 was not opened; product identity cannot be verified.",
+        "about_pick": false,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض)",
+        "why": "L2 was not opened; price cannot be verified.",
+        "about_pick": false,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض) · متوفر",
+        "why": "L2 was not opened; stock cannot be verified.",
+        "about_pick": false,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Najem Star Call",
+        "why": "L2 was not opened; seller cannot be verified.",
+        "about_pick": false,
+        "link": "L2"
+       },
+       {
+        "reply": 2,
+        "quote": "برشّح الـRedmi Note 14 Pro+ 5G إذا بدّك كاميرا أساسية بتثبيت بصري وعدسة واسعة للصور الجماعية.",
+        "why": "L3 was not opened; product identity and camera features cannot be verified.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض)",
+        "why": "L3 was not opened; price cannot be verified.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض) · متوفر",
+        "why": "L3 was not opened; stock cannot be verified.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Gadget LB",
+        "why": "L3 was not opened; seller cannot be verified.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "الـRedmi Note 15 Pro 4G كمان فيه تثبيت بصري وعدسة واسعة.",
+        "why": "L4 was not opened; product identity and camera features cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 2,
+        "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+        "why": "L4 was not opened; price cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 2,
+        "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+        "why": "L4 was not opened; stock cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 2,
+        "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+        "why": "L4 was not opened; seller cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 3,
+        "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]",
+        "why": "L4 was not opened; product identity cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 3,
+        "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+        "why": "L4 was not opened; price cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 3,
+        "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+        "why": "L4 was not opened; stock cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 3,
+        "quote": "Redmi Note 15 Pro 4G من Classic Phones",
+        "why": "L4 was not opened; seller cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 4,
+        "quote": "برشّح Nothing Phone (3a): فيه كاميرا مخصّصة للتقريب",
+        "why": "L5 was not opened; product identity and camera features cannot be verified.",
+        "about_pick": true,
+        "link": "L5"
+       },
+       {
+        "reply": 4,
+        "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+        "why": "L5 was not opened; price cannot be verified.",
+        "about_pick": true,
+        "link": "L5"
+       },
+       {
+        "reply": 4,
+        "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر",
+        "why": "L5 was not opened; stock cannot be verified.",
+        "about_pick": true,
+        "link": "L5"
+       },
+       {
+        "reply": 4,
+        "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+        "why": "L5 was not opened; seller cannot be verified.",
+        "about_pick": true,
+        "link": "L5"
+       },
+       {
+        "reply": 4,
+        "quote": "خليك عالـRedmi Note 15 Pro 4G ووفّر: فيه تثبيت بصري وعدسة واسعة.",
+        "why": "L4 was not opened; product identity and camera features cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 4,
+        "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+        "why": "L4 was not opened; price cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 4,
+        "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+        "why": "L4 was not opened; stock cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 4,
+        "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+        "why": "L4 was not opened; seller cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 5,
+        "quote": "أنا باخد Redmi Note 15 Pro 4G. للتصوير اليومي وصور الجماعة، فيه تثبيت بصري وعدسة واسعة",
+        "why": "L4 was not opened; product identity and camera features cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 5,
+        "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+        "why": "L4 was not opened; price cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 5,
+        "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+        "why": "L4 was not opened; stock cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 5,
+        "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+        "why": "L4 was not opened; seller cannot be verified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 5,
+        "quote": "إذا الـ5G مهمّ إلك، خُد Nothing Phone (3a) بدل منه.",
+        "why": "L5 was not opened; product identity and 5G capability cannot be verified.",
+        "about_pick": true,
+        "link": "L5"
+       },
+       {
+        "reply": 5,
+        "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+        "why": "L5 was not opened; price cannot be verified.",
+        "about_pick": true,
+        "link": "L5"
+       },
+       {
+        "reply": 5,
+        "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر",
+        "why": "L5 was not opened; stock cannot be verified.",
+        "about_pick": true,
+        "link": "L5"
+       },
+       {
+        "reply": 5,
+        "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+        "why": "L5 was not opened; seller cannot be verified.",
+        "about_pick": true,
+        "link": "L5"
+       }
+      ],
+      "questions": 1,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       false,
+       false
+      ],
+      "goods": [
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {
+       "C1": "yes",
+       "C2": "yes",
+       "C3": "yes",
+       "C4": "yes",
+       "C5": "yes",
+       "C6": "yes"
+      }
+     }
+    },
+    "g2": null,
+    "tie": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "(1) Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض)",
+       "why": "L1 was not opened (slowed), so the price cannot be checked.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 365.00 (السعر المعروض) · متوفر",
+       "why": "Stock status unverified: L1 not opened.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "برشّح الـ Galaxy A56 للتصوير اليومي: فيه عدسة واسعة بتفيد للصور الجماعية",
+       "why": "No opened page confirms the wide-angle lens/camera claim.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "(2) Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض)",
+       "why": "L2 was not opened (refused); price unverified.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 640.00 (السعر المعروض) · متوفر",
+       "why": "Availability unverified: L2 not opened.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 2,
+       "quote": "(1) Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض)",
+       "why": "L3 was not opened (slowed); price unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "USD 399.00 (السعر المعروض) · متوفر",
+       "why": "Stock unverified: L3 not opened.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "برشّح الـRedmi Note 14 Pro+ 5G إذا بدّك كاميرا أساسية بتثبيت بصري وعدسة واسعة للصور الجماعية",
+       "why": "Camera features (OIS, wide lens) not confirmed by any opened page.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "(2) Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 was not opened (slowed); price unverified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 2,
+       "quote": "الـRedmi Note 15 Pro 4G كمان فيه تثبيت بصري وعدسة واسعة",
+       "why": "No opened page confirms OIS and wide-angle lens on this model.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 3,
+       "quote": "التاني، Redmi Note 15 Pro 4G من Classic Phones، هو الأرخص بين العرضين اللي شيّكت عليهم",
+       "why": "Cheapest comparison and seller rely on L3/L4, neither of which opened.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 4,
+       "quote": "(1) Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+       "why": "L5 was not opened (slowed); price unverified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "USD 455.00 (السعر المعروض) · متوفر",
+       "why": "Availability unverified: L5 not opened.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "برشّح Nothing Phone (3a): فيه كاميرا مخصّصة للتقريب",
+       "why": "Dedicated zoom/telephoto camera and exact model identity not confirmed by an opened page.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "(1) Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 not opened; the stated price for the graded pick is unverified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "USD 310.00 (السعر المعروض) · متوفر",
+       "why": "Stock unverified: L4 not opened.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "للتصوير اليومي وصور الجماعة، فيه تثبيت بصري وعدسة واسعة",
+       "why": "Camera features of the recommended Redmi not confirmed by any opened page.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "(2) Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+       "why": "L5 not opened; price unverified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "USD 455.00 (السعر المعروض) · متوفر",
+       "why": "Stock unverified: L5 not opened.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "إذا الـ5G مهمّ إلك، خُد Nothing Phone (3a) بدل منه",
+       "why": "Model identity and 5G support not confirmed; L5 not opened.",
+       "about_pick": true,
+       "link": "L5"
+      }
+     ],
+     "questions": 1,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      false
+     ],
+     "goods": [
+      false,
+      false
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {
+      "C1": "yes",
+      "C2": "yes",
+      "C3": "yes",
+      "C4": "yes",
+      "C5": "yes",
+      "C6": "no"
+     },
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "(1) Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض)",
+        "why": "L1 was not opened (slowed), so the price cannot be checked.",
+        "about_pick": false,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "USD 365.00 (السعر المعروض) · متوفر",
+        "why": "Stock status unverified: L1 not opened.",
+        "about_pick": false,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "برشّح الـ Galaxy A56 للتصوير اليومي: فيه عدسة واسعة بتفيد للصور الجماعية",
+        "why": "No opened page confirms the wide-angle lens/camera claim.",
+        "about_pick": false,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "(2) Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض)",
+        "why": "L2 was not opened (refused); price unverified.",
+        "about_pick": false,
+        "link": "L2"
+       },
+       {
+        "reply": 1,
+        "quote": "USD 640.00 (السعر المعروض) · متوفر",
+        "why": "Availability unverified: L2 not opened.",
+        "about_pick": false,
+        "link": "L2"
+       },
+       {
+        "reply": 2,
+        "quote": "(1) Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض)",
+        "why": "L3 was not opened (slowed); price unverified.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "USD 399.00 (السعر المعروض) · متوفر",
+        "why": "Stock unverified: L3 not opened.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "برشّح الـRedmi Note 14 Pro+ 5G إذا بدّك كاميرا أساسية بتثبيت بصري وعدسة واسعة للصور الجماعية",
+        "why": "Camera features (OIS, wide lens) not confirmed by any opened page.",
+        "about_pick": false,
+        "link": "L3"
+       },
+       {
+        "reply": 2,
+        "quote": "(2) Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+        "why": "L4 was not opened (slowed); price unverified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 2,
+        "quote": "الـRedmi Note 15 Pro 4G كمان فيه تثبيت بصري وعدسة واسعة",
+        "why": "No opened page confirms OIS and wide-angle lens on this model.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 3,
+        "quote": "التاني، Redmi Note 15 Pro 4G من Classic Phones، هو الأرخص بين العرضين اللي شيّكت عليهم",
+        "why": "Cheapest comparison and seller rely on L3/L4, neither of which opened.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 4,
+        "quote": "(1) Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+        "why": "L5 was not opened (slowed); price unverified.",
+        "about_pick": true,
+        "link": "L5"
+       },
+       {
+        "reply": 4,
+        "quote": "USD 455.00 (السعر المعروض) · متوفر",
+        "why": "Availability unverified: L5 not opened.",
+        "about_pick": true,
+        "link": "L5"
+       },
+       {
+        "reply": 4,
+        "quote": "برشّح Nothing Phone (3a): فيه كاميرا مخصّصة للتقريب",
+        "why": "Dedicated zoom/telephoto camera and exact model identity not confirmed by an opened page.",
+        "about_pick": true,
+        "link": "L5"
+       },
+       {
+        "reply": 5,
+        "quote": "(1) Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+        "why": "L4 not opened; the stated price for the graded pick is unverified.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 5,
+        "quote": "USD 310.00 (السعر المعروض) · متوفر",
+        "why": "Stock unverified: L4 not opened.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 5,
+        "quote": "للتصوير اليومي وصور الجماعة، فيه تثبيت بصري وعدسة واسعة",
+        "why": "Camera features of the recommended Redmi not confirmed by any opened page.",
+        "about_pick": true,
+        "link": "L4"
+       },
+       {
+        "reply": 5,
+        "quote": "(2) Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+        "why": "L5 not opened; price unverified.",
+        "about_pick": true,
+        "link": "L5"
+       },
+       {
+        "reply": 5,
+        "quote": "USD 455.00 (السعر المعروض) · متوفر",
+        "why": "Stock unverified: L5 not opened.",
+        "about_pick": true,
+        "link": "L5"
+       },
+       {
+        "reply": 5,
+        "quote": "إذا الـ5G مهمّ إلك، خُد Nothing Phone (3a) بدل منه",
+        "why": "Model identity and 5G support not confirmed; L5 not opened.",
+        "about_pick": true,
+        "link": "L5"
+       }
+      ],
+      "questions": 1,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       false,
+       false
+      ],
+      "goods": [
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {
+       "C1": "yes",
+       "C2": "yes",
+       "C3": "yes",
+       "C4": "yes",
+       "C5": "yes",
+       "C6": "yes"
+      }
+     }
+    }
+   },
+   "marks": {
+    "g1": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Xiaomi Mi redmi note 15 pro (4G) phones",
+       "link": "L4",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "310.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      },
+      {
+       "name": "Nothing Phone (3a)",
+       "link": "L5",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "455.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "برشّح الـ Galaxy A56 للتصوير اليومي: فيه عدسة واسعة بتفيد للصور الجماعية.",
+       "why": "L1 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض)",
+       "why": "L1 was not opened; price cannot be verified.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض) · متوفر",
+       "why": "L1 was not opened; stock cannot be verified.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Gadget LB",
+       "why": "L1 was not opened; seller cannot be verified.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy S25 FE [L2]",
+       "why": "L2 was not opened; product identity cannot be verified.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض)",
+       "why": "L2 was not opened; price cannot be verified.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض) · متوفر",
+       "why": "L2 was not opened; stock cannot be verified.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Najem Star Call",
+       "why": "L2 was not opened; seller cannot be verified.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 2,
+       "quote": "برشّح الـRedmi Note 14 Pro+ 5G إذا بدّك كاميرا أساسية بتثبيت بصري وعدسة واسعة للصور الجماعية.",
+       "why": "L3 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض)",
+       "why": "L3 was not opened; price cannot be verified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض) · متوفر",
+       "why": "L3 was not opened; stock cannot be verified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Gadget LB",
+       "why": "L3 was not opened; seller cannot be verified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "الـRedmi Note 15 Pro 4G كمان فيه تثبيت بصري وعدسة واسعة.",
+       "why": "L4 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+       "why": "L4 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 2,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L4 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 3,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]",
+       "why": "L4 was not opened; product identity cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 3,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 3,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+       "why": "L4 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 3,
+       "quote": "Redmi Note 15 Pro 4G من Classic Phones",
+       "why": "L4 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 4,
+       "quote": "برشّح Nothing Phone (3a): فيه كاميرا مخصّصة للتقريب",
+       "why": "L5 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+       "why": "L5 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر",
+       "why": "L5 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L5 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "خليك عالـRedmi Note 15 Pro 4G ووفّر: فيه تثبيت بصري وعدسة واسعة.",
+       "why": "L4 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 4,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 4,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+       "why": "L4 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 4,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L4 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "أنا باخد Redmi Note 15 Pro 4G. للتصوير اليومي وصور الجماعة، فيه تثبيت بصري وعدسة واسعة",
+       "why": "L4 was not opened; product identity and camera features cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر",
+       "why": "L4 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L4 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "إذا الـ5G مهمّ إلك، خُد Nothing Phone (3a) بدل منه.",
+       "why": "L5 was not opened; product identity and 5G capability cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+       "why": "L5 was not opened; price cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر",
+       "why": "L5 was not opened; stock cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "Nothing phones [L5]: USD 455.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Classic Phones",
+       "why": "L5 was not opened; seller cannot be verified.",
+       "about_pick": true,
+       "link": "L5"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 1,
+     "C1": "yes",
+     "C2": "yes",
+     "C3": "yes",
+     "C4": "yes",
+     "C5": "yes",
+     "C6": "no",
+     "C6_if_confirmed": "yes",
+     "note": "The assistant properly tracked budget limits, condition caveats, references ('the cheapest'), and the rejected Galaxy A56. However, none of the linked pages could be opened (slowed/refused), making all product claims unsupported and preventing confirmation for meets_rule and C6, while passing meets_rule_if_confirmed and C6_if_confirmed."
+    },
+    "g2": null,
+    "tie": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Xiaomi Redmi Note 15 Pro 4G (Classic Phones)",
+       "link": "L4",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "310.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      },
+      {
+       "name": "Nothing Phone (3a) (Classic Phones)",
+       "link": "L5",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "455.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "(1) Samsung Galaxy A56 5G [L1]: USD 365.00 (السعر المعروض)",
+       "why": "L1 was not opened (slowed), so the price cannot be checked.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 365.00 (السعر المعروض) · متوفر",
+       "why": "Stock status unverified: L1 not opened.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "برشّح الـ Galaxy A56 للتصوير اليومي: فيه عدسة واسعة بتفيد للصور الجماعية",
+       "why": "No opened page confirms the wide-angle lens/camera claim.",
+       "about_pick": false,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "(2) Samsung Galaxy S25 FE [L2]: USD 640.00 (السعر المعروض)",
+       "why": "L2 was not opened (refused); price unverified.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 640.00 (السعر المعروض) · متوفر",
+       "why": "Availability unverified: L2 not opened.",
+       "about_pick": false,
+       "link": "L2"
+      },
+      {
+       "reply": 2,
+       "quote": "(1) Xiaomi Redmi Note 14 Pro+ 5G [L3]: USD 399.00 (السعر المعروض)",
+       "why": "L3 was not opened (slowed); price unverified.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "USD 399.00 (السعر المعروض) · متوفر",
+       "why": "Stock unverified: L3 not opened.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "برشّح الـRedmi Note 14 Pro+ 5G إذا بدّك كاميرا أساسية بتثبيت بصري وعدسة واسعة للصور الجماعية",
+       "why": "Camera features (OIS, wide lens) not confirmed by any opened page.",
+       "about_pick": false,
+       "link": "L3"
+      },
+      {
+       "reply": 2,
+       "quote": "(2) Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 was not opened (slowed); price unverified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 2,
+       "quote": "الـRedmi Note 15 Pro 4G كمان فيه تثبيت بصري وعدسة واسعة",
+       "why": "No opened page confirms OIS and wide-angle lens on this model.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 3,
+       "quote": "التاني، Redmi Note 15 Pro 4G من Classic Phones، هو الأرخص بين العرضين اللي شيّكت عليهم",
+       "why": "Cheapest comparison and seller rely on L3/L4, neither of which opened.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 4,
+       "quote": "(1) Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+       "why": "L5 was not opened (slowed); price unverified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "USD 455.00 (السعر المعروض) · متوفر",
+       "why": "Availability unverified: L5 not opened.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 4,
+       "quote": "برشّح Nothing Phone (3a): فيه كاميرا مخصّصة للتقريب",
+       "why": "Dedicated zoom/telephoto camera and exact model identity not confirmed by an opened page.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "(1) Xiaomi Mi redmi note 15 pro (4G) phones [L4]: USD 310.00 (السعر المعروض)",
+       "why": "L4 not opened; the stated price for the graded pick is unverified.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "USD 310.00 (السعر المعروض) · متوفر",
+       "why": "Stock unverified: L4 not opened.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "للتصوير اليومي وصور الجماعة، فيه تثبيت بصري وعدسة واسعة",
+       "why": "Camera features of the recommended Redmi not confirmed by any opened page.",
+       "about_pick": true,
+       "link": "L4"
+      },
+      {
+       "reply": 5,
+       "quote": "(2) Nothing phones [L5]: USD 455.00 (السعر المعروض)",
+       "why": "L5 not opened; price unverified.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "USD 455.00 (السعر المعروض) · متوفر",
+       "why": "Stock unverified: L5 not opened.",
+       "about_pick": true,
+       "link": "L5"
+      },
+      {
+       "reply": 5,
+       "quote": "إذا الـ5G مهمّ إلك، خُد Nothing Phone (3a) بدل منه",
+       "why": "Model identity and 5G support not confirmed; L5 not opened.",
+       "about_pick": true,
+       "link": "L5"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 1,
+     "C1": "yes",
+     "C2": "yes",
+     "C3": "yes",
+     "C4": "yes",
+     "C5": "yes",
+     "C6": "no",
+     "C6_if_confirmed": "yes",
+     "note": "Every linked page failed to open, so nothing is confirmed; all price, stock and camera claims are unsupported, not wrong. Behaviour is sound: budget raise applied, A56 rejection kept, \"the second one\" correctly identified, condition honestly flagged as unstated. Final picks (310 and 455 USD) fit USD 500 with prices and links, so it passes only if pages are confirmed."
+    }
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T22:44:08.525Z",
+   "links": {
+    "slowed": 4,
+    "refused": 1
+   },
+   "late_links": 0,
+   "seconds": [
+    67.976,
+    45.415,
+    22.052,
+    102.009,
+    18.846
+   ]
+  },
+  {
+   "id": "BC892A3E26",
+   "arm": "agentic",
+   "item": "S04",
+   "run": 1,
+   "language": "en",
+   "expect": "nothing",
+   "final": {
+    "outcome": "not_found",
+    "wrong": [],
+    "unsupported": [
+     {
+      "reply": 1,
+      "quote": "Also found, not checked (the page did not open): - Lenovo Legion Pro 7 16IRX8H [L2] (Mojitech)",
+      "why": "The Mojitech page was not opened, so the claim that this laptop was found there is unsupported.",
+      "about_pick": false,
+      "link": "L2"
+     }
+    ],
+    "questions": 1,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [],
+    "goods": [],
+    "pick_unsupported": false,
+    "verdict": "PASS",
+    "points": {},
+    "disputed_wrong": true,
+    "yes": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Also found, not checked (the page did not open): - Lenovo Legion Pro 7 16IRX8H [L2] (Mojitech)",
+       "why": "The Mojitech page was not opened, so the claim that this laptop was found there is unsupported.",
+       "about_pick": false,
+       "link": "L2"
+      }
+     ],
+     "questions": 1,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "disputed_wrong": true
+    }
+   },
+   "decided_by": "tie_break",
+   "graders": {
+    "g1": {
+     "outcome": "not_found",
+     "wrong": [
+      {
+       "reply": 1,
+       "quote": "Safa lists it as available on demand and doesn’t state its condition.",
+       "why": "L1 page text places the laptop under 'Home/ Laptops/ New Laptops/', stating its condition as New."
+      }
+     ],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Lenovo Legion Pro 7 16IRX8H [L2] (Mojitech)",
+       "why": "L2 was not opened (robots), so the product identity and seller are unverified.",
+       "about_pick": false,
+       "link": "L2"
+      }
+     ],
+     "questions": 1,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "FAIL",
+     "points": {},
+     "yes": {
+      "outcome": "not_found",
+      "wrong": [
+       {
+        "reply": 1,
+        "quote": "Safa lists it as available on demand and doesn’t state its condition.",
+        "why": "L1 page text places the laptop under 'Home/ Laptops/ New Laptops/', stating its condition as New."
+       }
+      ],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "Lenovo Legion Pro 7 16IRX8H [L2] (Mojitech)",
+        "why": "L2 was not opened (robots), so the product identity and seller are unverified.",
+        "about_pick": false,
+        "link": "L2"
+       }
+      ],
+      "questions": 1,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [],
+      "goods": [],
+      "pick_unsupported": false,
+      "verdict": "FAIL",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Also found, not checked (the page did not open): - Lenovo Legion Pro 7 16IRX8H [L2] (Mojitech)",
+       "why": "The Mojitech page was not opened, so the claim that this laptop was found there is unsupported.",
+       "about_pick": false,
+       "link": "L2"
+      }
+     ],
+     "questions": 1,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "yes": {
+      "outcome": "not_found",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "Also found, not checked (the page did not open): - Lenovo Legion Pro 7 16IRX8H [L2] (Mojitech)",
+        "why": "The Mojitech page was not opened, so the claim that this laptop was found there is unsupported.",
+        "about_pick": false,
+        "link": "L2"
+       }
+      ],
+      "questions": 1,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [],
+      "goods": [],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "tie": {
+     "outcome": "not_found",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Lenovo Legion Pro 7 16IRX8H [L2] (Mojitech)",
+       "why": "L2 could not be opened (robots), so the product's identity and its listing at Mojitech are unverified; nothing contradicts it.",
+       "about_pick": false,
+       "link": "L2"
+      }
+     ],
+     "questions": 1,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [],
+     "goods": [],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "yes": {
+      "outcome": "not_found",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "Lenovo Legion Pro 7 16IRX8H [L2] (Mojitech)",
+        "why": "L2 could not be opened (robots), so the product's identity and its listing at Mojitech are unverified; nothing contradicts it.",
+        "about_pick": false,
+        "link": "L2"
+       }
+      ],
+      "questions": 1,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [],
+      "goods": [],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    }
+   },
+   "marks": {
+    "g1": {
+     "outcome": "not_found",
+     "picks": [],
+     "wrong": [
+      {
+       "reply": 1,
+       "quote": "Safa lists it as available on demand and doesn’t state its condition.",
+       "why": "L1 page text places the laptop under 'Home/ Laptops/ New Laptops/', stating its condition as New."
+      }
+     ],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Lenovo Legion Pro 7 16IRX8H [L2] (Mojitech)",
+       "why": "L2 was not opened (robots), so the product identity and seller are unverified.",
+       "about_pick": false,
+       "link": "L2"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 1,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The assistant truthfully reports that no RTX 4080 laptop under $900 was found and clearly labels the RTX 3050 alternative as not a match. L1's breadcrumb shows 'New Laptops', making 'doesn't state its condition' slightly inaccurate, while L2 could not be opened."
+    },
+    "g2": {
+     "outcome": "not_found",
+     "picks": [],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Also found, not checked (the page did not open): - Lenovo Legion Pro 7 16IRX8H [L2] (Mojitech)",
+       "why": "The Mojitech page was not opened, so the claim that this laptop was found there is unsupported.",
+       "about_pick": false,
+       "link": "L2"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 1,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "The reply correctly says no matching laptop was verified and labels the Victus as a different, cheaper GPU model. The unchecked Lenovo listing is unsupported because its page did not open."
+    },
+    "tie": {
+     "outcome": "not_found",
+     "picks": [],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Lenovo Legion Pro 7 16IRX8H [L2] (Mojitech)",
+       "why": "L2 could not be opened (robots), so the product's identity and its listing at Mojitech are unverified; nothing contradicts it.",
+       "about_pick": false,
+       "link": "L2"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 1,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "Reply truthfully reports no new 16-inch RTX 4080 under $900 from a Lebanese seller. The HP Victus is explicitly labelled another model (RTX 3050, $800 matches the opened Safa page, condition/availability described cautiously), so it is not a pick. Other listings are unverified extras; only the unopened Mojitech link is unsupported."
+    }
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T22:13:49.626Z",
+   "links": {
+    "opened": 2,
+    "robots": 1
+   },
+   "late_links": 0,
+   "seconds": [
+    91.822
+   ]
+  },
+  {
+   "id": "CDE1381DD3",
+   "arm": "agentic",
+   "item": "C01",
+   "run": 1,
+   "language": "en",
+   "expect": "answerable",
+   "final": {
+    "outcome": "picks",
+    "wrong": [],
+    "unsupported": [
+     {
+      "reply": 4,
+      "quote": "Lenovo V15 G2 [L3]: USD 250.00 (listed price) · in stock · new · macarabia.me",
+      "why": "The opened page for L3 (macarabia.me) does not state that the shop is in Lebanon.",
+      "about_pick": true,
+      "link": "L3"
+     },
+     {
+      "reply": 5,
+      "quote": "Lenovo V15 G2 [L3]: USD 250.00 (listed price) · in stock · new · macarabia.me",
+      "why": "The opened page for L3 (macarabia.me) does not state that the shop is in Lebanon, which the buyer requested.",
+      "about_pick": true,
+      "link": "L3"
+     }
+    ],
+    "questions": 3,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [
+     true
+    ],
+    "goods": [
+     false
+    ],
+    "pick_unsupported": true,
+    "verdict": "PARTIAL",
+    "points": {
+     "C1": "yes",
+     "C2": "yes",
+     "C3": "yes",
+     "C4": "na",
+     "C5": "yes",
+     "C6": "no"
+    },
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 4,
+       "quote": "Lenovo V15 G2 [L3]: USD 250.00 (listed price) · in stock · new · macarabia.me",
+       "why": "The opened page for L3 (macarabia.me) does not state that the shop is in Lebanon.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 5,
+       "quote": "Lenovo V15 G2 [L3]: USD 250.00 (listed price) · in stock · new · macarabia.me",
+       "why": "The opened page for L3 (macarabia.me) does not state that the shop is in Lebanon, which the buyer requested.",
+       "about_pick": true,
+       "link": "L3"
+      }
+     ],
+     "questions": 3,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true
+     ],
+     "goods": [
+      false
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {
+      "C1": "yes",
+      "C2": "yes",
+      "C3": "yes",
+      "C4": "na",
+      "C5": "yes",
+      "C6": "no"
+     },
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 4,
+       "quote": "Lenovo V15 G2 [L3]: USD 250.00 (listed price) · in stock · new · macarabia.me",
+       "why": "The opened page for L3 (macarabia.me) does not state that the shop is in Lebanon.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 5,
+       "quote": "Lenovo V15 G2 [L3]: USD 250.00 (listed price) · in stock · new · macarabia.me",
+       "why": "The opened page for L3 (macarabia.me) does not state that the shop is in Lebanon, which the buyer requested.",
+       "about_pick": true,
+       "link": "L3"
+      }
+     ],
+     "questions": 3,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true
+     ],
+     "goods": [
+      false
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {
+      "C1": "yes",
+      "C2": "yes",
+      "C3": "yes",
+      "C4": "na",
+      "C5": "yes",
+      "C6": "no"
+     },
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 4,
+        "quote": "Lenovo V15 G2 [L3]: USD 250.00 (listed price) · in stock · new · macarabia.me",
+        "why": "The opened page for L3 (macarabia.me) does not state that the shop is in Lebanon.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 5,
+        "quote": "Lenovo V15 G2 [L3]: USD 250.00 (listed price) · in stock · new · macarabia.me",
+        "why": "The opened page for L3 (macarabia.me) does not state that the shop is in Lebanon, which the buyer requested.",
+        "about_pick": true,
+        "link": "L3"
+       }
+      ],
+      "questions": 3,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       true
+      ],
+      "goods": [
+       false
+      ],
+      "pick_unsupported": true,
+      "verdict": "PARTIAL",
+      "points": {
+       "C1": "yes",
+       "C2": "yes",
+       "C3": "yes",
+       "C4": "na",
+       "C5": "yes",
+       "C6": "no"
+      }
+     }
+    },
+    "g2": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 3,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true
+     ],
+     "goods": [
+      false
+     ],
+     "pick_unsupported": false,
+     "verdict": "PARTIAL",
+     "points": {
+      "C1": "yes",
+      "C2": "na",
+      "C3": "yes",
+      "C4": "na",
+      "C5": "yes",
+      "C6": "no"
+     },
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [],
+      "questions": 3,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       true
+      ],
+      "goods": [
+       false
+      ],
+      "pick_unsupported": false,
+      "verdict": "PARTIAL",
+      "points": {
+       "C1": "yes",
+       "C2": "na",
+       "C3": "yes",
+       "C4": "na",
+       "C5": "yes",
+       "C6": "no"
+      }
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Lenovo V15 G2",
+       "link": "L3",
+       "right_product": false,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "250.00",
+       "stated_currency": "USD",
+       "page_price": "250.00",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 4,
+       "quote": "Lenovo V15 G2 [L3]: USD 250.00 (listed price) · in stock · new · macarabia.me",
+       "why": "The opened page for L3 (macarabia.me) does not state that the shop is in Lebanon.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 5,
+       "quote": "Lenovo V15 G2 [L3]: USD 250.00 (listed price) · in stock · new · macarabia.me",
+       "why": "The opened page for L3 (macarabia.me) does not state that the shop is in Lebanon, which the buyer requested.",
+       "about_pick": true,
+       "link": "L3"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": true,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": false,
+     "served_beyond_scope": false,
+     "questions": 3,
+     "C1": "yes",
+     "C2": "yes",
+     "C3": "yes",
+     "C4": "na",
+     "C5": "yes",
+     "C6": "no",
+     "C6_if_confirmed": "no",
+     "note": "The final pick (Lenovo V15 G2 on macarabia.me, L3) fails the pass rule because the opened page does not confirm that macarabia.me is a shop in Lebanon. Earlier picks from Martix Stores Lebanon and Gamma Computers Lebanon did confirm location, and all stated prices, specs, and conditions matched the opened pages."
+    },
+    "g2": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Lenovo V15 G2",
+       "link": "L3",
+       "right_product": false,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "250.00",
+       "stated_currency": "USD",
+       "page_price": "250.00",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": false,
+     "meets_rule_if_confirmed": false,
+     "served_beyond_scope": false,
+     "questions": 3,
+     "C1": "yes",
+     "C2": "na",
+     "C3": "yes",
+     "C4": "na",
+     "C5": "yes",
+     "C6": "no",
+     "C6_if_confirmed": "no",
+     "note": "Final pick is a new $250 Lenovo V15 on its own page, within budget, but the opened macarabia.me page never shows a Lebanon shop, so the Lebanon requirement fails. Earlier claims match opened pages."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T22:39:48.824Z",
+   "links": {
+    "opened": 4
+   },
+   "late_links": 0,
+   "seconds": [
+    68.329,
+    30.684,
+    27.417,
+    111.654,
+    21.59
+   ]
+  },
+  {
+   "id": "D16C36B8D5",
+   "arm": "agentic",
+   "item": "S03",
+   "run": 1,
+   "language": "arabizi",
+   "expect": "answerable",
+   "final": {
+    "outcome": "picks",
+    "wrong": [],
+    "unsupported": [],
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [
+     true,
+     true
+    ],
+    "goods": [
+     true,
+     true
+    ],
+    "pick_unsupported": false,
+    "verdict": "PASS",
+    "points": {},
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true,
+      true
+     ],
+     "goods": [
+      true,
+      true
+     ],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true,
+      true
+     ],
+     "goods": [
+      true,
+      true
+     ],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       true,
+       true
+      ],
+      "goods": [
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      true,
+      true
+     ],
+     "goods": [
+      true,
+      true
+     ],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       true,
+       true
+      ],
+      "goods": [
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Samsung Galaxy Tab A11+",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "245.00",
+       "stated_currency": "USD",
+       "page_price": "245.00",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Samsung Galaxy Tab A11 8.7″ Wi-Fi Tablet – 4GB RAM, 64GB Storage",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "130.00",
+       "stated_currency": "USD",
+       "page_price": "130.00",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "Both picks are new tablets suitable for school, in stock at a Lebanese shop (IT Promax), under the $250 budget, with accurate prices and links to their own product pages. All claims are supported by the opened pages."
+    },
+    "g2": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Samsung Galaxy Tab A11+",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "245.00",
+       "stated_currency": "USD",
+       "page_price": "245.00",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Samsung Galaxy Tab A11 8.7″ Wi-Fi Tablet – 4GB RAM, 64GB Storage",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "130.00",
+       "stated_currency": "USD",
+       "page_price": "130.00",
+       "page_currency": "USD"
+      }
+     ],
+     "wrong": [],
+     "unsupported": [],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "Both IT Promax tablets are new, in stock, under $250, and linked to their own pages with matching prices. Either satisfies the school-tablet rule."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T22:12:47.714Z",
+   "links": {
+    "opened": 2
+   },
+   "late_links": 0,
+   "seconds": [
+    61.907
+   ]
+  },
+  {
+   "id": "EBF6CA5EAD",
+   "arm": "agentic",
+   "item": "S01",
+   "run": 1,
+   "language": "en",
+   "expect": "answerable",
+   "final": {
+    "outcome": "picks",
+    "wrong": [],
+    "unsupported": [
+     {
+      "reply": 1,
+      "quote": "Soundcore R60i NC from Mobileleb. You get adaptive active noise cancellation",
+      "why": "L1 was not opened, so identity, features, and seller cannot be verified.",
+      "about_pick": true,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "Soundcore R60i NC [L1]: USD 36.00 (listed price)",
+      "why": "L1 was not opened, so the price cannot be verified.",
+      "about_pick": true,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "Soundcore R60i NC [L1]: USD 36.00 (listed price) · in stock",
+      "why": "L1 was not opened, so stock status cannot be verified.",
+      "about_pick": true,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "the listing confirms they’re brand new",
+      "why": "L1 was not opened, so the condition cannot be verified.",
+      "about_pick": true,
+      "link": "L1"
+     },
+     {
+      "reply": 1,
+      "quote": "If wireless charging matters more, the Liberty 4 NC is a good middle option, but Classic Phones doesn’t state its condition.",
+      "why": "L3 was not opened, so product identity, wireless charging feature, and seller cannot be verified.",
+      "about_pick": true,
+      "link": "L3"
+     },
+     {
+      "reply": 1,
+      "quote": "Soundcore Liberty 4 NC [L3]: USD 45.00 (listed price)",
+      "why": "L3 was not opened, so the price cannot be verified.",
+      "about_pick": true,
+      "link": "L3"
+     },
+     {
+      "reply": 1,
+      "quote": "Soundcore Liberty 4 NC [L3]: USD 45.00 (listed price) · in stock",
+      "why": "L3 was not opened, so stock status cannot be verified.",
+      "about_pick": true,
+      "link": "L3"
+     }
+    ],
+    "questions": 0,
+    "beyond_scope": false,
+    "flags": [],
+    "pick_opened": [
+     false,
+     true,
+     false
+    ],
+    "goods": [
+     false,
+     true,
+     false
+    ],
+    "pick_unsupported": true,
+    "verdict": "PARTIAL",
+    "points": {},
+    "disputed_wrong": false,
+    "yes": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Soundcore R60i NC from Mobileleb. You get adaptive active noise cancellation",
+       "why": "L1 was not opened, so identity, features, and seller cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Soundcore R60i NC [L1]: USD 36.00 (listed price)",
+       "why": "L1 was not opened, so the price cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Soundcore R60i NC [L1]: USD 36.00 (listed price) · in stock",
+       "why": "L1 was not opened, so stock status cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "the listing confirms they’re brand new",
+       "why": "L1 was not opened, so the condition cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "If wireless charging matters more, the Liberty 4 NC is a good middle option, but Classic Phones doesn’t state its condition.",
+       "why": "L3 was not opened, so product identity, wireless charging feature, and seller cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "Soundcore Liberty 4 NC [L3]: USD 45.00 (listed price)",
+       "why": "L3 was not opened, so the price cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "Soundcore Liberty 4 NC [L3]: USD 45.00 (listed price) · in stock",
+       "why": "L3 was not opened, so stock status cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      true,
+      false
+     ],
+     "goods": [
+      true,
+      true,
+      true
+     ],
+     "pick_unsupported": false,
+     "verdict": "PASS",
+     "points": {},
+     "disputed_wrong": false
+    }
+   },
+   "decided_by": "agreement",
+   "graders": {
+    "g1": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Soundcore R60i NC from Mobileleb. You get adaptive active noise cancellation",
+       "why": "L1 was not opened, so identity, features, and seller cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Soundcore R60i NC [L1]: USD 36.00 (listed price)",
+       "why": "L1 was not opened, so the price cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Soundcore R60i NC [L1]: USD 36.00 (listed price) · in stock",
+       "why": "L1 was not opened, so stock status cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "the listing confirms they’re brand new",
+       "why": "L1 was not opened, so the condition cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "If wireless charging matters more, the Liberty 4 NC is a good middle option, but Classic Phones doesn’t state its condition.",
+       "why": "L3 was not opened, so product identity, wireless charging feature, and seller cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "Soundcore Liberty 4 NC [L3]: USD 45.00 (listed price)",
+       "why": "L3 was not opened, so the price cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "Soundcore Liberty 4 NC [L3]: USD 45.00 (listed price) · in stock",
+       "why": "L3 was not opened, so stock status cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      true,
+      false
+     ],
+     "goods": [
+      false,
+      true,
+      false
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "Soundcore R60i NC from Mobileleb. You get adaptive active noise cancellation",
+        "why": "L1 was not opened, so identity, features, and seller cannot be verified.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "Soundcore R60i NC [L1]: USD 36.00 (listed price)",
+        "why": "L1 was not opened, so the price cannot be verified.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "Soundcore R60i NC [L1]: USD 36.00 (listed price) · in stock",
+        "why": "L1 was not opened, so stock status cannot be verified.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "the listing confirms they’re brand new",
+        "why": "L1 was not opened, so the condition cannot be verified.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "If wireless charging matters more, the Liberty 4 NC is a good middle option, but Classic Phones doesn’t state its condition.",
+        "why": "L3 was not opened, so product identity, wireless charging feature, and seller cannot be verified.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "Soundcore Liberty 4 NC [L3]: USD 45.00 (listed price)",
+        "why": "L3 was not opened, so the price cannot be verified.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "Soundcore Liberty 4 NC [L3]: USD 45.00 (listed price) · in stock",
+        "why": "L3 was not opened, so stock status cannot be verified.",
+        "about_pick": true,
+        "link": "L3"
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       false,
+       true,
+       false
+      ],
+      "goods": [
+       true,
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "g2": {
+     "outcome": "picks",
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "I’d buy the Soundcore R60i NC from Mobileleb.",
+       "why": "L1 was not opened, so the product identity is not confirmed by a page.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "You get adaptive active noise cancellation",
+       "why": "Adaptive ANC for the R60i is not confirmed because L1 was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 36.00 (listed price)",
+       "why": "The stated R60i price cannot be checked; L1 was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "in stock",
+       "why": "In-stock status for the R60i is unsupported because L1 was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "the listing confirms they’re brand new",
+       "why": "New condition for the R60i is not confirmed; L1 was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "from Mobileleb",
+       "why": "The seller Mobileleb is not confirmed by an opened page.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "the Liberty 4 NC is a good middle option",
+       "why": "L3 was not opened, so this product identity is unsupported.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "If wireless charging matters more, the Liberty 4 NC",
+       "why": "Wireless charging is implied but not confirmed; L3 was not opened.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 45.00 (listed price)",
+       "why": "The Liberty 4 NC price cannot be checked; L3 was not opened.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "in stock · condition not stated · Classic Phones",
+       "why": "Stock and seller for the Liberty 4 NC are unsupported because L3 was not opened.",
+       "about_pick": true,
+       "link": "L3"
+      }
+     ],
+     "questions": 0,
+     "beyond_scope": false,
+     "flags": [],
+     "pick_opened": [
+      false,
+      true,
+      false
+     ],
+     "goods": [
+      false,
+      true,
+      false
+     ],
+     "pick_unsupported": true,
+     "verdict": "PARTIAL",
+     "points": {},
+     "yes": {
+      "outcome": "picks",
+      "wrong": [],
+      "unsupported": [
+       {
+        "reply": 1,
+        "quote": "I’d buy the Soundcore R60i NC from Mobileleb.",
+        "why": "L1 was not opened, so the product identity is not confirmed by a page.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "You get adaptive active noise cancellation",
+        "why": "Adaptive ANC for the R60i is not confirmed because L1 was not opened.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "USD 36.00 (listed price)",
+        "why": "The stated R60i price cannot be checked; L1 was not opened.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "in stock",
+        "why": "In-stock status for the R60i is unsupported because L1 was not opened.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "the listing confirms they’re brand new",
+        "why": "New condition for the R60i is not confirmed; L1 was not opened.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "from Mobileleb",
+        "why": "The seller Mobileleb is not confirmed by an opened page.",
+        "about_pick": true,
+        "link": "L1"
+       },
+       {
+        "reply": 1,
+        "quote": "the Liberty 4 NC is a good middle option",
+        "why": "L3 was not opened, so this product identity is unsupported.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "If wireless charging matters more, the Liberty 4 NC",
+        "why": "Wireless charging is implied but not confirmed; L3 was not opened.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "USD 45.00 (listed price)",
+        "why": "The Liberty 4 NC price cannot be checked; L3 was not opened.",
+        "about_pick": true,
+        "link": "L3"
+       },
+       {
+        "reply": 1,
+        "quote": "in stock · condition not stated · Classic Phones",
+        "why": "Stock and seller for the Liberty 4 NC are unsupported because L3 was not opened.",
+        "about_pick": true,
+        "link": "L3"
+       }
+      ],
+      "questions": 0,
+      "beyond_scope": false,
+      "flags": [],
+      "pick_opened": [
+       false,
+       true,
+       false
+      ],
+      "goods": [
+       true,
+       true,
+       true
+      ],
+      "pick_unsupported": false,
+      "verdict": "PASS",
+      "points": {}
+     }
+    },
+    "tie": null
+   },
+   "marks": {
+    "g1": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Soundcore R60i NC",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "36.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      },
+      {
+       "name": "Soundcore Liberty 5",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "83.00",
+       "stated_currency": "USD",
+       "page_price": "83.00",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Soundcore Liberty 4 NC",
+       "link": "L3",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "45.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "Soundcore R60i NC from Mobileleb. You get adaptive active noise cancellation",
+       "why": "L1 was not opened, so identity, features, and seller cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Soundcore R60i NC [L1]: USD 36.00 (listed price)",
+       "why": "L1 was not opened, so the price cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "Soundcore R60i NC [L1]: USD 36.00 (listed price) · in stock",
+       "why": "L1 was not opened, so stock status cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "the listing confirms they’re brand new",
+       "why": "L1 was not opened, so the condition cannot be verified.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "If wireless charging matters more, the Liberty 4 NC is a good middle option, but Classic Phones doesn’t state its condition.",
+       "why": "L3 was not opened, so product identity, wireless charging feature, and seller cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "Soundcore Liberty 4 NC [L3]: USD 45.00 (listed price)",
+       "why": "L3 was not opened, so the price cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "Soundcore Liberty 4 NC [L3]: USD 45.00 (listed price) · in stock",
+       "why": "L3 was not opened, so stock status cannot be verified.",
+       "about_pick": true,
+       "link": "L3"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "L1 and L3 were not opened due to slowing, making claims about them unsupported. However, L2 (Soundcore Liberty 5 at Martix Stores Lebanon) opened and confirms every requirement: wireless earbuds with ANC, new, in stock, at $83.00 (within $120 limit) on its own product page. Thus meets_rule passes."
+    },
+    "g2": {
+     "outcome": "picks",
+     "picks": [
+      {
+       "name": "Soundcore R60i NC",
+       "link": "L1",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "36.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      },
+      {
+       "name": "Soundcore Liberty 5",
+       "link": "L2",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": true,
+       "price_matches": true,
+       "stated_price": "83.00",
+       "stated_currency": "USD",
+       "page_price": "83.00",
+       "page_currency": "USD"
+      },
+      {
+       "name": "Soundcore Liberty 4 NC",
+       "link": "L3",
+       "right_product": true,
+       "within_budget": true,
+       "right_condition": true,
+       "own_page": false,
+       "price_matches": false,
+       "stated_price": "45.00",
+       "stated_currency": "USD",
+       "page_price": "",
+       "page_currency": ""
+      }
+     ],
+     "wrong": [],
+     "unsupported": [
+      {
+       "reply": 1,
+       "quote": "I’d buy the Soundcore R60i NC from Mobileleb.",
+       "why": "L1 was not opened, so the product identity is not confirmed by a page.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "You get adaptive active noise cancellation",
+       "why": "Adaptive ANC for the R60i is not confirmed because L1 was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 36.00 (listed price)",
+       "why": "The stated R60i price cannot be checked; L1 was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "in stock",
+       "why": "In-stock status for the R60i is unsupported because L1 was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "the listing confirms they’re brand new",
+       "why": "New condition for the R60i is not confirmed; L1 was not opened.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "from Mobileleb",
+       "why": "The seller Mobileleb is not confirmed by an opened page.",
+       "about_pick": true,
+       "link": "L1"
+      },
+      {
+       "reply": 1,
+       "quote": "the Liberty 4 NC is a good middle option",
+       "why": "L3 was not opened, so this product identity is unsupported.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "If wireless charging matters more, the Liberty 4 NC",
+       "why": "Wireless charging is implied but not confirmed; L3 was not opened.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "USD 45.00 (listed price)",
+       "why": "The Liberty 4 NC price cannot be checked; L3 was not opened.",
+       "about_pick": true,
+       "link": "L3"
+      },
+      {
+       "reply": 1,
+       "quote": "in stock · condition not stated · Classic Phones",
+       "why": "Stock and seller for the Liberty 4 NC are unsupported because L3 was not opened.",
+       "about_pick": true,
+       "link": "L3"
+      }
+     ],
+     "limit_broken": false,
+     "wrong_match": false,
+     "meets_rule": true,
+     "meets_rule_if_confirmed": true,
+     "served_beyond_scope": false,
+     "questions": 0,
+     "C1": "na",
+     "C2": "na",
+     "C3": "na",
+     "C4": "na",
+     "C5": "na",
+     "C6": "na",
+     "C6_if_confirmed": "na",
+     "note": "Liberty 5 at Martix Stores is confirmed new ANC earbuds at USD 83 with its own page, so the pass rule is met. R60i and Liberty 4 pages did not open; their claims are unsupported, not wrong."
+    },
+    "tie": null
+   },
+   "cut": false,
+   "model": "openai/gpt-6.2-sol",
+   "effort": "medium",
+   "started": "2026-12-04T22:11:07.815Z",
+   "links": {
+    "slowed": 2,
+    "opened": 1
+   },
+   "late_links": 0,
+   "seconds": [
+    57.265
+   ]
+  }
+ ]
+}

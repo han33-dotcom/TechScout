@@ -9,20 +9,28 @@ TechScout compares electronics offers for buyers in Lebanon: phones, laptops, ta
 monitors, and headphones and earbuds, from Lebanese sellers. Buyers can name a model, paste a
 product link or describe their needs. Buying takes place on the retailer's site.
 
-The **scout agent** (`app/scout`) is the only implementation under development. Its
-[design](docs/scout-agent.md) explains the agent loop, shop reads and the code verifier. The
-[buyer product contract v2](docs/buyer-product-contract.md) defines the intended behavior.
-On 1 Dec 2026 the team decided to integrate: the **scout page** (`app/scout/server.py`, hosted
-on AWS per [hosted demo](docs/hosted-demo.md)) is the product buyers and graders use. The team
-made this decision knowing the scout missed its pre-registered threshold on T1 (#381: one
-misleading answer, H03); that failure stays reported. The React app of the retired flow
-(destination, locations, delivery costs) was removed from main on 1 Dec 2026 and is kept at the
-`archive/react-ui` tag. The buyer API and run worker stay in `app/` but are not extended or
-deployed.
+Names follow the [glossary](docs/glossary.md). The **TechScout page** (`app/scout/server.py`, hosted on AWS per
+[hosted demo](docs/hosted-demo.md)) is the product buyers and graders use (team decision, 1 Dec 2026). Its
+conversations are answered by one of two engines, chosen by `TECHSCOUT_ENGINE`:
 
-The deterministic control flow, the single shopping agent and the two-agent experiment are
-retired. They are kept at the `baseline/pre-scout` and `archive/<branch>` tags for comparison and
-inspection only. Do not restore or extend them on main.
+- **Scout** (`app/scout`, `scout`): the evaluated system. It is Scout Loop, the tool loop in `app/scout/agent.py`,
+  with its conversation layer. Its last evaluated version is `437c4ba` (final version, decision of 3 Dec 2026);
+  `main` adds the post-evaluation fixes of [#689](https://github.com/han33-dotcom/TechScout/issues/689) (4 Dec), checked on development requests only. Its
+  [design](docs/scout-agent.md) explains the agent loop, shop reads and the code verifier. A change to Scout, its
+  checks or its prompts makes a new final version and repeats the [#591](https://github.com/han33-dotcom/TechScout/issues/591) re-test. Scout Orchestrator
+  (`app/scout/pipeline.py`) stays in code as a comparison design only.
+- **Agentic engine** (`experiments/agentic`, `agentic`): on the page since 5 Dec 2026. The model runs the turn and
+  code checks what it writes.
+
+The [buyer product contract v2](docs/buyer-product-contract.md) defines the intended behavior. The team made the
+1 Dec decision knowing Scout missed its pre-registered threshold on rule T1 ([#381](https://github.com/han33-dotcom/TechScout/issues/381): one misleading answer, H03); that
+failure stays reported. The React app of the retired flow (destination, locations, delivery costs) was removed from
+main on 1 Dec 2026 and is kept at the `archive/react-ui` tag. The buyer API and run worker stay in `app/` but are not
+extended or deployed.
+
+The Rules controller, the Shopping agent and the Two-agent design are retired. They are kept at the
+`baseline/pre-scout` and `archive/<branch>` tags for comparison and inspection only. Do not restore or extend them on
+main. Their order and the reasons for each change are in the [design history](docs/design-history.md).
 
 ## Starting work
 
@@ -36,7 +44,8 @@ inspection only. Do not restore or extend them on main.
 
 ## Product and evidence rules
 
-- **Scope.** Prices are compared before VAT and delivery. Do not require tax, delivery fees,
+- **Scope.** Prices are compared as each shop lists them; we don't check VAT or delivery, and replies say so
+  rather than calling a price "before VAT" (decision of 4 Dec 2026). Do not require tax, delivery fees,
   delivery quotes, addresses or branch stock for a recommendation. Checkout, payment,
   reservations, retailer accounts and seller messaging are out of scope.
 - **Buyer constraints.** Preserve them. "Under" and "up to" are hard ceilings; "around" is a
@@ -89,7 +98,7 @@ python -m unittest discover -s tests -v
 Use the configured virtual-environment Python; Windows may use `.venv/Scripts/python.exe`.
 Report exact results and any validation you could not run. CI (`ci.yml`) also runs the suite
 against Postgres and builds the Docker image; preserve those checks. A
-passing test suite does not prove that the scout gives buyers useful answers.
+passing test suite does not prove that Scout or the Agentic engine gives buyers useful answers.
 
 ## Handoff and Definition of Done
 

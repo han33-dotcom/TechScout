@@ -45,19 +45,19 @@ def detect(text: str | None) -> str:
 
 TEXT = {
     'scope': {
-        'en': 'Prices are the listed prices, before VAT and delivery.',
-        'ar': 'الأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.',
-        'arabizi': 'Hayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.',
+        'en': "Prices are the shops' listed prices as shown. We don't check VAT or delivery.",
+        'ar': 'الأسعار هي الأسعار المعلنة في المتاجر كما هي. لا نتحقق من الضريبة أو التوصيل.',
+        'arabizi': 'Hayde l as3ar l ma3rouda bel mahallet metel ma hiye. Ma mnet2akkad men el TVA wala el delivery.',
     },
     'scope_pipeline': {
-        'en': "Prices are the shops' listed prices, before delivery and VAT. You buy on the shop's own site.",
-        'ar': 'الأسعار هي الأسعار المعلنة في المتاجر، قبل التوصيل والضريبة. الشراء يتم على موقع المتجر نفسه.',
-        'arabizi': 'Hayde l as3ar l ma3rouda bel mahallet, abel el delivery wel TVA. Btechtere 3a site el mahal nafso.',
+        'en': "Prices are the shops' listed prices as shown. We don't check VAT or delivery. You buy on the shop's own site.",
+        'ar': 'الأسعار هي الأسعار المعلنة في المتاجر كما هي. لا نتحقق من الضريبة أو التوصيل. الشراء يتم على موقع المتجر نفسه.',
+        'arabizi': 'Hayde l as3ar l ma3rouda bel mahallet metel ma hiye. Ma mnet2akkad men el TVA wala el delivery. Btechtere 3a site el mahal nafso.',
     },
     'unstated': {
-        'en': "I couldn't verify these are new; the shop doesn't say: {shops}.",
-        'ar': 'لم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: {shops}.',
-        'arabizi': "Ma 2deret et2akkad enno jdid, el mahal ma byezkor: {shops}.",
+        'en': "I couldn't confirm from the shop pages that these are new: {shops}.",
+        'ar': 'لم أتمكن من التأكد من صفحات المتاجر أنها جديدة: {shops}.',
+        'arabizi': "Ma 2deret et2akkad men safhet el mahal enno jdid: {shops}.",
     },
     'none_confirmed': {
         'en': 'No suitable offer could be confirmed at the shops checked.',
@@ -380,6 +380,34 @@ TEXT = {
         'ar': 'غير متوفر حسب صفحته',
         'arabizi': 'mesh mawjoud 7asab el page',
     },
+    # The chat (#665). 'shortened': after a summary that lost the sentences code could not confirm
+    # (``agent.salvaged``). 'replaced_brief': instead of a replaced summary, above the cards (the cards show each
+    # offer, so it is not listed again as text).
+    'shortened': {
+        'en': "I left out a part I couldn't confirm on the shop pages.",
+        'ar': 'حذفت جزءاً لم أستطع تأكيده من صفحات المتاجر.',
+        'arabizi': 'Shelt jez2 ma 2deret akkdo men safa7at el mahallet.',
+    },
+    'replaced_brief': {
+        'en': 'Here is what the shop pages confirm.',
+        'ar': 'هذا ما تؤكده صفحات المتاجر.',
+        'arabizi': 'Hayda li bi2akkdo safa7at el mahallet.',
+    },
+    'unconfirmed_reqs': {
+        'en': 'Not confirmed on the shop page: {items}.',
+        'ar': 'غير مؤكد من صفحة المتجر: {items}.',
+        'arabizi': 'Mesh m2akkad men safhet el mahal: {items}.',
+    },
+    'lowest_listed': {
+        'en': 'The lowest listed price among the best matches is {price}, at {shop}.',
+        'ar': 'أقل سعر معلن بين أفضل النتائج هو {price} لدى {shop}.',
+        'arabizi': 'A2al se3er ma3roud ben a7san el khiyarat howwe {price}, 3and {shop}.',
+    },
+    'lowest_listed_new': {
+        'en': 'The lowest one the shop lists as new is {price}, at {shop}.',
+        'ar': 'وأقلها سعراً مما يذكر المتجر أنه جديد هو {price} لدى {shop}.',
+        'arabizi': 'W a2al wa7ad el mahal kateb enno jdid howwe {price}, 3and {shop}.',
+    },
     'searched_live': {
         'en': 'Searched live: no fresh catalogue for {shops}.',
         'ar': 'تم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: {shops}.',
@@ -405,12 +433,12 @@ def t(key: str, lang: str = 'en', **values) -> str:
 
 
 def has_scope_note(message: str, lang: str) -> bool:
-    """Whether a message already says that prices are before VAT and delivery, in its own language."""
+    """Whether a message already says how its prices stand on VAT and delivery, in its own language."""
     low = (message or '').lower()
-    if 'before' in low and 'vat' in low and 'delivery' in low:
+    if 'vat' in low and 'delivery' in low:
         return True
     if lang == 'ar':
-        return 'قبل' in message and 'الضريبة' in message and 'التوصيل' in message
+        return 'الضريبة' in message and 'التوصيل' in message
     if lang == 'arabizi':
-        return 'abel' in low and ('tva' in low or 'vat' in low) and 'delivery' in low
+        return ('tva' in low or 'vat' in low) and 'delivery' in low
     return False

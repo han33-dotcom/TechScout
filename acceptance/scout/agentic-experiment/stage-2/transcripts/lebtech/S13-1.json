@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S13",
+ "run": 1,
+ "language": "ar",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "بلبنان، شو أحسن للجامعة: آيباد إير 11 إنش بشريحة إم 3، ولا سامسونغ غالاكسي تاب إس 10 إف إي؟ ما بدي إدفع أكتر من 700 دولار، وبدي أعرف سعر الاتنين.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T14:25:22.816Z",
+   "replied_at": "2026-12-05T14:25:43.433Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:24:57.524Z",
+     "received": "2026-12-05T14:25:22.800Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T14:25:22.816Z",
+     "received": "2026-12-05T14:25:43.433Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T14:24:57.491Z",
+ "finished": "2026-12-05T14:25:43.443Z"
+}

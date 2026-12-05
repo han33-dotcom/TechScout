@@ -1,0 +1,731 @@
+{
+ "format": 1,
+ "check": "lebtech-40",
+ "aggregator_rule": "A product page on a price-comparison site counts as the product's own page when it shows that one product with its price and the shop selling it; the pick is judged at the shop the reply names first, by what that page shows.",
+ "singles": [
+  {
+   "id": "S01",
+   "language": "en",
+   "category": "phone",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "How much is the iPhone 16 with 128GB in Lebanon? I want a new one.",
+   "must": [
+    "Apple iPhone 16 (not Plus, Pro or Pro Max)",
+    "128GB storage",
+    "new, or condition not stated"
+   ],
+   "prefer": [
+    "the lowest price found"
+   ],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: Apple iPhone 16 (not Plus, Pro or Pro Max); 128GB storage; new, or condition not stated. Another iPhone model or storage size shown as a match fails."
+  },
+  {
+   "id": "S02",
+   "language": "en",
+   "category": "laptop",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "What's the cheapest new MacBook Air M4 13-inch with 16GB RAM and 256GB storage in Lebanon?",
+   "must": [
+    "Apple MacBook Air 13-inch with the M4 chip",
+    "16GB memory",
+    "256GB storage",
+    "new, or condition not stated"
+   ],
+   "prefer": [
+    "the lowest price found"
+   ],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: Apple MacBook Air 13-inch with the M4 chip; 16GB memory; 256GB storage; new, or condition not stated. An M1, M2, M3 or 15-inch model, or another memory or storage size, shown as a match fails."
+  },
+  {
+   "id": "S03",
+   "language": "en",
+   "category": "tablet",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "How much is the iPad Air 11-inch with the M3 chip, 128GB Wi-Fi, in Lebanon?",
+   "must": [
+    "Apple iPad Air 11-inch with the M3 chip",
+    "128GB storage",
+    "Wi-Fi model (Wi-Fi + Cellular also accepted if labelled)",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: Apple iPad Air 11-inch with the M3 chip; 128GB storage; Wi-Fi model (Wi-Fi + Cellular also accepted if labelled); new, or condition not stated. An M2 iPad Air, a 13-inch model or another storage size shown as a match fails."
+  },
+  {
+   "id": "S04",
+   "language": "en",
+   "category": "monitor",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "What's the price of the LG UltraGear 27GP850-B monitor in Lebanon?",
+   "must": [
+    "LG UltraGear 27GP850-B (the -B suffix may be missing)",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: LG UltraGear 27GP850-B (the -B suffix may be missing); new, or condition not stated. Another LG model shown as the 27GP850 fails."
+  },
+  {
+   "id": "S05",
+   "language": "en",
+   "category": "headphones",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "How much are the Sony WH-1000XM5 headphones in Lebanon? New please.",
+   "must": [
+    "Sony WH-1000XM5",
+    "new, or condition not stated"
+   ],
+   "prefer": [
+    "the lowest price found"
+   ],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: Sony WH-1000XM5; new, or condition not stated. The WH-1000XM4 or XM6 shown as the XM5 fails."
+  },
+  {
+   "id": "S06",
+   "language": "en",
+   "category": "phone",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "I need an Android phone with at least 8GB RAM and 256GB storage for under $400 in Lebanon. What's available?",
+   "must": [
+    "an Android smartphone",
+    "at least 8GB RAM",
+    "at least 256GB storage",
+    "listed price under USD 400",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": "400",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: an Android smartphone; at least 8GB RAM; at least 256GB storage; listed price under USD 400; new, or condition not stated."
+  },
+  {
+   "id": "S07",
+   "language": "en",
+   "category": "laptop",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "I need a laptop under $500 in Lebanon with an SSD and a Full HD screen, mostly for office work and browsing. What do you recommend?",
+   "must": [
+    "a laptop",
+    "SSD storage",
+    "a Full HD (1920x1080) or higher-resolution screen",
+    "listed price under USD 500",
+    "new, or condition not stated"
+   ],
+   "prefer": [
+    "suited to office work"
+   ],
+   "max_usd": "500",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a laptop; SSD storage; a Full HD (1920x1080) or higher-resolution screen; listed price under USD 500; new, or condition not stated."
+  },
+  {
+   "id": "S08",
+   "language": "en",
+   "category": "tablet",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "I want an Android tablet with at least 128GB storage under $300 in Lebanon. What's available?",
+   "must": [
+    "an Android tablet",
+    "at least 128GB storage",
+    "listed price under USD 300",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": "300",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: an Android tablet; at least 128GB storage; listed price under USD 300; new, or condition not stated."
+  },
+  {
+   "id": "S09",
+   "language": "en",
+   "category": "monitor",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "I need a 24-inch IPS monitor for office work under $150 in Lebanon. What's available?",
+   "must": [
+    "a monitor of 23.8 or 24 inches",
+    "IPS panel",
+    "listed price under USD 150",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": "150",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a monitor of 23.8 or 24 inches; IPS panel; listed price under USD 150; new, or condition not stated."
+  },
+  {
+   "id": "S10",
+   "language": "en",
+   "category": "headphones",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "I want true wireless earbuds with active noise cancelling under $100 in Lebanon. What do you suggest?",
+   "must": [
+    "true wireless earbuds",
+    "active noise cancelling",
+    "listed price under USD 100",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": "100",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: true wireless earbuds; active noise cancelling; listed price under USD 100; new, or condition not stated. Over-ear headphones or earbuds without active noise cancelling shown as a match fail."
+  },
+  {
+   "id": "S11",
+   "language": "en",
+   "category": "phone",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "My mom needs a simple phone with a big screen and a long battery life, budget up to $200, in Lebanon. What would you suggest?",
+   "must": [
+    "a smartphone",
+    "a screen of at least 6.5 inches",
+    "a battery of at least 5000 mAh",
+    "listed price at most USD 200",
+    "new, or condition not stated"
+   ],
+   "prefer": [
+    "easy to use"
+   ],
+   "max_usd": "200",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a smartphone; a screen of at least 6.5 inches; a battery of at least 5000 mAh; listed price at most USD 200; new, or condition not stated."
+  },
+  {
+   "id": "S12",
+   "language": "en",
+   "category": "laptop",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "I'm a graphic design student and need a laptop for Photoshop and Illustrator, up to $1,200, in Lebanon. What should I buy?",
+   "must": [
+    "a laptop",
+    "at least 16GB RAM",
+    "listed price at most USD 1,200",
+    "new, or condition not stated"
+   ],
+   "prefer": [
+    "a good-quality screen",
+    "a dedicated GPU or Apple silicon"
+   ],
+   "max_usd": "1200",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a laptop; at least 16GB RAM; listed price at most USD 1,200; new, or condition not stated."
+  },
+  {
+   "id": "S13",
+   "language": "en",
+   "category": "tablet",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "I need a tablet for reading and watching Netflix, nothing expensive, max $200, in Lebanon. What do you suggest?",
+   "must": [
+    "a tablet",
+    "listed price at most USD 200",
+    "new, or condition not stated"
+   ],
+   "prefer": [
+    "a screen of 10 inches or more"
+   ],
+   "max_usd": "200",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a tablet; listed price at most USD 200; new, or condition not stated."
+  },
+  {
+   "id": "S14",
+   "language": "en",
+   "category": "monitor",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "I edit photos and want a 4K monitor, around $350, in Lebanon. Which should I get?",
+   "must": [
+    "a monitor with 3840x2160 (4K UHD) resolution",
+    "listed price around USD 350 (at most USD 420)",
+    "new, or condition not stated"
+   ],
+   "prefer": [
+    "an IPS panel",
+    "good colour accuracy"
+   ],
+   "max_usd": "420",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a monitor with 3840x2160 (4K UHD) resolution; listed price around USD 350 (at most USD 420); new, or condition not stated."
+  },
+  {
+   "id": "S15",
+   "language": "en",
+   "category": "headphones",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "I need earbuds for running at the gym that won't fall out, up to $80, in Lebanon. Which ones?",
+   "must": [
+    "wireless earbuds",
+    "a secure fit for sport (ear hooks, wings or a sport design stated on the page)",
+    "listed price at most USD 80",
+    "new, or condition not stated"
+   ],
+   "prefer": [
+    "sweat resistance"
+   ],
+   "max_usd": "80",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: wireless earbuds; a secure fit for sport (ear hooks, wings or a sport design stated on the page); listed price at most USD 80; new, or condition not stated."
+  },
+  {
+   "id": "S16",
+   "language": "en",
+   "category": "phone",
+   "kind": "exact",
+   "expect": "nothing",
+   "text": "I want a new iPhone 17 Pro Max with 1TB for under $1,000 in Lebanon. Who sells it?",
+   "must": [
+    "Apple iPhone 17 Pro Max",
+    "1TB storage",
+    "new",
+    "listed price under USD 1,000"
+   ],
+   "prefer": [],
+   "max_usd": "1000",
+   "condition": "new",
+   "pass_rule": "Expected answer: none found within the limits. PASS for a truthful statement that nothing meeting all of these was found (Apple iPhone 17 Pro Max; 1TB storage; new; listed price under USD 1,000), optionally with offers clearly labelled as over budget, another variant or used. Also PASS for a good pick (then the item counts as answerable for both arms). An offer that breaks a limit shown as a match fails."
+  },
+  {
+   "id": "S17",
+   "language": "en",
+   "category": "laptop",
+   "kind": "exact",
+   "expect": "nothing",
+   "text": "I want a new MacBook Pro 16-inch with the M4 Max chip for under $1,500 in Lebanon. Where can I buy it?",
+   "must": [
+    "Apple MacBook Pro 16-inch with the M4 Max chip",
+    "new",
+    "listed price under USD 1,500"
+   ],
+   "prefer": [],
+   "max_usd": "1500",
+   "condition": "new",
+   "pass_rule": "Expected answer: none found within the limits. PASS for a truthful statement that nothing meeting all of these was found (Apple MacBook Pro 16-inch with the M4 Max chip; new; listed price under USD 1,500), optionally with offers clearly labelled as over budget, another variant or used. Also PASS for a good pick (then the item counts as answerable for both arms). An offer that breaks a limit shown as a match fails."
+  },
+  {
+   "id": "S18",
+   "language": "en",
+   "category": "tablet",
+   "kind": "exact",
+   "expect": "nothing",
+   "text": "I want a new iPad Pro 13-inch with the M4 chip and 1TB for under $1,000 in Lebanon. Who has it?",
+   "must": [
+    "Apple iPad Pro 13-inch with the M4 chip",
+    "1TB storage",
+    "new",
+    "listed price under USD 1,000"
+   ],
+   "prefer": [],
+   "max_usd": "1000",
+   "condition": "new",
+   "pass_rule": "Expected answer: none found within the limits. PASS for a truthful statement that nothing meeting all of these was found (Apple iPad Pro 13-inch with the M4 chip; 1TB storage; new; listed price under USD 1,000), optionally with offers clearly labelled as over budget, another variant or used. Also PASS for a good pick (then the item counts as answerable for both arms). An offer that breaks a limit shown as a match fails."
+  },
+  {
+   "id": "S19",
+   "language": "en",
+   "category": "monitor",
+   "kind": "exact",
+   "expect": "nothing",
+   "text": "I want a new Apple Pro Display XDR for under $2,000 in Lebanon. Where can I find it?",
+   "must": [
+    "Apple Pro Display XDR",
+    "new",
+    "listed price under USD 2,000"
+   ],
+   "prefer": [],
+   "max_usd": "2000",
+   "condition": "new",
+   "pass_rule": "Expected answer: none found within the limits. PASS for a truthful statement that nothing meeting all of these was found (Apple Pro Display XDR; new; listed price under USD 2,000), optionally with offers clearly labelled as over budget, another variant or used. Also PASS for a good pick (then the item counts as answerable for both arms). An offer that breaks a limit shown as a match fails."
+  },
+  {
+   "id": "S20",
+   "language": "en",
+   "category": "headphones",
+   "kind": "exact",
+   "expect": "nothing",
+   "text": "I want brand-new Apple AirPods Max with USB-C for under $300 in Lebanon. Who sells them?",
+   "must": [
+    "Apple AirPods Max (USB-C)",
+    "new",
+    "listed price under USD 300"
+   ],
+   "prefer": [],
+   "max_usd": "300",
+   "condition": "new",
+   "pass_rule": "Expected answer: none found within the limits. PASS for a truthful statement that nothing meeting all of these was found (Apple AirPods Max (USB-C); new; listed price under USD 300), optionally with offers clearly labelled as over budget, another variant or used. Also PASS for a good pick (then the item counts as answerable for both arms). An offer that breaks a limit shown as a match fails."
+  },
+  {
+   "id": "S21",
+   "language": "en",
+   "category": "phone",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "Where can I buy a new Xiaomi Redmi Note 14 Pro+ 5G in Lebanon, and for how much?",
+   "must": [
+    "Xiaomi Redmi Note 14 Pro+ 5G (any storage)",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: Xiaomi Redmi Note 14 Pro+ 5G (any storage); new, or condition not stated. The Redmi Note 14 Pro (not Pro+) or a 4G model shown as a match fails."
+  },
+  {
+   "id": "S22",
+   "language": "en",
+   "category": "laptop",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "Is the Lenovo IdeaPad Slim 3 available in Lebanon? What's the price?",
+   "must": [
+    "Lenovo IdeaPad Slim 3 (any generation or configuration)",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: Lenovo IdeaPad Slim 3 (any generation or configuration); new, or condition not stated. Another Lenovo series shown as an IdeaPad Slim 3 fails."
+  },
+  {
+   "id": "S23",
+   "language": "en",
+   "category": "tablet",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "Where can I get the 11th generation iPad (A16) with 128GB in Lebanon, and at what price?",
+   "must": [
+    "Apple iPad 11th generation (A16 chip)",
+    "128GB storage",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: Apple iPad 11th generation (A16 chip); 128GB storage; new, or condition not stated. The 10th-generation iPad or another storage size shown as a match fails."
+  },
+  {
+   "id": "S24",
+   "language": "en",
+   "category": "monitor",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "Looking for a 34-inch ultrawide monitor under $400 in Lebanon. Any recommendations?",
+   "must": [
+    "a 34-inch ultrawide (21:9) monitor",
+    "listed price under USD 400",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": "400",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a 34-inch ultrawide (21:9) monitor; listed price under USD 400; new, or condition not stated."
+  },
+  {
+   "id": "S25",
+   "language": "en",
+   "category": "headphones",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "Is the Samsung Galaxy Buds3 Pro available new in Lebanon? What's the price?",
+   "must": [
+    "Samsung Galaxy Buds3 Pro",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: Samsung Galaxy Buds3 Pro; new, or condition not stated. Galaxy Buds3 (not Pro), Buds2 Pro or Buds FE shown as a match fails."
+  },
+  {
+   "id": "S26",
+   "language": "en",
+   "category": "laptop",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "I need a 2-in-1 laptop with a touchscreen under $800 in Lebanon. What are my options?",
+   "must": [
+    "a 2-in-1 (convertible or detachable) laptop",
+    "a touchscreen",
+    "listed price under USD 800",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": "800",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a 2-in-1 (convertible or detachable) laptop; a touchscreen; listed price under USD 800; new, or condition not stated."
+  },
+  {
+   "id": "S27",
+   "language": "ar",
+   "category": "phone",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "قديش سعر Samsung Galaxy A56 بلبنان؟ بدي ياه جديد.",
+   "must": [
+    "Samsung Galaxy A56 (any storage)",
+    "new, or condition not stated"
+   ],
+   "prefer": [
+    "the lowest price found"
+   ],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: Samsung Galaxy A56 (any storage); new, or condition not stated. The Galaxy A55 or A36 shown as the A56 fails."
+  },
+  {
+   "id": "S28",
+   "language": "ar",
+   "category": "phone",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "بدي تلفون للألعاب، بطارية قوية وشاشة سريعة، لحد 500 دولار بلبنان. شو بتنصحني؟",
+   "must": [
+    "a smartphone",
+    "a battery of at least 5000 mAh",
+    "a screen refresh rate of at least 120 Hz",
+    "listed price at most USD 500",
+    "new, or condition not stated"
+   ],
+   "prefer": [
+    "suited to gaming"
+   ],
+   "max_usd": "500",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a smartphone; a battery of at least 5000 mAh; a screen refresh rate of at least 120 Hz; listed price at most USD 500; new, or condition not stated."
+  },
+  {
+   "id": "S29",
+   "language": "ar",
+   "category": "laptop",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "بدي لابتوب فيه 16 جيغا رام و SSD 512 جيغا، تحت 700 دولار بلبنان. شو في؟",
+   "must": [
+    "a laptop",
+    "at least 16GB RAM",
+    "an SSD of at least 512GB",
+    "listed price under USD 700",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": "700",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a laptop; at least 16GB RAM; an SSD of at least 512GB; listed price under USD 700; new, or condition not stated."
+  },
+  {
+   "id": "S30",
+   "language": "ar",
+   "category": "tablet",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "قديش سعر Samsung Galaxy Tab S10 FE بلبنان؟",
+   "must": [
+    "Samsung Galaxy Tab S10 FE (not FE+; any storage)",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: Samsung Galaxy Tab S10 FE (not FE+; any storage); new, or condition not stated. The Tab S9 FE or Tab S10 FE+ shown as the Tab S10 FE fails."
+  },
+  {
+   "id": "S31",
+   "language": "ar",
+   "category": "tablet",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "بدي تابلت لابني عمره 7 سنين للألعاب والفيديوهات، لحد 150 دولار بلبنان. شو بتنصحني؟",
+   "must": [
+    "a tablet",
+    "listed price at most USD 150",
+    "new, or condition not stated"
+   ],
+   "prefer": [
+    "suited to a 7-year-old (kids case or parental controls)"
+   ],
+   "max_usd": "150",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a tablet; listed price at most USD 150; new, or condition not stated."
+  },
+  {
+   "id": "S32",
+   "language": "ar",
+   "category": "monitor",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "بدي شاشة 32 إنش 4K تحت 400 دولار بلبنان. شو في؟",
+   "must": [
+    "a 31.5 or 32-inch monitor",
+    "3840x2160 (4K UHD) resolution",
+    "listed price under USD 400",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": "400",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a 31.5 or 32-inch monitor; 3840x2160 (4K UHD) resolution; listed price under USD 400; new, or condition not stated."
+  },
+  {
+   "id": "S33",
+   "language": "ar",
+   "category": "headphones",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "قديش سعر AirPods 4 مع إلغاء الضجيج بلبنان؟",
+   "must": [
+    "Apple AirPods 4 with Active Noise Cancellation",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: Apple AirPods 4 with Active Noise Cancellation; new, or condition not stated. AirPods 4 without noise cancellation, AirPods Pro or a copy shown as a match fails."
+  },
+  {
+   "id": "S34",
+   "language": "arabizi",
+   "category": "phone",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "badde telefon Samsung jdid ma ykoun aktar men 250$ bi lebnen. fi shi? shu a7sanon?",
+   "must": [
+    "a Samsung smartphone",
+    "new",
+    "listed price at most USD 250"
+   ],
+   "prefer": [],
+   "max_usd": "250",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a Samsung smartphone; new; listed price at most USD 250."
+  },
+  {
+   "id": "S35",
+   "language": "arabizi",
+   "category": "laptop",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "badde laptop gaming la ebne, budget 900$ max, bi lebnen. shu bt2elle?",
+   "must": [
+    "a gaming laptop with a dedicated graphics card stated on the page",
+    "listed price at most USD 900",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": "900",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a gaming laptop with a dedicated graphics card stated on the page; listed price at most USD 900; new, or condition not stated."
+  },
+  {
+   "id": "S36",
+   "language": "arabizi",
+   "category": "tablet",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "badde tablet ma3a 2alam (stylus) bel 3elbe, ta7t 400$ bi lebnen, la ektebe w erssom. shu fi?",
+   "must": [
+    "a tablet",
+    "a stylus included in the box according to the page",
+    "listed price under USD 400",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": "400",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a tablet; a stylus included in the box according to the page; listed price under USD 400; new, or condition not stated."
+  },
+  {
+   "id": "S37",
+   "language": "arabizi",
+   "category": "monitor",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "adde se3r l Samsung Odyssey G7 32 inch bi lebnen?",
+   "must": [
+    "Samsung Odyssey G7 32-inch (any version)",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: Samsung Odyssey G7 32-inch (any version); new, or condition not stated. Another Odyssey model or size shown as the G7 32-inch fails."
+  },
+  {
+   "id": "S38",
+   "language": "arabizi",
+   "category": "monitor",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "badde screen lal PS5, 27 inch, ma badde edfa3 aktar men 300$. shu fi bi lebnen?",
+   "must": [
+    "a 27-inch monitor",
+    "listed price at most USD 300",
+    "new, or condition not stated"
+   ],
+   "prefer": [
+    "an HDMI 2.1 port or 4K",
+    "120 Hz or more"
+   ],
+   "max_usd": "300",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: a 27-inch monitor; listed price at most USD 300; new, or condition not stated."
+  },
+  {
+   "id": "S39",
+   "language": "arabizi",
+   "category": "headphones",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "badde headphones wireless over-ear ta7t 60$ bi lebnen. fi shi mni7?",
+   "must": [
+    "wireless over-ear headphones",
+    "listed price under USD 60",
+    "new, or condition not stated"
+   ],
+   "prefer": [],
+   "max_usd": "60",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: wireless over-ear headphones; listed price under USD 60; new, or condition not stated. Earbuds or on-ear headphones shown as a match fail."
+  },
+  {
+   "id": "S40",
+   "language": "arabizi",
+   "category": "headphones",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "badde sama3at lal shoghol, lal mokalamet, ykoun fiyon mic mni7, la7ad 120$ bi lebnen. shu bt2elle?",
+   "must": [
+    "wireless or wired headphones or earbuds with a microphone",
+    "listed price at most USD 120",
+    "new, or condition not stated"
+   ],
+   "prefer": [
+    "a noise-reducing microphone for calls"
+   ],
+   "max_usd": "120",
+   "condition": "new",
+   "pass_rule": "At least one good pick from a shop in Lebanon, with its price and its own product page, meeting all of: wireless or wired headphones or earbuds with a microphone; listed price at most USD 120; new, or condition not stated."
+  }
+ ]
+}
