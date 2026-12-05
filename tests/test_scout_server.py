@@ -24,6 +24,20 @@ from app.scout.server import buyer_text, build_runner, create_app
 from tests.test_scout import ALPHA, BETA, GAMMA, ScriptedProvider, step, web
 from tests.test_scout_pipeline import RoleProvider, judge
 
+# The suite is offline (AGENTS.md: no catalogue database or ledger just to run the tests). A machine with the team's
+# ledger or catalogue settings would otherwise send these tests to the pooled ledger and the real catalogue.
+_OFFLINE_ENV = mock.patch.dict('os.environ', {'TECHSCOUT_ACCOUNTING_URL': '', 'TECHSCOUT_ACCOUNTING_PROJECT': '',
+                                               'TECHSCOUT_CATALOG_URL': ''})
+
+
+def setUpModule():
+    _OFFLINE_ENV.start()
+
+
+def tearDownModule():
+    _OFFLINE_ENV.stop()
+
+
 SAME = {'origin': 'http://testserver'}
 QUESTION = 'Would a used or refurbished pair be fine, or only new? The Pro Max bundle is cheaper.'
 
