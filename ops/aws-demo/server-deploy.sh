@@ -27,12 +27,15 @@ for name in TECHSCOUT_DEMO_PASSCODE OPENROUTER_API_KEY; do
 done
 # TECHSCOUT_SCOUT_MESSAGES=append: a search sends its run state as messages that only grow, so the model route
 # reuses the earlier ones from its prompt cache (#412, docs/hosted-demo.md). Delete the line to switch it off.
+# TECHSCOUT_ENGINE picks who answers conversations: scout (Scout, as before) or agentic (the agentic experiment,
+# app/scout/agentic_turns.py). Change the word to switch; docs/hosted-demo.md says how to switch back.
 cat >> "$STATE/demo.env.new" <<EOF
 TECHSCOUT_DEMO_BIND=0.0.0.0
 PORT=8080
 TECHSCOUT_DEMO_ORIGIN=https://$HOST
 TECHSCOUT_SCOUT_MESSAGES=append
 TECHSCOUT_CONVERSATION=on
+TECHSCOUT_ENGINE=scout
 EOF
 mv "$STATE/demo.env.new" "$STATE/demo.env"
 chmod 600 "$STATE/demo.env"

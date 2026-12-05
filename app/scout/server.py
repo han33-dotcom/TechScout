@@ -280,6 +280,12 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
                 refresh()   # kept when fresh; a failed fetch is reported and the search asks shops live
             return make_runner('A')
 
+        from app.scout.agentic_turns import AgenticTurns, engine
+        if engine(os.environ) == 'agentic':
+            # TECHSCOUT_ENGINE=agentic: the agentic experiment answers instead of Scout, with the same shop access,
+            # catalogue refresh, conversation limits and shared ledger. Unset or 'scout' keeps Scout's turns below.
+            return AgenticTurns(shop_access=shop_access, refresh=refresh if refresh_catalog else None)
+
         def reader_budget(run_id: str):
             return budget_factory(run_id)[0] if budget_factory is not None else None
         # A re-check of shown offers (#587 task 4.2) reads shop pages with the same access and shop rules as a search.
