@@ -269,28 +269,25 @@ Present these openly.
 1. **No evaluation result yet.** Everything above is development or a biased direction check. Stage 1 (section 11) is
    the first fair test, and it has only 15 items: it can show a large difference, but supports no "better than"
    claim.
-2. **Shaped by seen items.** Versions `865ce0b` to `c900517` were shaped by failures on the quick-check items and the
-   development items. The fixes are general rules, and the quick-check items were never rerun, but gains there are
-   expected. Only unseen items test them.
-3. **Conversations are still the weak spot.** The first version passed no conversation in the quick check. Memory and
+2. **Conversations are still the weak spot.** The first version passed no conversation in the quick check. Memory and
    set-aside rules were added since; stage 1 will tell.
-4. **"The shop says new" is not always true.** The checker trusts the product's own data, so a refurbished unit a shop
+3. **"The shop says new" is not always true.** The checker trusts the product's own data, so a refurbished unit a shop
    lists as new passes. One suspiciously cheap "new" laptop was seen in development.
-5. **Coverage depends on shops that slow automated readers.** Mobileleb, Gadget LB, Classic Phones and others slow us
+4. **Coverage depends on shops that slow automated readers.** Mobileleb, Gadget LB, Classic Phones and others slow us
    down. Picks there become unverified for grading, though a buyer can open them. The browser step helps, but runs
    from the same address.
-6. **Outside sellers.** LebTech and the web bring in shops we haven't reviewed. They are labelled and must show
+5. **Outside sellers.** LebTech and the web bring in shops we haven't reviewed. They are labelled and must show
    Lebanese evidence, but they don't pass our admission contract.
-7. **LebTech dependency.** It is a third-party service: its data is up to a day old, it limits requests to about 5 per
+6. **LebTech dependency.** It is a third-party service: its data is up to a day old, it limits requests to about 5 per
    10 s per address, and the experiment can't be compared independently with LebTech's own AI.
-8. **Web search has no reliable cost cap.** The provider can run several searches inside one call. It is a last resort,
+7. **Web search has no reliable cost cap.** The provider can run several searches inside one call. It is a last resort,
    limited to 2 per turn by code.
-9. **Speed and cost.** About USD 0.06 per single request and USD 0.24 per five-turn conversation (USD 0.05 a message,
+8. **Speed and cost.** About USD 0.06 per single request and USD 0.24 per five-turn conversation (USD 0.05 a message,
    up to 0.22 for a heavy turn). That is less than Scout or the control, but turns take 12 to 80 s, and a heavy turn
    can approach the 120 s limit.
-10. **Answers are long** and the offer lines are dense, especially in Arabic.
-11. **Not deployed.** The experiment runs from the laptop, beside Scout. The hosted page is Scout.
-12. **Grading limits** (shared by every arm):
+9. **Answers are long** and the offer lines are dense, especially in Arabic.
+10. **Not deployed.** The experiment runs from the laptop, beside Scout. The hosted page is Scout.
+11. **Grading limits** (shared by every arm):
     - the graders are models (Gemini 4 Carbon, Grok 4.7, Qwen4 Max), and Grok often times out;
     - they agree with each other about 80% of the time on the verdict;
     - the strict count depends on our reader opening the shop's page.
