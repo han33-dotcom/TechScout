@@ -3,11 +3,15 @@
 The agent's draft is the ``final_answer`` call: a message, picks, pages it could not open, and an optional question.
 Every pick must rest on a page opened in this turn, and every quote must be on that page. Code checks, with no model:
 
-- the price is within 1% of a price the page states (a variant price, or a number in a quoted price passage);
+- the price is within 1% of a price the page states: a variant price from its structured data, or, on a page without
+  structured prices, an amount written with its currency just after the product's title (``page_prices``); never a
+  number from elsewhere in the page's text, such as a review;
 - no pick is over the buyer's hard maximum, and a price in Lebanese pounds is never compared with a dollar maximum;
 - "in stock" needs the page; a page that says out of stock is not a pick;
 - "new" needs a quote that says new; a page or variant marked used, refurbished or open box is a pick only when
   the buyer's list allows used items;
+- a seller outside the shop directory is never a recommendation: after the checks its offer is moved from the picks
+  to the alternatives, labelled (``demote_outside``);
 - the message itself says nothing about VAT (code writes each price's label from the page), and every dollar amount
   in it is a verified pick's price or one the buyer used.
 
@@ -52,6 +56,9 @@ SENTENCE = re.compile(r'[^.!?؟\n]+')
 SUPERLATIVE = re.compile(r'(cheapest|lowest[- ]priced|lowest price|least expensive|best price|أرخص|ارخص|arkhas|ar5as|'
                          r'arkha9)', re.I)
 WHY = ('over_budget', 'other_model', 'condition_unknown', 'other')
+OUTSIDE = 'outside_directory'      # set by code only (demote_outside): never offered to the model as a reason
+PRICE_WINDOW = 1000                # characters after the product's title where a page without structured prices states its price
+LBP_MONEY = re.compile(r'(\d[\d,]*)\s?(?:l\.?\s?b\.?\s?p\b|l\.l\.?|ل\.?ل|ليرة)|(?:lbp|l\.l\.)\s?(\d[\d,]*)', re.I)
 # A seller outside the reviewed directory must show on its own page that it sells in Lebanon: the signals of the shop
 # admission contract (a +961 number, a Lebanese place, or a .lb site).
 LEBANESE = re.compile(r'(\+\s?961|\b00961|\b961[\s\-]?\d{1,2}[\s\-]?\d{3}|\blebanon\b|\bliban\b|لبنان|\bbeirut\b|بيروت|'
@@ -94,6 +101,31 @@ def money(value) -> Decimal | None:
 
 def close(a: Decimal, b: Decimal) -> bool:
     return abs(a - b) <= TOLERANCE * b
+
+
+def page_prices(page: Page) -> list[tuple[Decimal, str]]:
+    """The prices a page states for its product. Its structured prices (the variants Scout's reader read from the
+    product data) when it has any; otherwise the amounts written with a currency in the text just after the product's
+    title (``PRICE_WINDOW`` characters, or the page's start when the title is not in its text). A number in a review or
+    elsewhere on the page is never the product's price."""
+    if page.prices:
+        return list(page.prices)
+    text, title = norm(page.text), norm(page.title)
+    at = max(text.find(title), 0) if title else 0
+    window = text[at:at + len(title) + PRICE_WINDOW]
+    out = [(x, 'USD') for m in MONEY.finditer(window) if (x := money(m.group(1) or m.group(2)))]
+    return out + [(x, 'LBP') for m in LBP_MONEY.finditer(window) if (x := money(m.group(1) or m.group(2)))]
+
+
+def demote_outside(draft: dict, pages: dict[str, Page]) -> dict:
+    """A seller outside the shop directory is never the recommendation (AGENTS.md, buyer links): its checked pick
+    becomes an alternative, labelled, numbered after the picks."""
+    picks = draft.get('picks') or []
+    outside = [p for p in picks if not pages[key(p['url'])].directory]
+    if not outside:
+        return draft
+    return dict(draft, picks=[p for p in picks if p not in outside],
+                alternatives=list(draft.get('alternatives') or []) + [dict(p, why=OUTSIDE) for p in outside])
 
 
 def vat_included(page: Page) -> bool:
@@ -177,12 +209,11 @@ def _pick(i: int, p: dict, pages: dict[str, Page], lst: dict, alt: bool = False)
     if price is None or cur not in ('USD', 'LBP'):
         out.append(w + 'give the price as a number and the currency as USD or LBP, as the page shows it')
     else:
-        stated = [a for a, c in page.prices if c == cur]
-        in_quote = [money(n) for t in by_claim.get('price', []) for n in NUMBER.findall(norm(t))]
-        if not any(close(price, a) for a in stated) and not any(x and close(price, x) for x in in_quote):
-            out.append(w + f'{cur} {price} is not a price this page states (within 1%); quote the price as the page '
-                           'writes it. The page states: ' + (', '.join(f'{c} {a}' for a, c in page.prices[:6])
-                                                             or 'no structured price; quote its price text'))
+        states = page_prices(page)
+        if not any(close(price, a) for a, c in states if c == cur):
+            out.append(w + f'{cur} {price} is not a price this page states for the product (within 1%). The page '
+                           'states: ' + (', '.join(f'{c} {a}' for a, c in states[:6])
+                                         or 'no price for the product: list it under "unverified"'))
         top = money(lst.get('max_usd'))
         if top is not None and not alt:
             if cur != 'USD':
@@ -294,14 +325,15 @@ WORDS = {
                unverified='Also found, not checked (the page did not open)', fallback='Here is what I could check on '
                'the shop pages.', none='I could not confirm a suitable offer on the shop pages I checked.',
                alternatives='Checked, but not a match', over_budget='over your budget', other_model='another model',
-               condition_unknown='condition not confirmed', other='not an exact match'),
+               condition_unknown='condition not confirmed', other='not an exact match',
+               outside_directory='seller not in our reviewed list'),
     'ar': dict(offers='تمّ التحقق على صفحات المتاجر', listed='السعر المعروض', vat='شامل الضريبة كما تقول الصفحة',
                in_stock='متوفر', stock_ns='التوفر غير مذكور', new='جديد', used='مستعمل', refurbished='مجدّد',
                open_box='علبة مفتوحة', cond_ns='الحالة غير مذكورة', unreviewed='بائع خارج قائمتنا',
                unverified='لقيت كمان، بس ما قدرت إفتح الصفحة لأتأكد', fallback='هيدا اللي قدرت أتأكد منه على صفحات '
                'المحلات.', none='ما قدرت أتأكد من عرض مناسب بالمحلات اللي شفتها.',
                alternatives='تمّ التحقق منها بس مش مطابقة', over_budget='فوق ميزانيتك', other_model='موديل تاني',
-               condition_unknown='الحالة غير مؤكدة', other='مش مطابق تماماً'),
+               condition_unknown='الحالة غير مؤكدة', other='مش مطابق تماماً', outside_directory='بائع خارج قائمتنا'),
     'arabizi': dict(offers='Checked 3al safa7at el ma7allet', listed='el se3er el ma3roud', vat='ma3 el TVA metel ma '
                     'btaa2ol el safha', in_stock='mawjoud', stock_ns='el stock mesh mazkour', new='jdid', used='msta3mal',
                     refurbished='mjadad', open_box='open box', cond_ns='el 7ale mesh mazkoura',
@@ -309,7 +341,8 @@ WORDS = {
                     fallback='Hayda li 2dert et2akkad meno 3al safa7at el ma7allet.',
                     none='Ma 2dert akked 3ard mnese bel ma7allet li checkayton.',
                     alternatives='Checked, bas mesh matching', over_budget='fo2 el budget taba3ak',
-                    other_model='model tene', condition_unknown='el 7ale mesh m2akkade', other='mesh nafs el talab'),
+                    other_model='model tene', condition_unknown='el 7ale mesh m2akkade', other='mesh nafs el talab',
+                    outside_directory='ma7al mesh bel list taba3na'),
 }
 
 
@@ -344,7 +377,7 @@ def render(draft: dict, pages: dict[str, Page], lang: str, list_line: str, *, me
             facts = [t[p['why']], f"{p['currency'].upper()} {price:.2f} ({label})",
                      t['in_stock'] if p['stock'] == 'in_stock' else t['stock_ns'],
                      t['cond_ns'] if p['condition'] == 'not_stated' else t[p['condition']], page.shop]
-            if not page.directory:
+            if not page.directory and p['why'] != OUTSIDE:
                 facts.append(t['unreviewed'])
             title = ' '.join(str(p.get('title') or page.title or 'product').split())[:140]
             lines.append(f"({n}) [{title}]({p['url']}): " + ' · '.join(facts))
