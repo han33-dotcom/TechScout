@@ -212,8 +212,10 @@ the automatic deploy releases it (it changes `ops/aws-demo/`); if `FROZEN` exist
 **Switching back to Scout.** Change the line back to `TECHSCOUT_ENGINE=scout` (or revert the switch-on commit) with a
 pull request; the deploy releases it the same way. Scout then answers new conversations exactly as before. Conversations
 started with the experiment stay readable in Recent; to keep searching, start a new conversation (the two engines
-keep different lists, so one is not continued by the other). Rolling back
-only the image does not switch it, for the same reason as the conversation switch above.
+keep different lists, so one is not continued by the other). A faster way back,
+with no pull request and no rebuild: Actions → Deploy demo → Run workflow with `image_tag` set to the short commit of
+the last deploy before this switch existed. That image has no agentic engine and ignores the setting, so the page is
+Scout as it was.
 
 **Check after switching.**
 

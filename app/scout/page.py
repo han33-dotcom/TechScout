@@ -508,7 +508,7 @@ function offerCard(id,rec,m,w,newest){const pick=picked(id,m),current=newest&&(r
  const c=el('article',current?'card':'card old'),info=el('div','info'),buy=el('div','buy');c.setAttribute('aria-label',(n?n+', ':'')+name);c.appendChild(info);c.appendChild(buy);
  const s=el('div','shop');if(n)s.appendChild(el('span','num',n));s.appendChild(el('bdi','',o.shop));info.appendChild(s);
  const t=el('div','title');t.appendChild(el('bdi','',(o.title||'')+(showVariant(o)?' - '+o.variant:'')));info.appendChild(t);
- const p=el('div','price');p.appendChild(el('bdi','',o.price?(o.currency||'')+' '+o.price:w.noPrice));buy.appendChild(p);buy.appendChild(el('div','basis',o.price?(o.price_note||w.basis):w.noPriceBasis));
+ const p=el('div','price');p.appendChild(el('bdi','',o.price?(o.currency||'')+' '+o.price:w.noPrice));buy.appendChild(p);buy.appendChild(el('div','basis',o.price?(o.engine==='agentic'&&o.price_note||w.basis):w.noPriceBasis));
  const f=el('div','facts');f.appendChild(o.in_stock===true?fact(w.inStock):o.in_stock===false?fact(w.out,'stop'):fact(w.noStock,'caution'));
  f.appendChild(fact(w.cond[o.condition]||o.condition,o.condition==='new'?'':'caution'));
  // "Exact match" says the listing is the model the buyer named; with no model named it says nothing (#665).
