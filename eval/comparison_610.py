@@ -90,6 +90,14 @@ def _list(x) -> bool:
     return isinstance(x, list) and all(_words(v) for v in x)
 
 
+def _changes(x) -> bool:
+    """Changes of mind: plain text (#610), or each with the turn it happens in (agentic-1's brief asked for that)."""
+    return isinstance(x, list) and all(
+        _words(v) or (isinstance(v, dict) and set(v) == {'turn', 'change'} and _words(v['change'])
+                      and isinstance(v['turn'], int) and not isinstance(v['turn'], bool) and 1 <= v['turn'] <= TURNS)
+        for v in x)
+
+
 def _money(value) -> bool:
     """Decimal text or unknown; never a float, zero or negative."""
     if value is None:
@@ -162,7 +170,7 @@ def validate(doc: dict) -> list[str]:
         w = str(r.get('id'))
         if not _common(r, w, CARD_KEYS, errors):
             continue
-        if not _words(r['goal']) or not _list(r['limits']) or not r['limits'] or not _list(r['changes']):
+        if not _words(r['goal']) or not _list(r['limits']) or not r['limits'] or not _changes(r['changes']):
             errors.append(f'{w}: goal, limits or changes')
         if not isinstance(r['facts'], dict) or not r['facts'] or not all(
                 _words(k) and _words(v) and _script(v, r['language']) for k, v in r['facts'].items()):

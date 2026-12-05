@@ -75,6 +75,16 @@ class ArmTests(unittest.TestCase):
                                        builder=lambda *a: self.fail('built')), 1)   # wrong hash: nothing is built
 
 
+class ChangesFormatTests(unittest.TestCase):
+    def test_changes_may_name_their_turn(self):
+        from eval import comparison_610 as c610
+        self.assertTrue(c610._changes(['Raises the budget.']))
+        self.assertTrue(c610._changes([dict(turn=3, change='Raises the budget.')]))
+        for bad in ([dict(turn=6, change='x')], [dict(turn=True, change='x')], [dict(turn=2, change=' ')],
+                    [dict(turn=2, change='x', why='y')], ['x', 3], 'x'):
+            self.assertFalse(c610._changes(bad), bad)
+
+
 class LebTechTests(unittest.TestCase):
     arm = apps.ALL['lebtech']
 
