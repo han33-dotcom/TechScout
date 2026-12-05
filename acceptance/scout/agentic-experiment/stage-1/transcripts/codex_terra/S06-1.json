@@ -1,0 +1,468 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "S06",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "مرحبا، بدي تابلت جديد لابني بلبنان، للدروس أونلاين ويوتيوب وشوية ألعاب. ما بدي إدفع أكتر من 20 مليون ليرة. شو بتنصحني؟",
+   "reply": "مرحبا! بنصحك بـ **Samsung Galaxy Tab A9+، نسخة 8GB RAM و128GB، Wi‑Fi**. شاشته 11 إنش مريحة للدروس ويوتيوب، ومساحته منيحة للتطبيقات والملفات. مناسب كمان للألعاب الخفيفة، بس الألعاب الثقيلة ممكن تحتاج إعدادات رسومات منخفضة.\n\nلقيته عند [MarTechLeb بسعر 205 دولار](https://martechleb.store/galaxy-tab-a9-11-8128-wifi)، مع كفالة سنة بحسب الصفحة. هيدا حوالي **18.4 مليون ليرة** على سعر تقريبي 89,500 ليرة للدولار، يعني ضمن ميزانيتك قبل أي توصيل أو إكسسوارات. تأكّد من التوفّر وسعر الصرف يلي بيعتمده المحل قبل الشراء. [مرجع سعر الصرف](https://www.exchangerates.org.uk/USD-LBP-spot-exchange-rates-history-2026.html)\n\nإذا بدك توفّر أكتر، في **Lenovo Tab 10.1 إنش، 4GB/128GB** عند [iHospital بـ175 دولار](https://ihospital-lb.com/catalogue/tablets)، حوالي **15.7 مليون ليرة**، والصفحة بتذكر إنو متوفّر ومعه غطاء. خيار مناسب للدروس والفيديو، بس بفضّل السامسونغ إذا ابنك بيفتح عدّة تطبيقات أو بيلعب.\n\nقبل ما تطلب، اسأل عن كلفة التوصيل وشروط الكفالة، وخلي مجال من الميزانية لغطاء واقٍ. النسخة المقترحة من السامسونغ Wi‑Fi، يعني بتحتاج شبكة إنترنت أو نقطة اتصال من الموبايل.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:30:55.877Z",
+   "replied_at": "2026-12-05T01:31:24.584Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon tablet Samsung Galaxy Tab A9 plus 8gb 128 price Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon tablet Samsung Galaxy Tab A9 plus 8gb 128 price Lebanon",
+       "Lebanon Redmi Pad SE 8.7 128 price tablet",
+       "Lebanon Lenovo Tab M11 128  price tablet",
+       "Lebanon USD LBP exchange rate December 2026"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search0",
+       "snippet": "Home›Tablets›Samsung Tablets›Samsung Galaxy Tab A9+ 8/128Gb ... Samsung Galaxy Tab A9+ tablet with 8 GB memory and 128 GB storage, built for entertainment in a",
+       "title": "Samsung Galaxy Tab A9+ 8/128Gb Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/samsung-a9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobolist.net",
+       "ref_id": "turn0search1",
+       "snippet": "Galaxy Tab S10 FE+ Display 13.1\" IPS LCD CPU Exynos 1580 (4 nm) RAM 8 / 12 GB Camera Single , 13 MP Battery 10090",
+       "title": "Prices List in Lebanon - Latest Prices for Mobile Phones, Tablets & Smart Watches",
+       "url": "https://www.mobolist.net/en/prices-list/lebanon?type=Tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn0search2",
+       "snippet": "يأتي جهاز Lenovo Tab M11 من Lenovo بشاشة قياس 11.0 انش وبدقة 1200x1920 بيكسل , زودت Lenovo جهازها Lenovo Tab M11 بمعالج ثماني النواة Octa-core",
+       "title": "سعر لينوفو تاب ام 11 في بيروت لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/582972/%D8%B3%D8%B9%D8%B1-%D9%84%D9%8A%D9%86%D9%88%D9%81%D9%88-%D8%AA%D8%A7%D8%A8-%D8%A7%D9%85-11-%D9%81%D9%8A-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      },
+      {
+       "type": "text_result",
+       "domain": "martechleb.store",
+       "ref_id": "turn0search3",
+       "snippet": "# Galaxy Tab A9+ 11″ 8/128 Wi‑Fi",
+       "title": "Buy Galaxy Tab A9+ 11\" Wi-Fi in Lebanon | MarTechLeb",
+       "url": "https://martechleb.store/galaxy-tab-a9-11-8128-wifi"
+      },
+      {
+       "type": "text_result",
+       "domain": "ihospital-lb.com",
+       "ref_id": "turn0search4",
+       "snippet": "### Lenovo Idea Tab 11 TB336ZU 11 Inches 2.5K (ZAFM0640AE) – 8GB RAM, 128GB + Pen & Folio Case ... ### Lenovo Tab M11 TB330FU",
+       "title": "Tablets & iPads – Laptops & Computers in Lebanon | iHospital",
+       "url": "https://ihospital-lb.com/catalogue/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "electroslab.com",
+       "ref_id": "turn0search5",
+       "snippet": "Image: XIAOMI REDMI PAD SE 8.7 INCH 128GB 6GB 4G CELLULAR",
+       "title": "XIAOMI REDMI PAD SE 8.7 INCH 128GB 6GB 4G | Lebanon | ElectroSlab",
+       "url": "https://electroslab.com/products/xiaomi-redmi-pad-se-8-7-inch-128gb-6gb-4g-cellular"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.m2.com.lb",
+       "ref_id": "turn0search6",
+       "snippet": "Image: Xiaomi Redmi Pad SE 8.7 6GB RAM + 128GB",
+       "title": "Xiaomi - M2",
+       "url": "https://www.m2.com.lb/product-category/smartphones/xiaomi/"
+      },
+      {
+       "type": "text_result",
+       "domain": "goldcall.co",
+       "ref_id": "turn0search7",
+       "snippet": "Fast Delivery all over Lebanon # Redmi Pad SE 8.7 128GB 4G",
+       "title": "Redmi Pad SE 8.7 128GB 4G - Gold Call Tech Shop",
+       "url": "https://goldcall.co/product/redmi-pad-se-8-7-128gb-4g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.exchangerates.org.uk",
+       "ref_id": "turn0search8",
+       "snippet": "This is the US Dollar (USD) to Lebanese Pound (LBP) exchange rate history page for 2026, covering available historical data from 01/01/2026 to 03/12/2026. ...",
+       "title": "US Dollar to Lebanese Pound History: 2026",
+       "url": "https://www.exchangerates.org.uk/USD-LBP-spot-exchange-rates-history-2026.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn0search9",
+       "snippet": "Lenovo Tab M11 - 11\" Tablet - 4GB Ram - 64GB Storage$181.00$300.00 ... Lenovo Tab P12 TB370FU - 12.7\" Tablet - 8GB Ram - 128GB",
+       "title": "Buy Lenovo Tablets | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/lenovo-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn0search10",
+       "snippet": "# Lenovo Tab M11 - 11\" Tablet - 4GB Ram - 64GB Storage",
+       "title": "Lenovo Tab M11 - 11\" - 4GB Ram - 64GB Storage - Lebanon | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/lenovo-tab-m11-11-4gb-ram-64gb-storage"
+      },
+      {
+       "type": "text_result",
+       "domain": "beyroutycell.com",
+       "ref_id": "turn0search11",
+       "snippet": "# Xiaomi Pad SE 8.7 6GB 128GB – Compact Tablet 8.7” ... 👉 Order now from Beyrouty Cell in Tripoli Lebanon and enjoy the best",
+       "title": "Xiaomi Pad SE 8.7 6GB 128GB – Compact Tablet 8.7” — Buy in Lebanon | Beyrouty Cell",
+       "url": "https://beyroutycell.com/en/product/mi-pad-se-87-6128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "dbptsdjta3hv5.cloudfront.net",
+       "ref_id": "turn0search12",
+       "snippet": "SUGGESTED RETAIL PRICE : August 2025 XIAOMI : Tablet ... <th>Redmi Pad SE 8.7 - 4G (6GB/128GB)</th>",
+       "title": "smart phone&tablet_en_08_25.indd",
+       "url": "https://dbptsdjta3hv5.cloudfront.net/august/smart%20phone%26tablet_en_08_25_Pricelist_August2025.pdf#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bdl.gov.lb",
+       "ref_id": "turn0search13",
+       "snippet": "up from USD 6.44 billion in 2024. ... On the monetary front, the LBP/USD exchange rate stabilized at LBP 89,550 throughout the year, despite heightened",
+       "title": "# Foreign Affairs Department",
+       "url": "https://www.bdl.gov.lb/CB%20Com/Publications/Publications/Annual%20Report_11_En%C2%A712254_3.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn0search14",
+       "snippet": "SAMSUNG GALAXY TAB A9+ WIFI 8+128GB GREY ... Android 15 Tablet 90Hz, 20GB",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP05AGO2025.pdf#page=51"
+      },
+      {
+       "type": "text_result",
+       "domain": "t-support.gr",
+       "ref_id": "turn0search15",
+       "snippet": "Tab M11 Lenovo PSREF Product Specifications Reference ... • 128GB eMMC 5.1 on systemboard",
+       "title": "Tab M11\n\nLenovo PSREF Product Specifications Refer",
+       "url": "https://t-support.gr/image/catalog/pdf/8564271eefe9f54ccdf242fdbbffbbdc-TabM11Spec.PDF.pdf?inline=true#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit16",
+       "snippet": "If you are going to get a tablet get an Ipad, the extra price will ensure many extra years, and a good stable software that",
+       "title": "NASI7A",
+       "url": "https://www.reddit.com/r/lebanon/comments/1aijies"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bundesbank.de",
+       "ref_id": "turn0search17",
+       "snippet": "Exchange rate statistics ... <tr><th>Type of rate</th><th>Unit</th><th>Annual average 2025</th><th>August 2026</th><th>September 2026</th><th>October 2026</th></tr> ... **Lebanon** ... <tr><td>USD 1 =",
+       "title": "Exchange rate statistics",
+       "url": "https://www.bundesbank.de/resource/blob/810480/969eed10109d3e8688dc5329fa850b69/472B63F073F071307366337C94F8C870/0-wechselkursstatistik-data.pdf#page=29"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn0search18",
+       "snippet": "Tablet - Wi-Fi ( ) مع حافظة ... • 128 GB eMMC, 4 GB RAM ذاكرة ... Xiaomi Redmi Pad SE 8.7 2024",
+       "title": "December 2025 - February 2026",
+       "url": "https://manuals.plus/m/0469121024daf8ee4b5d7306b12447db0343e5df265625377afb0f222e307d70.pdf#page=24"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit19",
+       "snippet": "Samsung USA said the only size they sell the Galaxy Tab A9+ 5G 8/128 is 11\". ... The A9+ is always going to be the",
+       "title": "Are there non-USA countries where I could purchase Galaxy Tab A9+ 5G 8/128 in the smaller 8.7\" size?",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1cha3d5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube20",
+       "snippet": "# Samsung Galaxy Tab A9 Plus #youtube #youtubevideo #youtubechannel #najemstarcall #beirut #لبنان",
+       "title": "Samsung Galaxy Tab A9 Plus #youtube #youtubevideo #youtubechannel #najemstarcall #beirut #لبنان - YouTube",
+       "url": "https://www.youtube.com/watch?v=RnTxWI76agY"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube21",
+       "snippet": "# 📦 Redmi Pad SE 8.7 Unboxing - New Xiaomi Compact Tablet (AliExpress Unboxing) ... 💬 Conclusion: The Redmi Pad SE 8.7 combines a convenient",
+       "title": "📦 Redmi Pad SE 8.7 Unboxing – New Xiaomi Compact Tablet (AliExpress Unboxing) - YouTube",
+       "url": "https://www.youtube.com/watch?v=dwu9k6HvbE0"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search22",
+       "snippet": "From December 1997 through January 2023, the exchange rate was fixed at LL 1,507.50 per US dollar. ... Retrieved 2026-06-08. ... \"Compare Today's Rate |",
+       "title": "Lebanese pound",
+       "url": "https://en.wikipedia.org/wiki/Lebanese_pound"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search23",
+       "snippet": "128 GB ... Global: Redmi Pad SE 8.7 4G",
+       "title": "List of Redmi products",
+       "url": "https://en.wikipedia.org/wiki/List_of_Redmi_products"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit24",
+       "snippet": "[Tuesday September 29 2026] [+4 votes] ... I’ll be travelling around Lebanon for a few weeks, including quite a few smaller towns and villages, and",
+       "title": "USD/lira usage",
+       "url": "https://www.reddit.com/r/lebanon/comments/1wt4p59/usdlira_usage/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search25",
+       "snippet": "It starts at just CN¥999 (~$135) for 6GB + 128GB compared to a €229 price tag in Europe for the same variant. ... \"Redmi Pad",
+       "title": "Redmi Pad SE",
+       "url": "https://en.wikipedia.org/wiki/Redmi_Pad_SE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news26",
+       "snippet": "[Image 1: Samsung Galaxy Tab A9+ Plus 11\" 64gb Android Tablet, Big Screen, Quad Speakers, Upgraded Chipset, Multi Window Display, Slim, Light, Durable, Kids Friendly",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7beW_gp0WNJNhhofNdyWqM7JwbSUMoDIq_23vmFZlNHYA2zRuINxee2fxDQAjLWnuQObYzebEdiecNk1qla9jIA0uLD117b6HBSGjvB0UOzbTZVB2Pdu6aaPv4Ofhjvc",
+       "title": "Samsung Galaxy Tab A11 Plus vs. Galaxy Tab A9 Plus: A bigger upgrade than it looks",
+       "url": "https://www.androidcentral.com/tablets/samsung-galaxy-tab/samsung-galaxy-tab-a11-plus-vs-galaxy-tab-a9-plus"
+      },
+      {
+       "type": "text_result",
+       "domain": "ru.wikipedia.org",
+       "ref_id": "turn0search27",
+       "snippet": "Курсы на 14 августа 2026 года ... 1 USD | 89 567 LBP",
+       "title": "Ливанский фунт",
+       "url": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%B2%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%84%D1%83%D0%BD%D1%82"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news28",
+       "snippet": "Samsung Galaxy Tab A9 Plus ... Display: 11-inch LCD, 1920 x 1200 | Processor: Qualcomm Snapdragon 695 | Memory: 4GB / 8GB | Storage: 64GB",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/f8c-Fs2sBrqWuQNfgKK0Mf7qhKzrhtkvat98tSr4uQzt6ZpXfxWMyJ_ho4mZ5KnChL755BUVEeT82VMpo-1XWesOKKtFAGXZPc_nQbYMq725ZDVp04IY0MEeqEyVeV_8",
+       "title": "We ranked the TOP 7 best Android tablets of 2026 so you don't have to",
+       "url": "https://www.androidcentral.com/best-android-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn0news29",
+       "snippet": "Pantalla del tablet Redmi Pad SE 8.7 ... Para quienes requieren más almacenamiento, la versión de 4GB + 128GB está disponible por 159,99, y con",
+       "thumbnail_url": "https://imagenes.elpais.com/resizer/v2/4RGZCH66RNCFBA3QTO6THBE4KA.jpg?auth=4de9554237144a1e7a32851e58a675e84e213c2e73dc0b763d020922e5fb5533&width=500",
+       "title": "Llegan a España los tablets Redmi Pad SE 8.7 con buenas prestaciones y muy baratos",
+       "url": "https://cincodias.elpais.com/smartlife/tablets/2024-08-22/redmi-pad-se-87-llega-espana-precio.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "I got a Redmi Pad SE 8.7 (the 6/128 version, Wi-fi only), that I have been using for around a week after throughly debloating it",
+       "title": "Redmi Pad SE 8.7 (short review)",
+       "url": "https://www.reddit.com/r/Xiaomi/comments/1kgtdl4/redmi_pad_se_87_short_review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn0news31",
+       "snippet": "Lenovo Tab Plus (2024) | $285 $199.99 at Amazon Save $85 - This nice Lenovo tablet with 128GB storage, an 11.5-inch display, and it's own",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/6tstoLdnNPQ54ff9sPLuX5-845-80.jpg",
+       "title": "Last-chance Prime Day tablet deals 2025: the biggest sales still available on Amazon",
+       "url": "https://www.gamesradar.com/amazon-prime-day-tablet-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search32",
+       "snippet": "2023 mid-range Android tablet computers by Samsung Electronics ... The Tab A9 was available at 64 or 128GB of storage and 4 or 8GB of",
+       "title": "Samsung Galaxy Tab A9",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_A9"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn0news33",
+       "snippet": "Redmi Pad SE 8.7, Pad SE 8.7 4G - 15/08/2026 ... Pantalla del nuevo tablet con Android POCO Pad M1",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4WRj0-V9frt0m7CmHP3g_CBCAQhVjpEUaRuu-ZHOMt9tuucucLt5EIsy9iQfDqxQeU-SyfD0Fx0PNnS1PeJIEXE4WgNHb9ch8_Pvv5ADTykYA80_JA3r68sT7A-ViARxNCEf4nb2iYOFJt_KXDLqV5O3mDcWpbdiSjb0-Zhc1nu1TtDi-okYKoRXA9UPt_93Y4jwPmjRBN0K-jl3KjT3ssTwTkc_-IfZh4Y73BY2Txk",
+       "title": "Descubre cuándo dejarán de recibir actualizaciones HyperOS los Xiaomi, POCO y Redmi",
+       "url": "https://cincodias.elpais.com/smartlife/lifestyle/2026-02-19/xiaomi-poco-redmi-final-actualizaciones-hyperos.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn0news34",
+       "snippet": "Currency unification is among a list of reforms the IMF has demanded to finalize a bailout package for Lebanon, tentatively approved in April 2022. The",
+       "title": "Lebanon sets new exchange rate, dramatically devalues pound",
+       "url": "https://apnews.com/article/6f7fb7e8bfa93ca23e6caaf47a61f8d7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit35",
+       "snippet": "Since Xiaomi is more mainstream than some brands that offer superior specs within the same price range but sacrifices quality control, I'll consider this once",
+       "title": "Redmi Pad SE 8.7 inch",
+       "url": "https://www.reddit.com/r/androidtablets/comments/1eylkwy"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit36",
+       "snippet": "compared to the price of 4gb ram 64gb of xiaomi redmi pad 8.7 lte is around 160 usd ... But in all honesty even if",
+       "title": "8.7 inch Redmi Pad SE released",
+       "url": "https://www.reddit.com/r/androidtablets/comments/1ehaa30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit37",
+       "snippet": "Infact, Redmi Pad 2 6/128GB variant spec wise cheaper than them. ... This seems an 100% completed tablet.It even has FM Radio.Just one think before",
+       "title": "Redmi Pad SE 8.7 4/128 Worth it in 2025?",
+       "url": "https://www.reddit.com/r/androidtablets/comments/1ok00ni/redmi_pad_se_87_4128_worth_it_in_2025/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit38",
+       "snippet": "I've found a Tab M11 (Lenovo Tab M11\" FHD LCD Tablet, 1920 x 1200, MTK G88, 4GB, 128GB, Android 13, Luna Gray, ZADA0054US) for $110.",
+       "title": "Lenovo Tab M11 for $110?",
+       "url": "https://www.reddit.com/r/androidtablets/comments/1k6thts"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit39",
+       "snippet": "Join the r/Lebanon Telegram group (check the sidebar) and ask people to invite you to a currency exchange group. ... Day to day expenses are",
+       "title": "Anyone know where I can exchange US dollars for pounds at the black market rate?",
+       "url": "https://www.reddit.com/r/lebanon/comments/mkre8c"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search40",
+       "snippet": "In February 2023, Lebanon devalued its official exchange rate for the first time in 25 years, weakening it by 90% but still leaving the local",
+       "title": "Lebanese liquidity crisis",
+       "url": "https://en.wikipedia.org/wiki/Lebanese_liquidity_crisis"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit41",
+       "snippet": "[Monday February 02 2026] [+4 votes] ... Yeah it will be my first time in Lebanon so I am not familiar with anything. ... Can",
+       "title": "Using USD or local currency ?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1qtokkq/using_usd_or_local_currency/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit42",
+       "snippet": "thank a lot I will try this later to my xmi pad se 8.7 4/128 ... https://xdaforums.com/t/guide-xiaomi-redmi-pad-se-8-7-codename-flare-24075rp89g-how-to-unlock-root-and-replace-the-stock-os.4724393/",
+       "title": "Redmi Pad SE 8.7 Optimizations",
+       "url": "https://www.reddit.com/r/androidtablets/comments/1gcvjk5/redmi_pad_se_87_optimizations/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit43",
+       "snippet": "I'm thinking about buying a tablet for university (to take notes and stuff on, the expected stuff), and I was looking at the lenovo tablets",
+       "title": "Is the Lenovo Tab M11 8GB model any good?",
+       "url": "https://www.reddit.com/r/tablets/comments/1gni1q3"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 239",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AdX9tpGfkmA-tLWPTO1VNsX_m6ZAVPFiI16M2gF6sdPQtDYkqxKKX6EQpTNDRGkm0I8wPP-z1-rYlg74QRCBHQVCHpqd_Q6Wpe1C2IqRf5JT7vAVyma9Suog2eraSnlxBs-iZou7YCejKLpQN2A9g5SRJe46DrzYEGmQLfnmKIhPQqmDGH2EiFhH8FIs1mPvd_ynk4yVcjtjtAw_8xeguFiLJiXn5HpM8fo47Ga18i45XffHjCQPZIUW-iXJrN8i",
+       "title": "Samsung Galaxy Tab A9+ 8/128Gb Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/samsung-a9"
+      },
+      {
+       "type": "text_result",
+       "domain": "martechleb.store",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 454",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vBT5XK-g_i_iten_j8zm3KexrNyJ6irj277wrOfTtUbv5wgs8_ONBhPpwp1Ufp9XS8o-NwdGTf7kTKBHmZaZObF4rrqf5D7qrkcbTWkgzOWVhTY1oWrjcgWq5QGAhTDqtavNZz3cpIhCUiftArK0wY5Ktm7G7i1DKWP081qL1EwUFFWu3Tda374jAKbUNJ_LuOY-F1Wz4KMVd8cyaPtUAPuRPmHSe8T6sC0jb_xMM79c8Bof6Oxva7J90srNgFqm",
+       "title": "Buy Galaxy Tab A9+ 11\" Wi-Fi in Lebanon | MarTechLeb",
+       "url": "https://martechleb.store/galaxy-tab-a9-11-8128-wifi"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 112",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/H4vRnLt_CnljlNF0gnHUUGa7b-gjNbD8x78zQM52RpcjD2iYPtzFAHS9gd8CW83c3JuKSmQ0jxRVTsaZFv51yaftBCJMOZ59t_qqUKOdKAMcprwspGRJDCFow0rLUXFLEn-EX2ws8wFdmDq8LXspnA",
+       "title": "Lenovo Tablets: Tab Plus, M11 & P12 | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/lenovo-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.exchangerates.org.uk",
+       "ref_id": "turn1view3",
+       "snippet": "Total lines: 628",
+       "title": "US Dollar to Lebanese Pound History: 2026",
+       "url": "https://www.exchangerates.org.uk/USD-LBP-spot-exchange-rates-history-2026.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "ihospital-lb.com",
+       "ref_id": "turn1view4",
+       "snippet": "Total lines: 103",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pMnNmzavoFcoh8BGgS4DtqB7Q8eS6MdbZVKYQGphB1jrPRxFSUTKLfBhMy63YO95rNHXkez8wt4t0N8z1V5ygaV09944VA_Ju2g9f44qlGZ2SSK1wf7bN99XM5mNmQte",
+       "title": "Tablets & iPads – Laptops & Computers in Lebanon | iHospital",
+       "url": "https://ihospital-lb.com/catalogue/tablets"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح شوف الخيارات المتوفرة بلبنان وأسعارها الحالية، وركّز على جهاز مناسب للدروس ويوتيوب والألعاب الخفيفة ضمن ميزانيتك."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T01:30:55.877Z",
+     "received": "2026-12-05T01:31:24.584Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T01:30:55.862Z",
+ "finished": "2026-12-05T01:31:24.603Z"
+}

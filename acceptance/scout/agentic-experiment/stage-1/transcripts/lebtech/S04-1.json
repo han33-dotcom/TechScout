@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S04",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Looking for noise cancelling over-ear headphones in Lebanon, around $150. I mostly use them on the bus and at the office. Used or refurbished is fine if it comes from a shop with some kind of warranty.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T01:16:42.799Z",
+   "replied_at": "2026-12-05T01:16:42.800Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T01:16:22.934Z",
+     "received": "2026-12-05T01:16:42.792Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T01:16:42.799Z",
+     "received": "2026-12-05T01:16:42.800Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Error: It looks like you are using Playwright Sync API inside the asyncio loop.\nPlease use the Async API instead.",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T01:16:22.926Z",
+ "finished": "2026-12-05T01:16:42.803Z"
+}

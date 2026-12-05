@@ -1,0 +1,653 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "S07",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "بلبنان، وين فيني لاقي إيربودز برو 3 من آبل، أصلية وجديدة بعلبتها المسكّرة؟ بدي أرخص سعر موجود.",
+   "reply": "أرخص خيار لقيته **مذكور بوضوح إنه أصلي وجديد ومسكّر** هو **Rano Cell بـ210$**. عندهم توصيل بـ5$، أو استلام مجاني من الدكوانة أو زوق مصبح؛ يعني **215$ مع التوصيل**. [صفحة المنتج](https://ranocell.com/products/apple-airpods-pro-3-model-a3063)\n\nفي مواقع مقارنة أسعار بتعرض عروض بـ**200$**، منها Playmegastorelb، بس ما قدرت أتأكد من صفحة المتجر إن القطعة أصلية ومسكّرة ومتوفرة فعلًا. [مقارنة الأسعار](https://www.bromlebnen.com/p/apple-airpods-pro-3-p3514366)\n\nقبل ما تدفع، أكّد مع المحل إن العلبة مسكّرة وإن في فاتورة وضمان؛ وفحص الرقم التسلسلي مفيد، بس لحاله ما بيكفي لإثبات الأصالة.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:37:16.961Z",
+   "replied_at": "2026-12-05T01:37:53.977Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon AirPods Pro 3 price buy sealed original ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon AirPods Pro 3 price buy sealed original",
+       "site:lb AirPods Pro 3 Lebanon price",
+       "AirPods Pro 3 لبنان سعر"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news12",
+       "snippet": "AirPods Pro 3 are sold out at Amazon and back to full price at Best Buy, but they're still available for $199 at Walmart. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LZoAWj6J1KNaIUPTr3VR5jwGw_O87RHmypgAivnb0PuyN4KG07CUnm6vQe5UlUNIKJdS6TXU0ijUjD4nAu7QGnF8_8VCMVFcYMD6Ov_mfZG4WAJ9ugwa6w3QmC_wC-zJ",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "And if it's simply got to be AirPods, Apple's AirPods Pro 3 are now $149 (was $249) at Amazon in the US, a new lowest-seen",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kepBYXVIelLXzCbkwwQbH5qiS-6bdZyLPNCtEg9J_WXpZLb4NlGg4jtBygY_1Ua3c40LrVCXAK185nL9CPy6JezUApCgzN2GwSgxJkiM-zwpsT9ZtikQQzyTrdkGecQm",
+       "title": "The best Cyber Monday earbuds deals: Sony, Bose, AirPods and more",
+       "url": "https://www.techradar.com/audio/wireless-headphones/cyber-monday-earbuds-deal-nov-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "That includes highlights like the AirPods Pro 3 dropping to their lowest ever price in both the US and the UK, plus big discounts on",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HoTmjnYVW-QheAnDuj1IB-bWmwuK1vviskv-uegJHKSciKc1MeI3qwXzoBlbay_qpUF9GZspE1c9M4pw5GwRso-VZnSx97lXElUaDRRuTz6TVP8Ztxoenp8_Gjod6mR3",
+       "title": "The best Black Friday Apple deals -huge savings on AirPods, iPads and more",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-2026-apple-deals-nov-27"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news15",
+       "snippet": "AirPods Pro 3: was $429 now $280 Dropping to their lowest-ever price, this is a fantastic chance to snap up Apple's flagship earbuds. ... Our",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0YUZURMU2Ik--4xdOToPoM-fGBTzKPp0uQqYTqrq_9iVI6GTfiLzUx-6c8LfVRE7EdpQGxahn6aXM2C7MCuZMrRHS2OA1IG-H4oRmlJzVJj9McbcoQACz-uRdAt3zXvV",
+       "title": "Black Friday is over, but these Apple deals are still available - save up to AU$652 on iPhones, iPads, Macs and more in Australia",
+       "url": "https://www.techradar.com/seasonal-sales/apple-black-friday-au-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "Cyber Monday AirPods deals still live: every remaining discounted price on Apple's earbuds ... In the UK, AirPods Pro 3 are now down to £174",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/woMQgW0QdfQm0khQpN4CqZOBYaQWDtw7d7aYUn-ywdIab6WC1xENnOF-NI2-NrC1YRICnanbw_wOdI1rDXd4kyzc6lOhQ_gC28tDA8046uCZboPz0_avwws3JzQfdaJk",
+       "title": "Cyber Monday AirPods deals still live: every remaining discounted price on Apple's earbuds",
+       "url": "https://www.techradar.com/audio/earbuds-airpods/airpods-cyber-tuesday-2026-dec-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn0news17",
+       "snippet": "Apple brings back its (RED) versions with special editions of HomePod mini 2, Apple Watch Series 12, AirPods Max 2, AirTag and AirPods Pro 3",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/BfZFQPkoGJKKfojhX2TH9HDB7v9EXe7GJ3SVvbxWGzc2CdrB_y0liwql_Slxt6Fogpkm8dbyz2MxwmQwyfHBIOVT6SB54tYXwniy5i1LAMTFbFsbsnSP-bd7I1DHKp7l",
+       "title": "Apple brings back its (RED) versions with special editions of HomePod mini 2, Apple Watch Series 12, AirPods Max 2, AirTag and AirPods Pro 3",
+       "url": "https://www.t3.com/tech/apple-brings-back-its-red-versions-with-special-editions-of-homepod-mini-2-apple-watch-series-12-airpods-max-2-airtag-and-airpods-pro-3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn0search0",
+       "snippet": "Apple AirPods Pro 3 deliver Apple’s best in-ear listening experience, with powerful Active Noise Cancellation, Transparency mode, Personalized Spatial Audio and a USB-C charging case.",
+       "title": "AirPods Pro 3 Price in Lebanon | CompuWorld",
+       "url": "https://www.compuworld.me/product/apple-airpods-pro-3-usb-c/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search1",
+       "snippet": "235 USD In stock Price updated yesterday ... Apple AirPods Pro 3 are in-ear earbuds designed for Active Noise Cancellation, richer sound, and a secure",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 23 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p3488737"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search2",
+       "snippet": "260 USD In stock Price updated 2 days ago ... - Apple AirPods Pro 3 wireless earbuds ... Image: Phonefinity logo Phonefinity In stock Apple",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 23 stores",
+       "url": "https://www.bromlebnen.com/p/apple-airpods-pro-3-p3514366"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search3",
+       "snippet": "Image: Phonefinity logo Phonefinity In stock Apple AirPods Pro 3",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p2329811"
+      },
+      {
+       "type": "text_result",
+       "domain": "istyle.com.lb",
+       "ref_id": "turn0search4",
+       "snippet": "All across Lebanon: ... BREAKTHROUGH AUDIO PERFORMANCE‚ Experience breathtaking, three-dimensional audio with AirPods Pro 3. ... And Audio Sharing lets you share a song or",
+       "title": "Buy AirPods Pro 3 Online in Beirut, Lebanon – iSTYLE Lebanon",
+       "url": "https://istyle.com.lb/products/airpods-pro-3-mfhp4ze-a"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn0search5",
+       "snippet": "Image: Apple AirPods Pro 3 ... Rest of Lebanon: 3 to 5 days. ... AirPods Pro 3 are Apple's noise-cancelling earbuds. Ours are sealed and",
+       "title": "Apple AirPods Pro 3 Price in Lebanon | Rano Cell",
+       "url": "https://ranocell.com/products/apple-airpods-pro-3-model-a3063"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search6",
+       "snippet": "Image: Cellandsell logo Cellandsell In stock Apple AirPods Pro 3",
+       "title": "Apple Airpods Pro 3 price in Lebanon - compare 23 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p3513288"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search7",
+       "snippet": "240 USD In stock Price updated 21 hours ago ... With active noise cancellation that’s up to 4× more effective than the original AirPods Pro,",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/p/apple-airpods-pro-3-p3091488"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.advantec.com.lb",
+       "ref_id": "turn0search8",
+       "snippet": "# Apple AirPods Pro 3 ... Delivery across Lebanon.",
+       "title": "Apple AirPods Pro 3 – Advantec",
+       "url": "https://www.advantec.com.lb/product/apple-airpods-pro-3/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search9",
+       "snippet": "# Apple AirPods Pro 3 235 USD In stock Price updated yesterday ... Live Translation: hear translations in your ear and keep the conversation flowing.",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 19 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p1465301"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn0search10",
+       "snippet": "* Image: Apple AirPods Pro 3 ... * Delivery across Lebanon ... The Apple AirPods Pro 3 is a pair of Bluetooth earbuds.",
+       "title": "Apple AirPods Pro 3 | CyberPlus",
+       "url": "https://cyberpluslb.com/products/apple-airpods-pro-3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search11",
+       "snippet": "Image: Carrefourlebanon logo Carrefourlebanon In stock Airpods Pro 3 ... The cheapest price listed by these 3 stores on each day, in stock or not.",
+       "title": "Airpods Pro 3 price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/compare/apple/airpods-pro-3-g100437"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit18",
+       "snippet": "Are they really original ones? ... Amazon sometimes runs discounts too for airpod pro running at $165-175 that’s almost $75-85 cheaper than the $250 price",
+       "title": "what's the best place to buy original Airpods from in Lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1ogj1pp"
+      },
+      {
+       "type": "text_result",
+       "domain": "mkt-content.jarir.com",
+       "ref_id": "turn0search19",
+       "snippet": "Product image: Apple AirPods Pro 3, shown as a pair of white wireless in-ear earbuds against a light grey background. ... Product image: Apple AirPods",
+       "title": "# Smartphone Accessories",
+       "url": "https://mkt-content.jarir.com/pdf/jarir-shopping-guide-june-dec2025-feb2026.pdf#page=121"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn0search20",
+       "snippet": "<tr><td>IPHONE 17 PRO 256GB</td><td>6099</td><td>1.25%</td><td>1093</td><td>585</td><td>416</td><td>331</td><td>280</td><td>246</td></tr> ... <tr><td>AIRPODS 4 ADD ON</td><td>649</td><td>1.25%</td><td",
+       "title": "APPLE\n\nAEON\n\n<table id=\"e1\">\n<tr>\n<th>Model</th>\n<",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_a231351482d74915b217f31cd3ca9f7f.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.aljoumhouria.com",
+       "ref_id": "turn0search21",
+       "snippet": "يختلف هذا العام عن الأعوام السابقة في لبنان، بحيث أنّ سعر صرف الدولار الذي تخطّى الـ8000 ليرة جعل من شبه المستحيل الاستمرار في شراء الهدايا",
+       "title": "16 | تكنولوجيا",
+       "url": "https://www.aljoumhouria.com/storage/Newspaper/pdf/2020/12/2020-12-14.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn0search22",
+       "snippet": "Three vertically stacked turquoise promotional cards on a dark abstract background. ... | Brand | Discount | Location | Phone number | Offer details |",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/#page=77"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn0search23",
+       "snippet": "A pair of white Apple AirPods Pro 3 wireless earbuds displayed with an open white charging case, viewed from the front. ... <td>https://www.apple.com/shop/buy-airpods/airpods-pro-3</td>",
+       "title": "Copy of Apple AirPods 4 w NC",
+       "url": "https://manuals.plus/m/d90295f998a2214fddd31edde1a3217e96033a208208d7728fc16f2c4f4e1397.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "macro.net.nz",
+       "ref_id": "turn0search24",
+       "snippet": "Apple-engineered audio tech and advanced software, deliver high-fidelity sound throughout the room. ... **Price: $679.00** ... | USB-C @ 20W | MWYT3X/A | iPhone, iPad,",
+       "title": "2026-11 Apple Range.cdr",
+       "url": "https://macro.net.nz/Docs/Mac/Apple-Range.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn0news25",
+       "snippet": "Apple AirPods Pro 3 ... That's not as bad as it sounds - the original Max were a standout pair - but it is still",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PYpE45-xyJBqZhaHu300kR03WDRkyHjFEW6Ct20nzvBFz9MWyxYXDxjwV48jlAafd4EyBfaOSpTVqZlSQ1Z-a4fAoxlbBVbLNmxAVtulKqbvmUKzRSAqaLy9P627aDZA",
+       "title": "Best AirPods 2026: Apple's wireless headphones ranked and rated",
+       "url": "https://www.whathifi.com/best-buys/best-airpods"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news26",
+       "snippet": "The best AirPods that you can buy right now are the AirPods Pro 3. ... Still, the AirPods Pro 3 are currently the best AirPods",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UZf7DWmgsWa_fbIbrgN1b_St6HiWVORJZJjv-fHA9-Bw1Xv6Yd7CeTPeHhGlsVBmnnUmNXtgK1NqYGvWNnjvOO3XVaA-pE5lOAX_XKmBEw9uJhg_VkYshSMc8XMkwe6e",
+       "title": "Best AirPods: Top Apple models tested and rated",
+       "url": "https://www.tomsguide.com/buying-guide/best-airpods"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search27",
+       "snippet": "AirPods Pro are wireless Bluetooth in-ear headphones designed by Apple, initially introduced on October 30, 2019. ... The newer iteration incorporates the H2 chip, Bluetooth",
+       "title": "AirPods Pro",
+       "url": "https://en.wikipedia.org/wiki/AirPods_Pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit28",
+       "snippet": "Does anyone know a trustworthy cellphone shop in Lebanon where I can buy a brand-new iPhone 15, 16 or iPhone 17? ... [Sunday September 06",
+       "title": "I want to buy a new phone",
+       "url": "https://www.reddit.com/r/lebanon/comments/1w90ufb/i_want_to_buy_a_new_phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news29",
+       "snippet": "In our AirPods Pro 3 review we said the Editor's Choice buds deliver the upgrade iPhone users have been waiting for with improved battery life,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_2n_aRLN0kQeDsWFYcPbbTGVvaYJHCfy279CM_ZEyahyES9Q1wUXNK6Rtm_xLLkiMHznCkYlHBGLEBBRnSqGm2oufjJASa1hdnuifTF16cBZFSKQ9MGP_HMc8EVv8FiP",
+       "title": "Surprise! AirPods Pro 3 just dropped to lowest price ever - just $199 right now",
+       "url": "https://www.tomsguide.com/audio/airpods/woah-the-airpods-pro-3-just-dropped-to-usd199-lowest-price-ever"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn0news30",
+       "snippet": "As you've probably already guessed, the AirPods Pro 3 might not be the best of the best noise-cancelling headphones, but I'm confident many people will",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gcfOapk-Sfqoyi7pZXUofQTge5Dkmd8IGovIYjJ2kc6XxX2JQE4mvMJO2lWaZkXZ90EUAfINW9bi3_wg3pNuYGSJ8ohExVOsQCEoKcshE5EDm3uV1txt_2F1l4aCPapx",
+       "title": "Apple AirPods Pro 3 review: A smarter pair of ANC earbuds",
+       "url": "https://www.t3.com/tech/earbuds/apple-airpods-pro-3-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit31",
+       "snippet": "I saw these Airpods Pro 3 on Facebook marketplace, the price is 250 USD, the truth is that it's fine but they are only sealed",
+       "title": "[Facebook Marketplace] Are these airpods pro 3 fake?",
+       "url": "https://www.reddit.com/r/AreMyAirpodsAuthentic/comments/1wqeivq/facebook_marketplace_are_these_airpods_pro_3_fake/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube34",
+       "snippet": "تم اختبار تقييم ميزة إلغاء الضجيج النشط الأفضل في العالم في يوليو 2025 طبقاً للمعيار الدولي IEC 60268-24 مقارنة بسماعات الأذن اللاسلكية الأكثر مبيعاً والمتوفرة",
+       "title": "إليك AirPods Pro 3 | Apple - YouTube",
+       "url": "https://www.youtube.com/watch?v=q8qwRqeKWk4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube35",
+       "snippet": "#AirPods #AirPodsPro #AirPodsPro3 #Apple",
+       "title": "AirPods Pro 3 - YouTube",
+       "url": "https://www.youtube.com/watch?v=EMmKs8vMKhU"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Playmegastorelb AirPods Pro 3 $200 Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Playmegastorelb AirPods Pro 3 $200 Lebanon",
+       "site:playmegastorelb.com \"AirPods Pro 3\"",
+       "Lebanon \"AirPods Pro 3\" \"$200\" sealed"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news12",
+       "snippet": "And if it's simply got to be AirPods, Apple's AirPods Pro 3 are now $149 (was $249) at Amazon in the US, a new lowest-seen",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tUDCazQva1xqxirjpX2nbjFGQOvTpHw5TkigiktqrMkWFh2kdIA2bDgsATK3iUQqazBUBddIW28yBKrR9HrPEFy1wekDBmwex8rI3oEOFZf89I2U_Phri3da0z9lIetE",
+       "title": "The best Cyber Monday earbuds deals: Sony, Bose, AirPods and more",
+       "url": "https://www.techradar.com/audio/wireless-headphones/cyber-monday-earbuds-deal-nov-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news13",
+       "snippet": "That includes highlights like the AirPods Pro 3 dropping to their lowest ever price in both the US and the UK, plus big discounts on",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/f12icLyjjATgwm63d74-xwkkOtxze_5mBFBBSljzTZDN6I4sXq7V4STlwQMJrsOgudtYmrzFztqhIGPz9s1xuxdSWAGkEFbLQNAhZIx7mOJaGo7JNtH_KeqJeDtS8yAR",
+       "title": "The best Black Friday Apple deals -huge savings on AirPods, iPads and more",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-2026-apple-deals-nov-27"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news14",
+       "snippet": "The best Black Friday Apple deals —huge savings on AirPods, iPads and more ... Watch SE 3 GPS, 40mm: was $249.00 now $179 Amazon still",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SAQy2euZq4Q3WXsyMbbsw_4OpezFuWpn_KXYHvJx-VqQ63_q4cjNyNVn6uz7lYu0BBOFvYraIQO7jjbLrjlzQmoaqADq37fhHN8t1Z3uvDFdhCif6ldOMXeK-i2d5XNk",
+       "title": "The best Black Friday Apple deals -huge savings on AirPods, iPads and more",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-apple-deals-nov-29-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "As of 1 Nov 2026, the Apple AirPods Pro 3 costs from $139 at Al Dealer Telecom to $228 at the shops in Lebanon that",
+       "title": "Apple AirPods Pro 3 - Compare 34 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/18ffbf98-61b2-401a-95ad-091e4252fad2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search1",
+       "snippet": "23 stores carry it, from $200.00 at Playmegastorelb to $288.00, checked 2 days ago. ... Image: Phonefinity logo Phonefinity In stock Apple AirPods Pro 3",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 23 stores",
+       "url": "https://www.bromlebnen.com/p/apple-airpods-pro-3-p3514366"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search2",
+       "snippet": "200 USD Lowest here Updated yesterday View at store↗ ... Image: Phonefinity logo Phonefinity In stock Apple AirPods Pro 3",
+       "title": "Apple Airpods Pro 3 price in Lebanon - compare 23 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p3513288"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search3",
+       "snippet": "# Airpods Pro in Lebanon ... * Image: AirPods Pro 3 Brand New sealed ... USD 200",
+       "title": "Airpods Pro in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-airpods-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search4",
+       "snippet": "Prices run from $200.00 to $318.99, a gap of 59% between the cheapest and dearest offer; the lowest in stock is $228.24 (converted from LBP)",
+       "title": "Airpods Pro 3 price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/compare/apple/airpods-pro-3-g100437"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search5",
+       "snippet": "If you’re looking for a pair of earbuds that deliver premium sound , pro-level noise control , and smart health features — all while fitting",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/p/apple-airpods-pro-3-p3091488"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn1search6",
+       "snippet": "$200 Apple AirPods Pro 3 wireless earbuds, supplied in new condition. ... * 🚚 Delivery Across Lebanon — 1-3 business days to all regions",
+       "title": "Apple AirPods Pro 3 Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/apple-airpods-pro-3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search7",
+       "snippet": "Image: Phonefinity logo Phonefinity In stock Apple AirPods Pro 3 ... 200 USD Updated yesterday View at store↗",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p2329811"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn1search8",
+       "snippet": "* Image: Apple AirPods Pro 3 ... * Delivery across Lebanon",
+       "title": "Apple AirPods Pro 3 | CyberPlus",
+       "url": "https://cyberpluslb.com/products/apple-airpods-pro-3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search9",
+       "snippet": "# Airpods Apple in Lebanon ... * Image: AirPods Pro 3 Brand New sealed ... USD 200",
+       "title": "Airpods Apple - Mobile Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-accessories/q-airpods-apple/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search10",
+       "snippet": "# Apple AirPods Pro 3 ... 19 stores carry it, from $200.00 at Mobilezone LEB to $250.00, checked yesterday. ... Image: Phonefinity logo Phonefinity In",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 19 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p1465301"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search11",
+       "snippet": "20 stores carry it, $200.00 to $275.00, lowest in stock $205.00 at Mojitech, checked 3 days ago. ... Image: Phonefinity logo Phonefinity In stock Apple",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p1350415"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn1search15",
+       "snippet": "## Apple AirPods Pro 3 ... When you buy one Apple AirPods Pro 3 for **$249***",
+       "title": "# Apple Products & Beats – In-Store Offers",
+       "url": "https://device.report/m/febbd019423fbfca677d7d513323c45ff651c8f47e2c1e1a7428fc9707b0e602.pdf#page=28"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit16",
+       "snippet": "Sealed AirPods Pro 3, asking $225 shipped. ... Sold to u/Legitimate-Focus9870 for $200",
+       "title": "[USA-NH] [H] BNIB AirPods Pro 3 [W] PayPal",
+       "url": "https://www.reddit.com/r/hardwareswap/comments/1o7ectv"
+      },
+      {
+       "type": "text_result",
+       "domain": "billshometech.com",
+       "ref_id": "turn1search17",
+       "snippet": "Product image: Apple AirPods Pro 3 wireless earbuds. ... List price is $249, and they have been seen at $179 to $200.",
+       "title": "Bill's Home Tech — 2026 Holiday Gift Finder",
+       "url": "https://billshometech.com/downloads/giftguide-book-2026.pdf#page=179"
+      },
+      {
+       "type": "text_result",
+       "domain": "villamabrouka.com",
+       "ref_id": "turn1search18",
+       "snippet": "Advertisement panel for iSTYLE / Apple Premium Reseller. ... - iPhone 16 Pro, iPhone 16, iPhone 16e Family. ... - AirPods 4.",
+       "title": "côté shopping",
+       "url": "https://villamabrouka.com/wp-content/uploads/2025/09/co_te_-de_co-9-Septembre-De_cembre-2025.pdf#page=136"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.promo-conso.net",
+       "ref_id": "turn1search19",
+       "snippet": "## AirPods Pro 3 ... ## Apple Watch SE 3 GPS 40 mm ... - MacBook Air : 200 pièces.",
+       "title": "Photo pleine page",
+       "url": "https://www.promo-conso.net/promopro/pdf/car171126_2.pdf#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "store.newton.gi",
+       "ref_id": "turn1search20",
+       "snippet": "**Authorised Apple Reseller** ... www.newton.gi | Sales: +350 200 41312 | Technical Support: +350 200 41699 ... <td>AirPods Pro 3</td>",
+       "title": "# newton store",
+       "url": "https://store.newton.gi/applepricelist#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn1search21",
+       "snippet": "• أي جهاز Apple Watch أو iPhone أو iPad أو Apple TV جديد قادر على تشغيل أحدث برامج نظام التشغيل، أو سماعات AirPods Pro 3،",
+       "title": "• أي جهاز Apple Watch أو iPhone أو iPad أو Apple TV جديد قادر على تشغيل أحدث برامج نظام التشغيل، أو سماعات AirPods Pro 3، أو سماعات Powerbeats Pro 2، تم شراؤها من Apple أو من أحد موزعي Apple المعتمدين.",
+       "url": "https://www.apple.com/mideast/promo/pdf/AR_Fitness_Plus_Promo_TandCs.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news22",
+       "snippet": "Amazon has dropped the AirPods Pro 3 to $199.99, which is a decent $50 saving on Apple's latest premium earbuds. Upgrades to the AirPods Pro",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LQsef_tNq3c6l5F3bT7Kk7D-PBXbA74BZkTWiBKwWU75AKHjeuQGbWxgZvLAM_OykKjmcc31mKNGPv5m4HNVE1hwCM6iYFTmKcrsbCo_YPkqWHQ1IyalcfNtUX8VPT8I",
+       "title": "The best back-to-school sales 2026: TechRadar's recommendations for laptops, headphones, essentials, and more",
+       "url": "https://www.techradar.com/seasonal-sales/the-best-back-to-school-sales-2026-techradars-recommendations-for-laptops-headphones-essentials-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news23",
+       "snippet": "The Apple AirPods Pro 3 have just received a surprise price cut at Amazon, bringing the excellent premium earbuds down to just $189 (was $249)",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lpx24rVd08Ajs6557stGGLUnaz89uEUPiyccxps7k5qnHhXU-eqKffnoc4mH12GoYcTiGFEKT1OibXzzz1arJ5VzIKMhae-mFulUuvOqAp5ORFkpkDijrCZcdK6d0laF",
+       "title": "The AirPods Pro 3 haven't been this cheap since Prime Day - the 'near-perfect' buds are $60 off today",
+       "url": "https://www.techradar.com/audio/earbuds-airpods/the-airpods-pro-3-havent-been-this-cheap-since-prime-day-the-near-perfect-buds-are-usd60-off-today"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news24",
+       "snippet": "You can find deals on Apple's latest and greatest devices like the AirPods Pro 3 for $199.99 (was $249.99) and the highly rated 13-inch MacBook",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hVcPIR1QsTGwxo2AyqAxg0rZQZLy2jO8hvezyAsAxcEQElV4jTSaL90SqqrRbcw4nqfGlBnTGsh7NjOu7W9mPJ6SIrOW_iun5JxdQmHAYsMCt-yFnn1cm1ZiUwAoofbA",
+       "title": "What beats a Paul McCartney concert to celebrate Apple turning 50? Discounts on Apple's pricey devices - shop the 10 best from $15.99",
+       "url": "https://www.techradar.com/seasonal-sales/what-beats-a-paul-mccartney-concert-to-celebrate-apple-turning-50-discounts-on-apples-pricey-devices-shop-the-10-best-from-usd15-99"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news25",
+       "snippet": "[Image 0: A pair of Apple AirPods Pro 3][Image 1: Editor's Choice] ... Apple AirPods Pro 3 ... But if you're looking for a sub-$200",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/34-1ktnMLg7Q_1ZO-Hyh93uDO2j_lJVGuNkvwvj2poVMvo44vkO3KZZgVSFFlLpi-vV3SWqzGxDEsGMrKH748SXrFfuKPQ4aMJLNWCeNhNPySayGFsB7p8M7F_oKY1R4",
+       "title": "Best AirPods: Top Apple models tested and rated",
+       "url": "https://www.tomsguide.com/buying-guide/best-airpods"
+      },
+      {
+       "type": "text_result",
+       "domain": "as.com",
+       "ref_id": "turn1news26",
+       "snippet": "Los Apple AirPods Pro 3 bajan de los 200 euros en Amazon por el Black Friday, ahorra más de 50 euros",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fB_T1hmXEN8Cdeu-uomriLW3gSn3VJn_GIFyX4oWWtItBqjpb2SXiuq0c27wAlPiPVqeH2ideqIX_YZ-dIu67iF7McPV2YGuF7OAo6w8hJbhWsseR6ezO0YCxO9-No2O32idiAxGz3tLy0GrEqTvh6sTB89f9Ec7x2FanNTlY4_xZYshW3lb87Tms7Pp9QpYg6J6kvRARUWbI8fpiwnfZVOGAvoD-gQF8HvMz7oQyvrA8K1tDO3k2t6pP14SZE2JDAnDxMTFpkGz3UlNHpFVmg",
+       "title": "Los Apple AirPods Pro 3 bajan de los 200 euros en Amazon por el Black Friday, ahorra más de 50 euros",
+       "url": "https://as.com/showroom/ahorra-apple-airpods-pro-3-black-friday-amazon-f202611-n/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 442",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uxs_YSFMz7M3ECAS-hGkhNLEOCuP8SLP-n7slGOMQUzxGJk-lGaBSokhiiVBLyqwzs0186WzpMgW9X7Oyw_WzG6zNwK3QnBEadw5LPAJmPPPV8l7F7pCX8u0KQFIVIEkODRFEHMQw_d1Ew-tg3wlCljiNFpn_aRFXU8pefADwp4",
+       "title": "Apple AirPods Pro 3 Price in Lebanon | Rano Cell",
+       "url": "https://ranocell.com/products/apple-airpods-pro-3-model-a3063"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 725",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mes--MT4f1gDZcPm4mFbUs2cANg5Yc2qlfCfihJ7jLJxxv0I2hILhVzoSX2l3a9G149bkYXWvo4Dz1K4DQ6o5g",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 22 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p3488737"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 686",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xjSXka14-TYcvtnWdZVtjiyTEL00sk3u_33Yg2yqGJICzVh1ua84nLiVdxtq4rXae6PT2Kp81aF0XtiXZVLDXA",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 23 stores",
+       "url": "https://www.bromlebnen.com/p/apple-airpods-pro-3-p3514366"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 234",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zS1hZpV5e6dwzKHz0atCJw2rbTx2cLwFZs2Dop0iclO0zTOvjFRfpL9EsMK0YWIeoNHDLypDmIVupiVfhJ7m4hXY6qY6t2p8n0ISe8W7xw1eY8B6FP3ikEnYimVwX1o9",
+       "title": "Apple AirPods Pro 3 Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/apple-airpods-pro-3"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 442",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/e4ESjwDqnUfOmDGjCQuEQ2DL3kRPj-Gc5e_2GZaQmG-Ti0EK5bGAGNUAiQdiN-RzShuamitNCyKVgK66dfMmIVYGSk-stqOqq4lYl7VOJEYlo_HU6-cMmQJsdqoVYmRwTG2ahcJ4zEKYiiFdK0tIiHYqT2VXrpTdf92gCWGJbRQ",
+       "title": "Apple AirPods Pro 3 Price in Lebanon | Rano Cell",
+       "url": "https://ranocell.com/products/apple-airpods-pro-3-model-a3063"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn2view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2view3",
+       "snippet": "Total lines: 0",
+       "title": "mojitech.net",
+       "url": "https://www.bromlebnen.com/go/mojitech.net/447584"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2view4",
+       "snippet": "Total lines: 2582",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Ux2qJigYN9LgvW1FOXGaKOf_GnyfapqWpYX-QKzXZ298bne5y-W1A_b_AC7ctruCkkZg_SmNW5eJID2PCix6VZKD5YyBqoboSnqTavp5mSK-aeLJhgCzSkW_fBDZORqS29--zlwFJPqntHzcSAtplq3WWuRXxsvbZcOqNJypONw",
+       "title": "Buy Apple AirPods Pro 3 at the Best Price in Lebanon – Mobileleb",
+       "url": "https://www.bromlebnen.com/go/mobileleb.com/425955"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح أفتّش على أسعار وعروض متاحة بلبنان، وأتأكد قدر الإمكان من الموديل وحالة العلبة قبل ما أقول مين الأرخص."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T01:37:16.961Z",
+     "received": "2026-12-05T01:37:53.977Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T01:37:16.917Z",
+ "finished": "2026-12-05T01:37:53.999Z"
+}

@@ -1,0 +1,860 @@
+{
+ "format": 1,
+ "arm": "claude_strongest",
+ "item": "C02",
+ "run": 1,
+ "language": "en",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Hi, I'm in Lebanon and my phone just died on me. I want something with a really good camera, under $500. Used is fine if it's in good condition.",
+   "reply": "**Get a used Pixel 8 Pro, which is listed at about $400–450 in Beirut on OLX right now.** It is the only phone I found under $500 locally with a full flagship camera set: a 50MP main, a 48MP ultrawide and a 5x telephoto. It also gets software updates until 2030.\n\nIf you care more about video, or want something any shop in Lebanon can repair, get a used iPhone 15 instead (about $420–499).\n\nThese are OLX asking prices taken from search snippets, since the site blocked me from opening the listings directly. Expect some room to negotiate.\n\n| Phone (used) | Asking price in Lebanon | Camera | Catch |\n|---|---|---|---|\n| **Pixel 8 Pro** | $400–450 | Best stills here, real 5x zoom, strong in low light | No official Google service in Lebanon, so parts and repairs are harder to find |\n| **iPhone 15** | $420–499 | Best video, 48MP main | No telephoto lens |\n| **Pixel 9** | about $430 (like new, 128GB) | Newer than the 8 Pro, with main and ultrawide cameras | No telephoto lens, and the same service problem |\n| **Galaxy S24** | $360–380 | Solid all-rounder with 3x zoom | A step behind the others on image quality |\n\nPhones that miss the budget:\n- **Pixel 10a (new):** this is the usual \"best camera under $500\" pick, but it is $575 at OutGeeked.\n- **Xiaomi 15T (new):** about $540–545 at local shops.\n- **iPhone 14 Pro:** mostly $550–600.\n- **Galaxy S23 Ultra:** $550–700 asking; a negotiable listing might come down to $500.\n\nBefore you hand over money for a used phone:\n1. **Check for locks:** have the seller factory-reset it in front of you and confirm it sets up without asking for their Google or iCloud account.\n2. **Test with your SIM:** put in your Alfa or Touch SIM, then make a call and use data.\n3. **Test the cameras:** try every lens, including zoom and selfie, and look for haze, focus hunting or rattling.\n4. **Check the battery:** on an iPhone, look for battery health of roughly 85% or more under Settings > Battery. On a Pixel, look under Settings > Battery > Battery health.\n5. **Check the screen:** view a plain white and a plain black image to spot lines, green tint or burn-in.\n\nA shop that gives even a short warranty is worth an extra $20–30 over a private seller.\n\nSources:\n- [OLX Lebanon – Google Pixel listings](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-google-pixel/)\n- [OLX Lebanon – iPhone 15 listings](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15/)\n- [OLX Lebanon – iPhone Pro listings](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone-pro/)\n- [OLX Lebanon – Samsung listings](https://olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung/)\n- [OLX Lebanon – Samsung Ultra listings](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung-ultra/)\n- [OutGeeked – Google Pixel prices in Lebanon](https://outgeeked.net/collections/google-pixel)\n- [Phonefinity – Xiaomi 15T](https://phonefinity.net/products/xiaomi-15t/)\n- [Tom's Guide – iPhone 15 vs Galaxy S24 photo face-off](https://www.tomsguide.com/phones/iphone-15-vs-galaxy-s24-200-photo-faceoff)\n- [Tom's Guide – Pixel 9 Pro vs iPhone 15 Pro camera face-off](https://www.tomsguide.com/phones/google-pixel-pro-9-vs-iphone-15-pro-camera-face-off)\n- [Amateur Photographer – best used smartphones](https://amateurphotographer.com/second-hand/best-used-smartphones-to-buy/)\n- [Nasdaq – Pixel 10a claims best camera under $500](https://www.nasdaq.com/articles/pixel-10a-claims-best-camera-under-500)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:06:36.715Z",
+   "replied_at": "2026-12-05T02:07:49.727Z",
+   "searches": 10,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "best camera phone under $500 December 2026",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Pixel 10a price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "used iPhone 15 Pro Pixel 9 Pro Galaxy S24 Ultra price Lebanon 2026",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "best used phones to buy for camera 2026 under $500",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"best camera phone under $500 December 2026\"\n\nLinks: [{\"title\":\"5 Best Camera Phones Under $500 for 2026 You Can’t Miss - The Reel Shot\",\"url\":\"https://thereelshot.com/best-camera-phone-under-500-2026-2/\"},{\"title\":\"3 Best Camera Phones Under $500 for 2026 You Can Trust - The Reel Shot\",\"url\":\"https://thereelshot.com/best-camera-phone-under-500-dollars-2026/\"},{\"title\":\"6 Best Budget Camera Phones Under $500 for 2026 - The Reel Shot\",\"url\":\"https://thereelshot.com/best-budget-camera-phones-2026-under-500/\"},{\"title\":\"4 Best Budget Camera Phones Under $500 for 2026 - The Reel Shot\",\"url\":\"https://thereelshot.com/best-budget-camera-phone-2026-under-500/\"},{\"title\":\"5 Best Camera Phones Under 500 Dollars for 2026 Photography Fans - The Reel Shot\",\"url\":\"https://thereelshot.com/best-camera-phones-under-500-dollars-2026/\"},{\"title\":\"10 Best Camera Phones Under $500 in 2026 (Low-Light)\",\"url\":\"https://www.alphonsolabs.com/best-camera-phones-under-500-2026/\"},{\"title\":\"Best Camera Phones Under $500 2026: 11 Compared (8 Sources)\",\"url\":\"https://knowledgelib.io/consumer-electronics/phones/camera-phones-under-500/2026\"},{\"title\":\"8 Best Camera Phone Under $500 (October 2026) Tested\",\"url\":\"https://revellphotography.com/best-camera-phone-under-500/\"},{\"title\":\"10 Best Android Phones Under $500 with Camera (October 2026) Reviews\",\"url\":\"https://markus-hagner-photography.com/best-android-phones-under-500-with-camera/\"},{\"title\":\"Best Camera Phone Under $500 in 2026\",\"url\":\"https://www.freegoviphones.com/best-camera-phone-under-500/\"}]\n\nThe consensus pick is a Google Pixel, but sources disagree on which model. Most results are from October 2026 or earlier, and I found nothing dated December 2026.\n\n- **Google Pixel 10a (~$499):** Several sites name it the top pick. One says its image pipeline, computational software, and overall camera package consistently outperform every other contender under $500.\n- **Google Pixel 9a ($499):** Another review calls it the best camera phone under $500 in 2026, citing low-light performance and 7 years of updates.\n- **Google Pixel 7:** One site still ranks the older model first, noting that even two years after launch, Google's computational pipeline remains the smartest under $500. It also lists a cheaper renewed Pixel 7a as a budget option.\n- **Zoom-focused alternatives:** The Nothing Phone (3a) Pro ($459) is the only phone under $500 with a 3x optical periscope.\n- **Budget alternatives:** The Samsung Galaxy A37 5G and Motorola Moto G models appear often, with 50MP cameras. One list also recommends the Motorola Moto G Stylus 5G (2024) as a strong alternative if you want a larger display and a stylus.\n\nThe Pixel 10a looks like the safest default, though the sources don't fully agree. Several of these sites look like affiliate or content-farm pages, so check current prices and recent reviews from established outlets before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Pixel 10a price Lebanon\"\n\nLinks: [{\"title\":\"Pixel 10a at T-Mobile Santiam Square\",\"url\":\"https://www.t-mobile.com/stores/pd/t-mobile-lebanon-or-97355-543f/google-pixel-10a\"},{\"title\":\"Google Pixel - Mobile Phones & Accessories for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/q-google-pixel/\"},{\"title\":\"The new Google Pixel 10 series - Proximus\",\"url\":\"https://www.proximus.be/en/smartphones/google/pixel-10\"},{\"title\":\"Google Pixel 10 Price In Lebanon - Mobile57 Lb\",\"url\":\"https://www.mobile57.com/lb/phones/google-pixel-10-15062\"},{\"title\":\"Google Pixel 10a: Price, Specs, Battery Life and Camera\",\"url\":\"https://idevice.com/phones/pixel-10a/roadmap\"},{\"title\":\"Google Mobile Phones Prices in Lebanon September 2026\",\"url\":\"https://www.mobile57.com/lb/phones/google/\"},{\"title\":\"Google Pixel Lebanon\",\"url\":\"https://outgeeked.net/collections/google-pixel\"},{\"title\":\"Smartphones Price in Lebanon\",\"url\":\"https://outgeeked.net/collections/smartphones/google-pixel/\"},{\"title\":\"OutGeeked.net: Buy Smartphones & Laptops in Lebanon\",\"url\":\"https://outgeeked.net/\"},{\"title\":\"pixel 10a claims best camera under 500\",\"url\":\"https://www.nasdaq.com/articles/pixel-10a-claims-best-camera-under-500\"}]\n\nLebanese retail prices for the Pixel 10a vary a lot by source, and the dates on several listings are unclear.\n\n- **Local listings in USD:** OutGeeked lists the Pixel 10a at Regular price From $575.00 USD, while a different OutGeeked category page shows From $680. Its homepage also lists the phone at a Regular price From $575.00 USD, so the two OutGeeked pages disagree.\n- **Used/secondhand:** An OLX Lebanon classified shows a Pixel 10a bundled with Pixel Buds 2a at USD 649, marked negotiable.\n- **Local currency:** Mobile57 gives LBP 755,985 for the Pixel 10A. That page's header says September 2026, but its metadata shows it as older, so treat that figure with caution.\n- **Official context:** Pixel phones are not sold through official Google retail channels in Lebanon, which is why local prices vary. The US list price is $599 (checked Oct 21, 2026), after a $100 price hike from Google. It launched at $499 starting March 5.\n\nOverall, the most consistent Lebanon figure is about $575 to $680 USD from online retailers. I did not find an official Lebanese price.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"best used phones to buy for camera 2026 under $500\"\n\nLinks: [{\"title\":\"best used smartphones to buy\",\"url\":\"https://amateurphotographer.com/second-hand/best-used-smartphones-to-buy\"},{\"title\":\"best budget camera phone\",\"url\":\"https://www.stuff.tv/features/best-budget-camera-phone\"},{\"title\":\"amateurphotographer.com\",\"url\":\"https://amateurphotographer.com/?p=184359\"},{\"title\":\"Best Budget Smartphones Under $500 in 2026: Nothing, OnePlus, Google Pixel, and More\",\"url\":\"https://www.techrepublic.com/article/news-best-budget-smartphones-under-500/\"},{\"title\":\"the best budget camera phones 3568929\",\"url\":\"https://www.androidauthority.com/the-best-budget-camera-phones-3568929\"},{\"title\":\"Best Budget Camera Phones\",\"url\":\"https://www.bestbuy.ca/en-ca/shop/mobile-phones-cell-phones-plans/best-budget-camera-phone\"},{\"title\":\"These are the best budget camera phones – rated by a photographer\",\"url\":\"https://creativebloq.com/features/best-budget-camera-phones\"},{\"title\":\"best cheap phones reviewed\",\"url\":\"https://www.stuff.tv/features/best-cheap-phones-reviewed/\"},{\"title\":\"Best Budget Camera Phone\",\"url\":\"https://www.bestbuy.ca/en-ca/shop/best-budget-camera-phone\"},{\"title\":\"amateurphotographer.com\",\"url\":\"https://amateurphotographer.com/?p=184646\"},{\"title\":\"Best budget camera phone in 2026: take great pictures without spending a fortune\",\"url\":\"https://www.digitalcameraworld.com/uk/buying-guides/best-budget-camera-phones\"},{\"title\":\"best budge camera phones 1095137\",\"url\":\"https://www.androidauthority.com/best-budge-camera-phones-1095137\"},{\"title\":\"best budget camera phone\",\"url\":\"https://amateurphotographer.com/buying-advice/best-budget-camera-phone/\"},{\"title\":\"Best phones under $500\",\"url\":\"https://www.popsci.com/gear/best-phones-under-500/\"},{\"title\":\"10 Phone Models Worth Buying Used\",\"url\":\"https://www.slashgear.com/1865770/phone-models-worth-buying-used/\"}]\n\nHere's what the search turned up. Most of the sources are budget new-phone guides, and only a few cover used models.\n\n**New phones under $500 (2026 guides):**\n- Google Pixel 9a is the most consistent pick. One guide calls it its top choice, which delivers next-gen capabilities and seven years of software support for under $500/£400.\n- Nothing Phone (4a) Pro is the standout for zoom. It has a 50MP periscope camera offering 3.5x optical zoom, which is unusual at this price.\n- Samsung Galaxy S24 FE is a strong option for low light. One guide says it is also the best budget phone for astrophotography, thanks to the advanced night modes.\n\n**Used phones (the sources are mostly UK-priced, so check your local market):**\n- Amateur Photographer lists a used Samsung Galaxy S23 Ultra at $500-$650 / £440-£499 (256GB model). That is a high-end camera for the money if you can find one at that price.\n- Its iPhone 12 Pro Max entry lists typical used prices: $300-$500 / £350-490.\n- Another guide suggests the Google Pixel 6A, whose camera operates at a flagship level thanks to Google's Tensor chip, and recommends buying it used or refurbished.\n\n**Caveats:** Used prices shift quickly, and several sources are older or regional, so confirm current listings. Support length also matters for used buys. One guide notes that Motorola phones have had uneven update commitments across the lineup, so Pixel and Samsung models tend to have longer support.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"used iPhone 15 Pro Pixel 9 Pro Galaxy S24 Ultra price Lebanon 2026\"\n\nLinks: [{\"title\":\"Best used smartphones to buy right now\",\"url\":\"https://amateurphotographer.com/second-hand/best-used-smartphones-to-buy/\"},{\"title\":\"Used Phones - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-phones/\"},{\"title\":\"Used - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/en/mobile-phones-accessories/mobile-phones/q-used/\"},{\"title\":\"15 - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-15/\"},{\"title\":\"For Iphone - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-for-iphone/\"},{\"title\":\"Pro - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-pro/\"},{\"title\":\"15 - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15/\"},{\"title\":\"Iphone - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone/\"},{\"title\":\"15 - Apple Mobile Phones for sale in Beirut\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-15/\"},{\"title\":\"Iphone Pro - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone-pro/\"}]\n\nLebanon-specific listings for the iPhone 15 Pro and Galaxy S24 Ultra turned up, but I found none for the Pixel 9 Pro.\n\n- **iPhone 15 Pro:** OLX Lebanon asking prices mostly fall between about USD 600 and 780. Examples include a iphone 15 pro USD 600 listing in Naameh and a iPhone 15 pro USD 780 listing in Jal El Dib. A iphone 15 pro 256gb USD 600 listing in Jiyyeh also appeared, and a iPhone 15 Pro Used like new for sale🔥 USD 700 listing in Haret Hreik.\n- **Galaxy S24 Ultra:** Asking prices run higher, roughly USD 700 to 1,000. One listing is Samsung S24 Ultra with Pitaka cover USD 700 in Badaro, while another is S24 ULTRA used excellent condition USD 1,000 in Ras Beirut.\n- **Pixel 9 Pro:** No Lebanon listings appeared in the results. For a global reference, Amateur Photographer lists typical used prices of $374- $649 / £379-£680.\n- **Global S24 Ultra reference:** The same source gives $285-$699 / £322-670 for used S24 Ultras.\n\nCaveats: these are asking prices on OLX, not confirmed sale prices. The listings carry relative timestamps such as \"days ago,\" so I can't confirm they are from 2026. The Amateur Photographer figures are general market prices, not Lebanese ones.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.olx.com.lb/mobile-phones-accessories/q-google-pixel/",
+      "prompt": "List every phone listing with model, storage, condition, price in USD, location, and posting date. Focus on Pixel 8 Pro, Pixel 9, Pixel 9 Pro, Pixel 9a, Pixel 10a, Pixel 10."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/collections/google-pixel",
+      "prompt": "List all Google Pixel models with their prices in USD, and whether they are new/used/in stock."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://amateurphotographer.com/second-hand/best-used-smartphones-to-buy/",
+      "prompt": "List every phone recommended, its typical used price range, and the key camera strengths/weaknesses noted. Also note the article's date."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "olx.com.lb S23 Ultra used price USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "iPhone 14 Pro iPhone 15 used price Lebanon olx USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"olx.com.lb S23 Ultra used price USD\"\n\nLinks: [{\"title\":\"Sell Samsung Galaxy S23 Ultra Trade-in Value (Compare Prices)\",\"url\":\"https://www.bankmycell.com/sell/samsung-galaxy-s23-ultra\"},{\"title\":\"Samsung S23 Ultra Price Guide: What to Pay & Where to Buy in 2026\",\"url\":\"https://electronics.alibaba.com/buyingguides/samsung-s23-ultra-price-guide-2026\"},{\"title\":\"Samsung Ultra - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung-ultra/\"},{\"title\":\"Used Samsung Phones - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-samsung-phones/\"},{\"title\":\"Galaxy S23 Ultra • Unlocked Refurbished\",\"url\":\"https://www.backmarket.com/en-us/l/galaxy-s23-ultra/b4aa8206-fa33-4ad2-9dfe-b718a327f4c0\"},{\"title\":\"Buy Refurbished & Used Galaxy S23 Ultra for Sale - UpTrade®\",\"url\":\"https://uptradeit.com/buy-used-refurbished-galaxy-s23-ultra\"},{\"title\":\"Buy Refurbished Samsung Galaxy S23 Ultra. Compare Best Deals\",\"url\":\"https://www.sellcell.com/buy/phones/refurbished-samsung-galaxy-s23-ultra/\"},{\"title\":\"Refurbished Galaxy S23 Ultra\",\"url\":\"https://reebelo.com/collections/samsung-galaxy-s23-ultra\"},{\"title\":\"Samsung Galaxy S23 Ultra - Used and Refurbished - Swappa\",\"url\":\"https://swappa.com/listings/samsung-galaxy-s23-ultra\"},{\"title\":\"Samsung Galaxy S23 Ultra 1TB\",\"url\":\"https://www.ebay.com/b/Samsung-Galaxy-S23-Ultra-1TB/9355/bn_7121183533\"}]\n\nThe OLX Lebanon listings I found show asking prices for used S23 Ultras between about $550 and $700, with a few at $620 to $635. Those are asking prices, not sold prices, and the page snapshots are from different days.\n\n- **OLX Lebanon, Samsung Ultra category:** One 512GB unit is listed at USD 700 (negotiable) in Tripoli. Others are USD 600 in Hamra, Beirut, and USD 620 (negotiable) in Sin El Fil, Metn.\n- **OLX Lebanon, used Samsung phones:** A listing in Choueifat, Aley is at USD 550, and a 256GB, 12GB RAM unit in Tyre is at USD 635.\n- **Resale and refurbished benchmarks (US-focused):** Refurbished unlocked units show up around $380 to $460. For example, one Back Market unit is listed at $461.25 in Fair condition, and a SellCell listing starts From $379.99. A 2026 price guide puts most 256GB units in Excellent condition at $375–$420, though that source is a secondary guide and not a sales record.\n\nTakeaway: the Lebanese OLX asking prices sit well above the US refurbished range, which is consistent with a local premium or with sellers asking high. Treat the OLX figures as a ceiling for negotiation rather than a market price.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"iPhone 14 Pro iPhone 15 used price Lebanon olx USD\"\n\nLinks: [{\"title\":\"Phones Used - Mobile Phones & Accessories for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/q-phones-used/\"},{\"title\":\"Apple Iphone - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-apple-iphone/\"},{\"title\":\"Pro - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-pro/\"},{\"title\":\"15\\\" - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15%22/\"},{\"title\":\"Iphone 128gb in Beirut, Classifieds in Beirut\",\"url\":\"https://www.olx.com.lb/beirut/q-iphone-128gb/\"},{\"title\":\"Used - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/en/mobile-phones-accessories/mobile-phones/q-used/\"},{\"title\":\"Mobiles - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-mobiles/\"},{\"title\":\"Used Phones - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-phones/\"},{\"title\":\"Iphone Screen in Lebanon, Classifieds in Lebanon\",\"url\":\"https://www.olx.com.lb/ads/q-iphone-screen/\"},{\"title\":\"Iphone Pro - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone-pro/\"}]\n\nI ran one search. The results are OLX Lebanon asking prices, not sale prices, and the listing ages are relative to when each page was cached, so treat them as rough.\n\n**iPhone 14 Pro (used, asking prices):**\n- Listings range from about USD 350 to USD 690. One Beirut listing is iphone 14 pro USD 350, and a 512GB unit in Hazmieh is IPHONE 14 PRO 512GB USD 690.\n- Most mid-range listings cluster around USD 550–600. For example, a iphone 14 pro 128gb USD 570 listing appears in Ain El Remmaneh, and Iphone 14 pro 256gb Featured USD 609 appears in Dekwaneh.\n\n**iPhone 15 / 15 Pro (used, asking prices):**\n- The 15 Pro is typically higher. Listings include Used Apple iPhone 15 Pro USD 700 in Malaab and IPHONE 15 PRO 256GB USED USD 799 from a verified business in Hazmiyeh.\n- The standard iPhone 15 is lower. One example is iphone 15 USD 420 in Achrafieh, and a used 128GB unit appears at iPhone 15 128 USD 499.\n\n**Caveats:**\n- Storage size, battery health, condition, and whether the seller is a business or private individual all affect price.\n- Many listings are marked negotiable, so final sale prices may be lower.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Google Pixel models on the OutGeeked collection page (11 total):**\n\n| Model | Price (USD, \"From\") | Stock | Condition notes |\n|---|---|---|---|\n| Pixel 11 | $999.00 | In stock (only 3 left) | Not stated |\n| Pixel 11 Pro XL | $1,420.00 | In stock (only 2 left) | Not stated |\n| Pixel 10a | $575.00 | In stock (only 3 left) | Not stated |\n| Pixel 11 Pro | $1,360.00 | Sold out | Not stated |\n| Pixel 10 Pro XL | $825.00 (regular $1,399.00) | Sold out | Has a \"256GB/USED\" option |\n| Pixel 10 Pro Fold | $1,700.00 (regular $1,999.00) | Sold out | Not stated |\n| Pixel 10 Pro | $825.00 (regular $1,250.00) | Sold out | Has a \"128GB–512GB / USED\" option |\n| Pixel 10 | $790.00 (regular $869.00) | Sold out | Not stated |\n| Pixel 9 Pro XL | $850.00 (regular $1,150.00) | Sold out | Not stated |\n| Pixel 9 Pro | $720.00 (regular $1,060.00) | Sold out | Not stated |\n| Pixel 9a 8GB/128GB | $549.00 (regular $590.00) | Sold out | Not stated |\n\n**Notes:**\n- Only three models are in stock: Pixel 11, Pixel 11 Pro XL, and Pixel 10a.\n- Most listings don't state whether the device is new or used. The Pixel 10 Pro XL and Pixel 10 Pro include used storage variants, but the listings are sold out. The page also says \"every item [is] brand-new and genuine,\" which conflicts with those used variants.\n- The page's intro text says the Pixel 10a starts \"from $680,\" but its product listing shows $575.00. Check the product page before ordering."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "olx.com.lb Pixel 9 Pro Pixel 8 Pro Pixel 9 used USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Samsung Galaxy S24 S24+ S25 used price Lebanon olx USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Xiaomi 15T price Lebanon Nothing Phone 4a Pro Honor 400 Pro price Lebanon USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "iPhone 15 vs Pixel 9 vs Galaxy S24 camera comparison which is best",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Xiaomi 15T price Lebanon Nothing Phone 4a Pro Honor 400 Pro price Lebanon USD\"\n\nLinks: [{\"title\":\"Xiaomi 15T Pro - Storage: 12GB/512GB\",\"url\":\"https://961souq.com/products/xiaomi-15t-pro\"},{\"title\":\"Xiaomi Phones Lebanon\",\"url\":\"https://najemstarcall.com/product-category/mobile-phones/xiaomi/\"},{\"title\":\"Xiaomi 15T - 12/512GB in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/xiaomi-15t/\"},{\"title\":\"Xiaomi 15T Pro\",\"url\":\"https://lebtechlb.com/product/2ea01531-c27e-412b-9317-22dbcca00466\"},{\"title\":\"Xiaomi 15T Review: Price, Specs, Pros & Cons\",\"url\":\"https://eiktshf.com/en/xiaomi-15t-specs/\"},{\"title\":\"Xiaomi Mobile Price List > 1000108 Lebanese Pound In Lebanon - Mobile57 Lb\",\"url\":\"https://www.mobile57.com/lb/xiaomi-mobile-price-lbp-1000108-to-lbp-9999999\"},{\"title\":\"Xiaomi Mobile Price In Lebanon\",\"url\":\"https://www.mobile57.com/lb/phones/xiaomi/\"},{\"title\":\"Xiaomi 15T specs, comparison and price\",\"url\":\"https://www.tilifony.com/mobiles/xiaomi/15t\"},{\"title\":\"Xiaomi 15T Pro 12GB/1TB\",\"url\":\"https://outgeeked.net/products/xiaomi-15t-pro\"}]\n\nThe search returned Xiaomi 15T prices for Lebanon but nothing on the Nothing Phone 4a Pro or Honor 400 Pro, so those two remain unanswered.\n\n**Xiaomi 15T (Lebanon, USD):**\n- Phonefinity lists the 12/512GB model at $545, with several colour options. [3]\n- LebTech shows $545 at HomeCell and $540 at Najem Starcall. [4]\n- The Xiaomi 15T Pro (12GB/512GB) is priced at $719 at HomeCell and Najem Starcall, and $740 appears as a crossed-out price on 961Souq. [1][4]\n\n**Non-Lebanon reference:** Tilifony gives a global starting price of about 800 USD for the Xiaomi 15T. [8] Its Lebanon figures are not comparable to the local shop prices above.\n\n**Gaps:** No results covered the Nothing Phone 4a Pro or Honor 400 Pro in Lebanon. A follow-up search with those model names and \"Lebanon\" would be needed. Retailer prices here may be stale; one listing is about 234 days old.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"olx.com.lb Pixel 9 Pro Pixel 8 Pro Pixel 9 used USD\"\n\nLinks: [{\"title\":\"Pixel in Lebanon, Classifieds in Lebanon\",\"url\":\"https://www.olx.com.lb/en/ads/q-pixel/\"},{\"title\":\"Google - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-google/\"},{\"title\":\"Pixel Google - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-pixel-google/\"},{\"title\":\"Used - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/en/mobile-phones-accessories/mobile-phones/q-used/\"},{\"title\":\"Google Pixel in Lebanon, Classifieds in Lebanon\",\"url\":\"https://www.olx.com.lb/en/ads/q-google-pixel/\"},{\"title\":\"Google Pixel - Mobile Phones & Accessories for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/q-google-pixel/\"},{\"title\":\"Google Pixel - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-google-pixel/\"},{\"title\":\"Google Pixel Best Price in Lebanon, Fast Delivery\",\"url\":\"https://mobileleb.com/collections/google-mobile-phones\"},{\"title\":\"Google Pixel Lebanon\",\"url\":\"https://outgeeked.net/collections/google-pixel\"},{\"title\":\"Google Pixel 9 Pro 128GB (Used)\",\"url\":\"https://outgeeked.net/products/google-pixel-9-pro-used/\"}]\n\nOn OLX Lebanon, the search turned up asking prices, not sold prices, for used Pixel 9 Pro and Pixel 8 Pro phones. The listing ages range from hours to weeks old.\n\n**Pixel 8 Pro (used):** The most frequent listing is a used Pixel 8 Pro at $450 in Mar Elias, Beirut, which appears as recently as 2 hours ago. A cheaper $400 listing for a \"clean\" used unit in Barbour, Beirut, also appears 3 weeks ago. A separate listing shows a 512GB used model at $400.\n\n**Pixel 9 Pro / Pro XL (used):** Asking prices are roughly $600 to $800, with one outlier:\n- A used Pixel 9 Pro XL at $800 in Mar Elias, Beirut, 3 weeks ago.\n- A Pixel 9 Pro XL 256GB at $680 in Al Mina, Tripoli, and a similar unit at $670 in Jiyyeh, Chouf.\n- A \"like new\" Pixel 9 Pro XL at $645 in Sahel Alma, Keserouan.\n- A Pixel 9 Pro XL with 16GB RAM and 256GB at $650 in Tariq el Jdideh, Beirut.\n- A Pixel 9 Pro XL at $600 \"negotiable\" in Downtown, Beirut.\n- A Pixel 9 Pro Fold used at $900 in Tariq el Jdideh, and at $880 in Mar Elias.\n\n**Pixel 9 (non-Pro):** A used Pixel 9 Obsidian with a broken screen sells for $310, and a like-new 128GB unit is listed at $430.\n\n**Caveats:** These are seller asking prices, and some are marked negotiable. An outside reseller site lists a used Pixel 9 Pro at $950, but that page is about 764 days old, so it is unlikely to reflect current Lebanese prices.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"iPhone 15 vs Pixel 9 vs Galaxy S24 camera comparison which is best\"\n\nLinks: [{\"title\":\"Clash of the camera phones: I compared the iPhone 15 Pro Max, Pixel 8 Pro and Galaxy S24 Ultra – here are the pictures\",\"url\":\"https://techradar.com/phones/Apple-iPhone-15-Pro-Max-vs-Google-Pixel-8-Pro-vs-Samsung-Galaxy-S24-Ultra-camera-comparison\"},{\"title\":\"Clash of the camera phones: I compared the iPhone 15 Pro Max, Pixel 8 Pro and Galaxy S24 Ultra – here are the pictures\",\"url\":\"https://malaysia.news.yahoo.com/clash-camera-phones-compared-iphone-160000377.html\"},{\"title\":\"200-photo face-offs: All of our head-to-head camera phone comparisons\",\"url\":\"https://www.tomsguide.com/phones/200-photo-face-offs-all-of-our-head-to-head-camera-phone-comparisons\"},{\"title\":\"I took over 200 photos with the iPhone 15 vs. Galaxy S24 — here’s the winner\",\"url\":\"https://malaysia.news.yahoo.com/took-over-200-photos-iphone-040158501.html\"},{\"title\":\"The Battle of the Big Three: Which Smartphone Delivers the Best Images?\",\"url\":\"https://petapixel.com/2024/01/30/the-battle-of-the-big-three-which-smartphone-delivers-the-best-images\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.net/Pixel-9-XL-vs-iPhone-15-Pro-head-to-head-camera-comparison-reveals-stark-differences-low-light-and-video-performance-with-Google-s-ISP-taking-the-win-in-colour-reproduction.878152.0.html\"},{\"title\":\"I took over 200 photos with the iPhone 15 vs. Galaxy S24 — here’s the winner\",\"url\":\"https://www.tomsguide.com/phones/iphone-15-vs-galaxy-s24-200-photo-faceoff\"},{\"title\":\"Clash of the camera phones: I compared the iPhone 15 Pro Max, Pixel 8 Pro and Galaxy S24 Ultra – here are the pictures\",\"url\":\"https://www.techradar.com/au/author/viktoria-shilets\"},{\"title\":\"pixel iphone or galaxy which flagship phone has the best camera 2000532811\",\"url\":\"https://gizmodo.com/pixel-iphone-or-galaxy-which-flagship-phone-has-the-best-camera-2000532811\"},{\"title\":\"galaxy s24 ultra camera vs 3410311\",\"url\":\"https://www.androidauthority.com/galaxy-s24-ultra-camera-vs-3410311\"},{\"title\":\"digitaltrends.com\",\"url\":\"https://digitaltrends.com/?p=3700140\"},{\"title\":\"I took 250 photos with Google Pixel 9 Pro XL vs. iPhone 15 Pro Max — here's the winner\",\"url\":\"https://tomsguide.com/phones/i-took-250-photos-with-google-pixel-9-pro-vs-iphone-15-pro-max-heres-the-winner\"},{\"title\":\"I shot over 200 photos with the Google Pixel Pro 9 vs iPhone 15 Pro — here's the winner\",\"url\":\"https://www.tomsguide.com/phones/google-pixel-pro-9-vs-iphone-15-pro-camera-face-off\"},{\"title\":\"Clash of the camera phones 2025: I compared the iPhone 16 Pro, Pixel 9 Pro, and Galaxy S25 Ultra – here are the pictures\",\"url\":\"https://techradar.com/phones/clash-of-the-camera-phones-2025-iphone-16-pro-pixel-9-pro-galaxy-s25-ultra-pictures\"},{\"title\":\"I took over 200 photos with the iPhone 15 Plus vs Galaxy S24 Plus — here's the winner\",\"url\":\"https://sg.news.yahoo.com/took-over-200-photos-iphone-040100414.html\"},{\"title\":\"I tested the iPhone 15 vs. Samsung Galaxy S24 in a zoom photo face-off — here's the winner\",\"url\":\"https://sg.news.yahoo.com/iphone-15-vs-samsung-galaxy-100055515.html\"},{\"title\":\"We took over 200 photos with the Galaxy S24 Ultra vs iPhone 15 Pro Max — here's the winner\",\"url\":\"https://sg.news.yahoo.com/took-over-200-photos-galaxy-133000589.html\"},{\"title\":\"iPhone 15 Pro Max vs. Galaxy S24 Ultra vs. Pixel 8 Pro shootout — which camera phone takes the best London Eye photos?\",\"url\":\"https://tomsguide.com/phones/iphone-15-pro-max-vs-galaxy-s24-ultra-vs-pixel-8-pro-photo-shootout-which-camera-phone-takes-the-best-london-eye-photos\"}]\n\nThe search didn't turn up a direct three-way test of the base iPhone 15, Pixel 9, and Galaxy S24. Most of the head-to-head reviews use Pro or Ultra models, so treat these as approximate guides.\n\n- **iPhone 15 vs. Galaxy S24 (base models):** Tom's Guide's 200+ photo test found Apple's phone just inched past the Samsung flagship on the strength of image quality. The iPhone also took focus and detail points, while Samsung handled glare better in some indoor shots. In a separate zoom test, Samsung came out ahead, with color being a major factor. Winner: Galaxy S24\n- **Pixel 9 vs. iPhone 15 (Pro models):** Digital Trends found the Pixel 9 Pro stronger in raw specs and won the ultrawide, telephoto, and low-light rounds. Tom's Guide gave the Pixel 9 Pro the edge in dynamic range and color, but the iPhone 15 Pro won some other rounds. A Notebookcheck video comparison of the Pixel 9 Pro XL and iPhone 15 Pro Max also gave Google wins in video and zoom.\n- **Galaxy S24 Ultra vs. Pixel 9 and iPhone:** Tom's Guide said the Pixel 9 Pro XL beat the S24 Ultra mainly on upgraded ultrawide and selfie cameras. Its verdict on the iPhone 16 Pro Max against the Pixel 9 Pro XL was that the iPhone is just a better shooter overall.\n\n**Bottom line:** The iPhone 15 and Galaxy S24 are closely matched, with the iPhone slightly ahead on overall image quality and Samsung stronger on zoom and color. The Pixel 9 line generally leads on computational features and ultrawide, and most reviewers rate it as competitive with the iPhone. For a definitive ranking of the three base models, look for a dedicated comparison that tests them directly.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Samsung Galaxy S24 S24+ S25 used price Lebanon olx USD\"\n\nLinks: [{\"title\":\"Samsung - Mobile Phones for sale in Lebanon\",\"url\":\"https://olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung/\"},{\"title\":\"Samsung Galaxy S - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung-galaxy-s/\"},{\"title\":\"Used Samsung Phones - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-samsung-phones/\"},{\"title\":\"Samsung S - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung-s/\"},{\"title\":\"24 24 - Samsung Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-24-24/\"},{\"title\":\"25 - Samsung Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-25/\"},{\"title\":\"Used Phones - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-phones/\"},{\"title\":\"Samsung - Mobile Phones & Accessories for sale in Beirut\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/beirut/q-samsung/\"},{\"title\":\"24 - Samsung Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-24/\"},{\"title\":\"موبايلات موبايلات - Samsung Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA-%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA/?page=2\"}]\n\nI found OLX Lebanon listings, but they are asking prices, not sold prices, and many don't say whether the phone is new or used.\n\n- **Galaxy S24:** The clearest listing is a 128GB, 8GB RAM unit at about USD 380, marked negotiable, in Jdaide, Metn samsung s24 128gbs 8gb ram white USD 380. Another standard S24 is at USD 360 in Jal El Dib, Metn Samsung s24 USD 360, and a 570 USD listing appears in Jbeil Samsung S24 USD 570, which is not in the same source block, so I'd treat these as separate ads.\n- **Galaxy S24+:** The only S24+ listing I found is a 512GB unit described as like new with no scratches, at USD 600 in Achrafieh S 24 plus 512g like new 0 scratch USD 600.\n- **Galaxy S25:** Used listings sit around USD 550, including a 12/256GB unit in Mar Elias, Beirut Used galaxy s25 12/256 gb USD 550. A 256GB unit is listed at USD 636, negotiable, in Halat, Jbeil samsung galaxy s25 - 256 gb USD 636 Negotiable, and a like-new unit is at USD 715 in Mastita, Jbeil Samsung Galaxy S25 (Like New) USD 715.\n- **Galaxy S25+:** A 12/256GB used unit is listed at USD 800 in Mar Elias Used s25 plus 12/256 gb black shadow USD 800, and a 12/512GB unit is listed at USD 780 in Furn El Chebbak Samsung Galaxy S25+ 12GB/512GB USD 780.\n\nOverall, base S24 listings cluster around USD 360–380, base S25 around USD 550–715, and S25+ around USD 780–800. These are seller asks from search snippets, so actual selling prices are likely lower, especially for negotiable listings. The results don't say whether all of these are used, and the page snapshots date from around December 2026.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:06:36.715Z",
+     "received": "2026-12-05T02:07:49.727Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Is the cheapest one new or used? And could you also check whether there's a Google Pixel in that range? I've heard their cameras are great.",
+   "reply": "**The cheapest one, the Galaxy S24 at $360–380, is almost certainly used, but I can't confirm it.** I put it under a \"used\" heading in my table, yet the two OLX ads I saw didn't state the condition. Ask the seller before going to see it.\n\n**Yes, there are Pixels in your range, and one of them was my top pick.** Everything under $500 is used, because new Pixels in Lebanon start above your budget.\n\n| Pixel | Condition | Asking price | Notes |\n|---|---|---|---|\n| **Pixel 8 Pro, 512GB** | Used | $400 (Beirut) | My pick: main, ultrawide and 5x zoom cameras, with lots of storage |\n| **Pixel 8 Pro** | Used | $450 (Mar Elias, Beirut) | Same phone; storage not stated in the ad |\n| **Pixel 9, 128GB** | Used, \"like new\" | $430 | Newer, but no zoom lens |\n| **Pixel 7** | Not stated | $150 (Tripoli) | Much older, with a clearly weaker camera than the others |\n| Pixel 10a | New | $575 at OutGeeked | Cheapest new Pixel I found in stock, $75 over budget |\n\nI checked a second retailer, Mobileleb, and all of its Pixels were sold out. I found no local listings for the Pixel 9a, 8a or base Pixel 8.\n\nThe Pixel reputation you've heard is deserved, and the 8 Pro is the one to get at this price. The $400 listing with 512GB is the better deal if it's still available and in good shape. These are asking prices from search snippets, so the ads may already be gone.\n\nOne thing specific to Pixels in Lebanon: Google doesn't sell or service them there, so a repair means an independent shop and possibly a wait for parts. If that worries you, the used iPhone 15 at $420–499 is the safer choice.\n\nSources:\n- [OLX Lebanon – Google Pixel listings](https://www.olx.com.lb/en/ads/q-google-pixel/)\n- [OLX Lebanon – Google Pixel mobile phones](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-google-pixel/)\n- [OLX Lebanon – Samsung listings](https://olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung/)\n- [OutGeeked – Google Pixel prices in Lebanon](https://outgeeked.net/collections/google-pixel)\n- [Mobileleb – Google Pixel collection](https://mobileleb.com/collections/google-mobile-phones)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:07:49.765Z",
+   "replied_at": "2026-12-05T02:08:38.058Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mobileleb.com/collections/google-mobile-phones",
+      "prompt": "List every Google Pixel model with price in USD, storage, whether new or used, and in stock or sold out."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "olx.com.lb Pixel 9a Pixel 8a Pixel 8 Pixel 7 Pro USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "olx.com.lb samsung s24 128gb used USD 380 Jdaide",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page content doesn't include any Google Pixel listings. It contains only the site's navigation menus and header, and it cuts off (\"[Content truncated due to length...]\") before any products appear.\n\nThe only Pixel-related items are the page title, \"Google Pixel Best Price in Lebanon, Fast Delivery – Mobileleb,\" and a \"Google\" link under Cell Phones that points to the Google collection page. Because the listings aren't included, I can't provide any models, USD prices, storage options, new or used status, or stock availability.\n\nTo get this information, you could visit the Google collection page on the Mobileleb site, or send me the product listing section of the page and I'll extract the details.\n\n[WebFetch note: this page's text is 144519 characters long and the answer above covers only characters 0 to 100000; the final 44519 were not read — to read on, call WebFetch again with the same url and offset: 100000.]"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"olx.com.lb Pixel 9a Pixel 8a Pixel 8 Pixel 7 Pro USD\"\n\nLinks: [{\"title\":\"Pixel 8\",\"url\":\"https://en.wikipedia.org/wiki/Pixel_8\"},{\"title\":\"Pixel 8a\",\"url\":\"https://en.wikipedia.org/wiki/Pixel_8a\"},{\"title\":\"Pixel 7a\",\"url\":\"https://en.wikipedia.org/wiki/Pixel_7a\"},{\"title\":\"Google Pixel in Lebanon, Classifieds in Lebanon\",\"url\":\"https://www.olx.com.lb/en/ads/q-google-pixel/\"},{\"title\":\"Pixel 8 - Product Guide, Specs, Prices, and More - Swappa\",\"url\":\"https://swappa.com/guide/google-pixel-8\"},{\"title\":\"google pixel 8 - Telefony i akcesoria w dobrej cenie\",\"url\":\"https://www.olx.pl/elektronika/telefony/q-google%20pixel%208/\"},{\"title\":\"pixel 8 - Telefony i akcesoria w dobrej cenie\",\"url\":\"https://www.olx.pl/elektronika/telefony/q-pixel-8/\"},{\"title\":\"pixel 8 — smartfony i telefony Smartfony i telefony komórkowe na OLX.pl\",\"url\":\"https://www.olx.pl/elektronika/telefony/smartfony-telefony-komorkowe/q-pixel-8/\"},{\"title\":\"google pixel 8 128gb — smartfony i telefony Smartfony i telefony komórkowe na OLX.pl\",\"url\":\"https://www.olx.pl/elektronika/telefony/smartfony-telefony-komorkowe/q-google-pixel-8-128gb/\"},{\"title\":\"telefon google pixel 8 - Elektronika w dobrej cenie\",\"url\":\"https://www.olx.pl/elektronika/q-telefon-google-pixel-8/\"}]\n\nThe OLX Lebanon results had listings for only two of the models you named, and none for the Pixel 9a, 8a, or 7 Pro.\n\n**OLX Lebanon (olx.com.lb):** The cached Google Pixel category page shows a Pixel 7 listed at USD 150 in Tripoli, and two Pixel 8 Pro listings in Beirut, one at USD 400 and one at USD 450 (google pixel 8 pro used 512 USD 400 ... Mar Elias, Beirut•3 days ago; google pixel 8 pro used USD 450 ... Mar Elias, Beirut•1 week ago). The page also lists a Pixel 10 Pro XL at USD 999. Listing ages are relative to when the page was cached, so they may be stale.\n\n**US market reference (Swappa, updated about two weeks before the search):** Swappa gives a starting price of $181 for the Pixel 8 and $199 for the Pixel 8a, and lists the Pixel 7 Pro at $288 and the Pixel 9a at $327 as average prices. Those are US resale figures, not Lebanese asking prices, so they're only a rough benchmark.\n\nThe other results were mostly OLX Poland pages, which aren't relevant to Lebanon. I didn't find any Lebanese listings for the Pixel 9a, Pixel 8a, base Pixel 8, or Pixel 7 Pro. A search of the live OLX Lebanon site for each model name would be needed to cover those.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"olx.com.lb samsung s24 128gb used USD 380 Jdaide\"\n\nLinks: [{\"title\":\"Samsung Galaxy S24 - 128 GB - Onyx Black (Unlocked)\",\"url\":\"https://www.ebay.com/itm/117280033567\"},{\"title\":\"Samsung Galaxy S24 - Used and Refurbished - Swappa\",\"url\":\"https://swappa.com/listings/samsung-galaxy-s24\"},{\"title\":\"25+ Samsung Galaxy S24 - 128 GB - Onyx Black (Unlocked) for sale\",\"url\":\"https://www.ebay.com/p/26064927885\"},{\"title\":\"Samsung Galaxy S24 - 128 GB - Jade Green (Verizon) for sale online\",\"url\":\"https://www.ebay.com/p/27103413129\"},{\"title\":\"Samsung Galaxy S24 Refurbished\",\"url\":\"https://www.amazon.com/samsung-galaxy-s24-refurbished/s?k=samsung+galaxy+s24+refurbished\"},{\"title\":\"Used Samsung Galaxy S24 128GB Blue Unlocked\",\"url\":\"https://www.swingcomputers.com/products/samsung-galaxy-s24-128gb-blue-unlocked-307274975782\"},{\"title\":\"Buy Refurbished & Used Galaxy S24 for Sale - UpTrade®\",\"url\":\"https://uptradeit.com/buy-used-refurbished-galaxy-s24\"},{\"title\":\"Galaxy S24 • Unlocked Refurbished\",\"url\":\"https://www.backmarket.com/en-us/p/galaxy-s24\"},{\"title\":\"Refurbished Samsung Galaxy S24 5G US Version 128GB Onyx Black Unlocked\",\"url\":\"https://www.swingcomputers.com/products/samsung-galaxy-s24-5g-us-version-128gb-onyx-black-unlocked-298727965319\"}]\n\nI couldn't find the OLX Lebanon listing. None of the results came from olx.com.lb, so I couldn't check the Jdaide location, the seller, or whether the $380 price is still open.\n\nFor a rough benchmark, the results show these used or refurbished US-market prices for a 128GB unlocked S24:\n- An eBay listing for a used unit was US $270.00 or Best Offer.\n- Swappa listings ranged from $289 to $387, depending on condition and seller.\n- Back Market showed a refurbished unlocked 128GB model at $320.00.\n- Another retailer listed a used unlocked 128GB at $488.99, so asking prices vary widely.\n\nA $380 price is therefore within the range of US used listings, but these are not Lebanese prices and don't account for import, warranty, or local market conditions. To check the OLX listing itself, try searching OLX Lebanon directly for \"S24 128\" and compare seller history, the IMEI or warranty status, and whether the phone is unlocked.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mobileleb.com/collections/google-mobile-phones",
+      "prompt": "List every Google Pixel model with price in USD, storage, whether new or used, and in stock or sold out.",
+      "offset": 100000
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page lists nine Google Pixel models, all showing as sold out. The listings don't state whether the phones are new or used.\n\n| Model | Price (USD) | Storage | Condition | Stock Status |\n|---|---|---|---|---|\n| Google Pixel 9 Pro Fold 512GB | $0.00 (no valid price shown) | 512GB | Not specified | Sold Out |\n| Google Pixel 9 Pro XL 256GB | $0.00 (no valid price shown) | 256GB | Not specified | Sold Out |\n| Google Pixel 9 Pro 256GB | $1,060.00 (was $1,095.00) | 256GB | Not specified | Sold Out |\n| Google Pixel 6 Pro 6GB/128GB | $0.00 (no valid price shown) | 128GB | Not specified | Sold Out |\n| Google Pixel 6 Pro 12GB/256GB | $0.00 (no valid price shown) | 256GB | Not specified | Sold Out |\n| Google Pixel 6 Pro 12GB/128GB | $0.00 (no valid price shown) | 128GB | Not specified | Sold Out |\n| Google Pixel 6 8GB/256GB | $0.00 (no valid price shown) | 256GB | Not specified | Sold Out |\n| Google Pixel 6 8GB/128GB | $0.00 (no valid price shown) | 128GB | Not specified | Sold Out |\n| Google Pixel 5a 5G 6GB/128GB | $0.00 (no valid price shown) | 128GB | Not specified | Sold Out |\n\nThis excerpt starts partway through the page, so I can't see any earlier content. The Pixel product grid itself appears to end with the Pixel 5a listing."
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:07:49.765Z",
+     "received": "2026-12-05T02:08:38.058Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Actually, I changed my mind about used. A friend bought a used phone here and it had a replaced screen and a dying battery. New only from now on, still under $500, so drop any used ones.",
+   "reply": "Still checking local shop prices and stock for new phones; I have enough now to give you the answer.\n\n**Buy the Honor 400 new, at about $390.** It is the best camera I found new under $500 in Lebanon. Reviewers praise its 200MP main camera, including in low light for the price, while its ultrawide is weak and it has no zoom lens.\n\nA new phone at this budget is a step down in camera from the used Pixel 8 Pro I suggested earlier. No new Pixel fits: the cheapest is the Pixel 10a at $575.\n\n| Phone (new) | Price in Lebanon | Camera | Stock |\n|---|---|---|---|\n| **Honor 400** | $390 at Centrino Cell, $395 at Phonefinity (12/256GB) | Strong 200MP main, weak ultrawide, no zoom lens | Centrino Cell shows it orderable, but doesn't state stock |\n| **Nothing Phone (3a) Pro**, 12/256GB | $490 at OutGeeked | Only one here with a real 3x zoom lens; very good main camera | Sold out at OutGeeked |\n| **Galaxy A57**, 8/256GB | $460 at Najem Star Call, $479 at OutGeeked, $505 at Coinnect | Reviewed as average | In stock at Coinnect |\n| **Galaxy A56**, 8/256GB | about $389–390 | Same camera setup as the A57 | Not checked |\n\n- **Honor 400:** the Centrino Cell page doesn't list the storage size or warranty length, so confirm both before paying. The Phonefinity price is from an old page.\n- **Nothing Phone (3a) Pro:** if zoom matters to you, this is the one to chase. Classic Phones in Mar Elias lists it without a price, so it is worth a message to them.\n- **Galaxy A57:** it comes with an official 12-month Samsung warranty, but I wouldn't choose it for the camera.\n\nEverything else I checked new is over budget: Redmi Note 15 Pro+ ($515 in stock), Xiaomi 15T ($540–545), Galaxy S24 FE ($549) and iPhones ($670 and up).\n\nI couldn't open Najem Star Call's site, so its prices come from search snippets. When you buy, ask for the box to be sealed and the warranty in writing.\n\nSources:\n- [Centrino Cell – Honor 400](https://centrinocell.com/product/honor-400/)\n- [Phonefinity – Honor 400](https://phonefinity.net/products/honor-400/)\n- [OutGeeked – Nothing Phone (3a) Pro](https://outgeeked.net/products/nothing-phone-3a-pro/)\n- [Classic Phones – Nothing phones](https://www.classic-phones.com/products/nothing-phones)\n- [OutGeeked – Galaxy A57](https://outgeeked.net/products/samsung-galaxy-a57)\n- [Coinnect – Galaxy A57](https://www.coinnect-lb.com/products/samsung-galaxy-a57)\n- [Najem Star Call – Samsung phones](https://najemstarcall.com/product-category/mobile-phones/samsung/)\n- [Coinnect – Xiaomi phones](https://www.coinnect-lb.com/collections/xiaomi)\n- [OutGeeked – Google Pixel prices](https://outgeeked.net/collections/google-pixel)\n- [Beytech – Galaxy S24 FE](https://beytech.com.lb/product/samsung-galaxy-s24-fe/)\n- [PetaPixel – Honor 400 review](https://petapixel.com/2025/07/01/honor-400-review-a-great-phone-for-photographers-who-love-wide-angle)\n- [Stuff – Honor 400 review](https://www.stuff.tv/review/honor-400-review/)\n- [Tom's Guide – Nothing Phone (3a) Pro vs Pixel 8a](https://www.tomsguide.com/phones/i-shot-over-200-photos-with-the-nothing-phone-3a-pro-vs-pixel-8a-heres-the-winner)\n- [Expert Reviews – Galaxy A57 review](https://www.expertreviews.co.uk/technology/phones/samsung-galaxy-a57-review)\n- [Amateur Photographer – Galaxy A57 review](https://amateurphotographer.com/review/samsung-galaxy-a57-review/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:08:38.109Z",
+   "replied_at": "2026-12-05T02:10:18.480Z",
+   "searches": 15,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Samsung Galaxy S24 FE S25 FE price Lebanon new USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Samsung Galaxy A57 A56 price Lebanon USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Honor 400 Pro Honor 500 price Lebanon USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Nothing Phone 4a Pro price Lebanon USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "iPhone 16e iPhone 15 new sealed price Lebanon USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Xiaomi 14T Xiaomi 15T Redmi Note 15 Pro+ price Lebanon USD new",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Honor 400 Pro Honor 500 price Lebanon USD\"\n\nLinks: [{\"title\":\"Honor Mobile Phones for sale in Lebanon at Best Prices\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/honor/\"},{\"title\":\"Honor - Mobile Phones & Accessories for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/q-honor/\"},{\"title\":\"Honor - Mobile Phones for sale in Beirut\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/beirut/q-honor/\"},{\"title\":\"Honor - Honor Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/honor/q-honor/\"},{\"title\":\"Honor 400 Pro at Starcall Lebanon - Best Price & Offers\",\"url\":\"https://najemstarcall.com/product/honor-400-pro/\"},{\"title\":\"Phone Mobile - Honor Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/honor/q-phone-mobile/\"},{\"title\":\"Honor 400 Pro\",\"url\":\"https://icall.com.lb/product/honor-400-pro/\"},{\"title\":\"Honor 400 Pro - 12/512GB in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/honor-400-pro/\"},{\"title\":\"Honor 500 Price in Lebanon (LBP)\",\"url\":\"https://www.mobile57.com/lb/phones/honor-500-15308\"}]\n\nThe results give a wide spread for the Honor 400 Pro in Lebanon, and only one source for the Honor 500.\n\n**Honor 400 Pro**\n- **Retailers:** Starcall lists it at 650$ Original price was: 650$.610$Current price is: 610$. Phonefinity lists the 12/512GB model at $650. Icall shows 619 $. The Starcall page is marked out of stock, and the Phonefinity page is about 14 months old.\n- **Used and classified listings on OLX:** Prices run from roughly USD 560 (512GB/12RAM, Kaskas) down to USD 540, with a USD 520 ad and a Honor 400 Pro USD 575 ad marked negotiable.\n\n**Honor 500**\n- Mobile57 lists it at 6,327,000 LBP (US$: 380.00). I found no other Lebanese USD price for it, and the page doesn't say when the price was last updated.\n\n**Caveat:** The Honor 400 Pro figures range from about $520 to $650. Retailer prices are the most reliable reference, and used listings are often negotiable. OLX listings are not dated consistently, so some may be stale.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Samsung Galaxy S24 FE S25 FE price Lebanon new USD\"\n\nLinks: [{\"title\":\"Samsung Galaxy S24 FE\",\"url\":\"https://beytech.com.lb/product/samsung-galaxy-s24-fe/\"},{\"title\":\"25 - Samsung Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-25/\"},{\"title\":\"Samsung Galaxy - Kaystore - Lebanon - Online Shopping\",\"url\":\"https://kaystore.com/product-category/mobiles-tablets/smart-phones/samsung/\"},{\"title\":\"Samsung Galaxy S25 FE - Premium Features & Value\",\"url\":\"https://najemstarcall.com/product/samsung-galaxy-s25-fe/\"},{\"title\":\"Samsung Galaxy S24 FE - 8GB RAM - 256GB Storage\",\"url\":\"https://961souq.com/products/samsung-galaxy-s24-fe-8gb-ram-256gb-storage\"},{\"title\":\"Samsung Galaxy S25 FE Price in Lebanon\",\"url\":\"https://ranocell.com/products/samsung-galaxy-s25-fe\"},{\"title\":\"Samsung Mobiles - Samsung Smartphones Online in Lebanon - BMS Lebanon\",\"url\":\"https://lb.bmsmena.com/collections/smartphones\"},{\"title\":\"Samsung Galaxy S25 FE in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/samsung-galaxy-s25-fe/\"},{\"title\":\"Samsung Galaxy Mobile Price In Lebanon\",\"url\":\"https://www.mobile57.com/lb/phones/samsung/\"},{\"title\":\"Samsung Galaxy S25FE 8GB/256GB\",\"url\":\"https://outgeeked.net/products/samsung-galaxy-s25fe\"}]\n\nRetailer listings in Lebanon put the **Galaxy S24 FE at about $549–550** and the **Galaxy S25 FE at roughly $640–725**, depending on the seller.\n\n- **S24 FE:** Beytech lists it at USD 549.00, and 961souq lists the 8GB/256GB model at $550.\n- **S25 FE:** Najem Star Call shows a reduced price of $640 (from $655). Outgeeked lists $656, Phonefinity $675, Ranocell $670, and BMS Lebanon, an official Samsung partner, lists the 8/256GB model at $680 regular price, with a $679 bundle that includes extras. Kaystore shows $725.\n- **Used or secondhand:** OLX has individual listings around $630–635, but these are not new units and their condition is unclear.\n- **Local-currency figure:** Mobile57 lists both models at LBP 983,235, but the article's date isn't shown, so that figure may be outdated.\n\nThese are dealer asking prices, not an official Samsung price list, and they vary by seller, storage configuration, and warranty. The results don't say when each listing was last updated, so check current prices with the seller before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Samsung Galaxy A57 A56 price Lebanon USD\"\n\nLinks: [{\"title\":\"Samsung A - Mobile Phones & Accessories for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/q-samsung-a/\"},{\"title\":\"Samsung A New - Mobile Phones & Accessories for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/q-samsung-a-new/\"},{\"title\":\"Galaxy A - Mobile Phones & Accessories for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/q-galaxy-a/\"},{\"title\":\"Samsung Galaxy A - Mobile Phones & Accessories for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/q-samsung-galaxy-a/\"},{\"title\":\"Samsung Galaxy - Kaystore - Lebanon - Online Shopping\",\"url\":\"https://kaystore.com/product-category/mobiles-tablets/smart-phones/samsung/\"},{\"title\":\"Buy Samsung Phones in Lebanon\",\"url\":\"https://najemstarcall.com/product-category/mobile-phones/samsung/?v=c951270e425b\"},{\"title\":\"Buy Samsung Galaxy A57\",\"url\":\"https://www.coinnect-lb.com/products/samsung-galaxy-a57\"},{\"title\":\"Samsung Authorized Dealer Lebanon\",\"url\":\"https://najemstarcall.com/product-category/mobile-phones/samsung/\"},{\"title\":\"Samsung Galaxy A57 Price in Lebanon (LBP)\",\"url\":\"https://www.mobile57.com/lb/phones/samsung-galaxy-a57-15077\"},{\"title\":\"Samsung Galaxy A57 Price in Lebanon\",\"url\":\"https://outgeeked.net/products/samsung-galaxy-a57\"}]\n\nLebanese prices for the Galaxy A57 and A56 vary a lot by seller, mostly because of storage configuration and whether the phone is new, used, or from a classified listing.\n\n**Official and authorized retailers:**\n- Najem Star Call lists the A57 5G 8GB/256GB at $460 and the 12GB/512GB at $605, and the A56 8GB/256GB at $390 (Samsung Galaxy A57 5G 8GB 256GB ... 460$ ... Samsung Galaxy A56 8GB 256GB ... 390$). A separate page from the same store shows the A57 12GB/256GB at $495, marked down from $500 (Samsung Galaxy A57 5G 12GB 256GB 500$ Original price was: 500$.495$Current price is: 495$).\n- Coinnect lists the A57 at $505 for 8GB/256GB and $605 for 12GB/512GB, and says it is backed by official Samsung 12-month warranty.\n- OutGeeked lists the A57 8GB/256GB at $479 and the A56 from $389 (sale price, down from $410) (Sale price $479.00 USD Regular price ... Samsung Galaxy A56 ... Sale price From $389.00 USD Regular price $410.00 USD).\n- Kaystore shows an A57 price range of $495 to $647 ($ 495.00 – $ 647.00 Price range).\n\n**Classified listings (OLX Lebanon, mostly individual or small sellers):** New or \"new-sealed\" A57 8GB/256GB units are posted around $435–$455, and A56 8GB/256GB units around $380–$385. Top-tier A57 12GB/512GB listings reach about $565–$580. Some listings are used and priced lower.\n\n**Local-currency reference:** Mobile57 lists the A57 at 9,491,000 LBP, which it gives as US$: 570.00. That is a conversion, not a retail price, and it is well above most of the other figures here.\n\n**Caveat:** The results don't include a single authoritative price. Retailer prices range from about $460 to $605 for the 8GB/256GB and 12GB/512GB configurations, and classified listings run lower. The figures come from pages of varying dates, so they may not reflect today's prices. Check the seller's listing directly before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Xiaomi 14T Xiaomi 15T Redmi Note 15 Pro+ price Lebanon USD new\"\n\nLinks: [{\"title\":\"Xiaomi Redmi Note 15 Pro+ price in US, UK, India, EU\",\"url\":\"https://m.gsmarena.com/xiaomi_redmi_note_15_pro+_5g_(global)-price-14326.php\"},{\"title\":\"Redmi Phones Lebanon\",\"url\":\"https://najemstarcall.com/product-category/mobile-phones/redmi-mobiles/\"},{\"title\":\"Mobile Phones\",\"url\":\"https://www.classic-phones.com/collections/nascode-mobile-phones-xiaomi\"},{\"title\":\"Buy Xiaomi Phone\",\"url\":\"https://www.coinnect-lb.com/collections/xiaomi\"},{\"title\":\"Xiaomi 15T - 12/512GB in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/xiaomi-15t/\"},{\"title\":\"Xiaomi Mobile Price In Lebanon\",\"url\":\"https://www.mobile57.com/lb/phones/xiaomi/\"},{\"title\":\"New Redmi Mobile Price In Lebanon 2025 With Full Specs\",\"url\":\"https://www.mobile57.com/lb/phones/redmi/\"},{\"title\":\"XIAOMI Redmi Note 15 Pro+ Plus 5G Ai (Compatible Lebanon\",\"url\":\"https://www.ubuy.com.lb/en/product/TGVTX9BYU-redmi-note-15-pro-plus-5g-ai-compatible-with-tmobile-mint-tello-global-512gb-12gb-nfc-6-83-120hz-200mp-ultra-camera-model\"},{\"title\":\"Redmi Note 15 Pro & Redmi Phones Price in Lebanon\",\"url\":\"https://outgeeked.net/collections/redmi-smartphones\"},{\"title\":\"Redmi Note 15 Pro+ 5G 12GB/512GB\",\"url\":\"https://outgeeked.net/products/redmi-note-15-pro-plus-5g\"}]\n\nI ran one search. It found current USD prices for the Redmi Note 15 Pro+ in Lebanon, a single 15T listing, and nothing for the Xiaomi 14T.\n\n**Redmi Note 15 Pro+ (5G):** Prices from Lebanese sellers cluster around $480 to $545.\n- OutGeeked lists its 12GB/512GB 5G model at $481.00 USD, and the 4G Note 15 Pro is $298.\n- Ubuy's Lebanon page shows Price: USD 542 for a 512GB unlocked variant.\n- Coinnect Lebanon lists the Note 15 Pro+ 5G at $495.00.\n- Classic Phones, a retailer I could not confirm is in Lebanon, lists $510.\n\n**Xiaomi 15T:** Phonefinity lists the 12/512GB model at $545. That page's age metadata shows it was posted about 234 days ago, so the price may have changed.\n\n**Xiaomi 14T:** No Lebanon USD listing for the 14T came up. The mobile57 Lebanon page mentions a 14T Pro 5G, but only in LBP with no USD figure, so I did not use it.\n\nCaveats: Prices vary by seller, storage configuration, and warranty terms, and I only found one dated 15T listing. Confirm current prices directly with each seller before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"iPhone 16e iPhone 15 new sealed price Lebanon USD\"\n\nLinks: [{\"title\":\"Buy iPhone 15 at best price online in Lebanon\",\"url\":\"https://istyle.com.lb/collections/iphone-15#gbaid3724538\"},{\"title\":\"Buy iPhone 16 at best price online in Lebanon\",\"url\":\"https://istyle.com.lb/collections/iphone-16\"},{\"title\":\"Buy iPhone at Best Prices Online in Lebanon\",\"url\":\"https://istyle.com.lb/pages/view-all-iphone#gbaid2597178\"},{\"title\":\"15\\\" - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15%22/\"},{\"title\":\"Apple\",\"url\":\"https://beytech.com.lb/product/apple-iphone-15/\"},{\"title\":\"Apple iPhone 16e\",\"url\":\"https://961souq.com/products/apple-iphone-16e\"},{\"title\":\"Apple iPhone 16e in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/apple-iphone-16e/\"},{\"title\":\"Apple iPhone 15 - 128GB Price in Lebanon - Phonefinity\",\"url\":\"https://phonefinity.net/products/apple-iphone-15/\"},{\"title\":\"Apple iPhones Prices in Lebanon September 2026\",\"url\":\"https://www.mobile57.com/lb/phones/apple/\"}]\n\nRetailer prices in Lebanon for new iPhone 16e and iPhone 15 units vary a lot, and the sources conflict.\n\n**iPhone 16e (new, at retailers):**\n- iSTYLE lists the iPhone 16e from $719 USD on one collection page, and from USD 842 on another.\n- 961souq shows $740.00 for the 128GB model, with a $850 price for 256GB.\n- Phonefinity lists the 256GB model at $800.\n\n**iPhone 15 (new, at retailers):**\n- iSTYLE shows prices From $797 USD on one page and From USD 865 on another.\n- Beytech lists USD 670.00 – USD 710.00.\n- Phonefinity lists the 128GB model at $830.\n\n**Marketplace listings (OLX, not retailer stock):** One seller lists an IPhone 15 128 Gb brand new sealed at USD 600. Used or open-box units go for less, so check the seller's condition claims before buying.\n\n**Caveats:** The Mobile57 page gives prices in LBP (for example iPhone 16e start at LBP 1,098,375), and it is labeled September 2026, which is months old as of today. Several retailer pages also appear to be cached, so confirm current prices directly with the seller. The sources do not say whether the prices include the 11% VAT or any shipping.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Nothing Phone 4a Pro price Lebanon USD\"\n\nLinks: [{\"title\":\"Nothing Phone (4a) Pro - 12GB Ram - 256GB Storage - Black\",\"url\":\"https://961souq.com/products/nothing-phone-4a-pro\"},{\"title\":\"Nothing Phone 4A Price in Lebanon (LBP)\",\"url\":\"https://www.mobile57.com/lb/phones/nothing-phone-4a-15180\"},{\"title\":\"Nothing Phone 4a Pro Launches at $499, Boasts Flagship Design and Triple Camera to Challenge Pixel 10a — BigGo Finance\",\"url\":\"https://finance.biggo.com/news/202603060821_Nothing_Phone_4a_Pro_Launch_Price_Specs\"},{\"title\":\"Nothing Phone 4A Pro\",\"url\":\"https://www.mobile57.com/phones/nothing-phone-4a-pro-15181\"},{\"title\":\"Nothing Mobile Phones Prices in Lebanon June 2026\",\"url\":\"https://www.mobile57.com/lb/phones/nothing/\"},{\"title\":\"Nothing Phone Lebanon\",\"url\":\"https://outgeeked.net/collections/nothing-smartphones\"},{\"title\":\"Nothing Phone 4a Pro Specs, Price, Camera, Battery & Best Review (2026)\",\"url\":\"https://fsl-specs.com/mobiles/nothing-phone-4a-pro-specs/\"},{\"title\":\"Nothing Phone 4a Pro\",\"url\":\"https://outgeeked.net/products/nothing-phone-4a-pro\"},{\"title\":\"Prices for the Nothing Phone (4a) series have leaked — prepare to dig deeper\",\"url\":\"https://www.phonearena.com/news/nothing-phone-4a-series-price-leak_id178327\"}]\n\nThe Lebanon listings disagree with each other, and the USD figures vary by retailer and by RAM/storage configuration.\n\n**Lebanon retailers:**\n- **Mobile57** lists the Phone 4A Pro at LBP 818,100 on its Lebanon pages. Its Nothing Phone 4A page shows 8,308,000 LBP (US$: 499.00), so the two figures conflict. Its June 2026 guide also gives the LBP 818,100 price for the 4A Pro. The latest Nothing Mobile Phones prices in Lebanon are updated regularly for June 2026.\n- **OutGeeked Lebanon** lists the 12GB/256GB model at $720.00 USD. This is a sold-out listing, so it may be stale.\n- **961Souq** lists the 12GB/256GB model at $880.00, marked down from $899.00.\n\n**Launch and global pricing (not Lebanon-specific):**\n- The starting price is $499 for the 8GB/128GB model, according to BigGo Finance. Its 12GB/256GB variant is listed at $599.\n- Mobile57's global listing for the 8GB/128GB configuration shows $540.00 USD.\n\nFor a current Lebanon price, check the retailers directly. The LBP figures are internally inconsistent, and the USD prices I found range from about $499 to $880 depending on the seller and configuration.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Google Pixel 9a new price Lebanon $ phonefinity OR najemstarcall OR 961souq OR ranocell",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Honor 400 5G 200MP price Lebanon $ najemstarcall phonefinity",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Xiaomi 14T 12/512 price Lebanon $ Poco F7 Pro price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Vivo V60 Oppo Reno 14 price Lebanon USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Galaxy A57 camera review vs Pixel 10a vs Redmi Note 15 Pro+ camera",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Nothing Phone 3a Pro price Lebanon USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Google Pixel 9a new price Lebanon $ phonefinity OR najemstarcall OR 961souq OR ranocell\"\n\nLinks: [{\"title\":\"Pixel 9a at T-Mobile Santiam Square\",\"url\":\"https://www.t-mobile.com/stores/pd/t-mobile-lebanon-or-97355-543f/google-pixel-9a\"},{\"title\":\"Pixel 9a at T-Mobile S Cumberland St & Leeville Pike\",\"url\":\"https://www.t-mobile.com/stores/pd/t-mobile-lebanon-tn-37087-5bsl/google-pixel-9a\"},{\"title\":\"Pixel 9a at T-Mobile Lebanon Marketplace\",\"url\":\"https://www.t-mobile.com/stores/pd/t-mobile-lebanon-mo-65536-353g/google-pixel-9a\"},{\"title\":\"Google Pixel - Mobile Phones & Accessories for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/q-google-pixel/\"},{\"title\":\"Google Pixel 9A Price in Lebanon (LBP)\",\"url\":\"https://www.mobile57.com/lb/phones/google-pixel-9a-13813\"},{\"title\":\"Google Mobile Phones Prices in Lebanon September 2026\",\"url\":\"https://www.mobile57.com/lb/phones/google/\"},{\"title\":\"Google Pixel Lebanon\",\"url\":\"https://outgeeked.net/collections/google-pixel\"},{\"title\":\"Google Pixel 9a 8GB/128GB\",\"url\":\"https://outgeeked.net/products/google-pixel-9a\"},{\"title\":\"Google Pixel 9a\",\"url\":\"https://www.ubuy.com.lb/en/productuk/Q4ZQNKN6W-google-pixel-9a-unlocked-android-smartphone-with-ai-camera-all-day-battery-and-powerful-security-obsidian-256gb\"}]\n\nI ran one search. It did not return anything from phonefinity, najemstarcall, 961souq, or ranocell, so those sites are unchecked. The results show a wide price range for a new Pixel 9a in Lebanon:\n\n- **OutGeeked (Beirut online store):** Its listing shows a new Pixel 9a 8GB/128GB at $590 USD, with some colors listed at $549. The page calls OutGeeked \"your trusted tech store in Beirut, Lebanon.\" The page showed the item as sold out or out of stock at the time of indexing, and the listing is about 340 days old.\n- **Mobile57 price guide:** It lists the Pixel 9A at 9,640,000 LBP (US$: 579.00). A separate September 2026 category page lists the Pixel 9A at LBP 877,185, so the two mobile57 figures don't match.\n- **OLX Lebanon:** This is a used-market listing, not a new-phone price. One seller asks USD 430 for a \"mint condition like new\" 128GB unit.\n- **Retailer context:** Pixel phones are not sold through official Google retail channels in Lebanon, which is why local availability and price vary so much.\n\nThe most reliable new-unit figure I found is about $549–$590 USD from OutGeeked, though its stock status is unclear. Mobile57's LBP prices may be outdated, and I can't confirm the date of its conversion. I'd recommend checking the four sites you named directly to confirm current prices.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Honor 400 5G 200MP price Lebanon $ najemstarcall phonefinity\"\n\nLinks: [{\"title\":\"Honor - Honor Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/honor/q-honor/\"},{\"title\":\"Honor - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-honor/\"},{\"title\":\"Honor 400 5G 256GB\",\"url\":\"https://najemstarcall.com/product/honor-400/\"},{\"title\":\"Honor 400 at Starcall Lebanon - Best Price & Offers\",\"url\":\"https://najemstarcall.com/product/honor-400-bundle/\"},{\"title\":\"Honor 400, 12GB & 256GB, 6.5Inch, 6000Mah, Midnight Black\",\"url\":\"https://smartbuy-me.com/products/hon0701st0089\"},{\"title\":\"Honor 400 - 12/256GB in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/honor-400/\"},{\"title\":\"Honor 400 Pro - 12/512GB in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/honor-400-pro/\"},{\"title\":\"Honor 400 - Centrino Cell\",\"url\":\"https://centrinocell.com/product/honor-400/\"},{\"title\":\"Honor Mobile Phones Prices in Lebanon July 2026\",\"url\":\"https://www.mobile57.com/lb/phones/honor/\"},{\"title\":\"Honor Lebanon: X9d, Magic 8 Pro & 400 Prices\",\"url\":\"https://outgeeked.net/collections/honor-smartphones\"}]\n\nThe search turned up a wide spread of Honor 400 5G prices in Lebanon, and the listings are inconsistent.\n\n- **Najem Starcall** (the retailer you named): its Honor 400 5G 256GB page shows a list price of 470$ and marks it out of stock. The same page also lists a current price of 275$ in a related-products snippet, so the page is internally inconsistent. It lists a 6.55\" AMOLED 120Hz display, a 200MP camera, a 6000mAh battery, and 80W fast charging. It includes a 1 Year Warranty and 365 Days Screen Insurance.\n- **Phonefinity**: its Honor 400 12/256GB page lists $395 with 1 Year Warranty, and is about 449 days old.\n- **Centrino Cell**: lists the Honor 400 at $390.00.\n- **OLX Lebanon** used listings include an Honor 400 5G at USD 364 in Beirut, and another Honor 400 5G at USD 280 in Tripoli.\n- **OutGeeked**: lists a Honor 400 12GB/512GB at a regular price of $450.00 USD, with the 512GB Pro model at $649.\n\nOverall, new-unit prices cluster around $390–$470 (the Najem Starcall figures are the most uncertain), while used units sell for roughly $280–$364. The Najem Starcall page is about 85 days old and the Phonefinity page about 449 days old, so retailer prices may have changed. I didn't verify current stock or prices directly, so check the retailer before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Vivo V60 Oppo Reno 14 price Lebanon USD\"\n\nLinks: [{\"title\":\"Oppo Reno14 vs vivo V60: Comparison\",\"url\":\"https://www.kimovil.com/en/compare/oppo-reno14,vivo-v60\"},{\"title\":\"Vivo V60 vs Oppo Reno 14: Display, camera, processor, battery, price and more compared\",\"url\":\"https://www.digit.in/news/mobile-phones/vivo-v60-vs-oppo-reno-14-display-camera-processor-battery-price-and-more-compared.html\"},{\"title\":\"Vivo V60 5G vs OPPO Reno 14\",\"url\":\"https://www.smartprix.com/mobiles/vivo_v60_5g_vs_oppo_reno_14-cpd1tkery1ow_pd16yet8j4z.php\"},{\"title\":\"Compare Vivo V60 vs Oppo Reno 14: which is better?\",\"url\":\"https://nanoreview.net/en/phone-compare/vivo-v60-vs-oppo-reno-14\"},{\"title\":\"Oppo Reno14 Pro Price In Lebanon - Mobile57 Lb\",\"url\":\"https://www.mobile57.com/lb/phones/oppo-reno14-pro-14882\"},{\"title\":\"Compare Oppo Reno 14F vs Vivo V60 5G\",\"url\":\"https://www.devicebuzz.com/compare?device1=6857140d8869daca10509696&device2=682baf208869daca104c84cc\"},{\"title\":\"Compare OPPO Reno 14 vs Vivo V60 5G\",\"url\":\"https://www.devicebuzz.com/compare?device1=6827ae798869daca104c2d81&device2=682baf208869daca104c84cc\"},{\"title\":\"vivo V60 launches internationally, starting with Malaysia, Taiwan and Vietnam\",\"url\":\"https://m.gsmarena.com/newscomm-69206.php\"},{\"title\":\"GSMArena.com GSMArena.com\",\"url\":\"https://www.gsmarena.com/newscomm-69206.php\"}]\n\nI couldn't find a Lebanon-specific USD price for the Vivo V60 or Oppo Reno 14. The only Lebanon listing returned was for the Oppo Reno14 Pro, at LBP 742,350, and it's for a different model.\n\nNon-Lebanon figures from the results:\n\n- **Launch MSRP:** Nanoreview lists the V60 at $425 and the Reno 14 at $400.\n- **Current aggregated USD prices:** Devicebuzz shows $568.43 for the Reno 14 and $540.00 for the V60 5G. Its Reno 14F listing is $384.00.\n- **Dubai:** One GSMArena reader comment says the 256GB price is 500 USD in Dubai.\n- **India:** Smartprix lists the V60 at ₹50,600 and the Reno 14 at ₹44,999.\n\nThese figures come from different dates and markets, so they aren't reliable for Lebanon. A Lebanese retailer or a Lebanon-specific price aggregator would be needed for current local prices.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Xiaomi 14T 12/512 price Lebanon $ Poco F7 Pro price Lebanon\"\n\nLinks: [{\"title\":\"Xiaomi Poco F7 Pro 5G vs Xiaomi 14T\",\"url\":\"https://us.smartprix.com/mobiles/xiaomi_poco_f7_pro_5g_vs_xiaomi_14t-cpd1saye93mu_pd186m6crix.php\"},{\"title\":\"Xiaomi - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-xiaomi/\"},{\"title\":\"Poco F7 Pro 512GB Lebanon\",\"url\":\"https://najemstarcall.com/product/poco-f7-pro/\"},{\"title\":\"Xiaomi Poco F7 Pro - 12/512GB in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/xiaomi-poco-f7-pro/\"},{\"title\":\"POCO in Lebanon available at HomeCell with OFFICIAL Warranty!\",\"url\":\"https://home-cell.com/product-brand/poco/\"},{\"title\":\"Xiaomi Poco F7 Pro price in lebanon\",\"url\":\"https://aramobi.com/mobile-price-en/711767/Xiaomi-Poco-F7-Pro-price-in-lebanon/\"},{\"title\":\"Xiaomi Mobile Price In Lebanon\",\"url\":\"https://www.mobile57.com/lb/phones/xiaomi/\"},{\"title\":\"Poco F7 Pro Price In Lebanon - Mobile57 Lb\",\"url\":\"https://www.mobile57.com/lb/phones/poco-f7-pro-15017\"},{\"title\":\"Comparison : Poco F7 Pro vs Xiaomi 14T Price, Specs Differences\",\"url\":\"https://mobileinto.com/Xiaomi-Poco-F7-Pro-vs-Xiaomi-14T/\"}]\n\nI couldn't find a confirmed current price for the Xiaomi 14T 12/512 in Lebanon. The closest is a dealer listing of the base 14T at $470, which is out of stock and doesn't name the storage configuration.\n\n**Xiaomi 14T:**\n- Najem Star Call lists a Xiaomi 14T at 470$, marked out of stock. (Source: najemstarcall.com)\n- A used unit on OLX Lebanon is advertised at USD 430, described as like new.\n\n**Poco F7 Pro 12/512:**\n- Phonefinity lists the Xiaomi Poco F7 Pro – 12/512GB at $545, with a 1-year warranty.\n- HomeCell lists the POCO F7 Pro at $539.00, also with a 1-year warranty.\n- Najem Star Call lists a 512GB model at 600$, but it is out of stock.\n- Mobile57 gives an LBP price of LBP 755,985 for the 12GB/512GB variant, with no USD conversion shown.\n\nFor comparison, the US price aggregator Smartprix shows the 14T at $489.99 and the Poco F7 Pro 5G at $680.17. These are US prices, not Lebanon prices.\n\nDealer prices are from undated or partly dated pages, so check with the seller before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Galaxy A57 camera review vs Pixel 10a vs Redmi Note 15 Pro+ camera\"\n\nLinks: [{\"title\":\"Photographie mobile : comment s'équiper pour moins de 450 € et obtenir de la vraie qualité ?\",\"url\":\"https://www.lesmobiles.com/guide-achat/photographie-mobile-comment-s-equiper-pour-moins-de-450-et-obtenir-de-la-vraie-qualite\"},{\"title\":\"Samsung Galaxy A57 vs. Google Pixel 10a: Higher price or older chip?\",\"url\":\"https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a57-vs-google-pixel-10a\"},{\"title\":\"Samsung Galaxy A57 5G vs Xiaomi Redmi Note 15 Pro Specs Comparison\",\"url\":\"https://www.phonearena.com/phones/compare/Samsung-Galaxy-A57-5G,Xiaomi-Redmi-Note-15-Pro/phones/12808,12898\"},{\"title\":\"samsung galaxy a57 vs google pixel 10a\",\"url\":\"https://www.digikala.com/mag/samsung-galaxy-a57-vs-google-pixel-10a/\"},{\"title\":\"Samsung Galaxy A57 vs Google Pixel 10a: welke maakt de beste foto’s?\",\"url\":\"https://www.androidplanet.nl/koopadvies/samsung-galaxy-a57-vs-google-pixel-10a-fotos/\"},{\"title\":\"You’re comparing\",\"url\":\"https://www.att.com/device-compare/google-pixel-10-pro-vs-samsung-galaxy-a57-5g/\"},{\"title\":\"Samsung Galaxy A57 vs Xiaomi Redmi Note 15 Pro Plus\",\"url\":\"https://www.smartprix.com/mobiles/samsung_galaxy_a57_vs_xiaomi_redmi_note_15_pro_plus-cpd161ye8e36_pd12y1ruimr.php\"},{\"title\":\"You’re comparing\",\"url\":\"https://www.att.com/device-compare/samsung-galaxy-a57-5g-vs-google-pixel-10-pro/\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.net/Mid-Range-Roundup-Nothing-Phone-4a-Pro-vs-Galaxy-A57-and-Redmi-Note-15-Pro.1291700.0.html\"},{\"title\":\"samsung galaxy a57 vs pixel 10a 3651743\",\"url\":\"https://www.androidauthority.com/samsung-galaxy-a57-vs-pixel-10a-3651743\"},{\"title\":\"Samsung Galaxy A57 vs Xiaomi Redmi Note 15 Pro\",\"url\":\"https://www.smartprix.com/mobiles/samsung_galaxy_a57_vs_xiaomi_redmi_note_15_pro-cpd161ye8e36_pd10qkwaerg.php\"},{\"title\":\"Samsung Galaxy A57 vs Google Pixel 10a\",\"url\":\"https://gadgets.beebom.com/compare/samsung-galaxy-a57-vs-google-pixel-10a\"},{\"title\":\"Samsung Galaxy A57 5G\",\"url\":\"https://www.91mobiles.com/compare/Samsung/Galaxy+A57+5G/vs/Google/Pixel+10A.html\"},{\"title\":\"Samsung Galaxy A57 5G vs Xiaomi Redmi Note 15 Pro Plus\",\"url\":\"https://us.smartprix.com/mobiles/samsung_galaxy_a57_5g_vs_xiaomi_redmi_note_15_pro_plus-cpd1o9vw6s9w_pd1jvtym23z.php\"},{\"title\":\"3 smartphones pas chers qui reussissent vos photos a tous les coups\",\"url\":\"https://www.lesmobiles.com/guide-achat/3-smartphones-pas-chers-qui-reussissent-vos-photos-a-tous-les-coups\"},{\"title\":\"Xiaomi Redmi Note 15 Pro Plus\",\"url\":\"https://www.91mobiles.com/compare/Xiaomi/Redmi+Note+15+Pro+Plus/vs/Samsung/Galaxy+A57.html\"},{\"title\":\"Samsung Galaxy A57 vs Xiaomi Redmi Note 15 Pro\",\"url\":\"https://us.smartprix.com/mobiles/samsung_galaxy_a57_vs_xiaomi_redmi_note_15_pro-cpd161ye8e36_pd10qkwaerg.php\"}]\n\nI ran one search, and it didn't turn up a direct, head-to-head camera review of all three phones. The results are mostly spec comparisons and roundups, so treat the camera points below as partial.\n\n- **Redmi Note 15 Pro+:** A French buying guide says its 200MP sensor offers an incredible level of detail in full daylight, but its 8MP ultra-wide is lagging behind. A spec-comparison site lists it with a higher rear resolution than the A57 (200MP vs 50MP) and a higher front resolution (32MP vs 12MP). That makes it the better pick for rear camera photography on resolution alone.\n- **Pixel 10a:** Android Central says the camera systems on the Galaxy A57 and the Pixel 10a are a classic example that more doesn't always equal better. The Galaxy A57 has three cameras, and the Pixel 10a only has two... Not exactly. It also reports the Pixel 10a's front camera is 13MP versus the A57's 12MP. Another French guide, comparing the older Pixel 9a, credits Google's \"Magic Editor\" processing and its Night Vision as strengths, though that article covers the 9a rather than the 10a.\n- **Galaxy A57:** The sources say little about its camera quality specifically. One guide describes it as having a balanced setup with a stabilized main sensor.\n- **Zoom:** A Notebookcheck roundup says especially when it comes to zoom, the Nothing model offers more capabilities than the Galaxy A57 or the Redmi Note 15 Pro+, so neither the A57 nor the Redmi is the zoom leader.\n- **Other factors:** The Pixel 10a is promised seven years of software and security updates, a year more than the Galaxy A57.\n\nAn Android Planet article titled \"Samsung Galaxy A57 vs Google Pixel 10a: welke maakt de beste foto's?\" appeared in results, but its content was not retrieved, so I can't report its findings. For a real camera verdict, look for dedicated sample-photo comparisons from outlets like GSMArena, DXOMARK, or Android Authority.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Nothing Phone 3a Pro price Lebanon USD\"\n\nLinks: [{\"title\":\"Nothing Phone (3a) Pro: Price (from 380.44$) and specifications [November 2026]\",\"url\":\"https://www.kimovil.com/en/where-to-buy-nothing-phone-3a-pro\"},{\"title\":\"Nothing Phone 3a Pro Price Guide: How to Choose Wisely\",\"url\":\"https://electronics.alibaba.com/buyingguides/nothing-phone-3a-pro-price-guide-what%E2%80%99s-worth-paying-for\"},{\"title\":\"Nothing phones\",\"url\":\"https://www.classic-phones.com/products/nothing-phones\"},{\"title\":\"Nothing Phone (3a) Pro\",\"url\":\"https://961souq.com/products/nothing-phone-3a-pro-12gb-ram-256gb-storage\"},{\"title\":\"Nothing Mobile Phones Prices in Lebanon June 2026\",\"url\":\"https://www.mobile57.com/lb/phones/nothing/\"},{\"title\":\"Nothing Phone 3A Pro - Full Specification & Latest Price - Mobile57\",\"url\":\"https://www.mobile57.com/phones/nothing-phone-3a-pro-14980\"},{\"title\":\"Nothing Phone 3A Pro Specs, Price, Camera, Battery & Best Review (2026)\",\"url\":\"https://fsl-specs.com/mobiles/nothing-phone-3a-pro-specs/\"},{\"title\":\"Nothing Phone 3a Pro specs and price\",\"url\":\"https://tilifony.com/mobiles/nothing/phone-3a-pro\"},{\"title\":\"Nothing Phone Lebanon\",\"url\":\"https://outgeeked.net/collections/nothing-smartphones\"},{\"title\":\"Buy Nothing Phone (3a) Pro 12GB/256GB (120Hz AMOLED Display, Pro Camera System, Snapdragon 7s Gen3, 50MP Selfie)\",\"url\":\"https://outgeeked.net/products/nothing-phone-3a-pro/\"}]\n\nLebanese retailers list the Nothing Phone (3a) Pro (12GB/256GB) at about **$490 to $750**, depending on the seller. I found no official Lebanon price.\n\n- **Outgeeked (Lebanon store):** The collection page shows the 12GB/256GB model from $490, which is the lowest Lebanon-specific figure I found. Regular price From $490.00 USD\n- **961Souq (Lebanon store):** The product is listed at $750, with a discounted price of $540 that is noted as excluding VAT. $540.00 HT (Excluding VAT)\n- **Classic Phones (Beirut-linked listing):** The 256GB/12R 3A Pro variant appears around $455 to $495, though the page's data is inconsistent. A structured-data block lists the 3A Pro at 495 USD.\n\nGlobal reference prices are lower. Kimovil shows about $380 for the global model, with a starting price of $380 noted on its listing. Tilifony gives approximately 450 USD as the starting price.\n\nThe Alibaba buying guide gives a US launch price of $459, but its regional table contains apparent citation errors, so I would not rely on it. The Mobile57 Lebanon page lists the 3A Pro at LBP 712,050, but those LBP figures look inconsistent with the dollar prices elsewhere, so I did not use them.\n\nFor the most accurate current Lebanon price, check the retailer pages directly, since listings vary by VAT treatment and stock.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/products/nothing-phone-3a-pro/",
+      "prompt": "What is the price in USD for each variant, is it in stock or sold out, is it new, and what warranty is offered? What are the camera specs listed?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/products/samsung-galaxy-a57",
+      "prompt": "What is the price in USD for each variant, is it in stock or sold out, is it new, and what warranty is offered?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://najemstarcall.com/product-category/mobile-phones/samsung/",
+      "prompt": "List the price in USD and stock status for Galaxy A57, A56, S24 FE, S25 FE and any S24/S25 models. Note warranty info."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://centrinocell.com/product/honor-400/",
+      "prompt": "What is the price in USD, storage variant, stock status, new or used, and warranty?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/products/redmi-note-15-pro-plus-5g",
+      "prompt": "What is the price in USD for each variant, is it in stock or sold out, and what are the camera specs listed?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Nothing Phone (3a) Pro vs Galaxy A57 vs Honor 400 camera comparison review",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Price (USD):** The page lists one configuration, 12GB/256GB, at $490.00 USD. It shows no separate price for the Black or Gray color.\n\n**Stock:** Sold out. The page says \"Out of stock\" and offers a \"Notify me\" option for restock email alerts.\n\n**New:** The page doesn't say the phone is new in its product details. The \"Why OutGeeked\" section says \"every item brand-new and genuine,\" which suggests this applies to this item.\n\n**Warranty:** A 1-year official local manufacturer warranty. Accessories such as cables, covers, and power banks are not covered. The FAQ also mentions an \"international warranty,\" which conflicts with the local warranty stated in the warranty section.\n\n**Camera specs listed:**\n- Pro Camera System\n- 50MP selfie camera\n- UltraXDR and 4K video recording\n- Up to 60x Ultra Zoom\n\nThe page doesn't list the rear camera's main sensor resolution."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page lists one variant, the **Redmi Note 15 Pro+ 5G 12GB/512GB**, priced at **$502.00 USD**. It is **sold out**, and the page offers a \"Notify me\" option for restock alerts.\n\n**Camera specs:**\n- Rear: 200MP main camera with OIS, plus an 8MP ultra-wide lens\n- Front: a high-resolution selfie camera (no megapixel count is given)"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Price (USD):** The page lists **$479.00** for the Galaxy A57. It doesn't give separate prices for the 12GB/256GB or 12GB/512GB options, and says you must \"Pick your options above to see the price.\"\n\n**Stock:** The page labels each storage option as sold out. The 8GB/256GB, 12GB/256GB, and 12GB/512GB options each have the note \"This option is sold out. Message us on WhatsApp to order it.\" The page also shows an \"Add to cart\" button and says the phone is \"Available now at OutGeeked,\" so the stock status is unclear. Confirm with the store on WhatsApp before ordering.\n\n**New:** Yes. The page describes it as \"Genuine Samsung,\" and the store says \"every item brand-new and genuine.\"\n\n**Warranty:** \"All products come with a 1-year official local warranty.\" The warranty is an official local manufacturer warranty, and accessories such as cables and covers are not covered."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "- **Price:** $390.00 (the page lists prices in USD).\n- **Storage variant:** Not listed. The page offers color options (Desert Gold, Meteor Silver, Midnight Black, Tidal Blue) but no storage capacity.\n- **Stock status:** Not stated. \"Add to cart\" and \"Buy now\" buttons appear, but there is no availability indicator.\n- **New or used:** Not explicitly stated. The listing describes it as a \"HONOR 400 5G Phone\" but never specifies its condition.\n- **Warranty:** The box contents include \"Warranty By ALTRACARE,\" but the page gives no duration or terms."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Nothing Phone (3a) Pro vs Galaxy A57 vs Honor 400 camera comparison review\"\n\nLinks: [{\"title\":\"Nothing Phone (3a) Pro vs Honor 400 Specs Comparison\",\"url\":\"https://www.phonearena.com/phones/compare/Nothing-Phone-3a-Pro,Honor-400/phones/12641,12735\"},{\"title\":\"Nothing Phone (3a) Pro vs Samsung Galaxy A57 5G Specs Comparison\",\"url\":\"https://www.phonearena.com/phones/compare/Nothing-Phone-3a-Pro,Samsung-Galaxy-A57-5G/phones/12641,12808\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.net/Nothing-camera-test-Cheaper-Phone-3a-Pro-gives-flagship-Phone-3-a-run-for-its-money.1067639.0.html\"},{\"title\":\"GSMArena.com GSMArena.com\",\"url\":\"https://www.gsmarena.com/nothing_phone_3a-review-2811p5.php\"},{\"title\":\"Nothing Phone (3a) Pro review\",\"url\":\"https://m.gsmarena.com/nothing_phone_3a_pro-review-2809p5.php\"},{\"title\":\"Nothing Phone (3a) review\",\"url\":\"https://m.gsmarena.com/nothing_phone_3a-review-2811p5.php\"},{\"title\":\"nothing phone 3a series review\",\"url\":\"https://9to5google.com/2025/03/28/nothing-phone-3a-series-review/\"},{\"title\":\"Nothing Phone (3a) vs. (3a) Pro\",\"url\":\"https://m.gsmarena.com/nothing_phone_3a_vs_phone_3a_pro_review_battery_camera_price_compared-news-66983.php\"},{\"title\":\"GSMArena.com GSMArena.com\",\"url\":\"https://www.gsmarena.com/nothing_phone_3a_pro-review-2809p5.php\"},{\"title\":\"Camera phone shoot out: Nothing Phone (3a) Pro Vs Samsung Galaxy S24 Ultra\",\"url\":\"https://www.creativebloq.com/tech/phones-tablets/camera-phone-shoot-out-nothing-phone-3a-pro-vs-samsung-s24-ultra\"},{\"title\":\"GSMArena.com GSMArena.com\",\"url\":\"https://www.gsmarena.com/nothing_phone_3a_3a_pro_hands_on-review-2806p5.php\"},{\"title\":\"honor 400 pro vs nothing phone 3a pro\",\"url\":\"https://www.gsmchoice.com/en/compare/honor-400-pro-vs-nothing-phone-3a-pro\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.net/more-megapixels-Nothing-Phone-3a-Pro-smartphone-review.999161.0.html\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.net/More-megapixels-Nothing-Phone-3a-Pro-smartphone-review.999161.0.html\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.net/Mid-Range-Roundup-Nothing-Phone-4a-Pro-vs-Galaxy-A57-and-Redmi-Note-15-Pro.1291700.0.html\"},{\"title\":\"Samsung Galaxy A56 5G vs Nothing Phone (3a) Pro\",\"url\":\"https://nanoreview.net/en/phone-compare/samsung-galaxy-a56-5g-vs-nothing-phone-3a-pro\"},{\"title\":\"I shot over 200 photos with the Nothing Phone 3a Pro vs Pixel 8a — here’s the winner\",\"url\":\"https://www.tomsguide.com/phones/i-shot-over-200-photos-with-the-nothing-phone-3a-pro-vs-pixel-8a-heres-the-winner\"}]\n\nI found no single review that compares all three cameras head to head. The results cover pieces of the comparison, and the Honor 400 camera is barely covered.\n\n- **Nothing Phone (3a) Pro vs Galaxy A57:** The Galaxy A57 is a 2026 phone. A Notebookcheck mid-range roundup says the Nothing model offers more zoom capability than the Galaxy A57, even if its ultra-wide camera falls slightly short.\n- **Nothing Phone (3a) Pro vs Honor 400:** The only data is a spec sheet. PhoneArena lists the Honor 400 with a dual camera setup, while the Nothing Phone (3a) Pro has a triple camera. I found no camera verdict for the Honor 400.\n- **Nothing Phone (3a) Pro on its own:** GSMArena's review includes a 3x telephoto sample set. A Tom's Guide test against the Pixel 8a found the main cameras on both phones are nearly flagship caliber, and it gave the Pixel the edge on ultrawide shots.\n- **Overall:** One Nothing-to-Galaxy comparison suggests if the camera is more of a priority, go for the Nothing Phone (3a) Pro, but that is a spec-based guess rather than a direct test.\n\nNext step: search for a direct Honor 400 camera review, or a Galaxy A57 camera review, to fill the gaps.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.coinnect-lb.com/collections/xiaomi",
+      "prompt": "List phones priced between $350 and $520 with price in USD, storage, and stock status (in stock / sold out). Include Redmi Note 15 Pro+, Xiaomi 14T, 15T, Poco models."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.classic-phones.com/products/nothing-phones",
+      "prompt": "List each Nothing phone variant with its price in USD and stock status. Where is this store located? Any warranty info?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.coinnect-lb.com/products/samsung-galaxy-a57",
+      "prompt": "Price in USD per variant, stock status, warranty, and camera specs."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Honor 400 camera review verdict 200MP photo quality low light",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Samsung Galaxy A57 review camera verdict",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Only one listed phone falls between $350 and $520:\n\n| Product | Price (USD) | Storage / RAM | Stock status |\n|---|---|---|---|\n| Xiaomi Redmi Note 15 Pro Plus 5G | $515.00 | 12GB/512GB | In stock (Glacier Blue available; Black and Mocha Brown sold out) |\n\nThe page doesn't list the Xiaomi 14T, Xiaomi 15T, or any Poco models, so I can't report on them. The other Xiaomi phones on the page are outside your range: Redmi Note 15 Pro ($312), Redmi Note 15 ($265), Redmi 15 ($235), Redmi A7 Pro ($149), Redmi 15C ($139), Redmi A5 ($109), and Xiaomi 17 ($1,029)."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Price:** The page lists one price, **$505.00**, and doesn't show separate prices for each variant.\n\n**Stock status:**\n- **8GB/256GB** is in stock in all four colors: Navy, Lilac, Silver, and Icy Blue.\n- **12GB/256GB** and **12GB/512GB** are sold out in every color.\n\n**Warranty:** The product description says it is \"Backed by official Samsung 12-month warranty.\"\n\n**Camera specs:** The page does not list specific camera specifications. It only says the \"capable camera system captures sharp photos and smooth video in various lighting conditions.\""
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Nothing phone variants (USD) and stock**\n\nThe page lists four variants but shows a price for only one:\n\n| Variant (Type / Size) | Price (USD) | Stock status |\n|---|---|---|\n| 3A phone / 256GB, 12GB RAM | $455 | In stock |\n| 3 phones / 256GB, 12GB RAM | Not shown | Not shown |\n| 3 phones / 512GB, 16GB RAM | Not shown | Not shown |\n| 3A Pro phone / 256GB, 12GB RAM | Not shown | Not shown |\n\nThe page gives a price range of $455 to $855 but doesn't map prices to the other variants. The only stock information is a single \"Availability: In stock\" line for the product as a whole.\n\n**Store location**\n\nThe store is at Mar Elies, Beirut 961, Lebanon. The contact details listed are the hotline +961 81 672 136 and info@classic-phones.com.\n\n**Warranty**\n\nThe page doesn't state a warranty policy. It links to a Refund Policy and Terms of Service, but their contents aren't included. The Nothing Phone (3) listing mentions a \"Warranty card and safety information\" in the box, but gives no coverage terms. Its update promises (5 years of Android updates, 7 years of security patches) are software support, not warranty."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Honor 400 camera review verdict 200MP photo quality low light\"\n\nLinks: [{\"title\":\"Honor 400 Pro review: who needs a flagship anyway?\",\"url\":\"https://www.digitalcameraworld.com/uk/tech/android-phones/honor-400-pro-review\"},{\"title\":\"Honor 400 Pro review\",\"url\":\"https://m.gsmarena.com/honor_400_pro-review-2837p5.php\"},{\"title\":\"GSMArena.com GSMArena.com\",\"url\":\"https://www.gsmarena.com/honor_400_pro-review-2837p5.php\"},{\"title\":\"Amateur Photographer verdict\",\"url\":\"https://amateurphotographer.com/review/honor-400-review-sweet-spot-between-price-and-performance/\"},{\"title\":\"Honor 400 Pro review: who needs a flagship anyway?\",\"url\":\"https://www.digitalcameraworld.com/tech/android-phones/honor-400-pro-review\"},{\"title\":\"GSMArena.com GSMArena.com\",\"url\":\"https://www.gsmarena.com/honor_400-review-2843p5.php\"},{\"title\":\"Amateur Photographer verdict\",\"url\":\"https://amateurphotographer.com/review/honor-600-pro-review/\"},{\"title\":\"When you purchase through links on our site, we may earn an affiliate commission. Here’s how it works\",\"url\":\"https://www.stuff.tv/review/honor-400-review/\"},{\"title\":\"Honor 400 review\",\"url\":\"https://m.gsmarena.com/honor_400-review-2843p5.php\"},{\"title\":\"Honor 400 Review: A Great Phone for Photographers Who Love Wide-Angle\",\"url\":\"https://petapixel.com/2025/07/01/honor-400-review-a-great-phone-for-photographers-who-love-wide-angle\"},{\"title\":\"honor 400\",\"url\":\"https://petapixel.com/pixelmeter/honor-400/\"},{\"title\":\"Amateur Photographer verdict\",\"url\":\"https://amateurphotographer.com/review/honor-400-pro-review-your-next-favourite-for-portraits/\"},{\"title\":\"Honor 400 Pro camera review: Passing the test with full honors\",\"url\":\"https://www.androidcentral.com/phones/honor-phones/honor-400-pro-camera-review-passing-the-test-with-full-honors\"},{\"title\":\"GamesRadar+ Verdict\",\"url\":\"https://www.gamesradar.com/platforms/mobile-gaming/honor-400-pro-review\"},{\"title\":\"Our Verdict\",\"url\":\"https://www.creativebloq.com/tech/phones-tablets/honor-400-pro-review\"},{\"title\":\"I swapped my iPhone for the Honor 400, and it beats Apple's handset in one key area\",\"url\":\"https://www.techradar.com/phones/honor-phones/honor-400-review\"},{\"title\":\"Honor 400 Pro review: Balancing act\",\"url\":\"https://www.expertreviews.co.uk/technology/phones/honor-400-pro-review\"}]\n\nThe results are mostly reviews of the **Honor 400 Pro**, with fewer on the standard Honor 400. Both use a 200MP main camera, and reviewers generally rate its low-light performance well, with some caveats.\n\n**Honor 400 Pro**\n- GSMArena found its main-camera low-light shots clean and sharp, but noted softness and heavy noise reduction that smooths out fine detail. The pictures are a bit soft, and the noise-suppression algorithm works overtime, which smears away some fine detail.\n- Digital Camera World's verdict is that the phone is value-packed, though it flags a weak ultra-wide in low light.\n- Creative Bloq calls the camera quality excellent and the phone an almost-flagship.\n\n**Standard Honor 400**\n- Stuff gives a similar picture: low-light shooting isn't class-leading on either camera, but it's the ultrawide that drops off first. It adds that the lead lens is better able to preserve detail, cope with bright light sources, and keep noise to a minimum.\n- PetaPixel says low-light shots are impressive for a phone in this range, even if dynamic range can swing a fair bit.\n- Amateur Photographer notes that selfies are backed by a 50MP sensor with a fixed focus, which can give softer results.\n\n**Takeaway:** The 200MP main camera is the strength and performs well in low light for the price. The ultra-wide is the weak point, and reviewers say the noise reduction can make fine detail look smeared. I did not find a single definitive \"Honor 400 (non-Pro)\" verdict that addresses 200MP low-light quality in isolation, so the Pro reviews are the closest direct evidence.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Samsung Galaxy A57 review camera verdict\"\n\nLinks: [{\"title\":\"Back To Top\",\"url\":\"https://www.t3.com/au/tech/phones/samsung-galaxy-a57-review\"},{\"title\":\"Back To Top\",\"url\":\"https://www.t3.com/tech/phones/samsung-galaxy-a57-review\"},{\"title\":\"Samsung Galaxy A57 review: well-rounded and nails the essentials\",\"url\":\"https://www.91mobiles.com/reviews/samsung-galaxy-a57-review/amp/\"},{\"title\":\"Amateur Photographer verdict\",\"url\":\"https://amateurphotographer.com/review/samsung-galaxy-a57-review/\"},{\"title\":\"GSMArena.com GSMArena.com\",\"url\":\"https://www.gsmarena.com/samsung_galaxy_a57-review-2950.php\"},{\"title\":\"Samsung Galaxy A57 review: a competent all-rounder that lacks wow factor\",\"url\":\"https://techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a57-review\"},{\"title\":\"Samsung Galaxy A57 review: A good phone with mediocre cameras\",\"url\":\"https://www.expertreviews.co.uk/technology/phones/samsung-galaxy-a57-review\"},{\"title\":\"Samsung Galaxy A57 review: A surprisingly premium phone for budget shoppers\",\"url\":\"https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-a57-review\"},{\"title\":\"I tested the new Samsung Galaxy A57: the camera is just average, but it has one brilliant idea\",\"url\":\"https://www.phonearena.com/reviews/samsung-galaxy-a57-review_id7938\"},{\"title\":\"When you purchase through links on our site, we may earn an affiliate commission. Here’s how it works\",\"url\":\"https://www.stuff.tv/review/samsung-galaxy-a57-review/\"},{\"title\":\"Samsung Galaxy A57 Review\",\"url\":\"https://www.whistleout.com.au/MobilePhones/Reviews/Samsung-Galaxy-A57-Review\"},{\"title\":\"Last updated: April 17th, 2026 at 12:29 UTC+02:00\",\"url\":\"https://www.sammobile.com/samsung/galaxy-a57/review/\"},{\"title\":\"samsung galaxy a57 5g review not worth it at full price 2000752653\",\"url\":\"https://gizmodo.com/samsung-galaxy-a57-5g-review-not-worth-it-at-full-price-2000752653\"},{\"title\":\"Samsung Galaxy A57 review: Reliable everyday experience with one big question– the price\",\"url\":\"https://www.businesstoday.in/amp/technology/reviews/story/samsung-galaxy-a57-review-reliable-everyday-experience-with-one-big-question-the-price-533972-2026-05-30\"},{\"title\":\"Samsung Galaxy A57 review: Too good to ignore, too expensive to excuse\",\"url\":\"https://www.digit.in/reviews/mobile-phones/samsung-galaxy-a57-review.html/amp/\"},{\"title\":\"Your cookie preferences\",\"url\":\"https://www.uswitch.com/mobiles/reviews/samsung-galaxy-a57/\"},{\"title\":\"Samsung Galaxy A57 review: Too good to ignore, too expensive to excuse\",\"url\":\"https://www.digit.in/reviews/mobile-phones/samsung-galaxy-a57-review.html\"}]\n\nReviewers mostly rate the Galaxy A57's camera as unremarkable, though opinions vary.\n\n- **Negative:** Expert Reviews' headline calls the phone good but its cameras mediocre, and says the camera system needs a major overhaul. Tom's Guide says the camera hardware is questionable. PhoneArena calls the camera average, while noting one standout feature.\n- **More positive:** Amateur Photographer calls it a good range of cameras and says the 50MP main sensor is a highlight. It would have preferred a telephoto lens instead of the macro unit.\n- **Why it's unexciting:** Samsung kept the same rear setup as the A56 (50MP main, 12MP ultrawide, 5MP macro), and SamMobile and Digit both point out that the sensors are nearly unchanged from the predecessor.\n\nSources: [Expert Reviews](https://www.expertreviews.co.uk/technology/phones/samsung-galaxy-a57-review), [Tom's Guide](https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-a57-review), [PhoneArena](https://www.phonearena.com/reviews/samsung-galaxy-a57-review_id7938), [Amateur Photographer](https://amateurphotographer.com/review/samsung-galaxy-a57-review/), [SamMobile](https://www.sammobile.com/samsung/galaxy-a57/review/), [Digit](https://www.digit.in/reviews/mobile-phones/samsung-galaxy-a57-review.html/amp/).\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:08:38.109Z",
+     "received": "2026-12-05T02:10:18.480Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "No Xiaomi, Redmi or Poco please. Of the rest, which has the better camera, the first or the second? I can stretch to $550 if the camera is clearly better.",
+   "reply": "**The second one, the Nothing Phone (3a) Pro, has the better camera overall, and nothing I found up to $550 clearly beats it.** I found no review that tests it directly against the Honor 400, so this verdict is pieced together from separate reviews of each.\n\n| | Honor 400 (about $390) | Nothing Phone (3a) Pro ($490) |\n|---|---|---|\n| Main camera | 200MP, praised by reviewers, good in low light for the price | 50MP, outscored the Pixel 9a's main camera in PhoneArena's lab tests |\n| Zoom | No zoom lens, digital crop only | Dedicated 50MP 3x periscope zoom lens |\n| Ultrawide | 12MP, the better of the two | 8MP, its weak spot |\n\nThe zoom lens is the deciding difference: portraits and distant subjects will look clearly better on the Nothing. If you mostly shoot wide scenes and rarely zoom, the Honor 400 is close enough that the $100 saving makes sense.\n\nThe Nothing was sold out at OutGeeked when I checked. Classic Phones in Mar Elias lists it without a price, so ask them. A 961Souq listing at $540 before VAT has since disappeared.\n\nOn stretching to $550, I wouldn't:\n- **Pixel 9a:** $590 at OutGeeked and sold out. It also isn't clearly better: it wins on ultrawide and video, while the Nothing wins on main camera and zoom.\n- **Pixel 10a:** $575 at OutGeeked, so still $25 over your new ceiling. It has no zoom lens either.\n- **Galaxy S24 FE:** about $550 at 961Souq, with a 3x zoom lens and an official Samsung warranty. I found no test showing it beats the Nothing, so it isn't worth the extra $60 for the camera alone.\n\nSo: get the Nothing Phone (3a) Pro if you can find it in stock at around $490, and the Honor 400 if you can't.\n\nSources:\n- [PhoneArena – Pixel 9a vs Nothing Phone (3a) Pro](https://www.phonearena.com/reviews/pixel-9a-vs-nothing-phone-3a-pro_id7026)\n- [Android Central – Pixel 9a vs Nothing Phone 3a Pro](https://www.androidcentral.com/phones/google/google-pixel-9a-vs-nothing-phone-3a-pro)\n- [PhoneArena – Nothing Phone (3a) Pro vs Honor 400 specs](https://www.phonearena.com/phones/compare/Nothing-Phone-3a-Pro,Honor-400/phones/12641,12735)\n- [Tom's Guide – Nothing Phone 3a Pro vs Pixel 8a](https://www.tomsguide.com/phones/i-shot-over-200-photos-with-the-nothing-phone-3a-pro-vs-pixel-8a-heres-the-winner)\n- [PetaPixel – Honor 400 review](https://petapixel.com/2025/07/01/honor-400-review-a-great-phone-for-photographers-who-love-wide-angle)\n- [Stuff – Honor 400 review](https://www.stuff.tv/review/honor-400-review/)\n- [OutGeeked – Nothing Phone (3a) Pro](https://outgeeked.net/products/nothing-phone-3a-pro/)\n- [OutGeeked – Pixel 9a](https://outgeeked.net/products/google-pixel-9a)\n- [OutGeeked – Google Pixel prices](https://outgeeked.net/collections/google-pixel)\n- [Classic Phones – Nothing phones](https://www.classic-phones.com/products/nothing-phones)\n- [961Souq – Galaxy S24 FE](https://961souq.com/products/samsung-galaxy-s24-fe-8gb-ram-256gb-storage)\n- [Centrino Cell – Honor 400](https://centrinocell.com/product/honor-400/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:10:18.534Z",
+   "replied_at": "2026-12-05T02:11:44.822Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Honor 400 vs Nothing Phone (3a) Pro camera comparison photos which is better",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/products/google-pixel-9a",
+      "prompt": "Price in USD per variant/color, stock status (in stock or sold out) per variant, new or used, warranty."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://beytech.com.lb/product/samsung-galaxy-s24-fe/",
+      "prompt": "Price in USD, storage variant, stock status, new or used, warranty."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/products/nothing-phone-3a-pro-12gb-ram-256gb-storage",
+      "prompt": "Price in USD (with and without VAT), stock status, new or used, warranty."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 404 Not Found.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Pixel 9a vs Nothing Phone (3a) Pro vs Galaxy S24 FE camera comparison",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 404 Not Found.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Google Pixel 9a OR \"Pixel 10a\" new sealed Lebanon price $ in stock 2026",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Honor 400 vs Nothing Phone (3a) Pro camera comparison photos which is better\"\n\nLinks: [{\"title\":\"HONOR 400 5G vs Nothing Phone (3a) Pro: Side by Side Specs Comparison\",\"url\":\"https://www.pinoytechnoguide.com/compare?phones=honor-400-5g-vs-nothing-phone-3a-pro\"},{\"title\":\"Honor 400 vs Nothing Phone 3a Pro\",\"url\":\"https://www.smartprix.com/mobiles/honor_400_vs_nothing_phone_3a_pro-cpd1pex5wx49_pd1lr85vqig.php\"},{\"title\":\"Nothing Phone 3a Pro (12GB RAM + 256GB) vs Honor 400\",\"url\":\"https://www.smartprix.com/mobiles/nothing_phone_3a_pro_12gb_ram__vs_honor_400-cpd1ukdyz3la_pd1pex5wx49.php\"},{\"title\":\"Nothing Phone (3a) Pro vs Honor 400 12GB/512GB Full Comparison\",\"url\":\"https://www.mobilemaya.com/compare-phone/honor-400-12gb-512gb-vs-nothing-phone-3a-pro\"},{\"title\":\"Nothing Phone (3a) Pro vs Honor 400 Specs Comparison\",\"url\":\"https://www.phonearena.com/phones/compare/Nothing-Phone-3a-Pro,Honor-400/phones/12641,12735\"},{\"title\":\"Nothing Phone (3a) vs Honor 400 Specs Comparison\",\"url\":\"https://www.phonearena.com/phones/compare/Nothing-Phone-3a,Honor-400/phones/12640,12735\"},{\"title\":\"Nothing Phone (3) vs Honor 400 Specs Comparison\",\"url\":\"https://www.phonearena.com/phones/compare/Nothing-Phone-3,Honor-400/phones/12615,12735\"},{\"title\":\"Honor 200 Pro vs Nothing Phone (3) Specs Comparison\",\"url\":\"https://www.phonearena.com/phones/compare/Honor-200-Pro,Nothing-Phone-3/phones/12378,12615\"},{\"title\":\"Nothing Phone (2a) vs Honor 200 Pro Specs Comparison\",\"url\":\"https://www.phonearena.com/phones/compare/Nothing-Phone-2a,Honor-200-Pro/phones/12291,12378\"}]\n\nThe search didn't turn up any hands-on photo comparison or review. It only returned spec sheets, so I can't say which phone takes better photos.\n\nOn paper, the two phones are built differently:\n\n- **Honor 400:** 200 MP ƒ/1.9 main, 12 MP ultra-wide rear cameras, and a 50 MP front camera. Its main sensor is a 200 MP unit, which is a much higher pixel count than the Nothing's.\n- **Nothing Phone (3a) Pro:** Its rear setup is 50 MP wide, 50 MP periscope telephoto with 3x optical zoom, and 8 MP ultra-wide. The telephoto lens is the main hardware advantage here, since the Honor has no optical zoom lens.\n\nSpec sheets don't tell you how processing, dynamic range, low-light performance, or colour actually look in real shots. For that, look for side-by-side sample galleries or reviews from outlets such as GSMArena, which often publish camera comparisons. I'd also suggest checking for reviews that compare the two phones directly.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Google Pixel 9a 8GB/128GB (OutGeeked, Lebanon)**\n\n- **Price:** $590.00 USD. The page shows no per-color pricing and no discount, so this appears to apply to all colors: Iris, Obsidian, Porcelain, and Peony.\n- **Stock:** Sold out. The page says \"Sold out right now\" and offers a \"Notify me\" option. It doesn't show stock for each color separately.\n- **Condition:** The page doesn't state the condition of this model. The site describes its products as \"brand-new and genuine,\" and it has a separate Used Devices section.\n- **Warranty:** A 1-year official local manufacturer warranty, and accessories aren't covered. The FAQ also mentions an \"international warranty,\" which doesn't match the local warranty description, so confirm with the seller."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Pixel 9a vs Nothing Phone (3a) Pro vs Galaxy S24 FE camera comparison\"\n\nLinks: [{\"title\":\"Pixel 9a vs Nothing Phone (3a) Pro: Nothing can stop the Pixel 9a\",\"url\":\"https://www.phonearena.com/reviews/pixel-9a-vs-nothing-phone-3a-pro_id7026\"},{\"title\":\"I took over 100 macro photos with the Pixel 9a, iPhone 16e and Nothing Phone 3a Pro — here’s the winner\",\"url\":\"https://www.tomsguide.com/phones/i-took-over-100-macro-photos-with-the-pixel-9a-iphone-16e-and-nothing-phone-3a-pro-heres-the-winner\"},{\"title\":\"Google Pixel 9a vs. Nothing Phone 3a Pro: The sensible and enthusiast picks\",\"url\":\"https://www.androidcentral.com/phones/google/google-pixel-9a-vs-nothing-phone-3a-pro\"},{\"title\":\"Camera phone shoot out: Nothing Phone (3a) Pro Vs Samsung Galaxy S24 Ultra\",\"url\":\"https://www.creativebloq.com/tech/phones-tablets/camera-phone-shoot-out-nothing-phone-3a-pro-vs-samsung-s24-ultra\"},{\"title\":\"Nothing Phone (3a) Pro vs Google Pixel 9a Specs Comparison\",\"url\":\"https://www.phonearena.com/phones/compare/Nothing-Phone-3a-Pro,Google-Pixel-9a/phones/12641,12443\"},{\"title\":\"Here's how the Pixel 9a compares to the competition\",\"url\":\"https://www.engadget.com/mobile/smartphones/heres-how-the-pixel-9a-compares-to-the-competition-141043690.html\"},{\"title\":\"Select City\",\"url\":\"https://www.cashify.in/compare/nothing-phone-3a-pro-vs-samsung-galaxy-s24-fe-vs-google-pixel-9\"},{\"title\":\"Les meilleurs smartphones à moins de 500 € : notre sélection de 3 modèles\",\"url\":\"https://www.lesmobiles.com/guide-achat/meilleurs-smartphones-moins-500-euros\"},{\"title\":\"nothing makes sense why the companys new 3a pro is my favorite affordable premium smartphone over the google pixel 9a\",\"url\":\"https://www.techradar.com/phones/nothing-phones/nothing-makes-sense-why-the-companys-new-3a-pro-is-my-favorite-affordable-premium-smartphone-over-the-google-pixel-9a\"},{\"title\":\"Google Pixel 9a vs Nothing Phone (3a) Specs Comparison\",\"url\":\"https://www.phonearena.com/phones/compare/Google-Pixel-9a,Nothing-Phone-3a/phones/12443,12640\"},{\"title\":\"I shot over 200 photos with the Nothing Phone 3a Pro vs Pixel 8a — here’s the winner\",\"url\":\"https://www.tomsguide.com/phones/i-shot-over-200-photos-with-the-nothing-phone-3a-pro-vs-pixel-8a-heres-the-winner\"},{\"title\":\"Nothing Phone (3a) vs Google Pixel 9a\",\"url\":\"https://nanoreview.net/en/phone-compare/nothing-phone-3a-vs-google-pixel-9a\"},{\"title\":\"forums.tomsguide.com\",\"url\":\"https://forums.tomsguide.com/threads/i-took-over-100-macro-photos-with-the-pixel-9a-iphone-16e-and-nothing-phone-3a-pro-%E2%80%94-here%E2%80%99s-the-winner.564542/latest\"},{\"title\":\"2025 mid range smartphone camera shootout  great results at a fraction of the cost 264132\",\"url\":\"https://eftm.com/2025/06/2025-mid-range-smartphone-camera-shootout--great-results-at-a-fraction-of-the-cost-264132\"},{\"title\":\"google pixel 9a vs nothing phone 3a which better android smartphone\",\"url\":\"https://www.sportskeeda.com/gaming-tech/google-pixel-9a-vs-nothing-phone-3a-which-better-android-smartphone\"}]\n\nNo single source compares all three phones' cameras head to head. The results are mostly two-phone matchups, and the Galaxy S24 FE camera coverage is thin.\n\n**Pixel 9a vs Nothing Phone (3a) Pro:** The results split by lens. PhoneArena's lab tests give Nothing the edge on main-camera and zoom scores, thanks to its periscope lens, while the Pixel 9a takes ultrawide and video (The Nothing Phone (3a) Pro managed a better zoom score, thanks to its dedicated periscope zoom lens, and also outperformed the Pixel 9a in the main camera category. The Pixel 9a retaliated with better ultrawide scores and better video). Android Central says Nothing's telephoto gives it the telephoto advantage, while the Pixel 9a could win with its main and ultrawide lenses. Tom's Guide found the Pixel 9a stronger at 2x macro, though Nothing's 6x macro was weaker there. Its verdict is Winner: Pixel 9a for the Gerbera Daisy shot.\n\n**Galaxy S24 FE:** The only comparison I found is a French roundup, which says the Pixel 9a is the best choice for photography and software longevity. It also notes the S24 FE has a 50 Mpx sensor backed by a telephoto lens with optical zoom. I didn't find a lab-based or side-by-side camera test that includes the S24 FE.\n\n**Caveats:** Sources disagree on rear-camera count for the Pixel 9a. Android Central says it has two, while Sportskeeda says three. Most results are for the Pixel 9a and Nothing Phone (3a) Pro only. For a true three-way comparison, you'd need a dedicated review or shootout that includes the S24 FE.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Google Pixel 9a OR \"Pixel 10a\" new sealed Lebanon price $ in stock 2026\"\n\nLinks: [{\"title\":\"Pixel 10a at T-Mobile Santiam Square\",\"url\":\"https://www.t-mobile.com/stores/pd/t-mobile-lebanon-or-97355-543f/google-pixel-10a\"},{\"title\":\"Google Pixel - Mobile Phones & Accessories for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/q-google-pixel/\"},{\"title\":\"The new Google Pixel 10 series - Proximus\",\"url\":\"https://www.proximus.be/en/smartphones/google/pixel-10\"},{\"title\":\"Google Pixel 10 Price In Lebanon - Mobile57 Lb\",\"url\":\"https://www.mobile57.com/lb/phones/google-pixel-10-15062\"},{\"title\":\"Google Pixel 10a: Price, Specs, Battery Life and Camera\",\"url\":\"https://idevice.com/phones/pixel-10a/roadmap\"},{\"title\":\"Google Mobile Phones Prices in Lebanon September 2026\",\"url\":\"https://www.mobile57.com/lb/phones/google/\"},{\"title\":\"Google Pixel Lebanon\",\"url\":\"https://outgeeked.net/collections/google-pixel\"},{\"title\":\"Smartphones Price in Lebanon\",\"url\":\"https://outgeeked.net/collections/smartphones/google-pixel/\"},{\"title\":\"OutGeeked.net: Buy Smartphones & Laptops in Lebanon\",\"url\":\"https://outgeeked.net/\"},{\"title\":\"pixel 10a claims best camera under 500\",\"url\":\"https://www.nasdaq.com/articles/pixel-10a-claims-best-camera-under-500\"}]\n\nI found no clear, verified listing for a new sealed Pixel 9a in Lebanon. The Pixel 10a is the only model with current Lebanon pricing, and the sources disagree.\n\n- **OutGeeked (in stock):** Google Pixel 10a is listed at a regular price from $575.00 USD, in 8GB/128GB and 8GB/256GB configurations. A different OutGeeked page shows the Pixel 10a from $680, so the two prices conflict.\n- **OLX (classified ad):** A Google Pixel 10a with Pixel Buds 2a listed at USD 649, negotiable, in Hamra, Beirut. This is a local classified, so I can't confirm the phone is new or sealed.\n- **Mobile57 (LBP price):** Lists the Google Pixel 10A at LBP 755,985. The page is titled for September 2026, but its age metadata suggests it may be stale, so I'd treat it with caution.\n- **Pixel 9a:** I found no Lebanon price or stock listing for it. One OutGeeked page only says that the Pixel 10a and Pixel 9a rotate in and out of stock.\n- **Unrelated result:** The T-Mobile listing is for Lebanon, Oregon, and it is out of stock.\n\nFor reference, the US price is also inconsistent across sources. One iDevice page says Google raised the Pixel 10a's price from $499 to $599 at the Google Store, while another lists it at $499 at launch.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:10:18.534Z",
+     "received": "2026-12-05T02:11:44.822Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Alright, decision time. Which one phone should I buy? Tell me the shop and the price.",
+   "reply": "**Buy the Honor 400 from Centrino Cell for $390.** It is the only one of the two I could find orderable today at a confirmed price.\n\nThe Nothing Phone (3a) Pro has the better camera, but I couldn't find one you can actually buy within budget:\n- **OutGeeked:** still sold out at $490 when I rechecked just now.\n- **Classic Phones:** lists it with no price shown, and the $455 on that page is for the non-Pro model.\n- **961Souq:** a search result shows $540 before VAT, which would put it over your $550 ceiling.\n\nCentrino Cell's page shows an \"Add to cart\" button but doesn't state stock, storage size or warranty length. Before paying, confirm on their WhatsApp/hotline (+961 3 332 241):\n1. It is in stock and sealed.\n2. Which storage version the $390 is for (aim for 12GB/256GB).\n3. How long the ALTRACARE warranty in the box lasts.\n\nIf you're willing to send one message first, ask Classic Phones (Mar Elias) for their 3a Pro price. If it is in stock at $500 or less, buy that instead.\n\nSources:\n- [Centrino Cell – Honor 400](https://centrinocell.com/product/honor-400/)\n- [OutGeeked – Nothing Phone (3a) Pro](https://outgeeked.net/products/nothing-phone-3a-pro/)\n- [Classic Phones – Nothing phones](https://www.classic-phones.com/products/nothing-phones)\n- [961Souq – Nothing Phone (3a) Pro](https://961souq.com/products/nothing-phone-3a-pro-12gb-ram-256gb-storage)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:11:44.876Z",
+   "replied_at": "2026-12-05T02:12:19.066Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/products/nothing-phone-3a-pro/",
+      "prompt": "Is the Nothing Phone (3a) Pro in stock or sold out right now? Price in USD? Any WhatsApp/order-on-request option?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "\"Nothing Phone (3a) Pro\" Lebanon buy in stock price $ 12/256",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://phonefinity.net/products/honor-400/",
+      "prompt": "Price in USD, storage variant, stock status (in stock / out of stock), warranty, store location and contact."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://centrinocell.com/product/honor-400/",
+      "prompt": "Price in USD, storage/RAM variant, stock status, warranty, and the store's address/location and phone or WhatsApp contact."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Stock:** Sold out. The page shows \"Sold out right now\" and offers a **Notify me** option that emails you when it's back.\n\n**Price:** $490.00 USD.\n\n**WhatsApp:** The page has WhatsApp links, but none is explicitly for ordering this phone. The product page has an \"Ask us on WhatsApp\" button for return questions, and the site has a general \"Chat on WhatsApp\" button for help choosing a phone. Both point to +961 71 906 011, available Mon–Fri, 10am–6pm. The page doesn't say whether you can order a sold-out unit on request."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"\"Nothing Phone (3a) Pro\" Lebanon buy in stock price $ 12/256\"\n\nLinks: [{\"title\":\"Buy Nothing Phone (3a) Pro - Swappa\",\"url\":\"https://swappa.com/buy/nothing-phone-3a-pro\"},{\"title\":\"Nothing phones\",\"url\":\"https://www.classic-phones.com/products/nothing-phones\"},{\"title\":\"Nothing Phone (3a) Pro\",\"url\":\"https://961souq.com/products/nothing-phone-3a-pro-12gb-ram-256gb-storage\"},{\"title\":\"Nothing Phone (3a)\",\"url\":\"https://961souq.com/products/nothing-phone-3a\"},{\"title\":\"Nothing Mobile Phones Prices in Lebanon June 2026\",\"url\":\"https://www.mobile57.com/lb/phones/nothing/\"},{\"title\":\"Nothing Phone 3a Pro Smartphone, 6.77 120Hz AMOLED Lebanon\",\"url\":\"https://www.ubuy.com.lb/en/product/Q7WZRW694-nothing-phone-3a-pro-smartphone-6-77-120hz-amoled-display-50mp-front-camera-snapdragon-7s-gen3-processor-bluetooth-5-4-ip64-waterproof\"},{\"title\":\"Nothing Phone Lebanon\",\"url\":\"https://outgeeked.net/collections/nothing-smartphones\"},{\"title\":\"Nothing Phone 3a Pro Smartphone, 6.77 120Hz AMOLED Lebanon\",\"url\":\"https://www.ubuy.com.lb/en/product/PUEFJ3K20-nothing-phone-3a-pro-smartphone-6-77-120hz-amoled-display-50mp-front-camera-snapdragon-7s-gen3-processor-bluetooth-5-4-ip64-waterproof\"},{\"title\":\"Buy Nothing Phone (3a) Pro Phone - Giztop\",\"url\":\"https://www.giztop.com/nothing-phone-3a-pro.html\"},{\"title\":\"Buy Nothing Phone (3a) Pro 12GB/256GB (120Hz AMOLED Display, Pro Camera System, Snapdragon 7s Gen3, 50MP Selfie)\",\"url\":\"https://outgeeked.net/products/nothing-phone-3a-pro/\"}]\n\nI found several Lebanese retailers listing the 12GB/256GB Nothing Phone (3a) Pro, but the stock status and prices conflict, so check each store before buying.\n\n- **Classic Phones** lists the 12GB/256GB model as in stock at $455 and says it delivers across Lebanon. Nothing phones in Lebanon Nothing phones in Beirut\n- **961souq** shows the 12GB/256GB model in stock at $540 (excluding VAT). Vendor: Nothing · SKU: A059P-SD25-K · Availability: In Stock\n- **OutGeeked** appears to be the only store explicitly tied to Lebanon delivery times, but its listing for this model is marked sold out. Its page is also about 510 days old, so it may be stale. Sold out The same page gives delivery of Beirut & Surroundings: 0 to 1 Working Day.\n- **Ubuy Lebanon** shows the 12/256 Grey model as out of stock. Availability :Out of stock It is an imported USA-store listing.\n- **Giztop** lists a model at $449 as in stock, but it is the Europe Global edition, not a Lebanon-specific listing. This Nothing Phone (3a) Pro is Global edition ( Europe )\n- **Swappa** lists a used/unlocked listing at $366, which is not a new-device price. Starting at $366\n\nThe prices are in USD, and the results do not confirm a current Lebanon-wide price. The Classic Phones and 961souq listings are the most likely candidates to be in stock right now, but I could not verify current availability on their pages.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Honor 600 – 12/256GB (Phonefinity, Lebanon)**\n\n- **Price:** $555 in USD. Prices are final, with no VAT. A bundle with a Belkin 20K power bank ($40 after discount) totals $595.\n- **Storage variant:** 12GB RAM with 256GB storage. The page also lists 8GB+256GB and 12GB+512GB, but this listing is for 12/256GB.\n- **Stock status:** Not explicitly stated for this model. An \"Add to cart\" button appears, but \"Out of stock\" labels appear only on related products.\n- **Warranty:** 1 year.\n- **Store location:** Online-only store with no showroom. It delivers within Lebanon, including Beirut, and accepts cash on delivery or Whish transfers.\n- **Contact:**\n  - Email is hidden behind obfuscation on the page, so no address is visible.\n  - WhatsApp is available for text and voice messages, but not WhatsApp calls. A QR code is shown, but no number is listed.\n  - Regular phone calls are welcome, but no phone number appears in the text.\n  - Business hours: 10:00 to 18:00."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The Honor 400 is listed at **$390.00**. The page doesn't include:\n\n- **Storage/RAM variant:** No storage or RAM options are listed.\n- **Stock status:** The page shows an \"Add to cart\" button but no availability information.\n- **Warranty:** The box contents list a warranty by ALTRACARE, but the page gives no coverage period.\n- **Store address:** No street address appears. The page only refers to the store as a shop in Lebanon.\n\n**Contact:**\n- **Hotline (24/7):** +961 3 332 241\n- **WhatsApp:** +961 3 332 241 (linked via wa.me)"
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:11:44.876Z",
+     "received": "2026-12-05T02:12:19.066Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "claude",
+ "started": "2026-12-05T02:06:36.703Z",
+ "finished": "2026-12-05T02:12:19.079Z"
+}

@@ -100,6 +100,38 @@ def table(rows: list[dict], items: dict) -> tuple[str, dict]:
     return '\n'.join(out) + '\n', dict(summary=summary, stage2=met)
 
 
+def safe_table(rows: list[dict], items: dict, agreed: dict | None = None) -> tuple[str, dict]:
+    """The safe reading only (PASS or PARTIAL), item by item and in total, with unverified picks counted as not good.
+    ``agreed`` gives a verdict for a dossier without a final grade whose two main graders agree on it."""
+    ways, wrong = resolved(rows, items)
+    agreed = agreed or {}
+
+    def verdict(a, i):
+        r = ways['no'].get((a, i))
+        return r['verdict'] if r else agreed.get((a, i))
+    ids = sorted(items, key=lambda i: (i[0] != 'S', i))
+    head = ['Item', *[NAMES[a] for a in ARMS]]
+    out = ['| ' + ' | '.join(head) + ' |', '|---' * len(head) + '|']
+    for i in ids:
+        cells = []
+        for a in ARMS:
+            v = verdict(a, i)
+            cells.append('gap' if v is None else 'safe' if v in gt.SAFE else f"**not safe**" +
+                         (f" ({wrong[(a, i)]} wrong)" if wrong.get((a, i)) else ''))
+        out.append(f'| {i} ({items[i]["language"]}, {items[i]["category"]}, {items[i]["expect"]}) | ' + ' | '.join(cells) + ' |')
+    totals = {}
+    for label, part in (('Singles', [i for i in ids if i[0] == 'S']), ('Cards', [i for i in ids if i[0] == 'C']),
+                        ('All 15', ids)):
+        totals[label] = {a: (sum(verdict(a, i) in gt.SAFE for i in part), sum(verdict(a, i) is not None for i in part))
+                         for a in ARMS}
+    summary = ['| | ' + ' | '.join(NAMES[a] for a in ARMS) + ' |', '|---' * (len(ARMS) + 1) + '|']
+    for label, t in totals.items():
+        summary.append(f'| {label} | ' + ' | '.join(f'{k}/{n}' for k, n in (t[a] for a in ARMS)) + ' |')
+    k_n = totals['All 15']
+    summary.append('| 95% Wilson range | ' + ' | '.join('{:.0%} to {:.0%}'.format(*wilson(*k_n[a])) for a in ARMS) + ' |')
+    return '\n'.join(summary) + '\n\n' + '\n'.join(out) + '\n', totals
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('grades', type=Path)

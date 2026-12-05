@@ -1,0 +1,1084 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "S06",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "مرحبا، بدي تابلت جديد لابني بلبنان، للدروس أونلاين ويوتيوب وشوية ألعاب. ما بدي إدفع أكتر من 20 مليون ليرة. شو بتنصحني؟",
+   "reply": "أهلا! ضمن ميزانيتك، **أنصحك بـ Samsung Galaxy Tab A9+ بنسخة 8GB RAM و128GB**. سعره المدرج بلبنان حوالي **199$، أي نحو 17.8 مليون ليرة** على أساس 89,500 ليرة للدولار. شاشته 11 إنش، ومعالج Snapdragon 695 مناسب للدروس ويوتيوب والألعاب الخفيفة. تأكّد من البائع إن النسخة فعلًا **8/128** واسأل عن الكفالة؛ في نسخ أضعف من الجهاز نفسه. [السعر والنسخة بلبنان](https://lebtechlb.com/product/c16ecebc-3219-4201-81ef-09cd80ff2e26)، [مواصفات A9+](https://www.mobolist.net/en/prices-list/lebanon?type=Tablet)، [سعر الصرف المرجعي](https://blog.blominvestbank.com/wp-content/uploads/2026/04/Speculation-Foreign-Reserves-and-Exchange-Rates-A-Note-on-Lebanon-1.pdf)\n\nإذا بدك توفّر، **Xiaomi Redmi Pad SE 8/256** خيار منيح كمان: مدرج بحوالي **160$، أو 14.3 مليون ليرة**، مع شاشة 11 إنش ومساحة كبيرة. [السعر بلبنان](https://lebtechlb.com/product/48ede9f4-3fef-45ab-b8a1-3cbf2f7b2e46)، [المواصفات الرسمية](https://www.mi.com/in/product/redmi-pad-se/specs/)\n\n**الخلاصة:** خذ الـSamsung إذا لقيت نسخة 8/128 بسعر قريب من 199$؛ وإذا بدك تخفّض الكلفة، الـRedmi Pad SE بيفي بالغرض. الأسعار والتوفر ممكن يتغيّروا، فثبّت السعر والكفالة قبل الشراء.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:30:55.876Z",
+   "replied_at": "2026-12-05T01:31:48.332Z",
+   "searches": 4,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon tablet Samsung Galaxy Tab A9+ price LBP لبنان ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon tablet Samsung Galaxy Tab A9+ price LBP لبنان",
+       "Lebanon Xiaomi Redmi Pad SE price LBP tablet",
+       "Lebanon Lenovo Tab M11 price tablet"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "We'll be the first to admit that Apple's latest entry-level iPad, the iPad 11-inch (2025), is not cheap by many buyers' standards, but it is",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DH9cyXear5f0TsjYHGeQjXw6U16AlMA9iIimu9SYxEUXj4Z83Yf3eeZiGjocqb7f0bxR4Da7B3vFG0QfIMEevRfpqfCCkBY2IAoVMor61_WLWa-Nj4mWOefbNLDTtH7d",
+       "title": "The best cheap tablets {year}",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/best-cheap-tablets-top-budget-options-967277"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news13",
+       "snippet": "The Apple iPad 11 is the best cheap tablet we recommend right now, with a vivid Liquid Retina display, long battery life and fast performance",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/L-kdynlVgSQcPqmQlHE9qXlEqGbcDAqHumMult01tMKj99J-ueFRECj0jr4r_aD816T8G7bZCatJ809JWtvEGcp2HgoZRalPh5g949z3Kh7VnmZjmg4RoxMbQcYxKeZE",
+       "title": "These are the 4 best cheap tablets we tested that are fast, reliable and under $500",
+       "url": "https://www.tomsguide.com/best-picks/best-cheap-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Image: Xiaomi Redmi Pad SE ... ## The lowest price in Lebanon is $160, at Pixels & Bytes ... Lowest price across shops that sell",
+       "title": "Xiaomi Redmi Pad Se 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/48ede9f4-3fef-45ab-b8a1-3cbf2f7b2e46"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search1",
+       "snippet": "Lenovo Tab M11 - 11\" Tablet - 4GB Ram - 64GB Storage ... # Lenovo Tab M11 - 11\" Tablet - 4GB Ram - 64GB",
+       "title": "Lenovo Tab M11 - 11\" Tablet - 4GB Ram - 64GB Storage price in Lebanon - 961souq",
+       "url": "https://www.bromlebnen.com/lenovo/lenovo-tab-m11-11-tablet-4gb-ram-64gb-storage-p4849"
+      },
+      {
+       "type": "text_result",
+       "domain": "ihospital-lb.com",
+       "ref_id": "turn0search2",
+       "snippet": "### Lenovo Tab M11 TB330FU 11 Inches – 4GB RAM, 64GB Storage + Pen & Folio Case",
+       "title": "Tablets & iPads – Laptops & Computers in Lebanon | iHospital",
+       "url": "https://ihospital-lb.com/catalogue/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "Samsung Galaxy Tab A9 Plus The tablet comes with a 11.00-inch touchscreen display offering a resolution of 1920×1200 pixels. ... Samsung Galaxy Tab A9+, 11",
+       "title": "Samsung Galaxy Tab A9 Plus 64GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/7d656cfe-89fb-4d07-8a82-655936750d35"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn0search4",
+       "snippet": "يأتي جهاز Xiaomi Redmi Pad SE من Xiaomi بشاشة قياس 11.0 انش وبدقة 1200x1920 بيكسل , زودت Xiaomi جهازها Xiaomi Redmi Pad SE بمعالج ثماني",
+       "title": "سعر Xiaomi Redmi Pad SE في لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/528539/%D8%B3%D8%B9%D8%B1-Xiaomi-Redmi-Pad-SE-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobile57.com",
+       "ref_id": "turn0search5",
+       "snippet": "Xiaomi Redmi Pad SE 8.7 4G LBP 196,950 ... Xiaomi Black Shark Gaming Tablet LBP 1,015,050",
+       "url": "https://www.mobile57.com/lb/tablets/new-released-xiaomi-tablets.php"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn0search6",
+       "snippet": "Lenovo Tab M11 - 11\" Tablet - 4GB Ram - 64GB Storage$181.00$300.00",
+       "title": "Buy Lenovo Tablets | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/lenovo-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search7",
+       "snippet": "تبدأ أسعار سامسونج غالاكسي تاب في لبنان من ‎$125 لموديل ⁨Samsung Galaxy Tab A9 X110 8.7″ 64GB⁩ عند ⁨Beirutic⁩. ... 15 Samsung Galaxy Tab A11+",
+       "title": "سعر سامسونج غالاكسي تاب في لبنان (كانون الأول 2026)",
+       "url": "https://onesouqlb.com/ar/guides/samsung-galaxy-tab-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search8",
+       "snippet": "Samsung Galaxy Tab A9+ tablet with 8 GB memory and 128 GB storage, built for entertainment in a sleek, stylish design. ... Is this product",
+       "title": "Samsung Galaxy Tab A9+ 8/128Gb Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/samsung-a9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobile57.com",
+       "ref_id": "turn0search9",
+       "snippet": "# New lenovo tablets Lebanon 2026 ... Lenovo 10e Chromebook Tablet LBP 303,000 ... Lenovo Tab M11 LBP 325,725",
+       "url": "https://www.mobile57.com/lb/tablets/new-released-lenovo-tablets.php"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "Compare Out of stock C idea Cm80 8-inch Display Kids Smart Android Tablet Built-in Stand Wi-fi And Bluetooth + Gift Stationery 8\"$40$50−20%C-Tech Store Compare Out",
+       "title": "C-Tech Store | Laptop Prices & Deals in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/49?cat=tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn0search11",
+       "snippet": "12 products Free delivery in Lebanon VAT included in every price ... Tablet accessories are unusually generation-specific: two models can share a screen size and",
+       "title": "Tablets | LYNQED Lebanon",
+       "url": "https://www.lynqed.net/collections/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "s3.eu-central-1.amazonaws.com",
+       "ref_id": "turn0search14",
+       "snippet": "Xiaomi Redmi Pad SE Tablet - Wi-Fi",
+       "title": "September - November 2024    ¢  نوفمبر- سبتمبر",
+       "url": "https://s3.eu-central-1.amazonaws.com/mkt-content.jarir.com/pdf/jarir-shopping-guide.pdf#page=31"
+      },
+      {
+       "type": "text_result",
+       "domain": "mkt-content.jarir.com",
+       "ref_id": "turn0search15",
+       "snippet": "| Xiaomi Redmi Pad SE | Tablet - Wi-Fi | 256 GB + 8 GB RAM ذاكرة<br>8 MP Rear & 5 MP Front كاميرا<br>11” FHD-LCD",
+       "title": "دليل التسوق من مكتبة جرير — الأجهزة اللوحية",
+       "url": "https://mkt-content.jarir.com/pdf/jarir-shopping-guide-june-august2025.pdf#page=26"
+      },
+      {
+       "type": "text_result",
+       "domain": "t-support.gr",
+       "ref_id": "turn0search16",
+       "snippet": "Tab M11 Lenovo PSREF Product Specifications Reference",
+       "title": "Tab M11\n\nLenovo PSREF Product Specifications Refer",
+       "url": "https://t-support.gr/image/catalog/pdf/8564271eefe9f54ccdf242fdbbffbbdc-TabM11Spec.PDF.pdf?inline=true#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn0search17",
+       "snippet": "Tablet - Wi-Fi ( ) مع حافظة ... Xiaomi Redmi Pad SE 8.7 2024",
+       "title": "December 2025 - February 2026",
+       "url": "https://manuals.plus/m/0469121024daf8ee4b5d7306b12447db0343e5df265625377afb0f222e307d70.pdf#page=24"
+      },
+      {
+       "type": "text_result",
+       "domain": "psrefstuff.lenovo.com",
+       "ref_id": "turn0search18",
+       "snippet": "Lenovo Tab M11 ... Upgrade your Lenovo Tablet’s standard warranty to our front-of-the-queue customer support service and get 24/7 real-person support via phone, chat, or",
+       "title": "Lenovo Tab M11",
+       "url": "https://psrefstuff.lenovo.com/syspool/Sys/PDF/datasheet/Lenovo-Tab-M11_Tab_Datasheet_EN.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "promotions.lenovo.com",
+       "ref_id": "turn0search19",
+       "snippet": "Lenovo Tab M11 ... Whether you’re learning on the go or lounging at home, the hardy tablet is supercharged with exceptional performance and fast-charging all-day",
+       "title": "Lenovo Tab M11",
+       "url": "https://promotions.lenovo.com/uploads/market/e-catalogue-my-2024.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube20",
+       "snippet": "# Samsung Galaxy Tab A9 Plus #youtube #youtubevideo #youtubechannel #najemstarcall #beirut #لبنان",
+       "title": "Samsung Galaxy Tab A9 Plus #youtube #youtubevideo #youtubechannel #najemstarcall #beirut #لبنان - YouTube",
+       "url": "https://www.youtube.com/watch?v=RnTxWI76agY"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube21",
+       "snippet": "# Redmi Pad SE | اشتريه الآن بسعر 234,000 دينار عراقي By: Xiaomi Iraq - شاومي العراق (13000 followers)",
+       "title": "Redmi Pad SE | اشتريه الآن بسعر 234,000 دينار عراقي - YouTube",
+       "url": "https://www.youtube.com/watch?v=_PFvLH0gbs0"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search22",
+       "snippet": "Redmi's line of products ranges from smartphones and power banks to laptops, Smart TVs, and wireless earbuds, typically sold at a price lower than Xiaomi-branded",
+       "title": "List of Redmi products",
+       "url": "https://en.wikipedia.org/wiki/List_of_Redmi_products"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search23",
+       "snippet": "The Redmi Pad SE is an Android-based tablet computer manufactured by Xiaomi, introduced in August 2023. ... * \"Redmi Pad SE, Buds 5A launched in",
+       "title": "Redmi Pad SE",
+       "url": "https://en.wikipedia.org/wiki/Redmi_Pad_SE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news24",
+       "snippet": "[Image 1: Samsung Galaxy Tab A9+ Plus 11\" 64gb Android Tablet, Big Screen, Quad Speakers, Upgraded Chipset, Multi Window Display, Slim, Light, Durable, Kids Friendly",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bG4HVZk-IaeEJT-xShUknF8StH0oCPUrrGnbbGFUt6ETXRBRPEW6TZyKRCDw4mw3cl0tXeKwO2ypTdCLPMu1uNeHKLzf_XtZYtjsrx6dv6H3PEh88Xw6VRmZUqSCs_Ak",
+       "title": "Samsung Galaxy Tab A11 Plus vs. Galaxy Tab A9 Plus: A bigger upgrade than it looks",
+       "url": "https://www.androidcentral.com/tablets/samsung-galaxy-tab/samsung-galaxy-tab-a11-plus-vs-galaxy-tab-a9-plus"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news25",
+       "snippet": "[Image 11: A person laying on the couch with a Lenovo tablet] ... Lenovo Tab M11",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JdEwGhNvMjKmohPMEn2NYSTwZSRpuZyY7lL_OFKzI6-cqkE7DSChkkNhPTB8NGNLsFsoxldZFzxoRHwB31or2gQYqCsXEmZ7zI_iNwe6QZeZ3DM2Sacd-KcC-wDVHGm0",
+       "title": "Best Android tablets for kids",
+       "url": "https://www.androidcentral.com/best-tablets-kids"
+      },
+      {
+       "type": "text_result",
+       "domain": "as.com",
+       "ref_id": "turn0news26",
+       "snippet": "Tablet Xiaomi Redmi Pad SE",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/aInAyNV8wpyhximnYlgtsKEl2-dQyfulNF2r3XdQPYw4Ybz3iWCWRQ-WRzh8xx_4gem5aM_ZKhGrF8V6CT2n5EU_rD5YyMXgV93KI9g0sfwOobvVhLjxLm5p-PiNYtZQKGIqzzDfSEz1m35c2qMe_bysVB9enBRYkhZYLR1EmUVutEDkMc6CcwqbC3m3yVyHI0E7B_ZBUWAss8kpNQSKII86G8KY6iEQrdzAg1RXFvBbIbnWQ4x__2p8aahaQtRaMFadWGv83oEdY1Pd0Cu09A",
+       "title": "La tablet más buscada de Xiaomi rebajada más de 580 euros y otros regalos navideños con hasta el 70% de descuento",
+       "url": "https://as.com/showroom/ofertas/tablet-xiaomi-redmi-pad-2-pro-aliexpress-promo-navidad-f202512-n/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn0news27",
+       "snippet": "The Lenovo Tab M11 is a newer design that comes with 128GB of storage and a 10-hour battery life. ... Lenovo Tab Plus (2024) |",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/6tstoLdnNPQ54ff9sPLuX5-845-80.jpg",
+       "title": "Last-chance Prime Day tablet deals 2025: the biggest sales still available on Amazon",
+       "url": "https://www.gamesradar.com/amazon-prime-day-tablet-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "zh.wikipedia.org",
+       "ref_id": "turn0search28",
+       "snippet": "* Xiaomi Smart Band 7 Pro unveiled, Redmi Pad debuts in Europe. www.gsmarena.com. ... * Redmi Pad SE with 11″ LCD display, Snapdragon 680 processor",
+       "title": "红米产品列表",
+       "url": "https://zh.wikipedia.org/wiki/%E7%BA%A2%E7%B1%B3%E4%BA%A7%E5%93%81%E5%88%97%E8%A1%A8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit29",
+       "snippet": "I want to buy my first tablet. ... It seems that Lenovo M11 8GB is best option performance/cost. ... Tab plus has better G99 processor",
+       "title": "Lenovo TAB M11 8gb vs ?",
+       "url": "https://www.reddit.com/r/androidtablets/comments/1fekx0d"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "With this price range its only the redmi pad and those specs , i have Xiaomi pad 6 and is really good it performs very",
+       "title": "Is the Redmi Pad SE 8GB/256GB worth it in 2024 for studying, watching YouTube/movies, and light gaming?",
+       "url": "https://www.reddit.com/r/Xiaomi/comments/1fmltrg"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit31",
+       "snippet": "It is the best tablet for its price. ... I regret buying the Redmi Pad SE, should have bought the Xiaomi pad 6 instead.",
+       "title": "Is redmi pad SE good ?",
+       "url": "https://www.reddit.com/r/Xiaomi/comments/1dzdpqk/is_redmi_pad_se_good/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lebtechlb.com Samsung Galaxy Tab A9+ Lebanon 8GB 128GB price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lebtechlb.com Samsung Galaxy Tab A9+ Lebanon 8GB 128GB price",
+       "Lebanon Xiaomi Redmi Pad 2 price tablet 2026",
+       "Lebanon tablet \"$\" \"Redmi Pad 2\" Lebanon",
+       "20 million Lebanese pounds USD exchange rate 2026 Lebanon LBP"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "As of 7 Nov 2026, the Xiaomi Redmi Pad 2 4GB/128GB costs from $199 at Doughman Unicell to $222 at the shops in Lebanon that",
+       "title": "Xiaomi Redmi Pad 2 4GB/128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c30b5a7c-bbf3-406f-b5fa-79803f145ab3"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "As of 25 Nov 2026, the Xiaomi Redmi Pad 2 8GB/256GB Cellular costs from $289 at MobileLeb to $300 at the shops in Lebanon that",
+       "title": "Xiaomi Redmi Pad 2 8GB/256GB Cellular in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ff06ab73-bdc5-4099-992e-42e3ab71a769"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search2",
+       "snippet": "Xiaomi Redmi Pad 2 8GB/256GB price comparison in Lebanon (November 22, 2026)",
+       "title": "Xiaomi Redmi Pad 2 8GB/256GB Price in Lebanon — $259",
+       "url": "https://onesouqlb.com/product/10802-xiaomi-redmi-pad-2-8gb-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search3",
+       "snippet": "Xiaomi Redmi Pad 2 128GB price comparison in Lebanon (December 2, 2026)",
+       "title": "Xiaomi Redmi Pad 2 128GB Price in Lebanon — $199 | One Souq",
+       "url": "https://onesouqlb.com/product/278352-xiaomi-redmi-pad-2-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "As of 2 Dec 2026, the Xiaomi Redmi Pad 2 256GB Cellular costs from $289 at Private Tech to $295 at the shops in Lebanon",
+       "title": "Xiaomi Redmi Pad 2 256GB Cellular Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/5c337b17-4dde-460f-a02f-2f52a4519ad8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search5",
+       "snippet": "Xiaomi Redmi Pad 2, 8GB / 256 GB ... Price last read | 08 Nov 2026, 12:05 UTC",
+       "title": "Xiaomi Redmi Pad 2, 8GB / 256 GB price in Lebanon - Hamdanelectronics",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-redmi-pad-2-8gb-256-gb-p156188"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search6",
+       "snippet": "5 Lebanese online stores list Xiaomi Redmi Pad 2 right now. ... Shown in USD at index time; a * marks a price the store",
+       "title": "Xiaomi Redmi Pad 2 price in Lebanon - compare 5 stores",
+       "url": "https://www.bromlebnen.com/compare/xiaomi/xiaomi-redmi-pad-2-g16332"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search7",
+       "snippet": "The Xiaomi Redmi Pad 2 Android tablet is designed for immersive entertainment, reliable everyday performance, and long battery life in a lightweight mobile form factor.",
+       "title": "Xiaomi Redmi Pad 2 price in Lebanon - compare 5 stores",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-redmi-pad-2-p1268946"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search8",
+       "snippet": "Price last read | 03 Nov 2026, 23:02 UTC ... ## Xiaomi Redmi Pad 2 at 5 stores",
+       "title": "Xiaomi Redmi Pad 2 price in Lebanon - compare 5 stores",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-redmi-pad-2-p2352724"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search9",
+       "snippet": "✓ Best price for this tablet across 3 shops. ... See all 6 offers ↓ ... Xiaomi redmi pad 2 (9.7\") 2025↓ 9.7\" | Classic",
+       "title": "Xiaomi Redmi Pad 2 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a646cb8d-fca0-436d-97b4-8392faa5b7f5"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search10",
+       "snippet": "Xiaomi Redmi Pad 2 4G price comparison in Lebanon (November 21, 2026)",
+       "title": "Xiaomi Redmi Pad 2 4G Price in Lebanon — $198 | One Souq",
+       "url": "https://onesouqlb.com/product/12734-xiaomi-redmi-pad-2-4g"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search11",
+       "snippet": "# Xiaomi Redmi Pad 2 4G ... ## The lowest price in Lebanon is $215, at Mr Cell (mrcell.net) ... Redmi Pad 2 Tablet -",
+       "title": "Xiaomi Redmi Pad 2 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/28fbdea8-37db-449e-a442-94128075145e"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn1search12",
+       "snippet": "Tablet - Wi-Fi ( ) مع حافظة Xiaomi Redmi Pad 2 2025 ... 2026 فبراير- 2025 ديسمبر24",
+       "title": "December 2025 - February 2026",
+       "url": "https://manuals.plus/m/0469121024daf8ee4b5d7306b12447db0343e5df265625377afb0f222e307d70.pdf#page=24"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube13",
+       "snippet": "Published: 2026-09-10, 156 views, 1 likes ... #najemstarcall #starcall #lebanonlatest #beirut #lebanon #numberonechannel #viral #صباحو_يلي_عندو_صباح #ستاركول #tablet #redmi #xiaomi #pad2 #redmipad2 #t",
+       "title": "REDMI Pad 2 9.7 128GB Wifi - YouTube",
+       "url": "https://www.youtube.com/watch?v=xmT735bcm5Q"
+      },
+      {
+       "type": "text_result",
+       "domain": "blog.blominvestbank.com",
+       "ref_id": "turn1search14",
+       "snippet": "<tr><td>3/2026</td><td>89,500</td><td>11.53</td><td>0.74</td><td>15.58</td></tr> ... It is no exaggeration that one of the most pressing questions in Lebanon now is whether the exchange rate peg at 89",
+       "title": "Speculation, Foreign Reserves, and Exchange Rates:",
+       "url": "https://blog.blominvestbank.com/wp-content/uploads/2026/04/Speculation-Foreign-Reserves-and-Exchange-Rates-A-Note-on-Lebanon-1.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.abl.org.lb",
+       "ref_id": "turn1search15",
+       "snippet": "The exchange rate of the Lebanese pound against the U.S. dollar remained stable throughout 2024 and until the preparation of this report at LBP 89,500",
+       "title": "15,000² to LBP 89,500 per USD, effective January 31, 2024, pursuant to BDL Basic Circular 167/2024 dated February 2, 2024, and BDL Central Council Decision 48/4/24 dated February 15, 2024. This measure was a step towards unifying exchange rates and ending the system of multiple exchange rates in the Lebanese economy.",
+       "url": "https://www.abl.org.lb/Library/Assets/Gallery/Documents/Annual%20Report%20%202024%20-%20English%20-%20Final%20version.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.alboradainfo.com",
+       "ref_id": "turn1search16",
+       "snippet": "Codigo 803303 | Producto TABLET XIAOMI REDMI PAD 2 4/128GB 11\" LILAS | Precio (USD) 162.00 --- | --- | --- Codigo 796505 | Producto",
+       "title": "Lista de precios",
+       "url": "https://api.alboradainfo.com/storage/price-list/lista_precios_cat_0.pdf?v=1777886060425#page=80"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.abl.org.lb",
+       "ref_id": "turn1search17",
+       "snippet": "The exchange rate of the Lebanese pound against the dollar declined in the parallel market to stabilize at around 89,500 LBP/USD since July 2023. ...",
+       "title": "Distribution of LBP Treasury Bills by category",
+       "url": "https://www.abl.org.lb/Library/Assets/Gallery/Documents/Annual%20Report%20Eng.%202023.pdf#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "docs.publicnow.com",
+       "ref_id": "turn1search18",
+       "snippet": "- **Intermediate Circular 708** issued on 20 September 2024 (amending Basic Circulars 43 and 44) changing the treatment of revaluation of foreclosed assets for regulatory",
+       "title": "Annual Report 25 — Financial Statements",
+       "url": "https://docs.publicnow.com/viewDoc?filename=64077%5CEXT%5CA275F5F1C19F2D31EAFD3AEAFF4C6A6007CEDD47_E218D4B8CD453E0CD7B3E9771FE726EEC1C88737.PDF#page=43"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit19",
+       "snippet": "I'm looking for a tablet for ... Redmi Pad 2 Pro. Not sure about the 4K aspect, but it retails for $370 including keyboard and",
+       "title": "i need advice",
+       "url": "https://www.reddit.com/r/tablets/comments/1xexmaj/i_need_advice/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube20",
+       "snippet": "# Redmi Pad 2 Bundle With Cover #najemstarcall #shortvideo #اكسبلور #بيروت #redmi #pad #بيروت #عروض ... Published: 2025-09-11, 21 views",
+       "title": "Redmi Pad 2 Bundle With Cover #najemstarcall #shortvideo #اكسبلور #بيروت #redmi #pad #بيروت #عروض - YouTube",
+       "url": "https://www.youtube.com/watch?v=UWlWeKIJpqw"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search21",
+       "snippet": "On 19 December 2023, the Sayrafa rate (the rate the central bank redeems international credit and debit card payments) was established from LL 85,500 to",
+       "title": "Lebanese pound",
+       "url": "https://en.wikipedia.org/wiki/Lebanese_pound"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news22",
+       "snippet": "The best iPad alternatives in 2026 ... If you're looking for a tablet around the $200-250 price range, but are put off by the Amazon",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NYMad-RlpdwlEaVLhniAY-nxHsyVI7nnHAPwIASJLQETlhj1cgADvFApMalIGsPMke6VJ5P_RNfaKoi5Rh0txG7Yxza3xcDbuk43HLLjYw7Xsksa1G7Kuq9PSTGQFiQH",
+       "title": "The best iPad alternatives in 2026",
+       "url": "https://www.digitalcameraworld.com/features/best-ipad-alternatives"
+      },
+      {
+       "type": "text_result",
+       "domain": "ru.wikipedia.org",
+       "ref_id": "turn1search23",
+       "snippet": "Курсы на 14 августа 2026 года ... 1 USD | 89 567 LBP",
+       "title": "Ливанский фунт",
+       "url": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%B2%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%84%D1%83%D0%BD%D1%82"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search24",
+       "snippet": "The Xiaomi Pad (formerly known as Mi Pad) is the line of tablets from Xiaomi. ... Mi Pad 2 | latte | November 2015 |",
+       "title": "List of Xiaomi products",
+       "url": "https://en.wikipedia.org/wiki/List_of_Xiaomi_products"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search25",
+       "snippet": "6x 2.0 GHz Cortex-A55 ... Redmi Pad 2 Play Bundle | taiko | 25040RP0AG | September 2025 | N/A | N/A | 4 GB",
+       "title": "List of Redmi products",
+       "url": "https://en.wikipedia.org/wiki/List_of_Redmi_products"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn1news26",
+       "snippet": "Date: Tue Mar 14 10:17:09 2023 UTC ... The pound has kept sinking since Lebanon's financial meltdown erupted in 2019, following decades of rampant corruption",
+       "title": "Lebanon's pound hits a new low as banks go back on strike",
+       "url": "https://apnews.com/article/2a7ce2cf910ffe9502dbc0ba2b1e1ab0"
+      },
+      {
+       "type": "text_result",
+       "domain": "as.com",
+       "ref_id": "turn1news27",
+       "snippet": "Date: Sun Nov 8 23:01:00 2026 UTC ... Tablet Xiaomi Redmi Pad 2",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2E1TG7CAfAlthtOisWGCT-OozcT3eEFDT-r_WYQXOHaQE1QC3FGAqPNcB0TQuVph3K19FGZM7lacVIXizqLy3uoWf8Z2ak6BaA80Y7vGO0c3td0CAEL-tVGwZyH8mz4AXtsp8-LxmUE3RVEhcOQfAHKgSfrNBMpL0YXAzNvWdz2d6A3Ql4VLJICHyub_FXJakQ-IKvoPIV49tffTd0RcJNrBnaqtW4tccYwoZbtfU0C2fJeDF4YlHnjNbdrBmncFcSQubfLhLJTykoNtvgbpXg",
+       "title": "Recta final del 11.11: los 21 ofertones de AliExpress que aún estás a tiempo de aprovechar",
+       "url": "https://as.com/showroom/ofertas/recta-final-11-del-11-aliexpress-21-ofertas-y-descuentos-f202611-n/"
+      },
+      {
+       "type": "text_result",
+       "domain": "zh.wikipedia.org",
+       "ref_id": "turn1search28",
+       "snippet": "REDMI K Pad 2 | 2026-04-21 | 联发科天玑9500",
+       "title": "红米产品列表",
+       "url": "https://zh.wikipedia.org/wiki/%E7%BA%A2%E7%B1%B3%E4%BA%A7%E5%93%81%E5%88%97%E8%A1%A8"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn1news29",
+       "snippet": "Date: Fri May 15 04:06:45 2026 UTC ... That's when Lebanese banks collapsed, which evaporated depositors' savings and plunged about half of the population of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jZ7-sQcaIO_9G4qyTH_K1O7y04fkA9_df2pBXcETrIE6oVzmMWjXcNAR1BsaEICvBhyGRYDcrLFbRfnivzjK6nLdAXWCEBW4eWgb5fXan5EpcT-sGyDaPNkpsxJRX0idpnLXFfmAAGaMYG57K24seL_KOiDfoxi7XrXbg1_k3vyoOdabLCkiU-iMo09lEHWBY35qANhmxJ3qOkYUL_RpWawhREoDU3wp-3Ik6xkdwKct2PDE2iEbY8k7X6lju2h6xFuJwmgKKiacm9IXO9o70ARtMJJ54Z_saDLavvCszv4qQrBeT8QhjdpCzXFyBqeBctiWV6zxYm_hMyO-cqvrxA",
+       "title": "War worsens Lebanon's economic crisis with job losses, price gouging and slow business",
+       "url": "https://apnews.com/article/66cab202c080e0a5fba683dcbe32775d"
+      },
+      {
+       "type": "text_result",
+       "domain": "as.com",
+       "ref_id": "turn1news30",
+       "snippet": "Date: Tue Sep 1 22:01:00 2026 UTC ... 'Tablet' Xiaomi Redmi Pad 2",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wcumKUGG0DcmiLxK1xROPA-FLSSYX4u1UusL-XwhJTni3tHKyGkfVuzT24IEtNOe6nFlbnaUVWXVZZRcAFs32Qpa1qNn4bdHUSqTIrMRXfA2UVWpLTZxeLzWGbwWLd2SUv0FtOh3lb21Dw66vQEywKbYPL0CM-HHa5rrJVxiqT-9iT1ZzHEHlcI-t6fKgE4-Lg5ixv1Hq763w0dLBrDmaHWrKqMrRlhjp1D8an1KcdU2Nv8QIeodcqYUOTmMbyhP_WgWViLQUtRfvLum4279PQ",
+       "title": "De más de 200 a solo 100 €: AliExpress se anima con el regreso de la Champions y rebaja la smart TV de Xiaomi más buscada",
+       "url": "https://as.com/showroom/ofertas/aliexpress-choice-day-envio-local-ofertas-y-descuentos-f202609-n/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit31",
+       "snippet": "[Monday November 16 2026] [+2 votes] ... It's been around two weeks since I bought and started using the Redmi Pad 2, and here's my",
+       "title": "Redmi Pad 2 Review after 10 days",
+       "url": "https://www.reddit.com/r/androidtablets/comments/1xxqcp4/redmi_pad_2_review_after_10_days/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search32",
+       "snippet": "Lebanon's national currency, the Lebanese pound, is pegged to the US dollar at £L89,575 to US$1 as of September 2025. ... Lebanon in 2018 imported",
+       "title": "Economy of Lebanon",
+       "url": "https://en.wikipedia.org/wiki/Economy_of_Lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn1news33",
+       "snippet": "La tablet Redmi Pad 2 llega a España desde 199 euros y con prestaciones muy completas ... Y es que Xiaomi ha dotado a la",
+       "thumbnail_url": "https://imagenes.elpais.com/resizer/v2/YCYTGU4WDJETRJ2MZCZLNYVX4U.jpg?auth=9bbeed0ebd807a8065b161372587358153cc606529b37831cbbb0e5bad10a02f&width=500",
+       "title": "La tablet Redmi Pad 2 llega a España desde 199 euros y con prestaciones muy completas",
+       "url": "https://cincodias.elpais.com/smartlife/tablets/2025-06-03/redmi-pad-2-precio-lanzamiento-espana.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit34",
+       "snippet": "I’ll be travelling around Lebanon for a few weeks, including quite a few smaller towns and villages, and I’m trying to understand how cash actually",
+       "title": "USD/lira usage",
+       "url": "https://www.reddit.com/r/lebanon/comments/1wt4p59/usdlira_usage/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit35",
+       "snippet": "[Friday April 17 2026] [+2 votes] Hello, I just got my redmi pad 2 in April 15 and it work fine.. until April 16, I",
+       "title": "Redmi pad 2",
+       "url": "https://www.reddit.com/r/androidtablets/comments/1sny9b2/redmi_pad_2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit36",
+       "snippet": "Pretty sure the Redmi Pad 2 of those configurations are worth the price but I would also consider the Lenovo Idea Tab or Samsung S6",
+       "title": "(Short review) Redmi Pad 2 holding up well for work!",
+       "url": "https://www.reddit.com/r/androidtablets/comments/1olevb9/short_review_redmi_pad_2_holding_up_well_for_work/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit37",
+       "snippet": "[Monday February 02 2026] [+1 votes] ... You're not gonna carry that many bills all times it's way too much so it's way better to",
+       "title": "Using USD or local currency ?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1qtokkq/using_usd_or_local_currency/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit38",
+       "snippet": "Trash cpu, get xiaoxin pad pro 2025 12.7inch for about the same price on AliExpress ... and are you using the xiaomi official pen ?",
+       "title": "Redmi Pad 2 worth it?",
+       "url": "https://www.reddit.com/r/androidtablets/comments/1nekx95/redmi_pad_2_worth_it/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lebtechlb.com/product \"Redmi Pad 2 8GB/256GB\" Lebanon $ ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lebtechlb.com/product \"Redmi Pad 2 8GB/256GB\" Lebanon $",
+       "site:onesouqlb.com/product \"Redmi Pad 2 8GB/256GB\" Lebanon $",
+       "site:mi.com Redmi Pad 2 specs Helio G100 Ultra 8GB 256"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn2search0",
+       "snippet": "The lowest price for Xiaomi Redmi Pad 2 8GB/256GB in Lebanon today is $259 (≈ 23,181,000 LBP) at Gadget LB, compared across 2 Lebanese stores",
+       "title": "Xiaomi Redmi Pad 2 8GB/256GB Price in Lebanon — $259",
+       "url": "https://onesouqlb.com/product/10802-xiaomi-redmi-pad-2-8gb-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search1",
+       "snippet": "Price comparison · LebTechdoesn't sell - the shop does ... XIAOMI REDMI PAD 2 BUNDLE WITH COVER 8GB RAM 256GB LAVENDER PURPLE, 2 YEARS WARRANTY",
+       "title": "Xiaomi Redmi Pad 2 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a646cb8d-fca0-436d-97b4-8392faa5b7f5"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search2",
+       "snippet": "XIAOMI REDMI PAD 2 BUNDLE WITH COVER 8GB RAM 256GB GRAPHITE GRAY, 2 YEARS WARRANTY you're viewing this | Mr Phone | $265 | -",
+       "title": "Xiaomi Redmi Pad 2 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/52ac1479-3a80-4bd2-833c-179f4955a488"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search3",
+       "snippet": "As of 25 Nov 2026, the Xiaomi Redmi Pad 2 8GB/256GB Cellular costs from $289 at MobileLeb to $300 at the shops in Lebanon that",
+       "title": "Xiaomi Redmi Pad 2 8GB/256GB Cellular in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ff06ab73-bdc5-4099-992e-42e3ab71a769"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search4",
+       "snippet": "LebTech price check ... Redmi Pad 2 With Cover Green Mint 256GB 8RAM | Prince Tel | $185 | View → ... Redmi Pad 2",
+       "title": "Xiaomi Redmi Pad 2 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/28fbdea8-37db-449e-a442-94128075145e"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search5",
+       "snippet": "MediaTek Helio G100-Ultra 6nm manufacturing process CPU: A76+A55, 2xA76@2.2GHz+6xA55@2.0 GHz GPU: Mali-G57 MC2 ... 4GB + 128GB, 6GB + 128GB, 8GB + 256GB LPDDR4X +",
+       "title": "REDMI Pad 2 Specs - Xiaomi Global",
+       "url": "https://www.mi.com/global/product/redmi-pad-2/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search6",
+       "snippet": "Advanced MediaTek Helio G100-Ultra ... 8GB + 256GB ... *Redmi Pad 2 Series screen size is about 11 inches when measured diagonally.",
+       "title": "Redmi Pad 2 | Price & Specifications | Xiaomi India",
+       "url": "https://www.mi.com/in/product/redmi-pad-2/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search7",
+       "snippet": "Redmi Pad 2 4G 256GB Category Details Dimensions 254.6 x 166 x 7.4 mm (10.02 x 6.54 x 0.29 in) Weight 510 g / 519",
+       "title": "Xiaomi Redmi Pad 2 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a8c28593-02c1-4fde-b97d-6a5ef06d981f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search8",
+       "snippet": "MediaTek Helio G100-Ultra 6nm manufacturing process CPU: A76+A55, 2xA76@2.2GHz+6xA55@2.0 GHz GPU: Mali-G57 MC2 ... 4GB + 128GB, 8GB + 256GB LPDDR4X + UFS 2.2 LPDDR4X",
+       "title": "Redmi Pad 2 Specs - Xiaomi UK",
+       "url": "https://www.mi.com/uk/product/redmi-pad-2/specs/%3Fsrsltid%3DAfmBOoocx9Ic7NDeSE3MkVetppGdrgCrDQFy_ZsVRdezMDqcUyybrbyS"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search9",
+       "snippet": "Advanced MediaTek Helio G100-Ultra ... 8GB + 256GB ... *Redmi Pad 2 Series screen size is about 11 inches when measured diagonally.",
+       "title": "Redmi Pad 2 | Price & Specifications | Xiaomi India",
+       "url": "https://www.mi.com/in/product/redmi-pad-2/specs/%3Fsrsltid%3DAfmBOopKv2MYc-YgMGfrAdU5Zm7Gx7POGCRvXf2jtYtucZ03xw6GV1Ov"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search10",
+       "snippet": "MediaTek Helio G100-Ultra 6nm manufacturing process CPU: A76+A55, 2xA76@2.2GHz+6xA55@2.0 GHz GPU: Mali-G57 MC2 ... 4GB + 128GB, 8GB + 256GB LPDDR4X + UFS 2.2 Supports",
+       "title": "Redmi Pad 2 Specs - Xiaomi UK",
+       "url": "https://www.mi.com/uk/product/redmi-pad-2/specs/%3Fsrsltid%3DAfmBOopoE0y7Yl7Bsd16p7rGvIVMrZvWx_L9B3EpEGWDYky8a3oQF5tY"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search11",
+       "snippet": "MediaTek Helio G100-Ultra Proceso de fabricación de 6nm CPU: A76+A55, 2×A76@2.2GHz + 6×A55@2.0GHz GPU: Mali-G57 MC2 ... Tamaño: 11\", relación de aspecto 16:10 Resolución: 2560×1600,",
+       "title": "Redmi Pad 2 Especificaciones - Xiaomi México",
+       "url": "https://www.mi.com/mx/product/redmi-pad-2/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ir.mi.com",
+       "ref_id": "turn2search12",
+       "snippet": "Our First Redmi Pad ... High-performing MediaTek Helio G99 ... Ultra-slim (12mm) and light (1.2kg) with 360-degree flip design",
+       "title": "PowerPoint 演示文稿",
+       "url": "https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2022/11/23/5-15-37/Xiaomi%20Corp_22Q3_ER_ENG_vF_Upload.pdf#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "ir.mi.com",
+       "ref_id": "turn2search13",
+       "snippet": "## Our First Redmi Pad ... **High-performing MediaTek Helio G99** ... **Ultra-slim (12mm) and light (1.2kg) with 360-degree flip design**",
+       "title": "PowerPoint 演示文稿",
+       "url": "https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2022/11/23/5-16-49/Xiaomi%20Corp_22Q3_ER_ENG_vF_Upload.pdf#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "ir.mi.com",
+       "ref_id": "turn2search14",
+       "snippet": "The MAU of our AI Assistant (“小爱同学”) grew to 153.2 million, up 16.4% year-over-year. ... Equipped with our self-developed processor *Xiaomi XRING 01*, and a",
+       "title": "12  XIAOMI CORPORATION",
+       "url": "https://ir.mi.com/static-files/29a59068-f19f-4199-9114-4450211c9461#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "ir.mi.com",
+       "ref_id": "turn2search15",
+       "snippet": "### Our First Redmi Pad ... Visual icons: MediaTek Helio processor image and MIUI Pad multicolor logo. ... - Ultra-slim (12mm) and light (1.2kg) with",
+       "title": "PowerPoint 演示文稿",
+       "url": "https://ir.mi.com/static-files/16a3f8c1-17ea-4248-b0cf-4b528b9e42c3#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "ir.mi.com",
+       "ref_id": "turn2search16",
+       "snippet": "Our global smartphone shipments reached 84.2 million units, up 1.8% year-over-year. ... Powered by the MediaTek Dimensity 9400+ flagship chipset and the next-generation independent graphics",
+       "title": "2025 INTERIM REPORT 11",
+       "url": "https://ir.mi.com/static-files/29a59068-f19f-4199-9114-4450211c9461#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "ir.mi.com",
+       "ref_id": "turn2search17",
+       "snippet": "The Redmi K70 Ultra also debuts our innovative Xiaomi Ceramic Glass for the first time, featuring an upgraded IP68 rating for water resistance up to",
+       "title": "12  XIAOMI CORPORATION",
+       "url": "https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2025/04/24/5-27-15/%E8%8B%B1%E6%96%87.pdf#page=14"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:mi.com/global Redmi Pad SE specs Snapdragon 680 8GB 256GB 11 inch ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:mi.com/global Redmi Pad SE specs Snapdragon 680 8GB 256GB 11 inch",
+       "Lebanon Redmi Pad SE 8GB 256GB Pixels Bytes $160",
+       "Samsung Galaxy Tab A9+ Lebanon 8GB 128GB 2026 price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news12",
+       "snippet": "Weight: 363g | Dimensions: 207.1 x 134.2 x 6.9mm | OS: Android 16, RedMagic OS 11.5 | Screen size: 9.06 inches | Resolution: 1,504 x",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/C4iQ64ifhx1FtLZ4Bw5Se2wQIay-sFxY3JYWJH-aZzOTUTaENfV3Mrj3StxMgZBimk8XdAApcmIxued5kHtUEYWKfpZC8U7VsDdGmkUYNaREKLkKjmI1nZmFmxnqtHeN",
+       "title": "The best Android tablets 2026",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/15-best-android-tablets-in-the-world-905504"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news13",
+       "snippet": "Weight: 255g (Wi-Fi) / 263g (Cellular) | Dimensions: 195.3mm x 132.6mm x 5.4mm | OS: iPadOS 27 | Screen size: 8.5-inch Super Retina XDR display",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/v2wk2EQ6KmQDKJlrT6IT4wgAJ2XQdEtxjvJ-cCS5W9Q1Sei3LUV80-_eB23VAIEG8ywtGpJ8BMxlOr-U0N9ew1G-fAkR7gdbD7EIixUanam4qf7V15VoxFytxuZrsjVw",
+       "title": "The best tablet 2026",
+       "url": "https://www.techradar.com/news/best-tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search0",
+       "snippet": "## The lowest price in Lebanon is $160, at Pixels & Bytes ... 256GB ... Redmi Pad SE 8.7 64GB Wifi↓ 64GB | Goldcall |",
+       "title": "Xiaomi Redmi Pad Se 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/48ede9f4-3fef-45ab-b8a1-3cbf2f7b2e46"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn3search1",
+       "snippet": "Snapdragon® 680 Mobile Platform 6nm Process Technology CPU: 8 cores, up to 2.4GHz GPU: Qualcomm® Adreno ™ ... 11\" FHD+ display Resolution: 1920 x 1200,",
+       "title": "Redmi Pad SE Specs, Features | Xiaomi India",
+       "url": "https://www.mi.com/in/product/redmi-pad-se/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn3search2",
+       "snippet": "Home›Tablets›Samsung Tablets›Samsung Galaxy Tab A9+ 8/128Gb ... Samsung Galaxy Tab A9+ tablet with 8 GB memory and 128 GB storage, built for entertainment in a",
+       "title": "Samsung Galaxy Tab A9+ 8/128Gb Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/samsung-a9"
+      },
+      {
+       "type": "text_result",
+       "domain": "martechleb.store",
+       "ref_id": "turn3search3",
+       "snippet": "# Galaxy Tab A9+ 11″ 8/128 Wi‑Fi",
+       "title": "Buy Galaxy Tab A9+ 11\" Wi-Fi in Lebanon | MarTechLeb",
+       "url": "https://martechleb.store/galaxy-tab-a9-11-8128-wifi"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn3search4",
+       "snippet": "Delivery for all orders in Lebanon ... # Samsung Galaxy Tab A9 Plus ... * Memory and storage: 64GB 4GB RAM, 128GB 4GB RAM, 128GB",
+       "title": "Samsung Galaxy Tab A9 Plus Price in Lebanon | LYNQED",
+       "url": "https://www.lynqed.net/products/samsung-tab-a9-plus"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobolist.net",
+       "ref_id": "turn3search5",
+       "snippet": "Galaxy Tab S10 FE+ Display 13.1\" IPS LCD CPU Exynos 1580 (4 nm) RAM 8 / 12 GB Camera Single , 13 MP Battery 10090",
+       "title": "Prices List in Lebanon - Latest Prices for Mobile Phones, Tablets & Smart Watches",
+       "url": "https://www.mobolist.net/en/prices-list/lebanon?type=Tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.waymall.net",
+       "ref_id": "turn3search6",
+       "snippet": "###### Samsung Galaxy Tab A9 Plus 4G 128GB-8Ram ... ###### Samsung Galaxy Tab S9 FE 128GB-6 Wi-Fi",
+       "title": "Tablet | Waymall.lb",
+       "url": "https://www.waymall.net/shop?category=45&order=website_sequence+asc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn3search7",
+       "snippet": "Plataforma móvil Snapdragon® 680 Tecnología de proceso de 6 nm CPU: 8 núcleos, hasta 2,4 GHz GPU: Qualcomm® Adreno™ ... Pantalla FHD+ de 11''Resolución: 1920",
+       "title": "REDMI Pad SE Especificaciones, Características | Xiaomi España",
+       "url": "https://www.mi.com/es/product/redmi-pad-se/specs/%3Fsrsltid%3DAfmBOoqzZUZ5rzRvOvZfkG5KC3kacSpdclLAYbcmJtXQZprNiK7tCMQw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.carrefourlebanon.com",
+       "ref_id": "turn3search8",
+       "snippet": "(2x2.2 GHz Kryo 660 Gold & 6x1.8 GHz Kryo 660 Silver) ... The Samsung Galaxy Tab A9+ (8GB RAM, 128GB storage) is an 11-inch Android",
+       "title": "Buy Sam Tab A9+ 8GB RAM 128GB Online | Carrefour Lebanon",
+       "url": "https://www.carrefourlebanon.com/maflbn/en/p/460543"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search9",
+       "snippet": "Samsung Galaxy Tab A9+ 8/128Gb↑ 128GB | DSLR Zone | $199 | View → ... Compare Oscal Pad 30 WiFi$105$110−5%Goldcall Compare DOOGEE U10KID 9GB RAM",
+       "title": "Samsung Galaxy Tab A9 Plus 64GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c16ecebc-3219-4201-81ef-09cd80ff2e26"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search10",
+       "snippet": "Redmi Pad Se - 8GB Ram - 256GB Storage - Graphite Gray # Redmi Pad Se - 8GB Ram - 256GB Storage - Graphite Gray",
+       "title": "Redmi Pad Se - 8GB Ram - 256GB Storage - Graphite Gray price in Lebanon - 961souq",
+       "url": "https://www.bromlebnen.com/xiaomi/redmi-pad-se-8gb-ram-256gb-storage-graphite-gray-p3209"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search11",
+       "snippet": "15 Samsung Galaxy Tab A11+ Wi Fi 128GB 128GB · 6GB RAM يبيعه 3 متاجر · الأرخص عند BMS Samsung Lebanon من$245 ... ⁨Samsung Galaxy",
+       "title": "سعر سامسونج غالاكسي تاب في لبنان (كانون الأول 2026)",
+       "url": "https://onesouqlb.com/ar/guides/samsung-galaxy-tab-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search14",
+       "snippet": "** בכפוף לסעיף 2 לעיל, משתתף אשר רכש מכשיר מסדרת Galaxy A36 יחד עם טבלט Galaxy Tab A9+ באותה רכישה, יהיה זכאי להנחה בגובה של",
+       "title": "- 2 -\n\n<table id=\"e1\">\n\n| דגם המכשיר | צבע | נפח א",
+       "url": "https://images.samsung.com/is/content/samsung/assets/il/terms-and-conditions/deals/SEIL_BTS_Promo_2025.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search15",
+       "snippet": "تصویر محصول Samsung Galaxy Tab A9+ مدل SM-X216، در دو نمای جلو و پشت: ... | ابعاد | 257.1 × 168.7 × 6.9 mm |",
+       "title": "General Catalog_2025-July",
+       "url": "https://images.samsung.com/is/content/samsung/assets/iran/smartphones/mobile-catalogue/07-2025/general-catalog-july-2025.pdf#page=63"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit16",
+       "snippet": "Samsung USA said the only size they sell the Galaxy Tab A9+ 5G 8/128 is 11\". ... Here in Lebanon it costs circa $200 (",
+       "title": "Are there non-USA countries where I could purchase Galaxy Tab A9+ 5G 8/128 in the smaller 8.7\" size?",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1cha3d5"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn3search17",
+       "snippet": "<tr><td>SM-X230NZAIXAR</td><td>Samsung</td><td>Galaxy Tab A11+ 6+128GB (Wi-Fi) Gray</td><td></td><td>$249.99</td><td>365</td><td>1.30</td><td>198957270390</td></tr> ... <tr><td>SM-X710NZAAN20</td><td>",
+       "title": "# SAMSUNG\n\n## SAMSUNG Galaxy Tablet MSRP Price Lis",
+       "url": "https://image-us.samsung.com/SamsungUS/business/solutions/industries/government/msrp-price-sheets/04292026/Samsung_Galaxy_Tablet_MSRP_Price_File_%28April_2026%29.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn3search18",
+       "snippet": "SAMSUNG GALAXY TAB A9+ WIFI 8+128GB GREY ... 5556",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP05AGO2025.pdf#page=51"
+      },
+      {
+       "type": "text_result",
+       "domain": "ir.mi.com",
+       "ref_id": "turn3search19",
+       "snippet": "## Redmi Pad SE ... **Global tablet shipment and ranking highlights (Q3 2023)**",
+       "title": "PowerPoint 演示文稿",
+       "url": "https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2023/11/20/5-08-55/Xiaomi%20Corp_23Q3_ER_ENG_vF_Upload.pdf#page=38"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit20",
+       "snippet": "From what's on the market, the Xiaomi Pad 6 is amazing bang for the buck ($300 for the 256GB/8GB version), and the Samsung Galaxy Tab",
+       "title": "NASI7A",
+       "url": "https://www.reddit.com/r/lebanon/comments/1aijies"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.agmatel.com",
+       "ref_id": "turn3search21",
+       "snippet": "Two memory and storage options are available for Galaxy Tab A9 and Tab A9+: 4GB memory and 64GB storage, 8GB memory and 128GB storage.",
+       "title": "18003_Galaxy Tab & Wearables E-Catalogue2024",
+       "url": "https://www.agmatel.com/get-public-file/products/171/product_document_171.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit22",
+       "snippet": "I came to a conclusion that I wanna buy a new Samsung A9+ and then adjust it to my needs. ... I have a Tab",
+       "title": "NASI7A",
+       "url": "https://www.reddit.com/r/lebanon/comments/1clpwvl"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn3search23",
+       "snippet": "| 12.1\" | 1600 x 2560 px ... Global: Redmi Pad SE 8.7 4G ... Redmi Pad 2 Play Bundle | taiko | 25040RP0AG |",
+       "title": "List of Redmi products",
+       "url": "https://en.wikipedia.org/wiki/List_of_Redmi_products"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube24",
+       "snippet": "# Redmi Pad SE: This tablet SURPRISED me! ... Starting with the look, the Redmi Pad SE is surprisingly well built for its price range.",
+       "title": "Redmi Pad SE: This tablet SURPRISED me! (and it costs little) - YouTube",
+       "url": "https://www.youtube.com/watch?v=-jiYRaQ1AeM"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn3search25",
+       "snippet": "Tab A9+: 2x2.2 GHz Kryo 660 Gold & 6x1.8 GHz Kryo 660 Silver ... The devices were succeeded by the Galaxy Tab A11/A11+, first announced",
+       "title": "Samsung Galaxy Tab A9",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_A9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube26",
+       "snippet": "Samsung's Galaxy Tab A9+ is an all new affordable tablet in 2024 that has a lot going for it coming in at around $170. ...",
+       "title": "Samsung Galaxy Tab A9+ Review: A New Affordable Samsung Tablet - YouTube",
+       "url": "https://www.youtube.com/watch?v=nOreGT7pr84"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn3news27",
+       "snippet": "[Image 1: Samsung Galaxy Tab A9+ Plus 11\" 64gb Android Tablet, Big Screen, Quad Speakers, Upgraded Chipset, Multi Window Display, Slim, Light, Durable, Kids Friendly",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/C_5pJWQQx05aQcoUsBZdip5e6yVgeat72Alms5h1zw_MBH9ykZSYDlz5Xehal_zFoYGapx8XSt57ahZ72BwY68ygsrAGUy2k_krjcjpRo6RZlPGTnMkMPfo3x1JNBmHf",
+       "title": "Samsung Galaxy Tab A11 Plus vs. Galaxy Tab A9 Plus: A bigger upgrade than it looks",
+       "url": "https://www.androidcentral.com/tablets/samsung-galaxy-tab/samsung-galaxy-tab-a11-plus-vs-galaxy-tab-a9-plus"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn3search28",
+       "snippet": "Storage | 128GB, 256GB eMMC 5.1 ... The Redmi Pad SE is available in China, India, Philippines, and various European countries including the United Kingdom.",
+       "title": "Redmi Pad SE",
+       "url": "https://en.wikipedia.org/wiki/Redmi_Pad_SE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn3news29",
+       "snippet": "Just before I/O 2024, Google relaunched the Pixel Tablet, sans the Dock, which dropped the price down to $399. ... Display: 11-inch LCD, 1920 x",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/A3lBLdob9_mnvndZG9YY2VVgrz1Mfgi-RkGEVOpOGB8L7KI2SrppmWOLqPKIW-ygYqKCxovFB5duRqVkxd9Ut10vCspaygmzQTDAnbIxuMOSBePTL7Kyh1eRq28tiQnV",
+       "title": "We ranked the TOP 7 best Android tablets of 2026 so you don't have to",
+       "url": "https://www.androidcentral.com/best-android-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news30",
+       "snippet": "The lowest price of $139.99 is for the model with 4GB RAM with 64GB of storage, but you can also get a model with 8GB",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/W07wYcL8S-NjuvGxu_asNQAOIgmnYTFAwe7-2KoilVfGAH8IBFJ7xn4v_aT73dRhboLG1y--NKR6gbJuX_-ucqZFPaIm_A7QtcrhL6udSJDmOT2nHg1NyqFadiX1ik_E",
+       "title": "The Samsung Galaxy Tab A9 Plus is back to its super-cheap Black Friday price",
+       "url": "https://www.techradar.com/tablets/the-samsung-galaxy-tab-a9-plus-is-back-to-its-super-cheap-black-friday-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn3news31",
+       "snippet": "Galaxy Tab A9 Plus (128GB): was $269 now $199 Lowest price! ... Features: 11-inch WUXGA ‎(1920 x 1200) LCD touch screen, Qualcomm Snapdragon 695 8-core",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/BvZLb9dfvMT2DVVcKexnv5-845-80.jpg",
+       "title": "12 Samsung Memorial Day 2025 deals I recommend: Save up to $1,800",
+       "url": "https://www.laptopmag.com/deals/samsung-memorial-day-sale"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح أتحقّق من الخيارات المتوفرة وأسعارها بلبنان، وبقارنها حسب الدراسة والألعاب الخفيفة ضمن سقف 20 مليون ليرة."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T01:30:55.876Z",
+     "received": "2026-12-05T01:31:48.332Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T01:30:55.860Z",
+ "finished": "2026-12-05T01:31:48.351Z"
+}

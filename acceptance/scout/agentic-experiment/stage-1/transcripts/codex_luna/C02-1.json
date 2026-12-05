@@ -1,0 +1,2522 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "C02",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Hi, I'm in Lebanon and my phone just died on me. I want something with a really good camera, under $500. Used is fine if it's in good condition.",
+   "reply": "**My pick: a used Google Pixel 8 Pro**, if you find one in genuinely good condition for **$450–475**. I found a “mint condition” 256GB listing at $475 and another listing at $450; prices and stock can change quickly. Its main, ultrawide, and dedicated 5× zoom cameras make it a strong all-round choice for photos. [Current Lebanon listings](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-used-mobile-phones/) · [Pixel 8 Pro camera specs](https://storage.googleapis.com/pixel-goog-prod-files/downloads/Pixel8ProOnePager.pdf)\n\nIf you’d rather buy new, a **Pixel 9a** has been listed around **$450** in Lebanon. It should take very good everyday photos, but it doesn’t have the Pro’s separate telephoto camera. [Lebanon listing](https://www.olx.com.lb/ads/q-pixel/)\n\nFor lots of zoom, look for a used **Samsung Galaxy S23 Ultra**—its cameras include 3× and 10× optical zoom—but the tested shop listing I found was **$590**, over budget. [Camera specs](https://www.samsung.com/ae/support/mobile-devices/what-is-the-latest-specifications-of-the-camera-of-s23-series/) · [Lebanon price](https://itpromax.store/en/p/samsung-galaxy-s23-ultra-used-fully-tested)\n\nBefore paying for any used phone, test every camera lens, check battery health and screen condition, and confirm it accepts your SIM and isn’t account-locked. For a Pixel, ask what warranty or repair support the seller provides.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:06:36.720Z",
+   "replied_at": "2026-12-05T02:07:23.794Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon smartphone price Pixel 8 Pro used Lebanon under $500 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon smartphone price Pixel 8 Pro used Lebanon under $500",
+       "Lebanon Samsung Galaxy S23 Ultra used price Lebanon",
+       "Lebanon iPhone 14 Pro used price Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search0",
+       "snippet": "# Used Mobile Phones in Lebanon ... Nexus 5X Nexus 6P Other Model Pixel Pixel 2 Pixel 2 XL Pixel 3 Pixel 3a Pixel 3a",
+       "title": "Used Mobile Phones - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-used-mobile-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search1",
+       "snippet": "The going price is $1,250.00, listed by Playmegastorelb. ... Image: Salloumcell logo Salloumcell In stock Used iPhone 14 Pro - Gold/Used/128GB",
+       "title": "iPhone 14 Pro price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/compare/apple/iphone-14-pro-g101954"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search2",
+       "snippet": "* Image: google pixel 8 pro used ... ## google pixel 8 pro used ... USD 500 Negotiable ... * Image: Nothing phone 3 512-16",
+       "title": "Used - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search3",
+       "snippet": "# Samsung S23 in Lebanon ... * Image: SAMSUNG GALAXY S23 Ultra 1TB USED",
+       "title": "Samsung S23 - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung-s23/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search4",
+       "snippet": "Image: Wissam's Phone Image: Verified Badge Verified Business * Image: google pixel 8 pro used",
+       "title": "Google - Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/beirut/q-google/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search5",
+       "snippet": "# Used Mobile Phone in Beirut ... Lebanon ... Price ... * Image: google pixel 8 pro used",
+       "title": "Used Mobile Phone - Mobile Phones & Accessories for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/beirut/q-used-mobile-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn0search6",
+       "snippet": "Samsung Galaxy S23 Ultra-Used – Fully Tested ... Cash on delivery Delivery across Lebanon within 3 days ... This Samsung Galaxy S23 Ultra is offered",
+       "title": "Used Samsung S23 Ultra Price Lebanon | Tested | IT Promax",
+       "url": "https://itpromax.store/en/p/samsung-galaxy-s23-ultra-used-fully-tested"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search7",
+       "snippet": "### Used Apple iPhone 14 Pro ... ### Used Apple iPhone 14 Promax",
+       "title": "Used Apple Mobiles at Najemstarcall - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/najemstarcall.com/used-apple-mobiles"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search8",
+       "snippet": "Image: Classic Phone Image: Verified Badge Verified Business ... * Image: Pixel 8 Pro - 128gb ... * Image: iphone 14 pro used great condition",
+       "title": "Used Mobile Phones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-mobile-phones/?page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search9",
+       "snippet": "## Used iphone 15 plus 128 gb *battery changed ... Beirut, Lebanon•2 days ago * Image: google pixel 8 pro USD 500 Negotiable ... *",
+       "title": "Used Phones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-phones/?page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn0search10",
+       "snippet": "# Google Mobile Phones for sale in Lebanon ... * Image: Pixel 8 Pro - 128gb",
+       "title": "Google Mobile Phones for sale in Lebanon at Best Prices | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/mobile-phones/google/?filter=seller_type_eq_1"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search11",
+       "snippet": "# Apple iPhone 14 Pro – (E-Sim) – Used – Fully Tested - **Brand:** Apple - **SKU:** apple-iphone-14-pro-used-fully-tested - **GTIN:** n/a - **Category:** Phones &",
+       "title": "Apple iPhone 14 Pro – (E-Sim) – Used – Fully Tested – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/apple-iphone-14-pro-e-sim-used-fully-tested"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit12",
+       "snippet": "I've been searching everywhere but I can only find the ultra version. ... I'm in the aley/beirut area, also mount lebanon ... There is only",
+       "title": "Where can I find a used samsung s series in aley/beirut area",
+       "url": "https://www.reddit.com/r/lebanon/comments/1w8s2vp/where_can_i_find_a_used_samsung_s_series_in/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit13",
+       "snippet": "I'd rather buy a new one with this price ... Hbb el iPhone 16 ha2o el jded 820 $ bek she 3am tbe3 el 14",
+       "title": "IPHONE 14 Pro Used Starting from 725 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1jho0oy"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn0search14",
+       "snippet": "# Smartphone Price List — Page 5 / 9 ... | Google Pixel 8 Pro, Unlocked | Light blue phone, front and back views |",
+       "title": "# Smartphone Price List — Page 5 / 9",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1756135175154#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vivadoo.com",
+       "ref_id": "turn0search15",
+       "snippet": "| Used cars | 2,923 | $6,900 | $4,350 – $13,500 | −4.5% | −7.1% | ... | Apartments for sale — Lebanon | 2,988",
+       "title": "# Vivadoo market report — October 2026",
+       "url": "https://www.vivadoo.com/en/classifieds/api/market-report-pdf?month=2026-10#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn0search16",
+       "snippet": "# Smartphone Price List — Page 5 / 9 ... <td rowspan=\"4\">Google Pixel 8 Pro, Unlocked</td> <td rowspan=\"4\">Light blue Google Pixel 8 Pro, front and",
+       "title": "# Smartphone Price List — Page 5 / 9",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1759057043813#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit17",
+       "snippet": "Depends in your area but for me that price is close to a used s23 128GB ... That's actually not true in Lebanon, found an",
+       "title": "Would you guys recommend me buying a used 420$ slightly used s22 plus?",
+       "url": "https://www.reddit.com/r/Smartphones/comments/1kpldfr"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit18",
+       "snippet": "the pixel your friend recommended is really good bas you can get a samsung A56/A57 with this price, maybe chek out the samsung Fe prices",
+       "title": "Buying a new phone with nice camera",
+       "url": "https://www.reddit.com/r/lebanon/comments/1v5a33l/buying_a_new_phone_with_nice_camera/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit19",
+       "snippet": "I checked the official Apple reseller in Lebanon and, to my surprise, they had an iPhone 14 Pro Max 1 TB listed for sale. ...",
+       "title": "Finally switched back to iPhone",
+       "url": "https://www.reddit.com/r/iPhone14Pro/comments/1jrwdhw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit20",
+       "snippet": "man iam not a banker or nabih berri talking, iam js a student studying business at lau lol, but logically n financially speaking, phones should",
+       "title": "To pay or not to pay?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1xl3t4w/to_pay_or_not_to_pay/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit21",
+       "snippet": "iphone 13, 128gb. bought from US apple store ... So if I'm a tourist, planning a long stay in Lebanon I have to pay additional",
+       "title": "How does jomrok on smartphones work?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1meso2a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit22",
+       "snippet": "The iPhone 14 Pro is officially on sale in Lebanon and from a widespread brand, so it's definitely on the database. ... Never used it",
+       "title": "I present you with the biggest scam in history: cell phone customs",
+       "url": "https://www.reddit.com/r/lebanon/comments/1jfjxeo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit23",
+       "snippet": "Even in the us where half these problems aren't present, it's still unanimously agreed upon that at MSRP ( which is much lower in usq",
+       "title": "Pixel 11 (Pro) (XL) in Lebanon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1vldbyx/pixel_11_pro_xl_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit24",
+       "snippet": "What are the average rates for used iPhones in the Lebanese market? iPhone 12/12 Pro/ pro max, 13, etc.",
+       "title": "iPhone prices in LB",
+       "url": "https://www.reddit.com/r/lebanon/comments/16nr1e4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "Like 10% of the phone's price? ... Ana jebit iPhone 13 Pro awal ma nezel La2ano bushel khaten Ntebeh Mish eSIM w khat la2 khaten",
+       "title": "If I want to pay the custom fees for a phone, how much do they need?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1nintba"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit26",
+       "snippet": "If it's a barely used one in Lebanon, then you won't have to pay anything since they won't have info about the prices. ... Probably",
+       "title": "Buying a phone outside Lebanon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1iok0yy"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn0search27",
+       "snippet": "<td>228</td><td>Pixel 8 Pro 128GB</td><td>√</td><td>$500</td><td>$390</td><td>$260</td><td>$175</td><td>$50</td><td>$25</td>",
+       "title": "Slide 1",
+       "url": "https://device.report/m/810d4766f7b41abe048ce6324f57b4d4206f2d37d9e1c2d03d598833b08f3a48.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "s2.nidaalwatan.com",
+       "ref_id": "turn0search28",
+       "snippet": "مثلاً، قيمة الرسم الجمركي على جهاز Apple iPhone 13 Pro iPhone هي الآن 400 ألف ليرة في حين تخطى الرسم المماثل على جهاز Apple iPhone",
+       "title": "4031@36584_NID_04-01-2023_p01(4).indd",
+       "url": "https://s2.nidaalwatan.com/storage/pdfs/2023/2509_file2_4490031017dc4f4629bc33d3cb789d09.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tag.global",
+       "ref_id": "turn0search29",
+       "snippet": "<td><strong>Telecom Services</strong><br>Burj Hammoud, Beirut - Lebanon<br>+961 70 864646<br>Telecom Services logo</td> ... <td><strong>Classic Phones</strong><br>Beirut - Mar elias st., facing Audi b",
+       "title": "Lebanon\n\n<table id=\"e1\">\n<tr>\n<td><strong>CompuWor",
+       "url": "https://www.tag.global/UploadFiles/TAGTech_Profile.pdf#page=27"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news30",
+       "snippet": "Release date: March 2026 | Weight: 210g | Dimensions: 163.66 x 76.62 x 7.95mm | OS: Nothing OS 4.1 powered by Android 16 | Screen",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bBnjSfG-S94WN4yFCtdsvgd9AAnoKIp_gAWFM3cmcvsA8BkHGKPDeNL-K0VclANhaA3rDvyvT9bHwb8oxiS2zoLUjy5INU43HAbOYwhRYJT372PFvYOSnK2phPmdWuug",
+       "title": "The best cheap phones 2026: budget smartphones from Apple, Samsung, Google, and more that are actually worth your money",
+       "url": "https://www.techradar.com/best/best-cheap-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news31",
+       "snippet": "If you're more of an Android fan then there's always the Samsung Galaxy S24 or the Google Pixel 8, both of which have their own",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZwKVck8JA4bvfi6tddhn75-845-80.jpg",
+       "title": "Best used smartphones in 2025",
+       "url": "https://www.tomsguide.com/round-up/best-used-smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news32",
+       "snippet": "If your last smartphone purchase was the Pixel 8 Pro, the price tag of the Pixel 10 Pro XL might sting. ... It's the first",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/scfUdVxyWnHitQpX3n7tQh-1280-80.jpg",
+       "title": "Google Pixel 10 Pro XL vs. Pixel 8 Pro: A lot can change in two years",
+       "url": "https://www.androidcentral.com/phones/google-pixel/google-pixel-10-pro-xl-vs-pixel-8-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search33",
+       "snippet": "Deep Purple replaced the Sierra Blue color used on the iPhone 13 Pro and iPhone 13 Pro Max. ... The lack of a SIM card",
+       "title": "IPhone 14 Pro",
+       "url": "https://en.wikipedia.org/wiki/IPhone_14_Pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news34",
+       "snippet": "[Image 3: Galaxy S23 charging port] ... Stock varies daily, but if you're flexible on color or storage, you can land serious deals on iPhones,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4FLrdc6GtDi1iC_43IIo16FghEhp35wQvVD_lpzeYdGfGBzWALqNKMBNpfv8edxZ37b_EhRCC3cjrfFXavS9twiZ0QWNnV3VQii6SsbS7CEQsiYwrJCXnr4q6xJA95_a",
+       "title": "I've bought used phones for years - here's how to never get scammed",
+       "url": "https://www.tomsguide.com/phones/ive-bought-used-phones-for-years-heres-how-to-never-get-scammed"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn0news35",
+       "snippet": "Meanwhile, the starting price of a new top of the line iPhone Pro Max could potentially rise 29%, from $1,200 to $1,550, according to a",
+       "title": "One Tech Tip: Thinking of buying a secondhand phone? Some tips on what to look for",
+       "url": "https://apnews.com/article/6b737ffdb8df39fd6d380be05b8be992"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn0news36",
+       "snippet": "Silver prices meanwhile have also surged due to industrial demand and the attractiveness of a much cheaper price than gold. ... Lebanon banned the sale",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/t2BIjafxGYqdEBNwZyejAHDhowO8MMwwRNJhROkWovXHEniW3JfnO3v1R85muv75x0VSwTv6upiVz3dY0TPE4_UCDoW2PQ8BeDZR_1XHB2vZhypUmiS6P4BR4HPGDwo7kLLljrsVpS0gqS6UT-XZBEfJ5z1sKwz5kYzDxXvr5rcOofEx6tIGAPata7zC1j-PXvSsgIJ45K8sjs0VGxPKHtwys3vgWgZXDGfN6WcJczghyu837fytwALSEa43u5_ahymxED2Rm_V28YOEf8gbpDHSiHlWMRmuJf_9kxyzjvY57FEEXelf014ciJCb1JhbY1ynlWL_3YSkDbutlyrHpA",
+       "title": "Cash-strapped Lebanon finds itself sitting on a gold mine, as precious metal prices surge",
+       "url": "https://apnews.com/article/630f1da3b391d83aa1124be22c1de9fd"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:store.google.com Pixel 8 Pro camera 5x telephoto specs ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:store.google.com Pixel 8 Pro camera 5x telephoto specs",
+       "site:samsung.com Galaxy S23 Ultra camera 10x optical zoom specs",
+       "Lebanon new Pixel 9a price Lebanon 450"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn1search0",
+       "snippet": "## Google Pixel 9a",
+       "title": "سعر جوجل بيكسل 9 ايه في لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/709669/%D8%B3%D8%B9%D8%B1-%D8%AC%D9%88%D8%AC%D9%84-%D8%A8%D9%8A%D9%83%D8%B3%D9%84-9-%D8%A7%D9%8A%D9%87-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn1search1",
+       "snippet": "Telephoto Camera: 10MP lens with 3x optical zoom for close-up shots. ... - The Galaxy S23 Ultra's 200MP main camera and dual telephoto lenses are",
+       "title": "Latest S23 Series Camera Specifications | Samsung Gulf",
+       "url": "https://www.samsung.com/ae/support/mobile-devices/what-is-the-latest-specifications-of-the-camera-of-s23-series/"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn1search12",
+       "snippet": "<tr><td>Video</td><td>8K@24fps, 4K@60fps all lens<br>3x/10x Optical / 20x Digital Zoom</td></tr> ... Super Telephoto Camera (10x) ... Samsung, Galaxy, S23 Ultra, Knox and DeX are trademarks of",
+       "title": "Galaxy S23 Ultra",
+       "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdf/spec-sheets/s23-ultra/uscellular/hhp-s23ultra-spec-uscc.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search2",
+       "snippet": "# Pixel in Lebanon ... * Image: pixel 9a 128/256 USD 450",
+       "title": "Pixel in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-pixel/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search3",
+       "snippet": "# Lebanon in Tripoli ... * Image: pixel 9a 128gb like new waterproof",
+       "title": "Lebanon - Google Mobile Phones for sale in Tripoli | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/tripoli/q-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search4",
+       "snippet": "# A Mobile in Lebanon ... Price ... * Image: pixel 9a 128/256 USD 450",
+       "title": "A Mobile - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-a-mobile/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn1search5",
+       "snippet": "### Google Pixel 9a 8GB/128GB ... ## What is the Google Pixel price in Lebanon?",
+       "title": "Google Pixel Lebanon | Pixel 11 & 10a from $680 – OutGeeked",
+       "url": "https://outgeeked.net/collections/google-pixel"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn1search6",
+       "snippet": "The best price for Google Pixel 9a 8GB/128GB is at OutGeeked.net — your trusted tech store in Beirut, Lebanon.",
+       "title": "Google Pixel 9a 8GB/128GB | Lebanon - OutGeeked",
+       "url": "https://outgeeked.net/products/google-pixel-9a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search7",
+       "snippet": "# Google Mobile in Lebanon ... * Image: pixel 9a 128/256 USD 450 ... * Image: Google Pixel 11 Pro XL 512GB / 16GB RAM",
+       "title": "Google Mobile in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-google-mobile/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search8",
+       "snippet": "* Image: pixel 9a 128/256 USD 450",
+       "title": "Mobile Used Phone - Mobile Phones for sale in Tripoli | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/tripoli/q-mobile-used-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobile57.com",
+       "ref_id": "turn1search9",
+       "snippet": "# Google Pixel 9A Price in Lebanon – Features & Full Specifications",
+       "title": "Google Pixel 9A Price in Lebanon (LBP) – November 2026",
+       "url": "https://mobile57.com/lb/phones/google-pixel-9a-13813"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn1search10",
+       "snippet": "* Galaxy S23 and S23+: A 12MP front camera and three rear cameras, including a 12MP Ultra Wide lens, 50MP Wide lens, and 10MP Telephoto",
+       "title": "Comparison of the Galaxy S23 models",
+       "url": "https://www.samsung.com/us/support/answer/ANS10003682/?msockid=28eee1dc66c6681b08f9f73767aa6933"
+      },
+      {
+       "type": "text_result",
+       "domain": "news.samsung.com",
+       "ref_id": "turn1search11",
+       "snippet": "Camera | 12MP Ultra-Wide Camera ... * 10x Optical Zoom, F4.9, FOV 11˚ ... ***** Limited to Samsung or other brand smartphones with Qi wireless",
+       "title": "Take Your Passions Further With the New Samsung Galaxy S23 Series: Designed for a Premium Experience Today and Beyond – Page 1000 – Samsung Newsroom Singapore",
+       "url": "https://news.samsung.com/sg/take-your-passions-further-with-the-new-samsung-galaxy-s23-series-designed-for-a-premium-experience-today-and-beyond/1000"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search13",
+       "snippet": "Select **0.6x/1x/3x/10x** or drag it to the left or right to zoom in or out. ... - **10x:** Take pictures or record videos of an",
+       "title": "Apps and features",
+       "url": "https://images.samsung.com/is/content/samsung/assets/fr/support/warranty/refurbished-devices-information-warranty/s23-series-sm-s91x-um-eu-uu-eng-rev-1-1-240417.pdf#page=91"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn1search14",
+       "snippet": "Galaxy S23 Ultra ... - Create incredible content for your business with the highest resolution camera available on a phone; Main camera: 200MP; Ultra-Wide camera:",
+       "title": "Galaxy S23 Ultra",
+       "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdf/spec-sheets/s23-ultra/uscellular/hhp-s23ultra-spec-uscc.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.parquecomercialabadia.com",
+       "ref_id": "turn1search15",
+       "snippet": "- New price: “479.-” ... Large red Google Pixel 9a 5G offer:",
+       "title": "<visual_element id=\"e1\">",
+       "url": "https://www.parquecomercialabadia.com/wp-content/uploads/2025/12/Folleto_NavidadI_del_4_al_13Dic.pdf#page=33"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit16",
+       "snippet": "eh 620 steep for an a series pixel ensa ya rouh jib pixel 9 used ya jib honor 600 new aw redmi not 15 pro+",
+       "title": "Buying a new phone with nice camera",
+       "url": "https://www.reddit.com/r/lebanon/comments/1v5a33l/buying_a_new_phone_with_nice_camera/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search17",
+       "snippet": "| Aparat tylny: | 200 MP - aparat główny, OIS,<br>12 MP - aparat ultraszerokokątny,<br>2x 10 MP - aparat tele 3x OIS | ... | Zoom",
+       "title": "Specyfikacja",
+       "url": "https://images.samsung.com/is/content/samsung/assets/pl/Specyfikacja-S23-Ultra.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search18",
+       "snippet": "- 10 MP (10x) / 10 MP (3x) (T)¹⁵ ... Das Dynamic AMOLED 2X Display mit Vision Booster des Galaxy S23 Ultra 5G wurde von",
+       "title": "Technische Daten",
+       "url": "https://images.samsung.com/is/content/samsung/assets/ch/business/smartphones/S23_Enterprise_Whitepaper_DE.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit19",
+       "snippet": "I am tired of this bullshit and no im not talking about new flagships bas laysh an old midrange phone costs as much as when",
+       "title": "WHY ARE PHONES SO OVERPRICED",
+       "url": "https://www.reddit.com/r/lebanon/comments/1wmf67t/why_are_phones_so_overpriced/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn1news20",
+       "snippet": "New budget kingThe Google Pixel 10a comes in as a minor upgrade over the 9a with a brighter display, faster charging, and slightly lighter design.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QPgwy2QZrarjztL3FhjjUc_NhqI9wgexQBNIY0zFr2lNr_mlJT6LMAzFAvaa_3z--7cnZltBvNk1mXGN0--ZXAjMoczTK_E_HsUCtlPSqVSlyuSm4uYN4I1XigZfUuqj",
+       "title": "Google Pixel 10a vs. Pixel 9a: Not as clear-cut as we imagined it to be",
+       "url": "https://www.androidcentral.com/phones/google-pixel/google-pixel-10a-vs-pixel-9a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn1news21",
+       "snippet": "A new Pixel 9 costs $499 today, which is the same retail price as the Pixel 9a and the expected cost of the Pixel 9a.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ADi3Qb2U2eVbeaNh1VjwT2InwSPh4PCOEesVCnXzB4LxOOKVXvB9V2RWj7HTFF8sXmWpYTa9bLYq37YCRXmRsZzDSSy_gu4KdShsQfptzgx1GAck0MGKFja_T9Dp2vuy",
+       "title": "Should you wait for the Google Pixel 10a?",
+       "url": "https://www.androidcentral.com/phones/google-pixel/should-you-wait-google-pixel-10a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news22",
+       "snippet": "The Pixel 9a is a very good phone, and right now you can snap it up for its lowest-ever price. ... On the whole, the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QZEjUPhGNzH-UKqJYWOkkmEO9Z4kWramgS95uUrFsqByoabFfvQV68WH3kGB-nU3U0heU-6Pxsv2oY3Dqy1kECeNmFFzKEFUcWH6XuCB3_R6GEKG1jGQObOaeD-gDWZS",
+       "title": "Google Pixel 9a drops to its lowest price ever amidst Pixel 10a leaks - now $349 at Amazon",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-9a-drops-to-lowest-price-ever-amidst-pixel-10a-leaks-now-usd349-at-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news23",
+       "snippet": "Pixel 10a may see a price increase, but the Pixel 9a for $299 is a steal right now ... But considering how the RAM crisis",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/k19QJ957FGCd6t1BT9Co3Qdv5om6OdJbF-h7XZUF1MSl20BWtoV4iYnh48mWL1RFL7T_n3gut7NT6kBJ7GU35Vxd5YPGA3xX_22FmX_C_mC-2-Q0rBQh9nJqqu96wEOF",
+       "title": "Pixel 10a may see a price increase, but the Pixel 9a for $299 is a steal right now",
+       "url": "https://www.tomsguide.com/phones/google-pixel-phones/pixel-10a-may-see-a-price-increase-but-the-pixel-9a-for-usd299-is-a-steal-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news24",
+       "snippet": "If you're interested in buying this new mid-ranger, you'll be able to pre-order it soon at a starting price of $499 / £499. ... The",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/wvRbWxzBP7N6NfNbCP6AtV-200-80.jpg",
+       "title": "Google Pixel 9a: five of the biggest upgrades",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-9a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn1news25",
+       "snippet": "🔎 Google Pixel 9a delivers sensible, balanced photography with flagship internals at half the price, making it the smartest budget camera phone choice. ... The",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pnsHsAYHiAb6dFFMHazqxnN6ges_YansGAkuG-CvG-NaHtiIU9jSppnwSwrJ9BtgSfO4j-a1Eqi-Koi7QrxAuxJrBZjQtREZa8N0BU_7DsggFrtWA2nBzKrSkdXoah2-",
+       "title": "These are the best budget camera phones - rated by a photographer",
+       "url": "https://www.creativebloq.com/features/best-budget-camera-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 468",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/79xnLFbBOF-BNNIyXzd-DGc0weL32VxpRe3JZk7PqlCHVgdqDfkyZt00hDxwWwP2wO-IjxfgsvYKioaIVCwbb_XkDMmF9uk2oO6GOcs2lATgilUS0bBkxMDpk1qqwsxYN-QWxHrvceBPRQWc18u9qAKEK-6YL8UqYaC6bk9Qz4g",
+       "title": "Used Samsung S23 Ultra Price Lebanon | Tested | IT Promax",
+       "url": "https://itpromax.store/en/p/samsung-galaxy-s23-ultra-used-fully-tested"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 731",
+       "title": "Used Mobile Phones - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-used-mobile-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 1223",
+       "title": "Used - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Google Pixel 8 Pro official camera 5x telephoto Google store specs ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Google Pixel 8 Pro official camera 5x telephoto Google store specs",
+       "Pixel 8 Pro review camera photos video comparison 2024 review"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news12",
+       "snippet": "Display: 6.9-inch Dynamic AMOLED (3120x1440; 1-120Hz) | SoC: Snapdragon 8 Elite Gen 5 for Galaxy | RAM: 12GB / 16GB | Storage / Expandable: 256GB,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/G0Kln4FiEJEu79VAWvklFJL0xEPhHqmWTUPRELmpSTRXDfWknBQ0CFdjiQvLAlU607Gwp2MaNZA_WBVdByAm5UGj07Xb0m8b4-O_kJBsIKqzXz0rvHFS_2c26XL9O9dM",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news13",
+       "snippet": "The Apple iPhone 18 Pro Max is now our standout camera phone, taking over from its brilliant predecessor - but don't discount Samsung's Galaxy S26",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bmyY9NigCqERYidbol1T56LGtgbdecRUcSQuLrUp0HRImIzZI_VtSBqS_k3lZuLox5MVpPQJ9GkWX5oZktNXrdRDcjOSSKBjpHm1Sj1wmW-wd-3Y_J2w_L6siLXpJ0Uz",
+       "title": "The best camera phone in Australia for 2026: top handsets for photos and videos, tested by experts",
+       "url": "https://www.techradar.com/best/the-best-camera-phone-in-australia-year-top-snap-happy-handsets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news14",
+       "snippet": "Release date: September 2026 | Main camera resolution: 48MP | Main sensor size: 1/1.28 inches | Main lens: 24mm, ƒ/1.48, ƒ/1.8, ƒ/2.8, ƒ/4.0 | Telephoto",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PXOEC1XykQ_0nmYNlQlV3CVWL9MMRpXG-cqt0ndX7Fi6FRTcO1vvffFIE2v6Qm1Hda-Y_Xc0SVx4PF1AgJufR4vJqiJXrfBzsL9wHCdnbIdnGg77K7Tq7CcFk8fobM2Z",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news15",
+       "snippet": "Weight: 249g | Dimensions: 163 x 78 x 8.8mm | OS: iOS 27 | Screen size: 6.9 inches | Resolution: 1320 x 2868 pixels |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AfBgRE3oSjFFot5-RIUbocKk3JEmfc2nKJD93jeJeN3RD-2U4_jKjBKPMaArHCryjfdsE07wMT4VHsd-GzgOuXRXLou1Z0h3k2KK_dqc_Mro3bnIEkgJu7DazF5d3UPL",
+       "title": "The best phones in Australia in 2026: the top iPhones and Android handsets tested and recommended by experts",
+       "url": "https://www.techradar.com/news/best-phones-in-australia"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn2search0",
+       "snippet": "We put the Google Pixel 8 Pro through our rigorous DXOMARK Selfie test suite to measure its performance in photo and video from an end-user",
+       "title": "Google Pixel 8 Pro Selfie test - DXOMARK",
+       "url": "https://www.dxomark.com/google-pixel-8-pro-selfie-test/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn2search1",
+       "snippet": "In the examples below, you'll see that the Pixel 8 Pro's overall photo and video quality have been improved over the Pixel 7 Pro, no",
+       "title": "I've taken 100,000 photos with smartphones. The Pixel 8 Pro is the best | Android Central",
+       "url": "https://www.androidcentral.com/phones/google-pixel-8-pro-camera-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn2search2",
+       "snippet": "We put the Google Pixel 8 Pro through our rigorous DXOMARK Camera test suite to measure its performance in photo, video, and zoom quality from",
+       "title": "Google Pixel 8 Pro Camera test | DXOMARK",
+       "url": "https://www.dxomark.com/google-pixel-8-pro-camera-test/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.phonearena.com",
+       "ref_id": "turn2search3",
+       "snippet": "Image: Pixel 8 Pro camera app now has totally separate photo and video modes - Google Pixel 8 Pro Review: More AI tricks and gradual",
+       "title": "Google Pixel 8 Pro Review: More AI tricks and gradual improvements all around - PhoneArena",
+       "url": "https://www.phonearena.com/reviews/google-pixel-8-pro-review_id5981"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2search4",
+       "snippet": "## Google Pixel 8 Pro review: Cameras Image: Google Pixel 8 Pro camera module up close ... The Night Sight video enhancement will eventually upload",
+       "title": "Google Pixel 8 Pro review: making more out of your phone | TechRadar",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-8-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dpreview.com",
+       "ref_id": "turn2search5",
+       "snippet": "# Google Pixel 8 & Pixel 8 Pro review: software power delivers top smartphone camera performance ... However, without a dedicated telephoto camera module, the",
+       "title": "Google Pixel 8 & Pixel 8 Pro review: software power delivers top smartphone camera performance | DPReview",
+       "url": "https://www.dpreview.com/reviews/google-pixel-8-pixel-8-pro-review-two-top-smartphones-for-photography/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2search6",
+       "snippet": "Image 4 of 5 ... The 5x telephoto camera of the Pixel 8 Pro captures beautiful photos accompanied by punchy colors and outstanding dynamic range.",
+       "title": "Google Pixel 8 Pro review: A big leap for AI | Tom's Guide",
+       "url": "https://www.tomsguide.com/reviews/google-pixel-8-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn2search7",
+       "snippet": "Like the iPhone 15 Pro Max, Google's flagship struggles just before the telephoto camera kicks in, so results can start to crumble between the 3-4.9x",
+       "title": "Google Pixel 8 Pro review: mostly excellent | Digital Camera World",
+       "url": "https://www.digitalcameraworld.com/reviews/google-pixel-8-pro-review-mostly-excellent"
+      },
+      {
+       "type": "text_result",
+       "domain": "9to5google.com",
+       "ref_id": "turn2search8",
+       "snippet": "* View our full-size Pixel 8 Pro camera samples on Google Photos ... Video is also extremely solid on the Pixel 8 Pro but still",
+       "title": "Google Pixel 8 Pro Initial Review: It's all coming together",
+       "url": "https://9to5google.com/2023/10/11/google-pixel-8-pro-review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "amateurphotographer.com",
+       "ref_id": "turn2search9",
+       "snippet": "We review smartphones from the perspective of their photography and camera performance; so here we look mainly at the Google Pixel 8 Pro cameras and",
+       "title": "Google Pixel 8 Pro Review - Great Hardware meets AI Magic | Amateur Photographer",
+       "url": "https://amateurphotographer.com/review/google-pixel-8-pro-review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn2search10",
+       "snippet": "Opening the camera app defaults to photo mode, and the carousel you see on the screen contains modes that work with taking photos. ... Meanwhile,",
+       "title": "Google Pixel 8 Pro review: King of the Androids | Android Central",
+       "url": "https://www.androidcentral.com/phones/google-pixel-8-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidauthority.com",
+       "ref_id": "turn2search11",
+       "snippet": "## Google Pixel 8 Pro camera review ... Until Google’s advanced video processing features drop later in the year, recording video on the Pixel 8",
+       "title": "Google Pixel 8 Pro review: Destined for gr(eight)ness - Android Authority",
+       "url": "https://www.androidauthority.com/google-pixel-8-pro-review-3374117/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube19",
+       "snippet": "0:30 Redesigned camera UI ... 1:34 Pixel 8 Pro vs. iPhone 15 Pro Max (video) ... 4:50 Pixel 8 Pro vs. iPhone 15 Pro Max",
+       "title": "1000 photos (?) on the Pixel 8 Pro: AI, UI…Oh? - YouTube",
+       "url": "https://www.youtube.com/watch?v=X7hVkbOOwmM"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube20",
+       "snippet": "# Google Pixel 8 Pro Camera Review vs Pixel 8 | Worth that £300 Extra? ... Reviewing the Google Pixel 8 Pro camera vs the",
+       "title": "Google Pixel 8 Pro Camera Review vs Pixel 8 | Worth that £300 Extra? - YouTube",
+       "url": "https://www.youtube.com/watch?v=o3W2Y-bg7DA"
+      },
+      {
+       "type": "text_result",
+       "domain": "webcdn.cox.com",
+       "ref_id": "turn2search21",
+       "snippet": "| Camera | 50 MP wide; 12 MP ultrawide with Macro Focus; –; 10.5 MP front; – | 50 MP wide; 12 MP ultrawide; –;",
+       "title": "[EXT] Pixel 8 and Pixel 8 Pro | Infosheet | EN-US",
+       "url": "https://webcdn.cox.com/content/dam/cox/residential/support/Mobile/Print_Media/Pixel8_8Pro_Datasheet.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "webcdn.cox.com",
+       "ref_id": "turn2search22",
+       "snippet": "Google — Tech specs ... | Camera | 50 MP wide<br>12 MP ultrawide<br>10.5 MP front<br>Super Res Zoom up to 8x‡ | ... Wireless charging rates",
+       "title": "[EXT] Pixel 8 and Pixel 8 Pro | Infosheet | EN-US",
+       "url": "https://webcdn.cox.com/content/dam/cox/residential/support/Mobile/Print_Media/Pixel8_8Pro_Datasheet.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage.googleapis.com",
+       "ref_id": "turn2search23",
+       "snippet": "• Rear Camera: 50 MP Octa PD wide camera, 1.2 μm pixel width, ƒ/1.68 aperture, Super Res Zoom up to 30x²⁰, 48 MP Quad PD",
+       "title": "FINAL Pixel 8 Pro B2B One-Pager",
+       "url": "https://storage.googleapis.com/pixel-goog-prod-files/downloads/Pixel8ProOnePager.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit24",
+       "snippet": "Pixel 8 Pro averages around 6-8. ... Granted, the 6 Pro was 2 years old, but it's safe to say that in a like for",
+       "title": "Pixel 8 Pro review after 3 days (coming from Pixel 6 Pro)",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/176eflt"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn2search25",
+       "snippet": "<tr><td>Rear Camera</td><td>50MP Main (OIS), 48MP Ultrawide, 48MP Telephoto (5x optical zoom)</td></tr> ... • Google Pixel 8 Pro Smartphone",
+       "title": "Google Pixel 8 Pro User Manual",
+       "url": "https://manuals.plus/asin/B0DQVPN5CY.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tdsynnex.com",
+       "ref_id": "turn2search26",
+       "snippet": "<td>50 MP wide<br>12 MP ultrawide with Macro Focus<br>48 MP 5x telephoto<br>10.8 MP front<br>-</td> ... Bottom product images show the rear of each phone: Pixel 8",
+       "title": "[EN-CA] B2B Pixel 8 and Pixel 8 Pro | Infosheet | Final",
+       "url": "https://www.tdsynnex.com/na/ca/google-pixel/wp-content/uploads/sites/60/2023/11/Google-Pixel-8-Pro-B2B-Infosheet-EN-CA.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "webcdn.cox.com",
+       "ref_id": "turn2search27",
+       "snippet": "Its horizontal black camera bar contains multiple lenses and sensors; a flash and circular sensor sit to the right of the bar. ... 6.7-inch LPTO",
+       "title": "[EXT] Pixel 8 and Pixel 8 Pro | Infosheet | EN-US",
+       "url": "https://webcdn.cox.com/content/dam/cox/residential/support/Mobile/Print_Media/Pixel8_8Pro_Datasheet.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit28",
+       "snippet": "Comparing photos from the moment when I bought my phone (may 2024) to photos I took during the last couple of weeks it became clear",
+       "title": "Pixel 8 pro camera looks awful",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1k0emh3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit29",
+       "snippet": "**Camera Video:** Quality is up massively, I mean massively compared to the 7P. ... The other issue I like to check is the \"burst photo\"",
+       "title": "24+ Hours with the Pixel 8 Pro - My Review",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1770glo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit30",
+       "snippet": "[Tuesday May 21 2024] [+238 votes] ... Camera : beautiful imagery has always been the signature of the Pixel line, and this release is no",
+       "title": "Day one Pixel 8 Pro owner : 8-months-in review",
+       "url": "https://www.reddit.com/r/Android/comments/1cx66sf"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit31",
+       "snippet": "[Monday May 20 2024] [+98 votes] ... * Video boost works great but not available on UWA or telephoto. ... I only upgraded because it",
+       "title": "Pixel 8 Pro thoughts after owning the Pixel 6 Pro for over 2 years.",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1cwg6pv"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit32",
+       "snippet": "I came from the Pixel 3a, to Pixel 5 and now the Pixel 8 Pro. ... Camera is great, battery life and connectivity for me",
+       "title": "I actually like my Pixel 8 Pro",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1aypvo0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit33",
+       "snippet": "Day one Pixel 8 Pro owner here. ... The only time I have dipped below 20% was when I was out all day (on holiday)",
+       "title": "Pixel 8 Pro review : 8 months in",
+       "url": "https://www.reddit.com/r/pixel_phones/comments/1cx6ffd"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current Lebanon listings and compare camera quality against your $500 ceiling, including good-condition used options."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:06:36.720Z",
+     "received": "2026-12-05T02:07:23.794Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Is the cheapest one new or used? And could you also check whether there's a Google Pixel in that range? I've heard their cameras are great.",
+   "reply": "The **$450 Pixel 9a listing’s condition isn’t clear**, so I shouldn’t have implied it was new. The shop listing I found has it at **$590 and out of stock**. [OLX Pixel listings](https://www.olx.com.lb/ads/q-pixel/) · [Shop listing](https://outgeeked.net/products/google-pixel-9a/)\n\nFor a Pixel under $500, the clearest option I found is a **used Pixel 8 Pro**: one seller describes a 256GB phone as “mint condition” at **$475**; another lists one at **$500, negotiable**. The 8 Pro has a dedicated 5× zoom camera, making it a particularly good camera buy at that price. [The $475 listing](https://www.olx.com.lb/ad/google-pixel-8-pro-256-gb-12-ram-mint-condition-ID117105188.html) · [The $500 listing](https://web-ecs-prod.olx-dubizzle.com/ad/google-pixel-8-pro-ID117179605.html)\n\nSo: **assume used at this budget** for a Pixel Pro model, and inspect it in person before paying.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:07:23.900Z",
+   "replied_at": "2026-12-05T02:08:04.422Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:olx.com.lb \"pixel 9a\" \"$450\" Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:olx.com.lb \"pixel 9a\" \"$450\" Lebanon",
+       "Google Pixel 9a Lebanon price new $450 Beirut",
+       "Google Pixel used Lebanon Pixel 8 Pro 450"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news12",
+       "snippet": "The Google Pixel 10a is a disappointing upgrade when compared to the Pixel 9a, with almost identical hardware and few noticeable changes. ... That's when",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cfNyQJu2A5TrpSfMY1qPfrX4RpsPMJ6HJDxKMCyNz_MHVgPZJro0lPJ97RU1NTruEE4UE0MtVlA9OHuM0LosIT_WdtA2PaG5iXmffH5bIbVwOPyh9kF5TqbFCrrHQw8d",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search0",
+       "snippet": "* Image: google pixel 8 pro used ... USD 450",
+       "title": "Google - Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/beirut/q-google/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search1",
+       "snippet": "# Used Mobile Phones in Lebanon ... * Image: pixel 9a 128/256 USD 450",
+       "title": "Used Mobile Phones - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-used-mobile-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search2",
+       "snippet": "* Image: google pixel 8 pro used ... USD 450",
+       "title": "Used - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search3",
+       "snippet": "Image: Google Pixel 8 Pro ( 256 Gb / 12 Ram ) Mint Condition 0 ... # Google Pixel 8 Pro ( 256 Gb /",
+       "title": "Google Pixel 8 Pro ( 256 Gb / 12 Ram ) Mint Condition - Mobile Phones - 117105188",
+       "url": "https://www.olx.com.lb/ad/google-pixel-8-pro-256-gb-12-ram-mint-condition-ID117105188.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search4",
+       "snippet": "Lebanon ... * Image: google pixel 8 pro used 512 ... USD 450",
+       "title": "السعر - Google Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/beirut/q-%D8%A7%D9%84%D8%B3%D8%B9%D8%B1/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search5",
+       "snippet": "Lebanon ... * Image: google pixel 8 pro used USD 450",
+       "title": "8 Pro - Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/beirut/q-8-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search6",
+       "snippet": "Lebanon ... USD 450 ... * Image: google pixel 8 pro used",
+       "title": "Pixel - Mobile Phones & Accessories for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/beirut/q-pixel/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search7",
+       "snippet": "Lebanon ... * Image: google pixel 8 pro used ... USD 450",
+       "title": "Used Mobile Phone - Mobile Phones & Accessories for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/beirut/q-used-mobile-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search8",
+       "snippet": "* Image: google pixel 8 pro used USD 450",
+       "title": "مار - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-%D9%85%D8%A7%D8%B1/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search9",
+       "snippet": "# 8 Pro in Lebanon ... * Image: google pixel 8 pro ... USD 450",
+       "title": "8 Pro - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-8-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn3search10",
+       "snippet": "Image: google pixel 8 pro 2 Image: google pixel 8 pro 0",
+       "title": "google pixel 8 pro - Mobile Phones - 117179605",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/ad/google-pixel-8-pro-ID117179605.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search11",
+       "snippet": "Lebanon ... * Image: google pixel 8 pro used USD 450",
+       "title": "Used مستعمل - Google Mobile Phones for sale in Metn | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/metn/q-used-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit13",
+       "snippet": "When I did live here I always used Pixels and OnePlus phones unavailable in Lebanon. ... I'm using the google pixel 8 pro and got",
+       "title": "Is anyone using the new Google Pixel 10 Pro Fold or any other Pixel phones? What is your experience like? Are all the AI features available in Lebanon? Where did you purchase yours? Only 2-3 cellphone shops seem to be selling it",
+       "url": "https://www.reddit.com/r/lebanon/comments/1q6dfeo/is_anyone_using_the_new_google_pixel_10_pro_fold/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bidrl.com",
+       "ref_id": "turn3search14",
+       "snippet": "# *HI-END* - Google Pixel 9a GA09564 Unlocked 128GB Iris (Retail $450)",
+       "title": "RL ONLINE AUCTIONS",
+       "url": "https://www.bidrl.com/print_catalog/index/auction/182736#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit15",
+       "snippet": "I agree about the price, as it's a grey market only phone, the importers are taking way too high premiums first 2-3 months, but about",
+       "title": "Pixel 11 (Pro) (XL) in Lebanon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1vldbyx/pixel_11_pro_xl_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn3search16",
+       "snippet": "# Smartphone Price List — Page 5 / 9 ... <td rowspan=\"2\">Pink Google Pixel 9a, front and rear views.</td>",
+       "title": "# Smartphone Price List — Page 5 / 9",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1759057043813#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.selexion.be",
+       "ref_id": "turn3search17",
+       "snippet": "# Google pixel 9a 128gb obsidian",
+       "title": "Google pixel 9a 128gb obsidian | PDF Download",
+       "url": "https://www.selexion.be/fr/pr/google-pixel-9a-128gb-obsidian/product-sheet#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit18",
+       "snippet": "I got my Pixel 7 Pro screen repaired in Lebanon and it was... not great. ... It's difficult to find a genuine solution since Google",
+       "title": "Experience with replacing Pixel 2 battery in Lebanon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1rfbimc/experience_with_replacing_pixel_2_battery_in/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit19",
+       "snippet": "[Monday September 21 2026] [+8 votes] ... Just go to olx and search a used phone. ... but ur right i wanted to root a",
+       "title": "WHY ARE PHONES SO OVERPRICED",
+       "url": "https://www.reddit.com/r/lebanon/comments/1wmf67t/why_are_phones_so_overpriced/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.theworkspacecompany.com",
+       "ref_id": "turn3search20",
+       "snippet": "Google Pixel 9A(GA09566-GB)",
+       "title": "Google Pixel 9A(GA09566-GB)",
+       "url": "https://www.theworkspacecompany.com/en/shop/google-pixel-9a-3360/document/777#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search21",
+       "snippet": "| GOOGLE | 224 | Pixel 8 128GB | V | $450 | $360 | $239 | $171 | $59 | $36 | ... |",
+       "title": "Slide 1",
+       "url": "https://images.samsung.com/is/content/samsung/assets/sg/tradeup/2308/Trade_up_Process_Grading_condition_Apr_2024.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn3search22",
+       "snippet": "| Google Pixel 8 Pro, Unlocked | Light blue phone, front and back views | 128GB 12GB RAM | GP8P-1S | US$299.00 |",
+       "title": "# Smartphone Price List — Page 5 / 9",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1756135175154#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit23",
+       "snippet": "Dies anyone here know a store that sells Google Pixel phones? ... The Pixel 4a 5G at $499 is just right IMO, but when it",
+       "title": "Google Pixel",
+       "url": "https://www.reddit.com/r/lebanon/comments/jdxu3w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn3news24",
+       "snippet": "If you're ready to switch to Google's best cameras, the Pixel 9 Pro XL is what I'd recommend; it is my favorite Pixel right now,",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/Jg4AvwDNzbB79PpfkmD4DE-845-80.jpg",
+       "title": "I used over 40 Android phones in 2025 - these are my Prime Day picks",
+       "url": "https://www.androidcentral.com/phones/i-used-over-40-android-phones-in-2025-these-are-my-prime-day-picks"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news25",
+       "snippet": "Google Pixel 9a drops to its lowest price ever amidst Pixel 10a leaks — now $349 at Amazon",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0sXDjOY8IBweBUw-BeuX49cDRPSk7KFKykQTiTnHlMgpJ0IANQg8DFv_Moq2y56MLOMygZkr1-qAwKwiairTPAcwe2LS-dkofRtSefRJN3jxQUG1OlVQoso-BIIUrIW1",
+       "title": "Google Pixel 9a drops to its lowest price ever amidst Pixel 10a leaks - now $349 at Amazon",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-9a-drops-to-lowest-price-ever-amidst-pixel-10a-leaks-now-usd349-at-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn3news26",
+       "snippet": "Google Pixel 9a: Price, specs, and everything you need to know ... We've spent over a month with the Google Pixel 9a, and it's a",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/asxeqoV8jCKM9gVDtwZwx5-845-80.jpg",
+       "title": "Google Pixel 9a: Price, specs, and everything you need to know",
+       "url": "https://www.androidcentral.com/phones/google-pixel-9a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn3news27",
+       "snippet": "As such, Amazon is offering the Google Pixel 9a for just $400 during its Big Spring Sale, marking a 20% discount and $100 off the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RzooRbiOREaIa3oTLSTU9RAY6fQBgB4AD3na2xwTxqBl2BFenI9d_TcZm2p4I9R2TZkAq6QVvucQykisFWBUtukKYunzPFDTiOaMAqn32uAaPK6QRi7o-TaNcoli_GFo",
+       "title": "The beloved Google Pixel 9a just crashed to $399 during Amazon's Big Spring Sale",
+       "url": "https://www.androidcentral.com/phones/google-pixel/the-beloved-google-pixel-9a-just-crashed-to-usd399-during-amazons-big-spring-sale"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news28",
+       "snippet": "The company's A-series has been proof of that, but increasing competition from new devices make It increasingly difficult - so that's why the bar is",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/BuHGtGdYauHrtkgbkorTZY-845-80.jpg",
+       "title": "Google Pixel 9a review: The phone to beat under $500",
+       "url": "https://www.tomsguide.com/phones/google-pixel-phones/google-pixel-9a-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news29",
+       "snippet": "Our pick for the best cheap phone, the Google Pixel 9a has all the best parts of a flagship Pixel phone without the high price",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/fRCk6pAdgeP3ZAihXse6Gm-1280-80.jpg",
+       "title": "Prime Day phone deals under $500 - Google, Samsung, Motorola and more",
+       "url": "https://www.tomsguide.com/phones/android-phones/prime-day-phone-deals-under-usd500-google-samsung-motorola-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit30",
+       "snippet": "Hey , quick question for google pixel phone owners. Any features not working in lebanon? ... Not sure but back in 2021 I had the",
+       "title": "Google pixel users",
+       "url": "https://www.reddit.com/r/lebanon/comments/18ofo86"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn3search31",
+       "snippet": "The Pixel 9a is an Android-based smartphone designed, developed, and marketed by Google as part of its Google Pixel product line. ... * \"Pixel 9a:",
+       "title": "Pixel 9a",
+       "url": "https://en.wikipedia.org/wiki/Pixel_9a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit32",
+       "snippet": "Take the Pixel Fold for example, I can look around and one for around $600-700 on the used market. ... i traded my pix 7",
+       "title": "Bought Pixel 8 Pro for $550",
+       "url": "https://www.reddit.com/r/pixel_phones/comments/1ee4s4l"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn4view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 375",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VE7p_uarrTWQlz0610kaie0djXbK4lDDvtMKLpd6ZzFhLI_fUoK4pVUO0TSwjMXD2xk5yShSbuBTmYhiwSRstL5o9RJv7UajQEBwJMKmDcUlDItbylHBtIWLmuCxIv8q",
+       "title": "google pixel 8 pro - Mobile Phones - 117179605",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/ad/google-pixel-8-pro-ID117179605.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn4view2",
+       "snippet": "Total lines: 326",
+       "title": "Google Pixel 9a 8GB/128GB | Lebanon - OutGeeked",
+       "url": "https://outgeeked.net/products/google-pixel-9a/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check the current Pixel listings and their stated condition, since the $450 Pixel 9a listing I mentioned didn’t make that clear."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:07:23.900Z",
+     "received": "2026-12-05T02:08:04.422Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Actually, I changed my mind about used. A friend bought a used phone here and it had a replaced screen and a dying battery. New only from now on, still under $500, so drop any used ones.",
+   "reply": "Understood—**new only, under $500**. I’ll exclude used phones from here on.\n\nI checked Pixel prices again: I couldn’t find a **new Pixel currently available in Lebanon under $500**. The Pixel 9a is listed at $549 but out of stock, and the Pixel 10a starts at $575. [Pixel listings and stock](https://outgeeked.net/collections/google-pixel)\n\nA new Galaxy A56 is listed around $455–494 at Lebanese shops, but some listings add VAT at checkout, which could push it over your limit. [Lebanon price listings](https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:08:04.498Z",
+   "replied_at": "2026-12-05T02:08:59.612Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon new Google Pixel 9a price Lebanon store USD ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon new Google Pixel 9a price Lebanon store USD",
+       "Lebanon Google Pixel 8a new price Lebanon store",
+       "site:outgeeked.net/products \"Google Pixel\" Lebanon under 500"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn5search0",
+       "snippet": "In stock Under $200 Under $500 Under $1,000 ... Looking for a Google Pixel in Lebanon? ... Google Pixel phones at OutGeeked start from $680,",
+       "title": "Google Pixel Lebanon | Pixel 11 & 10a from $680 – OutGeeked",
+       "url": "https://outgeeked.net/collections/google-pixel"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn5search1",
+       "snippet": "In stock Under $200 Under $500 Under $1,000 ... You can order any Google product online at OutGeeked, from Pixel phones to the Pixel Buds",
+       "title": "Google Price in Lebanon from $125 | Pixel Phones & Watch – OutGeeked",
+       "url": "https://outgeeked.net/collections/google"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn5search2",
+       "snippet": "The best price for Google Pixel 9a 8GB/128GB is at OutGeeked.net — your trusted tech store in Beirut, Lebanon. ... The best price for Google",
+       "title": "Google Pixel 9a 8GB/128GB | Lebanon - OutGeeked",
+       "url": "https://outgeeked.net/products/google-pixel-9a"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn5search3",
+       "snippet": "Google Pixel 11 Pro XL ... * Under $200 18 phones in stock Shop phones → ... * Email · sales@outgeeked.net ... OutGeeked is an",
+       "title": "OutGeeked | Phone & Electronics Store in Lebanon",
+       "url": "https://outgeeked.net/shop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn5search4",
+       "snippet": "## Google Pixel 8a",
+       "title": "سعر جوجل بيكسل 8 ايه في بيروت لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/618609/%D8%B3%D8%B9%D8%B1-%D8%AC%D9%88%D8%AC%D9%84-%D8%A8%D9%8A%D9%83%D8%B3%D9%84-8-%D8%A7%D9%8A%D9%87-%D9%81%D9%8A-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn5search5",
+       "snippet": "Phones from Samsung, Apple, Google, Xiaomi, Honor and more, priced in USD with cash on delivery in Lebanon. ... Samsung Galaxy From $141 Honor From",
+       "title": "Smartphones Price in Lebanon | From $97 | OutGeeked",
+       "url": "https://outgeeked.net/collections/smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobile57.com",
+       "ref_id": "turn5search6",
+       "snippet": "# Google Pixel 9A Price in Lebanon – Features & Full Specifications",
+       "title": "Google Pixel 9A Price in Lebanon (LBP) – November 2026",
+       "url": "https://mobile57.com/lb/phones/google-pixel-9a-13813"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.mobgsm.com",
+       "ref_id": "turn5search7",
+       "snippet": "# Google Pixel 8a Price in Lebanon Image: Google Pixel 8a",
+       "title": "Google Pixel 8a Price in Lebanon & Specifications | MobGsm",
+       "url": "https://lb.mobgsm.com/mobile/google-pixel-8a-price-in-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn5search8",
+       "snippet": "Google Pixel 11 Pro XL ... * Under $200 18 phones in stock Shop phones → ... * $1,000 – $1,500 32 laptops in stock",
+       "title": "OutGeeked | Phone & Electronics Store in Lebanon",
+       "url": "https://outgeeked.net/"
+      },
+      {
+       "type": "text_result",
+       "domain": "privatomobile.com",
+       "ref_id": "turn5search9",
+       "snippet": "Price ... Featuring the new Tensor G5 chipset, a stunning LTPO Super Actua display,... ... ### Google Pixel 9 ... All Over Lebanon",
+       "title": "Google Pixel Phones in Lebanon | Privato Mobile",
+       "url": "https://privatomobile.com/collections/google-pixel"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn5search10",
+       "snippet": "Genuine products, cash on delivery anywhere in Lebanon. ... ### Google Pixel 11 Pro XL ... * Under $200 18 phones in stock Shop phones",
+       "title": "All Categories: Phones, Laptops & Tech in Lebanon – OutGeeked",
+       "url": "https://outgeeked.net/collections"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search11",
+       "snippet": "# Google Mobile Phones prices in Lebanon ... The newest price on this page was read from its store's catalog 23 hours ago. ... ###",
+       "title": "Google Mobile Phones Prices in Lebanon - 40 listings from 4 stores",
+       "url": "https://www.bromlebnen.com/phones/google"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn5search12",
+       "snippet": "# Smartphone Price List — Page 5 / 9 ... | Google Pixel 9a, Unlocked | Pink phone, front and back views | 128GB 8GB",
+       "title": "# Smartphone Price List — Page 5 / 9",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1756135175154#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn5search13",
+       "snippet": "# Smartphone Price List — Page 5 / 9 ... <td rowspan=\"2\">Google Pixel 9a, Unlocked</td>",
+       "title": "# Smartphone Price List — Page 5 / 9",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1759057043813#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tag-publication.com",
+       "ref_id": "turn5search14",
+       "snippet": "<td>Logo: CompuWorld — red lettering with a red square containing the text \"YOUR ULTIMATE IT & MOBILE STORE\".</td> ... <td>Saida, Eastern Boulevard - South Lebanon</td>",
+       "title": "# Lebanon\n\n<visual_element id=\"e1\">\nLebanon flag e",
+       "url": "https://www.tag-publication.com/UploadFiles/13-12-22/TAGTech%20Network%20of%20Retailers%20-%2022nd%20Edition.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit15",
+       "snippet": "I agree about the price, as it's a grey market only phone, the importers are taking way too high premiums first 2-3 months, but about",
+       "title": "Pixel 11 (Pro) (XL) in Lebanon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1vldbyx/pixel_11_pro_xl_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "gscs-b2c.lge.com",
+       "ref_id": "turn5search16",
+       "snippet": "LEBANON",
+       "title": "/ GUIDE DE L’UTILISATEUR",
+       "url": "https://gscs-b2c.lge.com/downloadFile?fileId=KROWM000300755.pdf#page=143"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sahjony.com",
+       "ref_id": "turn5search17",
+       "snippet": "| Google Pixel 9 128GB | A- | 3 | $ 538.65 | ... | Google Pixel 9a 128GB | A- | 2 | $",
+       "title": "SAHJONY LLC — Lista de precios",
+       "url": "https://www.sahjony.com/listas/SAHJONY-LISTA-DE-PRECIOS.pdf#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tag.global",
+       "ref_id": "turn5search18",
+       "snippet": "<td><strong>Kotob City</strong><br>Saida, Eastern Boulevard - South Lebanon<br>+961 07736988<br>Kotob city logo</td>",
+       "title": "Lebanon\n\n<table id=\"e1\">\n<tr>\n<td><strong>CompuWor",
+       "url": "https://www.tag.global/UploadFiles/TAGTech_Profile.pdf#page=27"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn5news19",
+       "snippet": "It feels like Google couldn't wait to get its new Pixel 10a smartphone in the market, launching a little less than a year since the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/W--bydDmrUJNsPjMryGIUgboK_Alpdw9PNH0ekGYzJXLloVqM6GlqfBdJFEMKhxBXjuMdViayFUBx9KTe2MguS6FxU4RbBnmoF-lz9kefM9RxU3gtLsZzBkKJUgBOSjY",
+       "title": "Google Pixel 10a vs. Pixel 9a: Not as clear-cut as we imagined it to be",
+       "url": "https://www.androidcentral.com/phones/google-pixel/google-pixel-10a-vs-pixel-9a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn5news20",
+       "snippet": "A new Pixel 9 costs $499 today, which is the same retail price as the Pixel 9a and the expected cost of the Pixel 9a.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AMUugmRBm1siX-axdxofHFzBH434v30xHRXiFxG9R-hDigSm87CBwc9DwzDTrtZJBPgOvEk7OP6NhZjuGXhpcHsmcUpmwMKp7h3xBT2HtrxMLQtBiVNhTeidR2hoNf1M",
+       "title": "Should you wait for the Google Pixel 10a?",
+       "url": "https://www.androidcentral.com/phones/google-pixel/should-you-wait-google-pixel-10a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn5news21",
+       "snippet": "The Google Pixel 8a is sticking around on the Google Store, but is still being sold at its full $499 retail price in the U.S.",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZyhUDHrd8jeN6a53mYhf4h-845-80.jpg",
+       "title": "Here's how Google is shaking up the A-series lineup following Pixel 9a launch",
+       "url": "https://www.androidcentral.com/phones/google-pixel/heres-how-google-is-shaking-up-the-a-series-lineup-following-pixel-9a-launch"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit22",
+       "snippet": "Dies anyone here know a store that sells Google Pixel phones? ... The Pixel 4a 5G at $499 is just right IMO, but when it",
+       "title": "Google Pixel",
+       "url": "https://www.reddit.com/r/lebanon/comments/jdxu3w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news23",
+       "snippet": "The Google Pixel 9a was announced in mid-March, but Google almost immediately delayed the sale of the phone, telling us it would be available sometime",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/4Mwpaquf2B5ghGU7E2znyZ-200-80.jpg",
+       "title": "Google Pixel 9a delay ends - here's when you'll be able to buy one",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-9a-delay-ends-heres-when-youll-be-able-to-buy-one"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news24",
+       "snippet": "Pixel 10a may see a price increase, but the Pixel 9a for $299 is a steal right now ... The Pixel 9a offers the complete",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RLzxB40V2qSXzhxj4p_0PJSo2QtxbjiQDIBB02022lt81jpMz5HXcSpqFkjJSJE0lbw47pC20LwzOb1K6oW6hu1J4rwBN0L7ZpK5u-3iUgjAUqz6SQpn0ALgb4s0RWRX",
+       "title": "Pixel 10a may see a price increase, but the Pixel 9a for $299 is a steal right now",
+       "url": "https://www.tomsguide.com/phones/google-pixel-phones/pixel-10a-may-see-a-price-increase-but-the-pixel-9a-for-usd299-is-a-steal-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search25",
+       "snippet": "Google Store. ... \"Google Pixel 8a arrives - price, specs and AI features\".",
+       "title": "Pixel 8a",
+       "url": "https://en.wikipedia.org/wiki/Pixel_8a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news26",
+       "snippet": "Google Pixel 9a drops to its lowest price ever amidst Pixel 10a leaks — now $349 at Amazon ... The older Pixel 9a has a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/9oR6VNN2fr895m007QtHvaXveC66vJQdikfRoBZB7_Br83GUc_KEXXPW0n5QyJqv6BDTGjz2x7CLKnPFF9jg0iR1wF9HJ8AX5Dkz95H9OoB443sqY20edirDCtQKsdef",
+       "title": "Google Pixel 9a drops to its lowest price ever amidst Pixel 10a leaks - now $349 at Amazon",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-9a-drops-to-lowest-price-ever-amidst-pixel-10a-leaks-now-usd349-at-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit27",
+       "snippet": "Does anyone know where I can find a Moto G7 or Google Pixel 3A? ... There's a store in Kfarhabeb (in Ghazir) that I believe",
+       "title": "Smartphone stores",
+       "url": "https://www.reddit.com/r/lebanon/comments/d2plxt"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search28",
+       "snippet": "The Pixel 9a is an Android-based smartphone designed, developed, and marketed by Google as part of its Google Pixel product line. ... * \"Explore Pixel",
+       "title": "Pixel 9a",
+       "url": "https://en.wikipedia.org/wiki/Pixel_9a"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Pixel 8a\" \"Lebanon\" \"$\" new phone store ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Pixel 8a\" \"Lebanon\" \"$\" new phone store",
+       "\"Pixel 9a\" \"Lebanon\" \"USD\" \"new\" phone",
+       "\"Pixel 8a\" Lebanon \"in stock\" phone"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search0",
+       "snippet": "# Lebanon in Tripoli ... * Image: pixel 9a 128gb like new waterproof USD 400",
+       "title": "Lebanon - Google Mobile Phones for sale in Tripoli | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/tripoli/q-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebanon.desertcart.com",
+       "ref_id": "turn6search1",
+       "snippet": "Image: Pixel 8a – The only phone engineered by Google with industry-leading AI, that makes it a smarter and more helpful phone, at a great",
+       "url": "https://lebanon.desertcart.com/products/736752476-pixel-8a-the-only-phone-engineered-by-google-with-industry"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn6search2",
+       "snippet": "Availability : In stock ... Shop Google Pixel 8a 5G Google Tensor G3 8+128GB With Advanced Pixel Camera Original online at a best price in",
+       "title": "Google Pixel 8a 5G Google Tensor G3 8+128GB With Lebanon | Ubuy",
+       "url": "https://www.ubuy.com.lb/en/product/JG89T62M6-google-pixel-8a-unlocked-android-phone-with-google-ai-advanced-pixel-camera-and-24-hour-battery-aloe-128-gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "krahaso.net",
+       "ref_id": "turn6search3",
+       "snippet": "# Google Pixel 8a ... Price · only 1 shop in stock",
+       "title": "Google Pixel 8a — Price 31 900 L | Krahaso.net",
+       "url": "https://krahaso.net/en/compare/google-pixel-8a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search4",
+       "snippet": "* Image: pixel 9a 128gb like new waterproof USD 400",
+       "title": "A - Mobile Phones for sale in Tripoli | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/tripoli/q-a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search5",
+       "snippet": "# Google Mobile in Lebanon ... USD 975 ... * Image: pixel 9a 128gb like new waterproof",
+       "title": "Google Mobile - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-google-mobile/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search6",
+       "snippet": "# Phone In in Tripoli ... Lebanon ... * Image: pixel 9a small scratches in screen (barely visible) USD 320 ... * Image: apple watch",
+       "title": "Phone In - Mobile Phones & Accessories for sale in Tripoli | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/tripoli/q-phone-in/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search7",
+       "snippet": "# Waterproof in Lebanon ... USD 500 ... * Image: pixel 9a 128gb like new waterproof ... * Image: Mobile Phone Holder Waterproof",
+       "title": "Waterproof - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-waterproof/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn6search8",
+       "snippet": "### Google Pixel 9a 8GB/128GB ... Fitbit and Pixel Watch Google wearables, including the new Fitbit Air.Shop wearables Used Pixel Selected used Google Pixel phones",
+       "title": "Google Price in Lebanon from $125 | Pixel Phones & Watch – OutGeeked",
+       "url": "https://outgeeked.net/collections/google"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search9",
+       "snippet": "# Used Mobile Phones in Lebanon ... Nexus 5X Nexus 6P Other Model Pixel Pixel 2 Pixel 2 XL Pixel 3 Pixel 3a Pixel 3a",
+       "title": "Used Mobile Phones - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-used-mobile-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search10",
+       "snippet": "# Pixel Google in Lebanon ... * Image: pixel 9a 128gb like new waterproof USD 400",
+       "title": "Pixel Google in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-pixel-google/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search11",
+       "snippet": "# Accessories Phone in Lebanon ... USD 390 ... * Image: pixel 9a 128gb like new waterproof",
+       "title": "Accessories Phone in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-accessories-phone/?page=48"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon new Samsung Galaxy A56 price Lebanon USD 2026 store ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon new Samsung Galaxy A56 price Lebanon USD 2026 store",
+       "Lebanon new phone under $500 camera phone price Pixel alternative Lebanon",
+       "site:outgeeked.net/products Samsung Galaxy A56 Lebanon price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn7news12",
+       "snippet": "The phone to beat under $500 ... That's when we'll find out key details about the phone's battery life, how performance compares to Pixel 9a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YBUJFPhgUYWkyz4Z6sxndtF03wKDnkT9-QNwy9qZpcXPIp2i3lfY347IbJig8fbxQ_dtE50HGzTT_CoxdqPEnmjLNwujxGHAnKmoG-YXD32fX390SLAGaBVEeqo4PGPr",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news13",
+       "snippet": "The Google Pixel 10a continues the solid work of its predecessors by delivering class-leading phone photography for a very attractive price. ... Our favorite budget",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JCdSfKkjqVSHXHHSPTF9Yrf1tkqW9NO_w-eox0-TOXlYbptd2UHDyPLfhd_fHPOIuN8Gw3uVTngsazrDuy-CXRvhcQzCcaeutxZvd0pFjn9E4TLmVWDerKwlIt4toz1g",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn7news14",
+       "snippet": "Google Pixel 11 (256GB): was $899 now $399 If you can't stretch to the price of the big-screen top-tier XL Pro edition of this year's",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3yFGvEWuce_zpBVAzQIvY47uF6v97FailGLFUzqj1xmzXvhP0YWQGALsKIlq8ZyO3mMQW8WDISertNTRsNc4pcADmHrSTTj1Xs7yb8datilKUIqp3el2SXJV3u3vwzl3",
+       "title": "We found the 70+ biggest Cyber Monday 2026 deals for Android users - cheap phones, discounted accessories, Chromebooks, and more to buy before the sales end today",
+       "url": "https://www.androidcentral.com/phones/black-friday-2026-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news15",
+       "snippet": "With its impressive camera quality, beautiful display, and funky design, the Google Pixel 10a is without question one of the best cheap phones on the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/92Lw9RzIojGDvpD5N8B-jWZMncmAit3jXJKn4-6O9cyG13IJTQkEAwDkP5-PnU38XOmoO5kKFX2zuyjrEhQzMGM3HnnNuqUfLHw-3LpTtj0eTFNGrz6Jl5nj99PBm8R6",
+       "title": "Cyber Monday phone deals: 40 top offers on iPhones, Pixels, Galaxy phones, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-phone-deals-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn7news16",
+       "snippet": "Comparable mid-range phones released in 2026, like the Google Pixel 11 and Samsung Galaxy A57 5G, start at £779 (256GB) and £519 (128GB), respectively. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zH4iVBk8IddH1Fw9t8Fojngg0XuSB88D0GkD2QT0SLKACVSDpgoztM6Ua3peE3qZRcN7FOQ_Kd0lQlY75eEK-0WC2vLA6OzalQ2P_lNJnDZTrh2gbunn75NA3PSHgNEF",
+       "title": "Motorola Edge 70 Pro review: 4x 50MP cameras, a huge battery and barely 7mm thick",
+       "url": "https://www.digitalcameraworld.com/tech/android-phones/motorola-edge-70-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news17",
+       "snippet": "We included this in our best cheap phones list for its huge 7,000mAh battery, decent camera array and the inclusion of a Snapdragon 7s Gen",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Z_kxoOdJXlnFJwYGfnqZ0EllkLics6FRd__tNds3lsH3dHSJnIFNljnRDhNYblwQ9Q4zUw18MBKuMVXLO0I0-0xMDu7lHilNGSZWQ1seOusUleuwHuNMDkclzakgB1Js",
+       "title": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia - save up to AU$1,100 iPhone, Samsung and Pixel",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-phone-deals-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search0",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 12GB/256GB costs from $455 at Beytech to $494 across 4 shops in Lebanon. ... USED |Samsung",
+       "title": "Samsung Galaxy A56 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search1",
+       "snippet": "## Samsung Galaxy A56 at 6 stores ... 400 USD Lowest here Updated yesterday View at store↗",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506740"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search2",
+       "snippet": "The Samsung Galaxy A56 5G is a mid-range smartphone released in March 2025, known for its premium metal and Gorilla Glass Victus+ build, a vibrant",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506738"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search3",
+       "snippet": "Shop the Samsung Galaxy A56 in Lebanon at OutGeeked. ... Price at the store | 475 USD ... Price last read | 02 Dec 2026,",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051700"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn7search4",
+       "snippet": "26 Samsung Galaxy A56 5G 128GB 128GB · 8GB RAM Sold by 2 stores · cheapest at Gadget LB from$365 ... Samsung Galaxy A series",
+       "title": "Samsung Galaxy A series Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-a-series-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn7search5",
+       "snippet": "Phone | Lowest price | Store | Stores ... We list new phones priced from $200 up to $500 that at least two Lebanese stores",
+       "title": "Best Phones Under $500 in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/best-phones-under-500"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7search6",
+       "snippet": "### Samsung Galaxy A56 ... You can order any Samsung product online at OutGeeked and pay cash on delivery anywhere in Lebanon.",
+       "title": "Samsung Price in Lebanon | Galaxy Phones, Tablets & Watches – OutGeeked",
+       "url": "https://outgeeked.net/collections/samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search7",
+       "snippet": "Samsung Galaxy A56 Specifications Body Dimensions 162.2 x 77.5 x 7.4 mm (6.39 x 3.05 x 0.29 in) Weight 198 g (6.98 oz) Build Glass",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/69760ad5-77c5-4b4a-aeae-9608c000969e"
+      },
+      {
+       "type": "text_result",
+       "domain": "celiemobilestore.com",
+       "ref_id": "turn7search8",
+       "snippet": "### Samsung A56 5G 256GB ... ### OPPO A6x 4G",
+       "title": "SmartPhones in Lebanon – Celie Mobile Store",
+       "url": "https://celiemobilestore.com/collections/smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn7search9",
+       "snippet": "The Samsung Galaxy A56 5G brings genuine AI intelligence and flagship-caliber features into an elegant, durable design. Its 6.7-inch Super AMOLED display with a 120Hz",
+       "title": "Samsung Galaxy A56 5G SM-A566B | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/collections/smartphones/products/sm-a566b"
+      },
+      {
+       "type": "text_result",
+       "domain": "whoismobiles.com",
+       "ref_id": "turn7search10",
+       "snippet": "Samsung Galaxy A56 6GB RAM | 128GB ... ## Samsung price list in Lebanon (December 2026)",
+       "title": "Samsung Mobile Prices in Lebanon (LBP) – December 2026",
+       "url": "https://whoismobiles.com/lb/brand/samsung/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn7search11",
+       "snippet": "Samsung Samsung Galaxy Tab A11+ 6RAM / 128GB 5G ... Samsung A56 12/256 ... Ships across Lebanon·Need help?",
+       "title": "All Samsung — Official Authorized Dealer | MT Store Lebanon | MT Store Lebanon",
+       "url": "https://mtstorelb.com/products?brand_slug=samsung&category=33&in_stock=1&page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit18",
+       "snippet": "One thing first: with a $450–500 budget, you'll usually get a better camera from a 2–3-year-old flagship than from a brand-new midrange phone. ... the",
+       "title": "Buying a new phone with nice camera",
+       "url": "https://www.reddit.com/r/lebanon/comments/1v5a33l/buying_a_new_phone_with_nice_camera/"
+      },
+      {
+       "type": "text_result",
+       "domain": "downloads.ctfassets.net",
+       "ref_id": "turn7search19",
+       "snippet": "- Camera: 50 Mega Pixel ... - Battery: 5000mAh ... - Offer price: **599** ... ## Other Mobile Phone Offers",
+       "title": "# Electronics | إلكترونيات",
+       "url": "https://downloads.ctfassets.net/l7jj78cw6vpe/4dYNU3gP3qiMFAiVbKCUJk/9ebd1065e5bfbccc8667c49f5b846cab/001-Cover.pdf#page=79"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tiendacel.com",
+       "ref_id": "turn7search20",
+       "snippet": "28/01/2026 ... <tr><td>SAMSUNG GALAXY A56 5G DUAL SIM 256GB 12GB NEGRO 6.7</td><td>SAMSUNG</td><td>499</td></tr>",
+       "title": "TIENDACEL.COM",
+       "url": "https://www.tiendacel.com/common/domain/tiendacel/pdfcatalog/tiendacel.com_catalogo_3.pdf#page=1378"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn7search21",
+       "snippet": "If the device with the card was proven to be untitled for the offer (not an original Samsung product or not from Samsung authorized distributors",
+       "title": "2. This Promotion is provided by Samsung and designed for its customers (“Customer(s)”) purchasing the Device from the Lebanese market.",
+       "url": "https://images.samsung.com/is/content/samsung/assets/lb/offer/samsung-care-adh/terms-and-conditions/deals/ADH_TC_LB_202507.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn7search22",
+       "snippet": "# Smartphone Price List — Page 5 / 9 ... | Google Pixel 9a, Unlocked | Pink phone, front and back views | 128GB 8GB",
+       "title": "# Smartphone Price List — Page 5 / 9",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1756135175154#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn7search23",
+       "snippet": "| SM-A566UZKAXAA | Samsung | Galaxy A56 5G 128GB (Unlocked) Awesome Graphite | New | $499.99 | 365 | 0.67 | 198957211850 | ... |",
+       "title": "SAMSUNG\n\n# SAMSUNG HHP MSRP Price List - EFFECTIVE",
+       "url": "https://manuals.plus/m/1539b25ee0f99002eea2c117eb3deeb5b677d896689c2552d48565b1b0f5baea.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn7search24",
+       "snippet": "# Mobile Phone Price List — Page 4 / 9 ... Google Pixel 9: pink phone with horizontal rear camera bar and pink-themed front display.",
+       "title": "# Mobile Phone Price List — Page 4 / 9",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1759057043813#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit25",
+       "snippet": "The A5 series at the other hand, with their newest A57 is a pretty decent phone from camera to hardware to everything. ... A1s would",
+       "title": "[Removed]",
+       "url": "https://www.reddit.com/r/lebanon/comments/1w73ihm/removed/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit26",
+       "snippet": "carried an s8 until 2022, had to get a new one, so got the cheapest phone on the market, a SAMSUNG M13, maybe the worst",
+       "title": "Asked this three months ago yet I'm bored now, so here I go again: what phone do you fellow Lebs use, and how's the experience?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1464ge1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit27",
+       "snippet": "I am tired of this bullshit and no im not talking about new flagships bas laysh an old midrange phone costs as much as when",
+       "title": "WHY ARE PHONES SO OVERPRICED",
+       "url": "https://www.reddit.com/r/lebanon/comments/1wmf67t/why_are_phones_so_overpriced/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit28",
+       "snippet": "Best advice is to get it new out of the box, so go with the S21 FE, good performance, battery life good but it depends",
+       "title": "Wanna buy a new phone",
+       "url": "https://www.reddit.com/r/lebanon/comments/v3wjp8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit29",
+       "snippet": "To be honest, Xiaomi has been the better choice (and sort of an underdog) up until now, as Samsung has caught up in almost all",
+       "title": "What's a good phone with a 330$ max budget?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1blq4fc"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "Got it: new only, under $500. I’ll recheck new Pixel options in Lebanon and exclude used listings."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:08:04.498Z",
+     "received": "2026-12-05T02:08:59.612Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "No Xiaomi, Redmi or Poco please. Of the rest, which has the better camera, the first or the second? I can stretch to $550 if the camera is clearly better.",
+   "reply": "If by “first” you mean the **Pixel 9a** and “second” the **Galaxy A56**, the **Pixel takes better photos overall**. A direct camera comparison found it ahead in both still photos and video, though another reviewer found the two close—so I’d call it a noticeable edge, not a night-and-day difference. [PhoneArena comparison](https://www.phonearena.com/reviews/samsung-galaxy-a56-5g-vs-google-pixel-9a_id7072) · [Amateur Photographer comparison](https://amateurphotographer.com/buying-advice/samsung-galaxy-a56-vs-google-pixel-9a/)\n\nThe snag is availability: the new Pixel 9a is listed at **$549 but sold out** at the local shop I checked. The Galaxy A56 is available locally; one listing is $385 before 11% VAT, or about **$427 with VAT**. [Pixel listing and stock](https://outgeeked.net/collections/google-pixel) · [A56 price](https://compu-techno.com/p/samsung-galaxy-a56-5g-8-256gb)\n\n**My take:** if you find a new, sealed Pixel 9a for $550 or less with a clear warranty, pick it for the camera. If you need to buy now, the A56 is the available option, but its camera is a step down.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:08:59.714Z",
+   "replied_at": "2026-12-05T02:09:56.919Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Pixel 9a vs Samsung Galaxy A56 camera comparison review photos ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Pixel 9a vs Samsung Galaxy A56 camera comparison review photos",
+       "Lebanon new Pixel 9a $549 stock Lebanon Pixel 10a 575",
+       "Samsung Galaxy A56 Lebanon new price VAT camera"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news12",
+       "snippet": "[Image 119: Google Pixel 10a Review] ... While harder to assess in a shot-by-shot photos comparison, we also test out video capabilities, looking for ease",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dFw6phh1kVIQmR2Gbp4qs9rE1s2GEWed-WX1xIZvbh2JE8GCmrH-PxPeoLIxc-plFPGSNXOxoi-IKifLldB-jyJFiBh5wZ3i-NK1SdH0EBqwD5mRtEu6pGglXK0FBcLy",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news13",
+       "snippet": "Display: 6.9-inch Dynamic AMOLED (3120x1440; 1-120Hz) | SoC: Snapdragon 8 Elite Gen 5 for Galaxy | RAM: 12GB / 16GB | Storage / Expandable: 256GB,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pgsuMXm8U1FT4k_FmX4K93xssksQ-V6bNuuNAlNmeKDBwpY2QbuHQ57reQadd6OlI9nqkvQ8u4KpjQwvtsIx9vNmRfYWAyRuoUAEskTcgWf3TKhhX8HsuByHFWpbVuiA",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news14",
+       "snippet": "In Samsung's defence, that array still boasts a class-leading 200MP wide camera, a 50MP ultrawide camera, a 50MP periscope telephoto lens and a 10MP telephoto",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RYrBcZNPFEkvpPb8Tz62XGKGmX8qeXQMbAi1yWMCEruTzp2EzxU2qeSHoUDOF-vxUbjVqmmznKiRhL4qNVPhyVjs7esyDxt6uAKW41MH5KOI8EDYg1Jo7pCk8EiRKWck",
+       "title": "The best camera phone in Australia for 2026: top handsets for photos and videos, tested by experts",
+       "url": "https://www.techradar.com/best/the-best-camera-phone-in-australia-year-top-snap-happy-handsets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news15",
+       "snippet": "[Image 2: Samsung Galaxy S26 Ultra REVIEW] ... Weight: 214g | Dimensions: 163.6 x 78.1 x 7.9 mm | OS: Android 16 | Screen size:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iOKQPaCvAxQS361lK4D9xWVk8gUH0p40vrRcMCv_obwrsScQTTUH1XPsJQpDInOp9tzv0BNoiI8A83fKx0XizZG3VyWlnaoqqq0VsOwmUNS0-JvVj_snbBu28TfOTXSR",
+       "title": "The best phones in Australia in 2026: the top iPhones and Android handsets tested and recommended by experts",
+       "url": "https://www.techradar.com/news/best-phones-in-australia"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news16",
+       "snippet": "Galaxy S26 FE (256GB): was $1299 now $897 This discount on Samsung's mid-range Galaxy S26 FE places it closer in price to the budget Galaxy",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/N5HU1DSO-p5yb5z4fz3bPanNqi8pAexgC0VtO9KVdpiTj53L9aWSlMw7V22WkDIuA36sVcfQpRHgOy2WC0gue2afuAtehYkep2sLS75HSw41NdYXaOHVdbkjqiSfFTjn",
+       "title": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia - save up to AU$1,100 iPhone, Samsung and Pixel",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-phone-deals-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.phonearena.com",
+       "ref_id": "turn8search0",
+       "snippet": "Image: (Image by PhoneArena) - Galaxy A56 5G vs Pixel 9a: Google’s budget powerhouse crushes Samsung’s mid-ranger Image: (Image by PhoneArena) - Galaxy A56 5G",
+       "title": "Galaxy A56 5G vs Pixel 9a: Google’s budget powerhouse crushes Samsung’s mid-ranger - PhoneArena",
+       "url": "https://www.phonearena.com/reviews/samsung-galaxy-a56-5g-vs-google-pixel-9a_id7072"
+      },
+      {
+       "type": "text_result",
+       "domain": "amateurphotographer.com",
+       "ref_id": "turn8search1",
+       "snippet": "# Samsung Galaxy A56 vs Google Pixel 9a: I took hundreds of photos and the results are so close ... Image: The camera units of",
+       "title": "Samsung Galaxy A56 vs Google Pixel 9a: I took hundreds of photos and the results are so close | Amateur Photographer",
+       "url": "https://amateurphotographer.com/buying-advice/samsung-galaxy-a56-vs-google-pixel-9a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn8search2",
+       "snippet": "From $575.00 USD ... ### Google Pixel 9a 8GB/128GB From $549.00 USD ... Looking for a Google Pixel in Lebanon? This collection covers the Pixel",
+       "title": "Google Pixel Lebanon | Pixel 11 & 10a from $680 – OutGeeked",
+       "url": "https://outgeeked.net/collections/google-pixel"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search3",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 12GB/256GB costs from $455 at Beytech to $494 across 4 shops in Lebanon. +11% VAT at",
+       "title": "Samsung Galaxy A56 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn8search4",
+       "snippet": "Home Shop Phones Samsung Galaxy A56 5G 8/256GB ... $385+ 11% VAT In stock Delivery all over Lebanon in 1 to 3 working days.",
+       "title": "Samsung Galaxy A56 5G 8/256GB | Compu Techno",
+       "url": "https://compu-techno.com/p/samsung-galaxy-a56-5g-8-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search5",
+       "snippet": "The Samsung Galaxy A56 5G is built for those who want high-end features without the high-end price tag. ... - 50MP Wide Angle Main Camera",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051698"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techadvisor.com",
+       "ref_id": "turn8search6",
+       "snippet": "Image: Google Pixel 9a vs Samsung Galaxy A56 ... Samsung’s Galaxy A56 has a 50Mp main camera, 12Mp ultrawide, and 5Mp macro lens.",
+       "title": "Google Pixel 9a vs Samsung Galaxy A56 Review: Which Phone Is Better? – Tech Advisor",
+       "url": "https://www.techadvisor.com/article/2639838/should-you-buy-the-google-pixel-9a-or-samsung-galaxy-a56.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "nanoreview.net",
+       "ref_id": "turn8search7",
+       "snippet": "### Main camera ... Samples | Photo samples of Samsung Galaxy A56 5G from DxOMark | Photo samples of Google Pixel 9a from DxOMark",
+       "title": "Compare Samsung Galaxy A56 5G vs Google Pixel 9a: which is better? | NR",
+       "url": "https://nanoreview.net/en/phone-compare/samsung-galaxy-a56-5g-vs-google-pixel-9a"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn8search8",
+       "snippet": "26 Samsung Galaxy A56 5G 128GB 128GB · 8GB RAM Sold by 2 stores · cheapest at Gadget LB from$365 ... We list every new",
+       "title": "Samsung Galaxy A series Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-a-series-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search9",
+       "snippet": "جديد in Lebanon ... Nexus 5X Nexus 6P Other Model Pixel Pixel 2 Pixel 2 XL Pixel 3 Pixel 3a Pixel 3a XL Pixel 3",
+       "title": ".جديد - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-.%D8%AC%D8%AF%D9%8A%D8%AF/"
+      },
+      {
+       "type": "text_result",
+       "domain": "whoismobiles.com",
+       "ref_id": "turn8search10",
+       "snippet": "Samsung Galaxy A56 6GB RAM | 128GB ... ## Samsung price list in Lebanon (December 2026)",
+       "title": "Samsung Mobile Prices in Lebanon (LBP) – December 2026",
+       "url": "https://whoismobiles.com/lb/brand/samsung/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn8search11",
+       "snippet": "# Samsung Galaxy A56 5G (SM-A566B) ... The 50MP main camera with OIS, AI scene recognition, 4K video, and 240fps slow-motion is joined by a",
+       "title": "Samsung Galaxy A56 5G SM-A566B | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/collections/smartphones/products/sm-a566b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn8youtube17",
+       "snippet": "In this detailed head-to-head comparison, we test the cameras of the Google Pixel 9a and the Samsung Galaxy A56 5G to find out. ... 00:00",
+       "title": "Google Pixel 9a vs Samsung Galaxy A56 5G | Camera BATTLE! (Don't Trust the Megapixels) - YouTube",
+       "url": "https://www.youtube.com/watch?v=XMoTOPJGVoM"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn8youtube18",
+       "snippet": "This is Google Pixel 9a vs Samsung Galaxy A56 camera comparison! ... Tags: Pixel 9a vs Galaxy A56 camera, Samsung Galaxy A56 vs Pixel 9a",
+       "title": "This Is Epic!!! Pixel 9a vs Galaxy A56 Camera Showdown! - YouTube",
+       "url": "https://www.youtube.com/watch?v=Pur-oQXX9xY"
+      },
+      {
+       "type": "text_result",
+       "domain": "rakuen2.com",
+       "ref_id": "turn8search19",
+       "snippet": "You want the absolute best cameras: Despite the Pixel 9 Pro's outstanding photographic prowess, nothing beats the Galaxy S24 Ultra for camera capabilities and quality.",
+       "title": "Range of mobile phones",
+       "url": "https://rakuen2.com/js/ckfinder/userfiles/files/fd182872-73be-47f7-b8f7-3fa8f7b2a3de.pdf#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit20",
+       "snippet": "My Samsung A56 did not overheat (the Pixel overheats more) and was generally a decent phone. ... See https://www.reddit.com/r/GalaxyA56/comments/1m909dh/what\\_is\\_wrong\\_with\\_the\\_a56\\_video\\_camera/",
+       "title": "thinking of purchasing a56",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1mepmeu"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search21",
+       "snippet": "<tr><td>SM-A066MLGGLTL</td><td>Galaxy-A06 5G 128GB LIGHT GREEN</td><td>129.990</td><td>28%</td><td>56</td></tr> ... <tr><td>SM-A366EZABLTL</td><td>Galaxy-A36 5G 128GB GRAY</td><td>299.990</td><td>25%<",
+       "title": "SAMSUNG\n\n<table id=\"e1\">\n<tr><td>RT53DG6220S9ZS</t",
+       "url": "https://images.samsung.com/is/content/samsung/assets/cl/footer/Stock-disponible-Cyber-Week-Samsung-W23-2025-2.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn8search22",
+       "snippet": "50MP triple rear camera and 12MP front camera ... SAMSUNG GALAXY A56 5G",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP20JUNE2025.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit23",
+       "snippet": "Guys I am due for mobile contract renewal and been torn between Pixel 9a and Samsung A56. ... The magic eraser seems to be not",
+       "title": "Deciding between 9A and Samsung A56",
+       "url": "https://www.reddit.com/r/pixel9a/comments/1rayb1k/deciding_between_9a_and_samsung_a56/"
+      },
+      {
+       "type": "text_result",
+       "domain": "boulanger.scene7.com",
+       "ref_id": "turn8search24",
+       "snippet": "Galaxy A56 5G ... Boîte “Détails” avec liste du contenu du coffret : Galaxy A56 5G, Câble USB-C vers USB-C, Outil d’éjection de la carte",
+       "title": "Présentation PowerPoint",
+       "url": "https://boulanger.scene7.com/is/content/Boulanger/8806095983028_f_0#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn8search25",
+       "snippet": "The camera preview shows three women smiling and laughing together in a close-up selfie-style photograph. ... | Left, middle control row | Gallery | Circular",
+       "title": "Samsung Galaxy A56 A566 User Guide",
+       "url": "https://cdn.cs.1worldsync.com/e0/1b/e01bfe4e-542e-4148-8b29-097b8ede6b7e.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "5e84395c-a959-4386-bc96-f2736dc826b8.filesusr.com",
+       "ref_id": "turn8search26",
+       "snippet": "<tr><td>1000053472</td><td>Google Pixel 9a 128GB</td><td>Nano</td><td>schwarz</td><td>309,-</td><td>257,50</td><td>349,-</td><td>289,-</td><td>240,83</td><td>269,-</td><td>224,17</td><td>209,-</td><td",
+       "title": "A1 Gerätebestellung / BUSINESS REPLACEMENT MOBIL PREISLISTE",
+       "url": "https://5e84395c-a959-4386-bc96-f2736dc826b8.filesusr.com/ugd/ffa33d_43c67aad857e433aadce5ca6d89ad774.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit27",
+       "snippet": "I think it is better I buy pixel 9a, I saw a camera comparison and pixel 9a takes the lead in everything remotely lower light",
+       "title": "Hi guys is this phone worth it",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1sgtp15/hi_guys_is_this_phone_worth_it/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit28",
+       "snippet": "For those who own or have used the Samsung Galaxy A56, how is its camera quality compared to the iPhone 15 Plus? ... Camera pictures",
+       "title": "Samsung A56 camera quality?",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1x7bixz/samsung_a56_camera_quality/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit29",
+       "snippet": "I'm looking for a new phone and have narrowed it down to the \\*\\*Samsung Galaxy A56\\*\\* or the \\*\\*Google Pixel 9a\\*\\*, both with 256 GB",
+       "title": "Galaxy A56 vs Pixel 9a — am I correct in my decision?",
+       "url": "https://www.reddit.com/r/PickAnAndroidForMe/comments/1sf90wu/galaxy_a56_vs_pixel_9a_am_i_correct_in_my_decision/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit30",
+       "snippet": "Compared to similarly priced devices like the Nothing Phone 3a Pro, Samsung Galaxy A56, or Redmi Note 13 Pro Plus, the Pixel 9a actually comes",
+       "title": "Google Pixel 9a - a very detailed report",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1jz8fxn"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit31",
+       "snippet": "Compared to similarly priced devices like the Nothing Phone 3a Pro, Samsung Galaxy A56, or Redmi Note 13 Pro Plus, the Pixel 9a actually comes",
+       "title": "My very detailed report on the Google Pixel 9a",
+       "url": "https://www.reddit.com/r/pixel_phones/comments/1jz8ia4/my_very_detailed_report_on_the_google_pixel_9a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit32",
+       "snippet": "My two choices are between the Galaxy A56 or the Google Pixel 9a (I initially also considered the Motorola Edge 50 Pro but was talked",
+       "title": "Pixel 9a or Galaxy A56?",
+       "url": "https://www.reddit.com/r/PickAnAndroidForMe/comments/1o4z7om"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit33",
+       "snippet": "9a for the camera, A56 for the screen. ... I have a Galaxy A56, you can ask whatever you want. ... The A56 was almost",
+       "title": "A56 or Pixel 9a",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1n3k4b3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit34",
+       "snippet": "In my opinion, the 3 are on the same level, they only make different choices, pixel 9a at the top, with a good processor, good",
+       "title": "Google Pixel 9a or Nothing Phone 3a Pro or Samsung A56",
+       "url": "https://www.reddit.com/r/PickAnAndroidForMe/comments/1k15x2x"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit35",
+       "snippet": "Mi presupuesto es de unos **350 €** y, suponiendo que pudiera conseguirlos al mismo precio, estoy entre el **Google Pixel 9a** y el **Samsung Galaxy",
+       "title": "Pixel 9a o Samsung Galaxy A56 al mismo precio. ¿Cuál elegiríais para que dure muchos años?",
+       "url": "https://www.reddit.com/r/PickAnAndroidForMe/comments/1uz116g/pixel_9a_o_samsung_galaxy_a56_al_mismo_precio/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit36",
+       "snippet": "**Pixel 9a vs Galaxy A56** — which one's *actually* the better buy right now? ... I've been really surprised and impressed by the camera set",
+       "title": "Galaxy A56 vs Pixel 9a: Which one wins your vote?",
+       "url": "https://www.reddit.com/r/AndroidQuestions/comments/1jnz89b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news37",
+       "snippet": "Samsung Galaxy A56 review: Great value but low-powered ... The Galaxy A56 shows off the heads themselves in a brighter color than the Pixel 8a,",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/qk5cMSHz3YibbB863t5Vj8-200-80.jpg",
+       "title": "Samsung Galaxy A56 review: Great value but low-powered",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-a56-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn8news38",
+       "snippet": "Google Pixel 9a launch live blog: review, camera comparisons, deals, and more ... Otherwise, most of the other phones in this price range like the",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/tA2kLf4Wau5Adjxbe5fkTi-845-80.jpg",
+       "title": "Google Pixel 9a launch live blog: review, camera comparisons, deals, and more",
+       "url": "https://www.androidcentral.com/live/news/google-pixel-9a-launch-live-blog"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn8news39",
+       "snippet": "Google's flagship phone, the Pixel 10a, sticks with the same 48MP main camera and 13MP ultrawide combo found on last year's Pixel 9a. ... Read",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pac4vox95wFiekufQRoRlrOwKIIHcE2Ep8X_vF4pAcWjTYnHzlszIS1HyFrsZRmnt8hG467rBYOlMnGChc_G-AlKhvqygzcre61Ypm2qIxUp7Qrvpi1LgmPHfToXc3VV",
+       "title": "Best budget camera phone in 2026: take great pictures without spending a fortune",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-budget-camera-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news40",
+       "snippet": "[Image 3: A close-up on the Pixel 9a focusing on the camera] ... Pixel 7a comparison. ... [Image 25: android 16 logo on a samsung",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/N32yUKLnVQ5hpy3HYNtXki-200-80.jpg",
+       "title": "Google Pixel 9a launch LIVE: Everything you need to know",
+       "url": "https://www.tomsguide.com/news/live/google-pixel-9a-launch"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn8search42",
+       "snippet": "* GSMArena - Samsung Galaxy A36 and A56 hands-on review ... The camera system on the Samsung Galaxy A56 has AI capabilities including enhanced subject",
+       "title": "Samsung Galaxy A56 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A56_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn8search43",
+       "snippet": "Weight | 6.56 oz (185.9 g) ... The design of the Pixel 9a shares similarities with the rest of the Pixel 9 family, the notable",
+       "title": "Pixel 9a",
+       "url": "https://en.wikipedia.org/wiki/Pixel_9a"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’m reading “first” as the Pixel 9a and “second” as the Samsung Galaxy A56. I’ll compare their camera results and check whether the Pixel is actually available new within your $550 ceiling."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:08:59.714Z",
+     "received": "2026-12-05T02:09:56.919Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Alright, decision time. Which one phone should I buy? Tell me the shop and the price.",
+   "reply": "**Buy the Samsung Galaxy A56 5G (8GB/256GB) from Compu Techno.** It’s listed in stock at **$443 + 11% VAT = about $492**, with an official warranty and delivery across Lebanon. [Shop listing](https://compu-techno.com/p/samsung-galaxy-a56-5g-8-256gb)\n\nThe Pixel 9a would take better photos, but the new one I found is sold out. The A56 is the buy-now option that fits your $550 limit; it has a 50MP main camera with optical image stabilization. [Pixel stock](https://outgeeked.net/collections/google-pixel) · [A56 camera specs](https://lb.bmsmena.com/collections/smartphones/products/sm-a566b)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:09:56.987Z",
+   "replied_at": "2026-12-05T02:10:53.456Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:compu-techno.com/p/ \"Samsung Galaxy A56 5G 8/256GB\" ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:compu-techno.com/p/ \"Samsung Galaxy A56 5G 8/256GB\"",
+       "new Google Pixel 9a Lebanon in stock $549 Lebanon shop",
+       "new Samsung Galaxy A56 Lebanon $385 11% VAT in stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn9search0",
+       "snippet": "Home Shop Phones Samsung Galaxy A56 5G 8/256GB",
+       "title": "Samsung Galaxy A56 5G 8/256GB | Compu Techno",
+       "url": "https://compu-techno.com/p/samsung-galaxy-a56-5g-8-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search1",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 8GB/256GB costs from $399 at Selfani to $444 at the shops in Lebanon that have it",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bdeb4f0f-0e34-43c3-9fe6-ce7f8e06f8ec"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search2",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 8GB/256GB costs from $399 at Selfani to $444 across 3 shops in Lebanon. ... * Image",
+       "title": "Samsung Galaxy A56 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/821d36c6-db9c-4f60-a77a-03a88ea92961"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn9search3",
+       "snippet": "### Google Pixel 9a 8GB/128GB From $549.00 USD ... ## What is the Google Pixel price in Lebanon?",
+       "title": "Google Pixel Lebanon | Pixel 11 & 10a from $680 – OutGeeked",
+       "url": "https://outgeeked.net/collections/google-pixel"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn9search4",
+       "snippet": "426.30 USD Out of stock Price updated yesterday ... Image: 961tech logo 961tech In stock Samsung Galaxy A56 ... Image: Rickycell logo Rickycell In stock",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p2226553"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search5",
+       "snippet": "As of 4 Nov 2026, the Samsung Galaxy A56 8GB/128GB costs from $340 at Pixels & Bytes to $365 at the shops in Lebanon that",
+       "title": "Samsung Galaxy A56 8GB/128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ed1c2cf7-284c-4b84-95c0-47ef5b75857d"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn9search6",
+       "snippet": "Image: 961tech logo 961tech In stock Samsung Galaxy A56",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a56-g13161"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn9search7",
+       "snippet": "Image: 961tech logo 961tech In stock Samsung Galaxy A56",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506740"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search8",
+       "snippet": "+11% VAT at checkout New ... Four shops have the Samsung Galaxy A56 in stock today. ... Samsung A56 8GB RAM↓ 8GB RAM | TechZone",
+       "title": "Samsung Galaxy A56 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn9search9",
+       "snippet": "410 USD In stock Price updated yesterday ... The Samsung Galaxy A56 5G is a mid-range smartphone released in March 2025, known for its premium",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506738"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn9search10",
+       "snippet": "From $549.00 USD ... Fitbit and Pixel Watch Google wearables, including the new Fitbit Air.Shop wearables Used Pixel Selected used Google Pixel phones in mint",
+       "title": "Google Price in Lebanon from $125 | Pixel Phones & Watch – OutGeeked",
+       "url": "https://outgeeked.net/collections/google"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn9search11",
+       "snippet": "475 USD In stock Price updated yesterday ... The Samsung Galaxy A56 5G is built for those who want high-end features without the high-end price",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051700"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn9search12",
+       "snippet": "| SM-A566UZKAXAA | Samsung | Galaxy A56 5G 128GB (Unlocked) Awesome Graphite | New | $499.99 | 365 | 0.67 | 198957211850 | ... |",
+       "title": "SAMSUNG\n\n# SAMSUNG HHP MSRP Price List - EFFECTIVE",
+       "url": "https://manuals.plus/m/1539b25ee0f99002eea2c117eb3deeb5b677d896689c2552d48565b1b0f5baea.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn9search13",
+       "snippet": "SAMSUNG HHP MSRP Price List - EFFECTIVE December 2025 ... <td>Galaxy A56 5G 128GB (Unlocked) Awesome Graphite</td> ... <td>Galaxy A56 5G 256GB (Unlocked) Awesome Graphite</td>",
+       "title": "SAMSUNG HHP MSRP Price List - EFFECTIVE December 2025",
+       "url": "https://device.report/m/05e7c7e8bff292edd3ff756b70ef1bca8e009de226275e182fa1d02a51e9fa36.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn9search14",
+       "snippet": "SAMSUNG GALAXY A56 5G",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP20JUNE2025.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn9search15",
+       "snippet": "SAMSUNG ... <tr><td>SM-A066MLGGLTL</td><td>Galaxy-A06 5G 128GB LIGHT GREEN</td><td>129.990</td><td>28%</td><td>56</td></tr>",
+       "title": "SAMSUNG\n\n<table id=\"e1\">\n<tr><td>RT53DG6220S9ZS</t",
+       "url": "https://images.samsung.com/is/content/samsung/assets/cl/footer/Stock-disponible-Cyber-Week-Samsung-W23-2025-2.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "boulanger.scene7.com",
+       "ref_id": "turn9search16",
+       "snippet": "Galaxy A56 5G ... - 6.7\" ; FHD+ ; 1080 x 2340 ; 385 ppi ... - WiFi 802.11 a/b/g/n/ac/ax",
+       "title": "Présentation PowerPoint",
+       "url": "https://boulanger.scene7.com/is/content/Boulanger/3662515085704_f_0#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn9search17",
+       "snippet": "| Galaxy-A56 5G_8GB_128GB | SM-A566BZGATUR | 5 | 22.499 | 21.374 | ... | Galaxy-A16_8GB_256GB | SM-A165FLGCTUR | 5 | 12.499 | 11.874 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/tr/terms-and-conditions/4302_S_wallet_Temmuz.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn9news18",
+       "snippet": "With the new model, Samsung hasn't messed about with the specs a whole lot, but there are a few key areas where it already has",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5RAqHvEXwk1QSkw0lEzqaZUN2jsZ57wUWWZe_DFxFWz7RVE6c5xYpvQaljqb6VccGJ28Zxs0MeIlP3J2wiou1zqjjZ5UKtmDUredMO46taFtAxQreDLjTqD9_A7UgIbv",
+       "title": "Samsung Galaxy A57 vs. Galaxy A56: Is it a worthy successor?",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a57-vs-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn9news19",
+       "snippet": "Samsung Galaxy A56 vs Samsung Galaxy A36: price and availability",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/b2VCTNvaRPmbSiCn3fBptL-200-80.jpg",
+       "title": "Samsung Galaxy A56 vs Samsung Galaxy A36: is there a Galaxy between them?",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a56-vs-samsung-galaxy-a36"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn9news20",
+       "snippet": "Wait no more, Samsung's Galaxy A56 5G hits retailers in nationwide US debut",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/dChAPA7iQCT9NEVUyPyy3j-1280-80.jpg",
+       "title": "Wait no more, Samsung's Galaxy A56 5G hits retailers in nationwide US debut",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a56-5g-hits-retailers-nationwide-us-debut"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn9news21",
+       "snippet": "With their Pro-rivaling software, impressive main cameras, and affordable price tags, Google's A-series Pixel phones have always offered discerning Android fans great value for money.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pJaBw77ccOuaIdJ1Y3k9b_5mMAFv67KBiOtpvZO44FYZ-YyD67Xq1y5xxprFjZIvpbUbYgIetpMx33--f12ngMl3SfNn3K_x6SJUQnzt8X0dn-_npxUuVidpDwgEao1V",
+       "title": "Google Pixel 10a vs Pixel 9a - here's why I'd choose the older model",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/ive-used-both-the-google-pixel-10a-and-pixel-9a-if-the-price-is-right-id-choose-the-older-model-this-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn9news22",
+       "snippet": "Google Pixel 9a: Price, specs, and everything you need to know ... We've spent over a month with the Google Pixel 9a, and it's a",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/asxeqoV8jCKM9gVDtwZwx5-845-80.jpg",
+       "title": "Google Pixel 9a: Price, specs, and everything you need to know",
+       "url": "https://www.androidcentral.com/phones/google-pixel-9a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn9news23",
+       "snippet": "But if you can find it in the crowd, the new top player of Samsung's budget line-up has a whole lot to offer. ... Samsung",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/qk5cMSHz3YibbB863t5Vj8-200-80.jpg",
+       "title": "Samsung Galaxy A56 review: Great value but low-powered",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-a56-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 13",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/w45YLMXH84HnVDBSc3dIjkcza7P090kd8Tpg5CF646sUwDKIUFU10M87xOEULGRz7wgai0S1LtpYJUBu9miUUAcTwWK5AKtlXZxuTma51ro",
+       "title": "Samsung Galaxy A56 5G 8/256GB — $443 price in Lebanon | Compu Techno",
+       "url": "https://compu-techno.com/p/samsung-galaxy-a56-5g-8-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 433",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RFx7TIDXKVRa-FMYwWSTnaB5S7pNVvXDMTLW8fD0s9v0O9viXJt30Vna8R-lq0ZV8bj5Kx-IkWoNuXElRtvHZ6IPkUkToxHAFCYRpDSAMC8ZNSLKy62qKtKCE6Es5Ez8OWeEte76ccNZbaNZ6HjS-Q",
+       "title": "Google Pixel Lebanon | Pixel 11 & 10a from $680 – OutGeeked",
+       "url": "https://outgeeked.net/collections/google-pixel"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll verify live stock and the checkout price, then give you one new phone and the shop to buy it from."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:09:56.987Z",
+     "received": "2026-12-05T02:10:53.456Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T02:06:36.703Z",
+ "finished": "2026-12-05T02:10:53.496Z"
+}

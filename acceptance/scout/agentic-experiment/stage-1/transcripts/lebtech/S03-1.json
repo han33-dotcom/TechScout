@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S03",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Trying to decide between the Dell G2724D and the LG 27GR75Q for gaming, buying in Lebanon. Which one is cheaper here at the moment, and is there any real difference between them? New only.",
+   "reply": "The LG 27GR75Q is in stock new at Mojitech for $350, but I couldn't find the Dell G2724D in our current listings. You can browse the full monitor page to see if it shows up elsewhere.\n[Check the monitor page]\n[Compare other gaming monitors]\nBrowse all monitors → https://lebtechlb.com/monitors\nLG 27GR75Q $350 Mojitech https://lebtechlb.com/product/258e44d5-a2aa-4976-8b2c-c62bdabf3f2a",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:09:56.254Z",
+   "replied_at": "2026-12-05T01:10:07.268Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 1,
+     "links": 1
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T01:09:56.254Z",
+     "received": "2026-12-05T01:10:07.268Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T01:09:56.211Z",
+ "finished": "2026-12-05T01:10:07.279Z"
+}

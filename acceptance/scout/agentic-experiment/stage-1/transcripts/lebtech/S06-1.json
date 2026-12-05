@@ -1,0 +1,74 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S06",
+ "run": 1,
+ "language": "ar",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "مرحبا، بدي تابلت جديد لابني بلبنان، للدروس أونلاين ويوتيوب وشوية ألعاب. ما بدي إدفع أكتر من 20 مليون ليرة. شو بتنصحني؟",
+   "reply": "أهلاً! 20 مليون ليرة تقريباً $5,260، يعني ميزانية واسعة جداً للتابلت. بس خليني أتأكد من شي واحد قبل شو بدي لك:\n\nإنتي بتفكرين بس بالتابلت، ولا ممكن كمان لابتوب خفيف يكون أحسن للدروس أونلاين؟\n[تابلت بس]\n[لابتوب خفيف]\n[الاثنين عرّفني]",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:30:55.875Z",
+   "replied_at": "2026-12-05T01:31:07.332Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T01:30:55.875Z",
+     "received": "2026-12-05T01:31:07.332Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "ما عندي تفضيل. فرجيني شو بتنصحني.",
+   "reply": "بما إن الميزانية واسعة، هون أهم شي: للدراسة والألعاب، تابلت مع قلم وكيبورد بيكون أسهل من لابتوب خفيف، وApple وSamsung بيديون أفضل تجربة. بس خليني شوفلك شو في السوق قبل ما نحسم.\n[تابلت بس]\n[لابتوب خفيف]\n[الاثنين عرّفني]",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:31:07.356Z",
+   "replied_at": "2026-12-05T01:31:11.449Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T01:31:07.356Z",
+     "received": "2026-12-05T01:31:11.449Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T01:30:55.863Z",
+ "finished": "2026-12-05T01:31:11.454Z"
+}

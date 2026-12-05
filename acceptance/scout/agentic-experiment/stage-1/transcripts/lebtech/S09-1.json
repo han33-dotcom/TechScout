@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S09",
+ "run": 1,
+ "language": "arabizi",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Shu a7san b lebnen hala2: iPhone 15 aw Samsung Galaxy S24? Ma3le iza used bas tkoun b 7ale mni7a, w ma baddi etla3 3an 550$.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T01:51:54.716Z",
+   "replied_at": "2026-12-05T01:51:54.720Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T01:51:37.420Z",
+     "received": "2026-12-05T01:51:54.701Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T01:51:54.716Z",
+     "received": "2026-12-05T01:51:54.720Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Error: It looks like you are using Playwright Sync API inside the asyncio loop.\nPlease use the Async API instead.",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T01:51:37.388Z",
+ "finished": "2026-12-05T01:51:54.726Z"
+}

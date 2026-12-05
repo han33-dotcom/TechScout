@@ -1,0 +1,1389 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "C04",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Hi, I'm in Lebanon and I've decided on the Sony WH-1000XM5 headphones. Where can I buy them and for how much?",
+   "reply": "I found the Sony **WH-1000XM5** listed by several Lebanese sellers. The lowest-priced listing I found directly on a store’s site was **$235 at Klshi Shop**, plus delivery.\n\n| Seller | Listed price | Availability and delivery |\n|---|---:|---|\n| [Klshi Shop](https://klshishop.com/en/p/sony-wh-1000xm5-headphones) | **$235** | Listed in stock in black, with silver also shown. Delivery is $4 across Lebanon, making the listed total **$239**; cash on delivery is available. |\n| [Zaytoun Solutions](https://www.zaytounsolutions.com/store/products/18ea6467-fb14-46ee-b019-21e3df04e214) | **$285.05** | Midnight blue, listed in stock. The store says it delivers throughout Lebanon; confirm the delivery charge at checkout. |\n| [Beytech](https://beytech.com.lb/product/sony-wh-1000xm5-premium-noise-canceling-headphones/) | **$329** | Listed in stock. Confirm delivery cost and color with the store. |\n\nThere may be a cheaper option: [BromLebnen lists Najemstarcall at $225](https://www.bromlebnen.com/sony/sony-wh-1000xm5-wireless-headphones-p667258), but its last recorded price check was November 20, so I’d confirm the current price and stock with the seller.\n\nPrices and stock can change. Before ordering, ask the seller whether the headphones are new and sealed, what warranty applies in Lebanon, and the final delivered price.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:35:22.326Z",
+   "replied_at": "2026-12-05T02:35:45.060Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon Sony WH-1000XM5 price buy Lebanon in stock ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon Sony WH-1000XM5 price buy Lebanon in stock",
+       "Sony WH 1000XM5 Lebanon headphones price delivery"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "WH-1000XM5 Wireless Headphones: was $398 now $169.99 These headphones may have been superseded by the excellent XM6s, but the Sony WH-1000XM5s remain a top option",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rN_sIpLI1QU6Lb_ylzDpHm25INlswSgcJCpKwq329lz4B7kmFFXZN03tHZO_-UURvlClkLwpHumqrz3Bo8Rn8cxckOWehvYCxOg3FYqUoCyZtrjKZ-maaKoSi6PDeNlK",
+       "title": "Best Buy's huge Cyber Week sale still has excellent deals - record-low prices on Samsung, Nintendo, LG, Google, and more",
+       "url": "https://www.techradar.com/seasonal-sales/best-buys-huge-cyber-week-sale-still-has-excellent-deals-record-low-prices-on-samsung-nintendo-lg-google-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "WH-1000XM5: was $198 now $169.99 Sony's previous-gen flagship headphones are down to an incredible low price, and they're all too easy to recommend. ... WH-1000XM6:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zb3AOdo3XMv2IZflbnRsRkh8HUDr8mzPbf4RIOuhG8-VVjz3G4jSRWbowojc77mMwjcaTxf54Qh_L8CKsWcCXEv-FeyGUgVXDtwzYoaIa6e5Ks1cytqTdUFctGNmxUmF",
+       "title": "The best Cyber Monday headphone deals: Sony, AirPods and more",
+       "url": "https://www.techradar.com/audio/wireless-headphones/cyber-monday-headphones-2026-nov-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn0news14",
+       "snippet": "The WF-1000XM5 also pack in some of the most extensive features available for the price. ... The dominant names in retail, such as Best Buy,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5ETOeM4NNqBscmbFgix-cSBhWXwGZpStrLMeSI4Mvpzko_jB1cbwexzHYgR5VUXT1QbhCu6LIcsHoSafkMTGtz89AdeYCPfhg7wMnF4APhJwLnklGjm51Jg8exdz84bY",
+       "title": "Ignore AI and come straight to the source - the best Cyber Monday 2026 deals on products we've tested and rated",
+       "url": "https://www.whathifi.com/news/cyber-monday-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news15",
+       "snippet": "These earbuds have made the list not only thanks to their sub-$100 price tag, but also because they pack a wide range of features that",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4o9WQ-RCvAG516v65OXwRJujqbdNTsfXsuOu3HpTh_KHhcWchxQIoS90Pn6rS_ABf6b14cInE6Gf0_QzYP8jU_FOLXwA47V22D1-CQ-9uon4x0faRtDvycM_7ftfGrRz",
+       "title": "I spent two months testing the best wireless headphones for your commute - these 3 are my final picks",
+       "url": "https://www.tomsguide.com/us/best-wireless-headphones,review-5565.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "WH-1000XM5 Wireless Headphones: was $398 now $169.99 These headphones may have been superseded by the excellent XM6s, but the Sony WH-1000XM5s remain a top option",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/oWFE0HVpHC6T307uHEd3p5F7URpTf_wHhT62eFoEeaPXMorVlhK6YNvCZouTDE2DvUuOuS-DN2ln1txqUOacJnInK7aDQfCw61_h0gZJaGWYrggRH9ae45fFZh3xBE4L",
+       "title": "21 top deals in the Best Buy Black Friday sale I'd buy before it ends tonight - Switch 2, QLED TVs, HP laptops, Bissell, MacBook Neo, and more",
+       "url": "https://www.techradar.com/seasonal-sales/best-buy-black-friday-sale-2026-nov-28"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news17",
+       "snippet": "Sony, realistically, has a highly capable pair of headphones at every price point, and the WH-CH730N are the company's standout pair in the mid-range price",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iQ-bwK8Tm7d9CZJ9FtCr0rZVBuxBJYkfvbEhb6AJRKEjzOPF9cKyC4y2OQdNdXFCAtCemn1AyuLukDeNLFL74KT5TPzR_VP1sVcKdXb5P9ekvP45HQiltP9nJ3wP7yhU",
+       "title": "The best over-ear headphones in Australia for 2026",
+       "url": "https://www.techradar.com/best/the-best-over-ear-headphones-in-australia-for-year"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news18",
+       "snippet": "I regret buying the Sony WH-1000 XM5 instead of the XM4 — especially at this sub-$200 Cyber Monday price ... Sony's XM5s, and more recently",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1kTecNtLhpWtZpdE_xQPHtG6yeNBf8n3Mk9MNVWezrZ6ZnvHarSkuWHnt03u9Ggq2sPlOKI9vMAFKP1V6829sYAMOnOahfSUEp9slqRqkxmgewHDU_lgNAh6g84bc-ME",
+       "title": "I regret buying the Sony WH-1000 XM5 instead of the XM4 - especially at this sub-$200 Cyber Monday price",
+       "url": "https://www.androidcentral.com/accessories/audio/i-regret-buying-the-sony-wh-1000-xm5-instead-of-the-xm4-especially-at-this-sub-usd200-black-friday-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn0search0",
+       "snippet": "Pay cash on delivery anywhere in Lebanon. ... You see your exact delivery price at checkout. ... The Sony WH-1000XM5 are premium wireless headphones designed",
+       "title": "Sony WH-1000XM5 Headphones Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/p/sony-wh-1000xm5-headphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn0search1",
+       "snippet": "Image: Sony Headsets & Earphones Black / Brand New / 1 Year Sony WH-1000XM5 Wireless Industry Leading Noise Canceling Headphones with Auto Noise Canceling Optimizer,",
+       "title": "Sony WH-1000XM5 Wireless Headphones Best Price In Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/sony/products/sony-wh-1000xm5-wireless-industry-leading-noise-canceling-headphones-with-auto-noise-canceling-optimizer?_fid=8d4866e39&_pos=1&_ss=c"
+      },
+      {
+       "type": "text_result",
+       "domain": "beytech.com.lb",
+       "ref_id": "turn0search2",
+       "snippet": "SKU: WH-1000XM5 Categories: Electronics, Home Audio & Video, Audio, Earphones & Headphones Tags: Headphones, Sony",
+       "title": "Sony WH-1000XM5 Premium Noise Canceling Headphones | Beytech",
+       "url": "https://beytech.com.lb/product/sony-wh-1000xm5-premium-noise-canceling-headphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtech-store.com",
+       "ref_id": "turn0search3",
+       "snippet": "Sony WH-1000XM5 Wireless Headphones ... Order from LebTech Store with fast delivery across Lebanon and a cash on delivery option available.",
+       "title": "Sony WH-1000XM5 Wireless Headphones | LebTech Store Lebanon – LebTech store",
+       "url": "https://lebtech-store.com/products/sony-wh1000xm5-headphones-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search4",
+       "snippet": "## Sony WH-1000XM5 Headphones at 1 store Image: Clemarkets logo Clemarkets In stock Sony WH-1000XM5 Headphones - Black",
+       "title": "Sony WH-1000XM5 Headphones price in Lebanon - Clemarkets",
+       "url": "https://www.bromlebnen.com/sony/sony-wh-1000xm5-headphones-p2329699"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn0search5",
+       "snippet": "Home Computers & Tech Headphones & Headsets ... ### How much does the Sony Bluetooth Noise Cancelling Headset, Midnight Blue | WH1000XM5/L cost in Lebanon?",
+       "title": "Sony Bluetooth Noise Cancelling Headset, Midnight Blue | WH1000XM5/L by Sony - On Sale | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/18ea6467-fb14-46ee-b019-21e3df04e214"
+      },
+      {
+       "type": "text_result",
+       "domain": "pixelzones.com",
+       "ref_id": "turn0search6",
+       "snippet": "# Sony WH-1000XM5 Wireless Industry Leading Noise Canceling Headphones ... * Delivery all over Lebanon",
+       "title": "Pixel Zones | Sony WH-1000XM5 Wireless Headphones | Best Price in Lebanon",
+       "url": "https://pixelzones.com/products/sony-wh-1000xm5-wireless-industry-leading-noise-canceling-headphones-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search7",
+       "snippet": "Why the Sony WH-1000XM5SA is Perfect for Lebanon ... Available now for fast delivery across Lebanon. ... Image: Phonefinity logo Phonefinity In stock Sony WH-1000XM5SA",
+       "title": "Sony WH-1000XM5SA Wireless Headphones price in Lebanon - compare 5 stores",
+       "url": "https://www.bromlebnen.com/sony/sony-wh-1000xm5sa-wireless-headphones-p668096"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn0search8",
+       "snippet": "Availability [Input] In stock only Price (USD) ... ### Sony WH-1000XM5 Headphones ... Klshi Shop delivers headphones to every town in Lebanon, with cash on",
+       "title": "Headphone – Shop online in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/c/headphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn0search9",
+       "snippet": "It is compatible with Bluetooth devices and streaming services available in Lebanon. ... Also searched as: سماعات سوني WH-1000XM5 بإلغاء الضوضاء، سماعات سوني عازلة للضوضاء،",
+       "title": "Sony WH-1000XM5 Noise Cancelling Headphones – Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/fr/p/sony-wh-1000xm5sa-noise-cancelling-headphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search10",
+       "snippet": "Sony WH-1000XM5 Wireless Headphones ... Order your Sony WH-1000XM5 today and enjoy fast delivery to Beirut, Tripoli, Sidon, Zahle, Jounieh, and all Lebanon.",
+       "title": "Sony WH-1000XM5 Wireless Headphones price in Lebanon - Najemstarcall",
+       "url": "https://www.bromlebnen.com/sony/sony-wh-1000xm5-wireless-headphones-p667258"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn0search11",
+       "snippet": "Decrease Quantity of Sony Bluetooth Noise Cancelling Headset, Midnight Blue | WH1000XM5/L [Input] Increase Quantity of Sony Bluetooth Noise Cancelling Headset, Midnight Blue | WH1000XM5/L",
+       "title": "Sony Bluetooth Noise Cancelling Headset, Midnight Blue | WH1000XM5/L | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/sony-bluetooth-noise-cancelling-headset-midnight-blue-wh1000xm5-l/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mkt-content.jarir.com",
+       "ref_id": "turn0search19",
+       "snippet": "Sony WH-1000XM5 Mark 5: black over-ear headphones with a smooth padded headband and large cushioned earcups. ... Sony WH-1000XM5 Mark 5 Over-Ear Headphones",
+       "title": "# Smartphone Accessories",
+       "url": "https://mkt-content.jarir.com/pdf/jarir-shopping-guide-june-august2025.pdf#page=119"
+      },
+      {
+       "type": "text_result",
+       "domain": "mkt-content.jarir.com",
+       "ref_id": "turn0search20",
+       "snippet": "### Product 6 – Sony WH-1000XM5 Mark 6 Over-Ear Headphones ... Product photograph: Black Sony WH-1000XM5 Mark 6 over-ear headphones, shown from a front three-quarter",
+       "title": "# Smartphone Accessories",
+       "url": "https://mkt-content.jarir.com/pdf/jarir-shopping-guide-dec2025-feb2026.pdf#page=119"
+      },
+      {
+       "type": "text_result",
+       "domain": "tmng-al.uspto.gov",
+       "ref_id": "turn0search21",
+       "snippet": "https://electronics.sony.com/audio/headphones/c/all-headphones? ... Price ... <th>Delivery / Pickup</th> ... <td>WH-1000XM5 Premium Wireless Noise Canceling Headphones | ...</td>",
+       "title": "Final Action [98783223]",
+       "url": "https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/98783223/office-action/OfficeAction7893667.pdf#page=25"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn0search22",
+       "snippet": "SONY ... WH-1000XM5 / WH-1000XM5SA ... DC 5 V / 1.6 A, 9 V / 2.3 A (Using a commercially available USB Power Delivery AC",
+       "title": "SONY  \nHelp Guide\n\nWireless Noise Canceling Stereo",
+       "url": "https://helpguide.sony.net/mdr/wh1000xm5/v1/en/print.pdf#page=143"
+      },
+      {
+       "type": "text_result",
+       "domain": "tmng-al.uspto.gov",
+       "ref_id": "turn0search23",
+       "snippet": "<td>WH-1000XM5 Premium Wireless Noise Canceling Headphones | Black</td> ... Product grid of six Sony headphone/earbud cards, each with product image, color swatches, price, orange “ADD",
+       "title": "Non-Final Action [99086702]",
+       "url": "https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/99086702/office-action/OfficeAction7777584.pdf#page=43"
+      },
+      {
+       "type": "text_result",
+       "domain": "tmng-al.uspto.gov",
+       "ref_id": "turn0search24",
+       "snippet": "Product grid of Sony headphones with six visible product cards in a 3-column layout, each showing a product image, color swatches, title, price, orange ADD",
+       "title": "Non-Final Action [98621924]",
+       "url": "https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/98621924/office-action/OfficeAction7065141.pdf#page=79"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news25",
+       "snippet": "WH-1000XM5: was $248 now $169.99 Sony's previous-gen flagship headphones are down to an incredible low price, and they're all too easy to recommend.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1U5Po2zlfHj6X4fO58Dt10ir6WnaA2CYO-6zXWhGwLO96eE1-R_E6giAPCVvYeLXbUstCewE-Be8AHFpQR4j1PuRslY3B68Hrfsdk-T5V2IoQq04SB09LlBSg7v-cgkS",
+       "title": "The best Black Friday Sony deals: headphones, ANC buds, and more",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-sony-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn0news26",
+       "snippet": "While this model has been superseded by the Sony WH-1000XM6, the XM5 are still a highly recommendable pair of wireless headphones and a fair bit",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Pn-JzZhaaKACFhl-nzuNVTToAOYsQsQ4wF79-QwOtpHJCAfqj7Tz_YoVieDbybpQnI7A_0D-4f9hFEBh7M5mQMcIk4FoVj1D6t91vqbuvwKgq4_-4CDfrRaEysIOld35",
+       "title": "These multi-Award-winning Sony wireless headphones are officially half price in the Labor Day sales",
+       "url": "https://www.whathifi.com/headphones/wireless-headphones/these-multi-award-winning-sony-wireless-headphones-are-officially-half-price-in-the-labor-day-sales"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news27",
+       "snippet": "These headphones may have been superseded by the excellent XM6s, but the Sony WH-1000XM5s remain a top option when it comes to noise-canceling can -",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RzDvVEtH3a18e10Vw-8TVuq2PuB2D0B-Ja5qX3i43_ChRGfZO8Ohnkai3kvolpYXv9KzMAJVCIQdogBU4ovlN9K8yRJLVnwZqx5wTvx_z5dWeOJNzVp-07fAsVQadt5g",
+       "title": "These Sony headphones are 'still the best in the business' - and they're down to a new record-low price for a very limited time",
+       "url": "https://www.techradar.com/audio/wireless-headphones/these-sony-headphones-are-still-the-best-in-the-business-and-theyre-down-to-a-new-record-low-price-for-a-very-limited-time"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news28",
+       "snippet": "Don't pay $400 for Sony's latest headphones — the excellent WH-1000XM5 are down to a record-low of $198 and the smarter buy ... Sony WH-1000XM5",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3C8AVaAK_xw_e3fMzwwUMVgrB079XTCpjaDzBMdv6umb7ytn1233X2wZwVlj4TACH66296BMvtlT7bAWWunMLJkbKKdpZgEqcrXXneDxN2O4kRObq4JsAWjYvWsOJBmN",
+       "title": "Don't pay $400 for Sony's latest headphones - the excellent WH-1000XM5 are down to a record-low of $198 and the smarter buy",
+       "url": "https://www.techradar.com/audio/wireless-headphones/dont-pay-usd400-for-sonys-latest-headphones-the-excellent-wh-1000xm5-are-down-to-a-record-low-of-usd198-and-the-smarter-buy"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn0news29",
+       "snippet": "It's not totally surprising to see a discount on the Sony WH-1000XM5 headphones, since their successor, the Sony WH-1000XM6, launched in 2025. ... With impressive",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uOd4rGvd7aJlLCe23FGUljBjxCMbWoVZO6fZczHRKBkr693El5glA37w7F9B9DnLRU1fmFg2B3YG9YLKIEDSSyqqx-fyrAhncNIRQw4d9B7x3ZKbwyUENAXat3TkdLE5",
+       "title": "Quick! You can save over $120 on these five-star Sony headphones in this limited time deal",
+       "url": "https://www.whathifi.com/headphones/wireless-headphones/quick-you-can-save-over-usd120-on-these-five-star-sony-headphones-in-this-limited-time-deal"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 505",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VhypAK2uiSGghZ5vq5QQJLc8-oecAzId7DHxPfSMWQFj5D_kkH5Bs7-D7Q8DKKoHXe1LRBfqZnLkJo815W0Brd0uoYcJ1vVMKJlB7WEkhTPiRdSHlLK6FdA_HisBOqJ7Dju-Uh0oPCftQdyh1cDFAW-aTM3AMRSGDnxw7GijXBI",
+       "title": "Sony WH-1000XM5 Headphones WH-1000XM5-BK Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/p/sony-wh-1000xm5-headphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 2602",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1mtF7xWkWPPFST6kgOYVlUA-sNt0leR0GiBEbZBxl5tGWSwWd3DiCLRj2aOvaeGtYyVxCoog1yq2vzPfvaZWhjFW3UDVo3KkI30xszLdpoMdqd6t5x_iPWEIwHyQIeKxNa3WPHNT5xMUko6xjplh_Xwv6s2U_-S_n-AaYe_x3bmvTz1UkhQ48DS5OuyA8AOpLHwe9lNuaijJTSMfa_TiYga2g4S8JaUMQEh7ehVC2OF3qxW1WdzajXfVWc1RH-iF2xiBqIoDSj3OYZN9y2PLRelQn6jugUVIn3HLnz8pr2al-c_QapTPjpm9HAla4fFGOFTPX5dvxAQ1BloFyLtZNXxhh8oRP4T5hEFk5ibWuxYeXt00qKl-gf0lW_5pQj8_rmqduutWQkVDdmtGbkiAYQ",
+       "title": "Sony WH-1000XM5 Wireless Headphones Best Price In Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/sony/products/sony-wh-1000xm5-wireless-industry-leading-noise-canceling-headphones-with-auto-noise-canceling-optimizer?_fid=8d4866e39&_pos=1&_ss=c"
+      },
+      {
+       "type": "text_result",
+       "domain": "beytech.com.lb",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 1132",
+       "title": "Sony WH-1000XM5 Premium Noise Canceling Headphones | Beytech",
+       "url": "https://beytech.com.lb/product/sony-wh-1000xm5-premium-noise-canceling-headphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn1view3",
+       "snippet": "Total lines: 113",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XDA-DWZXlgfzuIyZHBxh-WHfQq0O3LPPJA69bKMnwVQdiEy_sOMaz97dQHVLcDN3ogePXoW8YzdYzJwlF1_x2hJlpcp3Bi7aW5BCmxZglV-vW4blLViekLrZq2SXhwqqh-7CbI0cs_ncmgWUo68fWljO7HT_cw_w_SIPMAx4Xqg",
+       "title": "Sony Bluetooth Noise Cancelling Headset, Midnight Blue | WH1000XM5/L by Sony - On Sale | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/18ea6467-fb14-46ee-b019-21e3df04e214"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1view4",
+       "snippet": "Total lines: 669",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/OMx-7WvCpnyZx30zYS3CX-M71Cv2VvtqaM2xmS4gjkMmQuCxj0y65Yxm4dJv3TD3OZqlX7SfsSrVj2xwpD3wKw",
+       "title": "Sony WH-1000XM5 Wireless Headphones price in Lebanon - Najemstarcall",
+       "url": "https://www.bromlebnen.com/sony/sony-wh-1000xm5-wireless-headphones-p667258"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current Lebanese listings and prices, including whether the headphones are in stock and how the stores handle delivery."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:35:22.326Z",
+     "received": "2026-12-05T02:35:45.060Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Even the cheapest one is more than I wanted to pay. My real max is $250. Can you find them at that price anywhere?",
+   "reply": "Yes—**Klshi Shop’s listing is within your $250 maximum**, including its stated delivery fee. I’m sorry I didn’t make that clear in my earlier answer.\n\n- [Klshi Shop](https://klshishop.com/en/p/sony-wh-1000xm5-headphones) lists the **WH-1000XM5 for $235**, plus **$4 delivery** anywhere in Lebanon: **$239 total**. It shows the black model in stock and offers cash on delivery.\n- [Cle Market](https://clemarkets.com/products/sony-wh-1000xm5-noise-cancelling-wireless-headphones) also lists it at **$235** and in stock, with pickup available. Shipping is calculated at checkout, so delivery would need to cost no more than $15 to stay within budget.\n\nBefore ordering, confirm the current stock, final price, and warranty with the seller.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:35:45.091Z",
+   "replied_at": "2026-12-05T02:36:00.609Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "\"WH-1000XM5\" \"$\" Lebanon 225 230 headphones ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"WH-1000XM5\" \"$\" Lebanon 225 230 headphones",
+       "site:najemstarcall.com \"WH-1000XM5\"",
+       "\"WH-1000XM5\" Lebanon \"$249\" headphones",
+       "\"WH-1000XM5\" Lebanon \"$235\" headphones delivery"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn2news12",
+       "snippet": "Sony WH-1000XM5 was $400 now $248 at Amazon (save $152)Until they were superseded by the XM6, the Sony WH-1000XM5 over-ear wireless noise-cancelling headphones were best",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/blYHdMJMB53jUkjOb3silakkz1vveWkNpJJ5VPACdiKJ8lcP7aWmT4adh4wa9_mWm8elrco4TxYfL7ps3UiFx5XuNHB1zxBaU3BziCfy4GMrmTCQMAwluQ8V3wxfa_a1",
+       "title": "Ignore AI and come straight to the source - the best Cyber Monday 2026 deals on products we've tested and rated",
+       "url": "https://www.whathifi.com/news/cyber-monday-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news13",
+       "snippet": "Then again, there's Bose's newest headphone offering, which was only released in August 2026 but already has a sizeable discount - even in the limited-edition",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/G4KQp1UItcbqAgL0ExjuriGqjEUKbXy6gb4aY-SfS-eXO7JMAN6Lv7G557gaPFDquBwBuCrGWmFe-v-UfNnaQgjhFVAszfkJKSSwzAgLSBAsMKbklN-LPzucUpJjYDw9",
+       "title": "The best Cyber Monday headphone deals: Sony, AirPods and more",
+       "url": "https://www.techradar.com/audio/wireless-headphones/cyber-monday-headphones-2026-nov-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn2news14",
+       "snippet": "Carry over deals include a hefty discount on the Sony PS-LX5BT Bluetooth turntable, and big money off the newest Amazon Fire TV Stick. ... The",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RtiJI_nqHoEhQUwDZjJEUz078MXD24qMYEVYcgpSQ16mFK8YnICDHcUl2ZgUzjuzy_XfurRBIcVD4Uzv9_wU5SJlqBmdRip0NFUur0RuFqmC0qKvIvyjm37MN6lE9q_a",
+       "title": "Cyber Monday UK deals 2026: save on Blu-rays, vinyl, TVs, soundbars, headphones and more",
+       "url": "https://www.whathifi.com/news/the-best-cyber-monday-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search0",
+       "snippet": "Price at the store | 235 USD ... ## Sony WH-1000XM5 Headphones at 1 store",
+       "title": "Sony WH-1000XM5 Headphones price in Lebanon - Clemarkets",
+       "url": "https://www.bromlebnen.com/sony/sony-wh-1000xm5-headphones-p2329699"
+      },
+      {
+       "type": "text_result",
+       "domain": "clemarkets.com",
+       "ref_id": "turn2search1",
+       "snippet": "$235 ... ## Sony WH-1000XM5 Noise Cancelling Wireless Headphones The Sony WH-1000XM5 are premium wireless headphones designed for users who want strong noise cancellation, detailed",
+       "title": "Sony WH-1000XM5 Wireless Headphones | Sony - Cle Market » Beirut, Lebanon",
+       "url": "https://clemarkets.com/products/sony-wh-1000xm5-noise-cancelling-wireless-headphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search2",
+       "snippet": "# Sony Headphones prices in Lebanon ... 235 USD In stock ... ### Sony WH-1000XM5SA Wireless Headphones ... ### Sony Noise Cancelling Headphones WH-CH700N: Wireless",
+       "title": "Sony Headphones Prices in Lebanon - 265 listings from 21 stores",
+       "url": "https://www.bromlebnen.com/portable-audio/headphones/sony?page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn2search3",
+       "snippet": "OUT OF STOCK Sony Sony WH-1000XM5SA Noise Cancelling Headphones Audio Market price: $249$244 Out of Stock ... OUT OF STOCK Sony Sony WH-1000XM4 Wireless Noise-Canceling",
+       "title": "Sony Audio in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/audio/sony"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search4",
+       "snippet": "* Image: LifeGoods Bluetooth Headphone – Wireless Over-Ear/4$ delivery ... * Image: Sony WH-1000XM5 Wireless Headphones ... USD 235",
+       "title": "Headphone - Mobile Accessories for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-accessories/beirut/q-headphone/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search5",
+       "snippet": "* Image: Sony WH-1000XM5 Wireless Headphones USD 235",
+       "title": "3,390 Mobile Phones & Accessories for Sale in Lebanon Page-76 | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/?page=76"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search6",
+       "snippet": "* Image: Sony WH-1000XM5 Wireless Headphones ... ## Sony WH-1000XM5 Wireless Headphones ... USD 235 ... * Image: Bedee Bluetooth V4.1 Empf / 4$ delivery",
+       "title": "Wireless Headphones - Mobile Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-accessories/q-wireless-headphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search7",
+       "snippet": "* Image: Sony WH-1000XM5 Wireless Headphones USD 235 ## Sony WH-1000XM5 Wireless Headphones",
+       "title": "Battery Ups - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-battery-ups/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search8",
+       "snippet": "* Image: Sony WH-1000XM5 Wireless Headphones USD 235 ## Sony WH-1000XM5 Wireless Headphones",
+       "title": "A. - Mobile Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-accessories/q-a./"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn2search9",
+       "snippet": "The Sony WH-1000XM5SA is a brand new, sealed noise cancelling wireless headphone, never used or activated, in its original packaging. ... It weighs about 249–250",
+       "title": "Sony WH-1000XM5 Noise Cancelling Headphones – Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/fr/p/sony-wh-1000xm5sa-noise-cancelling-headphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search10",
+       "snippet": "Lebanon ... * Image: Sony WH-1000XM5 Wireless Headphones ... ## Sony WH-1000XM5 Wireless Headphones ... USD 235",
+       "title": "Sony Headphones in Beirut, Classifieds in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/beirut/q-sony-headphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search11",
+       "snippet": "Lebanon ... Delivery ... * Image: Sony WH-1000XM5 Wireless Headphones ... ## Sony WH-1000XM5 Wireless Headphones ... USD 235",
+       "title": "Leather. - Mobile Accessories for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-accessories/beirut/q-leather./"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.ctfassets.net",
+       "ref_id": "turn2search15",
+       "snippet": "### SONY WH-1000XM5 **Prix : 249.– pce** ... Photographie d'un casque Sony WH-1000XM5 de couleur rose poudré / beige rosé. ... Son JBL Pro puissant",
+       "title": "# Offres audio – Écouteurs, casques Bluetooth et enceintes",
+       "url": "https://assets.ctfassets.net/emcuyxu9plb9/7AxgtppGNplk9qhYfswPe/8238af6f24f727927ec6f2de3dc8200e/WEB-Version_FR.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.ctfassets.net",
+       "ref_id": "turn2search16",
+       "snippet": "**Von Sound auf neu** ... ## SONY WH-1000XM5 ... **je 249,-** ... WH-1000XM5",
+       "title": "## True Wireless In-Ear Kopfhörer – AirPods Pro",
+       "url": "https://assets.ctfassets.net/emcuyxu9plb9/4gggtYlLXKcDC9Y4fDgd3f/6d9473da9357df17eafc912eaff8186c/WEB-Version_DE.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.ctfassets.net",
+       "ref_id": "turn2search17",
+       "snippet": "Page of a French electronics flyer laid out in a 3×3 grid of audio products with large prices, product photos, brand names, short feature bullets,",
+       "title": "<visual_element id=\"e1\">",
+       "url": "https://assets.ctfassets.net/emcuyxu9plb9/4gggtYlLXKcDC9Y4fDgd3f/5ca2f6293f5746d56732888de98cb57c/WEB-Version_FR.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.ctfassets.net",
+       "ref_id": "turn2search18",
+       "snippet": "Sony WH-1000XM5 over-ear headphones in beige; color selection swatches; price cadauno 249.-; red banner “Cancellazione del rumore leader nel settore”; text “WH-1000XM5 Cuffie Bluetooth con",
+       "title": "SICURO SICURO SICURO",
+       "url": "https://assets.ctfassets.net/emcuyxu9plb9/7AxgtppGNplk9qhYfswPe/073bedb8925fcf40db94296081717671/WEB-Version_IT.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.consumer.org.hk",
+       "ref_id": "turn2search19",
+       "snippet": "<tr><td>2</td><td>soundcore Liberty 4 NC</td><td>$799</td><td>10.2</td><td>11</td><td>■</td><td>■</td><td>中國</td><td>1.5</td><td>●●●●</td><td>●●●●</td><td>●●●●</td><td>●●●●</td><td>●●●●</td><td>●●●●</",
+       "title": "表一：無線藍牙耳機比較測試結果和產品資料",
+       "url": "https://www.consumer.org.hk/f/article_tab/438323/467140/575-Wireless%20Headphones-table01.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "red.mediamarkt.at",
+       "ref_id": "turn2search20",
+       "snippet": "**Preis ohne Tarif: 249,- €** ... ### SONY WH-1000XM5 – Over-Ear Bluetooth Kopfhörer ... **WH-1000XM5**",
+       "title": "# Smartphones, Tarife, Smartwatches und Kopfhörer – Angebote",
+       "url": "https://red.mediamarkt.at/bilder/PDFs/MM_Fruehlingsflyer_2025_V2.pdf#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news21",
+       "snippet": "Right now you can get the Sony WH-1000XM5 headphones on sale for $249 at Amazon, which is a new all-time low price. ... Sony WH-1000XM5",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/p8B6HE6sTsH4jhPGhe7Wkk-200-80.jpg",
+       "title": "Amazon Big Spring Sale Live: 59 deals I recommend right now",
+       "url": "https://www.tomsguide.com/live/news/amazon-big-spring-sale-live-2025-my-top-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news22",
+       "snippet": "Our team of audio experts, chiefly Audio Editor Becky Scarrott and Managing Editor of Home Tech Matt Bolton, have a collective 15+ years of reviewing",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jtVMXQzVW1pQ0eXebJd3kaBtIauVxwhLmsp7vfVVM6ttjKK2efNxGD-CtzhXWknP2gyY7inpKR2JrZZ56_8Phf6QEo975ql8Vlw_zyYV7bceheRgPmPkXbQzSSiXDUgn",
+       "title": "The best noise cancelling headphones, all TechRadar tested",
+       "url": "https://www.techradar.com/audio/headphones/best-noise-cancelling-headphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news23",
+       "snippet": "For Audio and Wearables, Gemini recommended the Sony WH-1000XM5 Headphones, which it claimed were 50% off. ... The Beats Solo 4 are wireless on-ear bluetooth",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_TXRR9YPIlXO3TJcIVKUGfPOY8hQdFs8RjbpKQLc9cF0EuTNKek0sUZXU5CfTEW-iI60rdCWQLNoGDuC63pKxXaeN3OtVgnVds6HqR9Cy8-hrvwrlM3a67KGfQYsfG_C",
+       "title": "I asked ChatGPT, Gemini and Claude what discount tech to buy on Amazon Prime Day - here's which AI gave the best advice",
+       "url": "https://www.techradar.com/ai-platforms-assistants/i-asked-chatgpt-gemini-and-claude-what-discount-tech-to-buy-on-amazon-prime-day-heres-which-ai-gave-the-best-advice"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news24",
+       "snippet": "Right now, you can get the Sony WH-1000XM5 headphones for $318 at Amazon. Although they were selling for $249 earlier, this is still one of",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/9cf6w9Pgj3szAaeU98FgpZ-200-80.jpg",
+       "title": "The Sony WH-1000XM5 just hit a record low price at Amazon - this is incredible",
+       "url": "https://www.tomsguide.com/audio/headphones/the-sony-wh-1000xm5-just-hit-a-record-price-low-at-amazon-this-is-incredible"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit25",
+       "snippet": "I'm selling some lightly used Silver Sony WH-1000XM5 Headphones. ... Asking $235 Shipped to US.",
+       "title": "[USA-CA] [H] Sony WH-1000XM5 Headphones (Silver) [W] PayPal",
+       "url": "https://www.reddit.com/r/hardwareswap/comments/1anm0qw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit26",
+       "snippet": "Here is the link (Aliexpress): Sony WH-1000XM5 Wireless Headphones [EU] Best price with coupon code: $30/249 – “AFSEP30” or “PLAF30” or another from URL or",
+       "title": "Sony WH-1000XM5 Wireless Headphones [EU] for 234.40 USD with coupon (Best price in history: 226.15 USD) [EUROPE]",
+       "url": "https://www.reddit.com/r/xiaomi_discount/comments/1n5lzbo"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 505",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xlb3B7kHMZtK5s0vnpHacejwZb3mFYdnO-4eWO3LuompDeLFh9wdfqRu5kJvwEOULZ0IelNeY9SBYizzjG-H6l72q5NAXGh4EXlJiwX6om5cya4xl5oS9IujzlTXwUBDVTkUxkFVgknStjreB6FfIPesaAeo48oiquiFxJyU41s",
+       "title": "Sony WH-1000XM5 Headphones WH-1000XM5-BK Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/p/sony-wh-1000xm5-headphones"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check which listings fit within $250, including delivery where the seller provides a fee."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:35:45.091Z",
+     "received": "2026-12-05T02:36:00.609Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "What about used or refurbished? If that gets them down to $250 or less, I'm open to it, as long as they're in good shape.",
+   "reply": "Yes. The most promising used option I found is **$180 at Najemstarcall**, though its condition needs checking.\n\n[BromLebnen’s listing](https://www.bromlebnen.com/p/used-sony-wh-1000xm5-wireless-headphones-p668638) says the used WH-1000XM5 was in stock at that price when it read the store’s catalog on **December 2**. It doesn’t give a condition grade or delivery cost, so ask Najemstarcall for current photos, battery condition, accessories, and its return or warranty terms. Delivery would need to be **$70 or less** to stay within your limit.\n\nI also found an older [OLX listing in Tripoli](https://www.olx.com.lb/ad/wh-1000xm5-premium-wireless-noise-canceling-headphones-ID116980480.html) for **$170, negotiable**. The private seller described the dark-blue pair as “like new” with a carrying case, but the search result was several months old and I couldn’t reopen the ad to confirm it’s still available.\n\nI didn’t find a refurbished pair in Lebanon with a verifiable price and condition. For comparison, the [Klshi Shop listing at $235 plus $4 delivery](https://klshishop.com/en/p/sony-wh-1000xm5-headphones) is still within your budget; confirm whether it’s new and what warranty applies.\n\nFor a used pair, try them before paying if possible: inspect the hinges and ear cushions, play audio through both sides, and test Bluetooth, noise cancellation, charging, and the microphone. Ask how long the battery lasts in practice.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:36:00.658Z",
+   "replied_at": "2026-12-05T02:36:28.971Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon \"WH-1000XM5\" \"used\" headphones price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon \"WH-1000XM5\" \"used\" headphones price",
+       "site:najemstarcall.com \"Used Sony WH-1000XM5\"",
+       "site:olx.com.lb \"WH-1000XM5\" used",
+       "Lebanon refurbished \"WH-1000XM5\" headphones"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news12",
+       "snippet": "WH-1000XM5 Wireless Headphones: was $398 now $169.99 These headphones may have been superseded by the excellent XM6s, but the Sony WH-1000XM5s remain a top option",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/u-l656gH31soy7LlvQGE_akgSbdAAdf1YiOJ_zWbxHE3LzgMc_aOppL5ceuXD7pWq4nosrjTf-Xu7hRcKPTi5KNsq3azmVZt9ieNu_LM_BTiW5JzRTNm3DnnMIIr7fHj",
+       "title": "Best Buy's huge Cyber Week sale still has excellent deals - record-low prices on Samsung, Nintendo, LG, Google, and more",
+       "url": "https://www.techradar.com/seasonal-sales/best-buys-huge-cyber-week-sale-still-has-excellent-deals-record-low-prices-on-samsung-nintendo-lg-google-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news13",
+       "snippet": "Bluetooth 5.3 with aptX Lossless support, a 30 hour battery life and reliable controls via the app round out the package in terms of features",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Su57uNABO-iYHX9nDDmYNGGh-X5xcqtBkFqMrdwhFE7lPzxHwbDCV_SuFJDrVxMe43j9Fz-RUgVMYTDU-i18qNCulJWcqzEi8c-CrXmQk89sXU8JNSGu_4qWhUy-skMh",
+       "title": "The best over-ear headphones in Australia for 2026",
+       "url": "https://www.techradar.com/best/the-best-over-ear-headphones-in-australia-for-year"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news14",
+       "snippet": "It definitely works, but the jury is still out as to whether it should be used for all songs, or whether it should be activated",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sDo-B15PVMlf2BNxDIydSFdpRFdV-lzkIDdqani9Mxn7U0dCuAv4tvR-LbWVrqSyTSC6YePmJtRgNH1Xn3rqgIaCz49gzKPBXbF-fn1IkaG1l_kXfb4QKTovO_kamTpy",
+       "title": "I review headphones for a living - these are the 4 best noise cancelling headphones in Australia for all budgets",
+       "url": "https://www.techradar.com/best/the-best-noise-cancelling-headphones-in-australia-for-year"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news15",
+       "snippet": "WH-1000XM5: was $198 now $169.99 Sony's previous-gen flagship headphones are down to an incredible low price, and they're all too easy to recommend. ... They",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/GQflmzLOfRKxOp6FmK4l4T5BIQd41cNCu43V9rsBxjdWMTcSEtlRqgMRpg7drIQ1szud9RKyak7IBAdH9ZXnRzkhKPo6fqU8Nq--u_6WloHs9AVupup1-gS9CajhQtgH",
+       "title": "The best Cyber Monday headphone deals: Sony, AirPods and more",
+       "url": "https://www.techradar.com/audio/wireless-headphones/cyber-monday-headphones-2026-nov-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news16",
+       "snippet": "Sony WH-1000XM5: Make no bones about it, the XM5s are still an excellent pair of headphones. ... They're a mighty pair of headphones that can",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LqRraJ8RV5hDwzQzIuP-rKQ9Ozb3pPEMt9iJc-1PSJF9rxJj6YUyVSdRxgmg5VD_odql4engu-X6UVOrjncgBdUW6-Y8lhmj1-GqYeRd8ymXRtiNet1_DSMiNSGuAKcs",
+       "title": "I spent two months testing the best wireless headphones for your commute - these 3 are my final picks",
+       "url": "https://www.tomsguide.com/us/best-wireless-headphones,review-5565.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn3news17",
+       "snippet": "Sony WH-1000XM5 was $400 now $248 at Amazon (save $152)Until they were superseded by the XM6, the Sony WH-1000XM5 over-ear wireless noise-cancelling headphones were best",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wzoPOTnwWouKbyHtydqv7W5PwmrEBRnGM05853f4D_tAzF6HvrFP_7FLLnljLskvF9LyJfl1VHsl9Ee8wvEkjsdNbjFELi-xo2Oz7zaXduK0LeZRf-X_vg2rCbZAI9He",
+       "title": "Ignore AI and come straight to the source - the best Cyber Monday 2026 deals on products we've tested and rated",
+       "url": "https://www.whathifi.com/news/cyber-monday-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search0",
+       "snippet": "Image: WH-1000XM5 Premium Wireless Noise Canceling Headphones 4 ... Condition Used ... Sony WH-1000XM5 Premium Wireless Active Noise Canceling Headphones Dark Blue like new with",
+       "title": "WH-1000XM5 Premium Wireless Noise Canceling Headphones - Movies & Music - 116980480",
+       "url": "https://www.olx.com.lb/ad/wh-1000xm5-premium-wireless-noise-canceling-headphones-ID116980480.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn3search1",
+       "snippet": "$5 delivery across Lebanon. ... Every used phone is battery-checked and account-unlocked before it goes on sale. ... [Input] Earbuds (wireless)1 [Input] Headphones 2 [Input]",
+       "title": "Certified Used Phones in Lebanon | Rano Cell",
+       "url": "https://ranocell.com/collections/used"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search2",
+       "snippet": "Lebanon ... Price ... New Used Refurbished ... * Image: Sony WH-1000XM5",
+       "title": "Used Used - Home Audio & Speakers for sale in Saida | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/home-audio-speakers/saida/q-used-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search3",
+       "snippet": "# Sony Used in Lebanon ... Price ... * Image: سماعة سوني وايرلس الاحترافية Sony WH-1000XM5 بحالة ممتازة ... * Image: sony headphones for tv",
+       "title": "Sony Used in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/q-sony-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn3search4",
+       "snippet": "* Image: سماعة سوني وايرلس الاحترافية Sony WH-1000XM5 بحالة ممتازة ... * Image: sony headphones for tv",
+       "title": "100 Electronics & Home Appliances for Sale in Lebanon | OLX / dubizzle Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/electronics-home-appliances/?filter=make_eq_38"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search5",
+       "snippet": "- Best price in Lebanon – competitive pricing guaranteed ... Image: Najemstarcall logo Najemstarcall In stock Used Used Sony WH-1000XM5 Wireless Headphones",
+       "title": "Sony WH-1000XM5 Wireless Headphones price in Lebanon - Najemstarcall",
+       "url": "https://www.bromlebnen.com/sony/sony-wh-1000xm5-wireless-headphones-p667258"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search6",
+       "snippet": "# Sony Headphones in Lebanon ... Price ... New Used Refurbished ... * Image: Sony WH-1000XM5 midnight blue",
+       "title": "Sony Headphones - Mobile Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-accessories/q-sony-headphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search7",
+       "snippet": "# Sony Phones in Lebanon ... Price ... * Image: Sony Wh-1000XM5 SA Black ... ## Sony Wh-1000XM5 SA Black ... * Image: Used Dualsense",
+       "title": "Sony Phones in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-sony-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search8",
+       "snippet": "## Sony WH-1000XM5 Headphones at 1 store",
+       "title": "Sony WH-1000XM5 Headphones price in Lebanon - Clemarkets",
+       "url": "https://www.bromlebnen.com/sony/sony-wh-1000xm5-headphones-p2329699"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search9",
+       "snippet": "# Headset in Lebanon ... * Image: Sony Wh-1000xm5 Smoky Pink ... ## Sony Wh-1000xm5 Smoky Pink ... * Image: havit headphones used 1 day",
+       "title": "Headset - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-headset/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn3search10",
+       "snippet": "Delivery across Lebanon within 3 days ... ## Sony WH-1000XM5 Noise Cancelling Wireless Headphones ... The Sony WH-1000XM5 are premium wireless headphones designed for users",
+       "title": "Sony WH-1000XM5 Headphones in Lebanon | IT Promax",
+       "url": "https://itpromax.store/en/p/sony-wh-1000xm5-headphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn3search11",
+       "snippet": "Sold Out Sony WH-CH530 Wireless On-Ear Bluetooth Headphones with Microphone$72.00 ... Sold Out Sony WH-1000XM5 Wireless Noise-Canceling Over-Ear Headphones$240.00$399.00",
+       "title": "Sony Headphones | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/sony-headphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.croma.com",
+       "ref_id": "turn3search18",
+       "snippet": "WH-1000XM5 ... headset as noise canceling headphones while the headset is connected to a device via the supplied headphone cable ... from the smartphone or",
+       "title": "Help Guide\nWireless Noise Canceling Stereo Headset",
+       "url": "https://media.croma.com/image/upload/v1676878939/Croma%20Assets/Entertainment/Headphones%20and%20Earphones/User%20Manual/262565_User%20Manual.pdf#page=67"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.tatacroma.com",
+       "ref_id": "turn3search19",
+       "snippet": "https://rd1.sony.net/help/mdr/wh1000xm5/h_zz/ ... When wearing the headphones, the speaker diaphragm may produce a click sound. ... Front-cover layout with SONY logo, multilingual title, help URL, QR",
+       "title": "WH-1000XM5",
+       "url": "https://media.tatacroma.com/Croma%20Assets/Entertainment/Headphones%20and%20Earphones/User%20Manual/272419_User%20Manual.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit20",
+       "snippet": "Selling a lightly used pair of Sony WH-1000XM5 headphones with carrying case and cables.",
+       "title": "[WTS] [US-FL] [H] Sony WH-1000XM5 Headphones [W] PayPal",
+       "url": "https://www.reddit.com/r/AVexchange/comments/1wu5xr2/wts_usfl_h_sony_wh1000xm5_headphones_w_paypal/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit21",
+       "snippet": "Selling my Sony WH-1000XM5 headphones. ... Selling my Sony WH-1000XM5 headphones.",
+       "title": "[WTS] [USA-TX] [H] Sony WH-1000XM5 [W] PayPal",
+       "url": "https://www.reddit.com/r/AVexchange/comments/1wbwtbh/wts_usatx_h_sony_wh1000xm5_w_paypal/"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn3search22",
+       "snippet": "**Note 2:** The model name (WH-1000XM5 or WH-1000XM5SA) is not indicated on the model number label or the headset itself. **Note 3:** The headset main",
+       "title": "WH1000XM5 (2).pdf",
+       "url": "https://manuals.plus/m/05efb9fcb938850fddbe7f836ae42b7b5e123309be9f901aecc75cc0c2c9e762.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn3search23",
+       "snippet": "Product grid of nine audio devices with images and captions: WF-C510 earbuds in charging case; WI-C100 neckband earphones; WH-CH520 over-ear headphones; WH-ULT900N headphones in white/black/green;",
+       "title": "SONY  \nAUDIO DEVICES - SPEAKRS\n\n<visual_element id",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP3oct2025.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn3search24",
+       "snippet": "https://rd1.sony.net/help/mdr/wh1000xm5/h_zz/ ... Front cover-style layout with Sony logo, product name in multiple languages, model WH-1000XM5 / YY2954, QR code and URL, Bluetooth / Made for",
+       "title": "WH-1000XM5",
+       "url": "https://manuals.plus/m/48c2f9b4c169959672a32c6f5bfc8efd89ca473bd5238355f99b5f70bdb1a2ab.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sony-asia.com",
+       "ref_id": "turn3search25",
+       "snippet": "| Bluetooth® | Version 5.2 | ... Feature and certification marks shown: Hi-Res AUDIO; Hi-Res AUDIO WIRELESS; Wireless; Noise Canceling; LDAC; DSEE Extreme; Quick; battery",
+       "title": "Click to navigate",
+       "url": "https://www.sony-asia.com/microsite/YourWorldNothingElse/assets/pdf/WH-1000XM5_eBrochure.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit26",
+       "snippet": "Sony WH-1000XM5: Used but in good condition, no box, all accessories, 8/10: 150$ OBO ... [WTS][USA-NY][H] Sony WH-1000XM5 & Bose QC Headphones [W] Paypal",
+       "title": "[WTS][USA-NY][H] Sony WH-1000XM5 & Bose QC Headphones [W] Paypal",
+       "url": "https://www.reddit.com/r/AVexchange/comments/1qjhgby/wtsusanyh_sony_wh1000xm5_bose_qc_headphones_w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit27",
+       "snippet": "I have a ton of Sony Headphones & Earbuds Price is negotiable (local is 07430, NJ) ... ~~WH-1000XM5 Black - $205 Shipped To U.S. (no",
+       "title": "[USA-NJ] [H] Sony Noise Cancelling Headphones and Earbuds [W] PayPal Shipped, Local Cash",
+       "url": "https://www.reddit.com/r/hardwareswap/comments/1f1dfrr"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit28",
+       "snippet": "Sony WH-1000XM5: Used but in good condition, no box, all accessories, 8/10: 140$ OBO ... [WTS][USA-NY][H] Sony WH-1000XM5 & Bose QC Headphones [W] Paypal",
+       "title": "[WTS][USA-NY][H] Sony WH-1000XM5 & Bose QC Headphones [W] Paypal",
+       "url": "https://www.reddit.com/r/AVexchange/comments/1qqb9v0/wtsusanyh_sony_wh1000xm5_bose_qc_headphones_w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit29",
+       "snippet": "Sony WH-1000XM5: Used but in good condition, no box, all accessories, 8/10: 140$ OBO ... [WTS][USA-NY][H] Sony WH-1000XM5 & Bose QC Headphones [W] Paypal",
+       "title": "[WTS][USA-NY][H] Sony WH-1000XM5 & Bose QC Headphones [W] Paypal",
+       "url": "https://www.reddit.com/r/AVexchange/comments/1qwn3nl/wtsusanyh_sony_wh1000xm5_bose_qc_headphones_w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit30",
+       "snippet": "Sony WH-1000XM5: Used but in good condition, no box, all accessories, 8/10: 150$. ... [WTS][USA-NY][H] Sony WH-1000XM5 & Bose QC Headphones [W] Paypal",
+       "title": "[WTS][USA-NY][H] Sony WH-1000XM5 & Bose QC Headphones [W] Paypal",
+       "url": "https://www.reddit.com/r/AVexchange/comments/1pt6kxu/wtsusanyh_sony_wh1000xm5_bose_qc_headphones_w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit31",
+       "snippet": "Selling my Sony WH-1000XM5 as I moved on to other headphones. ... How long have you used them for?",
+       "title": "[USA-CA] [H] Sony WH-1000XM5 [W] PayPal",
+       "url": "https://www.reddit.com/r/hardwareswap/comments/1nhr6ke"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn3news32",
+       "snippet": "The main change has been to the sound - Sony has tweaked the tuning of the headphones so it's more akin to its most recent",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sEDkXOkbleuI0r1AhaNON9U5xvehM-2L4AJH66QbCQYCma00w6x4MImcXL8nXGBSGI4RNOtnAXc-pj2RSxF5du3_U7ByXGyEKikmJ3MilK0eKJDcKd8BOOiao2Q4C2Xy",
+       "title": "Back with a bang! Sony has resurrected a classic pair of wireless headphones by launching the WH-1000XM4C",
+       "url": "https://www.whathifi.com/headphones/wireless-headphones/sony-has-resurrected-a-classic-pair-of-wireless-headphones-by-launching-the-wh-1000xm4c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit33",
+       "snippet": "I'm selling some lightly used Silver Sony WH-1000XM5 Headphones.",
+       "title": "[WTS] [USA-CA] [H] Sony XM5 Headphones / Silver [W] Paypal",
+       "url": "https://www.reddit.com/r/AVexchange/comments/1aud09n"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit34",
+       "snippet": "I'm selling some lightly used Silver Sony WH-1000XM5 Headphones.",
+       "title": "[USA-CA][H] Sony XM5 Headphones / Silver [W] Paypal",
+       "url": "https://www.reddit.com/r/hardwareswap/comments/1b11ya9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn3news35",
+       "snippet": "While this model has been superseded by the Sony WH-1000XM6, the XM5 are still a highly recommendable pair of wireless headphones and a fair bit",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/MVVxLdcSYhNrOIqE2DLHDLZSkrClkIu8F1xxbmlIkOktU2WWIvbx9uSH8o2CsjmgkUl8qf4n9SXa9NTki2qd56L6lihBF31oIZeCw9ZXg3qowcHhUW8zdPI2b6lTp6ML",
+       "title": "These multi-Award-winning Sony wireless headphones are officially half price in the Labor Day sales",
+       "url": "https://www.whathifi.com/headphones/wireless-headphones/these-multi-award-winning-sony-wireless-headphones-are-officially-half-price-in-the-labor-day-sales"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit36",
+       "snippet": "My question is: Are Ebay's certified refurbished Sony Wh-1000xm5's any good? ... Headphones will be indistinguishable from new, but comes without the box etc.",
+       "title": "Are Ebay Certified Refurbished Sony WH-1000XM5's Good?",
+       "url": "https://www.reddit.com/r/SonyHeadphones/comments/1fjtpse"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube37",
+       "snippet": "# Unboxing refurbished Sony WH-1000XM5 headphones",
+       "title": "Unboxing refurbished Sony WH-1000XM5 headphones - YouTube",
+       "url": "https://www.youtube.com/watch?v=gCQYQ8qiT7c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit38",
+       "snippet": "I'm selling some lightly used Silver Sony WH-1000XM5 Headphones.",
+       "title": "[USA-CA] [H] Sony WH-1000XM5 Headphones (Silver) [W] PayPal",
+       "url": "https://www.reddit.com/r/hardwareswap/comments/1anm0qw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news39",
+       "snippet": "Don't pay $400 for Sony's latest headphones — the excellent WH-1000XM5 are down to a record-low of $198 and the smarter buy ... WH-1000XM5: was",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/U9vLXxqLU-g6BbKUXuiJcYTTXVUMFbAdcunaWffZVLwxNN-kzzCTi7zAnLLylAH2iS6l3ZFBADM-7sSjQS5LxhCHhhMAM4BH5pzQYOKLCr4Du6uuKFhbMySnZcySoTxg",
+       "title": "Don't pay $400 for Sony's latest headphones - the excellent WH-1000XM5 are down to a record-low of $198 and the smarter buy",
+       "url": "https://www.techradar.com/audio/wireless-headphones/dont-pay-usd400-for-sonys-latest-headphones-the-excellent-wh-1000xm5-are-down-to-a-record-low-of-usd198-and-the-smarter-buy"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news40",
+       "snippet": "We scored these headphones: 4.5*Check out our Sony WH-1000XM5 review.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Yva7j7b1WPh-ZGOmk7n0FKg9QvDWf6U88PosbkvLAEoqgh_znic2oNLyjR2aIE_zFkhK-x3iXs3c5xjTb13gKJiOdB650KY-Rpir_4ZOBPM1QKRyJfNI6RvE2wtEbT8_",
+       "title": "Shopping for AirPods? We've tested 5 alternatives that are cheaper for Prime Day",
+       "url": "https://www.tomsguide.com/audio/headphones/shopping-for-airpods-weve-tested-5-alternatives-that-are-cheaper-for-prime-day"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn3news41",
+       "snippet": "The WH-1000XM5 continues to rank among the best wireless headphones around, and the all-time low price is all the motivation you need to buy it.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dbYwIPcMsOWLIelwEUBc01v2raIBXA7YEVnK04TWZqkC7TPiwAeg2rCjousJqarabbNchIo4v3um0KP7scQtPF0f1Xleycw3rwRu1k6WIqCMZt8CngjhN_ZXC7WF-eLJ",
+       "title": "Need a travel upgrade this summer? Sony's WH-1000XM5 is just $198 for Prime Day",
+       "url": "https://www.androidcentral.com/accessories/audio/this-is-not-a-drill-sonys-best-selling-wh-1000xm5-are-just-usd198-for-prime-day"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn4view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 450",
+       "title": "Used Used - Home Audio & Speakers for sale in Saida | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/home-audio-speakers/saida/q-used-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4view2",
+       "snippet": "Total lines: 591",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mtvGuQ_cnblTJdBei-VAz9jCDd5FZ-aRDZdqeXH5CWgf6BSEqlQMBKXqYDBgSSmW-D5jxJqGIOGAiVAEAx-4eg",
+       "title": "Used Sony WH-1000XM5 Wireless Headphones price in Lebanon - Najemstarcall",
+       "url": "https://www.bromlebnen.com/p/used-sony-wh-1000xm5-wireless-headphones-p668638"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn4view3",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'180 USD'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "180 USD"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 591",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/U-v1IgTIgGmfJDGQ2eZOnVaphJxGVsSsxMplOZXng9juxOdt9q9UOT3RdNi1MRaHO5eI2cUNW4_1x2otQR2Wcg",
+       "title": "Used Sony WH-1000XM5 Wireless Headphones price in Lebanon - Najemstarcall",
+       "url": "https://www.bromlebnen.com/p/used-sony-wh-1000xm5-wireless-headphones-p668638"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 591",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7XTaBeJRImceBPrgwXT5WwkjcEhCzcdQXGkx5iLnw0xepZo_CYJ5143ddC5u7TfKM7fQ-VW3lQunuh5UDwANLg",
+       "title": "Used Sony WH-1000XM5 Wireless Headphones price in Lebanon - Najemstarcall",
+       "url": "https://www.bromlebnen.com/p/used-sony-wh-1000xm5-wireless-headphones-p668638"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll look for used or refurbished WH-1000XM5 listings in Lebanon and check what sellers say about condition, price, and delivery."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:36:00.658Z",
+     "received": "2026-12-05T02:36:28.971Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Hmm, thinking about it again, I don't want used headphones, ear pads and hygiene and all. New only. And an unexpected bill came up, so my max is now $180. Still the XM5 though, I don't want a different model.",
+   "reply": "I couldn’t verify a **new Sony WH-1000XM5 for $180 or less delivered to Lebanon**.\n\nThe lowest new listing I found was **$225 at Najemstarcall**, according to [BromLebnen’s price index](https://www.bromlebnen.com/sony/sony-wh-1000xm5-wireless-headphones-p667258). That’s $45 over your limit before any delivery charge, and the price and stock need confirmation with the seller.\n\nFor now, waiting for a sale or asking the store about a discount would keep you within your requirements. I also saw reports of a $169.99 US sale, but I couldn’t verify a total of $180 or less delivered to Lebanon, so I wouldn’t count on it.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:36:29.014Z",
+   "replied_at": "2026-12-05T02:36:47.301Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "\"WH-1000XM5\" \"Lebanon\" \"$180\" new headphones ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"WH-1000XM5\" \"Lebanon\" \"$180\" new headphones",
+       "\"WH-1000XM5\" لبنان جديد 180 سماعات",
+       "\"sony wh-1000xm5\" Lebanon \"$179\" new",
+       "\"WH-1000XM5\" Lebanon \"$170\" new sale headphones"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news12",
+       "snippet": "If you're living across the pond in the UK, there are a lot of incredible - but different -options, including a big sale on the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/p9icdYNryAaiSbbsA5xScAGqY0yNSao8J3xNck0SMijn705QK5QSzlnm_b-ninG_3wAo25cOkxGpzhTFMkopAP73Dj7qVWk7fycFEmK5WjwyNPeneJpOKHTbQQy0Gvjk",
+       "title": "The best Cyber Monday headphone deals: Sony, AirPods and more",
+       "url": "https://www.techradar.com/audio/wireless-headphones/cyber-monday-headphones-2026-nov-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn6news13",
+       "snippet": "WH-1000XM5: was $400 now $170 The XM5 were previously the best wireless noise-cancelling headphones you could buy, but have since been surpassed by the XM6.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Wm7yLnjV7TQWOqhMYuLRdSQ6Dxalo6uI6NOXDtERY1TGJ2r_iTDfADPFvCSSF99VIPDKOJB_um_IP9BGZI1VB38VhgQyL6AJ3kECuxhgTNCzVpWtZphHPp5cKrwG4mr1",
+       "title": "Ignore AI and come straight to the source - the best Cyber Monday 2026 deals on products we've tested and rated",
+       "url": "https://www.whathifi.com/news/cyber-monday-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn6news14",
+       "snippet": "Carry over deals include a hefty discount on the Sony PS-LX5BT Bluetooth turntable, and big money off the newest Amazon Fire TV Stick. ... Fire",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YXpjoZD63n9ZqcEhqImk_MaDuzycRvbWCNxC7BI7xy5EQ_MeMlyTmr8puX2CE-ySJDyeMLIiI8J6OO3VWychEsceDEnyFHHSF3CX97qQNYSJA28zJMFvp8xfJBxhQ81w",
+       "title": "Cyber Monday UK deals 2026: save on Blu-rays, vinyl, TVs, soundbars, headphones and more",
+       "url": "https://www.whathifi.com/news/the-best-cyber-monday-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search0",
+       "snippet": "USD 170 ... Sony WH-1000XM5 Premium Wireless Active Noise Canceling Headphones Dark Blue like new with carying case whatsapp 70991054",
+       "title": "WH-1000XM5 Premium Wireless Noise Canceling Headphones - Movies & Music - 116980480",
+       "url": "https://www.olx.com.lb/ad/wh-1000xm5-premium-wireless-noise-canceling-headphones-ID116980480.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn6search1",
+       "snippet": "Also available used from 180 USD at Najemstarcall ... See how the WH-1000XM5 noise canceling headphones combine our best ever noise canceling technology with superlative",
+       "title": "Sony WH-1000XM5 Wireless Headphones price in Lebanon - Najemstarcall",
+       "url": "https://www.bromlebnen.com/sony/sony-wh-1000xm5-wireless-headphones-p667258"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn6search2",
+       "snippet": "New Sony Sony WH-1000XM5 Noise Cancelling Headphones Headsets$252 Add to Cart ... OUT OF STOCK Sony Sony PULSE Elite Wireless Headset Headsets Market price: $179$175",
+       "title": "Sony Headsets in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/headset/sony"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn6search3",
+       "snippet": "OUT OF STOCK Sony Sony WH-1000XM5SA Noise Cancelling Headphones Audio Market price: $249$244 Out of Stock ... OUT OF STOCK Sony Sony SRS-XB43 EXTRA BASS",
+       "title": "Sony Audio in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/audio/sony"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.wired.com",
+       "ref_id": "turn6search4",
+       "snippet": "~~$398~~ $170 (57% off) Best Buy ... If the WH-1000XM5s are out of your price range, I’ve spotted a few other Sony headphones deals worth",
+       "title": "Best Sony Headphone Deals: WH-1000XM5 and More (2026) | WIRED",
+       "url": "https://www.wired.com/story/sony-headphone-deals-september-2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn6search5",
+       "snippet": "SKU | WH-1000XM5-SL",
+       "title": "Sony WH-1000XM5 Headphones price in Lebanon - Clemarkets",
+       "url": "https://www.bromlebnen.com/sony/sony-wh-1000xm5-headphones-p2329699"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn6search6",
+       "snippet": "# Sony Headphones prices in Lebanon ... ### Sony WH-1000XM5 Wireless Industry Leading Noise Canceling Optimizer Headphones, Crystal Clear Hands-Free Calling, Alexa Voice Control -",
+       "title": "Sony Headphones Prices in Lebanon - 265 listings from 21 stores",
+       "url": "https://www.bromlebnen.com/portable-audio/headphones/sony?page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn6search7",
+       "snippet": "Sold Out Sony ULT WEAR Wireless Noise Canceling Headphones | WHULT900NB.CE7$180.00$300.00 ... Sold Out Sony WH-1000XM5 Wireless Noise-Canceling Over-Ear Headphones$240.00$399.00",
+       "title": "Sony Headphones | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/sony-headphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sony.com",
+       "ref_id": "turn6search8",
+       "snippet": "* ### WH-1000XM5 Wireless Noise Cancelling Headphones",
+       "title": "Wireless | Headphones | Sony Lebanon",
+       "url": "https://www.sony.com/en-lb/headphones/wireless"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn6search9",
+       "snippet": "Sony WH-1000XM5 Headphones",
+       "title": "Sony WH-1000XM5 Headphones in Lebanon | IT Promax",
+       "url": "https://itpromax.store/en/p/sony-wh-1000xm5-headphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn6search10",
+       "snippet": "Sony WH-1000XM5 Wireless Headphones",
+       "title": "Sony Headphones & Earbuds in Lebanon | Noise Cancelling & Premium Sound | Starcall",
+       "url": "https://najemstarcall.com/product-category/headphones/sony/"
+      },
+      {
+       "type": "text_result",
+       "domain": "beytech.com.lb",
+       "ref_id": "turn6search11",
+       "snippet": "Image: Sony WH-1000XM5 Premium Noise Canceling Headphones",
+       "title": "Sony WH-1000XM5 Premium Noise Canceling Headphones | Beytech",
+       "url": "https://beytech.com.lb/product/sony-wh-1000xm5-premium-noise-canceling-headphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn6search15",
+       "snippet": "WH-1000XM5 / WH-1000XM5SA",
+       "title": "SONY  \nHelp Guide\n\nWireless Noise Canceling Stereo",
+       "url": "https://helpguide.sony.net/mdr/wh1000xm5/v1/en/print.pdf#page=143"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.ctfassets.net",
+       "ref_id": "turn6search16",
+       "snippet": "SONY WH-1000XM5 Black – Over-ear Kopfhörer Bluetooth ... Sie sparen € 170.-",
+       "title": "# Elektronik- und Technikangebote",
+       "url": "https://assets.ctfassets.net/m7eu9zywvtpm/4hBmzQbYiCEgMo5nqFU6we/7edc98a5046ef4c0c427bb10416832e7/39630787_Merge.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.ctfassets.net",
+       "ref_id": "turn6search17",
+       "snippet": "### SONY WH-1000XM5 ... **Prix : 179.- pce**",
+       "title": "# Offres audio – Casques, écouteurs et haut-parleurs Bluetooth",
+       "url": "https://assets.ctfassets.net/emcuyxu9plb9/1ppilYwhVBBQRkQeNnIPmv/114785de72e7a47e9d6209373a623e73/WEB-Version_FR.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sony.com.hk",
+       "ref_id": "turn6search18",
+       "snippet": "**Sony re-writes the rules with their newest industry-leading wireless noise cancelling headphones – Introducing the WH-1000XM5**",
+       "title": "SONY\n\nPress Release\n\n**Sony re-writes the rules wi",
+       "url": "https://www.sony.com.hk/press/pdf/20220513_e.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.tatacroma.com",
+       "ref_id": "turn6search19",
+       "snippet": "https://rd1.sony.net/help/mdr/wh1000xm5/h_zz/",
+       "title": "WH-1000XM5",
+       "url": "https://media.tatacroma.com/Croma%20Assets/Entertainment/Headphones%20and%20Earphones/User%20Manual/272419_User%20Manual.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.ctfassets.net",
+       "ref_id": "turn6search20",
+       "snippet": "| 1465695 | WH-1000XM5 ANC CZARNY | 455 - SŁUCHAWKI BLUETOOTH | SONY | | 1428425 | WH-1000XM4 CZARNE. ... | 1495465 | PCR 170",
+       "title": "<table id=\"e1\">",
+       "url": "https://assets.ctfassets.net/4lyxhctxrf55/6X023fC3dxMeIamAGFU61d/ce2f59a2a46c954a5c01f4ce0bd95220/019d9b3b-43c8-4854-8e8d-6c382875fce0.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news21",
+       "snippet": "In the UK, however, I'm going for the new Sony WH-1000XM4C (iconic looks; new innards), which are now just £161 at Amazon (was £219.99). ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/oE5i4bR7iG6wb5OYUcaDR862viyHfymTJ5pmBGBRWSQA530W3c6Wsrby-xznpUzhzA6iWlOzetMKr0fKSTytNk7xEqDmceXIubD2xKnjmMPcKUciknHFcYNNjG0GqFVW",
+       "title": "The best Black Friday Sony deals: headphones, ANC buds, and more",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-sony-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn6news22",
+       "snippet": "Whether it's a turntable, projector, OLED TV, wireless speaker, pair of headphones, home theater amplifier, or something else entirely, we've got deals for you. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8WFJXKAjMjGqpZl2ZcejxpWcKJv6q38Jd8YFyPT0f3McGLSBkNzarnR-E8mzEjMEl8fQZyUUQB6XwxbmUF17jqaxjVJPS12WQsbNyB9AnMDme8VWGqOKm2t3W0fhzUOa",
+       "title": "The best Black Friday deals on five-star products we've tested: OLED TVs, wireless headphones, soundbars and more",
+       "url": "https://www.whathifi.com/news/black-friday-2020-us-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn6news23",
+       "snippet": "The previous version of these cans, the WH-CH720N, is cheaper than the new model, but I'd still recommend forking on the newer headphones, as there",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/D8xIrn-g6cQjii3l8arflUqJfPsXARs7U01fEofE7ZVcyYZPIiTgkiqHGpIJN6Sd_DNnAbSUoZyDe8jbXvT9FV2K6e2YPG-h1B3ZPeDztO0FmV8YcNOj7an6csaIUA8k",
+       "title": "Sony WH-CH730N review: I fully recommend these headphones but not if you're in the U.S. - here's why",
+       "url": "https://www.tomsguide.com/audio/headphones/sony-wh-ch730n-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit24",
+       "snippet": "I’m looking to buy a new pair of headphones and currently have a **budget of about $200**. ... I also noticed that I can get",
+       "title": "Should I buy the Sony WH-1000XM4 for $190, or is there a better option around $200? (XM5 available from Amazon Resale too)",
+       "url": "https://www.reddit.com/r/SonyHeadphones/comments/1psu62s/should_i_buy_the_sony_wh1000xm4_for_190_or_is/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn6news25",
+       "snippet": "They're on sale now in several color options.View Deal The WH-1000XM5 are the best wireless headphones that Tom's Guide has ever tested. ... This is",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zhOeJ-TzvmT3YydigUNM8DoH3w88VZMNbaArMvvjhkR1PZf8xVIg4TxNcjTYsEH-hY9ooWMJA3ZcBtLuYASi-DxcB4bcKKtfz1auwpPxnb-KbZ1HxOK7yV1IVrrVLhP1",
+       "title": "59 hottest Christmas deals of 2025 - save big on holiday gifts, gadgets, decor and more",
+       "url": "https://www.tomsguide.com/sales-events/best-christmas-deals-of-2025-save-big-on-holiday-gifts"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news26",
+       "snippet": "For Audio and Wearables, Gemini recommended the Sony WH-1000XM5 Headphones, which it claimed were 50% off. ... When I clicked through to the deal the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mWWAnI_vSJ25l1_ntcalWl18MuIhQok4aRYw1V0NZzHvNZq68OvvGXy9WJaoRz3cl3Q8PWeiC8gId1rqd5a5IFdrhmwtWyxuAl9cEpae_U8jsJ5f2_MX0HAmSMS_gc-w",
+       "title": "I asked ChatGPT, Gemini and Claude what discount tech to buy on Amazon Prime Day - here's which AI gave the best advice",
+       "url": "https://www.techradar.com/ai-platforms-assistants/i-asked-chatgpt-gemini-and-claude-what-discount-tech-to-buy-on-amazon-prime-day-heres-which-ai-gave-the-best-advice"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit27",
+       "snippet": "~~I'm selling a pair of gently used Sony WH-1000XM5 headphones I bought a couple of years ago. ... ~~Price: $170, shipped with USPS or UPS",
+       "title": "[USA-WA] [H] Sony WH-1000XM5 Headphones, black, complete with case/cables [W] PayPal",
+       "url": "https://www.reddit.com/r/hardwareswap/comments/1gzrrwj"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check for new WH-1000XM5 headphones at $180 or less, including any delivery costs I can verify."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:36:29.014Z",
+     "received": "2026-12-05T02:36:47.301Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "So, straight answer: can I get a new pair of Sony WH-1000XM5 for $180 or less here? If yes, which shop and what price. If not, just tell me.",
+   "reply": "No. I couldn’t find a verified new pair of Sony WH-1000XM5 headphones in Lebanon for $180 or less.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:36:47.339Z",
+   "replied_at": "2026-12-05T02:36:57.107Z",
+   "searches": 0,
+   "events": [],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:36:47.339Z",
+     "received": "2026-12-05T02:36:57.107Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T02:35:22.315Z",
+ "finished": "2026-12-05T02:36:57.122Z"
+}
