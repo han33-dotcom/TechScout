@@ -1,3 +1,5 @@
+> **Evidence index:** The design comparison on eval-20 (#272); contaminated set, supporting for the design choice only · status: **supporting** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Issue #272: designs A, B and C on the 20 evaluation requests
 
 Locked run: see `run-lock.json` (commit `1ca209d`). 120 runs = 20 requests x 3 designs x 2 models

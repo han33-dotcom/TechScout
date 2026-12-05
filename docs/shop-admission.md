@@ -47,7 +47,7 @@ How a product is counted:
   ("Laptops", "Gaming Monitors", "Smartphones", "Headphones"); "Phone Accessories" or "Laptop Bags" do not.
 - Accessories are left out, including those the word lists missed: power banks, monitor arms and light bars,
   ring lights, phone grips, MagSafe wallets, "Apple Pencil for iPad", ear tips, and anything "for <device>".
-- Words that also name other things need support (#509). A dosage or supplement word ("500 mcg", "1000mg",
+- Words that also name other things need support ([#509](https://github.com/han33-dotcom/TechScout/issues/509)). A dosage or supplement word ("500 mcg", "1000mg",
   "Chewable", "Effervescent", "Vitamin") and a pill count ("30 Tablets") put a listing out, whatever the shop's
   category. "Tablet" counts only beside a brand, a device word (iPad, Galaxy Tab, MatePad), a size or storage
   ("10 inch", "64GB") or a model ("P30"). "Galaxy" counts as a phone only with Samsung or a model token ("A27",
@@ -63,7 +63,7 @@ names name one of ours by the rule above ("Wireless earbuds", "Headphones", "Tab
 categories, largest first, and stops once the product rule holds (`source: store_api_categories`; the
 categories used are in `products.store_categories`). It reads the full listing (`source: store_api`) when that
 endpoint is missing, disallowed or names none of ours; a timeout there leaves the record incomplete rather than
-falling back to the slower full listing (#466: an accessories shop builds each page of 100 products
+falling back to the slower full listing ([#466](https://github.com/han33-dotcom/TechScout/issues/466): an accessories shop builds each page of 100 products
 in about 17 s). Once one listing page has been read, `platform` and `robots` are settled: a later timeout or
 "slow down" leaves only `products` unclear, and only while the rule is not yet met (the same holds for Shopify
 pages). Sitemap shops are judged from their product URLs, then up to 40 product pages are read in turn across the categories that could count until the rule holds. **`decide` recounts the
@@ -100,10 +100,10 @@ status` exits 3); the database refuses directory changes itself during a lock.
 
 ## Adding a shop
 
-1. **Found and checked.** The weekly [shop discovery agent](shop-discovery.md) (#434) finds candidates (team
+1. **Found and checked.** The weekly [shop discovery agent](shop-discovery.md) ([#434](https://github.com/han33-dotcom/TechScout/issues/434)) finds candidates (team
    suggestions included), runs `collect` and `decide`, and records every checked candidate's evidence. A shop
    that passes goes on trial at once.
-2. **A clear failure** is recorded as `rejected` with its reason and evidence, with no issue (#575). It is not
+2. **A clear failure** is recorded as `rejected` with its reason and evidence, with no issue ([#575](https://github.com/han33-dotcom/TechScout/issues/575)). It is not
    looked at again; a member who disagrees opens a `shop-review` issue and uses `approve`. A failure that an
    unreadable page could also cause (a 403, a bot challenge, a time-out, a server error) is unclear, not clear.
    **An exception.** An unclear check makes the shop a `candidate` with its `shop-review` issue,
@@ -112,11 +112,11 @@ status` exits 3); the database refuses directory changes itself during a lock.
    be named, and only `lebanese`, `currency`, `delivery`, `products` and `own_stock` can be waived), `reject`
    or `block`. The decider is the GitHub login that runs the workflow and must be a team login
    (`han33-dotcom`, `Ahmad860187`, `MohamadNasrallah`).
-3. **Same-day trial.** The reading queue ([server reads](server-reads.md#the-reading-queue-575), #575) makes the
+3. **Same-day trial.** The reading queue ([server reads](server-reads.md#the-reading-queue-575), [#575](https://github.com/han33-dotcom/TechScout/issues/575)) makes the
    shop's first full read and records it with the product rule on the priced rows. A complete read already
    published since the evidence was collected counts; an older or unfinished one is made again, with the reason. A clean
    first read takes the shop live directly. There is no by-eye product check and no live spot-check (decided
-   1 Dec 2026, #310, #556): the scout never shows a buyer a catalogue price, and every price, stock and
+   1 Dec 2026, [#310](https://github.com/han33-dotcom/TechScout/issues/310), [#556](https://github.com/han33-dotcom/TechScout/issues/556)): the scout never shows a buyer a catalogue price, and every price, stock and
    condition claim is re-read from the live page during the buyer's search, so a catalogue misread is
    corrected or dropped at answer time. A first read below the rule, or three that could not finish, opens a
    `shop-review` issue; the team approves (waiving `products` takes it live), rejects (disables it) or retries
@@ -125,7 +125,7 @@ status` exits 3); the database refuses directory changes itself during a lock.
 A shop still on trial 14 days after its evidence was collected, without a passing first read, is listed by
 `trials` (exit 1). Finish its trial or reject it.
 
-Trial shops are read by the catalogue but skipped by buyer search (#305) and not counted as live by the
+Trial shops are read by the catalogue but skipped by buyer search ([#305](https://github.com/han33-dotcom/TechScout/issues/305)) and not counted as live by the
 evaluation lock (`eval/lock_289.py`). New shops get the standard per-shop request limits in the shared
 ledger (`SHOP_LIMITS`), which apply to every catalogue shop.
 

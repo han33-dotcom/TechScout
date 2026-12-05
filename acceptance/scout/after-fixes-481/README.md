@@ -1,3 +1,5 @@
+> **Evidence index:** Blind rerun after the fixes (#481) · status: **supporting** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # #481 after fixes: design A on the sealed new request set
 
 **After fixes, on a new set: not directly comparable with the #289 scores.** Design A (the tool loop, Sol 6.2 at

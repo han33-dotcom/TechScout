@@ -1,6 +1,72 @@
-# Scout agent evaluation
+# Evidence index: every evaluation and what it shows
 
-The scout agent ([design](../../docs/scout-agent.md)) was developed on separate requests and then run once on held-out requests. The held-out results are reported next to the earlier baselines. Every run report keeps the request, each turn's notes and tool calls, the model calls with tokens and USD, the checked offers, and the observations they rest on (URL, UTC time, SHA-256, and the shop data or quoted page text).
+This folder holds the records of every evaluation of Scout: requests, run reports, grades and the results written
+with them. Each folder below has a status, and a banner at the top of its main file repeats it. Folders are never
+moved or deleted, so links from issues and pull requests keep working. Names follow the
+[glossary](../../docs/glossary.md); the order of the designs and why we moved on is in the
+[design history](../../docs/design-history.md).
+
+**Status key**
+
+- **headline**: the results the report leads with.
+- **supporting**: evidence for one criterion.
+- **history**: an earlier design, contract v1, or a set that was seen before; kept for the record.
+- **development**: requests used to build the code; never evidence of quality.
+- **superseded**: replaced by a better run of the same test; not cited.
+
+Results are copied from each folder's own README or results file. Scout Loop is design A and Scout Orchestrator is
+design C in the older files.
+
+| Folder | What it is | Result in one line | Status |
+| --- | --- | --- | --- |
+| [eval-289/](eval-289/README.md) | The holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)): run plan, lock and the 80 run records of Scout Loop and Scout Orchestrator on eval-20 and holdout-20. The graded report and the design choice are in [report.md](eval-289/report.md) ([#308](https://github.com/han33-dotcom/TechScout/issues/308)) | On holdout-20, Scout Loop passed 17 and Scout Orchestrator 15; every baseline passed 3 or fewer. Design choice: Scout Loop | headline |
+| [eval-289/grades/](eval-289/grades/README.md) | Blind grades of all arms on the same 40 requests, in one shuffled pool ([#460](https://github.com/han33-dotcom/TechScout/issues/460)). Tables: [tables.md](eval-289/grades/tables.md) | holdout-20 PASS: Scout Loop 17 (0.64-0.95), Scout Orchestrator 15 (0.53-0.89), best baseline 3; misleading: 1 and 2 | headline |
+| [eval-289/live-check/](eval-289/live-check/README.md) | Live check: 40 sampled offers re-opened on the shops' pages about 24 h later ([#384](https://github.com/han33-dotcom/TechScout/issues/384)). Protocol in the README, results in [results.md](eval-289/live-check/results.md) | 38 of 39 checked offers correct (97%; 87–100%); the one wrong price was off by USD 0.01 (L01) | headline |
+| [eval-289/threshold-381-384/](eval-289/threshold-381-384/README.md) | The pass bar fixed in advance ([#381](https://github.com/han33-dotcom/TechScout/issues/381)) and the paired test against the best baseline ([#384](https://github.com/han33-dotcom/TechScout/issues/384)) | Meets the threshold: no and no (Scout Loop fails T1 on H03; Scout Orchestrator fails T1 and T4). Paired test: supported against every tied best baseline | headline |
+| [eval-289/second-pass/](eval-289/second-pass/README.md) | Scout Loop and Scout Orchestrator once more on holdout-20, a repeat for consistency, not a fresh test ([#471](https://github.com/han33-dotcom/TechScout/issues/471)) | Pass 2: 16/20 and 14/20; both passes 33/40 against 29/40; not significant (exact McNemar p = 0.45) | supporting |
+| [eval-289/strict-rescore/](eval-289/strict-rescore/README.md) | Post hoc re-score of each arm's top pick against same-day evidence ([#308](https://github.com/han33-dotcom/TechScout/issues/308)) | Post hoc. Top picks right 12 of 12 (Scout Loop) and 13 of 13 (Scout Orchestrator); the baselines scored 0.25 to 0.83 | supporting (post hoc) |
+| [eval-289/competitors/](eval-289/competitors/README.md) | Captures of One Souq search, One Souq Ask AI, ChatGPT search and Claude web search on the same 40 requests ([#307](https://github.com/han33-dotcom/TechScout/issues/307)) | 158 of 160 captured; One Souq Ask AI hit its daily limit (no H19, H20) | headline (input) |
+| [eval-289/rules-baseline/](eval-289/rules-baseline/README.md) | Rules only: a catalogue search with fixed rules and no model, on the same 40 requests ([#383](https://github.com/han33-dotcom/TechScout/issues/383)) | holdout-20: 0 PASS of 20 | headline (input) |
+| [comparison-610/](comparison-610/README.md) | The sealed comparison: Scout, ChatGPT (strongest), Claude (strongest) and Same model alone on 20 single requests and 15 buyer cards ([#610](https://github.com/han33-dotcom/TechScout/issues/610), runs [#613](https://github.com/han33-dotcom/TechScout/issues/613), grades [#614](https://github.com/han33-dotcom/TechScout/issues/614)). Results in [grades/](comparison-610/grades/README.md) | Singles PASS: Scout 5/18 or 10/18, Same model alone 4/20 or 13/20 (unverified picks not good / good). No difference passes the claim rule; "TechScout adds value beyond its model" is not supported. The Amendment 9 safety-only recount is post hoc and not a result | headline |
+| [comparison-610/grades/](comparison-610/grades/README.md) | The blind grades and results of the sealed comparison ([#614](https://github.com/han33-dotcom/TechScout/issues/614)). The safety-only recount in it (Amendment 9) was decided after the results were seen and is not a result | No paired test supports "better than" either way; see the folder's README for every count | headline |
+| [eval-20/](eval-20/results.md) | The design comparison of Scout Loop, Scout Pipeline and Scout Orchestrator on GPT-6.2 Sol and Sonnet 5.5 ([#272](https://github.com/han33-dotcom/TechScout/issues/272)). The set is contaminated: supporting for the design choice only | GPT-6.2 Sol: Scout Loop 16 PASS of 20, Scout Pipeline 5, Scout Orchestrator 11 | supporting |
+| [eval-20/regrade-blind/](eval-20/regrade-blind/README.md) | Blind re-grade of the 120 design-comparison answers by two graders ([#309](https://github.com/han33-dotcom/TechScout/issues/309)), the grading method used from then on | Agreement between the two graders in its [summary](eval-20/regrade-blind/summary.md) | supporting |
+| [constraint/](constraint/README.md) | Cost, latency and usage per successful task, from the committed holdout records ([#388](https://github.com/han33-dotcom/TechScout/issues/388)) | Scout Loop USD 0.102 per PASS (33 PASS), Scout Orchestrator USD 0.070 per PASS (29 PASS) | supporting |
+| [constraint/varied/](constraint/varied/README.md) | Scout Loop at run time limits of 60, 90 and 120 s, 3 repeats each, on the development requests ([#388](https://github.com/han33-dotcom/TechScout/issues/388)) | PASS 14, 16 and 14 of 24; USD per PASS 0.116, 0.151 and 0.183 | supporting |
+| [after-fixes-481/](after-fixes-481/README.md) | Blind rerun of Scout Loop after the fixes, on 16 sealed new requests ([#481](https://github.com/han33-dotcom/TechScout/issues/481)) | 10 PASS of 16 (0.39-0.81); 1 misleading (N07) | supporting |
+| [buyer-links-368/](buyer-links-368/README.md) | Blind check of pasted links to sellers outside the directory, on 7 unseen requests ([#368](https://github.com/han33-dotcom/TechScout/issues/368)) | 3 PASS, 4 PARTIAL, 0 FAIL, 0 misleading | supporting |
+| [caching-412/](caching-412/README.md) | Prompt caching in Scout Loop: before and after figures ([#412](https://github.com/han33-dotcom/TechScout/issues/412)) | The prompt reorder changed nothing measurable (cached share 23.3% before, 22.3% after); appended messages cost 44.3% less on development requests | supporting |
+| [reader-583/retest-591-2026-12-04/](reader-583/retest-591-2026-12-04/README.md) | Conversation re-test on the final version `437c4ba`: the reader on the sealed messages, six conversations, eight first searches ([#591](https://github.com/han33-dotcom/TechScout/issues/591)) | All pass by the fixed rules: reader 59/60, no limit loosened; conversations 5/6 end well (at the minimum) | supporting |
+| [simulated-buyers-626/](simulated-buyers-626/README.md) | A cheap model plays a buyer with a hidden goal on synthetic shops ([#626](https://github.com/han33-dotcom/TechScout/issues/626)). Only [run 2](simulated-buyers-626/run-2/README.md) counts | Run 2: 24 of 25 passed; a fail by the fixed rules because of one rule-1 mark (G23) that a person read as a checker mistake | supporting |
+| [simulated-buyers-626/run-2/](simulated-buyers-626/run-2/README.md) | The final simulated-buyers run, on the final version ([#626](https://github.com/han33-dotcom/TechScout/issues/626)) | 25 of 25 finished, 24 passed: a fail by the fixed rules because of one mark (G23) a person read as a checker mistake | supporting |
+| [lebtech-check-40/](lebtech-check-40/README.md) | Side check against LebTech AI mode, 40 new questions, both run at the same time ([#680](https://github.com/han33-dotcom/TechScout/issues/680)) | Scout 10 or 27 of 40, LebTech AI mode 8 or 7 of 40 (unverified picks not good / good); can't call either arm better on PASS | supporting |
+| [robustness/](robustness/README.md) | Eight edge cases, bad input and attacks (R01-R08) | What happened in each case: [Edge cases, bad input and attacks](#edge-cases-bad-input-and-attacks). No pass count is stated. Run under contract v1, before the buyer-links work (#368) | history |
+| [flow-comparison/](flow-comparison/results.md) | Four Scout variants on 16 requests, 28 Nov, measured before the #273 checker | By the fixed rules Scout Pipeline ranked first; misleading statements: Scout Loop 2, Scout Orchestrator 1, the two code-written designs 0 | history |
+| [heldout/](heldout/README.md) | Contract v1 held-out run of 28 Nov: the frozen 20 and the reserved six | Frozen 20: 0/10 complete answers with a verified payable total; the gate fails. Reserved six: 3/6 under one standard | history |
+| [postfix-diagnostic/](postfix-diagnostic/README.md) | Four contract v1 cases rerun after their grades were read | Not a held-out score; the fixes behaved as intended live | history |
+| [after-fix-forward-481/](after-fix-forward-481/README.md) | Scout Loop rerun on the #481 set after fix-forward; not blind ([#481](https://github.com/han33-dotcom/TechScout/issues/481)) | 7 PASS of 16 (0.23-0.67); 0 misleading | history |
+| [development/](development/README.md) | Iteration 2 reports of the eight development requests, contract v1 | Useful answers: 8/8 (iteration 1: 6/8) | development |
+| [development-607/](development-607/README.md) | Scout on the development requests, three runs each, before the #608 fixes ([#607](https://github.com/han33-dotcom/TechScout/issues/607)) | 18 / 24 PASS (builder's grading, not blind); pass^3 5 / 8 | development |
+| [fixes-689/](fixes-689/README.md) | Before and after checks of the fixes in PR [#689](https://github.com/han33-dotcom/TechScout/issues/689), written knowing the bugs | Clearly typed change applied: 1 / 6 before, 6 / 6 after; simulated buyers 25 / 25 both times | development |
+| [chat-review-665/](chat-review-665/README.md) | Causes and fixes for the review of the hosted chat on 3 Dec, with five conversations replayed before and after ([#665](https://github.com/han33-dotcom/TechScout/issues/665)) | Nine findings and seven smaller ones traced to causes; one replay each, before and after | development |
+| [fresh-609/](fresh-609/README.md) | Ten new conversations for rehearsing the live demo ([#609](https://github.com/han33-dotcom/TechScout/issues/609)) | Not run yet (as its README states) | development |
+| [reader-583/](reader-583/README.md) | Reader messages, development conversations and the pass rules for the conversation tests ([#583](https://github.com/han33-dotcom/TechScout/issues/583)), with the development runs in [development-mixed/](reader-583/development-mixed/README.md), [development-conversations-runs/](reader-583/development-conversations-runs/) and [development-runs.md](reader-583/development-runs.md) | Reader development run 3 on the visible half: 60 / 60 | development |
+| [requests/](requests/README.md) | The request files of every set. The expectations are kept in separate `*-expectations.json` files | — | development |
+| [lebtech-check/](lebtech-check/README.md) | First side check against LebTech AI mode, 10 questions ([#680](https://github.com/han33-dotcom/TechScout/issues/680)) | Scout 3 or 5 of 10, LebTech AI mode 1 of 10; can't tell the two apart | superseded by [lebtech-check-40/](lebtech-check-40/README.md) |
+| [simulated-buyers-626/run-1-incomplete/](simulated-buyers-626/run-1-incomplete/README.md) | First simulated-buyers run, cut off when the laptop was shut down | Not complete: 16 of 25 chats finished, 14 passed | superseded by [run 2](simulated-buyers-626/run-2/README.md) |
+| [reader-583/gate-591/](reader-583/gate-591/README.md) | First run of the conversation tests, 3 Dec, code `91d508f` ([#591](https://github.com/han33-dotcom/TechScout/issues/591)) | Reader 60/60; conversations 5/6; by the fixed rules the test passes | superseded by [the re-test](reader-583/retest-591-2026-12-04/README.md) |
+
+**Loose files in this folder**
+
+| File | What it is |
+| --- | --- |
+| [rubric-v2.md](rubric-v2.md) | The grading rubric used from the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) on: the blind graders' instructions for PASS, PARTIAL, FAIL, misleading, useful answers and correct refusals |
+| [rubric-comparison.md](rubric-comparison.md) | The rubric of the sealed comparison ([#612](https://github.com/han33-dotcom/TechScout/issues/612)): graders mark facts, and code derives PASS, PARTIAL and FAIL |
+| [run-lock.json](run-lock.json) | The lock of the contract v1 held-out run of 28 Nov: commit `cdf26b7`, GPT-6.1 Sol, prompt scout-1, limits and shop directory hash |
+
+## Contract v1 records (28 November)
+
+The sections below describe the contract v1 Scout runs of 28 November and are kept as history.
 
 ## Corrections and current rule (28 November)
 

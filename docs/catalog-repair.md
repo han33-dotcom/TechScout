@@ -8,8 +8,8 @@ itself: a person applies every change.
 
 ## Trigger
 
-The health checks (`app/scout/catalog_health.py`, #304) post one comment per alert on the issue
-labelled `catalogue-health` (#318). Each comment carries one JSON line:
+The health checks (`app/scout/catalog_health.py`, [#304](https://github.com/han33-dotcom/TechScout/issues/304)) post one comment per alert on the issue
+labelled `catalogue-health` ([#318](https://github.com/han33-dotcom/TechScout/issues/318)). Each comment carries one JSON line:
 `{"shop_id", "check", "value", "run_id"}`.
 
 The `Catalogue repair` workflow (`.github/workflows/catalog-repair.yml`) starts in three ways:
@@ -33,7 +33,7 @@ The agent skips:
   before any GitHub call, ledger job, shop read or model call, so they cost nothing and use none of the
   day's attempts. `repair scan` drops these and the skips above before its cap of 3, so they never take
   a real alert's place (they are still listed as skipped in the summary);
-- a `read_status` of `not in report` (#408): the refresh was killed or cut short before the shop wrote
+- a `read_status` of `not in report` ([#408](https://github.com/han33-dotcom/TechScout/issues/408)): the refresh was killed or cut short before the shop wrote
   its report line. That is a run problem (step timeout, cancelled job), not a registry problem, and the
   next run resumes the shop. It is skipped the same way, before any call, with a note saying so;
 - an alert that already has a repair comment on the issue.
@@ -87,7 +87,7 @@ HTTP 429, a bot challenge) but serve a normal connection fine. In the dry run of
 46329544984), `tech_zone` refused every read from GitHub with HTTP 403. The run before, from a team PC,
 had read 3,768 rows from it, and minutes later its home page and robots.txt answered HTTP 200 from a
 laptop. Even so, the model proposed disabling it, and the code checks accepted that. The same night, 13
-Shopify shops answered GitHub's runners with HTTP 429 (#354). Such shops are not broken: disabling them
+Shopify shops answered GitHub's runners with HTTP 429 ([#354](https://github.com/han33-dotcom/TechScout/issues/354)). Such shops are not broken: disabling them
 would remove good shops from the catalogue.
 
 **The rule.** A shop whose catalogue read succeeded (status `ok`, rows > 0) in a run that started in the
@@ -120,7 +120,7 @@ does not count, and failed runs in between do not reset the 14 days.
 - how many of the repair's reads the shop refused, and how (for example HTTP 403);
 - the last successful read: run id, start time, rows and priced rows, and the run's mode and trigger;
 - that the shop most likely blocks or throttles datacenter addresses, and that it must not be disabled;
-- the fix: read it from another address (a team PC or a self-hosted runner) or with the approach in #354
+- the fix: read it from another address (a team PC or a self-hosted runner) or with the approach in [#354](https://github.com/han33-dotcom/TechScout/issues/354)
   (slower pacing, Shopify's agent interface);
 - never to bypass the shop's protection (no browser imitation, no rotating addresses).
 
@@ -197,7 +197,7 @@ database for a development dry run.
 
 - **Not yet run live.** It is tested only offline, on synthetic alerts, shops and a scripted model.
   GitHub, the model and (in most tests) the ledger are fakes; one test class uses a fixture ledger.
-  It goes live when the proving runs (#325) post real alerts and the settings above exist.
+  It goes live when the proving runs ([#325](https://github.com/han33-dotcom/TechScout/issues/325)) post real alerts and the settings above exist.
 - **Registry fixes only.** Code fixes are suggestions in a comment, for the catalogue track.
 - **Detection decides the platform.** A shop that challenges product pages but not its home page still
   detects as its platform. The agent can disable it with a reason, but cannot mark it `blocked`.

@@ -4,7 +4,7 @@ This is the analysis for [#383](https://github.com/han33-dotcom/TechScout/issues
 alone struggle" part of [#385](https://github.com/han33-dotcom/TechScout/issues/385) (criterion 3) and the
 baseline part of criterion 4.
 
-The rules-only arm answered the same 40 requests as the #289 evaluation, against the same pinned catalogue
+The rules-only arm answered the same 40 requests as the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)), against the same pinned catalogue
 snapshot (run `20261130T105604Z-20de33`). It matches request words to listings and then takes the cheapest
 listing, with no model. The method is in [`eval/rules_baseline.md`](../../eval/rules_baseline.md#method). Its
 answers were graded blind in one pool with every other arm ([#460](https://github.com/han33-dotcom/TechScout/pull/460))
@@ -171,7 +171,7 @@ In fairness, the rules are not useless on every request:
   E19 (JBL Tune 520BT, Classic Phones USD 27) is also the right product.
 - **Opt-in condition is read correctly.** H02 ("Used or open box is fine … iPhone 13 with 128 GB") returned a
   used iPhone 13 128 GB at Technodel for USD 280, labelled "condition: used". H11 returned a Galaxy S24 FE
-  8/256 GB at USD 725. Both buyers had opted in to used offers. (The #460 grades README lists H02 as "a used
+  8/256 GB at USD 725. Both buyers had opted in to used offers. (The blind-grading README ([#460](https://github.com/han33-dotcom/TechScout/issues/460)) lists H02 as "a used
   iPhone without opt-in"; the request does opt in, and the failure was the missing evidence.)
 - **A spec-led needs request can land.** E16 (27-inch 1440p office monitor under USD 250) returned a KOORUI 27-inch
   2560x1440 monitor at USD 180, within the ceiling. It gave one pick and no reasons, and it is on the

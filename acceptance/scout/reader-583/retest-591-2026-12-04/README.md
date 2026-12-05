@@ -1,3 +1,5 @@
+> **Evidence index:** Conversation re-test on the final version (#591) · status: **supporting** · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Conversation re-test on the final version (#591), 4 December 2026
 
 One run of each part on the final version, commit `437c4ba`, clean tree, under the rules fixed in

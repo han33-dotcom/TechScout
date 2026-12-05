@@ -1,7 +1,7 @@
 # Scout as a conversation: feasibility and design (#579)
 
 **Approved by Hasan on 2 Dec 2026, with all five recommendations.** **Built and merged by 3 Dec 2026**, behind
-`TECHSCOUT_CONVERSATION`, which stays off on the hosted demo until [#593](https://github.com/han33-dotcom/TechScout/issues/593).
+`TECHSCOUT_CONVERSATION`, on on the hosted TechScout page since 3 Dec 2026 ([#593](https://github.com/han33-dotcom/TechScout/issues/593)).
 How it was built, and where the code differs from this design, is in [scout-agent.md](scout-agent.md#what-code-still-enforces)
 and [scout-demo-api.md](scout-demo-api.md#conversation-api-behind-techscout_conversation). The study below was written
 against main `adb58f8`, before any product code, with no paid model or shop called. **Measured** means from recorded runs, or from running today's code offline. **Estimated** is calculated
@@ -55,7 +55,7 @@ certainty on simple replies, with a model run that can handle any mix of request
 
 | # | Change | Who | Replaces | Issue |
 |---|---|---|---|---|
-| 1 | **One multi-step run per buyer message** for turns that need judgment. It reuses the existing tool loop and may re-check shown offers, search, compare or ask, in any order, within today's turn limits (120 s, $1, 40 calls, 220 shop requests). The reader updates the list first and code guards it; every claim is checked on pages read in that run; earlier offers are leads, not evidence. **Status: hybrid, the default since 3 Dec 2026** (`app/scout/conversation_hybrid.py`): the run takes the turns that need judgment, and a question about shown cards that code's answer fully covers is answered by code from pages re-read that turn (about 9 s instead of 35-48 s). Chosen by the pre-registered comparison on eight mixed development conversations: no safety break, 5 of 11 mixed turns fully handled against 5 on the run for every turn (`steps`, which had one rule 2 mark) and 4 on the table ([runs](../acceptance/scout/reader-583/development-mixed/runs/2026-12-03/README.md)). `steps` (the run for every judgment turn, the default from earlier that day after the six development conversations: [runs](../acceptance/scout/reader-583/development-conversations-runs/2026-12-03-steps/README.md)) stays selectable; `TECHSCOUT_CONVERSATION_TURNS=table` selects the fallback. | Hasan | Section 1's table as the main path. The table stays as the fallback, behind a switch. | [#585](https://github.com/han33-dotcom/TechScout/issues/585) |
+| 1 | **One multi-step run per buyer message** for turns that need judgment. It reuses the existing Scout Loop (design A) and may re-check shown offers, search, compare or ask, in any order, within today's turn limits (120 s, $1, 40 calls, 220 shop requests). The reader updates the list first and code guards it; every claim is checked on pages read in that run; earlier offers are leads, not evidence. **Status: hybrid, the default since 3 Dec 2026** (`app/scout/conversation_hybrid.py`): the run takes the turns that need judgment, and a question about shown cards that code's answer fully covers is answered by code from pages re-read that turn (about 9 s instead of 35-48 s). Chosen by the pre-registered comparison on eight mixed development conversations: no safety break, 5 of 11 mixed turns fully handled against 5 on the run for every turn (`steps`, which had one rule 2 mark) and 4 on the table ([runs](../acceptance/scout/reader-583/development-mixed/runs/2026-12-03/README.md)). `steps` (the run for every judgment turn, the default from earlier that day after the six development conversations: [runs](../acceptance/scout/reader-583/development-conversations-runs/2026-12-03-steps/README.md)) stays selectable; `TECHSCOUT_CONVERSATION_TURNS=table` selects the fallback. | Hasan | Section 1's table as the main path. The table stays as the fallback, behind a switch. | [#585](https://github.com/han33-dotcom/TechScout/issues/585) |
 | 2 | **Budget first.** A broad request with no budget gets the budget question, written by code. At most two questions; "Just show me options" always works; exact models and links are searched at once. | Hasan | "use first, then budget" (section 1, row 4) | [#585](https://github.com/han33-dotcom/TechScout/issues/585) |
 | 3 | ~~**Clear loosening applies at once** ("I can go to $1200", "used is fine"); an unclear change is asked, with a tap or a typed yes; a stricter change applies at once.~~ **Replaced by row 13.** | Hasan | none: matches section 2, built in [#621](https://github.com/han33-dotcom/TechScout/pull/621) | [#582](https://github.com/han33-dotcom/TechScout/issues/582) |
 | 4 | **Spare offers.** Later turns may show any offer the search already opened, not only the three shown, each re-read before it is shown. The first search makes no extra reads. | Hasan | re-reading only the shown survivors (section 1, row 6) | [#587](https://github.com/han33-dotcom/TechScout/issues/587) |
@@ -77,7 +77,7 @@ switch stays off until [#591](https://github.com/han33-dotcom/TechScout/issues/5
 
 ### Revision, 4 Dec 2026: plainly typed looser changes apply at once
 
-In the #610 comparison's cards Scout broke "change followed" on 5 of 15: a buyer typed "used is fine", "raise it to
+In the cards of the sealed comparison ([#610](https://github.com/han33-dotcom/TechScout/issues/610)) Scout broke "change followed" on 5 of 15: a buyer typed "used is fine", "raise it to
 $100" or "512GB", Scout asked for a one-tap yes, the buyer's next reply was not a bare "yes", the question was dropped,
 and Scout asked it again. Ahmad's change, approved by Hasan (`docs/decisions.md`, 4 Dec):
 
@@ -123,7 +123,7 @@ screen that brings the same cards back now keeps their order. The ask-once rule 
 
 | Need | Today | Verdict |
 |---|---|---|
-| Tool loop, shop reads, catalogue search | `ScoutAgent.run`: one run, with its own `Evidence` | **Reuse:** one buyer message that needs shops is one run |
+| Scout Loop, shop reads, catalogue search | `ScoutAgent.run`: one run, with its own `Evidence` | **Reuse:** one buyer message that needs shops is one run |
 | Fact checks | `check_offers`, `unsupported_claims`, `unsupported_amounts` | **Reuse, new inputs:** they read the ceiling and used opt-in from `request['text']` |
 | Questions | `status: clarify`, free text; forbidden when a use *or* budget is stated | **Change** on the page |
 | Follow-ups | `follows` after clarify only; joins buyer messages; refuses short replies | **Replace** |
@@ -147,7 +147,7 @@ screen that brings the same cards back now keeps their order. The ask-once rule 
 
 ## Time
 
-From the 40 recorded design A runs of #289 (Sol 6.2, medium effort; only timing, cost and size fields were used).
+From the 40 recorded Scout Loop runs of the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) (GPT-6.2 Sol, medium effort; only timing, cost and size fields were used).
 
 | Measured | Median | p90 / max |
 |---|---|---|
@@ -157,14 +157,14 @@ From the 40 recorded design A runs of #289 (Sol 6.2, medium effort; only timing,
 | Call that writes the answer | 17.0 s | 20.5 s |
 | `search` tool / `open` one product | 2.7 s / 0.9 s | p90 5.8 / 3.0 s; max 12.5 / 10.3 s |
 
-With buyer links and more live shop reads (#368, 7 runs): median **86 s**, worst 107 s. One hosted run: 17 s.
+With buyer links and more live shop reads ([#368](https://github.com/han33-dotcom/TechScout/issues/368), 7 runs): median **86 s**, worst 107 s. One hosted run: 17 s.
 
 | Turn (estimated) | Steps | Time |
 |---|---|---|
 | Ask, acknowledge | reader | 5–8 s |
 | Refine shown options | reader, re-read up to 3 pages, code reply | 7–12 s |
 | Compare, explain, choose | reader, re-read, short writing call | 15–25 s |
-| New search | reader, then the tool loop | 47 s median, 60 s p90, up to about 110 s |
+| New search | reader, then Scout Loop | 47 s median, 60 s p90, up to about 110 s |
 
 Chat pace is realistic for perhaps half of turns (estimated mix) and **not** for searches. The catalogue can supply leads
 and shape a question, but cannot answer a price or stock question: its rows aren't evidence read in the current run.
@@ -190,7 +190,7 @@ cap); a search gets at most 6 KB of it. A search's own pages are trimmed as toda
 
 ## Model ability
 
-- **Measured:** Arabic or Arabizi first messages, 7 of 8 passes (4 requests × designs A and C, #289). Vague requests that
+- **Measured:** Arabic or Arabizi first messages, 7 of 8 passes (4 requests × Scout Loop and Scout Orchestrator (design C), holdout evaluation [#289](https://github.com/han33-dotcom/TechScout/issues/289)). Vague requests that
   must be asked about, 4 of 4 (2 requests × both designs).
 - **Unknown:** follow-ups, "the second one", likes and rejections, changes of mind, short Arabizi replies. No recorded run
   covers them. Code resolves ordinals and clicks, so the model guesses less. Test A (about $1) must pass before switch-on.
@@ -213,7 +213,7 @@ cap); a search gets at most 6 KB of it. A search's own pages are trimmed as toda
 `eval/run_scout.py` and the command line keep calling `ScoutAgent` as today; an offline test proves the first-search prompt
 and input are byte-identical. On the page, a first message that goes to search passes the buyer's exact words to that same
 path, so the results still describe that **search**. They don't describe the page's decision to ask first, or any later
-turn: those are new and untested. (Main already differs from the locked #289 version through later fixes.) No lock is active.
+turn: those are new and untested. (Main already differs from the locked [#289](https://github.com/han33-dotcom/TechScout/issues/289) version through later fixes.) No lock is active.
 
 | Test | Size | Cost (est.) | Pass rule, fixed before running |
 |---|---|---|---|
@@ -234,9 +234,9 @@ tests, the report must say "works in offline tests; live follow-up quality not m
 | A follow-up is misread | visible removable chips; code checks; unclear changes are asked |
 | Feels slow | quick turns have their own lane; progress; Stop |
 | More shop requests | re-read only what is shown; 220 a turn as today, 600 a conversation |
-| Collides with the shop list (#556, #575) or the page redesign | separate files; no shop-list file is touched |
+| Collides with the shop list ([#556](https://github.com/han33-dotcom/TechScout/issues/556), [#575](https://github.com/han33-dotcom/TechScout/issues/575)) or the page redesign | separate files; no shop-list file is touched |
 | Breaks the demo | `TECHSCOUT_CONVERSATION=off` keeps today's page |
-| Too late for the report and demo (#394–#396) | decision 2 |
+| Too late for the report and demo ([#394](https://github.com/han33-dotcom/TechScout/issues/394)–[#396](https://github.com/han33-dotcom/TechScout/issues/396)) | decision 2 |
 
 ---
 
@@ -516,5 +516,5 @@ Today "khalliha 600$" sets no maximum, "eh" is refused and "bala mosta3mal" turn
 
 Sources: [scout agent](scout-agent.md), [buyer contract](buyer-product-contract.md),
 [shared accounting](shared-accounting.md), [hosted demo](hosted-demo.md), [server reads](server-reads.md),
-[rules baseline](grading/rules-baseline-analysis.md), `app/scout/`, the recorded #289 design A runs (`var/scout-eval/289`)
-and #368 runs (`acceptance/scout/buyer-links-368`).
+[rules baseline](grading/rules-baseline-analysis.md), `app/scout/`, the recorded Scout Loop runs of the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289); `var/scout-eval/289`)
+and of buyer links ([#368](https://github.com/han33-dotcom/TechScout/issues/368); `acceptance/scout/buyer-links-368`).

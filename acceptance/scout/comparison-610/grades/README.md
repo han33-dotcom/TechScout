@@ -1,3 +1,5 @@
+> **Evidence index:** Sealed comparison: grades and results · status: **headline** · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Comparison #610: blind grades and results (#614)
 
 Graded on 4 Dec 2026 by `eval/grade_compare.py`. Graders: Gemini 4 Carbon and Grok 4.7, with Qwen4 Max as tie-break, all

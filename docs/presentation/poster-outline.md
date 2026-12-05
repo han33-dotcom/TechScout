@@ -29,27 +29,27 @@ Every number cites a committed file at the submission tag `TODO(#394)`.
 
 ## 3. Results against baselines (centre, largest)
 
-- Bar chart: holdout-20 PASS rate with Wilson 95% intervals for TechScout A 17/20 (0.64-0.95) and C
+- Bar chart: holdout-20 PASS rate with Wilson 95% intervals for Scout Loop (design A) 17/20 (0.64-0.95) and Scout Orchestrator (design C)
   15/20 (0.53-0.89), One Souq search 3/20, One Souq Ask AI 3/18, ChatGPT 2/20, Claude 2/20, rules-only
   0/20 ([tables](../../acceptance/scout/eval-289/grades/tables.md#holdout-20-fresh-the-headline)). Which
-  design is shown as TechScout: A and C within the grader margin on holdout-20; second pass pending
-  (#308). `TODO(#308)`.
-- Misleading answers per arm: A 1, C 2; baselines 13-18, as upper bounds (their dossiers carry less
+  design is shown as TechScout: Scout Loop and Scout Orchestrator within the grader margin on holdout-20; second pass pending
+  ([#308](https://github.com/han33-dotcom/TechScout/issues/308)). `TODO(#308)`.
+- Misleading answers per arm: Scout Loop 1, Scout Orchestrator 2; baselines 13-18, as upper bounds (their dossiers carry less
   evidence).
-- Threshold in one line: both designs miss T1 (zero misleading); T2-T4 `TODO(#381 part 2)`.
-- Cost per successful task and median seconds `TODO(#388)`; run cost over 40 requests A USD 3.59,
-  C USD 2.03.
-- Footnote: blind grading by two model families with a tie-break, all arms in one shuffled pool; #289
+- Threshold in one line: both designs miss threshold rule T1 (zero misleading); T2-T4 `TODO(#381 part 2)`.
+- Cost per successful task and median seconds `TODO(#388)`; run cost over 40 requests Scout Loop USD 3.59,
+  Scout Orchestrator USD 2.03.
+- Footnote: blind grading by two model families with a tie-break, all arms in one shuffled pool; holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289))
   verdict agreement 85.9% (kappa 0.704)
   ([agreement](../../acceptance/scout/eval-289/grades/README.md#grader-agreement-g1-vs-g2-before-the-tie-break-277-answers-graded-by-both)).
-  eval-20 contaminated, not judged. A manual-search arm (#382) was dropped before any search.
+  eval-20 contaminated, not judged. A manual-search arm ([#382](https://github.com/han33-dotcom/TechScout/issues/382)) was dropped before any search.
 
 ## 4. Failure Matrix highlight and security result (lower half)
 
 - Failure Matrix: 12 realistic failures, each tested end to end offline; the highlight is the provider
   timing out after pages were read, with every model call booked once and no zero amount shown
   ([Failure Matrix](../failure-matrix.md)).
-- A fault found from a trace: USD 5.19 laptop verified before #283, flagged after
+- A fault found from a trace: USD 5.19 laptop verified before [#283](https://github.com/han33-dotcom/TechScout/issues/283), flagged after
   ([replay](../grading/traces.md#results-committed-in-replay-387)).
 - Security: injected page text and private addresses stay blocked, legitimate shops still work
   ([threat model](../threat-model.md#threats-controls-tests-and-residual-risk),
@@ -60,7 +60,7 @@ Every number cites a committed file at the submission tag `TODO(#394)`.
 
 - QR code to `GRADING.md`.
 - Offline, no keys: `python -m unittest discover -s tests -v`; the main tables replay `TODO(#394)`.
-- Live demo URL `TODO(#396)`.
+- Hosted TechScout page URL `TODO(#396)`.
 - Limits in one line: social-media-only sellers, no voice or photo, prices before VAT and delivery, n = 20.
 
 ## Production

@@ -1,3 +1,5 @@
+> **Evidence index:** Prompt caching (#412) · status: **supporting** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Prompt caching in the scout (#412)
 
 Issue #412 asked four things: how much of each role's input the provider already serves from its prompt cache, a

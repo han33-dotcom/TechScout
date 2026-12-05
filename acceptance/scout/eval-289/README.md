@@ -1,3 +1,5 @@
+> **Evidence index:** The holdout evaluation (#289): run plan, lock and run records · status: **headline** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # #289 day-2 runbook: lock and 80 runs
 
 Designs A (tool loop) and C (team) on Sol 6.2 at medium effort, once each over eval-20 (E01-E20) and

@@ -1,3 +1,5 @@
+> **Evidence index:** LebTech check 40 (#680), a side check · status: **supporting** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # TechScout against LebTech's AI mode: 40 new questions, both run at the same time
 
 Written on 4 Dec 2026 for [#680](https://github.com/han33-dotcom/TechScout/issues/680), before any run of either arm.

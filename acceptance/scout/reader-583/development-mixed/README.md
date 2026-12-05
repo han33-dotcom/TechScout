@@ -1,3 +1,5 @@
+> **Evidence index:** Mixed development conversations, pre-registration (#585) · status: **development** · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Mixed development conversations: table, hybrid and steps (#585, pre-registered)
 
 Written and committed **before any paid run** of this comparison. The results go in a separate README beside the run

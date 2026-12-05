@@ -1,3 +1,5 @@
+> **Evidence index:** Buyer links to sellers outside the directory (#368) · status: **supporting** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Buyer links to sellers outside the directory: blind check on unseen requests (#368)
 
 The last acceptance box of #368: "Checked on unseen requests with pasted links". This check ran design A, the scout

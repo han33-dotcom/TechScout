@@ -1,3 +1,5 @@
+> **Evidence index:** Rerun on the #481 set after fix-forward, not blind · status: **history** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # #481 after fix-forward, not blind: design A rerun on the #481 set
 
 **After fix-forward, not blind. This is not an unseen-set score.** The 16 requests of #481 (N01-N16) and their

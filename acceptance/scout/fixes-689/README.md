@@ -1,3 +1,5 @@
+> **Evidence index:** Before and after checks of the PR #689 fixes · status: **development** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # PR #689: the fixes, before and after, on development checks (4 Dec 2026)
 
 **Not an evaluation result.** These checks were written knowing the five bugs, to see whether the fixes work in live

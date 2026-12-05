@@ -13,7 +13,7 @@ Start the [buyer worker](buyer-api.md) against the same database to process sear
 
 ## Buyer page
 
-The buyer page is the scout demo page: `python -m app.scout.server` (http://127.0.0.1:8010). The React UI of the retired flow was removed on 1 Dec 2026 and is kept at the `archive/react-ui` tag.
+The buyer page is the TechScout page: `python -m app.scout.server` (http://127.0.0.1:8010). The React UI of the retired flow was removed on 1 Dec 2026 and is kept at the `archive/react-ui` tag.
 
 ## Database and evidence
 
