@@ -174,6 +174,27 @@ class CoordinatorTests(unittest.TestCase):
             self.assertEqual([(r['item'], r['event']) for r in rows],
                              [('S01', 'start'), ('S01', 'end'), ('C01', 'start'), ('C01', 'end')])
 
+    def test_two_items_at_a_time_use_their_own_workers_and_share_the_budget(self):
+        calls, lock = [], __import__('threading').Lock()
+
+        def agentic(i, usd):
+            with lock:
+                calls.append(('agentic', i, usd))
+            return 0
+
+        def others(i, w):
+            with lock:
+                calls.append(('others', i, w))
+            return 0
+        steps = SimpleNamespace(agentic=agentic, others=others, read=lambda: calls.append(('read',)))
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(stage1.run(self.args(tmp, '2'), steps, ['S01', 'S02', 'S03'], emit=lambda *a: None,
+                                        at_once=2), 0)
+            self.assertEqual(sorted(c[1] for c in calls if c[0] == 'others'), ['S01', 'S02', 'S03'])
+            self.assertEqual({c[2] for c in calls if c[0] == 'agentic'}, {Decimal('1.00')})   # 2 left, 2 at once
+            self.assertTrue({c[2] for c in calls if c[0] == 'others'} <= {0, 1})
+            self.assertEqual(calls[-1], ('read',))
+
     def test_a_stopped_runner_stops_after_its_item(self):
         steps = SimpleNamespace(agentic=lambda i, usd: 0, others=lambda i: 1, read=lambda: None)
         with tempfile.TemporaryDirectory() as tmp:

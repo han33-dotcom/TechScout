@@ -74,21 +74,21 @@ class Steps:
                           '--out', str(self.out / 'agentic' / item), '--stop-usd', str(usd),
                           '--catalog-run', a.catalog_run, '--live'])
 
-    def others(self, item: str) -> int:
+    def others(self, item: str, worker: int = 0) -> int:
         a = self.args
-        setup = ['--work', str(a.work), '--lebtech-home', str(a.lebtech_home)]
+        setup = ['--work', str(a.work), '--lebtech-home', str(lebtech_home(a, worker))]
         for app in ('codex', 'claude'):
             if getattr(a, app, None):
                 setup += [f'--{app}', str(getattr(a, app)), f'--{app}-home', str(getattr(a, f'{app}_home'))]
         return self.call(f'{item}-others', 'eval.cli_runs_613',
-                         ['run', '--requests', str(a.items), *self.items_argv(), '--out', str(self.out / 'cli'),
+                         ['run', '--requests', str(a.items), *self.items_argv(), '--out', str(cli_out(self.out, worker)),
                           '--arms', *apps.STAGE1_ARMS, '--ids', item, *setup, '--live'])
 
     def export(self) -> None:
         to = self.out / 'transcripts'
-        if (self.out / 'cli' / 'records').exists():
-            self.call('export', 'eval.cli_runs_613', ['export', '--out', str(self.out / 'cli'), '--to', str(to),
-                                                      '--partial'])
+        for cli in sorted(self.out.glob('cli*')):         # one folder per worker running items at the same time
+            if (cli / 'records').exists():
+                self.call('export', 'eval.cli_runs_613', ['export', '--out', str(cli), '--to', str(to), '--partial'])
         for folder in sorted((self.out / 'agentic').glob('*')):
             if folder.is_dir():
                 self.call('export', 'experiments.agentic.run', ['export', '--out', str(folder),
@@ -105,6 +105,16 @@ class Steps:
         self.call('links', 'eval.grade_links', [*base, '--retry-slowed', '--product-data'])
 
 
+def cli_out(out: Path, worker: int) -> Path:
+    return out / ('cli' if worker == 0 else f'cli-{worker}')
+
+
+def lebtech_home(args, worker: int) -> Path:
+    home = Path(args.lebtech_home) / f'w{worker}' if worker else Path(args.lebtech_home)
+    home.mkdir(parents=True, exist_ok=True)
+    return home
+
+
 def spent(out: Path) -> Decimal:
     """The experiment's metered spending so far, over its item folders (booked or held)."""
     from experiments.agentic.run import Store
@@ -117,7 +127,9 @@ def log(out: Path, **row) -> None:
 
 
 def run(args, steps: Steps, ids: list[str], *, every: float = READ_EVERY_S, clock=time.monotonic,
-        emit=print) -> int:
+        emit=print, at_once: int = 1) -> int:
+    if at_once > 1:
+        return run_parallel(args, steps, ids, at_once, every=every, clock=clock, emit=emit)
     out = Path(args.out).resolve()
     for item in ids:
         left = Decimal(str(args.agentic_usd)) - spent(out)
@@ -145,6 +157,54 @@ def run(args, steps: Steps, ids: list[str], *, every: float = READ_EVERY_S, cloc
         if any(codes.values()):
             emit(f'STOPPED after {item}: a runner stopped (see {out / "logs"})')
             return 1
+    return 0
+
+
+def run_parallel(args, steps: Steps, ids: list[str], at_once: int, *, every: float, clock, emit) -> int:
+    """``at_once`` items at the same time, each with all six arms together; one reader for everyone's links. The
+    experiment's limit is shared: each item gets what is left divided by the items that may run with it."""
+    out = Path(args.out).resolve()
+    queue, lock, failed = list(ids), threading.Lock(), []
+
+    def worker(w: int) -> None:
+        while not failed:
+            with lock:
+                if not queue:
+                    return
+                item = queue.pop(0)
+                left = Decimal(str(args.agentic_usd)) - spent(out)
+            if left <= 0:
+                log(out, item=item, event='not_started', reason='agentic budget used')
+                failed.append(item)
+                return
+            share = (left / at_once).quantize(Decimal('0.01'))
+            codes: dict = {}
+            log(out, item=item, event='start', worker=w, agentic_usd_left=str(left), agentic_usd_item=str(share))
+            emit(f'{utc_now()} {item}: six arms start (worker {w})')
+            pair = [threading.Thread(target=lambda k=k, f=f: codes.__setitem__(k, f()), daemon=True)
+                    for k, f in (('agentic', lambda: steps.agentic(item, share)), ('others', lambda: steps.others(item, w)))]
+            for t in pair:
+                t.start()
+            for t in pair:
+                t.join()
+            log(out, item=item, event='end', worker=w, codes=codes)
+            emit(f'{utc_now()} {item}: done, codes {codes}')
+            if any(codes.values()):
+                failed.append(item)
+    workers = [threading.Thread(target=worker, args=(w,), daemon=True) for w in range(at_once)]
+    for t in workers:
+        t.start()
+    last = clock()
+    while any(t.is_alive() for t in workers):
+        for t in workers:
+            t.join(timeout=5)
+        if clock() - last >= every and any(t.is_alive() for t in workers):
+            steps.read()
+            last = clock()
+    steps.read()
+    if failed:
+        emit(f'STOPPED after {failed[0]}: a runner stopped or the budget was used (see {out / "logs"})')
+        return 1
     return 0
 
 
@@ -186,12 +246,12 @@ class DrySteps(Steps):
                             '--out', str(self.out / 'agentic' / item), '--stop-usd', str(usd),
                             '--catalog-run', 'dry', '--live'], deps_factory=fake_agentic)
 
-    def others(self, item: str) -> int:
+    def others(self, item: str, worker: int = 0) -> int:
         from eval import cli_runs_613 as runs
         a = self.args
-        return runs.main(['run', '--requests', str(a.items), *self.items_argv(), '--out', str(self.out / 'cli'),
+        return runs.main(['run', '--requests', str(a.items), *self.items_argv(), '--out', str(cli_out(self.out, worker)),
                           '--arms', *apps.STAGE1_ARMS, '--ids', item, '--work', str(a.work),
-                          '--lebtech-home', str(a.lebtech_home), '--live'], builder=fake_builder)
+                          '--lebtech-home', str(lebtech_home(a, worker)), '--live'], builder=fake_builder)
 
 
 def fake_agentic(rec, attempt):
@@ -247,6 +307,7 @@ def parser() -> argparse.ArgumentParser:
         cmds[c].add_argument('--work', type=Path, required=True)
         cmds[c].add_argument('--lebtech-home', type=Path, required=True)
         cmds[c].add_argument('--read-every', type=float, default=READ_EVERY_S, help='seconds between link reads')
+        cmds[c].add_argument('--at-once', type=int, default=1, choices=(1, 2, 3), help='items at the same time')
     for c in ('run', 'dry', 'status'):
         cmds[c].add_argument('--out', type=Path, required=True)
     r = cmds['run']
@@ -277,7 +338,7 @@ def main(argv=None) -> int:
             raise c611.Stop('no such item')
         out.mkdir(parents=True, exist_ok=True)
         steps = (Steps if args.cmd == 'run' else DrySteps)(args)
-        code = run(args, steps, ids, every=args.read_every)
+        code = run(args, steps, ids, every=args.read_every, at_once=args.at_once)
         print('\n'.join(status(out)))
         return code
     except (c611.Stop, ValueError, OSError) as exc:
