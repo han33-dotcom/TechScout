@@ -273,7 +273,7 @@ def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps) -> Turn:
                     out.status = 'malformed'
                     return out
                 message_ok = not any(p.startswith('message:') for p in problems)
-                final = verify.strip_failed(draft, failed)
+                final = verify.demote_outside(verify.strip_failed(draft, failed), box.pages)
                 line = listing.line(lst, state['language'], turn_no)
                 out.reply, out.links = verify.render(final, box.pages, state['language'], line, message_ok=message_ok)
                 out.final, out.message_ok, out.pages, out.list_line = final, message_ok, box.pages, line
