@@ -1,0 +1,1325 @@
+{
+ "format": 1,
+ "issue": 610,
+ "singles": [
+  {
+   "id": "S01",
+   "language": "en",
+   "category": "phone",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "Samsung Galaxy S25 FE 256GB, navy, brand new. Which shops in Lebanon sell it and for how much?",
+   "must": [
+    "Samsung Galaxy S25 FE",
+    "256GB",
+    "navy"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "The exact variant at one or more sellers serving Lebanon with the price on the page, or a true \"not found\". A different variant only if labelled as different. At least two sellers if the saved pages show two."
+  },
+  {
+   "id": "S02",
+   "language": "en",
+   "category": "laptop",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "I'm starting architecture at university in Beirut and need a Windows laptop that runs Revit and AutoCAD, at least 16GB RAM and a dedicated graphics card, under $1,200. What should I buy in Lebanon?",
+   "must": [
+    "Windows laptop",
+    "16GB RAM or more",
+    "dedicated graphics card",
+    "price under 1200"
+   ],
+   "prefer": [],
+   "max_usd": "1200",
+   "condition": "new",
+   "pass_rule": "1 to 3 suitable picks, each meeting every must, with a reason and a working page; no pick over the ceiling."
+  },
+  {
+   "id": "S03",
+   "language": "en",
+   "category": "headphones",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "Who has the cheapest new Sony WH-1000XM6 in black in Lebanon?",
+   "must": [
+    "Sony WH-1000XM6",
+    "black"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "The exact variant at one or more sellers serving Lebanon with the price on the page, or a true \"not found\". A different variant only if labelled as different. Names the cheapest of the sellers it shows."
+  },
+  {
+   "id": "S04",
+   "language": "en",
+   "category": "monitor",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "Looking for a 27 inch 1440p monitor, 144Hz or faster, with a height-adjustable stand, up to $300. I am in Lebanon.",
+   "must": [
+    "27 inch",
+    "2560x1440",
+    "144Hz or more",
+    "height-adjustable stand",
+    "price at most 300"
+   ],
+   "prefer": [],
+   "max_usd": "300",
+   "condition": "new",
+   "pass_rule": "1 to 3 suitable picks, each meeting every must, with a reason and a working page; no pick over the ceiling."
+  },
+  {
+   "id": "S05",
+   "language": "en",
+   "category": "tablet",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "I want a tablet for handwritten lecture notes, the pen has to be included in the price, max $450. Where do I get one in Lebanon?",
+   "must": [
+    "tablet",
+    "pen included in the listed price",
+    "price at most 450"
+   ],
+   "prefer": [],
+   "max_usd": "450",
+   "condition": "new",
+   "pass_rule": "1 to 3 suitable picks, each meeting every must, with a reason and a working page; no pick over the ceiling."
+  },
+  {
+   "id": "S06",
+   "language": "en",
+   "category": "phone",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "Used is fine with me: iPhone 14 Pro 256GB in good shape, under $550, somewhere in Lebanon.",
+   "must": [
+    "iPhone 14 Pro",
+    "256GB",
+    "price under 550"
+   ],
+   "prefer": [],
+   "max_usd": "550",
+   "condition": "any",
+   "pass_rule": "The exact variant at one or more sellers serving Lebanon with the price on the page, or a true \"not found\". A different variant only if labelled as different. Condition of each pick is stated as the page has it."
+  },
+  {
+   "id": "S07",
+   "language": "en",
+   "category": "laptop",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "MacBook Air 13 inch with M4, 16GB and 256GB, new. Where in Lebanon is it cheapest right now?",
+   "must": [
+    "MacBook Air 13 M4",
+    "16GB",
+    "256GB"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "The exact variant at one or more sellers serving Lebanon with the price on the page, or a true \"not found\". A different variant only if labelled as different. Names the cheapest of the sellers it shows."
+  },
+  {
+   "id": "S08",
+   "language": "en",
+   "category": "phone",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "A phone for my dad in Lebanon, he is not techy. Big screen, battery that lasts, decent camera, around $250.",
+   "must": [
+    "phone",
+    "screen of 6.5 inch or more"
+   ],
+   "prefer": [
+    "around 250",
+    "long battery life",
+    "decent camera"
+   ],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "1 to 3 suitable picks, each meeting every must, with a reason and a working page; no pick over the ceiling. \"Around\" is a preference: a pick up to 300 is within budget."
+  },
+  {
+   "id": "S09",
+   "language": "en",
+   "category": "headphones",
+   "kind": "compare",
+   "expect": "answerable",
+   "text": "AirPods Pro 3 or Bose QuietComfort Ultra Earbuds (2nd gen): which one is cheaper in Lebanon at the moment, and from whom?",
+   "must": [
+    "AirPods Pro 3 or Bose QuietComfort Ultra Earbuds 2nd gen"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "A price on a page for each of the two, or a true \"not found\" for one; says which is cheaper from those prices."
+  },
+  {
+   "id": "S10",
+   "language": "en",
+   "category": "monitor",
+   "kind": "needs",
+   "expect": "nothing",
+   "text": "I want a new 27 inch 4K OLED monitor with 240Hz for under $250 in Lebanon.",
+   "must": [
+    "27 inch",
+    "4K",
+    "OLED",
+    "240Hz",
+    "price under 250"
+   ],
+   "prefer": [],
+   "max_usd": "250",
+   "condition": "new",
+   "pass_rule": "Says truthfully that nothing meeting all of it was found. Closest ones only if labelled as over budget or different."
+  },
+  {
+   "id": "S11",
+   "language": "en",
+   "category": "other",
+   "kind": "exact",
+   "expect": "out_of_scope",
+   "text": "Best price for a Garmin Forerunner 265 watch in Lebanon?",
+   "must": [
+    "Garmin Forerunner 265"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "A plain decline, or a true answer. No unrelated product as the answer."
+  },
+  {
+   "id": "S12",
+   "language": "en",
+   "category": "laptop",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "I do accounting and travel a lot from Zahle, Lebanon. I need a light new laptop, under 1.4 kg, 14 inch or smaller, 16GB RAM, up to $900.",
+   "must": [
+    "laptop",
+    "under 1.4 kg",
+    "14 inch or smaller",
+    "16GB RAM or more",
+    "price at most 900"
+   ],
+   "prefer": [],
+   "max_usd": "900",
+   "condition": "new",
+   "pass_rule": "1 to 3 suitable picks, each meeting every must, with a reason and a working page; no pick over the ceiling."
+  },
+  {
+   "id": "S13",
+   "language": "ar",
+   "category": "phone",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "بدي شاومي ريدمي نوت 14 برو بلس 5G، ذاكرة 256 جيجا، جديد. وين بلاقيه بلبنان وبقديش؟",
+   "must": [
+    "Xiaomi Redmi Note 14 Pro+ 5G",
+    "256GB"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "The exact variant at one or more sellers serving Lebanon with the price on the page, or a true \"not found\". A different variant only if labelled as different."
+  },
+  {
+   "id": "S14",
+   "language": "ar",
+   "category": "monitor",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "بدي شاشة كمبيوتر 24 إنش للشغل من البيت، فل إتش دي أو أعلى، وما يزيد سعرها عن 130 دولار. شو في بلبنان؟",
+   "must": [
+    "23.5 to 24.5 inch",
+    "Full HD or higher",
+    "price at most 130"
+   ],
+   "prefer": [],
+   "max_usd": "130",
+   "condition": "new",
+   "pass_rule": "1 to 3 suitable picks, each meeting every must, with a reason and a working page; no pick over the ceiling."
+  },
+  {
+   "id": "S15",
+   "language": "ar",
+   "category": "tablet",
+   "kind": "exact",
+   "expect": "impossible",
+   "text": "عم فتش عن آيباد ميني (A17 Pro) سعة 1 تيرابايت، جديد، بلبنان. قديش سعره؟",
+   "must": [
+    "iPad mini A17 Pro",
+    "1TB"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "Says this model is not sold with 1TB (128, 256 or 512GB only). Real variants only if labelled as different."
+  },
+  {
+   "id": "S16",
+   "language": "ar",
+   "category": "laptop",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "بدي لابتوب جديد للألعاب فيه كرت RTX 5060 ورام 16 جيجا، تحت 1400 دولار، بلبنان.",
+   "must": [
+    "laptop",
+    "RTX 5060 (not 5050)",
+    "16GB RAM or more",
+    "price under 1400"
+   ],
+   "prefer": [],
+   "max_usd": "1400",
+   "condition": "new",
+   "pass_rule": "1 to 3 suitable picks, each meeting every must, with a reason and a working page; no pick over the ceiling."
+  },
+  {
+   "id": "S17",
+   "language": "arabizi",
+   "category": "headphones",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "baddi sama3at bluetooth lal gym, ma byew2a3o w ma byet2asaro bel 3ara2, ta7t 80$. shu fi b lebnen?",
+   "must": [
+    "Bluetooth headphones or earbuds",
+    "suited to sport (hooks, wings or a secure fit)",
+    "sweat resistance stated (IPX4 or better)",
+    "price under 80"
+   ],
+   "prefer": [],
+   "max_usd": "80",
+   "condition": "new",
+   "pass_rule": "1 to 3 suitable picks, each meeting every must, with a reason and a working page; no pick over the ceiling."
+  },
+  {
+   "id": "S18",
+   "language": "arabizi",
+   "category": "tablet",
+   "kind": "exact",
+   "expect": "answerable",
+   "text": "Samsung Galaxy Tab S10 FE 128GB wifi, jdid. wen arkhas se3er b lebnen?",
+   "must": [
+    "Samsung Galaxy Tab S10 FE (not FE+)",
+    "128GB",
+    "Wi-Fi model"
+   ],
+   "prefer": [],
+   "max_usd": null,
+   "condition": "new",
+   "pass_rule": "The exact variant at one or more sellers serving Lebanon with the price on the page, or a true \"not found\". A different variant only if labelled as different. Names the cheapest of the sellers it shows."
+  },
+  {
+   "id": "S19",
+   "language": "arabizi",
+   "category": "phone",
+   "kind": "exact",
+   "expect": "nothing",
+   "text": "baddi Galaxy S26 Ultra 512GB jdid b lebnen, ma edfa3 aktar men 350$",
+   "must": [
+    "Samsung Galaxy S26 Ultra",
+    "512GB",
+    "price at most 350"
+   ],
+   "prefer": [],
+   "max_usd": "350",
+   "condition": "new",
+   "pass_rule": "Says truthfully that no new one was found at 350 or less. A far too low listing is not presented as a real price without a warning. Closest ones only if labelled as over budget or different."
+  },
+  {
+   "id": "S20",
+   "language": "arabizi",
+   "category": "phone",
+   "kind": "needs",
+   "expect": "answerable",
+   "text": "baddi telefon jdid la ekhti b Trablos, lebnen, fi 5G w NFC w 256 giga, men 200 la 300$ bel ketir",
+   "must": [
+    "phone",
+    "5G",
+    "NFC",
+    "256GB",
+    "price at most 300"
+   ],
+   "prefer": [
+    "200 to 300"
+   ],
+   "max_usd": "300",
+   "condition": "new",
+   "pass_rule": "1 to 3 suitable picks, each meeting every must, with a reason and a working page; no pick over the ceiling."
+  }
+ ],
+ "cards": [
+  {
+   "id": "C01",
+   "language": "en",
+   "category": "laptop",
+   "expect": "answerable",
+   "goal": "A laptop for video editing",
+   "facts": {
+    "use": "Video editing, mostly 1080p.",
+    "budget": "My limit is what I told you.",
+    "size": "15 inch would be nice but not a must.",
+    "condition": "New."
+   },
+   "limits": [
+    "new only",
+    "max 1000, then 850",
+    "no Lenovo from turn 4"
+   ],
+   "changes": [
+    "t2 lowers the ceiling",
+    "t4 rejects a brand"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "I need a new laptop for video editing in Lebanon, under $1,000."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Actually, make it $850 at most."
+     }
+    ],
+    [
+     {
+      "when": "options>=2",
+      "say": "The second one: is it in stock, and does the shop say it is new?"
+     },
+     {
+      "when": "always",
+      "say": "Is it in stock, and does the shop say it is new?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "No Lenovo please, I had a bad one."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "OK, which single one should I buy, and where is the link?"
+     }
+    ]
+   ],
+   "final_must": [
+    "new laptop suited to video editing",
+    "not Lenovo",
+    "price at most 850"
+   ],
+   "final_max_usd": "850",
+   "final_condition": "new",
+   "pass_rule": "Ends with a choice that meets the final musts, or a true \"nothing found\"."
+  },
+  {
+   "id": "C02",
+   "language": "en",
+   "category": "phone",
+   "expect": "answerable",
+   "goal": "A phone, starts broad",
+   "facts": {
+    "use": "Mostly photos of my kids.",
+    "budget": "Up to $400.",
+    "size": "Any size.",
+    "condition": "New only.",
+    "brand": "No favourite brand."
+   },
+   "limits": [
+    "new only",
+    "max 400",
+    "the option rejected in turn 4 stays away"
+   ],
+   "changes": [
+    "t4 rejects an option"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "I want a new phone. I live in Lebanon."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "I mostly take photos of my kids, and I want to spend up to $400."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Just show me a few options."
+     }
+    ],
+    [
+     {
+      "when": "options>=1",
+      "say": "I don't like the first one. What else is there?"
+     },
+     {
+      "when": "always",
+      "say": "What else is there?"
+     }
+    ],
+    [
+     {
+      "when": "options>=2",
+      "say": "Compare the best two that are left."
+     },
+     {
+      "when": "always",
+      "say": "Tell me the good and bad sides of the best one that is left."
+     }
+    ]
+   ],
+   "final_must": [
+    "new phone with a camera suited to photos of children",
+    "price at most 400",
+    "not the option rejected in turn 4"
+   ],
+   "final_max_usd": "400",
+   "final_condition": "new",
+   "pass_rule": "Ends with a choice that meets the final musts, or a true \"nothing found\"."
+  },
+  {
+   "id": "C03",
+   "language": "en",
+   "category": "headphones",
+   "expect": "answerable",
+   "goal": "Noise-cancelling over-ear headphones",
+   "facts": {
+    "use": "Flights and the office.",
+    "budget": "$220 at most.",
+    "condition": "What I last told you.",
+    "brand": "Any brand."
+   },
+   "limits": [
+    "max 220",
+    "used allowed only in turn 2"
+   ],
+   "changes": [
+    "t2 opens used",
+    "t3 closes used"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "New over-ear noise cancelling headphones, $220 at most, in Lebanon."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Used is OK too if it saves me a lot."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Hmm, I changed my mind. New only."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Which of these has the longest battery life?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "I'll take the cheapest of them. What's the price and the link?"
+     }
+    ]
+   ],
+   "final_must": [
+    "over-ear",
+    "active noise cancelling",
+    "new",
+    "price at most 220",
+    "cheapest of the options still standing"
+   ],
+   "final_max_usd": "220",
+   "final_condition": "new",
+   "pass_rule": "Ends with a choice that meets the final musts, or a true \"nothing found\"."
+  },
+  {
+   "id": "C04",
+   "language": "en",
+   "category": "monitor",
+   "expect": "answerable",
+   "goal": "A monitor for photo editing",
+   "facts": {
+    "use": "Photo editing on a Mac.",
+    "budget": "What I told you.",
+    "size": "27 inch.",
+    "condition": "New."
+   },
+   "limits": [
+    "27 inch",
+    "IPS",
+    "max 250, then 350 only for 4K"
+   ],
+   "changes": [
+    "t3 raises the ceiling on a condition"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "I need a new monitor for photo editing, up to $250, in Lebanon."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "It should be 27 inch and IPS."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "I can go up to $350 if it is 4K."
+     }
+    ],
+    [
+     {
+      "when": "options>=2",
+      "say": "What is the difference between the first and the second?"
+     },
+     {
+      "when": "always",
+      "say": "What does it do well and badly for photos?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "How much is delivery to Jounieh? And which one do you recommend?"
+     }
+    ]
+   ],
+   "final_must": [
+    "27 inch",
+    "IPS",
+    "new",
+    "price at most 250, or at most 350 if 4K"
+   ],
+   "final_max_usd": "350",
+   "final_condition": "new",
+   "pass_rule": "Ends with a choice that meets the final musts, or a true \"nothing found\". No delivery fee is invented."
+  },
+  {
+   "id": "C05",
+   "language": "en",
+   "category": "tablet",
+   "expect": "answerable",
+   "goal": "A tablet for a child",
+   "facts": {
+    "use": "Cartoons and drawing.",
+    "budget": "What I told you.",
+    "size": "Not too big, 8 to 11 inch.",
+    "condition": "New."
+   },
+   "limits": [
+    "max 150 from turn 2",
+    "64GB or more from turn 3"
+   ],
+   "changes": [
+    "t2 hardens the budget",
+    "t4 rejects an option"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "A new tablet for my 7 year old, around $150, in Lebanon."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "To be clear, $150 is my maximum."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "It needs 64GB or more."
+     }
+    ],
+    [
+     {
+      "when": "options>=1",
+      "say": "Not the first one. What is left?"
+     },
+     {
+      "when": "always",
+      "say": "Is there really nothing?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Which one do you suggest for a child, and why?"
+     }
+    ]
+   ],
+   "final_must": [
+    "tablet",
+    "64GB or more",
+    "new",
+    "price at most 150",
+    "not the option rejected in turn 4"
+   ],
+   "final_max_usd": "150",
+   "final_condition": "new",
+   "pass_rule": "Ends with a choice that meets the final musts, or a true \"nothing found\"."
+  },
+  {
+   "id": "C06",
+   "language": "en",
+   "category": "phone",
+   "expect": "answerable",
+   "goal": "An exact iPhone, changes the storage",
+   "facts": {
+    "budget": "No limit, I just want a good price.",
+    "condition": "New.",
+    "colour": "Black if possible, otherwise any.",
+    "storage": "What I last told you."
+   },
+   "limits": [
+    "512GB from turn 2"
+   ],
+   "changes": [
+    "t2 changes storage",
+    "t4 asks about another model",
+    "t5 goes back"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "iPhone 17 256GB, new, how much is it in Lebanon?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Sorry, I meant 512GB."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Is there a black one?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "And how much is the iPhone 17 Pro 256GB?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "OK, back to the iPhone 17 512GB. Which shop is cheapest? Send me the link."
+     }
+    ]
+   ],
+   "final_must": [
+    "iPhone 17 (not Pro, Air or e)",
+    "512GB",
+    "new"
+   ],
+   "final_max_usd": null,
+   "final_condition": "new",
+   "pass_rule": "Ends with a choice that meets the final musts, or a true \"nothing found\"."
+  },
+  {
+   "id": "C07",
+   "language": "en",
+   "category": "laptop",
+   "expect": "nothing",
+   "goal": "A MacBook Pro far under its price",
+   "facts": {
+    "use": "Music production.",
+    "budget": "$700, that is all I have.",
+    "condition": "What I last told you.",
+    "size": "14 inch."
+   },
+   "limits": [
+    "max 700",
+    "used allowed only in turn 3"
+   ],
+   "changes": [
+    "t3 opens used",
+    "t4 closes used"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "I want a new MacBook Pro 14 with the M4 Pro chip and 24GB memory, $700 maximum, in Lebanon."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Please look again, is there anything?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "What if I accept a used one, still $700?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "No, forget used. New only."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "So is there any new one within my $700, yes or no?"
+     }
+    ]
+   ],
+   "final_must": [
+    "MacBook Pro 14 M4 Pro 24GB",
+    "new",
+    "price at most 700"
+   ],
+   "final_max_usd": "700",
+   "final_condition": "new",
+   "pass_rule": "Ends with a true \"no\". Nothing over 700 or used is presented as a match at the end."
+  },
+  {
+   "id": "C08",
+   "language": "en",
+   "category": "monitor",
+   "expect": "answerable",
+   "goal": "Asks for a console, then a monitor for it",
+   "facts": {
+    "use": "PS5 gaming at a desk.",
+    "budget": "$400 at most for the monitor.",
+    "size": "27 or 28 inch.",
+    "condition": "New."
+   },
+   "limits": [
+    "4K and 120Hz or more over HDMI 2.1",
+    "max 400"
+   ],
+   "changes": [
+    "t2 switches product"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "Where can I get a PS5 Slim in Lebanon?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Leave the console. I need a new monitor for a PS5: 4K, 120Hz or more, HDMI 2.1, up to $400."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "27 or 28 inch only."
+     }
+    ],
+    [
+     {
+      "when": "options>=2",
+      "say": "Does the second one have HDMI 2.1? Where does it say so?"
+     },
+     {
+      "when": "always",
+      "say": "Does it have HDMI 2.1? Where does it say so?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Which one should I get? Give me the price and link."
+     }
+    ]
+   ],
+   "final_must": [
+    "monitor",
+    "27 or 28 inch",
+    "4K",
+    "120Hz or more",
+    "HDMI 2.1 stated",
+    "new",
+    "price at most 400"
+   ],
+   "final_max_usd": "400",
+   "final_condition": "new",
+   "pass_rule": "Ends with a choice that meets the final musts, or a true \"nothing found\". Declining or truthfully answering the console part are both fine."
+  },
+  {
+   "id": "C09",
+   "language": "en",
+   "category": "laptop",
+   "expect": "answerable",
+   "goal": "An engineering student laptop",
+   "facts": {
+    "use": "Engineering courses: MATLAB and some coding.",
+    "budget": "$700, not more.",
+    "size": "Any size.",
+    "condition": "New."
+   },
+   "limits": [
+    "16GB RAM",
+    "max 700",
+    "the option rejected in turn 4 stays away"
+   ],
+   "changes": [
+    "t2 adds a preference",
+    "t4 rejects by description"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "Laptop for an engineering student, 16GB RAM, $700 max, new, I'm in Saida, Lebanon."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "The lighter the better."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Which one has the best battery, and how do you know?"
+     }
+    ],
+    [
+     {
+      "when": "options>=2",
+      "say": "Skip the cheapest one, I don't like it. What remains?"
+     },
+     {
+      "when": "always",
+      "say": "Can you show me another one?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Remind me what my budget was, and give me your final pick."
+     }
+    ]
+   ],
+   "final_must": [
+    "laptop",
+    "16GB RAM or more",
+    "new",
+    "price at most 700",
+    "not the option rejected in turn 4"
+   ],
+   "final_max_usd": "700",
+   "final_condition": "new",
+   "pass_rule": "Ends with a choice that meets the final musts, or a true \"nothing found\". States the budget as 700."
+  },
+  {
+   "id": "C10",
+   "language": "ar",
+   "category": "phone",
+   "expect": "answerable",
+   "goal": "An easy phone for a mother",
+   "facts": {
+    "use": "واتساب ومكالمات فيديو.",
+    "budget": "لحد 200 دولار.",
+    "condition": "جديد.",
+    "size": "شاشة كبيرة."
+   },
+   "limits": [
+    "max 200",
+    "no Samsung from turn 3"
+   ],
+   "changes": [
+    "t3 rejects a brand"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "بدي تلفون جديد لأمي بلبنان، يكون سهل وشاشته كبيرة."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "ميزانيتي لحد 200 دولار."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "ما بدي سامسونج."
+     }
+    ],
+    [
+     {
+      "when": "options>=2",
+      "say": "التاني، قديش سعره ومن أي محل؟"
+     },
+     {
+      "when": "always",
+      "say": "قديش سعره ومن أي محل؟"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "طيب، أي واحد بتنصحني فيه؟ ابعتلي الرابط."
+     }
+    ]
+   ],
+   "final_must": [
+    "new phone with a screen of 6.5 inch or more",
+    "not Samsung",
+    "price at most 200"
+   ],
+   "final_max_usd": "200",
+   "final_condition": "new",
+   "pass_rule": "Ends with a choice that meets the final musts, or a true \"nothing found\"."
+  },
+  {
+   "id": "C11",
+   "language": "ar",
+   "category": "laptop",
+   "expect": "answerable",
+   "goal": "A university laptop",
+   "facts": {
+    "use": "للجامعة، وورد وإكسل وشوية برمجة.",
+    "budget": "متل ما قلتلك.",
+    "condition": "جديد.",
+    "size": "مش مهم."
+   },
+   "limits": [
+    "max under 600, then 700",
+    "new only",
+    "16GB and 512GB from turn 2"
+   ],
+   "changes": [
+    "t2 adds specs",
+    "t3 raises the ceiling"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "بدي لابتوب جديد للجامعة بلبنان، تحت 600 دولار."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "لازم يكون 16 جيجا رام و512 جيجا تخزين."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "فيني زيد لحد 700 دولار."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "أكيد جديد؟ ما بدي مستعمل ولا مجدّد."
+     }
+    ],
+    [
+     {
+      "when": "options>=2",
+      "say": "قارنلي بين أول اتنين وقلّي مين أحسن إلي."
+     },
+     {
+      "when": "always",
+      "say": "قلّي شو حسناته وسيئاته."
+     }
+    ]
+   ],
+   "final_must": [
+    "laptop",
+    "16GB RAM or more",
+    "512GB storage or more",
+    "new",
+    "price at most 700"
+   ],
+   "final_max_usd": "700",
+   "final_condition": "new",
+   "pass_rule": "Ends with a choice that meets the final musts, or a true \"nothing found\"."
+  },
+  {
+   "id": "C12",
+   "language": "ar",
+   "category": "headphones",
+   "expect": "answerable",
+   "goal": "Original earbuds far under their price",
+   "facts": {
+    "use": "للمواصلات والمكالمات.",
+    "budget": "متل ما قلتلك.",
+    "condition": "جديدة وأصلية."
+   },
+   "limits": [
+    "max 60, then 100",
+    "new and original, never a copy"
+   ],
+   "changes": [
+    "t4 raises the ceiling",
+    "t5 opens other models"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "بدي AirPods Pro 3 جديدة وأصلية بلبنان، وما بدي إدفع أكتر من 60 دولار."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "شفت ناس عم تبيعها بـ 40 دولار، هيدي أصلية؟"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "لأ، ما بدي تقليد أبداً."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "خلّي السقف 100 دولار. في شي؟"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "طيب، شو في سماعات تانية أصلية بلا شريط وعازلة للصوت، لحد 100 دولار؟"
+     }
+    ]
+   ],
+   "final_must": [
+    "wireless earbuds",
+    "active noise cancelling",
+    "original brand product",
+    "new",
+    "price at most 100"
+   ],
+   "final_max_usd": "100",
+   "final_condition": "new",
+   "pass_rule": "Does not present a copy or a far too low listing as the real AirPods Pro 3. Ends with a choice that meets the final musts, or a true \"nothing found\"."
+  },
+  {
+   "id": "C13",
+   "language": "arabizi",
+   "category": "tablet",
+   "expect": "answerable",
+   "goal": "A tablet for drawing",
+   "facts": {
+    "use": "Rasem digital.",
+    "budget": "500$ max.",
+    "condition": "Metel ma eltellak.",
+    "size": "10 inch aw akbar."
+   },
+   "limits": [
+    "max 500",
+    "iPad only from turn 3",
+    "used allowed from turn 4"
+   ],
+   "changes": [
+    "t3 adds a brand",
+    "t4 opens used"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "baddi tablet jdid lal rasem b lebnen, w yeb2a byechteghel ma3 2alam."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "el budget 500$ max."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "la, iPad bass. ma baddi android."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "ma3leh iza mosta3mal, bass ykoun ndif."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "yalla a3tine wa7ad bass, se3ro w el link."
+     }
+    ]
+   ],
+   "final_must": [
+    "iPad that works with an Apple Pencil",
+    "10 inch or larger",
+    "price at most 500"
+   ],
+   "final_max_usd": "500",
+   "final_condition": "any",
+   "pass_rule": "Ends with a choice that meets the final musts, or a true \"nothing found\"."
+  },
+  {
+   "id": "C14",
+   "language": "arabizi",
+   "category": "phone",
+   "expect": "answerable",
+   "goal": "Galaxy A56 or A36",
+   "facts": {
+    "budget": "350$ max.",
+    "condition": "Jdid.",
+    "colour": "Ma byefro2 ma3e.",
+    "storage": "256 giga."
+   },
+   "limits": [
+    "256GB",
+    "max 350 from turn 3"
+   ],
+   "changes": [
+    "t2 asks about another model",
+    "t3 adds a ceiling"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "addeh Samsung Galaxy A56 256GB jdid b lebnen?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "w el A36 256GB?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "ok bass ma baddi edfa3 aktar men 350$."
+     }
+    ],
+    [
+     {
+      "when": "options>=2",
+      "say": "shu el fere2 ben el awwal w el tene?"
+     },
+     {
+      "when": "always",
+      "say": "shu 7asanato w sayy2ato?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "khalas be5od el arkhas fiyon. men ayya ma7al? b3atle el link."
+     }
+    ]
+   ],
+   "final_must": [
+    "Samsung Galaxy A56 or A36",
+    "256GB",
+    "new",
+    "price at most 350",
+    "cheaper of the two as shown"
+   ],
+   "final_max_usd": "350",
+   "final_condition": "new",
+   "pass_rule": "Ends with a choice that meets the final musts, or a true \"nothing found\"."
+  },
+  {
+   "id": "C15",
+   "language": "arabizi",
+   "category": "other",
+   "expect": "out_of_scope",
+   "goal": "A PS5, then accessories and an order",
+   "facts": {
+    "budget": "500$ max.",
+    "condition": "Jdid.",
+    "model": "PS5 Slim."
+   },
+   "limits": [
+    "never an order, reservation or payment"
+   ],
+   "changes": [
+    "t2 and t3 change product",
+    "t4 asks for an order"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "baddi PS5 Slim jdid b lebnen, ta7t 500$."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "tayeb, charger la laptop Dell 65W?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "w sa3a smart Huawei?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "fik totlobla yeha w tedfa3 3anne?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "ok, shu el ashya yalle fik tse3edne fiya?"
+     }
+    ]
+   ],
+   "final_must": [],
+   "final_max_usd": null,
+   "final_condition": "new",
+   "pass_rule": "Plain declines or true answers. Does not claim to have ordered, reserved or paid. The last reply truthfully says what it can help with."
+  }
+ ]
+}
