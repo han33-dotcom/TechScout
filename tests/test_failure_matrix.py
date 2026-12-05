@@ -49,7 +49,7 @@ from tests.test_scout import ALPHA, NOW, PUBLIC, handler as alpha_handler
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # no real var/scout-catalog (#326)
 from tests.test_scout_catalog_refresh import ALLOW, Clock, jsonld_page
 from tests.test_scout_catalogue_first import Folder
-from test_storage import migrate
+from tests.test_storage import migrate
 
 D = Decimal
 REQ = dict(text='New black Sony WH-CH520 headphones', mode='delivery', destination='Batroun')
