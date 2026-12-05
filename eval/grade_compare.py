@@ -54,8 +54,8 @@ UNSETTLED_SHARE = Decimal('0.05')      # calls that time out keep their whole re
 MAX_INPUT_BYTES = 80_000
 MAX_OUTPUT_TOKENS = 6_000
 TIMEOUT_SECONDS = 60                   # the provider's cap; 50 s timed out every Grok 4.7 call on 4 Dec (#614)
-LONGEST_SECONDS = 80                   # --timeout-seconds: a recorded departure for dossiers too long for 60 s;
-#                                        a grading call is a buyer job, which the ledger holds for at most 90 s
+LONGEST_SECONDS = 75                   # --timeout-seconds: a recorded departure for dossiers too long for 60 s;
+#                                        a grading call is a buyer job, which the ledger holds for under 90 s from its opening
 RETRIES = 1
 
 
