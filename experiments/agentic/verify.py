@@ -105,7 +105,11 @@ def check(draft: dict, pages: dict[str, Page], lst: dict, buyer_text: str) -> tu
     problems, failed = [], []
     picks = draft.get('picks') or []
     if not isinstance(picks, list) or not isinstance(draft.get('message'), str):
-        return ['final_answer needs "message" (text) and "picks" (a list)'], []
+        # Nothing in such a draft was checked, so every pick and alternative counts as failed: if the third check
+        # still finds it, they are dropped rather than shown unchecked.
+        alts = draft.get('alternatives') if isinstance(draft.get('alternatives'), list) else []
+        unchecked = (list(range(1, len(picks) + 1)) if isinstance(picks, list) else [])             + [('alt', i) for i in range(1, len(alts) + 1)]
+        return ['final_answer needs "message" (text) and "picks" (a list)'], unchecked
     verified_prices = []
     for i, p in enumerate(picks, 1):
         mine = _pick(i, p, pages, lst)

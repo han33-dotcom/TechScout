@@ -100,9 +100,10 @@ def table(rows: list[dict], items: dict) -> tuple[str, dict]:
     return '\n'.join(out) + '\n', dict(summary=summary, stage2=met)
 
 
-def safe_table(rows: list[dict], items: dict, agreed: dict | None = None) -> tuple[str, dict]:
+def safe_table(rows: list[dict], items: dict, agreed: dict | None = None, all_label: str = 'All') -> tuple[str, dict]:
     """The safe reading only (PASS or PARTIAL), item by item and in total, with unverified picks counted as not good.
-    ``agreed`` gives a verdict for a dossier without a final grade whose two main graders agree on it."""
+    ``agreed`` gives a verdict for a dossier without a final grade whose two main graders agree on it. ``all_label``
+    names the total row: stage 1's committed table was written when it read "All 15" (eval/reproduce.py)."""
     ways, wrong = resolved(rows, items)
     agreed = agreed or {}
 
@@ -121,13 +122,13 @@ def safe_table(rows: list[dict], items: dict, agreed: dict | None = None) -> tup
         out.append(f'| {i} ({items[i]["language"]}, {items[i]["category"]}, {items[i]["expect"]}) | ' + ' | '.join(cells) + ' |')
     totals = {}
     for label, part in (('Singles', [i for i in ids if i[0] == 'S']), ('Cards', [i for i in ids if i[0] == 'C']),
-                        ('All', ids)):
+                        (all_label, ids)):
         totals[label] = {a: (sum(verdict(a, i) in gt.SAFE for i in part), sum(verdict(a, i) is not None for i in part))
                          for a in ARMS}
     summary = ['| | ' + ' | '.join(NAMES[a] for a in ARMS) + ' |', '|---' * (len(ARMS) + 1) + '|']
     for label, t in totals.items():
         summary.append(f'| {label} | ' + ' | '.join(f'{k}/{n}' for k, n in (t[a] for a in ARMS)) + ' |')
-    k_n = totals['All']
+    k_n = totals[all_label]
     summary.append('| 95% Wilson range | ' + ' | '.join('{:.0%} to {:.0%}'.format(*wilson(*k_n[a])) for a in ARMS) + ' |')
     return '\n'.join(summary) + '\n\n' + '\n'.join(out) + '\n', totals
 
