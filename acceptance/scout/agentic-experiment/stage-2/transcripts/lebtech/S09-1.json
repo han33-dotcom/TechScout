@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S09",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Can you find me an ink tank printer for my home office in Lebanon? Something like an Epson EcoTank, under $250, that also scans.",
+   "reply": "Here are a few Epson EcoTank‑style ink‑tank printers with scanning under $250.\n[Show more options]\n[Change budget]\n[Different brand]\nBrowse all printers & ink → https://lebtechlb.com/printers\nEpson 057 $25 Ayoub Computers https://lebtechlb.com/product/ef04bb69-6521-40a4-b323-67bf95c24303\nEpson L3252 $155 Ayoub Computers https://lebtechlb.com/product/c063e436-f527-4eca-bffd-9eba50d27db4\nEpson L3250 $160 Ayoub Computers https://lebtechlb.com/product/66b3ccc0-e09d-49a1-89ec-9009b14efa4d\nEpson L3251 $165 Ayoub Computers https://lebtechlb.com/product/01515364-cd50-4912-b5ab-7973d9a170fe",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:20:51.860Z",
+   "replied_at": "2026-12-05T14:21:16.030Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 4,
+     "links": 1
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:20:51.860Z",
+     "received": "2026-12-05T14:21:16.030Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T14:20:51.830Z",
+ "finished": "2026-12-05T14:21:16.066Z"
+}

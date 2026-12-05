@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S11",
+ "run": 1,
+ "language": "ar",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "مرحبا، بدي تلفون كاميرته كتير منيحة، خصوصاً بالليل. ميزانيتي حوالي 500 دولار، وما عندي مشكلة إذا مستعمل بس نضيف. شو في بلبنان؟",
+   "reply": "هلق بدورلك هواتف بكاميرا ليلية قوية حوالي 500 دولار، جديد ومستعمل.\n[Apple]\n[Samsung]\n[Google Pixel]\n[Xiaomi / Honor]",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:23:00.945Z",
+   "replied_at": "2026-12-05T14:23:12.421Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:23:00.945Z",
+     "received": "2026-12-05T14:23:12.421Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T14:23:00.921Z",
+ "finished": "2026-12-05T14:23:12.454Z"
+}

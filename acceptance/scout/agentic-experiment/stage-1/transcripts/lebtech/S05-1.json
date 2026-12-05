@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S05",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Hey, I'm moving into a new apartment in Lebanon and need a 55-inch 4K smart TV, max $450. Any recommendations?",
+   "reply": "Here are the best 55-inch 4K smart TVs under $450:\n[Philips]\n[Hitachi]\n[General]\n[Show all]\nBrowse all TVs → https://lebtechlb.com/tvs\nHama TV Tabletop Stand Swivel & Heigh… $102 Viatek https://lebtechlb.com/product/8dc0e580-7dd8-4336-b1fd-6d9d543ad6ec\nPhilipsSmart 55″ TV 55P17MAGIC $247 Ahmad Taleb Electronics https://lebtechlb.com/product/12c6452c-e38a-4eb8-b749-32d977f1025f\nSmart TV 55\" $249 YB Electric https://lebtechlb.com/product/77c0d7cf-06a6-445b-bb0e-b3842a9a72e2\nHitachiSmart 55″ Smart VIDA TV H-55VD… $256 Ahmad Taleb Electronics https://lebtechlb.com/product/7d2f2521-accf-4215-adb6-e94ff28c6e44\nTesla Q43E655GUS $233 Ayoub Computers https://lebtechlb.com/product/f5a278ce-19d2-47de-968b-666f537659f5\nGeneral Prime Smart UHD TV 55″ GP5518 $259 RJ Group Plus https://lebtechlb.com/product/2930a35e-dbb6-446c-9a92-220e11e3f01d",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:23:50.347Z",
+   "replied_at": "2026-12-05T01:24:03.540Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 8,
+     "links": 1
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T01:23:50.347Z",
+     "received": "2026-12-05T01:24:03.540Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T01:23:50.314Z",
+ "finished": "2026-12-05T01:24:03.562Z"
+}

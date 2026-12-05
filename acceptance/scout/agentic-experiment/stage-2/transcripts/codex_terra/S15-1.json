@@ -1,0 +1,564 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "S15",
+ "run": 1,
+ "language": "arabizi",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Baddi earbuds lal gym b lebnen, water resistant w thebtin bi dayne lamma erkod. Max 80$. Shu fi?",
+   "reply": "Ana b رشّحلك **JBL Endurance Race 2**: مصمّمين للرياضة، true wireless، وفيهن wing بتساعد يثبتوا بالدين وقت الركض. السماعات نفسهن **IP68** ضد المي والغبرة، وفيهن noise cancelling كمان. لقيتن عـ [Mawjoudonline بـ$75](https://mawjoudonline.com/en/p/jbl-endurance-race-2)، والتوصيل مذكور $4، يعني المجموع حوالي **$79**. العلبة مقاومتها أقل، IPX2. [مواصفات JBL](https://www.jbl.com/ENDURANCE-RACE-2.html?dwvar_ENDURANCE-RACE-2_color=White-AM-Current)\n\nإذا بدك خيار أوفر:\n\n- **JBL Endurance Run 2 Wireless** — حوالي **$40** عند [Ayoub Computers](https://ayoubcomputers.com/jbl-endurance-run-2-bt-white-sports-bluetooth-in-ear-earphones-endrun2wt/). فيهن IPX5 للعرق والمطر، وتصميم فيك تلبسو حوالين الدين ليساعد بالثبات. بس انتبه: هودي Bluetooth، **بس في سلك بيجمع السماعتين**. [مواصفات JBL](https://www.jbl.com/JBLENDURRUN2BTBLK.html)\n\nالـfit بيختلف من شخص للتاني، فجرّب قياسات الـear tips والـwings إذا بتقدر. وتأكّد من الستوك والسعر والتوصيل قبل الطلب.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:27:21.282Z",
+   "replied_at": "2026-12-05T14:27:46.338Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:ayoubcomputers.com earbuds sport IPX7 soundcore Lebanon price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:ayoubcomputers.com earbuds sport IPX7 soundcore Lebanon price",
+       "Lebanon earbuds sport ear hooks IPX7 price JBL endurance run 2 wireless",
+       "Lebanon soundcore sport x10 x20 earbuds price IPX7",
+       "Lebanon earbuds gym ear hooks soundpeats runfree price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "ANC here really is among the very best at this mid-range price point - it even gives some high-end buds a run for their money.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KGjXszpt73KI5vl4ItEuHIdcHg8ajTGiS-pm9m3GN4-M_pcM7fX5phlebKatab7xqw5Z8nG_utcudJ7NGXZrJVEloGRv8DP-GmJbx9IOeQCVuH5mr0YqFtzGCPa0Rsmz",
+       "title": "The best Bose headphones and earbuds, all tested and rated by our experts",
+       "url": "https://www.techradar.com/news/best-bose-headphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn0news13",
+       "snippet": "Panasonic expands its audio lineup with new noise-cancelling over-ear headphones and clip-on wireless earbuds ... These designs of earbuds are a popular choice for workouts,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0GE6-rDxTYFrL67Brhy8fjezB6Dzb9H7jaKk3PWTB3jyBcB8ZUCjr4BxtkzdDXw0_aOmZslFUT9ZPkaRR7CfDyn5vTI9JZKctejNSCRcTAuvDqsqYDZgD4bQLY_F1zdp",
+       "title": "Panasonic expands its audio lineup with new noise-cancelling over-ear headphones and clip-on wireless earbuds",
+       "url": "https://www.whathifi.com/headphones/wireless-headphones/panasonic-expands-its-audio-lineup-with-new-noise-cancelling-over-ear-headphones-and-clip-on-wireless-earbuds"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "Acoustic design: Closed | Weight: 4.2g (buds); 27.6g (case) | Frequency response: 20Hz-20kHz | Drivers: 10mm dynamic | Battery life (on-board): 7.5 hours (buds); 26",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7HA4gwSq1a88DQb88tSvGTiY0wtGjfHwWk4tSKNlPCAkKiH41axORSP5Uz85jbiDOb4ImM6LOdK5kXh68IriCXgO4nYMwn_MGarTEwWzyshmCszqQlBS152MNJKknHg7",
+       "title": "Best wireless earbuds in Australia for 2026: I've compared countless pairs of wireless buds and these 9 are the top options for all budgets",
+       "url": "https://www.techradar.com/news/best-bluetooth-earbuds-in-australia-the-top-wireless-earphones-for-2019"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news15",
+       "snippet": "I spent two months testing the best wireless headphones for your commute — these 3 are my final picks ... If you prefer not to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pQcuOkCdq7k8OrT9jUDdTw0s_CyPppQV-8NFqTerGsm6aDEwNVvw0Y4xEwjD5JCwA5tYIURGalE0MQyK-46QNnmRmjD5wZI7UVYAfmGiuIP8gt7P2F5apbP24yh3tnyh",
+       "title": "I spent two months testing the best wireless headphones for your commute - these 3 are my final picks",
+       "url": "https://www.tomsguide.com/us/best-wireless-headphones,review-5565.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "Accentum Open Wireless Earbuds: was $129.95 now $49.99 This is a staggeringly low price for a pair of wireless earbuds from this brand. ... Ear",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PsBNZRA4tsI7Xw9bBBy6QFrRsZG_5Pn339YVRGA12NPrXkUpZ1Meg7vTpfIvwCsq0XaCAxu2daR3hlkFfar3V_vowEv95uacSFhqNDUfrbU-wEHMMx6gvI5iDu_TT0ek",
+       "title": "The best Cyber Monday earbuds deals: Sony, Bose, AirPods and more",
+       "url": "https://www.techradar.com/audio/wireless-headphones/cyber-monday-earbuds-deal-nov-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news17",
+       "snippet": "The Soundcore AeroClips are my favorite open-ear earbuds for the gym, and they’re nearly 50% off for Cyber Monday ... Some of the best headphones",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/svfUB7Lx3ZsAxF_5KiIOsUS5TLP97NbadahMyOHfpTuIzXamTE_g8SH1NUEpkiHdsZD-w--uHNRSlnUH-vu6h_xs0uo99481CgzJ93Ysx2mx2ISt_vsi-vBuqfzHswPa",
+       "title": "The Soundcore AeroClips are my favorite open-ear earbuds for the gym, and they're nearly 50% off for Cyber Monday",
+       "url": "https://www.tomsguide.com/audio/headphones/the-soundcore-aeroclips-are-my-favorite-open-ear-earbuds-for-the-gym-and-theyre-nearly-50-percent-off-for-cyber-monday"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search0",
+       "snippet": "Soundcore Soundcore Sport X20 Wireless Earbuds, Black | A3968H11 Audio Market price: $83$81 Add to Cart ... Anker Soundcore by Anker P25i True Wireless Bluetooth",
+       "title": "Soundcore Audio in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/audio/soundcore"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn0search1",
+       "snippet": "Soundcore by Anker Sport X10 True Wireless Bluetooth Sport Earbuds, Rotatable Over-Ear Hooks for Ultimate Comfort and Secure Fit, Deep Bass, IPX7 Waterproof, Sweatproof, Fast",
+       "title": "Anker Soundcore Sport X10 | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/soundcore-anker-soundcore-sport-x10-976123"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn0search2",
+       "snippet": "Sold Out Soundcore by Anker Sport X20 - Comfortable In-Ear Sport Earbuds with Hook$85.00$120.00 ... Sold Out HUAWEI FreeArc Wireless Earbuds – Immersive Sound, Adaptive",
+       "title": "Earhooks | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/earhooks"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn0search3",
+       "snippet": "# Soundcore by Anker Sport X20 - Comfortable In-Ear Sport Earbuds with Hook ... The Soundcore Sport X20 wireless workout earbuds combine advanced audio technology,",
+       "title": "Soundcore by Anker Sport X20 | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/soundcore-by-anker-sport-x20"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search4",
+       "snippet": "True Wireless Sports Earbuds Earbud Dimensions ... IPX2 water-resistant ... # JBL Endurance Race 2 - **Brand:** JBL - **SKU:** jbl-endurance-race-2 - **GTIN:** n/a -",
+       "title": "JBL Endurance Race 2 – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/jbl-endurance-race-2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search5",
+       "snippet": "* Lowest price ... ### Anker Soundcore K20i True Wireless Bluetooth 5.3 Earbuds With 36H Battery, AI ENC Dual Mics, 13mm Drivers, BassUp, Gaming Mode,",
+       "title": "Earbuds / Earphone at Ezonelb - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/ezonelb.com/earbuds-earphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn0search6",
+       "snippet": "# JBL Endurance Run 2 Wireless Bluetooth Earbuds ... ##### delivery all over lebanon ... Engineered specifically for active lifestyles, these sweat-resistant in-ear headphones feature",
+       "title": "JBL Endurance Run 2 Wireless Bluetooth Earbuds | DSLR Zone",
+       "url": "https://www.dslr-zone.com/product/jbl-endurance-run-2-wireless-bluetooth-earbuds/"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn0search7",
+       "snippet": "### Soundcore Sport X20 | Comfortable In-Ear Sport Earbuds with Hook ... ### Huawei FreeClip 2 Open-Ear Earbuds ... Klshi Shop delivers earbuds to every",
+       "title": "Earbuds – Shop online in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/c/earbuds"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn0search8",
+       "snippet": "Shop genuine SoundPEATS wireless earbuds in Lebanon, with prices in USD on every product page. ... For music, calls and commuting, an in-ear model such",
+       "title": "SoundPEATS Lebanon | Wireless Earbuds from $35 – OutGeeked",
+       "url": "https://outgeeked.net/collections/soundpeats"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.soundcore.com",
+       "ref_id": "turn0search9",
+       "snippet": "* Incredible Sound Loved by 20 Million+ People ... * Exercise-Proof Buds: Sport X10 workout earbuds have a fully-waterproof, IPX7-rated build that stops liquids in",
+       "title": "Sport X10 All-New Workout Earbuds - soundcore US",
+       "url": "https://www.soundcore.com/products/a3961011"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn0search10",
+       "snippet": "Redmi Buds From $17 Soundcore Wireless Earbuds From $25 Apple Airpods From $110 SoundPEATS From $35 Samsung Galaxy Buds From $99 Bose Earbuds Sony Earbuds",
+       "title": "Wireless Earbuds Lebanon | Prices from $13 – OutGeeked",
+       "url": "https://outgeeked.net/collections/wireless-earbuds"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn0search11",
+       "snippet": "* visit our showroom at zalka highway — Monday to Saturday: 9:00 AM – 8:00 PM— free delivery over 350$— Delivery All Over Lebanon -",
+       "title": "JBL Endurance Race 2 Waterproof Sport Earbuds | Lebanon",
+       "url": "https://www.dslr-zone.com/product/jbl-endurance-race-2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.jbl.com.pa",
+       "ref_id": "turn0search18",
+       "snippet": "Product images showing JBL Endurance Run 2 Wireless in-ear sport headphones in four color variants, arranged horizontally from left to right: ... The earbuds have",
+       "title": "# JBL ENDURANCE RUN 2 WIRELESS",
+       "url": "https://www.jbl.com.pa/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw2d93ade0/pdfs/JBL%20Endurance%20Run_2_Wireless_Spec%20Sheet_EN.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn0search19",
+       "snippet": "- Call: 5H (single charge) / 20H (with charging case) ... A: Sport X10 earbuds have an IPX7 waterproof rating.",
+       "title": "soundcore Sport X10 True Wireless Bluetooth 5.2 Workout Headphones User Manual",
+       "url": "https://manuals.plus/m/0f27254881710f71b275e76c2f06ed7e88e1db18fcb4ccad2fbb0b6299723028_optim.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn0search20",
+       "snippet": "<tr><td>استجابة التردد</td><td>20 هرتز - 20 كيلو هرتز</td></tr> ... <tr><td>مستوى المقاومة للماء</td><td>IPX7(earbuds)</td></tr> ... <tr><td>نطاق Bluetooth</td><td>10 متر / 33 قدم</td></tr>",
+       "title": "SoundCore Sport X10 True-Wireless Earbuds User Manual",
+       "url": "https://device.report/m/b939fb60cdb6a74ce882796a96c3968f8b5ae85763c9c292de56586af88026d0.pdf#page=128"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn0search21",
+       "snippet": "| استجابة التردد | 20 هرتز - 20 كيلو هرتز | ... | مستوى المقاومة للماء | IPX7(earbuds) | ... | نطاق Bluetooth | 10",
+       "title": "Soundcore Sport X10 Wireless Earbuds User Manual",
+       "url": "https://manuals.plus/m/29e695f83df99e83569f683d2395b8a9b485e46b57f61381010228c882bc3780_optim.pdf#page=128"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.jbl.com.pa",
+       "ref_id": "turn0search22",
+       "snippet": "Product image of black JBL Endurance Run 2 wireless in-ear sport headphones on a white background, showing the neckband-style cable, inline remote with three buttons,",
+       "title": "JBL by HARMAN",
+       "url": "https://www.jbl.com.pa/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw42fa9073/pdfs/JBL%20Endurance%20Run_2_Wireless_Spec%20Sheet_EN.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn0search23",
+       "snippet": "| Frequency response | 20 Hz – 20 kHz | ... | Waterproof level | IPX7(earbuds) | ... Product manual thumbnail: Light blue cover featuring",
+       "title": "soundcore Sport X10 True Wireless Bluetooth Earbuds User Manual - Manuals+",
+       "url": "https://manuals.plus/soundcore/sport-x10-true-wireless-bluetooth-earbuds-manual.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube24",
+       "snippet": "# Sport X10 | True Wireless Sports Earbuds | soundcore ... Discover our latest Sport X10 fitness earbuds, packed with powerful audio, IPX7 water-resistant &",
+       "title": "Sport X10 | True Wireless Sports Earbuds | soundcore - YouTube",
+       "url": "https://www.youtube.com/watch?v=qnLI7UCSabc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube25",
+       "snippet": "# JBL Endruance Peak | Waterproof True Wireless In-Ear Sport Headphones ... With their IPX7 waterproof design, the JBL Endurance PEAK are also guaranteed never",
+       "title": "JBL Endruance Peak | Waterproof True Wireless In-Ear Sport Headphones - YouTube",
+       "url": "https://www.youtube.com/watch?v=3EJpc1FyMcw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit26",
+       "snippet": "This will be my first pair of headphones/earbuds in general, so I don’t know too much about what I like or what features I want.",
+       "title": "Soundcore Sport X10 or X20 for working out/running?",
+       "url": "https://www.reddit.com/r/soundcore/comments/1fzkzyb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news27",
+       "snippet": "I'm a firm believer that everyone needs a pair of open-ear earbuds in their audio gear rotation, and if you're still a skeptic, the SoundPEATS",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/U7bZiNNXa-OzYP2ud-kX3E1foJMK7j42z4v-FCP_egPQFADsy3khaRr7a5uNKkdo6PPPdOmOuqBEAEGxe19DbdiHI5xVmJvCOtVmLNmwt9Cww1cg7QfHV4gmAK_mdxSb",
+       "title": "I've been testing these sub-$50 open-ear earbuds, and they prove that you don't have to spend more to get excellent audio gear",
+       "url": "https://www.tomsguide.com/audio/earbuds/soundpeats-uu2-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit28",
+       "snippet": "Soundcore has just released its first set of true wireless earbuds with rotatable ear hooks... ... * IPX7 Waterproof: Sport X10 is built to withstand",
+       "title": "NOW AVAILABLE: Soundcore Sport X10",
+       "url": "https://www.reddit.com/r/anker/comments/vhh5od/now_available_soundcore_sport_x10/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn0news29",
+       "snippet": "We're also excited that the Beats Fit Pro could be joined by another stablemate on this list at some point following the announcement of the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/evBhoRzlcj8LNG4YSbxv1pWdNAqFWr880hQRR92Vl10FhbDgM0_VNhqrg94z6w9sOoqhUqzZc1ZzH9_ehCjpBsqBhO-MmFHr5uKT25bo-8ato3Bz5rpkO6bowhE9ehuV",
+       "title": "Best sports and workout headphones 2026: top earbuds for keeping active",
+       "url": "https://www.whathifi.com/best-buys/best-running-headphones-great-sports-headphones-for-the-gym"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit32",
+       "snippet": "Never had any type of Anker headphones or earbuds before and I'm generally an over the ear guy, but I wanted some buds for spring/summer",
+       "title": "Just bought the Sport X20 for gym use",
+       "url": "https://www.reddit.com/r/soundcore/comments/1izwczr/just_bought_the_sport_x20_for_gym_use/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit35",
+       "snippet": "do you know if the x20 case would charge the x10 earbuds? ... And also around the same price range for a workout earbuds. ...",
+       "title": "Soundcore (Anker) X20 vs X10",
+       "url": "https://www.reddit.com/r/soundcore/comments/1cxo68a/soundcore_anker_x20_vs_x10/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit36",
+       "snippet": "The X10 case fits in the jeans Watch pocket and the x20 doesn’t. ... Nahh go for soundcore q35 or q45 instead & download their",
+       "title": "Suggestion needed!",
+       "url": "https://www.reddit.com/r/soundcore/comments/1nrp4xh"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit37",
+       "snippet": "* Durable Battery Life: Sport X20 workout earbuds deliver a remarkable 12-hour battery life off a single charge (7 hours in ANC Mode) , extending",
+       "title": "NOW AVAILABLE: Soundcore Sport X20 | Flexible Fit",
+       "url": "https://www.reddit.com/r/anker/comments/1cahjgc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit38",
+       "snippet": "my jbl endurance race falls off 😭 and now the right bud wont even charge. just got it for almost 2yrs only ... Shokz Open",
+       "title": "any good earphones that won’t fall easily? especially i do hiit - circuit & running 🙏🏻 is shokz good? my jbl endurance tws still falls! 😭",
+       "url": "https://www.reddit.com/r/Runner5/comments/1ftjo7f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit39",
+       "snippet": "I doubt the ANC is much better, but they did go from an IPx7 to an IP68 rating, so thats good. ... I know good",
+       "title": "Soundcore Sport X20 has suddenly appeared.",
+       "url": "https://www.reddit.com/r/Earbuds/comments/1ceeoje"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit40",
+       "snippet": "I'm looking for new wireless earbuds after losing my Soundcore Sport X20. ... I had the JBL Endurance Zone earhooks and they were OK, but",
+       "title": "Need workout earbuds with ear hooks, ANC and good sound (110–130€)",
+       "url": "https://www.reddit.com/r/Earbuds/comments/1ukhwvp/need_workout_earbuds_with_ear_hooks_anc_and_good/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit41",
+       "snippet": "I currently use beats pro earbuds, but their charged doesn’t even last an hour now. ... Soundcore sport x20 has a nice hook, and Jabra",
+       "title": "New earbuds for working out",
+       "url": "https://www.reddit.com/r/Earbuds/comments/1g0zdrw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit42",
+       "snippet": "* Exercise-Proof Buds: Sport X10 workout earbuds have a fully-waterproof, IPX7-rated build that stops liquids in their tracks. ... Pricing and Availability: Soundcore's Sport X10",
+       "title": "NEW DETAILS: Soundcore Sport X10",
+       "url": "https://www.reddit.com/r/anker/comments/vbjgay"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit43",
+       "snippet": "* Earhooks: All earbuds ive had that go straight in the ear becomes very uncomfortable for me ... Edit: I found out about Soundcore Sport",
+       "title": "Wireless Earbud recommendations",
+       "url": "https://www.reddit.com/r/Earbuds/comments/1fcvgts/wireless_earbud_recommendations/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"endurance race 2\" \"$\" Lebanon earbuds ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"endurance race 2\" \"$\" Lebanon earbuds",
+       "\"sport x20\" Lebanon \"$\" earbuds",
+       "site:jbl.com endurance race 2 IP68 twistlock",
+       "\"endurance run 2 wireless\" Lebanon price $"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn1search0",
+       "snippet": "# JBL Endurance Run 2 Wireless Bluetooth Earbuds ... ##### delivery all over lebanon ... Never Fall Out: JBL Endurance Run 2 Wireless Bluetooth Earbuds",
+       "title": "JBL Endurance Run 2 Wireless Bluetooth Earbuds | DSLR Zone",
+       "url": "https://www.dslr-zone.com/product/jbl-endurance-run-2-wireless-bluetooth-earbuds/"
+      },
+      {
+       "type": "text_result",
+       "domain": "dk.jbl.com",
+       "ref_id": "turn1search12",
+       "snippet": "ENDURANCE RACE 2 ... With 48 hours of battery life* and an IP68 waterproof and dustproof design, they’re built to keep going strong in even",
+       "title": "JBL by HARMAN",
+       "url": "https://dk.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw5c54921a/pdfs/JBL_Endurance_Race_2_Specsheet_EN.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "de.jbl.com",
+       "ref_id": "turn1search13",
+       "snippet": "IP68 rating means they’re fully dustproof and waterproof, with complete ... Ergonomic wing enhancer with Twistlock™ technology ... Pair your JBL Endurance Race 2 earbuds",
+       "title": "Waterproof sports true wireless earbuds",
+       "url": "https://de.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw4520f771/pdfs/JBL_Endurance_Race_2_Specsheet_EN.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search1",
+       "snippet": "* Image: Jbl Endurance Run 2 wireless",
+       "title": "Wireless Earphones in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-wireless-earphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn1search2",
+       "snippet": "* [Button: Price, low to high ] ... * Image: Jbl Endurance Run 2 wireless Image: Jbl Endurance Run 2 wireless",
+       "title": "Accessories | Audio | Earbuds | Classic Phone Lebanon – Page 9",
+       "url": "https://www.classic-phones.com/collections/nascode-accessories-audio-earbuds?page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search3",
+       "snippet": "* Image: Jbl Endurance Run 2 wireless",
+       "title": "Wireless Phone in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-wireless-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ch.jbl.com",
+       "ref_id": "turn1search14",
+       "snippet": "# JBL ENDURANCE RACE 2 ... With 48 hours of battery life* and an IP68 waterproof and dustproof design, they’re built to keep going strong",
+       "title": "# JBL ENDURANCE RACE 2",
+       "url": "https://ch.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw4520f771/pdfs/JBL_Endurance_Race_2_Specsheet_EN.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.jbl.com",
+       "ref_id": "turn1search4",
+       "snippet": "JBL Endurance Run 2 Wireless",
+       "title": "JBL Endurance Run 2 Wireless | Waterproof Wireless In-Ear Sport Headphones",
+       "url": "https://www.jbl.com/JBLENDURRUN2BTBLK.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search5",
+       "snippet": "* Image: Jbl Endurance Run 2 wireless",
+       "title": "Headset in Beirut, Classifieds in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/beirut/q-headset/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search6",
+       "snippet": "Verified Marketplace Free Delivery Lebanon Returns & Refunds Covered ... * JBL Pure Bass Sound: The 8.0mm dynamic driver of the JBL Endurance Run 2",
+       "title": "JBL Endurance Run 2 BT White Sports Bluetooth In-Ear Earphones | ENDRUN2WT | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/jbl-endurance-run-2-bt-white-sports-bluetooth-in-ear-earphones-endrun2wt/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.jbl.com",
+       "ref_id": "turn1search7",
+       "snippet": "Thanks to IPX5 waterproof, JBL Endurance Run 2 wireless headphones keep up with your every step so sweat or rain will not ruin your workout.",
+       "title": "JBL Endurance Run 2 Wireless | Waterproof Wireless In-Ear Sport Headphones",
+       "url": "https://www.jbl.com/ENDURANCE-RUN-2-WIRELESS.html?dwvar_ENDURANCE-RUN-2-WIRELESS_color=Black-GLOBAL-Current"
+      },
+      {
+       "type": "text_result",
+       "domain": "dk.jbl.com",
+       "ref_id": "turn1search15",
+       "snippet": "ENDURANCE RACE 2 ... IP68-klassificeringen ... Ergonomisk vingeforstærker med Twistlock™ teknologi",
+       "title": "Vandtætte og totalt trådløse sportsøretelefoner",
+       "url": "https://dk.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwb9ec9120/pdfs/JBL_Endurance_Race_2_Specsheet_DA.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn1search8",
+       "snippet": "* Image: -lebanon-beirut-warranty-sale-shop-shopping-prices in lebanon-jbl-jbl prices in lebanon- Image: -lebanon-beirut-warranty-sale-shop-shopping-prices in lebanon-jbl-jbl prices in lebanon- ... * ",
+       "title": "Products – Page 127",
+       "url": "https://www.classic-phones.com/collections/all?page=127"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.jbl.com",
+       "ref_id": "turn1search9",
+       "snippet": "Their IP68 rating means they're fully dustproof and waterproof, with complete protection against solid particles and the ability to survive being submerged deeper than a",
+       "title": "JBL Endurance Race 2 | Waterproof sports true wireless earbuds",
+       "url": "https://www.jbl.com/ENDURANCE-RACE-2.html?dwvar_ENDURANCE-RACE-2_color=White-AM-Current"
+      },
+      {
+       "type": "text_result",
+       "domain": "ch.jbl.com",
+       "ref_id": "turn1search16",
+       "snippet": "ENDURANCE RACE 2 ... IP68 bedeutet, dass sie vollständig staub- und wasserdicht sind, mit vollständigem ... Ergonomisches Ohrpassstück mit Bügel und Twistlock™-Technologie",
+       "title": "Wasserdichte, kabellose Sport-Ohrhörer",
+       "url": "https://ch.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwe886dbad/pdfs/JBL_Endurance_Race_2_Specsheet_DE.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "ch.jbl.com",
+       "ref_id": "turn1search17",
+       "snippet": "ENDURANCE RACE 2 ... mit Bügel und Twistlock™- ... Stunden* und einem wasser- und staubdichten Design gemäß IP68",
+       "title": "Wasserdichte, kabellose Sport-Ohrhörer",
+       "url": "https://ch.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwe886dbad/pdfs/JBL_Endurance_Race_2_Specsheet_DE.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "jp.jbl.com",
+       "ref_id": "turn1search10",
+       "snippet": "Image: JBL Endurance Race 2 - Blue - Waterproof sports true wireless earbuds - Detailshot 3 image number null ... イヤホン本体はIP68の防塵性と防水性を備え、深さ1メートル以上の淡水または海水における耐久性も備えています。",
+       "title": "JBL Endurance Race 2 | 防水対応完全ワイヤレスイヤホン",
+       "url": "https://jp.jbl.com/JBLENDURACE2BLU.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search11",
+       "snippet": "## Jbl Endurance Run 2 wireless",
+       "title": "+2+ - Mobile Phones & Accessories for sale in Mar Elias | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mar-elias-1/q-%2B2%2B/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 1251",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SdHbgAa9hvyLEkMMlTJW2BOLnWwLQ1wto5Z275Hb-H2IdJ3rCuOpaztKWLBze1-joajBSyjH0IXHihbEASCCt3lNcjvRR7gR7nAvtesghOP1pboO-xX4P9ys-LJBda-40W7Tq7o2deaO6SyGVK6KPdzVPuL7C6h7KPseKJRK4N4",
+       "title": "JBL Endurance Race 2 – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/jbl-endurance-race-2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 1190",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LjA1k-85s8ZGWLU7-UgVVYQYkQby4ahHpVQqgd5AHM70Twc2rdtezcjl9TU-XT0L3Ydyt3w-BKJ-iJwGjiNf5EtM8XZrCX_EhePTIElrNXHbuGO2NYbKqH_6Cm8XI061YoDn6I9oogItDiu1nDFneasxzvQXSLYmnwzlbhY-IEs",
+       "title": "JBL Endurance Run 2 Wireless Bluetooth Earbuds | DSLR Zone",
+       "url": "https://www.dslr-zone.com/product/jbl-endurance-run-2-wireless-bluetooth-earbuds/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح فتّش عخيارات موجودة بلبنان ضمن الـ80$، وركّز على مقاومة المي وثباتها للركض."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:27:21.282Z",
+     "received": "2026-12-05T14:27:46.338Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:27:21.237Z",
+ "finished": "2026-12-05T14:27:46.389Z"
+}

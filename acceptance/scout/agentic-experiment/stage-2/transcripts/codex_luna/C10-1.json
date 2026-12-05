@@ -1,0 +1,2013 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "C10",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "بدي آيباد برو 13 إنش جديد بلبنان، بس ميزانيتي ما بتزيد عن 700 دولار. وين بلاقيه؟",
+   "reply": "إذا قصدك **iPad Pro 13 إنش جديد ومختوم**، ما لقيت خيار ضمن 700$: أرخص سعر ظاهر لـPro M4 حوالي **1,150$**، والـM5 حوالي **1,235$**. [مقارنة أسعار Pro M4](https://lebtechlb.com/product/62c6004a-3616-4b5d-a883-a25b8496e1cc) · [مقارنة أسعار Pro M5](https://lebtechlb.com/product/4b24e4cf-880e-476c-bff9-21c88349a6f7)\n\nأقرب خيار جديد لميزانيتك وبنفس قياس الشاشة هو **iPad Air 13 إنش M2، 128GB، Wi‑Fi**: ظاهر بـ **662$ عند GCS Computers Pro**، مع توصيل بلبنان. [صفحة المنتج والسعر](https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight)\n\nبس انتبه: هيدا **Air مش Pro**. تأكّد من السعر والتوفّر والضمان مع المحل قبل ما تروح أو تطلب.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:14:22.441Z",
+   "replied_at": "2026-12-05T16:14:54.238Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "iPad Pro 13 inch new Lebanon price USD ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "iPad Pro 13 inch new Lebanon price USD",
+       "iPad Pro 13 M4 Lebanon price new",
+       "iPad Pro 13 M5 Lebanon price Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news12",
+       "snippet": "iPad Pro M5 13\" (Wi-Fi/256GB): was $1499 now $1339 This iPad Pro packs Apple's latest M5 processor paired with a stunning 13-inch Ultra Retina XDR",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Wdjd1E7HCMVKo1__g3YVhPSVfFpCDve9hCxFThSK4rY5gFNfb7DRPnOdpa72G8hc7VMOfH53q5M3lHJOuUpz1swx6-AivBd5WKd1NJMFGWOGgJoSeptIK9NUMReBHLB4",
+       "title": "Best iPad deals for December 2026",
+       "url": "https://www.tomsguide.com/news/ipad-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "iPad mini 8.5-inch (A20 Pro, 2026): was £699 now £629.10 Apple's newest iPad, the iPad mini 8.5-inch (2026), only hit shelves a few weeks ago,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0X1s7ouIurna8Y8lADS8QEoxxGXf7Hp13CCoEwJHpIX5-p3C6Ac7GZTJjHxZ0TYnuOC-SacOljLnJe_y-DetS_vQMHGlUUER8kNX7MNZo1Gi6MNJn0wUpTjK6IGMcCOE",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "iPad Air 11-inch (M3, 2026): was £749 now £625.64 The new iPad Air is the closest thing you can get to an iPad Pro without",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kYxKZdFyVHgo5VlLwx2ACtCbUVxebRFrwo7C5ZCF17RgkGuXj4LtIuvesYWEYrtFhLOZ68cVLP0HgiNKobATPJuT47oeM3tUl46vI47dpIu59iMVVDIfCL6avCLgOcn4",
+       "title": "Cyber Monday iPad deals: record-low iPad mini prices, plus big savings on iPad Air, iPad Pro, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-ipad-deals-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news15",
+       "snippet": "iPad Pro 13-inch (M5, 2025): was $1499 now $1399 Everything we love about the 11-inch iPad Pro (M5) applies to the 13-inch one, but that",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sw7qHPVR8w_WBevf3aesyN1_chKgewVtBIZhm53rQpc70BLjpzXxe9G5SIBTUFl0q4RscALtqnkAEQpIWc3tZvoP_hDgTbcPhUA54P_7h642g9_f1Iuj_dXqYic_khvE",
+       "title": "The best Black Friday Apple deals -huge savings on AirPods, iPads and more",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-apple-deals-nov-29-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "Again, that's nowhere near this tablet's record-low $449 price, but we're unlikely to see that level of discount offered again after Apple's June price increases",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3bhxj6quJBCcOoFqy0sij0A5gXU-8zJcxyg0XKzwoTOVBeXSwFut9gPj9qR66WkcW49TFnXMSSpaDJQJrbY4OLrwdZ7RWP4Rum9CfwhoOzojk04YC_wRSf4Mrs_vJPN5",
+       "title": "Cyber Monday Apple deals end soon - AirPods Max 2 for $399, Apple Watches from $299, and more",
+       "url": "https://www.techradar.com/seasonal-sales/i-review-apple-tech-for-a-living-and-these-are-the-cyber-monday-deals-id-snap-up-before-midnight-starting-with-airpods-max-2-for-usd399"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news17",
+       "snippet": "AirPods Pro 3 are sold out at Amazon and back to full price at Best Buy, but they're still available for $199 at Walmart. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ja9mTUkUPhSMS_i-L8O2HC190ZM_9S_leJoabgCjMJ9Mg5mHQsMIhFieFmFAn_fG8mZ1PnII1ZLQeMBITSLm7FUfRe_2Li8FkJdolnYPkYQ6dV-D-n3ciFAajMGQMxcS",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news18",
+       "snippet": "Apple iPad Pro 13-inch (2025) ... Over to reviewer Jacob Krol to conclude: \"Apple hasn't changed much with the iPad Pro M5, but it didn't",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/l7Y_Zb-pbFVvsf-_ZtUsQHu48cUfpF3ZnY5AJooFeGNmsZTxfhUM6SiZ-sXuhtq-5iY4jWvNCFoAEZUrD9U8xETqIBFXtf0WAy_WLqAXfkJfgYS0cQmYByg0AAWjp6o9",
+       "title": "The best tablet 2026",
+       "url": "https://www.techradar.com/news/best-tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "As of 29 Nov 2026, the Apple iPad Pro 13 M5 256GB Wi-Fi costs from $1,235 at Amhaz Trading to $1,499 across 9 shops in",
+       "title": "Apple iPad Pro 13 M5 256GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4b24e4cf-880e-476c-bff9-21c88349a6f7"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "As of 25 Nov 2026, the Apple iPad Pro 13 M4 256GB Wi-Fi costs from $1,150 at iStore Plus to $1,923 at the shops in",
+       "title": "Apple iPad Pro 13 M4 256GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/62c6004a-3616-4b5d-a883-a25b8496e1cc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "As of 19 Nov 2026, the Apple iPad Pro 13 M4 256GB Wi-Fi costs from $1,209 at Mojitech to $1,732 at the shops in Lebanon",
+       "title": "Apple iPad Pro 13 M4 256GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c51458c3-f99d-4190-ab0d-268ce112f8b5"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "Apple iPad Pro 13-Inch M5 256GB, Wi-Fi you're viewing this | MobileLeb | $1,295 | - ... Apple iPad Pro 13-inch (M5) | Phonefinity |",
+       "title": "Apple Ipad Pro 13 M5 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b5d88432-1993-46fe-85e0-001c1e975c1e"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "22 Apple iPad Pro 13 Inch M5 Wi 256GB 256GB Sold by 2 stores · cheapest at Mobileleb · up to $85 difference between stores",
+       "title": "iPad Price in Lebanon (Dec 2026) — All Models Compared",
+       "url": "https://onesouqlb.com/guides/ipad-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search5",
+       "snippet": "Image: Apple iPad Pro 13″ M4 Chip ... ## $1,120 at MobileLeb is the lowest price in Lebanon",
+       "title": "Apple Ipad Pro 13 M4 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/647d0084-77bd-40d7-a83d-b126b290886e"
+      },
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "13-inch iPad Pro with Apple M5 chip and Ultra Retina XDR display. ... What is the iPad Pro 13-inch (M5) price in Lebanon?",
+       "title": "iPad Pro 13-inch (M5) Price in Lebanon | Al Dealer Telecom",
+       "url": "https://aldealerlb.com/tablets/apple-ipad-pro-m5-13"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search7",
+       "snippet": "Image: Apple iPad Pro 13-Inch M4 256GB, Wi-Fi ... # Apple iPad Pro 13-Inch M4 256GB, Wi-Fi",
+       "title": "Apple Ipad Pro 13 M4 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/fd89b766-5c93-467e-81a3-cc4116334fc0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search8",
+       "snippet": "Image: Talaco logo Talaco In stock Apple iPad Pro M5 - 13\" / Wi-Fi / 256 GB | Space Black ... Image: Talaco logo Talaco",
+       "title": "Apple iPad Pro M5 price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-pro-m5-p1070578"
+      },
+      {
+       "type": "text_result",
+       "domain": "istyle.com.lb",
+       "ref_id": "turn0search9",
+       "snippet": "Image: iPad_Pro_13-in_M5_WiFi_Silver_PDP_Image_Position_1__en-ME",
+       "title": "Buy iPad Pro at best price online in Lebanon – iSTYLE Lebanon",
+       "url": "https://istyle.com.lb/collections/ipad-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search10",
+       "snippet": "This Apple iPad Pro 13-inch (M5) is a brand-new, sealed device in its original packaging. ... Image: Phonefinity logo Phonefinity In stock Apple iPad Pro",
+       "title": "Apple iPad Pro M5 13 Inch price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-pro-m5-13-inch-p1350346"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search11",
+       "snippet": "Image: 961tech logo 961tech In stock Apple iPad Pro M5 13 Inch ... Image: Kaystore logo Kaystore In stock Apple iPad Pro M5 13 Inch",
+       "title": "Apple iPad Pro 13-inch (M5) price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-pro-13-inch-m5-p679440"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.business.att.com",
+       "ref_id": "turn0search19",
+       "snippet": "| 6194F | Apple | iPad Pro 13-inch (M5) 2025 256GB with standard glass - Silver | ** | $1,699.99 | $1,599.99 | $1,499.99 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.business.att.com/media/pdf/legal/att-business-equipment-list.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tdsynnex.com",
+       "ref_id": "turn0search20",
+       "snippet": "iPad Pro (11-inch and 13-inch) ... And with the Apple-designed N1 wireless chip and C1X cellular modem, users can extend their work to new places.",
+       "title": "iPad Pro—First Look (Oct 25)",
+       "url": "https://www.tdsynnex.com/na/us/apple/wp-content/uploads/sites/49/2026/02/iPad-Pro%E2%80%94First-Look.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "emax.a.bigcontent.io",
+       "ref_id": "turn0search21",
+       "snippet": "| iPad Pro (M5, Wi‑Fi) | 13”, 256 GB | 6299 | 5999 | 1499* | ... | Apple Pencil Pro | 529 |",
+       "title": "## MacBook\n\n<table id=\"e1\">\n\n| Product | Configura",
+       "url": "https://emax.a.bigcontent.io/v1/static/Emax_Latest_Catalogue#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dukestores.duke.edu",
+       "ref_id": "turn0search22",
+       "snippet": "# Authorized Apple Educational Discount Price List* ... **AppleCare+ offer — iPad Pro 13”** ... Top-center: Product photograph of a black iPad Pro 11-inch, viewed",
+       "title": "# Authorized Apple Educational Discount Price List*",
+       "url": "https://www.dukestores.duke.edu/wp-content/uploads/2025/04/ApplePriceSheet_iPadPro-11_iPadPro-13_wifi_04072025.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dukestores.duke.edu",
+       "ref_id": "turn0search23",
+       "snippet": "Educational Discount Price List* ... NEW M5 Chip! ... iPad Pro® 13” Wi-Fi",
+       "title": "Authorized Apple",
+       "url": "https://www.dukestores.duke.edu/wp-content/uploads/2025/11/ApplePriceSheet_iPadPro11_iPadPro13-wifi_11032025.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.verizon.com",
+       "ref_id": "turn0search24",
+       "snippet": "Full retail price: $1499.99 | iPad iPad Pro13 Inch M4 ... Full retail price: $1699.99 | iPad iPad Pro 13 Inch M4",
+       "title": "Compare and Save on our latest devices.",
+       "url": "https://www.verizon.com/business/r3s0u4c3s/public-sector/state-local/contracts/naspo/quarterly-equipment-matrix.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "I was extremely lucky and was able to pick up a 500 gb Cellular iPad Pro M4 13” with a Magic Keyboard and Apple Pencil",
+       "title": "iPad Pro M4 Steal",
+       "url": "https://www.reddit.com/r/iPadPro/comments/1pm8f4k/ipad_pro_m4_steal/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news26",
+       "snippet": "New monthly price ... iPad Pro 13-inch ... The price hikes are affecting all Mac, MacBook and iPad devices the same, but so far, all",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/c6hY8heEtLsTtyMt7_NaiaQnfqqALv4jckpOZ5fxvWlh0v5sW-gZvenUxFeiufcm618qJQKeKIs0wazCm0SDm2--gAwZKozOBp9y0iUiRnYXOgM05uZeORXzoLU26BE8",
+       "title": "AppleCare+ is now more expensive for Macs and iPads - here's how much more you'll need to pay",
+       "url": "https://www.tomsguide.com/computing/ipads/applecare-is-now-more-expensive-for-macs-and-ipads-heres-how-much-more-youll-need-to-pay"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "Whats your budget, and if you want to draw a 13 inch would be the best option so you're either gonna have to get a",
+       "title": "Ipad recommendations",
+       "url": "https://www.reddit.com/r/lebanon/comments/1hhtp8o"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news28",
+       "snippet": "Chipset: Apple M5, 10-core GPUDisplay: 13-inch or 11-inchBattery life: 10 hours basic useThe most powerful iPad ever made, the iPad Pro (54, 2024) is a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZCUfePCa1bve49NO5YazvAf9gufApOjzFFMbhM3a8atez9cWAHCW6k0tqIGn4bixuScGKJkZHVWW7Dv7XDm2L5G6iQK8VU6RTOyqQRjWkEvT-AKdR1GE7D8eWx11Czen",
+       "title": "iPad vs iPad Air vs iPad Pro vs iPad mini: which should you buy?",
+       "url": "https://www.creativebloq.com/tech/phones-tablets/ipad-vs-ipad-air-vs-ipad-pro-vs-ipad-mini-which-should-you-buy"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search29",
+       "snippet": "13 in (330 mm) iPad Pro M4 backside in Space Black",
+       "title": "IPad Pro (M4)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Pro_%28M4%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "( I’m a health care major) what are some relatively affordable options? ( also there’s this shop in dahye that sells iPhones at a cheaper",
+       "title": "Ipads",
+       "url": "https://www.reddit.com/r/lebanon/comments/1emgw4d"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search31",
+       "snippet": "The current eighth-generation iPad Pro was announced in October 2025 and added the M5 processor, being the first product to use the new chip alongside",
+       "title": "IPad Pro",
+       "url": "https://en.wikipedia.org/wiki/IPad_Pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit32",
+       "snippet": "Apple iPad Pro 12.9\" M2(2022 Latest Model) with Wi-Fi (Space Gray and 128GB) Model # MNXV3LL/A from Sams club- 700$ ... If you can spend",
+       "title": "Best 13-inch iPad for movies under $800? Watching movies (Focusing on display quality)",
+       "url": "https://www.reddit.com/r/ipad/comments/1qbg9q3/best_13inch_ipad_for_movies_under_800_watching/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search33",
+       "snippet": "* Officially referred to by Apple as the iPad Pro 11-inch (M5) and the iPad Pro 13-inch (M5)",
+       "title": "IPad Pro (M5)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Pro_%28M5%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit34",
+       "snippet": "In 2024, I was able to get a new 12.9-Inch iPad Pro with M2 and 1TB for a clearance price of $1,099. ... In lebanon,",
+       "title": "refurb 13 inch m2 for $999 is that good deal?",
+       "url": "https://www.reddit.com/r/ipad/comments/1wltn19/refurb_13_inch_m2_for_999_is_that_good_deal/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search35",
+       "snippet": "iPad Pro 11-inch (4th generation) ... Introductory price ... | Apple M2",
+       "title": "IPad Pro (6th generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Pro_%286th_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube43",
+       "snippet": "# iPad Pro 13 M4 Review || آبل أعادت إحياء هذا الأختراع المستقبليّ !!",
+       "title": "iPad Pro 13 M4 Review || آبل أعادت إحياء هذا الأختراع المستقبليّ !! - YouTube",
+       "url": "https://www.youtube.com/watch?v=FXbkrQef3QY"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube46",
+       "snippet": "Apple's new iPad Pro M5 series maintains a thin and lightweight design while offering significant differences in size. ... The 11-inch iPad Pro starts at",
+       "title": "iPad Pro M5 Review | The most powerful iPad you can get! - YouTube",
+       "url": "https://www.youtube.com/watch?v=orMzjNo-qjg"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon iPad Pro 13 inch 700 USD new sealed ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon iPad Pro 13 inch 700 USD new sealed",
+       "site:olx.com.lb iPad Pro 13 Lebanon",
+       "Lebanon iPad Air 13 inch price USD 2026"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news12",
+       "snippet": "11\" iPad Air (WiFi/128GB): was $749 now $599 The 2026 iPad Air packs Apple's M4 processor, which Apple states is up to 30 percent faster",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/b6SGFoRDaCbj5hFjRx2ynPGRz9xw7b9FaRG1coR4Kbnfg0UwQQsZjlnDKxewtzvFQDDDBioB5KXc9WKp0wv7YuoFmK_-CrbbBuZZnulbpkL2FkK939eaC6B8L8OM4m7W",
+       "title": "Best iPad deals for December 2026",
+       "url": "https://www.tomsguide.com/news/ipad-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news13",
+       "snippet": "11\" iPad Air (WiFi/128GB): was $749 now $599 The 2026 iPad Air packs Apple's M4 processor, which Apple states is up to 30 percent faster",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/L6GOBTtw6Vx51-2pfN-hachBZ4UIRm2cYqaBI49-_MgdXXxwbuVf-76iy3fPqpTApbtrvC6Wl-s5xV77LE_irYrHjFZ8lcpf9DohTwj17HzVc6bEh7VqenHYIGkleE2v",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news14",
+       "snippet": "iPad 11-inch (A16, 2025): was $449 now $399 Apple's latest base iPad is on sale for $379 at Amazon right now, and while it's been",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uLB2tArFJ-Z2ePeiB90zfBuypCGvPaFBuM82EifjgStueSH-5tX5ItJamL4gqIpn57YbZ42SHCRWsvYvALRXzzi5xjuJGu1AhVMY7mEtGHIQCmMBrCqI6S1dY49DZ2zb",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news15",
+       "snippet": "iPad 11-inch (A16, 2025): was $449 now $399 Apple's latest base iPad is on sale for $379 at Amazon right now, and while it's been",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vxc2QntPpoHvGV9ymnUCpbroBu1iaPobD-zlNswSE0bueR5V_514y4k3nlblecXDHmhoLMwFxeoiF4_qIDc_8v_I6XoCylT8AO2ELmEbxL9ep1eQh5J_TfP3CY6Y9yVN",
+       "title": "Cyber Monday iPad deals: record-low iPad mini prices, plus big savings on iPad Air, iPad Pro, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-ipad-deals-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn1news16",
+       "snippet": "In terms of money saved, $150 off the 13-inch iPad Air is a whopper, bringing the price down from $949 to $799. ... iPad Air",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Djo2zPPz9ySbeGggsh8mQsBVI1zvjzkp-1AWcJsEV3E6Q5eVcRuJJYIwGQJyY7sTeGMXKy0FvLBVogzeT95uoVdbldmc_lT1zuE2mDmBrmJQom9Z_X6nfOkMRymI66dh",
+       "title": "I'm calling it: this is the best iPad Cyber Monday deal of the year",
+       "url": "https://www.creativebloq.com/news/im-calling-it-this-is-the-best-ipad-cyber-monday-deal-of-the-year"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news17",
+       "snippet": "This tablet uses the Apple A16 processor found in older iPhone models, not the latest Apple M4 or M3 chipset, like the iPads Pro and",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ejDrsNDBKuu6QdRQgbBoB3OQf-ZPKITVIZh2ERUVZ2oZCEN0rIRkJfKLr-tnVkYKMkrUkIjRp5MXwqgIY0l7NV-5hDsDFbfPURDpHZ-jwD3NWTbrpY0ck4ygtRhaK9SN",
+       "title": "The best tablet 2026",
+       "url": "https://www.techradar.com/news/best-tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "Image: Apple iPad Air 13-inch M4 256GB Wi-Fi (2026) ... As of 29 Nov 2026, the Apple iPad Air 13 M4 256GB Wi-Fi costs from",
+       "title": "Apple iPad Air 13 M4 256GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6b8e8a53-cfe2-4ea2-8785-45cf09e20555"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "Image: Apple iPad Air 13-Inch M4 128GB, Wi-Fi ... As of 25 Nov 2026, the Apple iPad Air 13 M4 128GB Wi-Fi costs from $879",
+       "title": "Apple iPad Air 13 M4 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/fd1d0e58-476f-4141-98c9-c87c19623b45"
+      },
+      {
+       "type": "text_result",
+       "domain": "istyle.com.lb",
+       "ref_id": "turn1search2",
+       "snippet": "13-inch iPad Air M4 From USD 1,219",
+       "title": "Buy iPad Air at best price online in Lebanon – iSTYLE Lebanon",
+       "url": "https://istyle.com.lb/collections/ipad-air"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search3",
+       "snippet": "# Apple iPad Air M4 13\" 128GB Wifi 202 As of 3 Nov 2026, the Apple iPad Air 13 M4 128GB costs from $830 at",
+       "title": "Apple iPad Air 13 M4 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a73f9e11-611e-4958-87dc-a06a1170bd26"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "Apple iPad Air 13 Inch M4 Wi 128GB price comparison in Lebanon (December 2, 2026)",
+       "title": "Apple iPad Air 13 Inch M4 Wi 128GB Price in Lebanon — $879",
+       "url": "https://onesouqlb.com/product/296573-apple-ipad-air-13-inch-m4-wi-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn1search5",
+       "snippet": "### iPad Air M4 Price in Lebanon ... Get the Apple iPad Air 13-inch M4 128GB Wi-Fi (2026) at CompuWorld at a competitive price, with",
+       "title": "iPad Air M4 13-inch 128GB Price in Lebanon | CompuWorld",
+       "url": "https://www.compuworld.me/product/apple-ipad-air-13-inch-m4-128gb-wi-fi-2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search6",
+       "snippet": "Apple iPad Air 13-inch M4 128GB 2026 | Najem Starcall | $890$910 | View → ... 13-inch iPad Air Wi-Fi 128GB - Space Grey (M4)",
+       "title": "Ipad Air 13 M4 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/82621663-1b4b-4c8e-a02e-f02c7dca0928"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn1search7",
+       "snippet": "### Apple iPad Air M4 (13-inch, 2026) ... Each product page shows its current price in USD, and you can order online and pay cash",
+       "title": "iPad Price in Lebanon from $460 | iPad, Air, Pro & mini – OutGeeked",
+       "url": "https://outgeeked.net/collections/apple-ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search8",
+       "snippet": "5. iPad Air M4 13\" 128GB Wifi Space Gray ... Price last read | 03 Nov 2026, 23:19 UTC ... Shown in USD at index",
+       "title": "iPad Air M4 13\" 128GB Wifi Space Gray price in Lebanon - Abedtahan",
+       "url": "https://www.bromlebnen.com/apple/ipad-air-m4-13-128gb-wifi-space-gray-p18588"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search9",
+       "snippet": "# iPad Prices in Lebanon (December 2026): Every Model ... 12. iPad Air 13 (M2)128GB$662 GCS Computers Pro 4 shops 1 for this config 90-day",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "istyle.com.lb",
+       "ref_id": "turn1search10",
+       "snippet": "13-inch iPad Air M4 From USD 1,219 ... * Address: iSTYLE Apple Premium Reseller – ABC Achrafieh, iSTYLE Apple Premium Reseller - ABC Achrafieh, Beirut",
+       "title": "Buy iPad Air at best price online in Lebanon – iSTYLE Lebanon",
+       "url": "https://istyle.com.lb/collections/ipad-air?order=price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search11",
+       "snippet": "13-inch iPad Air Wi-Fi 128GB - Starlight (M3)you're viewing this | iStyle Lebanon | $879+VAT ≈ $976 | - ... Compare Apple Apple iPad Air",
+       "title": "Apple Ipad Air 13 M3 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6522409f-ffab-437c-9535-db982a167b21"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.business.att.com",
+       "ref_id": "turn1search18",
+       "snippet": "| 6275F | Apple | iPad Air 13-inch (M4) 2026 128GB - Space Gray | ** | $1,099.99 | $999.99 | $899.99 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.business.att.com/media/pdf/legal/att-business-equipment-list.pdf#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "llu.edu",
+       "ref_id": "turn1search19",
+       "snippet": "iPad Air 13” Wi‑Fi ... iPad Air 13” Wi‑Fi + Cell",
+       "title": "iLLUTechStore All Product Price Sheet",
+       "url": "https://llu.edu/sites/llu.edu/files/2026-04/all_product_price_sheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit20",
+       "snippet": "[Tuesday July 28 2026] [+5 votes] ... I’ve owned both, and if you don’t care much about the display, the 13-inch iPad Air is the",
+       "title": "iPad Air 13”or Pro 13”?",
+       "url": "https://www.reddit.com/r/ipad/comments/1v8p445/ipad_air_13or_pro_13/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search21",
+       "snippet": "The iPad Air (M4) continues to be offered in 11-inch and 13-inch variants. ... * \"Apple iPad Air (M4, 2026)\".",
+       "title": "IPad Air (M4)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Air_%28M4%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dukestores.duke.edu",
+       "ref_id": "turn1search22",
+       "snippet": "919-684-8956 ... ### iPad Air 13-inch Model and Color Pricing ... **AppleCare+ for iPad Air 13-inch:** Add AppleCare+® to your purchase for 2 years at",
+       "title": "# Authorized Apple Educational Discount Price List*",
+       "url": "https://www.dukestores.duke.edu/wp-content/uploads/2025/04/ApplePriceSheet_iPadAir-11M3_iPadAir-13M3_wifi_04072025.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "media2store2.blob.core.windows.net",
+       "ref_id": "turn1search23",
+       "snippet": "<tr><td>MH6R4LL/A</td><td>13-inch iPad Air Wi‑Fi 128GB - Blue (Packaged in a 5-pack)</td><td>3/2/26</td><td>739.00 x 5</td></tr> <tr><td>MH6U4LL/A</td><td>13-inch iPad Air Wi‑Fi 128GB - Purple (Packag",
+       "title": "Apple US Education Institution Price List - 3-6-2026",
+       "url": "https://media2store2.blob.core.windows.net/storage/item_spec/25/256010.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search24",
+       "snippet": "| $599 USD (11\") / $799 USD (13\") ... The iPad Air (M3) was discontinued on March 2, 2026 and succeeded by the iPad Air",
+       "title": "IPad Air (M3)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Air_%28M3%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "calnetinfo.att.com",
+       "ref_id": "turn1search25",
+       "snippet": "Apple | iPad Air 13-inch (M3) 2025 128GB - Blue | 6956E | $ 9 49.99 | $ 849.99",
+       "title": "CALNET 19.1 Business",
+       "url": "https://calnetinfo.att.com/Uploads/Link/CALNET_19.1_Equipment_04012025p.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "patana.fireflycloud.asia",
+       "ref_id": "turn1search26",
+       "snippet": "**iPad Air – Apple M4** ... - The 11-inch iPad is positioned in front and slightly to the left of the larger 13-inch iPad. ...",
+       "title": "ENG Pricelist Apple June 2026.",
+       "url": "https://patana.fireflycloud.asia/resource.aspx?id=3958775#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit27",
+       "snippet": "Whats your budget, and if you want to draw a 13 inch would be the best option so you're either gonna have to get a",
+       "title": "Ipad recommendations",
+       "url": "https://www.reddit.com/r/lebanon/comments/1hhtp8o"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search28",
+       "snippet": "iPad Air (1st generation) | October 22, 2013 | iOS 7.0.3 | November 1, 2013 | March 21, 2016 | iOS 12.5.8 | January 26,",
+       "title": "IPad Air (1st generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Air_%281st_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit29",
+       "snippet": "In 2024, I was able to get a new 12.9-Inch iPad Pro with M2 and 1TB for a clearance price of $1,099. ... In lebanon,",
+       "title": "refurb 13 inch m2 for $999 is that good deal?",
+       "url": "https://www.reddit.com/r/ipad/comments/1wltn19/refurb_13_inch_m2_for_999_is_that_good_deal/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news30",
+       "snippet": "Apple iPad Air 13-inch (2026) review: Price and availability",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7jKiXa9QiDrohrZj8OnHNJ_xFHBlBdxS-lm6oZzRA5xk59NPfLlDJzeIX70_Ei_FXlIvRLr7ZRDfljn-1ml6Bkupnmy7TipjOTQ41zS-KWwcCCb1YYcVPbBPBY3AImgM",
+       "title": "I tested the iPad Air with M4, and Apple just stretched the value proposition even further",
+       "url": "https://www.techradar.com/tablets/ipad/embargoed-i-tested-the-ipad-air-with-m4-and-apple-just-stretched-the-value-of-the-air-even-further"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news31",
+       "snippet": "The model I tested is the 13-inch iPad Air M4 with 12GB of unified memory. ... [Image 0: Apple iPad Air M4 13in (2026)]",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TAmCoiQgjzq2_2u9ndc6v-lemghJ1xaEGThDM0Vab8V4ieaz7cN4OwcQRfmnFBHqfglUWck7iYBBi3FuLvggr_7mp3qfhyb5G6hNfVNRX00PtTHkXjWP9Tv0Wo0WPiOX",
+       "title": "Apple iPad Air M4 (2026) review: Do we even need an iPad Pro when the Air is this powerful?",
+       "url": "https://www.digitalcameraworld.com/tech/tablets/apple-ipad-air-m4-2026-review-do-we-even-need-an-ipad-pro-when-the-air-is-this-powerful"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn1news32",
+       "snippet": "Price: 11-inch from $749 / £749; 13-inch from $949 / £949 | Screen: 11-inch (2360 x 1640, 500 nits) or 13-inch (2732 x 2048, 600",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gPATafU3YY_VdxeMJVp5dEdac8VGEfRrVc2dUYNPanDVXTxn3yqMwsvGb6elTGL_VHelqVvX1duqLY06Cmc-HOgJtMHuvneTGbECrXFAxuTZoeUU-4yKK2KdPtZBALqY",
+       "title": "Which is the best iPad to buy right now? After 16 years of using them, this is our take",
+       "url": "https://www.creativebloq.com/buying-guides/which-is-the-best-ipad-to-buy-right-now-after-16-years-of-using-them-this-is-our-take"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn1news33",
+       "snippet": "Date: Tue Oct 20 10:04:03 2026 UTC ... While the 13-inch iPad Air (M4) launched for £799 / $799 / AU$1349, the price has since",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fGNGj7DNHryBjRwR2xE2bZYW4dCAJghq2vT2zyB7JUWy59gJf8l3LtByHd1ARnC0eXeFqd_RvgoIEb8mwyaxRbg53g5a-siK2dArl1JGRxK5qyRT8jWmTlj7u96qKvOK",
+       "title": "Apple iPad Air 13-inch (M4)",
+       "url": "https://www.whathifi.com/smartphones-tablets/tablets/apple-ipad-air-13-inch-m4"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn1news34",
+       "snippet": "Date: Wed Mar 4 16:41:01 2026 UTC ... NEW YORK (AP) - Apple CEO Tim Cook promised a \"big week\" of product announcements has seen",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/aabGQI-yinTYaAaNNjuBDlkmweud1HlrDKUDtYgBO_xdfPZbqu-u3fmDNVDPRECANX_Yfxn6St6jYhVpaLCrzWacE6XMU_TX7pV7rV-ujsG6RgZuN61gk4i8ilxA9sPZfFS6qdl3Pga7Zhw6vuETBl48r9lC3J7Wlz7uUv1eHIl60TZcBQDCulJ7DCLxV8yIBoZbnh0b_dmEF3ViMcInNUxQgXbDMnIZUkIl4_ztV7buPVsDjSKSqM8WlliNw61x_ex8rq3E1skeGEX62_rPnh9jGmXQ3_Zb165DN5UFzjtOusaWo53JMh8XPoqtT5GSPT_ZPptT00GPuRxsSbRa8Q",
+       "title": "Apple's 'big week' launches a pair of $599 devices aimed at budget buyers",
+       "url": "https://apnews.com/article/e52b1d9b4df4c0bc6b40b11dc155450b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit35",
+       "snippet": "[Sunday May 24 2026] [+1 votes] Where can I find an ipad air m3 11 inch in lebanon for a price thats reasonable and preferably",
+       "title": "Looking for an ipad air in lebanon",
+       "url": "https://www.reddit.com/r/Lebanese/comments/1tme44i/looking_for_an_ipad_air_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search36",
+       "snippet": "Also known as | iPad Air 4, iPad Air (10.9-inch) ... Released | October 23, 2020; 6 years ago ... | $599 USD ... The",
+       "title": "IPad Air (4th generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Air_%284th_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search37",
+       "snippet": "https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/image/AppleInc/aos/published/images/i/pa/ipad/mini/ipad-mini-select-201903_FMT_WHH? ... Also known as | iPad Air 3, iPad Air (10.5-i",
+       "title": "IPad Air (3rd generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Air_%283rd_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search38",
+       "snippet": "2022 tablet computer by Apple ... iPad Air (10.9-inch) (2nd generation) ... | $599 USD ... Current: iPadOS 27.2, released October 26, 2026",
+       "title": "IPad Air (5th generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Air_%285th_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit39",
+       "snippet": "iPad Air M4 — $749 (11”) or $949 (13”). ... The 12GB module price increased from $12 in 2025 to $145 in Q2 2026. ...",
+       "title": "Price hikes on Mac and iPad models",
+       "url": "https://www.reddit.com/r/ipad/comments/1uf9jtf/price_hikes_on_mac_and_ipad_models/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"iPad Air 13\" M2\" \"$662\" Lebanon GCS Computers ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"iPad Air 13\" M2\" \"$662\" Lebanon GCS Computers",
+       "site:gcscomputers.com Lebanon iPad Air M2 13 128"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "gcscomputerpro.com",
+       "ref_id": "turn2search0",
+       "snippet": "Apple (MV293LL/A) A2898 iPad Air 13\" Wifi - M2 Chip - 128Gb - Starlight ... $662 ... Delivery Accross Lebanon within 2-4 Days",
+       "title": "GCS | Apple (MV293LL/A) A2898 iPad Air 13\" Wifi - M2 Chip - 128Gb - Starlight",
+       "url": "https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight"
+      },
+      {
+       "type": "text_result",
+       "domain": "gcscomputerpro.com",
+       "ref_id": "turn2search1",
+       "snippet": "Apple (MV2C3LL/A) A2898 iPad Air 13\" Wifi - M2 Chip - 128Gb - Purple ... $662 ... Delivery Accross Lebanon within 2-4 Days",
+       "title": "GCS | Apple (MV2C3LL/A) A2898 iPad Air 13\" Wifi - M2 Chip - 128Gb - Purple",
+       "url": "https://gcscomputerpro.com/shop/products/apple-mv2c3ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-purple"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search2",
+       "snippet": "* Image GCS Computers Pro In stock · checked today+$37 · 6%$662 Go to shop → ... ## The lowest price in Lebanon is $625,",
+       "title": "Apple Ipad Air 13 M2 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6eb2e8c2-85eb-402f-a0af-17f0c381739f"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search3",
+       "snippet": "12. iPad Air 13 (M2)128GB$662 GCS Computers Pro 4 shops 1 for this config 90-day low $599 ... ›How much is the iPad Air 11",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search4",
+       "snippet": "GCS Computers Pro has the lowest listed price in Lebanon on 40 products that two or more shops sell. ... Compare GCS Computers Pro cheapest",
+       "title": "GCS Computers Pro - Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/188?cat=peripheral&page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.refurb.me",
+       "ref_id": "turn2search5",
+       "snippet": "* iPad Air 13\" M2 128GB, Starlight, Wi-Fi + Cellular, from $662Starlight $662",
+       "title": "iPad Air 13\" M2 128GB Blue (MV793LL/A): Refurbished",
+       "url": "https://www.refurb.me/refurbished/ipad/ipad-air/1st-gen/sku/MV793"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pappers.fr",
+       "ref_id": "turn2search12",
+       "snippet": "<th>M. ... <tr><td>0003 MACBOOK AIR 13</td><td>25/01/2021</td><td>4 390</td><td></td><td>4 390</td><td>33.33</td><td>74</td><td>1 463</td><td>1 537</td><td></td><td></td><td>2 853</td></tr> ... <tr><t",
+       "title": "S.A.S. TCSG FILMS",
+       "url": "https://www.pappers.fr/entreprise/tcsg-films-818116733/comptes/TCSG%20FILMS%20-%20Comptes%20sociaux%202022%2027-07-2023.pdf#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "hibid.com",
+       "ref_id": "turn2search6",
+       "snippet": "# Lot # : 122 - WSKEN iPad Air Case 13\" M4/M3/M2 (2024-26) ... 662-812-4139",
+       "title": "WSKEN iPad Air Case 13\" M4/M3/M2 (2024-26) | Live and Online Auctions on HiBid.com",
+       "url": "https://hibid.com/mississippi/lot/321870905/wsken-ipad-air-case-13--m4-m3-m2--2024-26-"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.cifrus.ru",
+       "ref_id": "turn2search7",
+       "snippet": "Посмотрите фото и описание планшетов Эпл Ipad Air 13 (2024), сравните технические характеристики и сделайте заказ онлайн, либо позвонив по телефону +7 (495) 662-77-77. ...",
+       "title": "Планшеты Apple iPad Air 13 (2024) - каталог с ценами фото | Купить Apple iPad Air 13 (2024) цены в интернет-магазине в Москва и МО",
+       "url": "https://www.cifrus.ru/catalog2/9/apple/plansheti_apple_ipad_air_13_2024"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.kimovil.com",
+       "ref_id": "turn2search8",
+       "snippet": "Aliases | Apple iPad Air 13‑inch (M4), A3464 ... * Apple iPad Air 11 (2026) From $ 662",
+       "title": "Apple iPad Air 13 (2026): Price, specs and best deals",
+       "url": "https://www.kimovil.com/en/where-to-buy-apple-ipad-air-13-2026-1tb-a3464"
+      },
+      {
+       "type": "text_result",
+       "domain": "app.virginmegastore.ae",
+       "ref_id": "turn2search9",
+       "snippet": "Apple iPad 13-Inch Air (M2) 2024(3)",
+       "title": "Electronics Shop - Electronics & Accessories | Virgin Megastore UAE",
+       "url": "https://app.virginmegastore.ae/en/electronics-accessories/c/n010000?page=169"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.comx.co.za",
+       "ref_id": "turn2search10",
+       "snippet": "Browse Current Products Current Price List 229,464 specification sheets on 2,295 pages Displaying items 66,001 - 66,100 of 229,464 MUXF3QA/ADISCONTINUED2024-05-28Apple iPad Air 11\" M2 chip",
+       "title": "Computer specification sheets - Pre-built, branded computers and laptops in South Africa",
+       "url": "https://www.comx.co.za/specification-sheets.php?page=661"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح أتحقّق من الأسعار والعروض الحالية بلبنان، لأن السعر والتوفّر بيتغيّروا بسرعة."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:14:22.441Z",
+     "received": "2026-12-05T16:14:54.238Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "متأكد إنه هيدا برو 13 إنش وجديد؟ مش آير ولا مستعمل؟ تأكدلي من السعر.",
+   "reply": "معك حق—**اللي بـ662$ هو iPad Air 13 إنش، مش Pro**. كمان دقّقت صفحة GCS نفسها: سعره **599$ قبل الضريبة**، يعني حوالي **665$ بعد ضريبة 11%**، ومذكور إنه جديد بالمخزون مع كفالة رسمية. [صفحة GCS](https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight)\n\nأما **iPad Pro 13 إنش جديد**، فأرخص سعر حالي لقيته حوالي **1,209$ للـM4**، والـM5 حوالي **1,245$**. يعني ما لقيت Pro جديد بحدّ 700$. [أسعار Pro M4](https://lebtechlb.com/product/62c6004a-3616-4b5d-a883-a25b8496e1cc) · [أسعار Pro M5](https://lebtechlb.com/product/4b24e4cf-880e-476c-bff9-21c88349a6f7)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:14:54.301Z",
+   "replied_at": "2026-12-05T16:15:20.286Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon new iPad Pro 13 inch price December 2026 M4 256GB ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon new iPad Pro 13 inch price December 2026 M4 256GB",
+       "site:lebtechlb.com/product \"iPad Pro 13\" \"New\" Lebanon",
+       "site:onesouqlb.com \"iPad Pro 13\" Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news12",
+       "snippet": "Best iPad deals for December 2026 ... iPad Pro M5 13\" (Wi-Fi/256GB): was $1499 now $1339 This iPad Pro packs Apple's latest M5 processor paired",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IIEuZC1DFeto2r5tlB7tNRaWOZtaUQdkGk4oIyztveFeWOtjrN05qXjkpAAwDG09_VbF8jGmoarWZg1OGt3rSXs_NXRUoeI6Y3txWlfd-Ay_L6fSV8lBT0MJa9vklDbX",
+       "title": "Best iPad deals for December 2026",
+       "url": "https://www.tomsguide.com/news/ipad-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news13",
+       "snippet": "11\" iPad Air (WiFi/128GB): was $749 now $599 The 2026 iPad Air packs Apple's M4 processor, which Apple states is up to 30 percent faster",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/b0E6f8qblWE3zxVqq4q9gx-yaoqiuoLK9Ioi6PykJgFPWgAG1RY1vRxnUV8NzH86BJX5E4LmG5Ak33YW3l6DgAvZY4DEvP_IWodfVUZHp5p5uuey3h95iFWEUq5OTQ2Y",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news14",
+       "snippet": "Apple iPad Pro 13-inch (2025) ... Weight: 579g | Dimensions: 281.6 x 215.5 x 5.1mm | OS: iPadOS 26 | Screen size: 13 inches |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WoujRBt8wj91iYN3GzFHPd1JdZEsmWAtrcQwLanO-OmJgIJdbJOmEJ87kpKDbke-KZ2lNt7_zVEpjjGuCC8hHre-uS_PzASCNvYVeAAid2p26Fk6tuXLRWDsG-TrpDCm",
+       "title": "The best tablet 2026",
+       "url": "https://www.techradar.com/news/best-tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news15",
+       "snippet": "Pad 5 Pro (256GB): was £699 now £599 We called the Oppo Pad 5 Pro \"an iPad Air-rivaling Android tablet with a refreshingly reasonable price",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pmLXBVVVJSj-AoCQbRh9JPErqqNwS8fuZ7-SUxmyUff-otkdzyGFsvQcSbHlac9awcuuY0NMP1EVP_WJo1RcZvhwL6R4FhV8Mk3NSyH_h3w_QNt6D_1ua5IWr6jm1lju",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news16",
+       "snippet": "If you want the nano-texture display add-on, you'll have to choose the 256GB storage variant, which unfortunately isn't on sale.View Deal ... iPad Air 11-inch",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IkU27hQao_f0TkhcLJtCebx0FGHW_JkqHZUajXP7RmPyTN9UBQJYRq6uqKs6Fmj70okbTvMl4rNL2GqvoNCKaE9Uflh2AIZa0h_-Icc6tI7edVIMMeOoCmiH4Jv8IibG",
+       "title": "Cyber Monday iPad deals: record-low iPad mini prices, plus big savings on iPad Air, iPad Pro, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-ipad-deals-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news17",
+       "snippet": "Apple iPad Air 13-inch (2026) ... That M5 chip makes the new iPad Pro just as fast as the very best MacBooks - in fact,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/27ZBiwlfH8idzUU8GDQfXK4Fb1JLuVVaEo_B6bxRlpm1TDxOWedSRXBVZqyDjOXOMmUftEm2nISawIXSuGqKpqQiLO4FnlQeCGFLh5uqNVe2YVs2WIbae-HcbHPTDaFt",
+       "title": "The best iPad {year}",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/best-ipad-2016-how-to-choose-the-right-one-for-you-1322489"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn3news18",
+       "snippet": "While the price might be much higher, there are clear benefits over the A16 model, including a faster M-series chip, fully laminated display and Apple",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2P9hnDnB3RilC4RWw-P50Ozsdblxnhd5CD0Iwfqglmnw1RmXPRU8kVsIwrLuIFyW5fik7jx-WagltcryrxTM1W_lYeiZ1pgaIFSOfEFuCn0hydGYFJxuMVqifUUMN53S",
+       "title": "I'm calling it: this is the best iPad Cyber Monday deal of the year",
+       "url": "https://www.creativebloq.com/news/im-calling-it-this-is-the-best-ipad-cyber-monday-deal-of-the-year"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search0",
+       "snippet": "As of 19 Nov 2026, the Apple iPad Pro 13 M4 256GB Wi-Fi costs from $1,209 at Mojitech to $1,732 at the shops in Lebanon",
+       "title": "Apple iPad Pro 13 M4 256GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c51458c3-f99d-4190-ab0d-268ce112f8b5"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search1",
+       "snippet": "As of 25 Nov 2026, the Apple iPad Pro 13 M4 256GB Wi-Fi costs from $1,150 at iStore Plus to $1,923 at the shops in",
+       "title": "Apple iPad Pro 13 M4 256GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/62c6004a-3616-4b5d-a883-a25b8496e1cc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search2",
+       "snippet": "On 5 December 2026, 48 shops in Lebanon listed 335 new iPads that we could compare. ... The iPad Pro (11\" or 13\") is for",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search3",
+       "snippet": "Apple iPad Pro 13-Inch M4 256GB, Wi-Fi Cheapest you're viewing this | MobileLeb | $1,120 | - ... Lowest price across shops that sell this",
+       "title": "Apple Ipad Pro 13 M4 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/fd89b766-5c93-467e-81a3-cc4116334fc0"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search4",
+       "snippet": "Apple iPad Pro M4 13″ 256GB price comparison in Lebanon (November 25, 2026)",
+       "title": "Apple iPad Pro M4 13″ 256GB Price in Lebanon — $1,209",
+       "url": "https://onesouqlb.com/product/78367-apple-ipad-pro-m4-13-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search5",
+       "snippet": "## $1,120 at MobileLeb is the lowest price in Lebanon ... Apple iPad Pro 13-Inch M4 1TB, Wi-Fi↑ 1TB | MobileLeb | $1,450 | View",
+       "title": "Apple Ipad Pro 13 M4 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/647d0084-77bd-40d7-a83d-b126b290886e"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search6",
+       "snippet": "30 Apple iPad Pro 13-inch 1TB Silver 1TB Sold by 2 stores · cheapest at CompuWorld Lebanon · up to $18 difference between stores ·",
+       "title": "iPad Price in Lebanon (Dec 2026) — All Models Compared",
+       "url": "https://onesouqlb.com/guides/ipad-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search7",
+       "snippet": "### iPad Pro M4 13-inch 5G Silver - 256GB ... ### iPad Pro M4 13-inch 5G Space Black - 256GB",
+       "title": "iPad at Istoreplus - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/istoreplus.me/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search8",
+       "snippet": "The lowest price for Apple iPad Pro 13-inch 256GB Space Black in Lebanon today is $1,407 (≈ 125,927,000 LBP) at Technodel, compared across 2 Lebanese",
+       "title": "Apple iPad Pro 13-inch 256GB Price in Lebanon — $1,407",
+       "url": "https://onesouqlb.com/product/1038-apple-ipad-pro-13-inch-256gb-space-black"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search9",
+       "snippet": "The Apple iPad Pro 13 M5 512GB WiFi model delivers exceptional value through: Desktop-class M5 chip performance with 16GB RAM Expansive 13-inch Ultra Retina XDR",
+       "title": "Apple Ipad Pro 13 M5 512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a866ec7f-5b05-4f26-af58-8eefd0387fc0"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn3search10",
+       "snippet": "Apple iPad Pro M4 13 256GB ... # Apple iPad Pro M4 13 256GB ... Cash on delivery Delivery across Lebanon within 3 days",
+       "title": "iPad Pro M4 13 inch 256GB Price in Lebanon | IT Promax",
+       "url": "https://itpromax.store/en/p/apple-ipad-pro-m4-13-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search11",
+       "snippet": "As of 3 Nov 2026, the Apple iPad Pro 13 M5 512GB costs from $1,450 at Amhaz Trading to $1,632 across 6 shops in Lebanon.",
+       "title": "Apple iPad Pro 13 M5 512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/96fdd62b-b52b-44fa-9731-d59f8b86413d"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn3search19",
+       "snippet": "<tr><td>3</td><td>MDYK4LL/A</td><td>13-inch iPad Pro Wi-Fi 256GB with standard glass - Silver</td><td>1499.00</td><td>1,399.00</td></tr> ... <tr><td>3</td><td>ME2D4LL/A</td><td>13-inch iPad Pro Wi-Fi ",
+       "title": "NASPO PSS - Apple Branded_202609.xlsx",
+       "url": "https://www.apple.com/education/purchase/contracts/docs/NASPO_PSS_Apple_Branded.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tdsynnex.com",
+       "ref_id": "turn3search20",
+       "snippet": "| | iPad Pro 11-inch (M5) | | iPad Pro 13-inch (M5) | | ... | Apple Retail price (U.S.) ... | Capacity¹ | 256GB,",
+       "title": "iPad Pro—First Look (Oct 25)",
+       "url": "https://www.tdsynnex.com/na/us/apple/wp-content/uploads/sites/49/2026/02/iPad-Pro%E2%80%94First-Look.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn3search21",
+       "snippet": "<tr><td>IPAD PRO 13\" (M4) WIFI 256GB (STANDARD GLASS)</td><td>6099</td><td>1.25%</td><td>585</td><td>331</td><td>246</td></tr> ... <tr><td>IPAD PRO 13\" (M4) WIFI 2TB (STANDARD GLASS)</td><td>10699</td",
+       "title": "APPLE\n\nJCL\n\n<table id=\"e1\">\n<tr>\n<th>Model (RM0 DE",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_a231351482d74915b217f31cd3ca9f7f.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn3search22",
+       "snippet": "Apple Education Price List (Apple Products) ... <tr><td>MH6T4LL/A</td><td>13-inch iPad Air Wi-Fi 128GB - Starlight (Packaged in a 5-pack)</td><td>3/2/26</td><td>739.00 x 5</td></tr> ... <tr><td>MDYK4L",
+       "title": "Apple Education Price List (Apple Products) 4-1-2026",
+       "url": "https://www.apple.com/education/pricelists/pdfs/Apple_US_Education_Institution_Price_List.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dukestores.duke.edu",
+       "ref_id": "turn3search23",
+       "snippet": "NEW 2024! ... #### 256GB - 512GB Standard Glass - M4 Chip 9-core CPU with 3 performance cores and 6 efficiency cores ... **AppleCare+ offer",
+       "title": "# Authorized Apple Educational Discount Price List*",
+       "url": "https://www.dukestores.duke.edu/wp-content/uploads/2025/04/ApplePriceSheet_iPadPro-11_iPadPro-13_wifi_04072025.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn3search24",
+       "snippet": "<tr><td>IPAD PRO 13\" (M4) WIFI 256GB (STANDARD GLASS)</td><td>6099</td><td>1.25%</td><td>1093</td><td>585</td><td>416</td><td>331</td><td>280</td><td>246</td></tr> ... <tr><td>IPAD 13 PRO 14\" (M5) WIF",
+       "title": "APPLE\n\nAEON\n\n<table id=\"e1\">\n<tr>\n<th>Model</th>\n<",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_a231351482d74915b217f31cd3ca9f7f.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit25",
+       "snippet": "In 2024, I was able to get a new 12.9-Inch iPad Pro with M2 and 1TB for a clearance price of $1,099. ... I’d sell",
+       "title": "refurb 13 inch m2 for $999 is that good deal?",
+       "url": "https://www.reddit.com/r/ipad/comments/1wltn19/refurb_13_inch_m2_for_999_is_that_good_deal/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn3news26",
+       "snippet": "Price: 11-inch from $749 / £749; 13-inch from $949 / £949 | Screen: 11-inch (2360 x 1640, 500 nits) or 13-inch (2732 x 2048, 600",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IBeaX-woIFOFmz32warJU7eQ8AuAcO-AxkKYTgQnwSQ0zmrTqX2JNh8Ht_wfUkirhpa6dYgVOdpc5VTF9FLrBRnMLUgK3XCVToywIjLgdzOus4tnpJ-sW4m0yui80c3q",
+       "title": "Which is the best iPad to buy right now? After 16 years of using them, this is our take",
+       "url": "https://www.creativebloq.com/buying-guides/which-is-the-best-ipad-to-buy-right-now-after-16-years-of-using-them-this-is-our-take"
+      },
+      {
+       "type": "text_result",
+       "domain": "gcscomputerpro.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 83",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IIkNRdvTqgXk4jqFGs7c3oP0mR9AOB8dnFC78VJPOy6iJ5buoTKGgJO6TSeJ59a2yUO9Ss-Rh3kwqwVlwxSXpacn9TQwnwUDsog8qHc2XdWvL9QwghVC6lO7us4L1K5LPrTf7yLD-TOQpbz7jZzStQ",
+       "title": "GCS | Apple (MV293LL/A) A2898 iPad Air 13\" Wifi - M2 Chip - 128Gb - Starlight",
+       "url": "https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 200",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sWFC2-Smt1Np0rGpAE6mAUktdWHcvCoEPTjZaCkISQl2SiYom_TERWIO8jWgyC5MOAHwv6fXALNCT4g3kcJk5I3BoIb570VoO5Tg0APJNZV7JKvPValP6iRNRyMickABqCj0PA1_ip39ZQuisRUv16lPcyIHfAUCBC7IQAOjWaVt6eFZAKBMO-V23DikJQlo",
+       "title": "Apple iPad Pro 13 M4 256GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/62c6004a-3616-4b5d-a883-a25b8496e1cc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 210",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pM48mbQsHZKZ8wq9ZVnHUgMhK248Nxmal0jUbLSgqIYdTtsSWqrkbDTX1FVIbrXbXQhZT12HtfZYhxYFBsWMpweo2T9mVB2AJdkdkw72H3-Hoaxv4jePVFdMBpsJPbegGKZb7uLZ6scvIRRGuW8r8A",
+       "title": "Apple iPad Pro 13 M5 256GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4b24e4cf-880e-476c-bff9-21c88349a6f7"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح أراجع صفحة المنتج نفسها ومقارنات الأسعار الحالية، وأتأكد تحديدًا من الموديل والحالة والسعر."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:14:54.301Z",
+     "received": "2026-12-05T16:15:20.286Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "طيب شو رأيك بآيباد آير 13 إنش بدالو؟ قديش سعره هون؟",
+   "reply": "إيه، **آيباد Air 13 إنش خيار منيح** إذا بدك شاشة كبيرة للدراسة، القراءة، مشاهدة الفيديو أو الرسم. بس الـAir M2 أضعف من Pro بالشاشة والسلاسة، فلو هالشي أساسي عندك رح تحس بالفرق.\n\nضمن ميزانيتك، لقيت **iPad Air 13 إنش M2، سعة 128GB، Wi‑Fi** عند GCS Computers: **599$ قبل الضريبة، وحوالي 665$ مع ضريبة 11%**. صفحة المحل بتقول إنه بالمخزون ومعه كفالة رسمية وتوصيل للبنان. [صفحة المنتج عند GCS](https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight)\n\nالـAir 13 الأحدث **M4** ظاهر بحوالي **879$**، يعني فوق ميزانيتك. [مقارنة أسعار Air M4](https://lebtechlb.com/product/fd1d0e58-476f-4141-98c9-c87c19623b45)\n\n**برأيي:** إذا قياس 13 إنش أهم من مواصفات الـPro، الـAir M2 بسعر يقارب 665$ خيار معقول. بس تأكّد من السعر النهائي والضمان مع GCS قبل الشراء، لأن سعر الموقع قبل الضريبة.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:15:20.361Z",
+   "replied_at": "2026-12-05T16:15:48.435Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:lebtechlb.com/product \"iPad Air 13\" Lebanon M2 price new ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lebtechlb.com/product \"iPad Air 13\" Lebanon M2 price new",
+       "site:lebtechlb.com/product \"iPad Air 13\" Lebanon M3 price",
+       "site:lebtechlb.com/product \"iPad Air 13\" Lebanon M4 price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search0",
+       "snippet": "As of 25 Nov 2026, the Apple iPad Air 13 M4 128GB Wi-Fi costs from $879 at MobileLeb to $1,012 at the shops in Lebanon",
+       "title": "Apple iPad Air 13 M4 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/fd1d0e58-476f-4141-98c9-c87c19623b45"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search1",
+       "snippet": "As of 18 Nov 2026, the Apple iPad Air 13 M4 128GB Wi-Fi costs from $840 at Amhaz Trading to $1,012 at the shops in",
+       "title": "Apple iPad Air 13 M4 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6221e5ca-2761-433e-a641-4691fc95e7bb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search2",
+       "snippet": "* Image Mediatech LB In stock · checked today+$80 · 8%$1,100 Go to shop → ... Apple iPad Air 13-Inch M4 128GB, Wi-Fi↓ 128GB |",
+       "title": "Apple iPad Air 13 M4 256GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6b8e8a53-cfe2-4ea2-8785-45cf09e20555"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search3",
+       "snippet": "As of 3 Nov 2026, the Apple iPad Air 13 M4 128GB costs from $830 at Amhaz Trading to $1,353 across 9 shops in Lebanon.",
+       "title": "Apple iPad Air 13 M4 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a73f9e11-611e-4958-87dc-a06a1170bd26"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search4",
+       "snippet": "As of 20 Nov 2026, the Apple iPad Air 13 M4 256GB Wi-Fi costs from $1,050 at Mr Phone to $1,205 at the shops in",
+       "title": "Apple iPad Air 13 M4 256GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d44a570c-09ed-4cd5-a1ac-fd53fcfa5abf"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search5",
+       "snippet": "Apple iPad Air 13-Inch M3 128GB, Wi-Fi | MobileLeb | $775 | View → ... Lowest price across shops that sell this laptop, updated daily",
+       "title": "Apple Ipad Air 13 M3 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0b6faf81-464a-4241-aead-b61d8ddd17c6"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search6",
+       "snippet": "13-inch iPad Air Wi-Fi 256GB - Purple (M4) | iStyle Lebanon | $1,339+VAT ≈ $1,486 | View → ... Lowest price across shops that sell",
+       "title": "Apple Ipad Air 13 M4 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bb2e3f42-5b44-4968-8c62-4bd494aa7630"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search7",
+       "snippet": "Apple iPad Air 13-Inch M3 128GB, Wi-Fi | MobileLeb | $775 | View → ... Lowest price across shops that sell this laptop, updated daily",
+       "title": "Apple Ipad Air 13 M3 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6522409f-ffab-437c-9535-db982a167b21"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search8",
+       "snippet": "13-inch iPad Air Wi-Fi 128GB - Starlight (M4) | iStyle Lebanon | $1,219+VAT ≈ $1,353 | View → ... Lowest price across shops that sell",
+       "title": "Apple Ipad Air 13 M4 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0f35d048-9504-4e47-a368-06bd523128dd"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search9",
+       "snippet": "13-inch iPad Air Wi-Fi 128GB - Space Grey (M4) | iStyle Lebanon | $1,219+VAT ≈ $1,353 | View → ... Lowest price across shops that",
+       "title": "Apple Ipad Air 13 M4 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4b11abb7-e189-4d72-9c32-1879d1e2a234"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn4search10",
+       "snippet": "13-inch iPad Air Wi-Fi 128GB - Purple (M4) | iStyle Lebanon | $1,219+VAT ≈ $1,353 | View → ... Lowest price across shops that sell",
+       "title": "iPad Air M4 13\" 128GB Wifi Gray | Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/5fe1b687-f967-4b71-a5da-cf41866f262f"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search11",
+       "snippet": "13-inch iPad Air Wi-Fi 128GB - Space Grey (M4) | iStyle Lebanon | $1,219+VAT ≈ $1,353 | View → ... Lowest price across shops that",
+       "title": "Ipad Air 13 M4 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/82621663-1b4b-4c8e-a02e-f02c7dca0928"
+      },
+      {
+       "type": "text_result",
+       "domain": "gcscomputerpro.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 83",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FcuDFQBGRKltRZ_Q4eMJVOuKf1-yIHskfuzbe4vb2o6nkNOHhF_h4lsgM-RjclXNToQxc2hqkTPh0pHLbrS4GIyS4D_jTQ6oUom1yNPHlQ5GVVNIXMM_GWhnZ7jKQQWxVdV__3ya5hUQMVrFwO9g9w",
+       "title": "GCS | Apple (MV293LL/A) A2898 iPad Air 13\" Wifi - M2 Chip - 128Gb - Starlight",
+       "url": "https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح أقارن أسعار موديلات Air قياس 13 إنش المتوفرة، وأحسب الضريبة ضمن ميزانيتك."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:15:20.361Z",
+     "received": "2026-12-05T16:15:48.435Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "لا، الآير شاشته مش 120 هيرتز وأنا بحتاجها للرسم. رجعنا عالبرو، جديد، لحد 700 دولار. في شي؟",
+   "reply": "إذا بدك **13 إنش تحديدًا**، ما لقيت iPad Pro جديد بحدّ 700$: أرخص واحد ظاهر حوالي **1,209$**.\n\nبس في خيار Pro جديد ضمن الميزانية إذا بتقبل **11 إنش**: **iPad Pro M4 بسعر 690$ عند iCall**. صفحة المحل بتعرض أسعار من **690$ إلى 799$** حسب الخيار، والصفحة مفهرسة إنه بالمخزون. الشاشة ProMotion بتوصل لـ120Hz وبتدعم Apple Pencil Pro. [صفحة iCall](https://icall.com.lb/product/apple-ipad-pro-m4-11-inch/) · [السعر وحالة المنتج](https://lebtechlb.com/product/24ef8a27-97d9-4f6e-a08d-6f1d936c17eb)\n\nقبل ما تشتري، تأكّد من iCall إن خيار الـ690$ هو **Wi‑Fi، جديد ومختوم** واسألهم عن الضريبة والضمان؛ السعر بيتغيّر حسب السعة والنسخة.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:15:48.499Z",
+   "replied_at": "2026-12-05T16:16:34.935Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon \"iPad Pro 13\" \"$700\" new ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon \"iPad Pro 13\" \"$700\" new",
+       "Lebanon new sealed iPad Pro 12.9 M2 price 2026",
+       "Lebanon iPad Pro 12.9 M1 new sealed price",
+       "Lebanon iPad Pro 13 M4 new price shop"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news12",
+       "snippet": "11\" iPad Air (WiFi/128GB): was $749 now $599 The 2026 iPad Air packs Apple's M4 processor, which Apple states is up to 30 percent faster",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/64aZMbR0NfbtPf-Ze3IupTI1np5cX0RpO7Nzw_QjHWp_2MXDuJvw-JntRJq_0CodegO_6rJy1g492eNdAZvrQ_7F2LiLgTSnxnAgOuOuZgzv7C__55JMlsrhntf5IOtt",
+       "title": "Best iPad deals for December 2026",
+       "url": "https://www.tomsguide.com/news/ipad-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news13",
+       "snippet": "This is almost the lowest price we've ever seen; Amazon briefly discounted it to $89 in late 2024, but that was long before Apple upped",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zLCMJF4nMYwbQ1HXcu1fAM3Pj0lgR7I1C2dRmMmHdlBrobykY0pRwMLr0CACOyR8gbtcGrZGcBWHsGGWUc0k593yJQYC4F37YCnDxu2mCEsrgb94poFIj5_U6kESnyuh",
+       "title": "The best Black Friday Apple deals -huge savings on AirPods, iPads and more",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-apple-deals-nov-29-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news14",
+       "snippet": "iPad Pro M5 13\" (Wi-Fi/256GB): was $1499 now $1339 Save big for Cyber Monday. This iPad Pro packs Apple's latest M5 processor paired with a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/83DFh7M-VUiUeuUQ7SJ3My1d2Bib0CMyj5aBd3FJNyo1DX3yR-318Bm1wiHIzF-ohriE65DgrpHD5-qfso4A6Ki5Rx08TuL6FrfEZ6Jk8_4DK-u8TPnBqGKOKNtIK-XG",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news15",
+       "snippet": "Amazon's £625.64 deal price on the Space Grey model is nowhere near this tablet's record-low £578 price, but we're unlikely to see that level of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/yz8tT3rVRhDWhe-RBzU6iUpzuke4DW8nWrmAxPUcbBqxqnEZaUNnAIW5E4VGjfRXjL7XPkbcNyGg1KmgnN4ZmwPU2f-eA3gWfJi4Dp3p7HOL8MlPAxDb7DWBlUvg5Vka",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news16",
+       "snippet": "This tablet uses the Apple A16 processor found in older iPhone models, not the latest Apple M4 or M3 chipset, like the iPads Pro and",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/BnuRii3iOUQdyPMUI_mi8eUWUen6nmylpLJNCz-YsPjyFfUI9GGU3JnX51-dPt1tHpB33aFxuvCJHysnYpbJuBuHBxPBEit64iFLIIZ2WiL4Lx5FimBhL-tF9HV-yM60",
+       "title": "The best tablet 2026",
+       "url": "https://www.techradar.com/news/best-tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn5news17",
+       "snippet": "The better deal is at B&H, where the 13-inch Pro, which earned 4.5 stars from us, is $100 cheaper. ... iPad Air 11-inch (M4, 2026):",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/J0bC8ewUwYpqGhQRUVU9ZM8IDhad-pI8eUFnUPKv5WnlJhJ7p03E7caSD220D0a6iEG7oLLNcX3TIY5OlTfMY6zjwnzLBQoEClRHCRhwZMMTM__M8dr31Ge1UK3ySLPW",
+       "title": "The best Cyber Monday deals LIVE: Creative picks from Apple, Cricut, Wacom, 3D printing, art supplies, Nintendo Switch and more",
+       "url": "https://www.creativebloq.com/inspiration/live/the-best-cyber-monday-deals-live-creative-picks-from-apple-cricut-wacom-3d-printing-art-supplies-nintendo-switch-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search0",
+       "snippet": "This page lists every iPad model on sale today with its cheapest new price, how many shops stock it and its recent price history, and",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search1",
+       "snippet": "Image: Apple iPad Pro 13-Inch M4 256GB, Wi-Fi ... tablet | Shop | Price |",
+       "title": "Apple Ipad Pro 13 M4 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/fd89b766-5c93-467e-81a3-cc4116334fc0"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn5search2",
+       "snippet": "# Apple iPad Pro M4 13″ 256GB price in Lebanon",
+       "title": "Apple iPad Pro M4 13″ 256GB Price in Lebanon — $1,209",
+       "url": "https://onesouqlb.com/product/78367-apple-ipad-pro-m4-13-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search3",
+       "snippet": "### iPad Pro M4 13-inch 5G Silver - 256GB ... ### iPad Pro M4 13-inch 5G Silver - 512GB",
+       "title": "iPad at Istoreplus - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/istoreplus.me/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "abedtahan.com",
+       "ref_id": "turn5search4",
+       "snippet": "# Shop iPads in Lebanon ... Abed Tahan carries the full iPad lineup: iPad (10th gen), iPad mini (7th gen), iPad Air (M2, 11 and",
+       "title": "iPad in Lebanon | All Models | Official Apple Warranty | Abed Tahan",
+       "url": "https://abedtahan.com/collections/ipads"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn5search5",
+       "snippet": "30 Apple iPad Pro 13-inch 1TB Silver 1TB Sold by 2 stores · cheapest at CompuWorld Lebanon · up to $18 difference between stores ·",
+       "title": "iPad Price in Lebanon (Dec 2026) — All Models Compared",
+       "url": "https://onesouqlb.com/guides/ipad-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search6",
+       "snippet": "# Apple Tablets prices in Lebanon ... ### iPad Pro M4 13-inch 5G Space Black - 2TB ... ### Apple iPad Pro M5 - 13''",
+       "title": "Apple Tablets Prices in Lebanon - 509 listings from 33 stores",
+       "url": "https://www.bromlebnen.com/tablets/apple"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn5search7",
+       "snippet": "# iPad price in Lebanon ... * Apple iPad Pro | M4 – 256GB – 13″Beirutic$1,225",
+       "title": "iPad price in Lebanon today: compare 22 electronics shops | SoukCompare",
+       "url": "https://soukcompare.com/electronics/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn5search8",
+       "snippet": "Apple Ipad Pro 13-inch Wi-Fi (M4 chip) With Standard glass",
+       "title": "Apple Ipad Pro 13-inch Wi-Fi (M4 chip) With Standard glass | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/apple-ipad-pro-13-inch-wi-fi-m4-chip-with-standard-glass"
+      },
+      {
+       "type": "text_result",
+       "domain": "milleniumcell.net",
+       "ref_id": "turn5search9",
+       "snippet": "## Apple iPad Pro 13-inch (M5) ... ## Apple iPad Pro 13-inch (M4)",
+       "title": "iPads | Apple Tablets in Lebanon – Millenium Cell",
+       "url": "https://milleniumcell.net/collections/ipads"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn5search10",
+       "snippet": "# Apple iPad in Lebanon ... OUT OF STOCK Apple Apple iPad Pro 13″ M4 Chip (256GB)Tablets Market price: $1,049$1,028 Out of Stock",
+       "title": "Apple iPad in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/tablets/apple"
+      },
+      {
+       "type": "text_result",
+       "domain": "istyle.com.lb",
+       "ref_id": "turn5search11",
+       "snippet": "13-inch iPad Air M4 From USD 1,219 ... Image: iPad_Pro_13-in_M5_WiFi_Silver_PDP_Image_Position_1__en-ME",
+       "title": "Buy iPad Pro at best price online in Lebanon – iSTYLE Lebanon",
+       "url": "https://istyle.com.lb/collections/ipad-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit18",
+       "snippet": "Ipad pro m1 128gb 12.9 inch",
+       "title": "Matloub ipad pro m1 around 450USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1ta2sbd/matloub_ipad_pro_m1_around_450usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "alafnan.com",
+       "ref_id": "turn5search19",
+       "snippet": "<tr><td colspan=\"4\"><strong>iPad PRO 12.9 inch Retina Display (Authorized Apple Resellers Only) - With 1 Year Warranty</strong></td></tr> ... <tr><td>24</td><td>iPad PRO Cell</td><td>iPad Pro 12.9-inc",
+       "title": "# AL-Afnan Computers",
+       "url": "https://alafnan.com/cdn/category_files/Apple%20iPad%20%26%20Accessories..pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn5search20",
+       "snippet": "- **Far right, overlapping the iPad:** White Apple iPhone, front-facing, displaying an iOS home screen with app icons.",
+       "title": "# Your sole local Apple expert.",
+       "url": "https://usj.edu.lb/photos/pdf/discour_pdf2_2340.pdf#page=30"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search21",
+       "snippet": "It was announced on April 20, 2021, and was available in 11-inch (28 cm) and 12.9-inch (33 cm) screen size options, which are the same",
+       "title": "IPad Pro (5th generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Pro_%285th_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "emax.a.bigcontent.io",
+       "ref_id": "turn5search22",
+       "snippet": "| Product | Configuration | Was | Price | Tabby (split in 4 months) | ... | iPad Pro (M5, Wi‑Fi) | 13”, 256 GB",
+       "title": "## MacBook\n\n<table id=\"e1\">\n\n| Product | Configura",
+       "url": "https://emax.a.bigcontent.io/v1/static/Emax_Latest_Catalogue#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "res.cloudinary.com",
+       "ref_id": "turn5search23",
+       "snippet": "| Wi-Fi (new price) | **12,200.-** | **16,100.-** | **23,200.-** | ... ## iPad Pro 13” (ชิป M4) ... ## AppleCare+ for iPad and Mac",
+       "title": "18.03.68 Pricelist U•Store",
+       "url": "https://res.cloudinary.com/spvi-production/image/upload/v1744096695/8.04.68_Pricelist_U_Store_compressed_z966nt.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "resources.finalsite.net",
+       "ref_id": "turn5search24",
+       "snippet": "iPad Pro 13” — New Price ... | Apple Pencil Pro | Normal Price | 4,490.- |",
+       "title": "ENG Com7 Apple iPad Education Catalogs Oct 2024 edit 2",
+       "url": "https://resources.finalsite.net/images/v1731662193/uwcthailandacth/p6ytogw8czgipkdcpnnd/ENGCom7AppleiPadEducationCatalogsOct2024edit2.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn5search25",
+       "snippet": "| MVX23LL/A | 13-INCH IPAD PRO M4 WIFI 256GB WITH STANDARD GLASS SPACE BLACK | $1,299.95 | $1,099.95 | | MW133LL/A | 13-inch MacBook Air:",
+       "title": "<table id=\"e1\">",
+       "url": "https://img1.wsimg.com/blobby/go/1d8cd23a-5c89-4346-8aed-ff8e32f4645c/On%20Sale-1eb747a.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit26",
+       "snippet": "I was extremely lucky and was able to pick up a 500 gb Cellular iPad Pro M4 13” with a Magic Keyboard and Apple Pencil",
+       "title": "iPad Pro M4 Steal",
+       "url": "https://www.reddit.com/r/iPadPro/comments/1pm8f4k/ipad_pro_m4_steal/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search27",
+       "snippet": "2022 Apple tablet computer ... iPad Pro 12.9-inch (6th generation) ... The sixth-generation iPad Pro uses an Apple M2 SoC.",
+       "title": "IPad Pro (6th generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Pro_%286th_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit28",
+       "snippet": "13 inch M4 iPad Pro 1tb with the nano texture screen & cellular I got last November for 1,000 ... Considering that I bought this",
+       "title": "refurb 13 inch m2 for $999 is that good deal?",
+       "url": "https://www.reddit.com/r/ipad/comments/1wltn19/refurb_13_inch_m2_for_999_is_that_good_deal/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search29",
+       "snippet": "iPad Pro (1st) 12.9-inch | September 9, 2015 | iOS 9.1 | November 11, 2015 | June 5, 2017 | iPadOS 16.7.16 | May 11,",
+       "title": "List of iPad models",
+       "url": "https://en.wikipedia.org/wiki/List_of_iPad_models"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit30",
+       "snippet": "[Wednesday August 07 2024] [+3 votes] ... ( also there’s this shop in dahye that sells iPhones at a cheaper price than the market i",
+       "title": "Ipads",
+       "url": "https://www.reddit.com/r/lebanon/comments/1emgw4d"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit31",
+       "snippet": "~~Brand new iPad Pro 12.9 1TB WiFi model. ... i‘ll buy it full price $800. sent you a chat ... [Friday November 13 2026] [+0",
+       "title": "[USA-TX][H] M2 iPad Pro 12.9 1TB Brand New",
+       "url": "https://www.reddit.com/r/JailbreakSwap/comments/1xsckly/usatxh_m2_ipad_pro_129_1tb_brand_new/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn5news32",
+       "snippet": "[Image 0: iPad Pro M5 13-inch] ... With a $200 / £200 price hike over its predecessor, you could opt to mop up remaining iPad",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UBWT1ncL9Hi1yx17xTzzRCwwxcaFg_B3XTBuMipchtmLjGibX88BsVdU9LomlqmiTSQ9DwDCU7dPdx18g7b2GhBrj73bORW8WnlLJF7MYMSqArodty_jjL_xqttums7o",
+       "title": "The best iPads for photo editing, video editing and photography",
+       "url": "https://www.digitalcameraworld.com/buying-guides/the-best-ipads"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn5news33",
+       "snippet": "3. iPad Pro 12.9 M2 (2022/6th generation) ... Overall, for photographers and videographers looking for Pro-level performance without the Pro price tag, this iPad Air",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/srEepUXXe0L4noNrZDkr6UYxdGzHgz_DQmSCr9JAD-mJP1x1aRBUJ_xX3yZGOr9cZNSWrkhCUJbJXJb1V__qPiJr7Y5osKB9vAC-jRxbt8RkMUY-pbenzWg54Jp77Z84",
+       "title": "iPad generations: which Apple tablet should you buy",
+       "url": "https://www.digitalcameraworld.com/buying-guides/ipad-generations"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search34",
+       "snippet": "The seventh-generation iPad Pro was introduced in May 2024 alongside the sixth-generation iPad Air, launching with the M4 processor, Apple Pencil Pro, a new Magic",
+       "title": "IPad Pro",
+       "url": "https://en.wikipedia.org/wiki/IPad_Pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn5news35",
+       "snippet": "RAM crisis bites Apple as unprecedented Mac and iPad price rises arrive — cheapest MacBook Pro price hiked by $400 to $1,999 Date: Thu Jun",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tdaJQH-ugMRbs_YNgws6EOyOOg0wCPgA1qP5Yi9rYdNu9-LB_LnCR9bsKHbuP3whGaH7uNoFh5FRCvpxsVdQYQJVV48O9HVr6B62B-Jl4iMvgP6ZQ8BRoGLPZqIoXWCD",
+       "title": "RAM crisis bites Apple as unprecedented Mac and iPad price rises arrive - cheapest MacBook Pro price hiked by $400 to $1,999",
+       "url": "https://www.tomshardware.com/laptops/macbooks/ram-crisis-bites-apple-as-unprecedented-mac-and-ipad-price-rises-arrive-cheapest-macbook-pro-price-hiked-by-usd400-to-usd1-999"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search36",
+       "snippet": "IPad Pro (4th generation) Tablet computer developed by Apple (2020–2021) ... Released | March 25, 2020; 6 years ago ... 12.9 inch: (33 cm) (2,732",
+       "title": "IPad Pro (4th generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Pro_%284th_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn5news37",
+       "snippet": "For instance, the current flagship iPad Pro (M4, 2024) comes at a starting price of $1,299 / £1,299 for its 13-inch version, or $999 /",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/c0IyYyFiFV0Z6AD5Q9FuVXWVfCwq-84XQUw5iN3GOWCf_T70QPrYs0-G0QZNerZll0rNnMlyo3wrvgFLHLB9zV7YKyzeybKrIgLfzMUdBd2r70gdbFhroB8WXfFVwGBH",
+       "title": "iPad vs iPad Air vs iPad Pro vs iPad mini: which should you buy?",
+       "url": "https://www.creativebloq.com/tech/phones-tablets/ipad-vs-ipad-air-vs-ipad-pro-vs-ipad-mini-which-should-you-buy"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search38",
+       "snippet": "* Officially referred to by Apple as the iPad Pro 11-inch (M4) and the iPad Pro 13-inch (M4)",
+       "title": "IPad Pro (M4)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Pro_%28M4%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit39",
+       "snippet": "I found a sealed brand new 1TB/16GB RAM M1 for $860 USD. ... i got my m2 128gb 11 inches ipad pro for 750, was",
+       "title": "Is the 12.9” M1 (1TB) a Smart Buy in 2025?",
+       "url": "https://www.reddit.com/r/iPadPro/comments/1h9ql3l/is_the_129_m1_1tb_a_smart_buy_in_2025/"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn5news40",
+       "snippet": "The iPad Pro sports a new thinner design, a new M4 processor for added processing power, slightly upgraded storage and incorporates dual OLED panels for",
+       "title": "Apple's biggest announcements from its iPad event: brighter screen, faster chips and the Pencil Pro",
+       "url": "https://apnews.com/article/f86d22b96e3be3b58c2dc4556a646faf"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit41",
+       "snippet": "Up for sale is a brand new & sealed iPad Pro 12.9\" M1 (5th gen) with AppleCare+ in Space Gray color.",
+       "title": "[USA-TX] [H] iPad Pro 12.9\" M1 (5th gen) with AppleCare+ - New & Sealed [W] PayPal",
+       "url": "https://www.reddit.com/r/appleswap/comments/z1cnjx"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit42",
+       "snippet": "I am in the Philippines and iPad M1 pro is officially phase out from accredited official stores in the country, so I am going to",
+       "title": "iPad Pro M1 12.9 inch, 512GB this 2025?",
+       "url": "https://www.reddit.com/r/ipad/comments/1lc3gko/ipad_pro_m1_129_inch_512gb_this_2025/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit43",
+       "snippet": "I am getting a sealed pack of ipad Pro 12.9 inch M2 128gb wifi variant for around 1 lakh INR (1057 USD). ... [Wednesday November",
+       "title": "Urgent 🟥:Should I buy a sealed pack of ipad Pro 12.9 inch M2",
+       "url": "https://www.reddit.com/r/AppleIndia/comments/1xnmmcp/urgent_should_i_buy_a_sealed_pack_of_ipad_pro_129/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lebtechlb.com/product \"iPad Pro 11\" Lebanon M2 New ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lebtechlb.com/product \"iPad Pro 11\" Lebanon M2 New",
+       "Lebanon new iPad Pro 11 inch price 128gb M2",
+       "Lebanon iPad Pro 11 M1 new price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn6news12",
+       "snippet": "The new model sports a larger 8.5-inch Super Retina XDR Display (2316 x 1512), A20 Pro CPU, 24% smaller bezels than its predecessor, and better",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0eblzFF_ZeKqxAyhJmclQDzzAUK-07_VSrap7h1fEnCV1DnxLaaAfkDxDnUGq7TP_sM_FkW5BEOdURtOcZg4eGAMtgcZqCenuXEvClvaWQWHKRYwWb5BxPsMHoflgaf-",
+       "title": "Best iPad deals for December 2026",
+       "url": "https://www.tomsguide.com/news/ipad-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news13",
+       "snippet": "We'll be the first to admit that Apple's latest entry-level iPad, the iPad 11-inch (2025), is not cheap by many buyers' standards, but it is",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/F6GAHNL_KTHRwQscOq8A4eVRqUURUyFTPN8bAJ59T4oYfFyrQ2xLZV5mZYAnNCAcQAJqT5bwxzmqbiTVqiKghPMhtwZvwvV3njw5IVQ2mZxeJ-HVN57LSy13TTEGrxXI",
+       "title": "The best cheap tablets {year}",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/best-cheap-tablets-top-budget-options-967277"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news14",
+       "snippet": "Idea Tab Pro (128GB): was $369.89 now $299.99 The Lenovo Idea Tab Pro is, for me, the best Android-powered tablet under $400, and Amazon's current",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZpwRdnac5CGIg5j2d0nVfNfhIuo6RpcEBJDWrxWlUa3KkOltYMxAo2kjSwQl-aGrW8binqjfR0aA0hbEtRAmJ_dq8gurSJ1KyOuwPDs3x9pcVbAcLvssj5smFh_UcXd6",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news15",
+       "snippet": "Weight: 475g | Dimensions: 24.9 x 17.95 x 0.7mm | OS: iPadOS 18 (at launch), runs iPadOS 27 | Screen size: 11 inches | Resolution:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5S6ztk9MwOdzWp4eCwEL271HYsAw7ijE7BFRuDZNIJboa5Qejgwcn0E0mpE5smLr6PY3CZI3qpx9o7wkpClW5s06PoiSbTP7M5uY3HNIsngiS_PGebF-ijeWzyLFiTWZ",
+       "title": "The best tablet 2026",
+       "url": "https://www.techradar.com/news/best-tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news16",
+       "snippet": "In addition to Apple's superfast brain, the iPad Air features a crisp Liquid Retina display, 128GB of storage as standard, 12MP front and rear cameras,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HLbXnwroF6wsdP4PBGhEZtYj-q_pKHnUUb4GqSj8nwADLaIccRghFPFzFfLQTcklmOa3BBe31AP6Z0HBj1rPHQ5qAyv96Rr8lSHBnwUVtV4iAU1f-9mRo4GNhRvIXFeW",
+       "title": "Cyber Monday iPad deals: record-low iPad mini prices, plus big savings on iPad Air, iPad Pro, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-ipad-deals-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn6news17",
+       "snippet": "iPad (11-inch/A16/128GB): was $449 now $399 The iPad (11th Gen) remains the best Apple tablet for most people. ... During our testing, the thinner, lighter",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fnyo5P1esFKwFEHBv6c88ImRq0N3_Y4GAPws9_62_FubjrpL9SVbsx2zOUQ_SInoZGU6C04s4iFjkDckHzC3JnCLDOs7fm4I5UV8cEbxXQKtxoN43SCc5FrqIZu1ESpQ",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search0",
+       "snippet": "Pro pick iPad Pro 11 (M4)$690 at iCall 8 shops stock it · at its 90-day low Why: The cheapest new iPad Pro that at",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn6search1",
+       "snippet": "Apple iPad Pro 11-inch with M2 chip, an 11-inch screen and fast wireless connectivity for creative and everyday work. ... Is this product available in",
+       "title": "Apple iPad Pro 11” M2 (2022) Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/apple-ipad-pro-m2-11-inch"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn6search2",
+       "snippet": "19 Apple iPad Pro 11 Inch M5 Wi 256GB 256GB Sold by 2 stores · cheapest at Mobileleb · up to $85 difference between stores",
+       "title": "iPad Price in Lebanon (Dec 2026) — All Models Compared",
+       "url": "https://onesouqlb.com/guides/ipad-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn6search3",
+       "snippet": "Image: Apple Tablets & iPads Space Gray / Brand New / 1 Year Apple 11 ... # Apple 11\" iPad Pro M2 Chip 128GB Late",
+       "title": "Apple 11\" iPad Pro M2 Chip 128GB 2022 Wi-Fi Price In Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/products/apple-11-ipad-pro-m2-chip-128gb-late-2022-wi-fi?variant=41180770893956"
+      },
+      {
+       "type": "text_result",
+       "domain": "privatomobile.com",
+       "ref_id": "turn6search4",
+       "snippet": "The highest price is $1,819.00 ... The iPad Air M4 (2026) delivers powerful performance with Apple’s latest M4 chip, making it perfect for students, professionals,",
+       "title": "Apple iPad in Lebanon | Privato Mobile",
+       "url": "https://privatomobile.com/collections/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search5",
+       "snippet": "Apple iPad Pro 11-inch (M4) | M2 Megastore | $790 | View → Apple iPad Pro M4 11inch 2024 | 961Tech | $920 | View",
+       "title": "Apple Ipad Pro 11 M4 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/3991eee0-0e1e-49be-8289-d69b2178e31d"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search6",
+       "snippet": "Compare CompuWorld cheapest of 3 shops+2 Tablet A9 X115 64GB4R 5G 8.7 64GB 4GB RAM 5G$133 compare 3 Cheapest of 3 · up to $145",
+       "title": "CompuWorld - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/185?cat=tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "ncslb.com",
+       "ref_id": "turn6search7",
+       "snippet": "Home/Apple Products in Lebanon/Apple iPad Pro 11-inch 3rd Gen MTEM2LL ... The Apple iPad Pro MTEM2LL is an 11-inch Wi-Fi iPad Pro with the A12X",
+       "title": "Apple iPad Pro 11\" A12X 128GB Space Gray | NCS Lebanon",
+       "url": "https://ncslb.com/products/apple-ipad-pro-11-inch-3rd-gen-mtem2ll-a12x-bionic-4gb-128gb-space-gray"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobile57.com",
+       "ref_id": "turn6search8",
+       "snippet": "# All Apple Iphone Windows Tablets in Lebanon with Price ... Apple iPad Pro 11 2025 LBP 1,816,485",
+       "url": "https://www.mobile57.com/lb/tablets/apple/os/windows-tablets.php"
+      },
+      {
+       "type": "text_result",
+       "domain": "abedtahan.com",
+       "ref_id": "turn6search9",
+       "snippet": "What is the price of an iPad in Lebanon? ... Abed Tahan carries the full iPad lineup: iPad (10th gen), iPad mini (7th gen), iPad",
+       "title": "iPad in Lebanon | All Models | Official Apple Warranty | Abed Tahan",
+       "url": "https://abedtahan.com/collections/ipads"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn6search10",
+       "snippet": "# iPad price in Lebanon ... * Apple iPad Pro M5 11\" Wi-Fi 256 GB | Space Black Cheapest of 3 shops$1,145",
+       "title": "iPad price in Lebanon today: compare 22 electronics shops | SoukCompare",
+       "url": "https://soukcompare.com/electronics/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn6search11",
+       "snippet": "OUT OF STOCK Apple Apple Magic Keyboard for 11 – Inch iPad Pro M4 (Black, US English)Tablets Market price: $319$313 Out of Stock ... New",
+       "title": "Apple iPad in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/tablets/apple"
+      },
+      {
+       "type": "text_result",
+       "domain": "bllahwu.com",
+       "ref_id": "turn6search18",
+       "snippet": "- **Price: P19,995** ... **Apple Mac M1 2021** ... **iPad Pro 11-inch**",
+       "title": "Catalog",
+       "url": "https://bllahwu.com/wp-content/uploads/2022/08/Mokaulengwe-Cellphone-Warehouse-Catalogue.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit19",
+       "snippet": "[Monday May 11 2026] [+2 votes] Ipad pro m1 128gb 12.9 inch",
+       "title": "Matloub ipad pro m1 around 450USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1ta2sbd/matloub_ipad_pro_m1_around_450usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.cuit.columbia.edu",
+       "ref_id": "turn6search20",
+       "snippet": "# iPad Pro 11” (4th Gen) ... | PLATFORM | Chipset | Apple M2 | ... | MEMORY | Internal | 128GB 8GB RAM, 256GB",
+       "title": "# iPad Pro 11” (4th Gen)",
+       "url": "https://www.cuit.columbia.edu/sites/www.cuit.columbia.edu/files/content/ipad11g4specs.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "it.museums.ox.ac.uk",
+       "ref_id": "turn6search21",
+       "snippet": "Apple iPad Pro 11” & 12.9” | ... 8GB Ram & 128GB ... GMIT for price | https://www.apple.com/uk/ipad",
+       "title": "Version 3.0 – January 2025",
+       "url": "https://it.museums.ox.ac.uk/sitefiles/gmit-apple-standard-options-website-v3.0.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.computerhardwareinc.com",
+       "ref_id": "turn6search22",
+       "snippet": "Plus, powerful new productivity and collaboration features in iPadOS 16. iPad Pro is the ultimate iPad experience. ... <th>128GB</th> ... When measured diagonally as a",
+       "title": "# iPad Pro\n## Supercharged by M2\n\n### AppleCare+ P",
+       "url": "https://www.computerhardwareinc.com/wp-content/uploads/2023/02/Computer-Hardware-Inc_-compressed-compressed.pdf#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn6search23",
+       "snippet": "| MHR03LL/A | 11-inch iPad Pro Wi-Fi 1TB - Silver | 4/20/21 | 1,399.00 | ... | BS732LL/A | 11-inch iPad Pro Wi-Fi 128GB -",
+       "title": "Apple US Education Price List",
+       "url": "https://manuals.plus/m/2690b33d982d46c6e51b72397e0e230c05118f855f94c7f727e3a84d6f948f97.pdf#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn6search24",
+       "snippet": "بقوة شريحة Apple M1 الصاروخية. ... iPad Pro 11 Inch",
+       "title": "الكبيوتر اللوحي",
+       "url": "https://manuals.plus/m/43f62cef5f7925653ec669cd6a40f01c5d79124220fcb3ceb2c7db2e6d3473f1.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn6search25",
+       "snippet": "The fifth-generation iPad Pro, colloquially known as the M1 iPad Pro, is a line of tablet computers developed and marketed by Apple as part of",
+       "title": "IPad Pro (5th generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Pro_%285th_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit26",
+       "snippet": "You can buy brand-new ones for that price ... I have an ipad pro 11 m1 with lte 128gb for 450. ... Official apple warranty",
+       "title": "looking for ipad if available 300-600 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1jkkk25"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn6news27",
+       "snippet": "The new, entry-level MacBook Neo will now cost $699, up from $599. ... The 128 gigabyte iPad Air is now $749, up from $599, while",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IZ7pOdEMuHmAkzo57ybg8rO6ZOTK9n22m4W8lWHiMixAvN5XNIycYhwnB3x9viJq7Jeq9JrYGG1HUixaAwS8HJG6b1EnyKQIGWzk-lXI2mQJ2UMskOF56USL_l1BXeRdUnaSZMGdMdbhCNYmAzXlAaFgC_ti-gBMURRX6EmRBJUgzC1goyx9oWXqj9U0k63OZn_SInFh3dXAQ6Gzz8zm7rLjcQw_dOZHeS_2L8ZwNDyVxAjU3BPztTmHHrMAJQMPCcZ8S-1MLgGHzn0Vkujjv6_OqO-_H3Ffs50yr5vROTkORN769qIgolylUswQ6DEAhHrg7d6ej9aYVbLt1dkOMA",
+       "title": "Apple increases prices for Macs and iPads, blaming a shortage of memory chips",
+       "url": "https://apnews.com/article/fe95fe57dfa9b4a9917d68df5dcfe0e3"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn6search28",
+       "snippet": "Tablet computer developed by Apple (2020–2021) ... An 11\" iPad Pro ... Introductory price",
+       "title": "IPad Pro (4th generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Pro_%284th_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit32",
+       "snippet": "( also there’s this shop in dahye that sells iPhones at a cheaper price than the market i think his name is Amhaz does anyone",
+       "title": "Ipads",
+       "url": "https://www.reddit.com/r/lebanon/comments/1emgw4d"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn6search33",
+       "snippet": "The seventh-generation iPad Pro was introduced in May 2024 alongside the sixth-generation iPad Air, launching with the M4 processor, Apple Pencil Pro, a new Magic",
+       "title": "IPad Pro",
+       "url": "https://en.wikipedia.org/wiki/IPad_Pro"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 166",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SwS1xZ6y3NcYsJDJVR-M1DEj_lou1adXkEOEXJNvMPlgecvdBlFjOHB48n9aOVtKm9g7VV6PkFP6I_qOi7gXCw",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 179",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vTEY570UIpjKngu1NCtW2BXt3BItnWY5KVmfQ8eDNC3EusCQ0rAHgK4y-8iDBiLlfLXZfhKLqja_BK8pYX2zXVYcDDL8-mS0ntZiKxGV2oE",
+       "title": "Apple iPad Pro 11 M4 Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/24ef8a27-97d9-4f6e-a08d-6f1d936c17eb"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "icall.com.lb",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 621",
+       "title": "Apple iPad Pro M4 (11 Inch) – iCall",
+       "url": "https://icall.com.lb/product/apple-ipad-pro-m4-11-inch/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "مفهوم—للرسم بدك Pro بسبب 120Hz. رح أفتّش كمان عن موديلات Pro أقدم جديدة ومختومة، مش بس M4 وM5، وأتأكد إذا في شي بحدود 700$."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:15:48.499Z",
+     "received": "2026-12-05T16:16:34.935Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "خلاصة الحكي: في آيباد برو 13 إنش جديد بهالسعر ولا لأ؟ إذا في، أعطيني السعر والرابط.",
+   "reply": "**لأ**—ما لقيت iPad Pro **13 إنش جديد** بـ700$ أو أقل. أقل سعر موثوق ظاهر للـM4 سعة 256GB هو حوالي **1,209$** عند Mojitech. [السعر والتوفّر](https://lebtechlb.com/product/62c6004a-3616-4b5d-a883-a25b8496e1cc)\n\nالسعر بـ690$ اللي ذكرته قبل هو **لـPro قياس 11 إنش**، مش 13 إنش.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:16:35.013Z",
+   "replied_at": "2026-12-05T16:16:47.365Z",
+   "searches": 0,
+   "events": [],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:16:35.013Z",
+     "received": "2026-12-05T16:16:47.365Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T16:14:22.396Z",
+ "finished": "2026-12-05T16:16:47.401Z"
+}

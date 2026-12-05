@@ -1,0 +1,178 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "C03",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Hello! I work from home in Lebanon and want a monitor to connect to my laptop, mostly for spreadsheets and coding. I'm thinking 27 inch, under $250.",
+   "reply": "Here are the best 27-inch fits under $250:\n[Just guide me]\n[Show me options]\nBrowse all monitors → https://lebtechlb.com/monitors\nNEC MultiSync $75 ITWorks Lebanon https://lebtechlb.com/product/ab6a6596-4680-4b52-ac27-ad975397221c\nNEC MultiSync $75 DSLR Zone https://lebtechlb.com/product/00812332-ed05-494f-9035-ef0c506fe0d6\nNEC EA273WMI $75 NCS Technologies https://lebtechlb.com/product/c1849309-8e3f-4b45-8f4b-4df46093333d\nPhilips 271V8LA $103 Multitech LB https://lebtechlb.com/product/98d5423a-ca93-44ca-a055-c2583a166eca\nBUEROTIKA B27M2 27-Inch Full HD IPS G… $107 Mojitech https://lebtechlb.com/product/22386253-5fe3-4f90-ade6-b01010c11fb8\nSamsung Essential S3 27 Inch FHD 100… $115 Merhi Trading https://lebtechlb.com/product/2267c555-f131-4315-a279-c1ad81f51bd5",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:21:54.677Z",
+   "replied_at": "2026-12-05T02:22:06.952Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 8,
+     "links": 1
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:21:54.677Z",
+     "received": "2026-12-05T02:22:06.952Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Do any of those have USB-C with charging? I'd like a single cable to my laptop.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T02:22:18.793Z",
+   "replied_at": "2026-12-05T02:22:30.590Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:22:07.005Z",
+     "received": "2026-12-05T02:22:18.787Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T02:22:18.793Z",
+     "received": "2026-12-05T02:22:30.590Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "What resolution is the second one? For text I'd prefer 1440p or higher. If USB-C charging costs more, I can raise my budget to $400, not a dollar more.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T02:22:42.382Z",
+   "replied_at": "2026-12-05T02:22:54.158Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:22:30.604Z",
+     "received": "2026-12-05T02:22:42.372Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T02:22:42.382Z",
+     "received": "2026-12-05T02:22:54.158Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Please skip any Samsung, my last Samsung monitor started flickering after a year. Of what's left, which is the cheapest that still has USB-C charging?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T02:23:05.969Z",
+   "replied_at": "2026-12-05T02:23:17.865Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:22:54.169Z",
+     "received": "2026-12-05T02:23:05.962Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T02:23:05.969Z",
+     "received": "2026-12-05T02:23:17.865Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Thanks. Final question: which single monitor should I get? Shop, price and link please.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T02:23:29.707Z",
+   "replied_at": "2026-12-05T02:23:43.312Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:23:17.884Z",
+     "received": "2026-12-05T02:23:29.698Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T02:23:29.707Z",
+     "received": "2026-12-05T02:23:43.312Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [
+  "turn 2: sent again in the same conversation after error",
+  "turn 3: sent again in the same conversation after error",
+  "turn 4: sent again in the same conversation after error",
+  "turn 5: sent again in the same conversation after error"
+ ],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T02:21:54.654Z",
+ "finished": "2026-12-05T02:23:43.316Z"
+}

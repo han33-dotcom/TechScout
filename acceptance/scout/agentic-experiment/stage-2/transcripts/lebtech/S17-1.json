@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S17",
+ "run": 1,
+ "language": "arabizi",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Baddi iPhone 15 128GB b lebnen, ay lon. Mesh mshkle eza mestaamal aw refurbished bas ykun bi halet mniha w el battery fo' el 85%. Max 550$.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T14:28:57.026Z",
+   "replied_at": "2026-12-05T14:29:08.910Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:28:37.935Z",
+     "received": "2026-12-05T14:28:57.015Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T14:28:57.026Z",
+     "received": "2026-12-05T14:29:08.910Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T14:28:37.901Z",
+ "finished": "2026-12-05T14:29:08.915Z"
+}

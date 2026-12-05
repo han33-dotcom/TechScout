@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "arm": "agentic",
+ "item": "S19",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "baddi Galaxy S26 Ultra 512GB jdid b lebnen, ma edfa3 aktar men 350$",
+   "reply": "Ma la2et Galaxy S26 Ultra 512GB jdid b Lebnen bi $350 aw a2al. Neskhet l-512GB 3a [Classic Phones](https://www.classic-phones.com/products/samsung-galaxy-s26-ultra?variant=48160773144811) ktir fo2 l-budget.\n\nTalabak: model: Galaxy S26 Ultra · max $350 · jdid bass · shorout: 512GB (t8ayyar halla2: subject, exact_model, needs, condition, max_usd; 2oul \"undo\" la telghe)\n\nBaddak dawwir 3a Samsung jdid men model tene bi $350 aw a2al?",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-04T19:58:59.517Z",
+   "replied_at": "2026-12-04T20:00:00.393Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T20:00:00.397Z"
+   },
+   "cost_usd": "0.0629371",
+   "sends": [
+    {
+     "sent": "2026-12-04T19:58:59.517Z",
+     "received": "2026-12-04T20:00:00.393Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 2
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "started": "2026-12-04T19:58:59.517Z",
+ "finished": "2026-12-04T20:00:00.397Z"
+}

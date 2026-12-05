@@ -1,0 +1,594 @@
+{
+ "format": 1,
+ "arm": "claude_strongest",
+ "item": "C03",
+ "run": 1,
+ "language": "en",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "I'm looking for a 27 inch 1440p monitor in Lebanon, around $300. Mostly work, some gaming. Suggestions?",
+   "reply": "**Get the Samsung Odyssey G5 G50F (27\", 1440p, 180Hz, Fast IPS), listed around $194 at Ayoub Computers.** I couldn't load Ayoub's live page, so that price comes from their search listing and you should confirm it and the stock before going.\n\nIt suits mostly-work use because it's a flat IPS panel (sharp text, good viewing angles) and the stand adjusts for height, tilt, swivel and pivot. 180Hz is plenty for casual gaming.\n\nIf it's out of stock, these are the alternatives I found:\n\n| Monitor | Store | Price | Notes |\n|---|---|---|---|\n| MSI MAG 274QRFW E20 (200Hz Rapid IPS, white) | PC and Parts | $219 | In stock on their page today; I couldn't confirm whether the stand is height-adjustable |\n| MSI MAG 276QE27 (275Hz Rapid IPS) | Technodel | $235 | Shows \"Add to Cart\"; stand adjustability not confirmed |\n| MSI MAG 275QF E20 (200Hz) | PC and Parts | $179 | Cheapest in-stock option; stand adjustability not confirmed |\n| ASUS TUF VG27AQML5A (300Hz Fast IPS) | Ayoub Computers | about $298 | Price from search listing, not verified live; more refresh rate than mostly-work use needs |\n\nYou don't need to spend the full $300. Above roughly $220 the extra money mostly buys refresh rate, which matters little for work and only some gaming.\n\nI'd skip two kinds of listings that came up:\n- **Curved VA models** (Samsung G5 G55C, MSI Optix G27CQ4): text is typically less crisp than on IPS, and the curve doesn't help at 27\".\n- **No-name brands** (X-Wolf, Minifire): they are cheap, but panel quality and warranty are a gamble.\n\nAsk the store about warranty length and their dead-pixel policy before paying, since both vary between Lebanese retailers.\n\nSources:\n- [PC and Parts – 27\" monitors](https://pcandparts.com/dimension/27/)\n- [Ayoub Computers – monitors](https://ayoubcomputers.com/computer-components/monitors/?setCurrencyId=1&sort=featured&page=1)\n- [Technodel – monitors](https://technodel.net/shop/monitors)\n- [PC Master LB – monitors](https://pcmasterlb.com/shop-by-department/peripherals/monitor)\n- [961Souq – 165Hz monitors](https://961souq.com/collections/165hz-monitors)\n- [Gamma – gaming monitors](https://gammalb.com/gaming-monitors-in-lebanon/)\n- [Samsung – Odyssey G5 G50F specs](https://www.samsung.com/nz/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg502eexxy)\n- [MSI – MAG 274QRFW E20](https://www.msi.com/Monitor/MAG-274QRFW-E20/Overview)\n- [ASUS – TUF Gaming VG27AQML5A specs](https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqml5a/techspec/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:38:09.081Z",
+   "replied_at": "2026-12-05T14:40:02.242Z",
+   "searches": 9,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "27 inch 1440p monitor price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "27\" QHD IPS monitor Lebanon buy online USD 165Hz",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "best 27 inch 1440p monitor for work and gaming under $300 2026",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"27 inch 1440p monitor price Lebanon\"\n\nLinks: [{\"title\":\"ViewSonic VP2768a 27-Inch Premium IPS 1440p Monitor Price in Lebanon\",\"url\":\"https://mobileleb.com/products/viewsonic-vp2768a-27-inch-premium-ips-1440p-monitor-with-advanced-ergonomics-colorpro\"},{\"title\":\"Buy Business Monitors in Lebanon\",\"url\":\"https://www.dslr-zone.com/product-category/computers/computer-monitor/\"},{\"title\":\"HP Monitors and Screens Price in Lebanon\",\"url\":\"https://mobileleb.com/collections/hp-monitors\"},{\"title\":\"LG Monitors Best and Lowest Prices in Lebanon\",\"url\":\"https://mobileleb.com/collections/lg-monitors\"},{\"title\":\"Gaming Monitors in Lebanon\",\"url\":\"https://gammalb.com/gaming-monitors-in-lebanon/\"},{\"title\":\"144Hz & 240Hz Gaming Monitors in Lebanon\",\"url\":\"https://www.dslr-zone.com/product-category/computers/gaming-monitors/\"},{\"title\":\"27\\\"\",\"url\":\"https://pcandparts.com/dimension/27/\"},{\"title\":\"Monitors in Lebanon: Gaming & Office\",\"url\":\"https://technodel.net/shop/monitors\"},{\"title\":\"Monitors in Lebanon Store\",\"url\":\"https://www.lebanonstores.com/shop-1/monitors-arms/monitors\"},{\"title\":\"Samsung & LG Largest selection of Displays\",\"url\":\"https://pcandparts.com/product-category/monitor/\"}]\n\nRetailers in Lebanon list several 27-inch 1440p monitors, mostly priced in USD. Listings vary a lot, and some pages look stale.\n\n- **ViewSonic VP2768a** (IPS, factory-calibrated for color work): $545 tax included on Mobileleb, with delivery in 1-3 days. $545.00 Tax included. A pcandparts listing shows it at $415.\n- **Asus VA27AQSE** (business monitor): $265 tax included at pcandparts. The same site also lists a $159 and a $97 entry, which are unclear and may be older or different models.\n- **HP ZR2740w** (Z-series IPS): about $400 on Mobileleb. Its listing shows Native resolution: 2560 x 1440, but the page also shows conflicting prices of $395 and $0.00.\n- **MSI Modern MD272QXP** (IPS, 100Hz): $179 Original price was: $179.$149 Current price is: $149. on DSLR-Zone.\n- **LG UltraGear 27GS60QC-B** (curved gaming, 180Hz): $255 on Lebanon Store's LG listing from Mobileleb. **LG 27GR75Q-B** (165Hz): $309 on the same page.\n- **Gaming options**: Technodel and Lebanon Store list several 1440p gaming monitors (e.g., MSI MAG 276QE27 and ASUS ROG Strix XG27ACMS) without clear prices in the results. The Lebanon Store page is about 178 days old, and the Gamma Lebanon listings are about 62 days old.\n\nPrices can change quickly and differ between sellers, so check each store's current listing before buying. Shipping and duties are not covered in these results.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"27\" QHD IPS monitor Lebanon buy online USD 165Hz\"\n\nLinks: [{\"title\":\"Monitors in Lebanon\",\"url\":\"https://abedtahan.com/collections/monitors\"},{\"title\":\"144Hz & 240Hz Gaming Monitors in Lebanon\",\"url\":\"https://www.dslr-zone.com/product-category/computers/gaming-monitors/\"},{\"title\":\"27\\\"\",\"url\":\"https://pcandparts.com/dimension/27/\"},{\"title\":\"Buy 165Hz Gaming Monitors\",\"url\":\"https://961souq.com/collections/165hz-monitors\"},{\"title\":\"Monitors Archives\",\"url\":\"https://ezonelb.com/product-category/screens/\"},{\"title\":\"Gaming Monitors in Lebanon\",\"url\":\"https://pcmasterlb.com/shop-by-department/peripherals/monitor\"},{\"title\":\"Gaming Monitors\",\"url\":\"https://gamingstorelb.com/collections/gaming-monitors\"},{\"title\":\"165Hz\",\"url\":\"https://pcandparts.com/refresh-rate/165hz/\"},{\"title\":\"MSI Gaming Monitors in Lebanon\",\"url\":\"https://outgeeked.net/collections/msi-gaming-monitors\"},{\"title\":\"ASUS TUF Gaming 27-inch 2K HDR Monitor VG27AQ 165Hz Lebanon\",\"url\":\"https://www.ubuy.com.lb/en/product/2G2CWLS-asus-tuf-gaming-27-2k-hdr-gaming-monitor-vg27aq-wqhd-2560-x-1440-165hz-supports-144hz-1ms-extreme-lo\"}]\n\nI found several Lebanese retailers listing 27\" QHD 165Hz monitors. The best IPS match I found is the ASUS TUF Gaming VG27AQ, listed at USD 319 (down from USD 346) on Ubuy Lebanon. It is a 27” WQHD (2560 x 1440) gaming monitor with 0.4ms response time and 165Hz refresh rate, and its listed display technology is IPS.\n\nOther options:\n- **Samsung Odyssey G5 G51C (LS27CG510EU):** QHD 165Hz for USD 285 at 961souq, listed as sold out. PC Master LB lists a model of the same name as 27\" 165Hz 2K Gaming Monitor, and its panel type is VA, not IPS.\n- **LG UltraGear 27GR75Q-B:** a 27” QHD 165Hz Gaming Monitor listed at USD 349 on 961souq. The snippet does not state its panel type.\n- **Samsung Odyssey G5 G55C (curved):** USD 250 on 961souq and USD 313 on Gaming Store LB. Its panel type was not shown in the results.\n- **AOC 27\" QHD IPS 180Hz:** listed at $279 on DSLR Zone. The results don't state the currency explicitly.\n\nCaveats: the results show no retrieval dates for most prices, and several prices appear to be sale prices. Stock status and current pricing should be checked on each store's page before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"best 27 inch 1440p monitor for work and gaming under $300 2026\"\n\nLinks: [{\"title\":\"www.newegg.com\",\"url\":\"https://www.newegg.com/insider/?p=93415\"},{\"title\":\"www.newegg.com\",\"url\":\"https://www.newegg.com/insider/?p=93323\"},{\"title\":\"The best value 1440p gaming monitor is only $130, but there's a challenger to its throne\",\"url\":\"https://pcgamer.com/hardware/gaming-laptops/the-best-value-1440p-gaming-monitor-is-now-an-even-better-deal-at-usd130-but-theres-a-challenger-to-its-throne/\"},{\"title\":\"See our latest update to this buying guide: The Best 1440p Gaming Monitors\",\"url\":\"https://techspot.com/bestof/1440p-gaming-monitors-24\"},{\"title\":\"See our latest update to this buying guide: The Best 1440p Gaming Monitors\",\"url\":\"https://www.techspot.com/review/2838-pika-labs-update\"},{\"title\":\"best gaming monitor under 300 in 2026 our top picks\",\"url\":\"https://www.positioniseverything.net/best-gaming-monitor-under-300-in-2026-our-top-picks/\"},{\"title\":\"The Best Gaming Monitors Under 300 USD (2026 Reviews)\",\"url\":\"https://www.displayninja.com/best-gaming-monitor-under-300/\"},{\"title\":\"1440p gaming monitors 25\",\"url\":\"https://techspot.com/bestof/1440p-gaming-monitors-25\"},{\"title\":\"best monitors under 300 ba3\",\"url\":\"https://www.technobezz.com/best/best-monitors-under-300-ba3\"},{\"title\":\"This $110 1440p gaming monitor is the absolute cheapest I'd buy with my own cash right now\",\"url\":\"https://pcgamer.com/hardware/gaming-monitors/this-usd110-1440p-gaming-monitor-is-the-absolute-cheapest-id-buy-with-my-own-cash-right-now/\"},{\"title\":\"10 Best 27 Inch Gaming Monitors Under $300 (September 2026) Expert Reviews\",\"url\":\"https://www.ofzenandcomputing.com/best-27-inch-gaming-monitors-under-300/\"},{\"title\":\"gaming monitors under 300\",\"url\":\"https://www.rtings.com/monitor/reviews/best/gaming-monitors-under-300\"},{\"title\":\"10 Best 1440p Gaming Monitors Under $300 (July 2026) Buying Guide\",\"url\":\"https://ofzenandcomputing.com/best-1440p-gaming-monitors-under-300/\"},{\"title\":\"best monitor under 300\",\"url\":\"https://monitormaven.com/best/best-monitor-under-300/\"},{\"title\":\"10 Best 27 Inch Monitors Under $300 (October 2026) In-depth Reviews\",\"url\":\"https://www.ofzenandcomputing.com/best-27-inch-monitors-under-300/\"},{\"title\":\"Best 1440p Gaming Monitors Under $300\",\"url\":\"https://progressiveradionetwork.com/?p=25065\"},{\"title\":\"which monitors under 300 are actually worth buying in 2026\",\"url\":\"https://www.techbloat.com/which-monitors-under-300-are-actually-worth-buying-in-2026.html\"},{\"title\":\"Best Budget Gaming Monitor Under $300 (2026): 7 Ranked Picks\",\"url\":\"https://gamerhardware.org/best-budget-gaming-monitor/\"}]\n\nThe search turned up several sub-$300 27-inch 1440p picks for 2026, though prices shift often and the sources disagree on a few details.\n\n- **AOC Q27G3XMN:** The most frequently named top pick. RTINGS calls it the best gaming monitor under $300, and it is a 180Hz VA panel with Mini-LED backlighting. A $276.82 price snapshot from October 21, 2026 was noted, but it is not a guaranteed current price. Its weakness is blacks that aren't as deep because of its lower native contrast.\n- **Gigabyte M27Q (rev 2.0):** One source calls it the best overall pick under $300, a 170Hz IPS with a built-in KVM switch, usually around $280. Another lists a 240Hz version, the M27Q X, at ~$250.\n- **LG UltraGear 27GP850-B:** Recommended as a one of the best-value 1440p gaming monitors, a 165Hz Nano IPS panel.\n- **ASUS VG27AQ1A / VG27AQ3A:** Budget-friendly IPS options. One source lists the VG27AQ1A at ~$220 with 170Hz, and another lists the VG27AQ3A at $197.39 with 180Hz.\n- **Alienware AW2725DM:** Named the best overall 1440p gaming monitor under $300 in one July 2026 guide, with a 180Hz IPS panel and G-SYNC.\n- **Work-focused note:** For productivity, one source points to the Dell S2725QC as the gold standard for office and productivity monitors under $300, but it is 4K, not 1440p.\n\nCaveats: Refresh rates in this tier range from 144Hz to 240Hz. Several guides are dated (some from mid-2026 and one from August), so verify current listings and prices before buying. Most of these models are gaming-first, so for mostly work use, the ASUS and LG IPS panels are likely the better fit for text clarity and color than the VA options.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/dimension/27/",
+      "prompt": "List every 27 inch monitor with 2560x1440 (QHD/2K/WQHD) resolution: exact model name, panel type, refresh rate, price in USD, and stock status. Ignore 1080p and 4K models."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.dslr-zone.com/product-category/computers/gaming-monitors/",
+      "prompt": "List every 27 inch monitor with 2560x1440 (QHD/2K/WQHD) resolution: exact model name, panel type, refresh rate, price in USD, and stock status. Ignore 1080p and 4K models."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/collections/165hz-monitors",
+      "prompt": "List every 27 inch monitor with 2560x1440 (QHD/2K/WQHD) resolution: exact model name, panel type, refresh rate, price in USD, and stock status (sold out or available). Ignore 1080p and 4K models."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mobileleb.com/collections/lg-monitors",
+      "prompt": "List every 27 inch monitor with 2560x1440 (QHD/2K/WQHD) resolution: exact model name, panel type, refresh rate, price in USD, and stock status. Ignore 1080p and 4K models."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://technodel.net/shop/monitors",
+      "prompt": "List every 27 inch monitor with 2560x1440 (QHD/2K/WQHD) resolution: exact model name, panel type, refresh rate, price in USD, and stock status. Ignore 1080p and 4K models."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcmasterlb.com/shop-by-department/peripherals/monitor",
+      "prompt": "List every 27 inch monitor with 2560x1440 (QHD/2K/WQHD) resolution: exact model name, panel type, refresh rate, price in USD, and stock status. Ignore 1080p and 4K models."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Only one listed monitor is a 27-inch QHD (2560x1440) model:\n\n- **Model:** Razer Raptor 27\" QHD 165Hz Gaming Monitor\n- **Panel type:** Not stated on the page\n- **Refresh rate:** 165Hz\n- **Price:** $1,050.00 (reduced from $1,200.00)\n- **Stock status:** Sold Out\n\nThe page's Display Size filter lists only 24, 32, and 34 inch, so no 27-inch filter is available."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page content you provided doesn't include any monitor listings. It contains only site navigation menus, a \"Monitors\" category link, and a note that the content was truncated. It has no model names, resolutions, panel types, refresh rates, prices, or stock status, so I can't identify any 27-inch 2560x1440 monitors from it.\n\nTo get this information, you could:\n- Open the Monitors category page linked in the navigation, or the LG-specific page the title refers to.\n- Paste the full product listings or the rest of the page content here, and I'll filter for 27-inch QHD models.\n\n[WebFetch note: this page's text is 150155 characters long and the answer above covers only characters 0 to 100000; the final 50155 were not read — to read on, call WebFetch again with the same url and offset: 100000.]"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Two 27-inch 2560×1440 monitors are listed on the page:\n\n| Model | Panel | Refresh rate | Price (USD) | Stock status |\n|---|---|---|---|---|\n| MSI MAG 276QE27 27\" QHD 275Hz Rapid IPS Gaming Monitor | Rapid IPS | 275Hz | $235 | Not explicitly stated; shows \"Add to Cart\" |\n| ASUS ROG Strix XG27ACMS 27-inch WQHD Gaming Monitor | Fast IPS | 320Hz OC | $448 | Not explicitly stated; shows \"Add to Cart\" |\n\nTwo other 27-inch monitors don't list a resolution, so I couldn't confirm whether they are 2560×1440:\n- ASUS VP279 27\" IPS Monitor (Used – Very Good Condition), $100 (listed at $120)\n- Open Box NEC LED Monitor 27\" HDMI, $90"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Two 27-inch monitors on the page are listed at 2560×1440:\n\n| Model | Panel type | Refresh rate | Price (USD) | Stock status |\n|---|---|---|---|---|\n| X-Wolf 27\" 240Hz 2K Gaming Monitor | Not listed | 240Hz | $170.00 | In stock (1 piece) |\n| Samsung Odyssey G5 G51C 27\" 165Hz 2K Gaming Monitor (S27CG510EM) | VA | 165Hz | $150.00 | Out of stock |\n\nTwo other 27-inch monitors don't state a resolution, so I couldn't confirm whether they're QHD: the AOC 27\" 280Hz Curved Gaming Monitor ($150.00, out of stock) and the Smart Gaming Monitor – 27\" 165Hz ($130.00, out of stock)."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page content is truncated after the \"MSI MAG 275QPF X30\" listing, so this list may be incomplete. Resolution comes from the 2K/QHD/WQHD/1440p labels in the product titles. Panel type appears only where the title states it, and prices are as displayed on the page.\n\n**In stock (priced)**\n\n| Model | Panel (if stated) | Refresh | Price (USD) | Stock |\n|---|---|---|---|---|\n| ViewSonic XG273E-2K-OLED (26.5\", listed under 27\") | QD-OLED | 500Hz | $909 | In stock |\n| ViewSonic XG273B-2K-OLED (26.5\", listed under 27\") | QD-OLED | 360Hz | $595 | In stock |\n| Asus ROG Strix OLED XG27AQDPG | OLED | 500Hz | $1,169 | In stock |\n| ViewSonic VX27G66-2K | Not stated | 340Hz | $385 | In stock |\n| Asus TUF Gaming VG27AQML1A | Not stated | 260Hz | $379 | In stock |\n| ViewSonic VX2766-2K-PRO-4 | Not stated | 425Hz | $375 | In stock |\n| ViewSonic VP2756-2K | Not stated | Not stated | $459 | In stock |\n| ViewSonic VG2756V-2K (Webcam) | Not stated | Not stated | $477 | In stock |\n| ViewSonic VX27G58-2K-3 | Not stated | 320Hz | $229 | In stock |\n| MSI MAG 274QRFW E20 (White) | Not stated | 200Hz | $219 | In stock |\n| MSI PRO MP275Q E14 | Not stated | 144Hz | $199 | In stock |\n| MSI MAG 275QF E20 | Not stated | 200Hz | $179 | In stock |\n\n**Request price (no listed price)**\n\n- Asus ROG Strix OLED XG27ACDNG (OLED, 360Hz)\n\n**Out of stock**\n\n- Samsung 27FG502S OLED G5 QHD (OLED, 180Hz)\n- Asus VA27AQ (IPS, 75Hz)\n- Asus VA27AQSE (Business, refresh not stated)\n- MSI Pro MAX 271QPHW E14 WQHD (144Hz)\n- Asus TUF VG27AQ5A-L, VG27AQ5A, VG27AQL5A, VG27AQL5A-W (210Hz)\n- Asus TUF VG27AQML5A, VG27AQML5A-W, VG27AQM5A (300Hz)\n- Asus TUF VG27AQM1A-P (260Hz)\n- Asus TUF VG27AQL3A-W (180Hz)\n- Asus TUF VG279Q3A 2K (180Hz)\n- Asus ROG Strix XG27ACS, XG27ACS-W, XG27ACG (180Hz)\n- Asus ROG Strix XG27ACMES-W, XG27ACMES, XG27ACMEG (255–260Hz)\n- Asus ROG Strix XG27ACMS (320Hz)\n- Asus ROG Strix XG27ACDMS (OLED, 280Hz)\n- Asus ROG Strix OLED XG27AQDNG (360Hz)\n- Asus ROG Strix OLED XG27AQWMG (OLED, 280Hz)\n- Asus ROG Strix OLED XG27AQDMES and XG27AQDMES-P (240Hz)\n- Asus ROG Strix XG27WCMS (curved, 280Hz)\n- Asus ROG Strix XG27WCS (curved, 180Hz)\n- Alienware AW2723DF (280Hz)\n- BenQ GW2790QT (USB-C, refresh not stated)\n- MSI MAG 275QF E21 (210Hz)\n- MSI MAG 275QF X32 (Rapid IPS, 320Hz)\n- MSI MAG 274QPF E20 (200Hz)\n- MSI MAG 274QPF X32 (320Hz)\n- MSI MAG 274QRFW X32 (320Hz)\n- MSI MAG 274QRFW (180Hz)\n- MSI MAG 274QRF QD E2 (180Hz)\n- MSI MAG 275CQF E18 (curved, 180Hz)\n- ViewSonic VX2728J-2K (IPS, 180Hz)\n- ViewSonic VX2758A-2K-PRO-2 (185Hz)\n- ViewSonic VX27G58-2K-10 (210Hz)\n- ViewSonic VX2785-2K-mhdu (refresh not stated)\n- ViewSonic XG270QG (Nano IPS, 165Hz)\n\n[WebFetch note: this page's text is 145005 characters long and the answer above covers only characters 0 to 100000; the final 45005 were not read — to read on, call WebFetch again with the same url and offset: 100000.]"
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/dimension/27/",
+      "prompt": "List every 27 inch monitor with 2560x1440 (QHD/2K/WQHD) resolution: exact model name, panel type, refresh rate, price in USD, and stock status. Ignore 1080p and 4K models.",
+      "offset": 100000
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://gammalb.com/gaming-monitors-in-lebanon/",
+      "prompt": "List every 27 inch monitor with 2560x1440 (QHD/2K/WQHD) resolution: exact model name, panel type, refresh rate, price in USD, and stock status. Ignore 1080p and 4K models."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://abedtahan.com/collections/monitors",
+      "prompt": "List every 27 inch monitor with 2560x1440 (QHD/2K/WQHD) resolution: exact model name, panel type, refresh rate, price in USD, and stock status. Ignore 1080p and 4K models."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "ayoub computers 27 QHD monitor 2K IPS price",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "MSI MAG 274QRFW E20 review text clarity height adjustable stand USB-C",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "MSI MAG 276QE27 275Hz Rapid IPS review stand specs",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page content doesn't include any monitor listings, so I can't identify any 27-inch 2560x1440 models. The text is truncated before the monitor sections, and the visible parts show only navigation menus and one promotional product (a patio heater).\n\nThe page does link to monitor categories, but it doesn't show their contents:\n- **Monitors:** /collections/monitors\n- **Gaming Monitors:** /collections/gaming-monitor\n\nIf you share the full page or the product listings from those collections, I can filter them for 27-inch QHD/2K/WQHD models and list the model name, panel type, refresh rate, USD price, and stock status."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"ayoub computers 27 QHD monitor 2K IPS price\"\n\nLinks: [{\"title\":\"Computers & Tech Devices - Computer Components - Monitors - Office Monitors - Brands - Page 1 - AYOUB COMPUTERS\",\"url\":\"https://ayoubcomputers.com/brands/?sort=pricedesc\"},{\"title\":\"COMPUTER COMPONENTS\",\"url\":\"https://ayoubcomputers.com/computer-components/monitors/?page=16\"},{\"title\":\"COMPUTER COMPONENTS\",\"url\":\"https://ayoubcomputers.com/computer-components/monitors/?page=3&sort=featured\"},{\"title\":\"MONITOR - Page 6\",\"url\":\"https://ayoubcomputers.com/computer-components/monitor/?page=6\"},{\"title\":\"COMPUTER COMPONENTS\",\"url\":\"https://ayoubcomputers.com/computer-components/monitors/?sort=pricedesc&page=8\"},{\"title\":\"COMPUTER COMPONENTS\",\"url\":\"https://ayoubcomputers.com/computer-components/monitors/?sort=pricedesc&limit=16&mode=4&page=8\"},{\"title\":\"COMPUTER COMPONENTS\",\"url\":\"https://ayoubcomputers.com/computer-components/monitors/?page=10\"},{\"title\":\"COMPUTER COMPONENTS\",\"url\":\"https://ayoubcomputers.com/computer-components/monitors/?page=9\"},{\"title\":\"COMPUTER COMPONENTS\",\"url\":\"https://ayoubcomputers.com/computer-components/monitors/?setCurrencyId=1&sort=featured&page=1\"},{\"title\":\"COMPUTER COMPONENTS\",\"url\":\"https://ayoubcomputers.com/computer-components/monitors/?sort=pricedesc&limit=16&mode=4&page=14\"}]\n\nI found several 27-inch QHD/2K IPS monitors listed on Ayoub Computers, though the cached pages show different prices for some models, so check the live site before buying.\n\n- **Samsung Odyssey G5 G50F (LS27FG502EMXUE):** Now: $194.00 Was: $199.00. It is a 27-inch QHD 180Hz flat Fast IPS gaming monitor.\n- **MSI MAG 275QF:** $180.00 Was: $240.00. It has a Rapid IPS panel, 180Hz refresh rate, and 0.5ms response time.\n- **ViewSonic VX2758A-2K-PRO-2:** Now: $244.00 Was: $250.00. It is a 2K 185Hz monitor with a SuperClear IPS panel.\n- **ViewSonic VX2723-2K-PRO-3:** Now: $245.00. It is a 240Hz 2K gaming monitor.\n- **ASUS TUF VG27AQML5A:** Now: $298.00. It is a 27\" QHD Fast-IPS 300Hz gaming monitor. The VG27AQML5A-W variant is listed at Now: $291.00.\n- **HP Series 7 Pro 27\" QHD Business Monitor (8J4D8AA):** Now: $430.00.\n- **ViewSonic VG2756-2K webcam docking monitor:** Now: $490.00 Was: $507.00.\n- **MSI MAG 274QF X24 (27\" QHD 240Hz Rapid IPS):** listed at $249 on one page and at $273 on another, so the price is inconsistent across cached pages.\n\nSome of these results come from older cached category pages, so the prices may be out of date.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"MSI MAG 276QE27 275Hz Rapid IPS review stand specs\"\n\nLinks: [{\"title\":\"MAG 275QED27\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/id/MAG-275QED27.pdf\"},{\"title\":\"MAG 275QED27\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/global/MAG-275QED27.pdf\"},{\"title\":\"MAG 276QE27\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/ru/MAG-276QE27.pdf\"},{\"title\":\"MAG 275QED27 - product\",\"url\":\"https://www.msi.com/Monitor/MAG-275QED27\"},{\"title\":\"MAG 274QRDW27\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/global/MAG-274QRDW27.pdf\"},{\"title\":\"MAG 275QPF E21\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/ca/MAG-275QPF-E21.pdf\"},{\"title\":\"MAG 276QP42\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/global/MAG-276QP42.pdf\"},{\"title\":\"MAG 276QR42\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/global/MAG-276QR42.pdf\"},{\"title\":\"MAG 275QPF E21\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/global/MAG-275QPF-E21.pdf\"},{\"title\":\"MAG 275QPF E21\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/us/MAG-275QPF-E21.pdf\"},{\"title\":\"MAG 275QF E21\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/id/MAG-275QF-E21.pdf\"},{\"title\":\"storage-asset.msi.com\",\"url\":\"https://storage-asset.msi.com/specSheet/my/monitor/MAG%20275QF%20E20.pdf\"},{\"title\":\"MAG 276QE34\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/global/MAG-276QE34.pdf\"},{\"title\":\"MAG 275QPF E21\",\"url\":\"https://www.msi.com/Monitor/MAG-275QPF-E21/Overview\"},{\"title\":\"MAG 275QF E21\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/global/MAG-275QF-E21.pdf\"},{\"title\":\"MAG 275QF X32\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/in/MAG-275QF-X32.pdf\"},{\"title\":\"MAG 275QF E20\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/in/MAG-275QF-E20.pdf\"},{\"title\":\"MAG 275CQPF\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/de/MAG-275CQPF.pdf\"},{\"title\":\"MAG 275QF X32\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/uk/MAG-275QF-X32.pdf\"}]\n\nI couldn't find stand specs for the MSI MAG 276QE27, and the search returned no review. The only 276QE27 datasheet it found is a Russian-language one, and it covers the panel but not the stand. It lists Rapid IPS panel type, 2560 x 1440 (WQHD) resolution, and 400 nits SDR brightness. It also gives a 0.5ms (GtG, min.) response time and a vertical refresh range of 48~275 Hz.\n\nStand details for related MSI models:\n\n- **MAG 275QED27** (a sibling model, not the 276QE27): it has a flat stand design, with dimensions with stand of 613.5 x 207.21 x 458.86 mm. The listed adjustment for pivot is N/A.\n- **MAG 276QE34**: it has tilt adjustment of -5° to 20°, VESA mounting of 100 x 100 mm, and dimensions with stand of 614 x 215 x 469 mm.\n\nFor the 276QE27's actual stand specs (height, tilt, swivel, pivot, VESA), check MSI's official product page or its US/global datasheet for that model. Review sites are another option, though I didn't find any in this search.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"MSI MAG 274QRFW E20 review text clarity height adjustable stand USB-C\"\n\nLinks: [{\"title\":\"MAG 274QRFW E20 Title and feature icons\",\"url\":\"https://www.msi.com/Monitor/MAG-274QRFW-E20/Overview\"},{\"title\":\"storage-asset.msi.com\",\"url\":\"https://storage-asset.msi.com/specSheet/uk/monitor/MAG%20274QRFW%20E20.pdf\"},{\"title\":\"MAG 274QRFW E20\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/uk/MAG-274QRFW-E20.pdf\"},{\"title\":\"MAG 274QRFW E20 Title and feature icons\",\"url\":\"https://www.msi.com/Monitor/MAG-274QRFW-E20\"},{\"title\":\"MAG 274QRFW E20\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/de/MAG-274QRFW-E20.pdf\"},{\"title\":\"Українська правда\",\"url\":\"https://mezha.ua/en/reviews/msi-mag-274qrfw-e20-308889/amp/\"},{\"title\":\"MAG 274QRFW E20\",\"url\":\"https://www.msi.com/Monitor/MAG-274QRFW-E20/Specification\"},{\"title\":\"MAG 274QRFW E20\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/global/MAG-274QRFW-E20.pdf\"},{\"title\":\"storage-asset.msi.com\",\"url\":\"https://storage-asset.msi.com/specSheet/kr/monitor/MAG%20274QRFW%20E20.pdf\"},{\"title\":\"msi mag 274qrfw e20 308889\",\"url\":\"https://mezha.ua/reviews/msi-mag-274qrfw-e20-308889/\"},{\"title\":\"storage-asset.msi.com\",\"url\":\"https://storage-asset.msi.com/specSheet/de/monitor/MAG%20274QRFW%20E20.pdf\"},{\"title\":\"MSI Optix MAG274QRF-QD\",\"url\":\"https://www.pcgamer.com/au/msi-optix-mag274qrf-qd-gaming-monitor-review/\"},{\"title\":\"MAG 274QF E20\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/ca/MAG-274QF-E20.pdf\"},{\"title\":\"Our Verdict\",\"url\":\"https://www.pcgamesn.com/msi/optix-mag274qrf-qd-monitor-review\"},{\"title\":\"mag 274qf e20\",\"url\":\"https://www.msi.com/Monitor/MAG-274QF-E20/Overview\"},{\"title\":\"MSI Mintor - MAG 274QPF E20\",\"url\":\"https://www.msi.com/Monitor/MAG-274QPF-E20/Overview\"}]\n\nThe search didn't turn up anything on the stand's height adjustment or USB-C ports, so those remain unverified. The results did include some useful material on clarity and specs.\n\n- **Clarity:** A Mezha review says the monitor supports MPRT (Motion Picture Response Time), which the reviewer says improves sharpness in fast-moving scenes by switching off the backlight between frames. A separate note from the same review says that mode noticeably reduces peak brightness, and the review also flags visible flicker at 200 Hz. (MPRT technology improves clarity in dynamic scenes by turning off the backlight; the MPRT mode noticeably lowers maximum brightness.)\n- **Stand:** The same review describes the stand as traditional for MSI gaming monitors and identical to the one on a previously reviewed MSI model, but it doesn't say anything about height range. (The design is quite traditional for MSI gaming monitors, with the same leg as the MAG 274QPF X30MV.)\n- **Specs:** MSI's spec sheet lists a 27-inch Rapid IPS panel at 2560x1440 with a 200Hz refresh rate and 0.5ms GtG response time, along with SDR brightness of 300 cd/m². (The spec page lists 300 cd/m² SDR brightness, 200Hz, and 0.5ms GtG response time.)\n- **Ports:** No search result mentioned USB-C. The only connectivity detail was console mode support up to 120Hz.\n\nThe only independent review I found is the Mezha piece, which is in Ukrainian. A follow-up search for a full English review, such as one covering the stand's height range and port list, would be needed to answer the stand and USB-C questions.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page doesn't contain enough information to fully answer this. It lists product names and prices, but no resolution, panel type, refresh rate, or stock status for any 27-inch model. The only resolution clue is in an image filename for the Minifire MFG27F2, which indicates 1080p, so I've excluded it.\n\nBelow are the 27-inch models shown, with their listed prices. Resolution, panel type, and refresh rate are \"Not listed\" unless the page says otherwise. Stock status isn't shown for any product.\n\n| Model | Price (HT) | Resolution | Panel | Refresh rate | Stock |\n|---|---|---|---|---|---|\n| Amazon AMZG27C1 27″ Curved Gaming Monitor | $165.00 | Not listed | Not listed | Not listed | Not listed |\n| Amazon AMZG27C1 Pro 27″ Curved Gaming Monitor | $170.00 | Not listed | Not listed | Not listed | Not listed |\n| Amazon AMZG27C1Q Pro 27″ Curved Gaming Monitor | $200.00 | Not listed | Not listed | Not listed | Not listed |\n| Minifire MFG27F4Q Gaming Monitor 27″ | $160.00 | Not listed | Not listed | Not listed | Not listed |\n| Minifire MFG27F4Q Pro 27” Gaming Monitor | $220.00 | Not listed | Not listed | Not listed | Not listed |\n| Minifire MF27C1 Curved Monitor 27″ | $125.00 | Not listed | Not listed | Not listed | Not listed |\n| Minifire MF27X3 Monitor 27″ | $120.00 | Not listed | Not listed | Not listed | Not listed |\n| Minifire MF27X3AL 27” Monitor | $110.00 | Not listed | Not listed | Not listed | Not listed |\n| Minifire MF27X3AQ Monitor 27″ | $130.00 | Not listed | Not listed | Not listed | Not listed |\n| Minifire MFG27C1 27” Curved Monitor | $140.00 | Not listed | Not listed | Not listed | Not listed |\n| Caixun CM27X3 27” Monitor | $110.00 | Not listed | Not listed | Not listed | Not listed |\n| HP 27EC 27″ Ultra Slim LED Monitor | $250.00 | Not listed | Not listed | Not listed | Not listed |\n| HP 27M 27″ Ultra Slim LED Monitor | $250.00 | Not listed | Not listed | Not listed | Not listed |\n| HP 27XW 27″ Slim LED Monitor | $240.00 | Not listed | Not listed | Not listed | Not listed |\n| HP V27i 27” G5 Slim Monitor | $185.00 | Not listed | Not listed | Not listed | Not listed |\n| HP M27HA 27″ Rotational Monitor | $270.00 | Not listed | Not listed | Not listed | Not listed |\n| Lenovo G27-20 27” Gaming Monitor | $290.00 | Not listed | Not listed | Not listed | Not listed |\n| Lenovo Legion Y27GQ-20 27” Gaming Monitor | $200.00 | Not listed | Not listed | Not listed | Not listed |\n| Lenovo Thinkvision S27I-30 | $175.00 | Not listed | Not listed | Not listed | Not listed |\n| LG 27” 27GQ40W-B UltraGear LED Gaming Monitor | $230.00 | Not listed | Not listed | Not listed | Not listed |\n| AOC Monitor 27″ E2770SHE | $175.00 | Not listed | Not listed | Not listed | Not listed |\n| LG Monitor 27MB85Z-B 27″ LED | $210.00 | Not listed | Not listed | Not listed | Not listed |\n| LG Monitor 27MK60TM 27″ LED | $210.00 | Not listed | Not listed | Not listed | Not listed |\n| LG Monitor 27MP67HQ-P 27″ LED | $210.00 | Not listed | Not listed | Not listed | Not listed |\n\nExcluded: Minifire MFG27F2 Gaming Monitor 27″ ($130.00), which appears to be 1080p based on its image filename.\n\nTo confirm which models are 2560×1440, check each product page on gammalb.com. Those pages should give the resolution, panel type, refresh rate, and stock status. Prices are listed excluding tax (\"HT\"), and the page doesn't specify a currency beyond the dollar sign."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The table below covers the 27-inch 2K/QHD/WQHD monitors named in this page section. The page doesn't state panel type or resolution for every model, so I've marked those as \"Not stated.\" Prices appear only for in-stock items.\n\n| Model | Panel | Refresh | Price (USD) | Stock |\n|---|---|---|---|---|\n| MSI MAG 275QPF X30 27″ 2K | Not stated | 300Hz | Not listed | Out of stock |\n| MSI MAG 272QPW QD-OLED X28 27″ 2K | QD-OLED | 280Hz | Not listed | Out of stock |\n| MSI MAG 276QE27 27″ WQHD | Not stated | 275Hz | Not listed | Out of stock |\n| MSI MAG 274QF X24 27″ 2K | Not stated | 240Hz | $275.00 | In stock |\n| MSI MAG 271QP QD-OLED X24 27″ QHD | QD-OLED | Not stated | Not listed | Out of stock |\n| MSI MAG 271QP QD-OLED X28 27″ 2K | QD-OLED | 280Hz | Not listed | Out of stock |\n| MSI MAG 273QP QD-OLED X24 27″ QHD | QD-OLED | Not stated | Not listed | Out of stock |\n| MSI MAG 271QPX QD-OLED 27″ WQHD | QD-OLED | 360Hz | Not listed | Out of stock |\n| MSI MAG 27CQ6PF 27″ 2K QHD Curved | Not stated | 180Hz | Not listed | Out of stock |\n| MSI MAG 27CQ6F 27″ 2K QHD Curved | Not stated | 180Hz | Not listed | Out of stock |\n| MSI Optix G27CQ4 E2 27″ Curved QHD | Not stated | 165Hz | $229.00 | In stock |\n| MSI MAG 274QPF X30MV 27″ QHD | Not stated | 300Hz | $369.00 | In stock |\n| MSI G274QPX 27″ 2K | Not stated | 240Hz | Not listed | Out of stock |\n| MSI MAG 272QPF E20 27″ 2K | Not stated | 200Hz | Not listed | Out of stock |\n| MSI Modern MD272QPW 27″ 2K | Not stated | 75Hz | Not listed | Out of stock |\n| MSI Modern MD272QXP 27″ 2K | Not stated | 100Hz | Not listed | Out of stock |\n| MSI Pro MP273Q E7 27″ QHD Business | IPS | Not stated | Not listed | Out of stock |\n| ViewSonic VX2758A-2K-PRO-3 27″ 2K | Not stated | 240Hz | $255.00 | In stock |\n| ViewSonic VX2723-2K-PRO 27″ 2K | Not stated | 180Hz | Not listed | Out of stock |\n| ViewSonic VX2723-2K-PRO-3 27″ 2K | Not stated | 240Hz | Not listed | Out of stock |\n| ViewSonic VX2758-2K-PRO-5 27″ 2K | Not stated | 185Hz | Not listed | Out of stock |\n| Samsung 27DG610 27″ Odyssey G6 2K QHD | QD-OLED | 240Hz | Not listed | Out of stock |\n| Samsung 27FG602 27″ G60SD QHD | OLED | 360Hz | Not listed | Out of stock |\n| AOC Q27G3ZE 27″ 2K | Not stated | 240Hz | Not listed | Out of stock |\n| AOC Q27G4F 27″ QHD | Not stated | 180Hz | Not listed | Out of stock |\n| AOC Q27G11SE 2K* | Not stated | 320Hz | Not listed | Out of stock |\n\n*The title doesn't say \"27″,\" but the model name and image filename indicate a 27-inch model.\n\nNotes:\n- Prices are in USD as displayed on the page. Several listings say \"TAX included.\"\n- I excluded models whose listing doesn't state a 2K/QHD/WQHD resolution, such as MSI Optix C27CQ4 E2, ViewSonic VX2776-SH, and MSI G27C4X.\n- This section ends on a partial listing, and the page links to a second page of products that wasn't included here."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://ayoubcomputers.com/computer-components/monitors/?setCurrencyId=1&sort=featured&page=1",
+      "prompt": "List every 27 inch monitor with 2560x1440 (QHD/2K/WQHD) resolution: exact model name, panel type, refresh rate, current price in USD, and stock status (in stock / out of stock). Ignore 1080p and 4K models. Also say how many pages of monitors there are."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "ayoubcomputers.com ASUS TUF VG27AQML5A 27\" QHD 300Hz",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.msi.com/Monitor/MAG-274QRFW-E20/Specification",
+      "prompt": "What are the stand adjustments (tilt, height, swivel, pivot), the video and USB ports (including any USB-C and its power delivery wattage), panel type, brightness, colour gamut (sRGB / DCI-P3), and VESA mount?"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Samsung Odyssey G5 G50F 27 QHD 180Hz Fast IPS LS27FG502 review stand height adjustable",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "ASUS TUF Gaming VG27AQML5A review 300Hz stand height adjust text clarity",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page content you provided doesn't include any monitor listings. It contains only the page title \"Monitors,\" a meta description, breadcrumb navigation, and a search button. So I can't identify any 27-inch 2560x1440 models or report their panel types, refresh rates, prices, or stock status, and I can't say how many pages there are.\n\nIf you share the full product listing content, or check the Ayoub Computers Monitors page directly, I can filter it for 27-inch QHD (2560x1440) models. The page's description mentions QHD among its categories, so a resolution or size filter may be available there."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"ayoubcomputers.com ASUS TUF VG27AQML5A 27\" QHD 300Hz\"\n\nLinks: [{\"title\":\"TUF Gaming VG27AQML5A - Review｜Monitors｜ASUS Global\",\"url\":\"https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqml5a/review/\"},{\"title\":\"TUF Gaming VG27AQML5A｜Monitors｜ASUS Middle East\",\"url\":\"https://www.asus.com/me-en/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqml5a/\"},{\"title\":\"TUF Gaming VG27AQML5A｜Monitors｜ASUS Global\",\"url\":\"https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqml5a/\"},{\"title\":\"TUF Gaming VG27AQML5A - Tech Specs｜Monitors｜ASUS Global\",\"url\":\"https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqml5a/techspec/\"},{\"title\":\"TUF Gaming VG27AQML5A-W - Tech Specs｜Monitors｜ASUS Global\",\"url\":\"https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqml5a-w/techspec/\"},{\"title\":\"TUF Gaming VG27AQML5A-W｜Monitors｜ASUS Global\",\"url\":\"https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqml5a-w/\"},{\"title\":\"New Asus VG27AQML5A 27“ displayer / 2K / 300Hz / G-sync / HDR400 /\",\"url\":\"https://www.ebay.com/itm/187846277928\"},{\"title\":\"27\\\" Asus TUF Gaming VG27AQML5A - Specifications\",\"url\":\"https://www.displayspecifications.com/en/model/0413429d\"},{\"title\":\"Review of the ASUS TUF Gaming VG27AQML5A 2K monitor - Root-Nation.com\",\"url\":\"https://root-nation.com/en/pc-en/pc-monitors-en/en-asus-tuf-gaming-vg27aqml5a-review/\"},{\"title\":\"ASUS TUF VG27AQML5A Review UK (2026) - 300Hz QHD Fast-IPS: Honest Verdict\",\"url\":\"https://www.vividrepairs.co.uk/asus-tuf-vg27aqml5a-review\"}]\n\nI didn't find any listing from ayoubcomputers.com in the results, so I can't confirm its price or stock. The results do cover the monitor's specs and some reviews.\n\n- **Official specs:** ASUS lists a 27-inch QHD (2560 x 1440) Fast IPS panel with a 300Hz refresh rate and a 0.3ms (min) response time. It also supports FreeSync Premium and G-SYNC compatibility, and HDR400 ([ASUS Global](https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqml5a/techspec/)).\n- **Reviews:** One review calls the 300Hz panel a strong pick for competitive multiplayer gaming ([ASUS Global review page](https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqml5a/review/)). Another reviewer found the screen gives a true 300Hz refresh and noted a new set of AI modes ([Root-Nation](https://root-nation.com/en/pc-en/pc-monitors-en/en-asus-tuf-gaming-vg27aqml5a-review/)).\n- **Connectivity:** One UK review says DisplayPort 1.4 is the connection to use for full 300Hz at QHD ([Vivid Repairs](https://www.vividrepairs.co.uk/asus-tuf-vg27aqml5a-review)).\n- **Pricing:** An eBay listing showed a new unit at US $960.00, though that is a third-party listing and may not reflect current retail pricing ([eBay](https://www.ebay.com/itm/187846277928)).\n\nIf you want the ayoubcomputers.com listing itself, a search on the store's name with the model number, or a direct visit to the site, would be the next step.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Samsung Odyssey G5 G50F 27 QHD 180Hz Fast IPS LS27FG502 review stand height adjustable\"\n\nLinks: [{\"title\":\"27\\\" Odyssey G5 G50F QHD 180Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/ca/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg500enxza/\"},{\"title\":\"27\\\" Odyssey G5 G50F QHD 180Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/nz/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg502eexxy\"},{\"title\":\"27\\\" Odyssey G5 G50F QHD Gaming Monitor (180Hz)\",\"url\":\"https://www.samsung.com/hk_en/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg502ecxxk/\"},{\"title\":\"See more imagesHighly rated by customers for:\",\"url\":\"https://www.bestbuy.com/product/samsung-27-odyssey-g5-g50f-qhd-fast-ips-180hz-1ms-g-sync-freesync-compatible-gaming-monitor-displayport-hdmi-black/JJGRF363TT/sku/6667842/reviews?ratings=3\"},{\"title\":\"27\\\" Odyssey G5 G50F QHD 180Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/au/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg502eexxy/\"},{\"title\":\"27\\\" Odyssey G5 G50F QHD 180Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/sg/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg502eexxs\"},{\"title\":\"See more imagesHighly rated by customers for:\",\"url\":\"https://www.bestbuy.com/product/samsung-27-odyssey-g5-g50f-qhd-fast-ips-180hz-1ms-g-sync-freesync-compatible-gaming-monitor-displayport-hdmi-black/JJGRF363TT/sku/6667842/reviews\"},{\"title\":\"See more imagesHighly rated by customers for:\",\"url\":\"https://www.bestbuy.com/product/samsung-27-odyssey-g5-g50f-qhd-fast-ips-180hz-1ms-g-sync-freesync-compatible-gaming-monitor-displayport-hdmi-black/JJGRF363TT/sku/12341546/reviews\"},{\"title\":\"HERO Deal+5% Extra\",\"url\":\"https://www.samsung.com/my/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg502eexxs/\"},{\"title\":\"Appliances Memorial Day SaleFree delivery. Ends 6/3. Terms apply.Shop now\",\"url\":\"https://www.bestbuy.com/product/samsung-27-odyssey-g5-g50f-qhd-fast-ips-180hz-1ms-g-sync-freesync-compatible-gaming-monitor-displayport-hdmi-black/JJGRF363TT\"},{\"title\":\"Main Content\",\"url\":\"https://www.bestbuy.com/site/6667842.p\"},{\"title\":\"Learn more about the SAMSUNG LS27FG500ENXZA\",\"url\":\"https://www.newegg.ca/samsung-ls27fg500enxza-27-qhd-180hz-ips-black/p/N82E16824027405\"},{\"title\":\"See more imagesHighly rated by customers for:\",\"url\":\"https://www.bestbuy.com/product/samsung-27-odyssey-g50d-qhd-ips-180hz-1ms-amd-freesync-and-g-sync-compatible-gaming-monitor-with-hdr-400-displayport-hdmi-black/J3ZYG2HYQS/sku/6573717/reviews\"},{\"title\":\"27 Inch Odyssey G5 G50F QHD 180Hz Gaming Monitor 27 Inch Odyssey G5 G50F QHD 180Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/pk/support/model/LS27FG502EUXEN\"},{\"title\":\"27\\\" Odyssey G50D QHD 180Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/uk/monitors/gaming/odyssey-g5-g50d-27-inch-180hz-ips-qhd-ls27dg502euxxu\"},{\"title\":\"Samsung Odyssey G50F (G5) 180Hz QHD IPS\",\"url\":\"https://pcmonitors.info/samsung/samsung-odyssey-g50f-g5-180hz-qhd-ips/\"},{\"title\":\"www.newegg.ca\",\"url\":\"https://www.newegg.ca/samsung-ls32dg502enxza-32-qhd-180-hz-odyssey-g50d-fast-ips-black/p/N82E16824027314\"},{\"title\":\"samsung odyssey g5 g50f qhd 180hz hdr ips 27in gaming monitor\",\"url\":\"https://www.pccasegear.com/products/72539/samsung-odyssey-g5-g50f-qhd-180hz-hdr-ips-27in-gaming-monitor\"},{\"title\":\"SAMSUNG Odyssey G5 LS27FG502SUXXU Quad HD 27\\\" QD-OLED Gaming Monitor - Black\",\"url\":\"https://www.currys.co.uk/products/samsung-odyssey-g5-ls27fg502suxxu-quad-hd-27-qdoled-gaming-monitor-black-10301451.html\"},{\"title\":\"Customer Ratings & Reviews\",\"url\":\"https://www.bestbuy.com/site/reviews/samsung-27-odyssey-g50d-qhd-ips-180hz-1ms-amd-freesync-and-g-sync-compatible-gaming-monitor-with-hdr-400-displayport-hdmi-black/11279821?page=11\"}]\n\nThe search turned up manufacturer spec pages, retailer listings, and customer reviews, but no independent professional review of the LS27FG502 stand.\n\n- **Height adjustment:** Samsung's spec tables list the height-adjustable stand range at about 105 mm (±5 mm) on the New Zealand page for this model. Best Buy's listing for the US model LS27FG502ENXZA marks adjustable height as available. Product Height With Stand: 20.4 inches; Product Height Without Stand: 14.2 inches, which implies roughly 6 inches of stand height.\n- **Other stand movement:** The same Samsung specs list tilt from about -3° to 25°, swivel of about ±45°, and pivot of about ±92°.\n- **User feedback:** A Best Buy customer review names stand adjustability (height, tilt, swivel, and pivot) among the monitor's strengths.\n\nTwo caveats. Samsung's Canada page lists a different suffix (LS27FG500), and the regional spec sheets vary slightly, so the exact figures may differ by region. Also, the Best Buy height figures are retailer-supplied and I didn't verify them against a teardown or independent test.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"ASUS TUF Gaming VG27AQML5A review 300Hz stand height adjust text clarity\"\n\nLinks: [{\"title\":\"TUF Gaming VG27AQML5A\",\"url\":\"https://www.asus.com/tr/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqml5a/review/\"},{\"title\":\"TUF Gaming VG27AQL3A\",\"url\":\"https://www.asus.com/si/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aql3a/review/\"},{\"title\":\"de asus tuf gaming vg27aqml5a review\",\"url\":\"https://root-nation.com/de/pc-de/pc-monitors-de/de-asus-tuf-gaming-vg27aqml5a-review/\"},{\"title\":\"fr asus tuf gaming vg27aqml5a review\",\"url\":\"https://root-nation.com/fr/pc-fr/pc-monitors-fr/fr-asus-tuf-gaming-vg27aqml5a-review/\"},{\"title\":\"asus tuf gaming vg27aqml5a 304847\",\"url\":\"https://mezha.ua/en/reviews/asus-tuf-gaming-vg27aqml5a-304847/\"},{\"title\":\"es asus tuf gaming vg27aqml5a review\",\"url\":\"https://root-nation.com/es/pc-es/pc-monitors-es/es-asus-tuf-gaming-vg27aqml5a-review/\"},{\"title\":\"Українська правда\",\"url\":\"https://mezha.ua/en/reviews/asus-tuf-gaming-vg27aqml5a-304847/amp/\"},{\"title\":\"TUF Gaming VG27AQML5A\",\"url\":\"https://www.asus.com/pl/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqml5a/review/\"},{\"title\":\"Root NationPC & HardwareMonitorsASUS TUF Gaming VG27AQML5A Monitor Review: 2K Fast IPS, 300 Hz, and New AI Modes\",\"url\":\"https://root-nation.com/en/pc-en/pc-monitors-en/en-asus-tuf-gaming-vg27aqml5a-review/\"},{\"title\":\"TUF Gaming VG27AQML5A\",\"url\":\"https://www.asus.com/th/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqml5a/\"},{\"title\":\"ASUS TUF Gaming VG27AQML5A\",\"url\":\"https://www.coolblue.de/en/product/970827/asus-tuf-gaming-vg27aqml5a.html\"},{\"title\":\"ua asus tuf gaming vg27aqml5a review\",\"url\":\"https://root-nation.com/ua/pc-ua/monitors-ua/ua-asus-tuf-gaming-vg27aqml5a-review/\"},{\"title\":\"asus tuf gaming vg27aqml5a 304847\",\"url\":\"https://mezha.ua/reviews/asus-tuf-gaming-vg27aqml5a-304847/\"},{\"title\":\"Українська правда\",\"url\":\"https://mezha.ua/reviews/asus-tuf-gaming-vg27aqml5a-304847/amp/\"},{\"title\":\"asus tuf gaming vg27aqml5a review fast ips 300hz completo\",\"url\":\"https://www.noticias3d.com/articulo/3934/asus-tuf-gaming-vg27aqml5a-review-fast-ips-300hz-completo.html\"}]\n\nThe one search turned up a few reviews, but none gave a clear verdict on text clarity or the stand's height range.\n\n- **Panel and refresh rate:** One review describes it as a 27-inch QHD Fast IPS panel with a matte finish. Another reports that the 300 Hz rate is available over both HDMI and DisplayPort, and calls that one of the highest refresh rates among the Fast IPS models that outlet has tested. (Sources: root-nation.com EN review; mezha.ua UA review)\n- **Text clarity:** Nothing I found assesses text sharpness or subpixel clarity directly. One reviewer does say the matte coating produces no visible ghosting even from the side, but that is a viewing-angle point, not a text-clarity test.\n- **Stand and height:** Root Nation's review says the stand and base are sturdy and that the monitor adjusts easily to personal preferences. Mezha's Ukrainian review notes that the V-shaped base can be awkward on a crowded desk. I didn't find a stated height-adjustment range in any result.\n\nSeveral sources are non-English. The Root Nation and Mezha reviews are the most detailed. For text clarity and exact stand travel, check a dedicated review such as TFTCentral or RTINGS, or the ASUS spec sheet.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:38:09.081Z",
+     "received": "2026-12-05T14:40:02.242Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Which of these has the best refresh rate? I want at least 144Hz, and $350 is my absolute max.",
+   "reply": "Of the monitors I listed, the **ASUS TUF VG27AQML5A has the highest refresh rate at 300Hz**, for about $298 at Ayoub Computers. That price is from their search listing, not a live page, so confirm it and the stock.\n\nIt also suits the work side: it's a Fast IPS panel and ASUS's spec sheet lists a fully adjustable stand (130 mm height, tilt, swivel, pivot).\n\nOne model I left out of the earlier table goes higher. The **ViewSonic VX27G58-2K-3 is 320Hz for $229**, in stock on PC and Parts' page today. I'd still take the ASUS, because the ViewSonic's stand appears to be tilt-only and its 320Hz Fast IPS spec comes from a single retailer listing.\n\nEverything under your $350 cap that I found, by refresh rate:\n\n| Monitor | Refresh | Price | Store |\n|---|---|---|---|\n| ViewSonic VX27G58-2K-3 | 320Hz | $229 | PC and Parts |\n| ASUS TUF VG27AQML5A | 300Hz | about $298 | Ayoub Computers |\n| MSI MAG 276QE27 | 275Hz | $235 | Technodel |\n| ViewSonic VX2758A-2K-PRO-3 | 240Hz | $255 | PC and Parts |\n| MSI MAG 274QF X24 | 240Hz | $275 | PC and Parts |\n| MSI MAG 274QRFW E20 | 200Hz | $219 | PC and Parts |\n| MSI MAG 275QF E20 | 200Hz | $179 | PC and Parts |\n| Samsung Odyssey G5 G50F | 180Hz | about $194 | Ayoub Computers |\n\nAll of them clear your 144Hz minimum. The faster options above your cap started at $375.\n\nYou only see 300Hz if your graphics card can push close to 300 fps at 1440p, which mostly happens in esports titles. If you play heavier games at 60–120 fps, the $194 Samsung will look the same in practice and save you about $100.\n\nSources:\n- [PC and Parts – 27\" monitors](https://pcandparts.com/dimension/27/)\n- [Ayoub Computers – monitors](https://ayoubcomputers.com/computer-components/monitors/?setCurrencyId=1&sort=featured&page=1)\n- [Technodel – monitors](https://technodel.net/shop/monitors)\n- [ASUS – TUF Gaming VG27AQML5A specs](https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqml5a/techspec/)\n- [Mojitech – ViewSonic VX27G58-2K-3 listing](https://mojitech.net/shop/peripherals/monitors/viewsonic-vx27g58-2k-3-27-qhd-320hz-gaming-monitor/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:40:02.280Z",
+   "replied_at": "2026-12-05T14:40:31.377Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "ViewSonic VX27G58-2K-3 320Hz specs panel type stand",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqml5a/techspec/",
+      "prompt": "What are the stand adjustments (tilt, height, swivel, pivot), max refresh rate, panel type, and ports?"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"ViewSonic VX27G58-2K-3 320Hz specs panel type stand\"\n\nLinks: [{\"title\":\"27\\\" ViewSonic VX27G58-2К-3 - Specifications\",\"url\":\"https://www.displayspecifications.com/en/model/ebfc45b3\"},{\"title\":\"ViewSonic VX27G58-2K 27” QHD Fast IPS hard screen, 200Hz overclocked to 210Hz, HDR400 hardware low blue light, flicker-free, HDMI/DP esports gaming monitor - ViewSonic Hong Kong\",\"url\":\"https://www.viewsonic.com/hk-en/business/products/lcd/VX27G58-2K\"},{\"title\":\"ViewSonic VX27G58-2K 27吋 2K Fast-IPS 210Hz Monitor\",\"url\":\"https://shop.hornington.com/products/viewsonic-vx27g58-2k-27-2k\"},{\"title\":\"ViewSonic VX27G58-2K 27吋 2K QHD 210Hz Fast IPS 電競顯示器 - 2000Fun商城 香港人既遊戲店\",\"url\":\"https://www.openshop.com.hk/product_39998.html\"},{\"title\":\"ViewSoinc\",\"url\":\"https://www.hktvmall.com/hktv/en/main/Computer-Gadget-Outlet/s/B1470001/Gadgets-&-Electronics/Gadgets-&-Electronics/Desktop-Computer-&-Computer-Accessories/Desktop-Monitor/25-5-27-Inches/ViewSonic-VX27G582K-27-2K-FastIPS-210Hz-Monitor/p/B1470001_S_MO-VX27G58\"},{\"title\":\"ViewSonic VX27G58 顯示器 (27\\\"、2560 x 1440 (QHD)、Fast IPS、16:9、210Hz) (MO-VX27G58) - 3年上門保養\",\"url\":\"https://www.jumbo-computer.com/en/products/viewsonic-27-vx27g58-2k-210hz-2k-qhd-fast-ips-16-9-%E9%A1%AF%E7%A4%BA%E5%99%A8-mo-vx27g58\"},{\"title\":\"This 27-inch Fast IPS 2K 210Hz gaming monitor from Viewsonic costs only $109 - Gizmochina\",\"url\":\"https://www.gizmochina.com/2025/01/22/viewsonic-vx27g58-gaming-monitor-launch-specs-price/\"},{\"title\":\"ViewSonic VX27G58-2K-3 27\\\" QHD 320Hz Gaming Monitor - Mojitech\",\"url\":\"https://mojitech.net/shop/peripherals/monitors/viewsonic-vx27g58-2k-3-27-qhd-320hz-gaming-monitor/\"},{\"title\":\"ViewSonic - 2025 27\\\" VX27G58-2К-3 Monitor Replacement and Repair in Baku - Service and Maintenance - Work Warranty\",\"url\":\"https://innova.az/en/services/monitor-repair/viewsonic/viewsonic-2025/viewsonic-2025-27-vx27g58-2-3-monitor-replacement-and-repair\"},{\"title\":\"ViewSoinc\",\"url\":\"https://www.hktvmall.com/hktv/en/main/HORNINGTON-COMPUTERS/s/H8088002/Gadgets-&-Electronics/Gadgets-&-Electronics/Gaming-&-E-Sports/e-Sports-Monitor/ViewSonic-VX27G582K-27-2K-FastIPS-210Hz-Monitor-MOVX27G58-/p/H8088002_S_MO-VX27G58\"}]\n\nThe best match for the VX27G58-2K-3 is a Mojitech listing, which gives a Fast IPS panel and a 320Hz native refresh rate. Its stand details are thin, and some sources mix up model variants.\n\n**Panel:** Mojitech describes a 27″ Fast IPS, 2560 × 1440 panel, with 320Hz native refresh and 340Hz overclock. It also lists a 1300:1 typical contrast ratio and 178° horizontal and vertical viewing angles. The base VX27G58-2K model is also a Fast IPS panel, but its listed refresh rate is 200Hz, overclocked to 210Hz, per the ViewSonic Hong Kong page.\n\n**Stand:** Mojitech reports that tilt adjustment runs from -5° to 20°, and that the monitor supports 100 × 100mm VESA mounting and weighs 5.1kg with its stand. I found no confirmed height adjustment or swivel for the -3 variant. For the base VX27G58-2K, ViewSonic lists 614.1mm (W) x 453mm (H) x 180.3 mm (D) with stand, and 614.1mm (W) x 365.65mm (H) x 47.05mm (D) without.\n\n**Caveats:** The displayspecifications.com and innova.az pages list the \"VX27G58-2К-3\" name, but their specs (3840 x 2160, TV tuner, 17.5 kg) describe a different product, so I'd disregard them. Only one source covers the -3 model's 320Hz spec, so verify against ViewSonic's official page before relying on it.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Stand adjustments:**\n- **Tilt:** +20° to -5°\n- **Swivel:** +20° to -20°\n- **Pivot:** +90° to -90°\n- **Height:** 0 to 130 mm\n\n**Max refresh rate:** 300Hz\n\n**Panel type:** Fast IPS\n\n**Ports:**\n- DisplayPort 1.4 x 1 (HBR3)\n- HDMI 2.1 x 2 (FRL)\n- USB 3.2 Gen 1 Type-C service port (1x USB hub)\n- Earphone jack"
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:40:02.280Z",
+     "received": "2026-12-05T14:40:31.377Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Hmm, would a 32-inch 1440p be better for spreadsheets? Show me one under $350 if there is one.",
+   "reply": "Not really. A 32-inch 1440p screen has exactly the same number of pixels as a 27-inch one, so a spreadsheet shows the same rows and columns at the same zoom. Everything is just about 18% larger, and text is slightly softer (about 92 pixels per inch versus 109).\n\nIt is only better if you find text on a 27-inch too small, or you sit further back. If the goal is to see more cells at once, you need more pixels (4K or an ultrawide), not a bigger panel.\n\nIf you do want the bigger size, there is one under $350 that fits everything else you asked for:\n\n**Samsung Odyssey G5 G50F 32\" (1440p, 180Hz, IPS) for $253 at PC and Parts**, in stock on their page today. It's the 32-inch version of the Samsung I recommended first. Retailer and Samsung listings show a flat IPS panel and a height-adjustable stand with tilt, swivel and pivot.\n\nTwo other in-stock 32-inch options showed up on the same page, and I'd pass on both for spreadsheet work:\n- **MSI MAG 325QF E18V (180Hz, $255):** it's a VA panel with a tilt-only stand, so text is less crisp and you can't raise it.\n- **Samsung Odyssey G5 32CG55 (165Hz, curved, $259):** the curve bends straight gridlines, which is annoying in spreadsheets.\n\nMy recommendation is still a 27-inch for mostly-work use, because the text is sharper and you lose no workspace. Take the 32-inch G50F only if larger text is what you're after.\n\nSources:\n- [PC and Parts – 32\" monitors](https://pcandparts.com/dimension/32/)\n- [Samsung – 32\" Odyssey G5 G50F](https://www.samsung.com/my/monitors/gaming/odyssey-g5-g50f-32-inch-180hz-qhd-ls32fg502eexxs)\n- [B&H – Samsung Odyssey G5 G50F 32\"](https://www.bhphotovideo.com/c/product/1910672-REG/samsung_ls32fg502enxza_32_qhd_ips_180hz.html)\n- [MSI – MAG 325QF E18V specs](https://www.msi.com/Monitor/MAG-325QF-E18V/Specification)\n- [961Souq – 165Hz monitors](https://961souq.com/collections/165hz-monitors)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:40:31.428Z",
+   "replied_at": "2026-12-05T14:41:19.131Z",
+   "searches": 4,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/dimension/32/",
+      "prompt": "List every 32 inch (or 31.5 inch) monitor with 2560x1440 (QHD/2K/WQHD) resolution: exact model name, panel type (IPS/VA/OLED), flat or curved, refresh rate, price in USD, and stock status. Ignore 1080p and 4K models."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "32 inch QHD 1440p monitor price Lebanon IPS 165Hz 180Hz",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "ayoubcomputers.com 32\" QHD monitor 2K IPS gaming",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/collections/165hz-monitors",
+      "prompt": "List every 32 inch (or 31.5 inch) monitor with 2560x1440 (QHD/2K/WQHD) resolution: exact model name, panel type, flat or curved, refresh rate, price in USD, and stock status (sold out or available)."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Three listings on the page are 32\" or 31.5\" monitors labeled QHD:\n\n| Model | Panel type | Flat/Curved | Refresh rate | Price (USD) | Stock |\n|---|---|---|---|---|---|\n| Samsung 32\" Odyssey G5 G55C (LS32CG552EMXUE) | Not listed | Curved | 165Hz | $280.00 | Sold Out |\n| Samsung 32\" Odyssey G5 G51C (LS32CG510E) | Not listed | Not listed | 165Hz | $316.00 | Sold Out |\n| ASUS TUF VG32VQR (31.5\") | Not listed | Curved | 165Hz | $450.00 | Sold Out |\n\nThe page labels these as QHD but doesn't state 2560x1440 explicitly. Panel type isn't given for any of them, and the G51C's flat or curved status isn't stated either."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"ayoubcomputers.com 32\" QHD monitor 2K IPS gaming\"\n\nLinks: [{\"title\":\"32 Inch 2k Monitor\",\"url\":\"https://www.amazon.com/32-inch-2k-monitor/s?k=32+inch+2k+monitor\"},{\"title\":\"25+ 32in 2k Monitor for sale\",\"url\":\"https://www.ebay.com/shop/32-inch-2k-monitor?_nkw=32+inch+2k+monitor\"},{\"title\":\"32 inch ips gaming monitors\",\"url\":\"https://www.newegg.com/p/pl?d=32+inch+ips+gaming+monitors\"},{\"title\":\"2k Gaming Monitor 32 Inch\",\"url\":\"https://www.amazon.com/2k-gaming-monitor-32-inch/s?k=2k+gaming+monitor+32+inch\"},{\"title\":\"32 Inch Qhd Gaming Monitor\",\"url\":\"https://www.amazon.com/32-inch-qhd-gaming-monitor/s?k=32+inch+qhd+gaming+monitor\"},{\"title\":\"monitor 32 inch qhd gaming - Best Buy\",\"url\":\"https://www.bestbuy.com/site/searchpage.jsp?id=pcat17071&st=monitor+32+inch+qhd+gaming\"},{\"title\":\"Samsung 32DG502 32″ IPS QHD 2K 180Hz Odyssey G5 G50D Gaming Monitor\",\"url\":\"https://ayoubcomputers.com/samsung-32dg502-32-ips-qhd-2k-180hz-odyssey-g5-g50d-gaming-monitor-ls32dg502emxue/\"},{\"title\":\"COMPUTER COMPONENTS\",\"url\":\"https://ayoubcomputers.com/computer-components/monitors/?setCurrencyId=1&sort=featured&page=1\"},{\"title\":\"9 Best 32 Inch Gaming Monitor Picks for 2026\",\"url\":\"https://www.eneba.com/hub/gaming-gear/best-32-inch-gaming-monitor/\"}]\n\nThe search found one 32-inch QHD IPS gaming monitor listed on ayoubcomputers.com, plus other 32-inch 2K IPS options from other retailers. I didn't check current price or stock.\n\n**ayoubcomputers.com listing:** The clearest match is the Samsung 32DG502 32″ IPS QHD 2K 180Hz Odyssey G5 G50D Gaming Monitor (model LS32DG502EMXUE). Its listed specs are 2560 x 1440 resolution, a 32\" size, 180Hz refresh rate, and AMD FreeSync support. The store page also advertises free delivery and in-store pickup.\n\n**Other ayoubcomputers.com monitors:** The store's monitors category page shows a 32-inch 4K QD-OLED panel model, which is 4K rather than QHD. It also lists a 27-inch QHD model, which doesn't match your 32-inch requirement.\n\n**Other 32-inch QHD IPS gaming monitors:** Other retailers list several, including the AORUS FI32Q 32\" 165Hz model, a Z-EDGE 32\" 2K QHD 2560x1440 200Hz 1ms IPS Gaming Monitor listing, and a ViewSonic ELITE XG320Q 32 in QHD IPS Gaming Monitor listing, which is used.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"32 inch QHD 1440p monitor price Lebanon IPS 165Hz 180Hz\"\n\nLinks: [{\"title\":\"Monitors in Lebanon\",\"url\":\"https://abedtahan.com/collections/monitors\"},{\"title\":\"144Hz & 240Hz Gaming Monitors in Lebanon\",\"url\":\"https://www.dslr-zone.com/product-category/computers/buy-gaming-monitor-in-lebanon/\"},{\"title\":\"Monitors Products - Multitech Computers Lebanon\",\"url\":\"https://multitech-lb.com/product-category/pc-parts/monitors/\"},{\"title\":\"Computer Monitor Lebanon - Screens - CompuOne\",\"url\":\"https://compuonelb.com/computer-monitor-lebanon/\"},{\"title\":\"165Hz\",\"url\":\"https://pcandparts.com/refresh-rate/165hz/\"},{\"title\":\"All Monitors in Lebanon\",\"url\":\"https://lebtechlb.com/monitors\"},{\"title\":\"Monitors in Lebanon\",\"url\":\"https://drpcsales.com/product-category/monitors/\"},{\"title\":\"Gaming Monitors Lebanon\",\"url\":\"https://gammalb.com/product-category/gaming-monitor/\"},{\"title\":\"Samsung & LG Largest selection of Displays\",\"url\":\"https://pcandparts.com/product-category/monitor/\"},{\"title\":\"Gaming Monitors\",\"url\":\"https://gamingstorelb.com/collections/gaming-monitors\"}]\n\nLinks: [{\"title\":\"Gaming Monitors in Lebanon\",\"url\":\"https://gammalb.com/gaming-monitors-in-lebanon/\"},{\"title\":\"32\\\" 1440p 144hz\",\"url\":\"https://www.amazon.com/32-1440p-144hz/s?k=32%22+1440p+144hz\"},{\"title\":\"Best 32-inch Monitors [2026 Buying Guide] - Display Ninja\",\"url\":\"https://www.displayninja.com/best-32-inch-monitors/\"},{\"title\":\"32 Inch 1440p Monitor\",\"url\":\"https://www.amazon.com/32-inch-1440p-monitor/s?k=32+inch+1440p+monitor\"},{\"title\":\"Gaming Monitors Lebanon\",\"url\":\"https://gammalb.com/product-category/gaming-monitor/\"},{\"title\":\"Monitors in Lebanon - Technomedia Trade\",\"url\":\"https://technomediatrade.com/product-category/monitors/\"},{\"title\":\"Samsung & LG Largest selection of Displays\",\"url\":\"https://pcandparts.com/product-category/monitor/\"},{\"title\":\"Gaming Monitors\",\"url\":\"https://gamingstorelb.com/collections/gaming-monitors\"},{\"title\":\"32\\\"\",\"url\":\"https://pcandparts.com/dimension/32/\"}]\n\nI found several 32-inch QHD models at Lebanese retailers, but few show both an IPS panel and a price for 165Hz or 180Hz.\n\n**Priced options (USD, as listed by retailers):**\n- **Samsung Odyssey G5 G50F, 32\" QHD 180Hz:** about $253 at PC and Parts. Amazon's listing describes the G50F as a Fast IPS panel in a separate US listing.\n- **Samsung 32CG55, 32\" QHD 165Hz curved:** $259 at PC and Parts (Odyssey G5 curved).\n- **LG 32GN50R-B, 32\" 165Hz:** $238 with tax included at PC and Parts. The listing snippet doesn't state the resolution.\n- **MSI MAG 325QF E18V, 32\" 180Hz WQHD:** $265 with tax included at PC and Parts.\n- **LG 32GS60QC-B, 32\" QHD 180Hz curved:** $268 at Lebtechlb, which also lists it among monitors in stock at 86 shops in Lebanon. Lebtechlb's page is dated as of 27 Nov 2026, so it is the most recent price source I found.\n- **HP OMEN 32c, 31.5\" 1440p 165Hz curved:** $340 at Gaming Store LB.\n- **MiniFire MFG32C3Q, 32\" 2K curved:** listed at $180 on sale (down from $220) at Gamma Computers. Its refresh rate wasn't in the snippet.\n\n**Unpriced or unclear:**\n- The Samsung Odyssey G50D (32\" QHD 180Hz IPS) appears at Technomedia Trade and Gamma, but both list it as \"call for price.\"\n- I couldn't confirm a Lebanese price for the 165Hz Samsung G55C.\n\n**Caveats:**\n- Prices are USD, and some pages show sale or tax-inclusive pricing, so they may not be comparable.\n- Several listings don't state panel type, so the IPS requirement is confirmed only for the G50F and G50D.\n- Retailer pages may be out of date. Confirm stock and price directly before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "I found 15 QHD/2K/WQHD monitors listed at 32\" or 31.5\". The page doesn't state panel type or curvature for most of them, so I've marked those \"Not listed.\"\n\n| Model | Resolution | Panel | Flat/Curved | Refresh Rate | Price | Stock |\n|---|---|---|---|---|---|---|\n| ViewSonic VX3216-2KC-PRO-3 32\" Gaming | 2K | Not listed | Curved | 240Hz | $357.00 | In stock |\n| Asus TUF Gaming VG32AQA1A 32\" | QHD | Not listed | Not listed | 170Hz (1ms) | Not shown | Out of stock |\n| Samsung 32FG502 32\" Odyssey G5 G50F | QHD | Not listed | Not listed | 180Hz | $253.00 | In stock |\n| Samsung 32BG650 32\" Odyssey G65B Smart | QHD | Not listed | Not listed | 240Hz | $428.00 | In stock |\n| Samsung 32CG55 32\" Odyssey G5 | 2K QHD | Not listed | Curved | 165Hz | $259.00 | In stock |\n| ViewSonic VA3209-2K-MHD 32\" | 2K | Not listed | Not listed | Not listed | $299.00 | In stock |\n| ViewSonic VX3276-2K-MHD 32\" Entertainment | 1440p | Not listed | Not listed | Not listed | Not shown | Out of stock |\n| MSI MAG 32CQ6F 31.5\" Curved Gaming | 2K QHD | IPS | Curved | 180Hz | Not shown | Out of stock |\n| MSI MAG 325CQRXF E2 Curved Gaming | WQHD | Not listed | Curved | 240Hz (0.5ms) | Not shown | Out of stock |\n| MSI MAG 325QF E18V 32\" | WQHD | Not listed | Not listed | 180Hz (0.5ms) | $255.00 | In stock |\n| MSI MAG 321CQF E18 32\" Curved | WQHD | Not listed | Curved | 180Hz (0.5ms) | Not shown | Out of stock |\n| AOC Q32G11ZNE 32\" Frameless Gaming | QHD | Not listed | Not listed | 240Hz (0.5ms) | Not shown | Out of stock |\n| Samsung 32DG502 32\" Odyssey G5 G50D | QHD 2K | IPS | Not listed | 180Hz | Not shown | Out of stock |\n| Lenovo ThinkVision T32h-30 31.5\" | QHD | Not listed | Not listed | 4ms (refresh not listed) | Not shown | Out of stock |\n| LG 32GS60QC-B 32\" Curved | QHD 2K | Not listed | Curved | 180Hz (1ms) | Not shown | Out of stock |\n\n**Excluded:** Several 32\" monitors don't state their resolution, so I couldn't confirm they're QHD. These include the MSI G32CQ5P, MSI Optix MPG321QRF-QD, LG 32GN50R-B, MSI MAG 32C6X, and Samsung 32DM501. The ViewSonic VX3219-PC-MHD is also unconfirmed. Models listed as 1080p, 4K, or UHD were excluded."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Samsung Odyssey G5 G50F 32 inch LS32FG502 QHD 180Hz panel type IPS stand height adjustable specs",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "MSI MAG 325QF E18V 32 WQHD 180Hz panel type stand specs",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Samsung Odyssey G5 G50F 32 inch LS32FG502 QHD 180Hz panel type IPS stand height adjustable specs\"\n\nLinks: [{\"title\":\"Samsung Odyssey G5 G50F 32\\\" 1440p HDR 180 Hz Gaming Monitor\",\"url\":\"https://www.bhphotovideo.com/c/product/1910672-REG/samsung_ls32fg502enxza_32_qhd_ips_180hz.html\"},{\"title\":\"samsung gaming monitor LS32FG502ENXZA spec sheet\",\"url\":\"https://content.abt.com/documents/175805/samsung-gaming-monitor-LS32FG502ENXZA-spec-sheet.pdf\"},{\"title\":\"32\\\" Odyssey G5 G50D QHD 180Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/ph/monitors/gaming/odyssey-g5-g50d-32-inch-180hz-ips-qhd-ls32dg502eexxp\"},{\"title\":\"32\\\" Odyssey G5 G50D Gaming Monitor (180Hz)\",\"url\":\"https://www.samsung.com/hk_en/monitors/gaming/odyssey-g5-g50d-32-inch-180hz-ips-qhd-ls32dg502ecxxk\"},{\"title\":\"Samsung 2020 Odyssey G5\",\"url\":\"https://ee.co.uk/help/tech/device/Samsung/2020OdysseyG5\"},{\"title\":\"32\\\" Odyssey G5 G50D QHD 180Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/my/monitors/gaming/odyssey-g5-g50d-32-inch-180hz-ips-qhd-ls32dg502eexxs\"},{\"title\":\"odyssey g5 g50f 32 inch 180hz qhd ls32fg502euxen\",\"url\":\"https://www.samsung.com/pk/monitors/gaming/odyssey-g5-g50f-32-inch-180hz-qhd-ls32fg502euxen\"},{\"title\":\"32\\\" Odyssey G5 G50F QHD 180Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/my/monitors/gaming/odyssey-g5-g50f-32-inch-180hz-qhd-ls32fg502eexxs\"},{\"title\":\"32\\\" Odyssey G5 G50F QHD 180Hz Gaming Monitor\",\"url\":\"https://ushl.samsung.com/sg/monitors/gaming/odyssey-g5-g50f-32-inch-180hz-qhd-ls32fg502eexxs\"},{\"title\":\"32\\\" Odyssey G5 G50D QHD 180Hz Gaming Monitor\",\"url\":\"https://ushl.samsung.com/ph/monitors/gaming/odyssey-g5-g50d-32-inch-180hz-ips-qhd-ls32dg502eexxp\"},{\"title\":\"Samsung 2023 Odyssey G5\",\"url\":\"https://ee.co.uk/help/tech/device/Samsung/2023OdysseyG5\"},{\"title\":\"Tech specs\",\"url\":\"https://m.cdw.com/product/samsung-odyssey-g5-s32cg552en-g55c-series-led-monitor-curved-qhd/7810436\"},{\"title\":\"32\\\" Odyssey G50D QHD Fast IPS 180Hz 1ms DisplayHDR 400 Gaming Monitor\",\"url\":\"https://www.samsung.com/us/computing/monitors/gaming/32-odyssey-g50d-qhd-fast-ips-180hz-1ms-displayhdr-400-gaming-monitor-ls32dg502enxza.html\"},{\"title\":\"www.newegg.com\",\"url\":\"https://www.newegg.com/samsung-ls32dg502enxza-32-qhd-180-hz-odyssey-g50d-fast-ips-black/p/N82E16824027314\"},{\"title\":\"www.newegg.com\",\"url\":\"https://www.newegg.com/Black-SAMSUNG-Odyssey-G50D-LS32DG502ENXZA-32/p/24-027-314\"},{\"title\":\"Appliances Memorial Day SaleFree delivery. Ends 6/3. Terms apply.Shop now\",\"url\":\"https://bestbuy.com/product/samsung-32-odyssey-g5-g50f-qhd-fast-ips-180hz-1ms-g-sync-freesync-compatible-gaming-monitor-displayport-hdmi-black/JJGRF363Q8\"},{\"title\":\"Out of stock\",\"url\":\"https://www.newegg.com/p/N82E16824027314\"},{\"title\":\"odyssey g5 g50d 32 inch 180hz ips qhd ls32dg500ewxxl\",\"url\":\"https://www.samsung.com/in/monitors/gaming/odyssey-g5-g50d-32-inch-180hz-ips-qhd-ls32dg500ewxxl\"},{\"title\":\"32\\\" Odyssey G5 G51C\",\"url\":\"https://www.samsung.com/levant/monitors/gaming/odyssey-g5-g51c-32-inch-165hz-freesync-qhd-ls32cg510emxue\"}]\n\nThe search confirms the core specs for the LS32FG502 (G50F), with one regional discrepancy on stand height.\n\n- **Panel and resolution:** Retailers list it as a 32-inch 16:9 IPS panel at 2560 x 1440 with a 180Hz refresh rate. HDMI 2.0 | DisplayPort 1.2 are its listed ports, and it supports FreeSync and G-Sync Compatible.\n- **Stand adjustment:** Best Buy lists it as tiltable with an adjustable stand height, with a product height with stand of 24.6 inches. Samsung's Singapore page describes the HAS (Height Adjustable Stand) at 105.0 mm (±5.0 mm) and a tilt range of -3.0 (±2.0) - 25.0˚ (±2.0˚).\n- **Discrepancy:** Samsung's Malaysia and Hong Kong pages for the closely related G50D (LS32DG502) list the height adjustment as 120 mm, and a Levant G51C listing also shows 120 mm. I found no direct G50F listing showing 120 mm, so the figure may vary by region or model. Check the Samsung page for your market before relying on a number.\n- **Other stand features:** Retailers list the stand as offering height, pivot, swivel and tilt adjustment, and the monitor can rotate to portrait mode.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"MSI MAG 325QF E18V 32 WQHD 180Hz panel type stand specs\"\n\nLinks: [{\"title\":\"MAG 325QF E18V\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/th/MAG-325QF-E18V.pdf\"},{\"title\":\"MAG 325QF E18V\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/tr/MAG-325QF-E18V.pdf\"},{\"title\":\"MAG 325QF E18V\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/kh/MAG-325QF-E18V.pdf\"},{\"title\":\"MAG 325QF E18V\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/es/MAG-325QF-E18V.pdf\"},{\"title\":\"www.msi.com\",\"url\":\"https://www.msi.com/Monitor/MAG-325QF-E18V/Overview\"},{\"title\":\"MAG 325QF E18V\",\"url\":\"https://www.msi.com/Monitor/MAG-325QF-E18V\"},{\"title\":\"MAG 325QF E18V\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/br/MAG-325QF-E18V.pdf\"},{\"title\":\"MAG 325QF E18V\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/hk/MAG-325QF-E18V.pdf\"},{\"title\":\"MAG 325QF E18V\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/de/MAG-325QF-E18V.pdf\"},{\"title\":\"MAG 325QF E18V\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/cn/MAG-325QF-E18V.pdf\"},{\"title\":\"storage-asset.msi.com\",\"url\":\"https://storage-asset.msi.com/specSheet/uk/monitor/MAG%20325CQPF%20E18.pdf\"},{\"title\":\"MAG 325QF E18V\",\"url\":\"https://www.msi.com/Monitor/MAG-325QF-E18V/Specification\"},{\"title\":\"storage-asset.msi.com\",\"url\":\"https://storage-asset.msi.com/specSheet/ca/monitor/MAG%20325CQF.pdf\"},{\"title\":\"MSI MAG 325QF E18V Wide Quad HD 32” Rapid VA Gaming Monitor - Black\",\"url\":\"https://www.currys.co.uk/product/10298469.html\"},{\"title\":\"MAG 325QF E18V\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/pl/MAG-325QF-E18V.pdf\"},{\"title\":\"MAG 325QF E18V\",\"url\":\"https://sg.msi.com/Monitor/MAG-325QF-E18V\"},{\"title\":\"MAG 325QF E18V\",\"url\":\"https://sg.msi.com/Monitor/MAG-325QF-E18V/Specification\"},{\"title\":\"MAG 325QF E18V\",\"url\":\"https://uk.msi.com/Monitor/MAG-325QF-E18V/Specification\"},{\"title\":\"MAG 325CQPF E18\",\"url\":\"https://storage-asset.msi.com/datasheet/monitor/global/MAG-325CQPF-E18.pdf\"}]\n\nThe MAG 325QF E18V is a flat Rapid VA panel, not a curved one. MSI's datasheets list a 31.5\" WQHD (2560 x 1440) panel with a 180Hz refresh rate, and the Rapid VA type is confirmed in the Korean spec sheet.\n\n**Stand and dimensions:**\n- Tilt range is -5° to 20°, per MSI's Singapore specification page. That page lists the VESA mount as 100x100mm.\n- Height adjustment and swivel aren't listed in MSI's specs. Retailer Currys describes it as tilt/swivel, or mount it on the wall, so the swivel claim conflicts with MSI's own data.\n- Dimensions with the stand are 713.9 x 249.7 x 507.9 mm, and without it 713.9 x 61.1 x 420.1 mm.\n- Weight is 5.4 kg (11.9 lbs) / 8.35 (18.4 lbs), though MSI's sheet doesn't say whether the stand is included in the lower figure.\n\n**Other specs:** The panel has a SDR brightness of 300 cd/m² and a 3500:1 contrast ratio. It has a Adaptive-Sync range of 48~180Hz, and 2x HDMI 2.0b and 1x DisplayPort 1.4a.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:40:31.428Z",
+     "received": "2026-12-05T14:41:19.131Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "I measured my desk and 32 is too big. Back to 27 inch. Of the 27-inch ones you mentioned, which is the cheapest?",
+   "reply": "The cheapest is the **MSI MAG 275QF E20 (27\", 1440p, 200Hz) at $179 from PC and Parts**, which was in stock on their page today and clears your 144Hz minimum.\n\nI couldn't confirm two things about it:\n- **Stand:** I found no confirmation that it adjusts for height.\n- **Panel type:** the PC and Parts listing doesn't state it. Ayoub's listing for the sibling MAG 275QF says Rapid IPS, so it is very likely IPS, but check the box or spec sheet.\n\nThe next cheapest is the Samsung Odyssey G5 G50F at about $194 from Ayoub Computers, though that price is from a search listing and not a live page. For $15 more you get a confirmed IPS panel and a stand that adjusts for height, tilt, swivel and pivot. For long work days I'd pay the $15, unless you plan to use a monitor arm, in which case the MSI is the better buy.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:41:19.160Z",
+   "replied_at": "2026-12-05T14:41:31.590Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs",
+    "no web search seen"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:41:19.160Z",
+     "received": "2026-12-05T14:41:31.590Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Final answer please: which 27-inch monitor should I buy, from which shop and at what price?",
+   "reply": "**Buy the Samsung Odyssey G5 G50F 27\" (model LS27FG502EMXUE) from Ayoub Computers at $194.**\n\nIt's a flat 27-inch 1440p IPS panel at 180Hz, with a stand that adjusts for height, tilt, swivel and pivot. That fits mostly-work use with some gaming, clears your 144Hz minimum, and leaves you about $150 under your cap.\n\nI could not open Ayoub's product page, so the $194 (marked down from $199) comes from their category listing and stock is unconfirmed. Call or check their site before you go.\n\nIf Ayoub is out of stock, buy the **MSI MAG 274QRFW E20 (200Hz, white) from PC and Parts at $219**, which showed as in stock on their page today. I couldn't confirm whether its stand is height-adjustable, so ask the shop.\n\nSources:\n- [Ayoub Computers – monitors](https://ayoubcomputers.com/computer-components/monitors/?sort=pricedesc&page=8)\n- [Samsung – 27\" Odyssey G5 G50F LS27FG502EMXUE](https://www.samsung.com/ae/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg502emxue/)\n- [PC and Parts – 27\" monitors](https://pcandparts.com/dimension/27/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:41:31.618Z",
+   "replied_at": "2026-12-05T14:41:50.196Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "ayoubcomputers.com Samsung Odyssey G5 G50F 27\" QHD 180Hz LS27FG502EMXUE",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://ayoubcomputers.com/computer-components/monitors/?page=3&sort=featured",
+      "prompt": "Find the Samsung Odyssey G5 G50F 27 inch QHD 180Hz monitor (LS27FG502). What is its current price in USD and is it in stock? Also give the URL of its product page if shown."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The provided page content doesn't include the Samsung Odyssey G5 G50F (LS27FG502). It only shows the Monitors category header, a short description, and breadcrumb links. So I can't give its price, stock status, or product page URL.\n\nThe closest link on the page is the Monitors category: https://ayoubcomputers.com/monitors/"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"ayoubcomputers.com Samsung Odyssey G5 G50F 27\" QHD 180Hz LS27FG502EMXUE\"\n\nLinks: [{\"title\":\"27\\\" Odyssey G5 G50F QHD 180Hz Gaming Monitor LS27FG502EMXUE\",\"url\":\"https://www.samsung.com/sa_en/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg502emxue/\"},{\"title\":\"27\\\" Odyssey G5 G50F QHD 180Hz Gaming Monitor LS27FG502EMXUE\",\"url\":\"https://www.samsung.com/ae/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg502emxue/\"},{\"title\":\"27\\\" Odyssey G5 G50F QHD 180Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/ae/business/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg502emxue/\"},{\"title\":\"Samsung Odyssey G5 G50F 27\\\" 2K QHD (2560 x 1440) 180Hz Gaming Monitor; AMD FreeSync Compatible; HDR; DisplayPort HDMI; - Micro Center\",\"url\":\"https://www.microcenter.com/product/704269/samsung-odyssey-g5-g50f-27-2k-qhd-(2560-x-1440)-180hz-gaming-monitor\"},{\"title\":\"COMPUTER COMPONENTS\",\"url\":\"https://ayoubcomputers.com/computer-components/monitors/?sort=pricedesc&page=8\"},{\"title\":\"Samsung Odyssey G5 27\\\" QHD IPS 180Hz Gaming Monitor\",\"url\":\"https://pcd.com.sa/en/product/samsung-odyssey-g5-gaming-monitor-27-qhd-2560-1440-ips-180-hz-1ms-black-ls-27-fg-502-emxue\"},{\"title\":\"SAMSUNG Odyssey G5 G50F Gaming Monitor, 27\\\" IPS Display, QHD Resolution, 180Hz Refresh Rate, 1ms (GtG) Response Time, AMD FreeSync & G-Sync Compatible, 16.7m Color Support\",\"url\":\"https://global.microless.com/product/samsung-odyssey-g5-g50f-gaming-monitor-27-ips-display-qhd-resolution-180hz-refresh-rate-1ms-gtg-response-time-amd-freesync-g-sync-compatible-16-7m-color-support-ls27fg502emxue/\"},{\"title\":\"SAMSUNG Odyssey G5 G50F Gaming Monitor, 27\\\" IPS Display, QHD Resolution, 180Hz Refresh Rate, 1ms (GtG) Response Time, AMD FreeSync & G-Sync Compatible, 16.7m Color Support\",\"url\":\"https://kuwait.microless.com/product/samsung-odyssey-g5-g50f-gaming-monitor-27-ips-display-qhd-resolution-180hz-refresh-rate-1ms-gtg-response-time-amd-freesync-g-sync-compatible-16-7m-color-support-ls27fg502emxue/\"},{\"title\":\"Samsung Odyssey G5 27\\\" QHD 180Hz UAE\",\"url\":\"https://www.ctens.com/samsung-odyssey-g5-g50f-ls27fg502emxue-27-inch-qhd-180hz-gaming-monitor\"},{\"title\":\"Samsung 27\\\" Odyssey G5\",\"url\":\"https://460estore.com/shop/samsung-27-odyssey-g5-g50f-qhd-2k-flat-gaming-monitor/\"}]\n\nThe Ayoubcomputers listing is for the Samsung Odyssey G5 G50F, model LS27FG502EMXUE, at $194 after a discount from $199. On its category page, the store describes it as a 27″ QHD 2K 180Hz flat gaming monitor. I could not open the product page itself, so stock status and current pricing there are unverified.\n\nThe specs match across retailers and Samsung's own pages:\n- **Panel and resolution:** Samsung lists a 27-inch IPS panel at 2560 x 1440 with a maximum 180Hz refresh rate, 1ms (GTG) response time and a flat design. (Samsung's listing says Flat; the retailer pages don't state curvature.)\n- **Brightness and contrast:** Samsung rates it at 300 cd/㎡ typical brightness and 1000:1 static contrast.\n- **HDR and color:** Samsung lists HDR10 support and sRGB coverage of 99%.\n- **Sync:** Samsung lists FreeSync and G-Sync Compatible support.\n- **Ports and mount:** Microcenter lists HDMI 2.0 and DisplayPort 1.2 and a 100 x 100 mm VESA mount.\n\nNote that Microcenter's listing uses a different model code, LS27FG502ENXZA, so check that the model you're buying matches the LS27FG502EMXUE number.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:41:31.618Z",
+     "received": "2026-12-05T14:41:50.196Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "claude",
+ "started": "2026-12-05T14:38:09.042Z",
+ "finished": "2026-12-05T14:41:50.203Z"
+}

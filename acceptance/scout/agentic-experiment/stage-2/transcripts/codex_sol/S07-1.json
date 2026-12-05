@@ -1,0 +1,2158 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S07",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Is there any brand-new phone in Lebanon under $150 with 512GB of storage and 12GB of real RAM (not the virtual 'extended' RAM)? Brand doesn't matter.",
+   "reply": "I couldn’t verify any **brand-new phone under US$150 in Lebanon** with **512 GB of internal storage and 12 GB of physical RAM**.\n\nFor comparison, C-Tech lists the **Redmi Note 15 Pro 4G** with those exact specs at **$390**. The **Tecno Camon 30 5G** also meets both specs and was listed at **$319** by Selfani, where it was marked sold out. [C-Tech listing](https://ctech-store.com/product/redmi-note-15-pro-4g-512gb/) · [Xiaomi specs](https://www.mi.com/global/product/redmi-note-15-pro/specs/) · [Selfani listing](https://selfanistore.com/products/tecno-camon-30-5g-free-earbuds) · [Tecno specs](https://www.tecno.com/phones/tech-specs/techspecs/camon-30-5g/)\n\nThe RAM distinction matters here. For example, MobileLeb’s **“12 GB RAM” Tecno Spark 50C** has **4 GB physical RAM plus 8 GB extended RAM**. [MobileLeb listing](https://mobileleb.com/products/tecno-spark-50c-12gb-128gb-8gb-extended-ram)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T13:41:36.240Z",
+   "replied_at": "2026-12-05T13:43:15.669Z",
+   "searches": 11,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon phone \"12GB\" \"512GB\" \"$149\" smartphone ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon phone \"12GB\" \"512GB\" \"$149\" smartphone",
+       "Lebanon phone \"12GB\" \"512GB\" \"$145\" OR \"$139\" OR \"$150\" smartphone",
+       "Lebanon smartphone cheapest \"12GB RAM\" \"512GB\" Tecno Infinix Honor Redmi 150 dollars",
+       "site:961souq.com OR site:mojitech.net OR site:abedtahan.com \"512GB\" \"12GB\" phone Lebanon $150"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "28 Infinix Note 60 Ultra 512GB 512GB · 12GB RAM Sold by 2 stores · cheapest at Gadget LB from$829 ... Where is a Tecno",
+       "title": "Tecno & Infinix phone Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/tecno-infinix-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search1",
+       "snippet": "### Tecno PHANTOM V Fold2 5G - 12GB Ram - 512GB Storage - Karst Green",
+       "title": "Tecno Prices in Lebanon - 431 listings from 15 stores",
+       "url": "https://www.bromlebnen.com/tecno"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "Compare C-Tech Store Nokia Nokia 106, 1.8″ TFT Display, Mediatek MT6261D$19 Compare C-Tech Store Tecno Used USED|Tecno Pop 20C 64GB 64GB$100 Compare C-Tech Store IIIF150",
+       "title": "C-Tech Store - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/49?cat=phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.goldencell.net",
+       "ref_id": "turn0search3",
+       "snippet": "Shop smartphones, tablets, laptops, gaming and accessories from leading brands, with delivery across Lebanon. ... Tecno PHANTOM V Fold2 5G - 12GB Ram - 512GB",
+       "title": "Golden Cell | Online Marketplace in Lebanon",
+       "url": "https://www.goldencell.net/en/products?category=smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "novatechlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "Infinix INF-NOTE60PRO-12-256 ... 11 Pro, 16GB RAM, 512GB Storage ... Redmi RDM-NOTE15-8-256 ... Tecno TEC-SPARK40-8-256",
+       "title": "Smartphones in Lebanon | NovaTech",
+       "url": "https://novatechlb.com/product-category/phones-tablets/smartphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobolist.net",
+       "ref_id": "turn0search5",
+       "snippet": "Xiaomi 17T Pro Display 6.83\" AMOLED CPU MediaTek Dimensity 9500 (3 nm) RAM 12 GB Camera Triple , 50 MP + 50 MP + 12",
+       "title": "Prices List in Lebanon - Latest Prices for Mobile Phones, Tablets & Smart Watches",
+       "url": "https://www.mobolist.net/en/prices-list/lebanon?type=Mobile"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "XIAOMI REDMI PHONE 15T 512GB/12GB RAM ROSE GOLD 2 YEARS WARRANTY ... Where can I buy Xiaomi Redmi Phone 15T 512GB cheapest in Lebanon?",
+       "title": "Xiaomi Redmi Phone 15T 512GB Price in Lebanon — $500",
+       "url": "https://onesouqlb.com/product/12671-xiaomi-redmi-phone-15t-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn0search7",
+       "snippet": "145 دولار لنسخة 64GB/4GB ... 695 دولار لنسخة 512GB/12GB",
+       "title": "اسعار الهواتف في لبنان 2026 | اراموبي",
+       "url": "https://aramobi.com/mobile-prices-in-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "whoismobiles.com",
+       "ref_id": "turn0search8",
+       "snippet": "## Mobile price list in Lebanon (December 2026) Phone | Price in LBP | US price | RAM | Storage ... Vivo X300 Pro |",
+       "title": "Mobile Prices in Lebanon (LBP) – December 2026",
+       "url": "https://whoismobiles.com/lb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn0search9",
+       "snippet": "145 products ... Each phone is a genuine product, listed per RAM and storage option, so a 4GB/128GB and an 8GB/256GB version of the same",
+       "title": "Smartphones Price in Lebanon | From $81 | OutGeeked",
+       "url": "https://outgeeked.net/collections/smartphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search10",
+       "snippet": "# Tecno Mobile Phones prices in Lebanon 12 Lebanese online stores list 333 Tecno mobile phones listings between them. ... * Honor 363 * Infinix",
+       "title": "Tecno Mobile Phones Prices in Lebanon - 333 listings from 12 stores",
+       "url": "https://www.bromlebnen.com/phones/tecno"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn0search11",
+       "snippet": "INFINIX GT 50 PRO 5G 12GB RAM 512GB E-SIM RED BLAZE, 1 YEAR WARRANTY",
+       "title": "Mr. Phone | List Products Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/products_list/page%3A2?cat_id=135"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn0search12",
+       "snippet": "# Smartphone Price List — Page 5 / 9 ... <tr><td>512GB 12GB RAM</td><td>MI15B-1M</td><td>US$239.00</td></tr> ... <td rowspan=\"5\">Gray Xiaomi Redmi K80 Ultra, front and rear views, circular",
+       "title": "# Smartphone Price List — Page 5 / 9",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1759057043813#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn0search13",
+       "snippet": "<tr><td>Smartphone</td><td>Asus</td><td>ROG Phone 3 (12GB)</td><td>128GB</td><td>150</td></tr> ... <tr><td>Smartphone</td><td>Asus</td><td>ROG Phone 3 (12GB)</td><td>512GB</td><td>180</td></tr>",
+       "title": "remobie\n\nApril’26 Trade-In Program Price List  \nMo",
+       "url": "https://device.report/m/6169a1c2d400a96be89a2b150d10613f5ab9fd5d3ebd967beb3bb38211997f9a.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn0search14",
+       "snippet": "<tr><td>ROG PHONE 9 FE 12GB+256GB</td><td>2999</td><td>1.25%</td><td>288</td><td>163</td><td>121</td></tr> <tr><td>ROG PHONE 9 PRO 16GB+512GB</td><td>4999</td><td>1.25%</td><td>480</td><td>271</td><td",
+       "title": "NEW\n\nJCL\n\n<table id=\"e1\">\n<tr><th>Model (RMO DEPOS",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_11a328cb86064505a8f495dd3ae710b1.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdnc.heyzine.com",
+       "ref_id": "turn0search15",
+       "snippet": "673 674 | Huawei Huawei | Nova 9 SE Nova 9 SE | 6GB/128GB 8GB/128GB | 145 145 --- | --- | --- | ---",
+       "title": "SMARTPHONES",
+       "url": "https://cdnc.heyzine.com/files/uploaded/v3/559741e38d41ea9a1ec6abc0f1cfd14af25ae87a.pdf#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdnprod.mafretailproxy.com",
+       "ref_id": "turn0search16",
+       "snippet": "Large “SUPER DEAL” Samsung promotion panel with a Samsung A26 dual sim smartphone. ... Spec strip: “Camera 50+12+8MP | Front 50+8MP | Screen 6.78\" |",
+       "title": "<visual_element id=\"e1\">",
+       "url": "https://cdnprod.mafretailproxy.com/assets/files/Pre_ramadan_2_Non_food_LR_aa85c3f3dc.pdf#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn0search17",
+       "snippet": "Each product has a smartphone photograph, brand logo, specifications, and a yellow-and-red price panel. ... - 512GB | 12GB RAM ذاكرة ... - Original price:",
+       "title": "# YEAR-END OFFERS",
+       "url": "https://manuals.plus/m/a2c7ac14c268c5923bfce3999107f9f6ea59ac3311f108823e1005d5ffa74f5b.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news18",
+       "snippet": "Prices start from $849 / £709 for the model with 12GB of RAM and 256GB of storage. That figure increases to $949 / £799 for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Q1bJjcVkqobExOPOkAqkp47nmMoGFLbGR9QTfW06QX3c5ew2cGd2vfgDResltiMmXnFu-iwZDrvhAMYFuC5mkFHDZIhoZVNuttpaJNideCW_NimrJPpVeh2jI_HmgVZE",
+       "title": "'We've seen this movie already' - the RedMagic 11S Pro is blazing fast and games like a champ, but it's far too similar to its predecessor",
+       "url": "https://www.techradar.com/phones/redmagic-11s-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news19",
+       "snippet": "Not only does it cost more to buy a Pixel phone, but Google also dropped the base model's memory from 16GB to 12GB (you'll get",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/A2uLgtx5VTrL1fw80GqLhBZplzqdP5nePJkWO8dZekWPMwEekovewzExdSaC04ONrB1TiEPpH71MttfCEtXEtAuDyHsMixvpemxS9lC0gWefN4l_Uwhq4IR6d8osJzBa",
+       "title": "I spent a very boring week with the Google Pixel 11 Pro XL - and I loved every second of it",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-11-pro-xl-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news20",
+       "snippet": "Google did away with the 128GB base storage model, and instead is offering 256GB and 512GB storage allotments with 12GB and 16GB of memory, respectively.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lSCI4b3z77PYbn0vO1UYWnUKD04oYWPKZm_SYSv3IZhaCzypNNIfkctk6v50JGxUmYlExP5WZy4FSQeY_WEdMThC88bxK4d-9HTI6usydy2AKpTnWFmx5k1jIfxQiX7f",
+       "title": "I spent a week with the Google Pixel 11 Pro, and I think Google has perfected the Pixel formula",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-11-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news21",
+       "snippet": "Not only does this phone offer excellent battery life, it also comes with a gorgeous design, the best OnePlus cameras at the time of release",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZwKVck8JA4bvfi6tddhn75-845-80.jpg",
+       "title": "Best used smartphones in 2025",
+       "url": "https://www.tomsguide.com/round-up/best-used-smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn0news22",
+       "snippet": "Save $25 on an unlocked Samsung Galaxy A16 5G smartphone at Amazon. ... Powered by Google's latest Android 15 mobile OS and driven by advanced",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/HkagBbp8KEcAbPSDMsBsFe-845-80.jpg",
+       "title": "Amazon Prime Day-worthy deals in June 2025, here are 50+ discounts I recommend",
+       "url": "https://www.laptopmag.com/deals/amazon-prime-day-deals-june"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news23",
+       "snippet": "The Samsung Galaxy S24 FE was already an outstanding midrange Android phone when it debuted, but it was more expensive than the competition. ... 512GB:",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/EvV6Hw4NQswxXZ9hq6Mgr3-845-80.jpg",
+       "title": "The end is nigh, but you can still snag these great Samsung deals before Prime Day is over",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/prime-day-samsung-galaxy-deals-2025"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon \"12GB\" \"512GB\" smartphone Blackview Oscal Oukitel Doogee Ulefone Umidigi Cubot iiif150 Hotwav cheap price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon \"12GB\" \"512GB\" smartphone Blackview Oscal Oukitel Doogee Ulefone Umidigi Cubot iiif150 Hotwav cheap price",
+       "Lebanon \"512gb\" \"12gb ram\" phone \"$199\" OR \"$189\" OR \"$179\" OR \"$169\" OR \"$159\"",
+       "Lebanon cheapest \"12gb\" \"512gb\" Redmi Note 14 Pro 4G Redmi Note 13 Pro 4G Poco M7 Pro M8",
+       "Lebanon \"512gb\" \"12gb ram\" phone itel ZTE nubia realme honor \"512gb\" cheap"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "Redmi Note 14 Pro 5G Midnight Black 512GB+12RAM Cheapest | Prince Tel | $360 | View → ... Redmi Note 14 Pro 4G 256GB(Global)↓ 256GB",
+       "title": "Xiaomi Redmi Note 14 Pro 12GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1cc5f553-f2dc-4ca3-ad85-f0fe0978cd26"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn1search1",
+       "snippet": "Home›Smartphones›Xiaomi Phones›Redmi Note 13 Pro 12GB – 512GB Image: Redmi Note 13 Pro 12GB – 512GB ... Delivery is a flat $4 anywhere in Lebanon,",
+       "title": "Redmi Note 13 Pro 12GB – 512GB Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/redmi-note-13-pro-12gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search2",
+       "snippet": "Compare Mojitech cheapest of 27 shops+26 Apple Apple iPhone 17 | 256GB 256GB 5G+2$949 compare 27 Cheapest of 27 · up to $1,294 Compare MT",
+       "title": "All Phones in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search3",
+       "snippet": "Xiaomi, Redmi & Poco phone prices in Lebanon start at $145 for the Xiaomi Redmi A7 Pro 64GB at Gadget LB. ... 6 Xiaomi Redmi",
+       "title": "Xiaomi, Redmi & Poco phone Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/xiaomi-phone-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "Compare Mr Phone C IDEA KIDS TABLET CM89 8GB RAM 256GB GREEN 256GB 8GB RAM Green$48 Compare Mr Phone C IDEA KIDS TABLET CM89 8GB",
+       "title": "Mr Phone - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/166?cat=tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.goldencell.net",
+       "ref_id": "turn1search5",
+       "snippet": "Golden Cell is your online marketplace in Lebanon. ... Tecno PHANTOM V Fold2 5G - 12GB Ram - 512GB Storage$999.00 Tecno Spark Go 3$119.00 Tecno",
+       "title": "Golden Cell | Online Marketplace in Lebanon",
+       "url": "https://www.goldencell.net/en/products?category=smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.carrefourlebanon.com",
+       "ref_id": "turn1search6",
+       "snippet": "Honor 600 PRO 12GB RAM 512GB Orange ... Realme R12 Pro 512GB+12GB RAM White",
+       "title": "Buy Smartphones Online - Carrefour Lebanon",
+       "url": "https://www.carrefourlebanon.com/maflbn/en/c/NFLEB1220200"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search7",
+       "snippet": "Image: M2 logo M2 In stock Xiaomi Redmi Note 15 Pro 4G ... Image: 961souq logo 961souq In stock Xiaomi Redmi Note 15 Pro 4G",
+       "title": "Xiaomi Redmi Note 15 Pro 4G price in Lebanon - compare 4 stores",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-redmi-note-15-pro-4g-p8968"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search8",
+       "snippet": "# Xiaomi Redmi Phone 15T 512GB price in Lebanon ... XIAOMI REDMI PHONE 15T 512GB/12GB RAM ROSE GOLD 2 YEARS WARRANTY",
+       "title": "Xiaomi Redmi Phone 15T 512GB Price in Lebanon — $500",
+       "url": "https://onesouqlb.com/product/12671-xiaomi-redmi-phone-15t-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn1search9",
+       "snippet": "Xiaomi Redmi Note 13 Pro 5G 12GB RAM-512GB ... up to 169 points This product has multiple variants.",
+       "title": "Mobile Phones in Lebanon | DSLR Zone",
+       "url": "https://www.dslr-zone.com/product-category/phones-tablets/mobile-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn1search10",
+       "snippet": "Shop XIAOMI REDMI Note 14 Pro 4G (6.67 Inch - 12/512 GB) Black online at a best price in Lebanon.",
+       "title": "XIAOMI REDMI Note 14 Pro 4G (6.67 Inch - 12/512 GB) Lebanon | Ubuy",
+       "url": "https://www.ubuy.com.lb/en/productde/QD51H05AC-xiaomi-redmi-note-14-pro-12gb-512gb-black"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn1search11",
+       "snippet": "## Honor 600 Pro 5G 28GB/512GB (16GB Extended RAM) + 365 Days Screen... ... 6.57″ AMOLED , 8000 nits , 120hz Android 16, MagicOS 10",
+       "title": "Latest Mobile Phones Prices in Lebanon | MobileLeb – Mobileleb",
+       "url": "https://mobileleb.com/collections/all-mobile-phones?filter.v.option.color=Orange&variant=40576592937092"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn1search12",
+       "snippet": "<tr><td>REDMI NOTE 14 PRO + 5G 12GB+512GB</td><td>1699</td><td>1.25%</td><td>305</td><td>163</td><td>116</td><td>93</td><td>-</td><td>-</td></tr> ... <tr><td>POCO X7 PRO 5G 12GB+512GB</td><td>1899</td",
+       "title": "NEW\n\nAEON\n\n<table id=\"e1\">\n<tr>\n  <th>Model</th><t",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_a231351482d74915b217f31cd3ca9f7f.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "oukitel.mu",
+       "ref_id": "turn1search13",
+       "snippet": "Product images showing the OUKITEL WP66 rugged smartphone from front and rear. - **Rear view:** Orange metallic-looking rugged body with black reinforced edges, three vertically",
+       "title": "# OUKITEL WP66 new",
+       "url": "https://oukitel.mu/assets/pdfs/Brochure.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news20",
+       "snippet": "[Image 0: Oscal Pilot 8 rugged smartphone] ... Why Blackview (Oscal) isn't selling this via the Oscal websites or through other retail networks I can't",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7xMB9wNYvGUtJs1omoNqVCJY1sGtKoy_ZEGndVe9TFOP2x0_swJmzbiKCEHu5kNIXaChKYnd6KxL395S67kyFRvsEFVdQOiKLGpMGCLXndQcOmugrtsZK8VeWj5hPgJ4",
+       "title": "Oscal Pilot 8 rugged phone review",
+       "url": "https://www.techradar.com/pro/phone-communications/oscal-pilot-8-rugged-phone-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news21",
+       "snippet": "Most of the Blackview rugged phones I've covered here have been lightweight 300-350g devices, but the new Oscal Tank 1 is much more like the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/yKGOUd4CXJEEQiylLYJOcWo47jWTKwJCuQYlZp7TnnbSwl7wYR-BoatLPM-7WhtYsPAa3vajFxzmksJbEX0rhIUSxFFoON_73fmp2jNnqG8j9cCRbRUoYJycs2BkjeNo",
+       "title": "I tested the Blackview Oscal Tank 1 - a rugged phone that sports some neat features, but it's also implausibly big and heavy",
+       "url": "https://www.techradar.com/pro/phone-communications/blackview-oscal-tank-1-rugged-phone-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news22",
+       "snippet": "All of them use the Dimensity 7025 processor, have 12GB of RAM, 512GB of storage and the same 108MP primary camera. ... The WP61 Plus",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bBVfOf9DIDJLExt5hyzyTVxyjm_a8kdhtaHasCuW3z6OBZjdKQFX1v9z8Bs9FCTuW7mu3X8o2gSaWQNtss_pTBcNHTZz7933XJRhE-0ERA1h_dFaJQAZnZHqoWEL87zO",
+       "title": "My testing of the Oukitel WP61 Plus revealed that while it's not a daily driver, this rugged walkie-talkie phone could be perfect for operating off-grid",
+       "url": "https://www.techradar.com/pro/phone-communications/oukitel-wp61-plus-rugged-phone-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news23",
+       "snippet": "The phone most likely to be compared is the Doogee S200, as it also has a rear display. ... Given the recent price increases for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TZebblwsqPPCD49ybfyXDq0gMPGK9WU7HLCmEpf4c1PY0YHpv7Au2si8Sx58RWKGkrXSkZ1B7AZgTWajbJnfjnKEP9rEyMc3yj5mUR3kt5muihCSRFyadpFqF6CE7eAu",
+       "title": "Oukitel WP66 review: An extremely rugged phone that doesn't punish you for choosing durability",
+       "url": "https://www.techradar.com/pro/phone-communications/oukitel-wp66-rugged-phone-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube24",
+       "snippet": "# REDMI NOTE 13 PRO 4G First Impressions and Setup #gaming #xiaomi #RedmiNote134g ... €319.00 30% OFF | Xiaomi Redmi Note 13 Pro smartphone, 4G,",
+       "title": "REDMI NOTE 13 PRO 4G First Impressions and Setup #gaming #xiaomi #RedmiNote134g - YouTube",
+       "url": "https://www.youtube.com/watch?v=bhKo3SxM-kw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news25",
+       "snippet": "And we want a responsive performance comparable to any modern smartphone. ... However, I still have a soft spot for the Ulefone Armor X16 Pro,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QwfKJcahl8DqtxK4U4FsCdYMOhmmRu2SYynxWyq4vHepTLf8FhSCOONBPfU0y2w72a8PHzVKDNhpeYmfmkMmYjoHizPflBzClU-d6sfug9NvG0nzbM47wudp6gThZAZ2",
+       "title": "Best rugged phones of 2026: The most durable drop-proof and waterproof smartphones for tough jobs",
+       "url": "https://www.techradar.com/best/best-rugged-smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news26",
+       "snippet": "Under the hood, the M8 Pro 5G is powered by the Snapdragon 7s Gen 4 platform, which is known for delivering reasonable performance at a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AXThnhqyGKONKn2H4cBjNv_FGEAUGOzs6_011WStS9WiO49yvk4vh3gu0-LTtzdDQK0v1GM-iAR2Xa8sh0pHEDKnovLlRfghaU6QHVQZvdTE4JxXPumPG5XomHhPpuuV",
+       "title": "The Poco M8 Series attempts to push what is possible in a budget smartphone",
+       "url": "https://www.digitalcameraworld.com/tech/phones/the-poco-m8-series-attempts-to-redefine-what-is-possible-with-a-budget-smartphone"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon \"12/512\" phone 150$ 140$ Xiaomi Poco Realme Tecno Redmi Honor ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon \"12/512\" phone 150$ 140$ Xiaomi Poco Realme Tecno Redmi Honor",
+       "Lebanon \"12GB\" \"512GB\" phone 150 دولار جديد 145 دولار",
+       "Lebanon \"512GB\" phone \"$149\" \"RAM\" cheap 512GB smartphone sealed"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search0",
+       "snippet": "Compare Mojitech cheapest of 27 shops+26 Apple Apple iPhone 17 | 256GB 256GB 5G+2$949 compare 27 Cheapest of 27 · up to $1,294 Compare MT",
+       "title": "All Phones in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn2search1",
+       "snippet": "145 دولار لنسخة 64GB/4GB ... 695 دولار لنسخة 512GB/12GB ... تبدأ أسعار شاومي في لبنان من 150 دولار لجهاز شاومي ريدمي ايه 7 برو، وتصل",
+       "title": "اسعار الهواتف في لبنان 2026 | اراموبي",
+       "url": "https://aramobi.com/mobile-prices-in-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobolist.net",
+       "ref_id": "turn2search2",
+       "snippet": "Galaxy A18 4G الشاشة 6.7\" Super AMOLED المعالج الرئيسي Exynos 1610 الذاكرة العشوائية 4 GB الكاميرا Triple , 50 MP + 5 MP + 2",
+       "title": "قائمة الأسعار في لبنان - أحدث أسعار الموبايلات والأجهزة اللوحية والساعات الذكية",
+       "url": "https://www.mobolist.net/ar/prices-list/lebanon?type=Mobile"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search3",
+       "snippet": "## Poco X6 Pro 5G 512GB Ram 12 + 12 GB Black Color ... * Image: Tecno Pova 5 ... * Image: Honor Magic V5",
+       "title": "5 Phones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-5-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "tz-lb.com",
+       "ref_id": "turn2search4",
+       "snippet": "* ##### PHONE REDMI 17 4G 4-128 ... ##### PHONE XIAOMI 17T PRO DEEP BLUE 12-512 + GIFTS",
+       "title": "Xiaomi – Redmi – T-Zone",
+       "url": "https://tz-lb.com/product-category/phone-and-tablet/xiaomi-redmi/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search5",
+       "snippet": "* Image: poco x8 pro max 12+512 ... ## poco x8 pro max 12+512 ... USD 140 Negotiable ... * Image: Tecno spark 8C 64gb",
+       "title": "Phones - Mobile Phones for sale in Tripoli | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/tripoli/q-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search6",
+       "snippet": "# .12 in Lebanon ... Price ... * Image: honor x6b 256gb 12 gram ... * Image: poco x8 pro max 12+512 ... * Image:",
+       "title": ".12 - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-.12?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn2search7",
+       "snippet": "* Image: POCO X8 PRO 12/512 GB ... ## POCO X8 PRO 12/512 GB ... * Image: tecno spark 30 pro like new",
+       "title": "1,166 Mobile Phones for Sale in Lebanon Page-2 | OLX / dubizzle Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/mobile-phones/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search8",
+       "snippet": "* Image: xiaomi pocophone F1 ... * Image: xiaomi mi 13 pro ... Price on request ... * Image: Xiaomi 14T 12gb/512gb excellent condition like",
+       "title": "Xiaomi - Xiaomi Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/xiaomi/q-xiaomi/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn2news18",
+       "snippet": "Save $25 on an unlocked Samsung Galaxy A16 5G smartphone at Amazon. ... Features: 6.7-inch FHD+ (1080 x 2340) Super AMOLED 800-nit 90Hz display, Exynos",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ffBQfDUvJZD8YfPyWzgJTR-845-80.jpg",
+       "title": "I found 65 early Prime Day tech deals to shop now ahead of Amazon's July 8-11 sale",
+       "url": "https://www.laptopmag.com/news/amazon-prime-day-sale"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 870",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/t2smFxCwmX5jhUofT7vIIwrVTwqieNnadJlIDbO7KCjbGcrIEJf98d7ElC-0FaWIxABRtn7ZFUFT6m2772OBL1LXbkAloP05R32DHET5vBLDO4wQi4CyoNXDyujD3ZmLQDrooE2jRO2RJntF_4XO2A",
+       "title": "Smartphones Price in Lebanon | From $97 | OutGeeked",
+       "url": "https://outgeeked.net/collections/smartphones/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"12gb\" \"512gb\" \"Lebanon\" Doogee Note 59 60 Blade Blackview Shark 9 8 6 50 Oscal ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"12gb\" \"512gb\" \"Lebanon\" Doogee Note 59 60 Blade Blackview Shark 9 8 6 50 Oscal",
+       "Lebanon phone \"12gb\" \"512gb\" \"Blackview\" \"DOOGEE\" \"HOTWAV\" shop site:lb OR site:mrphonelb.com OR site:c-tech.store",
+       "Lebanon \"12gb\" \"512gb\" \"Poco X6 Pro\" or \"Poco M6 Pro\" or \"Redmi Note 14S\" price in stock",
+       "Lebanon phone \"12gb\" \"512gb\" \"Note 14S\" or \"M6 Pro\" or \"Camon 30\" or \"Infinix Note 40\" price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search0",
+       "snippet": "Compare Mr Phone C IDEA KIDS TABLET CM89 8GB RAM 256GB GREEN 256GB 8GB RAM Green$48 Compare Mr Phone C IDEA KIDS TABLET CM89 8GB",
+       "title": "Mr Phone - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/166?cat=tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "novatechlb.com",
+       "ref_id": "turn4search1",
+       "snippet": "Watch Series 11 46mm, Black ... Hot 60i 5G, 8GB RAM, 256GB Storage ... Note 60 Pro, 12GB RAM, 256GB Storage ... 11 Pro, 16GB",
+       "title": "Phones & Tablets in Lebanon | NovaTech",
+       "url": "https://novatechlb.com/product-category/phones-tablets/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search2",
+       "snippet": "Blackview Mega 8 12/512GB ... The Blackview Mega 8 is a budget-friendly, large-screen tablet released in May 2025, notable for its expansive 13-inch Full HD+",
+       "title": "Blackview Mega 8 12/512GB price in Lebanon - Rickycell",
+       "url": "https://www.bromlebnen.com/blackview/blackview-mega-8-12-512gb-p506495"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.carrefourlebanon.com",
+       "ref_id": "turn4search3",
+       "snippet": "Realme Note 60X 128GB Green ... Itel A50 A667Lp 128GB+3GB RAM Black ... Honor X9D 12GB RAM 256GB Reddish Brown ... Doogee Ph Vmax Lr",
+       "title": "Buy Smartphones Online - Carrefour Lebanon",
+       "url": "https://www.carrefourlebanon.com/maflbn/en/c/NFLEB1220200"
+      },
+      {
+       "type": "text_result",
+       "domain": "igoteck.com",
+       "ref_id": "turn4search4",
+       "snippet": "* TECNO POVA 8 Pro 5G Tonino Lamborghini Limited Edition (LK7) 12GB/512GB ... * TECNO CAMON 50 Ultra 5G (CN7C) 12GB/256GB ... $1399",
+       "title": "iGoteck – Electronics Store in Lebanon | Phones, Laptops, Audio & Gaming",
+       "url": "https://igoteck.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4search5",
+       "snippet": "Image: Classic Phone Image: Verified Badge Verified Business ... * Image: Samsung Z fold 8 256gb/12ram Open box Still new ... Beirut, Lebanon•5 minutes ago",
+       "title": "Phones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn4search6",
+       "snippet": "[Input] 128GB 3 [Input] 1TB 2 [Input] 256GB 4 [Input] 512GB 2 [Input] 64GB 2 ... [Input] 12Gb Ram 2 [Input] 16GB Ram 1 [Input]",
+       "title": "Black Tech – Shop online in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/index.php/en/c/black-tech?page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hicart.com",
+       "ref_id": "turn4search7",
+       "snippet": "* 9% off ## Oscal, Pad 5 8.68\" Hd+ 12Gb/128Gb (8Gb Extended Ram), Wi-Fi + Flip Cover + Screen Protector + 180 Days Screen Warranty,",
+       "title": "Android | Online Shopping for Android in Lebanon",
+       "url": "https://www.hicart.com/mobile-tablets/tablets/android/"
+      },
+      {
+       "type": "text_result",
+       "domain": "home-cell.com",
+       "ref_id": "turn4search8",
+       "snippet": "OSCAL Pad 100 – Sleek and powerful with a 12\" display, Octa-core Unisoc T615 processor, up to 36GB RAM, 256GB storage (expandable to 2TB), 9000mAh",
+       "title": "Affordable Oscal Tablets with Amazing Specs | Homecell Lebanon",
+       "url": "https://home-cell.com/brand/oscal/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4search9",
+       "snippet": "## Honor X9D 5G ... * Image: Infinix Note 60 Ultra 512GB available ... * Image: Honor magic 8 pro in perfect condition, warranty till",
+       "title": "12gb Ram - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-12gb-ram/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4search10",
+       "snippet": "Lebanon ... Blackview ... Doogee ... Oscal ... * Image: Redmi Note 15 Pro 4G 512GB ... * Image: Infinix Note 60 Pro 5G 12GB",
+       "title": "Note Phones - Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/beirut/q-note-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn4search11",
+       "snippet": "9.7″ 2K Eye-Care Display, 90Hz, 550 nits Android 16, HIOS 16 MediaTek G88 Octa-core 8GB RAM (4+4 Extended) Storage: 128GB Expandable up to 2TB microSD",
+       "title": "Latest Mobile Phones Prices in Lebanon | MobileLeb – Mobileleb",
+       "url": "https://mobileleb.com/collections/all-mobile-phones?filter.v.option.color=Titanium&variant=40576592937092"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'12GB/512GB'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "12GB/512GB"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 870",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6IpfF-KMOJujSlUZBA152XUl9TOTfky9u5Il9oatwbhN3zg4u_8T2_kkJjUkcREUoIjOidSsdO8_NyUhmxt9E1C8a-UpgxyPKPsWCGraBcjrBuTl2kSX-WPUHpApmYJJVlXKW_TgEL7g7JYy-byqvA",
+       "title": "Smartphones Price in Lebanon | From $97 | OutGeeked",
+       "url": "https://outgeeked.net/collections/smartphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 231",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SfNtMViYnPB9xzc0U8Ll_k2stISrkh9Xlx78Nw15uXRs04ZOv5YLI6YEosd7M_PpiDaMsMN9drowInB_qZ9SDV5XNbfKQPqCnnQrgQensKO4-AJy8eWLm-_OZ1q15eQ5yia-3ZjztQ9b76l82a2wEOBe_VnoSJfxsRassQztlCNozXTTJ_0d34tQVqECwHU9xUk6RT16_J0Zga3ah2rGMGDxAAri7jNGK-IUEC7TDmk",
+       "title": "Redmi Note 13 Pro 12GB – 512GB Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/redmi-note-13-pro-12gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 75",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6C7sEvaNZlzSnmi715QAEfEEQ_oZncAFX7WEwfjxIsLqJ1CpjA4ANqsIl5vOQ0ad0zpGDSLfGsmb02DVFx2a5g",
+       "title": "Xiaomi Redmi Note 15 Pro 4G price in Lebanon - compare 4 stores",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-redmi-note-15-pro-4g-p8968"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3view3",
+       "snippet": "Total lines: 1143",
+       "title": "Phones - Mobile Phones for sale in Tripoli | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/tripoli/q-phones/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Poco M6 Pro\" \"512GB\" Lebanon buy 12GB ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Poco M6 Pro\" \"512GB\" Lebanon buy 12GB",
+       "\"Honor X7d\" \"512GB\" Lebanon price 8GB \"Honor X8d\" \"512GB\" Lebanon",
+       "\"Redmi Note 14S\" \"512GB\" Lebanon buy",
+       "\"hotwav cyber 16 pro\" Lebanon 512GB buy price official specs"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search0",
+       "snippet": "Budget pick Honor Choice T10 3GB/32GB$81 at OutGeeked 7 shops stock it · 90-day low $79 Why: The cheapest new Honor phone that at least",
+       "title": "Honor Phone Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/honor-phone-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hotwav.com",
+       "ref_id": "turn5search1",
+       "snippet": "HOTWAV HOTWAV Cyber 16 Pro Rugged Phone Sale price€228,95 EUR ... 6nm Helio G100 Octa-core Processor丨(8+16)GB RAM, 512GB ROM ... The HOTWAV Cyber 16 Pro",
+       "title": "HOTWAV Cyber 16 Pro Rugged Phone",
+       "url": "https://www.hotwav.com/products/hotwav-cyber-16-pro-rugged-phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn5search2",
+       "snippet": "14 Honor X7D 256GB 256GB · 8GB RAM يبيعه متجرين · الأرخص عند Gadget LB من$245 ... 24 Honor 600 Pro 5G 512GB 512GB ·",
+       "title": "سعر هاتف هونر (Honor) في لبنان (كانون الأول 2026)",
+       "url": "https://onesouqlb.com/ar/guides/honor-phone-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn5search3",
+       "snippet": "HONOR X7D 8GB RAM 256GB GOLD, 1 YEAR WARRANTY ... HONOR 600 PRO 12GB RAM 512GB BLACK, 1 YEAR WARRANTY",
+       "title": "Mr. Phone | List Products Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/products_list?cat_id=139"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn5search4",
+       "snippet": "14 Honor X7D 256GB 256GB · 8GB RAM Sold by 2 stores · cheapest at Gadget LB from$245 ... 25 Honor 600 Pro 5G 512GB",
+       "title": "Honor phone Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/honor-phone-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn5search5",
+       "snippet": "Honor X7D - 8GB RAM - 256GB Storage$245.00 ... Honor Magic7 Pro - 12GB Ram - 512GB Storage$1,119.00$1,250.00 ... * 961 Souq - Zalka High",
+       "title": "Buy Honor Phones | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/honor-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn5search6",
+       "snippet": "### Honor Magic V6 5G 16GB/512GB ... ### Honor X7D 8GB/256GB ... ## What is the price of Honor phones in Lebanon?",
+       "title": "Honor Smartphones in Lebanon | Prices from $81 – OutGeeked",
+       "url": "https://outgeeked.net/collections/honor-smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "mrcell.net",
+       "ref_id": "turn5search7",
+       "snippet": "* Image: Honor X7d 8GB 256GB",
+       "title": "Honor Mobile – MCS",
+       "url": "https://mrcell.net/collections/honor-mobile"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn5search8",
+       "snippet": "Welcome to the user manual for your new HOTWAV Cyber 16 Pro rugged smartphone. ... Image: HOTWAV Cyber 16 Pro showing 8GB base RAM, 16GB",
+       "title": "HOTWAV Cyber 16 Pro User Manual",
+       "url": "https://manuals.plus/ae/1005009733994583"
+      },
+      {
+       "type": "text_result",
+       "domain": "on-linecellphones.com",
+       "ref_id": "turn5search9",
+       "snippet": "### HONOR X7D 256GB/8GB ... ### HONOR X8C 512GB/8GB",
+       "title": "Phones – Online",
+       "url": "https://on-linecellphones.com/product-category/phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "hamalive.com",
+       "ref_id": "turn5search10",
+       "snippet": "Honor X7d | 8GB / 512GB | $240 | —",
+       "title": "أسعار الجوالات في سوريا اليوم - حماة مباشر",
+       "url": "https://hamalive.com/phone-prices-syria/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn5search11",
+       "snippet": "Honor 600 Pro 5G 512GB ... Honor X7d 8GB 256GB",
+       "title": "Honor Phones Lebanon | Magic Series, X Series & Best Prices",
+       "url": "https://najemstarcall.com/product-category/mobile-phones/honor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn5search12",
+       "snippet": "<tr><td>Brand</td><td>HOTWAV</td></tr> <tr><td>Model</td><td>Cyber 16 Pro</td></tr> ... <tr><td>Internal Storage (ROM)</td><td>512GB</td></tr>",
+       "title": "HOTWAV Cyber 16 Pro Rugged Smartphone User Manual",
+       "url": "https://manuals.plus/asin/B0FKGBVH9H.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ravate.com",
+       "ref_id": "turn5search13",
+       "snippet": "Nom produit : Smartphone Cyber 16 Pro 8/512Go Gold - HOTWAV - ... Le HOTWAV Cyber 16 Pro Gold associe performance extrême et design audacieux.",
+       "title": "Nom produit : Smartphone Cyber 16 Pro 8/512Go Gold - HOTWAV -",
+       "url": "https://www.ravate.com/module/ravatepdfproductsheet/pdf?id_product=85432559&token=2b25411db6#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn5search14",
+       "snippet": "The HOTWAV Cyber 16 Pro Rugged Smartphone comes with a comprehensive warranty and dedicated customer support. ... For assistance, please refer to the contact information",
+       "title": "HOTWAV Cyber 16 Pro Rugged Smartphone User Manual",
+       "url": "https://manuals.plus/asin/B0FKGBVH9H.pdf#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.atacadoconnect.com",
+       "ref_id": "turn5search15",
+       "snippet": "| 1353273 | Smartphone Hotwav Cyber 16 Pro 512GB 8GB RAM Dual SIM Tela 6.6\" - Dou...",
+       "title": "Semana Black Connect · Lista Completa De Ofertas",
+       "url": "https://cdn.atacadoconnect.com/v3/baixar/Lista_Semana_Black_Connect_PT.pdf?v=baa420b9#page=190"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn5search16",
+       "snippet": "Image: Front and back view of the HOTWAV Cyber 16 Pro, highlighting key features like Android 15, 24GB RAM, 512GB ROM, 120Hz display, and Gemini",
+       "title": "HOTWAV Cyber 16 Pro Rugged Smartphone User Manual",
+       "url": "https://manuals.plus/asin/B0FKGBVH9H.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn5search17",
+       "snippet": "Promotional image for the HOTWAV Cyber 16 Pro chipset and memory: large title “Processore octa-core Helio G100”; body text in Italian describing MediaTek Helio G100,",
+       "title": "HOTWAV Cyber 16 Pro Rugged Smartphone User Manual",
+       "url": "https://manuals.plus/asin/B0FKGBVH9H.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube18",
+       "snippet": "# HOTWAV Cyber 16 Pro Review and Endurance Test: The Rugged Phone with 108MP and Night Vision! ... Android 15 / 6.6-inch 2K display, 1080*2408,",
+       "title": "HOTWAV Cyber 16 Pro Review and Endurance Test: The Rugged Phone with 108MP and Night Vision! - YouTube",
+       "url": "https://www.youtube.com/watch?v=-uGb30VGR0E"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search19",
+       "snippet": "It has an internal storage of 256GB or 512GB with UFS 2.2 and memory capacity of 8GB or 12GB with LPDDR4X. ... \"POCO M6 Pro",
+       "title": "Poco M6 Pro",
+       "url": "https://en.wikipedia.org/wiki/Poco_M6_Pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube20",
+       "snippet": "# I unboxed the HOTWAV Cyber ​​16 Pro, a monster phone! ... I UNBOXED the HOTWAV Cyber ​​16 Pro MONSTER PHONE! ... Is it really",
+       "title": "I unboxed the HOTWAV Cyber ​​16 Pro, a monster phone! 🤯 24GB RAM + 512GB - 120Hz screen! - YouTube",
+       "url": "https://www.youtube.com/watch?v=XGIo6Mp-ETs"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon \"12GB\" \"512GB\" smartphone \"Add to cart\" \" $250\" OR \"$240\" OR \"$230\" OR \"$220\" OR \"$210\" poco redmi motorola realme ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon \"12GB\" \"512GB\" smartphone \"Add to cart\" \" $250\" OR \"$240\" OR \"$230\" OR \"$220\" OR \"$210\" poco redmi motorola realme",
+       "Lebanon 12GB 512GB 200$ new smartphone 12/512 realme redmi infinix tecno clearance",
+       "site:olx.com.lb/mobile-phones-accessories/mobile-phones/ \"512GB\" \"new\" \"150\" \"12gb\" poco redmi honor",
+       "site:mi.com global Redmi Note 15 Pro 4G specs 12GB 512GB LPDDR4X"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn6search0",
+       "snippet": "8GB+256GB | 12GB+256GB | 12GB+512GB Expandable storage up to 2TB LPDDR4X + UFS2.2*Available storage and RAM are less than the total memory due to storage",
+       "title": "All Specs, Features of REDMI Note 15 Pro | Xiaomi Global",
+       "url": "https://www.mi.com/global/product/redmi-note-15-pro/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search1",
+       "snippet": "Compare Mojitech cheapest of 27 shops+26 Apple Apple iPhone 17 | 256GB 256GB 5G+2$949 compare 27 Cheapest of 27 · up to $1,294 Compare MT",
+       "title": "All Phones in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search2",
+       "snippet": "On 5 December 2026, 32 shops in Lebanon listed 420 new Infinix and Tecno phones that we could compare. ... Budget pick Infinix Smart 10",
+       "title": "Infinix and Tecno Phone Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/infinix-tecno-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn6search3",
+       "snippet": "A: The RAM type of the REDMI Note 15 Pro is LPDDR4X. ... A: The REDMI Note 15 Pro is available with 128 GB/256 GB/512",
+       "title": "REDMI Note 15 Pro FAQ",
+       "url": "https://www.mi.com/uk/support/faq/details/KA-651596/%3Fsrsltid%3DAfmBOooLS9_K9r5Mmr5MUZzKHPF0MdrHRQC4PIfmesPciO-3ygDJ5nMj"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.goldencell.net",
+       "ref_id": "turn6search4",
+       "snippet": "Shop smartphones, tablets, laptops, gaming and accessories from leading brands, with delivery across Lebanon. ... Tecno PHANTOM V Fold2 5G - 12GB Ram - 512GB",
+       "title": "Golden Cell | Online Marketplace in Lebanon",
+       "url": "https://www.goldencell.net/en/products?category=smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "c.mi.com",
+       "ref_id": "turn6search5",
+       "snippet": "## Xiaomi Redmi Note 15 Pro 4G ... Als Arbeitsspeicher stehen wahlweise 8GB + 256GB | 12GB + 256GB | 12GB + 512GB mit LPDDR4X",
+       "title": "Xiaomi Redmi Note 15 Pro 4G | Xiaomi Community",
+       "url": "https://c.mi.com/de/post/62360"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobolist.net",
+       "ref_id": "turn6search6",
+       "snippet": "Xiaomi 17T Pro Display 6.83\" AMOLED CPU MediaTek Dimensity 9500 (3 nm) RAM 12 GB Camera Triple , 50 MP + 50 MP + 12",
+       "title": "Prices List in Lebanon - Latest Prices for Mobile Phones, Tablets & Smart Watches",
+       "url": "https://www.mobolist.net/en/prices-list/lebanon?type=Mobile"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search7",
+       "snippet": "Compare C-Tech Store Nokia Nokia 106, 1.8″ TFT Display, Mediatek MT6261D$19 Compare C-Tech Store Tecno Used USED|Tecno Pop 20C 64GB 64GB$100 Compare C-Tech Store IIIF150",
+       "title": "C-Tech Store - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/49?cat=phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn6search8",
+       "snippet": "If you need a phone for calls, messaging and social media, start with Tecno, Honor, Redmi and Infinix. ... For more storage at a mid-range",
+       "title": "Smartphones Price in Lebanon | From $81 | OutGeeked",
+       "url": "https://outgeeked.net/collections/smartphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn6search9",
+       "snippet": "[Input] Galaxy A07 1 [Input] Galaxy A07s 1 [Input] Galaxy A08 1 [Input] Galaxy A17 1 [Input] Galaxy A27 1 [Input] Galaxy A37 1 [Input]",
+       "title": "Mobile Phones Price in Lebanon: iPhone, Samsung | Rano Cell",
+       "url": "https://ranocell.com/collections/phones?filter.p.m.rano.condition=New"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn6search10",
+       "snippet": "R: El tipo de RAM del REDMI Note 15 Pro es LPDDR4X. ... R: El REDMI Note 15 Pro está disponible con 128 GB/256 GB/512",
+       "title": "REDMI Note 15 Pro Preguntas frecuentes",
+       "url": "https://www.mi.com/cl/support/faq/details/KA-998265/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn6search11",
+       "snippet": "* Infinix * Realme ... XIAOMI REDMI NOTE 15 PRO+ (5G) 12GB RAM 512GB BLACK, 2 YEARS WARRANTY ... XIAOMI REDMI NOTE 15 PRO+ (5G)",
+       "title": "Mr. Phone | List Products Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/products_list/page%3A1?cat_id=274"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.milloo.me",
+       "ref_id": "turn6search12",
+       "snippet": "Promotional flyer page with four smartphone offers arranged in a 2×2 grid on a light blue background. ... Each offer shows a phone image, brand/logo,",
+       "title": "SUPERASALDI",
+       "url": "https://assets.milloo.me/IT/catalogues/f7f66a55cecd336e1e076a1528b3e5d4fb759b3ba4f5594b19d31dc258691a93/dad2b734cd82de379b7e2ca52e1c127c2ab19cd967d60416d14dc35ef635ad0d/catalogue.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.general-security.gov.lb",
+       "ref_id": "turn6search13",
+       "snippet": "Lebanon's leading smartphone distributors ... Promotional brochure cover split into two halves: left side shows Arabia Mobiles branding, smartphone images for Samsung, Nokia, and Infinix,",
+       "title": "Arabia Mobiles",
+       "url": "https://www.general-security.gov.lb/uploads/magazines/128-05-2024.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "downloads.ctfassets.net",
+       "ref_id": "turn6search14",
+       "snippet": "## Other Mobile Phone Offers ... The front is black with a glowing red/orange infinity-shaped graphic and SMART8 branding. ... - Middle column: Tecno Spark",
+       "title": "# Electronics | إلكترونيات",
+       "url": "https://downloads.ctfassets.net/l7jj78cw6vpe/4dYNU3gP3qiMFAiVbKCUJk/9ebd1065e5bfbccc8667c49f5b846cab/001-Cover.pdf#page=79"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.executive-magazine.com",
+       "ref_id": "turn6search15",
+       "snippet": "“The market is always rolling, there’s consistent demand as clients depend on technology the same way everyone depends on a pharmacy,” he says, adding that",
+       "title": "February - April 2022",
+       "url": "https://www.executive-magazine.com/wp-content/uploads/2022/06/EM_February-april-2022.pdf#page=23"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"poco m6 pro\" \"512gb\" \"lebanon\" phonefinity mobileleb m2 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"poco m6 pro\" \"512gb\" \"lebanon\" phonefinity mobileleb m2",
+       "\"tecno camon 30\" \"512gb\" lebanon prince tel $310",
+       "\"redmi note 15 pro 4g\" \"512gb\" Lebanon 961souq m2 mobileleb in stock",
+       "\"realme\" \"512GB\" \"12GB\" Lebanon smartphone Carrefour R12 Pro 512"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search0",
+       "snippet": "As of 1 Nov 2026, the Tecno Camon 30 12GB/512GB costs from $310 at Prince Tel to $322 across 4 shops in Lebanon.",
+       "title": "Tecno Camon 30 12GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/732250ec-aa51-4ea3-be69-b3601a477b1c"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search1",
+       "snippet": "# Tecno Camon 30 512GB\\12R 5G 512GB ... Tecno Camon 30 5G Uyuni Salt White 512GB 12RAM | Prince Tel | $310 | View →",
+       "title": "Tecno Camon 30 512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ee7d5125-b019-4029-8371-0c67c1a5df8f"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search2",
+       "snippet": "As of 29 Nov 2026, the Xiaomi Redmi Note 15 Pro 512GB 4G costs $390 at C-Tech Store, the lowest in-stock price we found in",
+       "title": "Xiaomi Redmi Note 15 Pro 512GB 4G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d5ba3dab-8420-4670-b1da-8b55a8e4c0fc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search3",
+       "snippet": "On 5 December 2026, 32 shops in Lebanon listed 420 new Infinix and Tecno phones that we could compare. ... Tecno Camon 30 12GB/512GB Used",
+       "title": "Infinix and Tecno Phone Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/infinix-tecno-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search4",
+       "snippet": "Image: M2 logo M2 In stock Xiaomi Redmi Note 15 Pro 4G ... Image: 961souq logo 961souq In stock Xiaomi Redmi Note 15 Pro 4G",
+       "title": "Xiaomi Redmi Note 15 Pro 4G price in Lebanon - compare 4 stores",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-redmi-note-15-pro-4g-p8968"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search5",
+       "snippet": "TECNO Camon 30 5g 512GB/12R 5G ... # TECNO Camon 30 5g 512GB/12R 5G",
+       "title": "TECNO Camon 30 5g 512GB/12R 5G price in Lebanon - Selfanistore",
+       "url": "https://www.bromlebnen.com/tecno/tecno-camon-30-5g-512gb-12r-5g-p1071266"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.carrefourlebanon.com",
+       "ref_id": "turn7search6",
+       "snippet": "Image: Realme R12 Pro 512GB+12GB RAM White",
+       "title": "Buy Realme R12 Pro 512GB+12GB RAM White Online | Carrefour Lebanon",
+       "url": "https://www.carrefourlebanon.com/maflbn/en/smartphones/gm-realme-r12-pro-rmx3842-512-12-wh/p/460699"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn7search7",
+       "snippet": "In stock ... [Input] 12GB/512GB ... Xiaomi Redmi Note 15 Pro 4G delivers flagship performance in a mid-range package. ... * Phone/WhatsApp: +961 3 698",
+       "title": "Buy Phone Xiaomi Note 15 Pro | Best Price in Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/collections/phones/products/xiaomi-redmi-note-15-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn7search8",
+       "snippet": "Xiaomi Redmi Note 15 Pro 4G ... Cash on delivery Delivery across Lebanon within 3 days In stock, ready to ship ... [Input] 256GB [Input]",
+       "title": "Xiaomi Redmi Note 15 Pro 4G Lebanon | IT Promax",
+       "url": "https://itpromax.store/en/p/xiaomi-redmi-note-15-pro-4g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.carrefourlebanon.com",
+       "ref_id": "turn7search9",
+       "snippet": "Fulfilled by Carrefour ... Realme R12 Pro 512GB+12GB RAM White",
+       "title": "Buy Smartphones Online - Carrefour Lebanon",
+       "url": "https://www.carrefourlebanon.com/maflbn/en/c/NFLEB1220200"
+      },
+      {
+       "type": "text_result",
+       "domain": "tawasul-shop.com",
+       "ref_id": "turn7search10",
+       "snippet": "Image: Redmi Note 15 Pro 4G 12+512Gb ... Image: Redmi Note 15 Pro 4G 12+512Gb",
+       "title": "Redmi Note 15 Pro 4G 12+512Gb",
+       "url": "https://tawasul-shop.com/ar/-/6004-279535-redmi-note-15-pro-4g-12512gb.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lordcell.com",
+       "ref_id": "turn7search11",
+       "snippet": "Image: Xiaomi Redmi Note 15 Pro 4G in Titanium ... 256GB/8GB 512GB/12GB ... In stock",
+       "title": "Xiaomi Redmi Note 15 Pro 4G | LEBANON – Lord Cell",
+       "url": "https://lordcell.com/products/xiaomi-redmi-note-15-pro-4g"
+      },
+      {
+       "type": "text_result",
+       "domain": "carrefour.ro",
+       "ref_id": "turn7search12",
+       "snippet": "42508860 IPHONE 16 PRO 512GB 8GB BK APP ... 42508721 LDU 12 5G 256GB 8GB BJ REALME",
+       "title": "Anexa 2_produse participante_HM & carrefour.ro",
+       "url": "https://carrefour.ro/corporate/storage/uploads/regulations/2025/04/Anexa_2_produse_25-29.04.2025.pdf?srsltid=AfmBOooETimFMUIEPpojK3cfg-vbex7qsHV8fB5CUpIDLTUaGMxLSa4L#page=32"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn7search13",
+       "snippet": "Below are the detailed technical specifications for the Tecno CAMON 30 5G (Model: CL7 512+12). Feature Operating System | Specification Android 14 (HiOS) --- |",
+       "title": "Tecno CAMON 30 5G User Manual",
+       "url": "https://manuals.plus/asin/B0D1CVCZFN.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn7search14",
+       "snippet": "› Tecno Camon 30 5G User Manual ... - **Memory & Storage:** 12GB RAM (expandable with 12GB virtual RAM) and 512GB Internal Storage",
+       "title": "Tecno Camon 30 5G User Manual",
+       "url": "https://manuals.plus/asin/B0D3CVPDPL.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn7search15",
+       "snippet": "Model: Camon 30 5G (CL7 512+12) | Brand: Tecno ... The phone is equipped with a 5000mAh battery supporting 70W Ultra Speed Charge and offers",
+       "title": "Tecno Camon 30 5G Smartphone User Manual",
+       "url": "https://manuals.plus/asin/B0D1CT92Q1.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn7search16",
+       "snippet": "Figure 2.2: The distinctive rear camera module of the Tecno CAMON 30 5G. ... Internal Storage: 512GB UFS 3.1 Storage.",
+       "title": "Tecno CAMON 30 5G User Manual",
+       "url": "https://manuals.plus/asin/B0D1CVCZFN.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "ssajug.org",
+       "ref_id": "turn7search17",
+       "snippet": "iPHONE 15 (512GB) | | | 19,320 | 1,980.30 | 2 3,763.60 ... Tecno Camon 30 (8GB/128GB) | | | 5,063 | 518.91 | 6,226.88",
+       "title": "\"SSAJUG\" MASTER PRICE LIST, OCTOBER  |  |  |  |  |",
+       "url": "https://ssajug.org/doc/SSAJUG%20FLEXIPAY%20MASTER%20PRICE%20LIST%20OCT_2024.pdf#page=20"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube18",
+       "snippet": "# Tecno Camon 30 & Camon 30 Premier Unboxing । ... Price: 512GB ROM +12GB RAM, price 69,999/- (*VAT applicable).",
+       "title": "Tecno Camon 30 & Camon 30 Premier Unboxing । হবে কি মার্কেট কিলার! - YouTube",
+       "url": "https://www.youtube.com/watch?v=D7AB7sDl-Bc"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon \"512GB\" \"12GB\" sealed site:olx.com.lb mobile phone price \"150\" \"145\" ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon \"512GB\" \"12GB\" sealed site:olx.com.lb mobile phone price \"150\" \"145\"",
+       "512GB smartphone $149 \"real ram\" 12GB 512gb low price aliexpress budget new smartphone Blackview Doogee Cubot 2026",
+       "Lebanon \"HOTWAV A17\" \"512GB\" \"HOTWAV\" phone C Tech"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search0",
+       "snippet": "Compare C-Tech Store Nokia Nokia 106, 1.8″ TFT Display, Mediatek MT6261D$19 Compare C-Tech Store Tecno Used USED|Tecno Pop 20C 64GB 64GB$100 Compare C-Tech Store IIIF150",
+       "title": "C-Tech Store - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/49?cat=phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search1",
+       "snippet": "# Mobile Phones & Accessories for Sale in Tripoli ... Lebanon ... Price ... USD 145 ... * Image: Vintage Motorola V-3 Razzr Flip Phone",
+       "title": "169 Mobile Phones & Accessories for Sale in Tripoli | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/tripoli/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cheery.day",
+       "ref_id": "turn8search2",
+       "snippet": "هاتف HOTWAV A17 Pro Max بسعة 128GB ... هاتف HOTWAV Cyber 16 Pro، ذاكرة 24GB وسعة 512GB",
+       "title": "موبايلات",
+       "url": "https://cheery.day/%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "motivs.eu",
+       "ref_id": "turn8search3",
+       "snippet": "### HOTWAV A17 Pro Max smartphone, 4/128 GB, 6.75\", black ... ### HOTWAV Cyber 16 Pro rugged smartphone, 512 GB, black",
+       "title": "Hotwav products | Motivs.eu",
+       "url": "https://motivs.eu/en/hotwav"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search4",
+       "snippet": "## Bundle HOTWAV A17 pro max ... * Image: POCO F8 pro 512gb ... * Image: Poco C71",
+       "title": ". بيروت . - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-.-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA-./?page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itechguides.com",
+       "ref_id": "turn8search5",
+       "snippet": "The indexed official Cubot store listing showed a regular price of €219.99 and a sale price of €149.99. The launch announcement, by contrast, described AliExpress",
+       "title": "Hafury V1 Explained: Specs, Price, RAM, Rear Screen",
+       "url": "https://www.itechguides.com/hafury-v1-explained-cubots-women-focused-android-phone-specs-price-and-what-to-know-before-buying/"
+      },
+      {
+       "type": "text_result",
+       "domain": "sekin.in",
+       "ref_id": "turn8search6",
+       "snippet": "The Cubot KingKong Star is a real 2023 rugged smartphone, not a 2026 launch. ... Cubot announced the KingKong Star on July 18, 2023, with",
+       "title": "Cubot KingKong Star Review: Specs, Battery and 2026 Buying Advice",
+       "url": "https://sekin.in/cubot-kingkong-star-review-what-its-first-5g-rugged-phone-actually-offers/"
+      },
+      {
+       "type": "text_result",
+       "domain": "multicomercioamd.com",
+       "ref_id": "turn8search7",
+       "snippet": "HOTWAV A17 Pro Max 6.75'' 120Hz Display Ultra-Thin Smartphone 4GB RAM 256GB ROM Android 15 Octa-core Mobile Phone 5160mAh 1080P Bluetooth 5.4 Cellphone with 3.5mm",
+       "title": "Móviles Hotwav | MULTICOMERCIO AMD",
+       "url": "https://multicomercioamd.com/en/collections/moviles-hotway"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search8",
+       "snippet": "# Mobile في لبنان ... USD 150 قابل للتفاوض ... * Image: honor + huawei 2 phone 50$ ... Price on request ... * Image:",
+       "title": "Mobile - موبايلات للبيع في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/mobile-phones-accessories/mobile-phones/q-mobile/?page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.avxperten.com",
+       "ref_id": "turn8search9",
+       "snippet": "Hotwav A17 Pro Max Smartphone – 6.75\" Display, 16GB RAM, 128GB Storage – Black ... Hotwav Cyber 16 Pro Smartphone - 6.6\" Display, 8GB RAM,",
+       "title": "Buy Hotwav Smartphones with Fast Delivery",
+       "url": "https://www.avxperten.com/hotwav-smartphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "listas.mundodocelular.com",
+       "ref_id": "turn8search12",
+       "snippet": "| 161909 | MacBook Pro prateado, tela com imagem azul e preta | MACBOOK PRO M1PRO 14\" -10C-16G 3.2 2021 16RAM / 512GB SSD SWAP",
+       "title": "Lista de produtos",
+       "url": "https://listas.mundodocelular.com/?export=pdf&order_by=id_product&order_dir=DESC&show_all=1#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "astutepicks.com",
+       "ref_id": "turn8search10",
+       "snippet": "A phone advertised as “8GB RAM” may actually have 4GB, with software tricks padding the reported number. ... The term generally means phones sold under",
+       "title": "Are Generic Android Phones Sold On EBay Any Good?",
+       "url": "https://astutepicks.com/are-generic-android-phones-sold-on-ebay-any-good/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidauthority.com",
+       "ref_id": "turn8search11",
+       "snippet": "Image: galaxy S20 LPDDR5 Samsung Unpacked 2020 ... At the time of writing, LPDDR5X is the fastest available type of RAM, but LPDDR4X is still",
+       "title": "Smartphone marketing demystified: The specs that matter, those that don't",
+       "url": "https://www.androidauthority.com/smartphone-specs-demystified-3456898/"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.alboradainfo.com",
+       "ref_id": "turn8search13",
+       "snippet": "| 814786 | Cartão Microsd 512GB Keepdata Rush A2 V30 170MB/s | 75.99 | ... | 850494 | Celular Hotwav A17 Pro Max LTE Dual",
+       "title": "Lista de precios",
+       "url": "https://api.alboradainfo.com/storage/price-list/lista_precios_cat_0.pdf?v=1777074475340#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.atacadoconnect.com",
+       "ref_id": "turn8search14",
+       "snippet": "| 1409932 | Smartphone Hotwav A17 Pro Max Global 64GB 3GB RAM Dual SIM Pantalla... ... | 1353174 | Smartphone Hotwav Hyper 8 Ultra 512GB",
+       "title": "Semana Black Connect · Lista Completa De Ofertas",
+       "url": "https://cdn.atacadoconnect.com/v3/baixar/Lista_Semana_Black_Connect_ES.pdf?v=f2590130#page=192"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn8search15",
+       "snippet": "| 62453624 | 6971593174765 | HOTWAV A17 PRO MAX 64GB 4G/LTE BLACK | 64.00 | 96.00 | 7 DIAS | ... | 62453620 | 199275048142",
+       "title": "P:\\PROFIT_A\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/fd7d742a-1e84-4228-ac62-be1edfb4cb59/BOLEITA-TECNO-HOGAR%2003-10-26.pdf?ver=1791037980652#page=26"
+      },
+      {
+       "type": "text_result",
+       "domain": "listas.mundodocelular.com",
+       "ref_id": "turn8search16",
+       "snippet": "| 159647 | Telefone escuro | HOTWAV A17 PRO MAX DUAL CHIP 64GB 4G | Produtos | ABC | U$ 89.00 | | 159654 |",
+       "title": "Lista de produtos",
+       "url": "https://listas.mundodocelular.com/?export=pdf&page=26#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn8search17",
+       "snippet": "| 95681 | 8806097896449 | SAMSUNG GALAXY S26 ULTRA 12GB + 512 5G DUAL SIM LIGHT | 2.00 | 1,499.00 | | ... | 95521",
+       "title": "P:\\PROFIT\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/5d7098f7-727a-464a-ba69-e345cdb5795e/CHAGUARAMOS%20TECNO%2001-10-2026.pdf?ver=1790864056035#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news18",
+       "snippet": "In this case, those elements are the rugged Android smartphone and the small action camera. ... As rugged designs go, this one doesn't have a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/86qJbzZYzmt4qddeMRRJ1HhHH2WFJRoTaJH9spQIetcKHXAmMyB7RnZsoNVBdrmAdgC_0gAAgRnM7YSEUG08LWKt-JLvqwE2Um-IRLbDl2Jbqi3IzidfXH0rphz3JBj5",
+       "title": "RugOne Xsnap 7 Pro rugged phone & action cam review",
+       "url": "https://www.techradar.com/pro/phone-communications/rugone-xsnap-7-pro-rugged-phone-and-action-cam-review"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:tecno-mobile.com CAMON 30 5G \"512\" \"12GB Extended\" ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:tecno-mobile.com CAMON 30 5G \"512\" \"12GB Extended\"",
+       "site:prince-tel.com OR site:princetel.com \"camon 30\" \"512\"",
+       "\"hafury v1\" Lebanon cubot price 512GB",
+       "site:mobileleb.com \"Tecno Spark 50C\" \"8GB Extended RAM\" 12GB"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn9search0",
+       "snippet": "مواصفات وسعر Cubot Hafury V1 كوبوت هافيوري في 1",
+       "title": "سعر ومواصفات كوبوت هافيوري في 1 | ميزات وعيوب Cubot Hafury V1 | اراموبي",
+       "url": "https://aramobi.com/product/cubot-hafury-v1-specs-price/"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn9search1",
+       "snippet": "## Cubot Hafury V1",
+       "title": "كوبوت هافيوري في 1 souq | اراموبي",
+       "url": "https://aramobi.com/mobile-price/610899/%D9%83%D9%88%D8%A8%D9%88%D8%AA-%D9%87%D8%A7%D9%81%D9%8A%D9%88%D8%B1%D9%8A-%D9%81%D9%8A-1-souq/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn9search2",
+       "snippet": "# Tecno Spark 50C 12GB/128GB (8GB Extended RAM) + Cover and Protection Included + 100 Days Screen Replacement Warranty",
+       "title": "Buy Tecno Spark 50C 12GB/128GB at the Best Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/tecno-mobile-phones/products/tecno-spark-50c-12gb-128gb-8gb-extended-ram?_fid=4524b8ed3&_pos=8&_ss=c"
+      },
+      {
+       "type": "text_result",
+       "domain": "phonesdata.com",
+       "ref_id": "turn9search3",
+       "snippet": "A 512GB version of the Cubot Hafury V1 is not officially available — 256GB is the maximum storage option.",
+       "title": "Cubot Hafury V1 – Specs, Price, Release Date & Review",
+       "url": "https://phonesdata.com/en/smartphones/cubot/hafury-v1-5464474/"
+      },
+      {
+       "type": "text_result",
+       "domain": "xn--90azbih.xn--p1ai",
+       "ref_id": "turn9search4",
+       "snippet": "# Cubot Hafury V1",
+       "title": "Cubot Hafury V1 (2024) — характеристики — ОТБОР.РФ",
+       "url": "https://xn--90azbih.xn--p1ai/phones/cubot-hafury-v1/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn9search5",
+       "snippet": "## Tecno Spark 50C 12GB/128GB (8GB Extended RAM) + Cover and Protection Included...",
+       "title": "TECNO Lebanon | Tecno Mobiles Best Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/tecno-mobile-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn9search6",
+       "snippet": "## Tecno Spark 50C 12GB/128GB (8GB Extended RAM) + Cover and Protection Included...",
+       "title": "Latest Mobile Phones Prices in Lebanon | MobileLeb – Mobileleb",
+       "url": "https://mobileleb.com/collections/all-mobile-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.mobiprin.com",
+       "ref_id": "turn9search7",
+       "snippet": "Home / Cubot / cubot hafury v1 ... # cubot hafury v1",
+       "title": "cubot hafury v1 specs and prices | Mobiprin",
+       "url": "https://en.mobiprin.com/phone/cubot-hafury-v1/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn9search8",
+       "snippet": "## Tecno Spark 50C 12GB/128GB (8GB Extended RAM) + Cover and Protection Included...",
+       "title": "Mobile Phones – Mobileleb",
+       "url": "https://mobileleb.com/collections/mobile-phones?filter.p.vendor=Tecno"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn9search9",
+       "snippet": "## Tecno Spark 50C 12GB/128GB (8GB Extended RAM) + Cover and Protection Included...",
+       "title": "TECNO Lebanon | Tecno Mobiles Best Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/tecno-mobile-phones?filter.v.option.color=Orange&variant=41372873326724"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn9search10",
+       "snippet": "## Tecno Spark 50C 12GB/128GB (8GB Extended RAM) + Cover and Protection Included...",
+       "title": "Latest Mobile Phones Prices in Lebanon | MobileLeb – Mobileleb",
+       "url": "https://mobileleb.com/collections/all-mobile-phones?filter.v.option.color=Orange&variant=40576592937092"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.phonespectra.com",
+       "ref_id": "turn9search11",
+       "snippet": "Image: Cubot Hafury V1, picture 1 ... # Cubot Hafury V1",
+       "title": "Cubot Hafury V1 specs and features | PhoneSpectra",
+       "url": "https://www.phonespectra.com/phones/cubot-hafury-v1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn9youtube12",
+       "snippet": "With the launch of the Hafury V1, Cubot is bringing a new mid-range mobile phone to the market, with typical Cubot features and a relatively",
+       "title": "Cubot Hafury V1 - Budget phone with dual screens - YouTube",
+       "url": "https://www.youtube.com/watch?v=2PEIMM8j05o"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ing.pl",
+       "ref_id": "turn9search13",
+       "snippet": "| 40 | CUBOT HAFURY V1 | Cubot | 2024 | Android 14.0 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.ing.pl/_fileserver/item/ao4cqkn#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn9youtube14",
+       "snippet": "CUBOT HAFURY V1 ... In this video, I will introduce a new Cubot Hafury V1 cell phone.",
+       "title": "I IMPORTED A CELL PHONE FOR MOBILADOR!!! CUBOT HAFURY V1 - YouTube",
+       "url": "https://www.youtube.com/watch?v=MOIYlK4Pu98"
+      },
+      {
+       "type": "text_result",
+       "domain": "ing.ro",
+       "ref_id": "turn9search15",
+       "snippet": "<tr><td>CUBOT HAFURY V1</td><td>Cubot</td><td>2024</td><td>Android 14.0</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://ing.ro/dam/ingro/doc/Dispozitive-Android_SoftPos.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "hafury.com",
+       "ref_id": "turn9search16",
+       "snippet": "V1 ... HAFURY",
+       "title": "TEST REPORT",
+       "url": "https://hafury.com/public/uploads/20240417/6eb57cd5ec4470ea20e8f6136c3a923c.PDF#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hafury.com",
+       "ref_id": "turn9search17",
+       "snippet": "| V1 | | Brand | HAFURY |",
+       "title": "Customer:  PUTIAN MAODE TECHNOLOGIES(CHONGQING) CORPORATION",
+       "url": "https://www.hafury.com/public/uploads/20240417/7a70c4e670467cedb3d8673ee7c74df2.PDF#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "hafury.com",
+       "ref_id": "turn9search18",
+       "snippet": "| V1 | | Brand | HAFURY |",
+       "title": "Customer:  PUTIAN MAODE TECHNOLOGIES(CHONGQING) CORPORATION",
+       "url": "https://hafury.com/public/uploads/20240417/7a70c4e670467cedb3d8673ee7c74df2.PDF#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.azercell.com",
+       "ref_id": "turn9search19",
+       "snippet": "<tr><td>HAFURY</td><td>Hafury</td><td>V1</td><td>Phone</td><td>1080x2408</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.azercell.com/assets/files/kinon/kinon_android_pdf_aze.pdf#page=154"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn9reddit20",
+       "snippet": "Here is the link (Aliexpress): Cubot Hafury V1 8/256GB NFC Best price with coupon code: FUES08 or OUTDOOR8 or ODFW08 + Paste $10/139 coupon \"HAFURYV1\"",
+       "title": "Cubot Hafury V1 8/256GB NFC for 141.48 USD with coupon",
+       "url": "https://www.reddit.com/r/couponsfromchina/comments/1c58vm5"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 147",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wbllfvNLotJj65Yf6rditGPVRtDTnA8fpnuCwjBGtjigH-ktsSUD2ATxojCGbG2OLaQJn4pdhB5ORgxIH0aqy_lHLpQnswUL3d6goaItUeknOAi2qscVQtH96hVKKsJy68Z9d_jPqHFZMAzAWesOIewzRwOBRiKiERchE6AU3vM",
+       "title": "Tecno Camon 30 12GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/732250ec-aa51-4ea3-be69-b3601a477b1c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 555",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1cMAYlNWKmIPHMukGqV2V9ErltG0CI-xy2ZeCUGAWoLg5dKrqzJYPjGCxg2Bq_YfE2y7lXJ_-Grwu4-F4bwySxkP4Z-J1whB9Muv7NVWnqldrNx-_gl6_ek2kR7EKrREbS3fQUzlXWryMl6b9YEOE2ikA2kKC42P1fML_Wz40no",
+       "title": "Buy Phone Xiaomi Note 15 Pro | Best Price in Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/collections/phones/products/xiaomi-redmi-note-15-pro"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "TECNO CAMON 30 5G official specs 512 12 extended TECNO",
+     "action": {
+      "type": "search",
+      "query": "TECNO CAMON 30 5G official specs 512 12 extended TECNO"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tecno-mobile.com",
+       "ref_id": "turn10search0",
+       "snippet": "# CAMON 30 5G ... * 512GB ROM+24GB RAM* (12GB+12GB Extended)",
+       "title": "CAMON 30 5G | Tech Specs | Official TECNO",
+       "url": "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-30-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tecno.com",
+       "ref_id": "turn10search1",
+       "snippet": "# CAMON 30 ... * Helio G99 Ultimate Octa-Core ... * 256GB ROM+24GB RAM*(12GB+12GB Extended)",
+       "title": "TECNO Camon 30  | Tech Specs | Official TECNO",
+       "url": "https://www.tecno.com/phones/tech-specs/techspecs/camon-30/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tecno.com",
+       "ref_id": "turn10search2",
+       "snippet": "# CAMON 30 5G ... * 512GB ROM+24GB RAM* (12GB+12GB Extended)",
+       "title": "CAMON 30 5G - TECNO Mobile",
+       "url": "https://www.tecno.com/et-en/phones/tech-specs/techspecs/camon-30-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tecno-mobile.com",
+       "ref_id": "turn10search3",
+       "snippet": "# CAMON 30 5G ... * 512GB ROM+24GB RAM* (12GB+12GB Extended) ... About TECNO",
+       "title": "CAMON 30 5G - TECNO Mobile",
+       "url": "https://www.tecno-mobile.com/tz/simu/tech-specs/techspecs/camon-30-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tecno-mobile.com",
+       "ref_id": "turn10search4",
+       "snippet": "CAMON 30 5G ... CAMON 30 CAMON 30 5G CAMON 30 Pro 5G CAMON 30 Premier 5G ... Up to 512GB+24GB (12GB Extended RAM) ...",
+       "title": "TECNO Camon 30 5G | Best Phones with Curved Screen",
+       "url": "https://www.tecno-mobile.com/phones/product-detail/product/camon-30-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tecno-mobile.com",
+       "ref_id": "turn10search5",
+       "snippet": "# CAMON 30 5G ... * 512 GB ROM + +24GB RAM*(12 GB + +12 GB Extendida)",
+       "title": "CAMON 30 5G - TECNO Mobile",
+       "url": "https://www.tecno-mobile.com/ec/telefonos/tech-specs/techspecs/camon-30-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tecno-mobile.com",
+       "ref_id": "turn10search6",
+       "snippet": "# CAMON 30 5G ... * 512GB de armazenamento + 24GB de RAM* (12GB+12GB estendida)",
+       "title": "CAMON 30 5G - TECNO Mobile",
+       "url": "https://www.tecno-mobile.com/br/telefones/tech-specs/techspecs/camon-30-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tecno-mobile.com",
+       "ref_id": "turn10search7",
+       "snippet": "# CAMON 30 5G ... * 512 Go ROM +24 Go RAM * (12 Go + 12 Go étendue)",
+       "title": "CAMON 30 5G - TECNO Mobile",
+       "url": "https://www.tecno-mobile.com/ci/telephones/tech-specs/techspecs/camon-30-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tecno.com",
+       "ref_id": "turn10search8",
+       "snippet": "# CAMON 30 5G",
+       "title": "CAMON 30 5G",
+       "url": "https://www.tecno.com/ph/phones/tech-specs/techspecs/camon-30-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn10search12",
+       "snippet": "Below are the detailed technical specifications for the Tecno CAMON 30 5G (Model: CL7 512+12).",
+       "title": "Tecno CAMON 30 5G User Manual",
+       "url": "https://manuals.plus/asin/B0D1CVCZFN.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn10search9",
+       "snippet": "The Tecno CAMON 30 5G operates on Android 14 with HiOS. ... Below are the detailed technical specifications for the Tecno CAMON 30 5G (Model:",
+       "title": "Tecno CAMON 30 5G User Manual",
+       "url": "https://manuals.plus/asin/B0D1CVCZFN"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tecno-mobile.com",
+       "ref_id": "turn10search10",
+       "snippet": "# CAMON 30 Pro 5G ... * 512GB ROM+24GB RAM* (12GB+12GB Extended)",
+       "title": "TECNO Camon 30 Pro 5G | Tech Specs | Official TECNO",
+       "url": "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-30-pro-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn10search13",
+       "snippet": "Detailed technical specifications for the Tecno Camon 30 5G. ... <tr><td>Item Model Number</td><td>CL7 512+12</td></tr>",
+       "title": "Tecno Camon 30 5G Smartphone User Manual",
+       "url": "https://manuals.plus/asin/B0D1CT92Q1.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tecno-mobile.com",
+       "ref_id": "turn10search11",
+       "snippet": "CAMON 30 5G ... CAMON 30 5G CAMON 30 Premier 5G ... Leveraging years of TECNO's portrait data and collaboration with leading color research institutes,",
+       "title": "TECNO CAMON 30 5G (SA-EN)",
+       "url": "https://www.tecno-mobile.com/sa-en/phones/product-detail/product/camon-30-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn10search14",
+       "snippet": "Model: Camon 30 5G (CL7 512+12) | Brand: Tecno",
+       "title": "Tecno Camon 30 5G Smartphone User Manual",
+       "url": "https://manuals.plus/asin/B0D1CT92Q1.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn10search15",
+       "snippet": "| RAM Size | 12 GB (expandable) | | Storage Capacity | 512 GB | ... Your Tecno Camon 30 5G comes with a standard",
+       "title": "Tecno Camon 30 5G User Manual",
+       "url": "https://manuals.plus/asin/B0D3CVPDPL.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn10search16",
+       "snippet": "› Tecno Camon 30 5G User Manual ... - **Memory & Storage:** 12GB RAM (expandable with 12GB virtual RAM) and 512GB Internal Storage",
+       "title": "Tecno Camon 30 5G User Manual",
+       "url": "https://manuals.plus/asin/B0D3CVPDPL.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn10search17",
+       "snippet": "Bullet points: “HyperEngine 5.0 Lite / Gaming Turbo,” “512GB ROM +24GB RAM* / *12GB+12GB Extended,” “+27% / Image Capturing Speed,” and “+18% / APP Start-up",
+       "title": "Tecno Camon 30 5G Smartphone User Manual",
+       "url": "https://manuals.plus/asin/B0D1CT92Q1.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn10youtube18",
+       "snippet": "# TECNO CAMON 30 | Official Unveiling",
+       "title": "TECNO CAMON 30 | Official Unveiling - YouTube",
+       "url": "https://www.youtube.com/watch?v=Ax-oSH4d5-w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn10youtube19",
+       "snippet": "Tecno Camon 30 5G also features a 6.78\" FHD+ AMOLED Display with 120Hz refresh rate, 50MP triple rear camera with OIS, 5000mAh battery with 70W",
+       "title": "Tecno Camon 30 5G Unboxing UNBOXING & CAMERA TEST | Zeibiz - YouTube",
+       "url": "https://www.youtube.com/watch?v=1-SJwlsTLDU"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn10search20",
+       "snippet": "Tecno Camon 30, Tecno Camon 30S Pro, Tecno Camon 30 5G, Tecno Camon 30 Pro 5G and Tecno Camon 30 Premier 5G are Android-based smartphones",
+       "title": "Tecno Camon 30",
+       "url": "https://en.wikipedia.org/wiki/Tecno_Camon_30"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn10search21",
+       "snippet": "* Tecno Camon 12 ... * Tecno Camon 30 Pro 5G",
+       "title": "Tecno Mobile",
+       "url": "https://en.wikipedia.org/wiki/Tecno_Mobile"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn10reddit22",
+       "snippet": "If you have the 512 GB variant, stick to Tecno Camon 30 5G.",
+       "title": "CAMON 30 5G or CAMON 40 4G?",
+       "url": "https://www.reddit.com/r/TECNOphone/comments/1mafsak"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn10search23",
+       "snippet": "* Camon 12 Pro: 161 g (5.7 oz) ... * \"Tecno Camon 12 Pro Specs Review \" Features & Prices\".",
+       "title": "Tecno Camon 12",
+       "url": "https://en.wikipedia.org/wiki/Tecno_Camon_12"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn10news24",
+       "snippet": "8GB, 12GB ... 256GB, 512GB (non expandable) ... 178g ... On the front, the 6.78-inch AMOLED display is gorgeous and bright, with a 1.5K resolution",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cGwUstGS2KRcI_qt2r1-Qly_MkZ3YUxvQ35AhU2saZuOvREJUY_Tgznag263_V6jcp0tLKJ3xPO-XD75id2oaXt2Yo7gxA_APGkcsFknq3gkb3AN3iiII9SNjatYrXcR",
+       "title": "The more I use the Tecno Camon 50 Ultra, the more it feels like an affordable Galaxy S26 Ultra",
+       "url": "https://www.androidcentral.com/phones/tecno-phones/tecno-camon-50-ultra-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn10reddit25",
+       "snippet": "I'm not sure if it's because of the MWC that is currently happening and their release of the Tecno Camon 40 series but, it's still",
+       "title": "is tecno camon 30 5g still worth it this 2025?",
+       "url": "https://www.reddit.com/r/TECNOphone/comments/1j32bca"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn10news26",
+       "snippet": "The Tecno Camon 50 Ultra is a Galaxy S26 Ultra look-alike stuffed to the brim with AI Date: Fri Mar 6 12:14:00 2026 UTC ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DSntixs6JH2KTG7lj8L8CWq_5k3icZnbYbvK-aYQBTjQo-_MPxuXRr1VcrQYBbPisDZ9slB104uYEDMPmZ87EAsw-iiI2bpZ4prQ906mGEX_myhEiskBi4KYGh66U_dR",
+       "title": "The Tecno Camon 50 Ultra is a Galaxy S26 Ultra look-alike stuffed to the brim with AI",
+       "url": "https://www.androidcentral.com/phones/tecno-phones/tecno-camon-50-series-launch"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn10search27",
+       "snippet": "Video: 1080p @ 30 FPS ... * \"TECNO CAMON 50 Tech Specs\". tecno-mobile.com. ... * \"TECNO CAMON 50 4G, CAMON 50 Ultra 5G priced from",
+       "title": "Tecno Camon 50",
+       "url": "https://en.wikipedia.org/wiki/Tecno_Camon_50"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn10search28",
+       "snippet": "* \"Tecno Camon 12 - Full phone specifications\". ... * \"Tecno Camon 19 Pro 5G - Full phone specifications\".",
+       "title": "List of Android smartphones",
+       "url": "https://en.wikipedia.org/wiki/List_of_Android_smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn10news29",
+       "snippet": "[Image 0: Tecno Camon Slim 5G in burgundy, blue, black and white]",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uXKNY5RafTaoHwfDY7c8k-fQuLLkWzzTHJVuDIxJpChGmuJZprFGGJHUZ2SpiLSqAelx3jXBgV3BWnco3XjO1PQCsq8iy0bUs2UoUQBp_d_zsqkp-bTz76eEFcqdy9lz",
+       "title": "This new slim phone puts a 6,000mAh battery in a seriously thin frame",
+       "url": "https://www.androidcentral.com/phones/tecno-phones/this-new-slim-phone-puts-a-6-000mah-battery-in-a-seriously-thin-frame"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn10search30",
+       "snippet": "Successor | Tecno Camon 30 ... Camon 20 Premier 5G: 512 GB",
+       "title": "Tecno Camon 20",
+       "url": "https://en.wikipedia.org/wiki/Tecno_Camon_20"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn10reddit31",
+       "snippet": "I'm a user of Tecno camon 30 5g we don't have the os update Android 15/ hios 15 we are the only tecno camon 30",
+       "title": "TECNO CAMON 30 5G OS UPDATE RELEASE..?",
+       "url": "https://www.reddit.com/r/TECNOphone/comments/1kldk14"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn10reddit32",
+       "snippet": "(im using tecno camon 30 5g my battery Already down to 20% and i fell asleep, i suddenly woke up and checked the percentage of",
+       "title": "Bugs and Issues",
+       "url": "https://www.reddit.com/r/TECNOphone/comments/1kq6i1l/bugs_and_issues/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn10reddit33",
+       "snippet": "I've used many phones, a Redmi Note 13 (Pro as well), Redmi Note 9S, Poco F3, Iphone SE 2020, Iphone X, Iphone 12, Iphone 14",
+       "title": "Bought a Tecno Camon 30 Pro 5G AMA",
+       "url": "https://www.reddit.com/r/TECNOphone/comments/1fiiml3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn10news34",
+       "snippet": "Fortunately, battery life on the Tecno Spark 50 5G is one area where the phone performs well. ... However, if you can splurge for something",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uB0H0M8fRNEWeow5pfi3VRw7XryHGTDJ-3103F1GZsb_ahUndRli_no6iVMIE9wBhAlgFL5SXWT-ardgfbVKEW61qTfFdfxkvIqPNHfI59WlArSEeOm2_rb1dcc-etE1",
+       "title": "The Tecno Spark 50 5G is a sleek budget phone and an exercise in patience",
+       "url": "https://www.androidcentral.com/phones/tecno-phones/tecno-spark-50-5g-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn10news35",
+       "snippet": "[Image 0: Ella Briefing on the TECNO Camon 40 Premier] ... The company has already teased new devices such as the Camon 50 Ultra 5G,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tgxE09Hhm0BYkfnXGyN0i5R4uAEAFf9bB1pAfAL4aoiouXhsfRt3yDyt8Osy5Y7gCttSz8poDAoAAnM3vW2dCcCPAxZcOh_bIBirYS2_qwEn-yXbMclO9vCTHHuKD1cZ",
+       "title": "How Tecno's partnership with Google Cloud is taking its 'practical AI' to new heights",
+       "url": "https://www.androidcentral.com/phones/tecno-phones/tecno-mwc-2026-interview"
+      },
+      {
+       "type": "text_result",
+       "domain": "los40.com",
+       "ref_id": "turn10news37",
+       "snippet": "Tecno presenta el Camon 40 y un prototipo de triple pliegue en el MWC 2025 ... Tecno también está presentando el 'Starry Optical Fiber', un",
+       "thumbnail_url": "https://los40.com/resizer/v2/VZA6BZOFNBF3FIZP4IEQAUQFBE.jpg?auth=92a456ee15588ef6cfb51ecfc995b80ab59b0d4f78c8b789abc35b9ff87877ea&width=500",
+       "title": "Tecno presenta el Camon 40 y un prototipo de triple pliegue en el MWC 2025",
+       "url": "https://los40.com/2025/03/05/tecno-presenta-el-camon-40-y-un-prototipo-de-triple-pliegue-en-el-mwc-2025/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tecno-mobile.com",
+       "ref_id": "turn10view0",
+       "snippet": "Total lines: 349",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cyPay3kuj5sMGIY-SCJHGs87lQNw-l8tGk80-MikE2RMnD0UEAoA8oGu075bqatEO2id-2EUVy-1CHAsZBMKexWNMwZ_w_7WmAr9T2metbZOxFssweyNknH1FygwibTk",
+       "title": "CAMON 30 5G | Tech Specs | Official TECNO",
+       "url": "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-30-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "princetelegroup.com",
+       "ref_id": "turn10view1",
+       "snippet": "Total lines: 233",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/X_bYgd21oVfd4AkdrMQol0tALP9gx1vscqXePDJQurZNaCJQw7mEFSMcRV0jkJcTSIpNEdjeY-EkSQS5pBHO-GqKuxbYp0Nv_PkhI9pKdpyFx5B4SfttntGIjLEFZWs_8sdjjyU6kEtVLVnvF_PeJw",
+       "title": "princetelegroup.com",
+       "url": "https://princetelegroup.com/product/tecno-camon-30-5g-uyuni-salt-white-512gb-12ram"
+      },
+      {
+       "type": "text_result",
+       "domain": "selfanistore.com",
+       "ref_id": "turn10view2",
+       "snippet": "Total lines: 154",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1Bdmt1MMbizJlthjooNb4mPexodZ0_HXtwYNhqpCfAeFIng86gwq52AxyAx9miqnk8kYoN1lVhRUOpmn2bGrcVFQVmtvWm6LmA1Z_-6UgpPWK6u919ObTk1ZkFIemr5n",
+       "title": "TECNO Camon 30 5g 512GB/12R 5G – Selfani",
+       "url": "https://selfanistore.com/products/tecno-camon-30-5g-free-earbuds"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view3",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'$310'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "$310"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "princetelegroup.com",
+       "ref_id": "turn11view0",
+       "snippet": "Total lines: 232",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-WSDHHZZ9IC7hjPgge5GEoL6r0PFWOBMETpzv0Beq15kQ2ecz97VkM4-Y2kfN7YkpEGLAwI66ofqYCR1rjERUamT-zsz3gCLdA7je-bqtSCW8zG633NBFIqosLhcFjjrJQluRLgXZ2nttEdgOBNfuA",
+       "title": "princetelegroup.com",
+       "url": "https://princetelegroup.com/product/tecno-camon-30-5g-uyuni-salt-white-512gb-12ram"
+      },
+      {
+       "type": "text_result",
+       "domain": "selfanistore.com",
+       "ref_id": "turn11view1",
+       "snippet": "Total lines: 153",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-nQyx_S93CRqh_SRBFxqLG6S9micnV1ZR_0eXKUO8rFmYMEtyn7xV4G6URegQ4C7QPaBCwhMN8LbNVfiQiTxJF-fs9qxRpv7mvoM1hPjwik9EqF_4LXETefyDrQAw7Ad",
+       "title": "TECNO Camon 30 5g 512GB/12R 5G – Selfani",
+       "url": "https://selfanistore.com/products/tecno-camon-30-5g-free-earbuds"
+      },
+      {
+       "type": "text_result",
+       "domain": "princetelegroup.com",
+       "ref_id": "turn11view2",
+       "snippet": "Total lines: 232",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ADjA9FUewA3eaGxwrWswPrB60B_2wmEqg_UP2-Gdi_7QkUp8nMRYSYOHKEJsCCEOSVID6_FzvGU5k8m1acabMRi7Ire8RK818MCFZ466Lapi3OCDwDWmsXr4tBV9rvP5-Jo-rHKZJIQRZIwPfT1z-Q",
+       "title": "princetelegroup.com",
+       "url": "https://princetelegroup.com/product/tecno-camon-30-5g-uyuni-salt-white-512gb-12ram"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:mi.com/global \"POCO M8 Pro 5G\" 12GB 512GB specs ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:mi.com/global \"POCO M8 Pro 5G\" 12GB 512GB specs",
+       "site:961souq.com/products \"redmi note 15 pro 4g\" 12GB 512GB Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn12search0",
+       "snippet": "8GB+256GB | 12GB+512GB LPDDR4X + UFS2.2*Available storage and RAM are less than the total memory due to storage of the operating system and software pre-installed",
+       "title": "All Specs, Features of POCO M8 Pro 5G | Xiaomi Global",
+       "url": "https://www.mi.com/global/product/poco-m8-pro-5g/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn12search1",
+       "snippet": "A: The POCO M8 Pro 5G comes with 8 GB/12 GB of RAM. ... A: The POCO M8 Pro 5G is available with 256 GB/512",
+       "title": "POCO M8 Pro 5G FAQ",
+       "url": "https://www.mi.com/global/support/faq/details/KA-649316/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn12search2",
+       "snippet": "8GB+256GB | 12GB+512GB LPDDR4X + UFS2.2*Available storage and RAM are less than the total memory due to storage of the operating system and software pre-installed",
+       "title": "Poco M8 Pro 5g Specs, Features | Xiaomi Malaysia",
+       "url": "https://www.mi.com//my/product/poco-m8-pro-5g/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn12search3",
+       "snippet": "Featuring advanced silicon-carbon battery technology, POCO M8 Pro 5G gains a significant boost in capacity for an unprecedented, ultra-long battery life and endurance in low",
+       "title": "All Specs, Features of POCO M8 Pro 5G | Xiaomi Global",
+       "url": "https://www.mi.com/global/product/poco-m8-pro-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn12search4",
+       "snippet": "8GB+256GB | 12GB+512GB LPDDR4X + UFS2.2*Available storage and RAM are less than the total memory due to storage of the operating system and software pre-installed",
+       "title": "POCO M8 Pro 5G Specs, Features | Xiaomi UK",
+       "url": "https://www.mi.com/uk/product/poco-m8-pro-5g/specs/%3Fsrsltid%3DAfmBOoqHEPbSGAkWqXNAUMVEVdE6sLw6n8bYx02a-5GJO22nKUiQdH3R"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn12search5",
+       "snippet": "8GB+256GB | 12GB+512GB LPDDR4X + UFS2.2*El almacenamiento y la RAM disponibles son menores que la memoria total debido al almacenamiento del sistema operativo y al",
+       "title": "POCO M8 Pro 5G Especificaciones, Características | Xiaomi México",
+       "url": "https://www.mi.com/mx/product/poco-m8-pro-5g/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn12search6",
+       "snippet": "8 GB + 256 GB | 12 GB + 512 GB LPDDR4X + UFS 2.2*El almacenamiento y la RAM disponibles son menores que el total",
+       "title": "POCO M8 Pro 5G Especificaciones, Características | Xiaomi España",
+       "url": "https://www.mi.com/es/product/poco-m8-pro-5g/specs/%3Fsrsltid%3DAfmBOooU5nxHuOZOav1x4V0qrwxuKC4Tp1hJ1QDSkL_6Pk9VuVEWYIQn"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn12search7",
+       "snippet": "8GB+256GB | 12GB+512GB LPDDR4X + UFS2.2*Available storage and RAM are less than the total memory due to storage of the operating system and software pre-installed",
+       "title": "POCO M8 Pro 5G Specs, Features | Xiaomi UK",
+       "url": "https://www.mi.com/uk/product/poco-m8-pro-5g/specs/%3Fsrsltid%3DAfmBOorD_5ew4fMXtL7CaDI_72hxaMn1x9xLgIFNxd0XVesEkGP8Trse"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn12search8",
+       "snippet": "8GB+256GB | 12GB+512GB LPDDR4X + UFS2.2*El almacenamiento y la RAM disponibles son menores que la memoria total debido al almacenamiento del sistema operativo y el",
+       "title": "Todas los Especificaciones y Características del POCO M8 Pro 5G | Xiaomi Chile",
+       "url": "https://www.mi.com/cl/product/poco-m8-pro-5g/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn12search9",
+       "snippet": "6,83\" CrystalRes AMOLED Display Auflösung: 1,5K (2772 x 1280)447PPI Bildwiederholrate: Bis zu 120Hz* Die Bildwiederholrate kann für unterstützte Apps auf 120Hz angepasst werden.Touch-Abtastrate: Bis z",
+       "title": "POCO M8 Pro 5G Spezifikationen, Funktionen | Xiaomi Deutschland",
+       "url": "https://www.mi.com/de/product/poco-m8-pro-5g/specs/%3Fsrsltid%3DAfmBOorLFI-LQcWbnHRJkM1t3A-7H8cpsxRium33u01sVWyctNxn3R_N"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn12search10",
+       "snippet": "Image Mi Puntos Dobles obtén hasta 11798 en MI Puntos> ... POCO M8 Pro 5G Plata 12 GB + 512 GB",
+       "title": "POCO M8 Pro 5G: Mejor y último precio para comprar | Xiaomi México",
+       "url": "https://www.mi.com/mx/product/poco-m8-pro-5g/buy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn12search11",
+       "snippet": "12 GB+512 GB LPDDR4X + UFS2.2*Dostupno skladište i RAM su manji od ukupne memorije zbog operativnog sistema i softvera unapred instaliranih na uređaju. ... Visina:",
+       "title": "Sve specifikacije i funkcije POCO M8 Pro 5G | Xiaomi Srbija",
+       "url": "https://www.mi.com/rs/product/poco-m8-pro-5g/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn12view0",
+       "snippet": "Total lines: 174",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NRcqX5C2TAgYWJpzmRP6itFsQwQN8ZT9oXSSxBdJMNFxIMapTpgEpS7WYaYUZS0I33RwQx6R6JDkGs-S4D0t9WD3Evcxk4R4sVKSzkUeusOsoT4C2dGfBMwgZT6xP4aN",
+       "title": "Xiaomi Redmi Note 15 Pro 512GB 4G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d5ba3dab-8420-4670-b1da-8b55a8e4c0fc"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn12view1",
+       "snippet": "Total lines: 411",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tO2ycOPg0TE61rD8wjL026oWwOV-pYgy4t5qkjR_nmWROIDdx54ugxq2KFpY5PzjJLu0rGuCIUBpMfFS9M0htS4PX8Hc2oWp8n5X8Ahb9SHSfS8gC0n5hkGeu35BIKTw",
+       "title": "POCO M8 Pro 5G Price in Lebanon | From $424 | OutGeeked",
+       "url": "https://outgeeked.net/products/poco-m8-pro"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn12view2",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Sold out'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Sold out"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "ctech-store.com",
+       "ref_id": "turn13view0",
+       "snippet": "Total lines: 239",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PfdKS5VaAEgzFciZk3obvBxWj6UhooRWBShDcOr03JTA1GrUjCAfjKX5_xXac-Za3Ar0QpPpsFdNllun4lx3ioigVZz35gjQ7-RcRomDg8RFm_vLZynHYNXljKlnzEa7",
+       "title": "Redmi Note 15 Pro 4G 512GB - CTECH",
+       "url": "https://ctech-store.com/product/redmi-note-15-pro-4g-512gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mrcell.net",
+       "ref_id": "turn13view1",
+       "snippet": "Total lines: 135",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QhU56PGogljlPMmMtndMmLTpRoN23M-S9ok2K3gmIQi7Bzy9NfL2N2KtbdmddGdtZvvH92jcmIrpji6hX8lic0SQrPVY7cOWcmuobo9fFa4",
+       "title": "Redmi Note 15 Pro 4G 512GB – MCS",
+       "url": "https://mrcell.net/products/redmi-note-15-pro-4g-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn13view2",
+       "snippet": "Total lines: 413",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UpLjIIny9QZwlxPaOZ6o2hHXmMx9WhKdk9o8U4Ol6nOsTWMdIDXUQxSM9Y4SWUzVNvfiwIUC6f1Vb-YjskceggL0SwN80wLwl6viPIeyv84UJ7LcauDgZybg9R4ZoXVx",
+       "title": "POCO M8 Pro 5G Price in Lebanon | From $424 | OutGeeked",
+       "url": "https://outgeeked.net/products/poco-m8-pro"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "mrcell.net",
+       "ref_id": "turn14view0",
+       "snippet": "Total lines: 134",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KPNLusqZ8H78JkjXalipKTmVchXQKqiuvBrZuBTynpkqhiRR6AwiXKE7zDvyOZTu-FcCkiTAtLddwz-9SX129VPY6Uw8Up_-ZU9aiYWW_E8",
+       "title": "Redmi Note 15 Pro 4G 512GB – MCS",
+       "url": "https://mrcell.net/products/redmi-note-15-pro-4g-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "ctech-store.com",
+       "ref_id": "turn14view1",
+       "snippet": "Total lines: 238",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/r8_dzgxqqEPSGweDuWwUXXIofaUT0KFP05jMFIyus-bAhnzIOcrTTe5bmv15bAMXsZR5US5oUbu6WOe-4vCht5yf9WVTieghkOjkKghqaUiq7Bpph7ja25H9nBHghmTj",
+       "title": "Redmi Note 15 Pro 4G 512GB - CTECH",
+       "url": "https://ctech-store.com/product/redmi-note-15-pro-4g-512gb/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check Lebanese listings for new phones under $150 and verify the physical RAM on any 512 GB models I find."
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ve found some listings where the headline RAM includes virtual memory. I’m checking retailer stock pages for the models that do have 12 GB of physical RAM."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T12:06:12.966Z",
+     "received": null,
+     "status": "interrupted",
+     "model": null,
+     "effort": null,
+     "detail": null,
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T13:41:36.240Z",
+     "received": "2026-12-05T13:43:15.669Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [
+  "turn 1: the run was interrupted while a message was out; it was sent again"
+ ],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T12:06:12.961Z",
+ "finished": "2026-12-05T13:43:15.717Z"
+}

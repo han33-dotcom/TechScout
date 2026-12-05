@@ -1,0 +1,2842 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "C05",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "مرحبا، بدي آيباد جديد لبنتي بلبنان، بتدرس هندسة داخلية وبدها ترسم وتاخد ملاحظات بالقلم. ميزانيتي بحدود 400 دولار.",
+   "reply": "أهلًا! إذا الـ٤٠٠$ لازم تشمل **الآيباد والقلم**، فالميزانية ضيّقة شوي بلبنان. أنسب خيار كآيباد جديد هو **iPad 11 (A16)، سعة 128GB**: لقيت سعره حوالي **418–435$**، والقلم USB‑C حوالي **85$**، يعني المجموع قرابة **503–520$** قبل الغلاف. [أسعار الآيباد بلبنان](https://lebtechlb.com/product/d1e03c9d-e48e-4d5b-a4b6-a8bc69a79892)، [أسعار القلم](https://www.bromlebnen.com/compare/apple/apple-pencil-usb-c-g1096)\n\nللدراسة وتدوين الملاحظات، قلم USB‑C مناسب. بس للرسم، انتبهي إنّه **ما فيه حساسية للضغط**؛ قلم Apple Pencil الجيل الأول فيها، وبيشتغل مع iPad A16، لكن بدّه محوّل USB‑C للإقران والشحن. [توافق أقلام Apple](https://support.apple.com/en-la/108937)، [مقارنة ميزات الأقلام](https://www.apple.com/apple-pencil/)\n\nإذا الـ٤٠٠$ حدّ أقصى، في iPad الجيل العاشر الجديد 64GB بحوالي **348$**؛ مع قلم Apple Pencil الجيل الأول بسعر يبدأ من نحو **80$**، بيطلع المجموع قرابة **428$**. بس سعة 64GB محدودة لمواد الجامعة، فبحاول أرفع الميزانية شوي إذا أمكن. [سعر iPad الجيل العاشر](https://onesouqlb.com/guides/ipad-price)، [سعر Pencil الجيل الأول](https://onesouqlb.com/product/3726-apple-pencil-1)\n\n**ترشيحي:** iPad A16 128GB مع قلم الجيل الأول إذا الرسم مهم—بس احسبيها أقرب لـ **500$**. الأسعار بتختلف بين المحلات، فتأكدي من السعر النهائي والضمان، واسألي إذا القلم معه المحوّل.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:47:26.350Z",
+   "replied_at": "2026-12-05T02:48:14.864Z",
+   "searches": 4,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon iPad A16 128GB price Apple Pencil USB-C Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon iPad A16 128GB price Apple Pencil USB-C Lebanon",
+       "site:macrotronics.net iPad A16 Apple Pencil USB-C Lebanon price",
+       "iPad 10th generation 256GB Lebanon price Apple Pencil USB-C"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "This model works with all devices that have a Lightning connector - which is iPhone 14 and before - so if you've got a newer",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/GT6wFAtidw7KjG48cqLVNMDZLt5MC3peQ4_ekCUkAP7ZsoL8i7957aoD_JuYQKn8E1EBg3G5SPmWepS2gpV1Ht_Gl5CRYbvTfm71YAvlvyuc9w7W4iDZWIP0wkduG5lK",
+       "title": "The best Black Friday Apple deals -huge savings on AirPods, iPads and more",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-apple-deals-nov-29-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news13",
+       "snippet": "11\" iPad (WiFi/128GB): was $449 now $379 The 2025 iPad features a larger 11-inch (2360 x 1640) screen, A16 CPU, 12MP rear/front cameras, USB-C connectivity,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iA-KNV7c2KlBTA7P0mYCok8x2yrnVKa_7b28ujmLQvg-ep68xJgBCqHW0iKEYWitafgBkxq7Ee_AiyCfbe4mXGPpw8N8K_5ufnUKkspWpDmN5RxoueeWAvpGAzwDZw7_",
+       "title": "Best iPad deals for December 2026",
+       "url": "https://www.tomsguide.com/news/ipad-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "iPad A16 (Wi-Fi, 128GB): was $749 now $675 If you're looking for an excellent all-round iPad that isn't too expensive, this is the one to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7PWi3i9rJu5xVCwNvHKdlZ7ekviuuTlB8E7NVVFpNqSWjF9quJKvzSN3B2VjxXFv_nv0oaiTOiw46o2fGD9UH5OkAhJlaBy2qNiSz2DgW2-P4fKBphDi1zeJ1djEUEJp",
+       "title": "Black Friday is over, but these Apple deals are still available - save up to AU$652 on iPhones, iPads, Macs and more in Australia",
+       "url": "https://www.techradar.com/seasonal-sales/apple-black-friday-au-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news15",
+       "snippet": "iPad (11-inch/A16/128GB): was $449 now $399 The iPad (11th Gen) remains the best Apple tablet for most people. ... Pencil (USB-C): was $79 now $69",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/svI-JBI1qHFY95j1NyCCY4b0pouiAcfKCRJ5JQQ160yhZftORHQF_PkBUFe1SpIv8il3ChJbK5WNbD8BO138-BD34MRjWeft2zI_FC7pglArvmRI4RTtEdDojxGZ2nel",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news16",
+       "snippet": "The standard iPad, including the 2025 iPad (A16), supports the Apple Pencil (USB-C) and the first-generation Apple Pencil.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/txjnsA7A06YaZjXVSkr3MmLyRUvZsnWbEZ80P2EMB4PVPiD1SkVw47QF9EWl4Rd4sINwepVNsKDdI-43zx7KM4MonRSzfTaAYgdVJP8SjfB70jurg3KvQFkM2bZ4OJRX",
+       "title": "The best drawing apps for iPad",
+       "url": "https://www.creativebloq.com/digital-art/art-on-the-ipad-1232669"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news17",
+       "snippet": "Weight: 477g | Dimensions: 248.6 x 179.5 x 7 mm | OS: iPadOS 18 | Screen size: 10.9 inches | Resolution: 2360 x 1640 pixels",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6vchaHvEouiMaJ11-pvbIzwpOYYIo4m5R9PGimOnagOPnZfCUt_wt_kJp46ZQBBHwpzWVsNy2wXmdG8w6Ll8L-oL0aOc2nNZjCLOh2hPU6jEEuC2hgb_7ml3Z5UlT1HK",
+       "title": "The best cheap tablets {year}",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/best-cheap-tablets-top-budget-options-967277"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news18",
+       "snippet": "Weight: 444g | Dimensions: 249.7 x 177.5 x 5.3mm | OS: iPadOS 26 | Screen size: 11 inches | Resolution: 2420 x 1668 pixels |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Gimubp8ikBC-fvwZy5SXXQpmDc9qCbnJQyMde-ulkDsoBiq7Q0zIy2Lfkqr0jOXFrt_rVIR-e-TvTF5tPknqOZd6WozksTVJs7I8H4JTyMTmUSdFDfoeoxBDJkf_THtG",
+       "title": "The best iPad {year}",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/best-ipad-2016-how-to-choose-the-right-one-for-you-1322489"
+      },
+      {
+       "type": "text_result",
+       "domain": "dashmobilelb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Home / Phones & Tablets / Apple iPad (A16) 128GB ... Meet the Apple iPad (A16) 128GB, a tablet available now at DashMobile. ... *",
+       "title": "Apple iPad (A16) 128GB Price in Lebanon | Dash Mobile",
+       "url": "https://dashmobilelb.com/products/apple-ipad-a16-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "As of 27 Nov 2026, the Apple iPad 11 A16 128GB Wi-Fi costs from $418 at 961Tech to $499 at the shops in Lebanon that",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d1e03c9d-e48e-4d5b-a4b6-a8bc69a79892"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "# Apple iPad A16 11\" 128GB 2025 White As of 24 Nov 2026, the Apple iPad 11 A16 128GB Wi-Fi costs from $430 at Amhaz",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ef1d9671-4839-47d5-9641-7280086eabd7"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "The lowest price for Apple iPad 11\" 128GB in Lebanon today is $439 (≈ 39,291,000 LBP) at Abed Tahan, compared across 3 Lebanese stores with",
+       "title": "Apple iPad 11\" 128GB Price in Lebanon — $439 | One Souq",
+       "url": "https://onesouqlb.com/product/1051-apple-ipad-11-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn0search4",
+       "snippet": "# iPad price in Lebanon ... * Apple iPad 11-inch A16 Wi-Fi 128GB – Blue Cheapest of 3 shops$435 ... * Unitek D1070A uHUB Q4",
+       "title": "iPad price in Lebanon today: compare 22 electronics shops | SoukCompare",
+       "url": "https://soukcompare.com/electronics/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn0search5",
+       "snippet": "* Supports Apple Pencil (USB-C) and Apple Pencil (1st generation, with adapter) ... ### How much does the Apple iPad 11\" A16 Wi-Fi 128GB -",
+       "title": "Apple iPad 11\" A16 Wi-Fi 128GB - Silver by Apple | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/Q0GPBlORTle4lYrADzPP"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "3. iPad 11 (A16)128GB$435 Amhaz Trading 28 shops 18 for this config 90-day low $415 ... The iPad Air adds an M-series chip and a",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn0search7",
+       "snippet": "# Apple iPad 11-inch (A16) 128GB (11th Gen, 2025) ... Fast Delivery in Lebanon ... * USB-C 2.0 Port (480 Mb/s)",
+       "title": "Apple iPad 11-inch (A16) 128GB (11th Gen 2025) Best Price In Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/all/products/apple-ipad-11-inches-a16-128gb-11th-gen-2025"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn0search8",
+       "snippet": "[Input] Storage: 128GB ... The iPad A16 11-inch delivers premium performance in a sleek, portable design. ... Powered by Apple's A16 chip with 5-core processor",
+       "title": "Buy Apple iPad A16 11-inch | Best Price in Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/products/ipad-a16-11-inch"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search9",
+       "snippet": "Compare Out of stock iStyle Lebanon Apple+11% VAT iPad Wi-Fi 128GB - Pink (A16)128GB Pink$609 Compare Out of stock iStyle Lebanon Apple+11% VAT 11-inch iPad",
+       "title": "iStyle Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/11?cat=tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "powershacklb.com",
+       "ref_id": "turn0search10",
+       "snippet": "128GB or 256GB ... The iPad (A16) supports Apple Pencil (USB-C), not Apple Pencil Pro.",
+       "title": "iPad (A16) 11-inch — 11-inch Tablet, A16 chip | PowerShack Lebanon",
+       "url": "https://powershacklb.com/products/ipad-a16-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "spexme.com",
+       "ref_id": "turn0search11",
+       "snippet": "Image: Apple iPad A16 11-inch (128GB) Image: Apple iPad A16 11-inch (128GB) ... Accessories | Supports Apple Pencil (USB-C) and Apple Pencil (1st generation",
+       "title": "Apple iPad A16 11-inch (128GB) – SPEX Lebanon",
+       "url": "https://spexme.com/products/apple-ipad-a16-11-inch-copy"
+      },
+      {
+       "type": "text_result",
+       "domain": "resources.finalsite.net",
+       "ref_id": "turn0search19",
+       "snippet": "iPad - 10th Generation ... 10.9-Inch iPad Wi-Fi 256GB MPQ83LL/A ($479.00) Compatible with Apple Pencil: USB-C",
+       "title": "Apple Products",
+       "url": "https://resources.finalsite.net/images/v1734648876/ccsdutorg/rm6jsmauwk5mp1mx5ml7/TechnologyPurchasingStandards12-1-24.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "resources.finalsite.net",
+       "ref_id": "turn0search20",
+       "snippet": "- iPad A16 & 6ᵗʰ – 10ᵗʰ Generation ... Apple USB-C Pencil Adapter product image: White USB-C adapter shown between an iPad USB-C port (upper",
+       "title": "# iPAD ACCESSORIES",
+       "url": "https://resources.finalsite.net/images/v1770149815/conejousdorg/conejousdorg/conejousdorg/jmasmrc0440ap7zskgy7/MITechCatalogPY26-27.pdf#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search21",
+       "snippet": "Storage | 64 or 256 GB ... The tenth-generation iPad supports the first-generation Apple Pencil; a USB-C to Lightning cable adapter must be used to",
+       "title": "IPad (10th generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_%2810th_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "media2store2.blob.core.windows.net",
+       "ref_id": "turn0search22",
+       "snippet": "128GB ... Supports Apple Pencil (USB‑C) ... A16 chip ... Pages, Numbers, Keynote, iMovie, GarageBand, Clips, and Apple Store are preinstalled on iPad.",
+       "title": "iPad\n\nOverview · Why iPad · Tech Specs · Buy\n\n## F",
+       "url": "https://media2store2.blob.core.windows.net/storage/item_spec/25/256790.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "redingtonconnect.com",
+       "ref_id": "turn0search23",
+       "snippet": "⁵USB-C to Apple Pencil Adapter required to work with iPad (10th generation).",
+       "title": "Introducing iPad 10th gen",
+       "url": "https://redingtonconnect.com/AppleDPP/Assets/iPad%20LMS/Introducing%20iPad%2010th%20gen.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "resources.finalsite.net",
+       "ref_id": "turn0search24",
+       "snippet": "## 10th Generation ... | พื้นที่จัดเก็บข้อมูล | WiFi — 64 GB | WiFi — 256 GB | WiFi + Cellular — 64 GB | WiFi",
+       "title": "ENG Com7 Apple iPad Education Catalogs Oct 2024 edit 2",
+       "url": "https://resources.finalsite.net/images/v1731662193/uwcthailandacth/p6ytogw8czgipkdcpnnd/ENGCom7AppleiPadEducationCatalogsOct2024edit2.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "fccid.io",
+       "ref_id": "turn0search25",
+       "snippet": "- iPad (A16) ... A small horizontal product image of the Apple Pencil (USB-C), shown in side view.",
+       "title": "iPad User Guide",
+       "url": "https://fccid.io/m/017aa43503bb10ceedd80b7e5269a45d638ba3717ed2d8f1254b17fb8b93033a.pdf#page=120"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search26",
+       "snippet": "Apple Pencil ... iPad models | Connector | Year | Pencil 1st gen | Pencil 2nd gen | Pencil USB-C | Pencil Pro ... iPad",
+       "title": "Apple Pencil",
+       "url": "https://en.wikipedia.org/wiki/Apple_Pencil"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search27",
+       "snippet": "This model did not immediately replace the 9th-generation iPad; Apple continued to sell the older model at the same price, while the price for the",
+       "title": "IPad",
+       "url": "https://en.wikipedia.org/wiki/IPad"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search28",
+       "snippet": "(10th generation) | iPad ... Storage | 128 GB, 256 GB, 512 GB, 1 TB | 64 GB, 256 GB ... Apple Pencil (USB-C) |",
+       "title": "List of iPad models",
+       "url": "https://en.wikipedia.org/wiki/List_of_iPad_models"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search29",
+       "snippet": "| Apple A16 with 64-bit architecture and embedded motion co-processor ... Storage | 128, 256 or 512 GB ... The 11th-generation iPad uses the A16",
+       "title": "IPad (11th generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_%2811th_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search30",
+       "snippet": "Storage | 64 or 256 GB ... It is compatible with the first-generation Apple Pencil, and the Smart Keyboard and Smart Connector for keyboard attachments.",
+       "title": "IPad (9th generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_%289th_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube31",
+       "snippet": "This means that if you want to use the Apple Pencil with this iPad, you also need this $9 USB-C to Apple Pencil adapter. ...",
+       "title": "Apple iPad 10 Review: Very Strange (but Very Good!) - YouTube",
+       "url": "https://www.youtube.com/watch?v=H17MuVeziGw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit32",
+       "snippet": "After careful thinking I decided to get the iPad a16 (128gb) with the Apple Pencil USB-C.",
+       "title": "Did I make the right choice?",
+       "url": "https://www.reddit.com/r/ipad/comments/1mmlba4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit33",
+       "snippet": "( also there’s this shop in dahye that sells iPhones at a cheaper price than the market i think his name is Amhaz does anyone",
+       "title": "Ipads",
+       "url": "https://www.reddit.com/r/lebanon/comments/1emgw4d"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news34",
+       "snippet": "iPad (10th Gen, 2022) ... [Image 1: product shot of the Apple Pencil 2nd generation on a dark background] ... Connect a stylus to iPad:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LNaTVENkJhH0RMrgiBd8ZgWYqbrjvpEcBoXRASGI3UKkWwP_2P0ZidrFtJ3zaddHsFEHKLJmUpT5Rw_MwwKE3_oXCaQBwajiw66nftoAJ5kTngS4IDjOdvxIL9Z8mZpP",
+       "title": "How to connect a stylus pen to iPad: Apple Pencil, Logitech Crayon and more",
+       "url": "https://www.creativebloq.com/how-to/how-to-connect-a-stylus-pen-to-ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube35",
+       "snippet": "The correct model for the Apple Pencil in the video is the Apple Pencil (USB-C). ... Today's video will be an unboxing and first boot-up",
+       "title": "Unboxed : Apple iPad 256 GB Wi-Fi (10th generation, Pink) + First Boot-Up - YouTube",
+       "url": "https://www.youtube.com/watch?v=jRc4vAViwyw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn0news36",
+       "snippet": "Weight: Wi-Fi: 461g Wi-Fi + Cellular 462g | Dimensions: 247.6 x 178.5 x 6.1 mm | OS: iPadOS 14 | Screen size: 10.9-inch | Resolution:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/l7rKgqA4sxtG0F60Yh9g_N6fv-T5OCTd_k9r5ai3rbas8Ot3x28rs6chyzlxO1_NNqTQe2pkPyLAHxvvEJGne_cpk8E8kkkUIMo5YlHlyyVF1fVd639yg_P0j0dlY_Hz",
+       "title": "The best tablets for photo editing in 2026",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-tablets-for-photo-editing"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit37",
+       "snippet": "**iPad (A16)** \\- 128GB ($299 on sale) ... Apple Pencil USB-C ($69 on sale)",
+       "title": "iPad (A16) or iPad Air (M4) for Note Taking?",
+       "url": "https://www.reddit.com/r/ipad/comments/1uagwbv/ipad_a16_or_ipad_air_m4_for_note_taking/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit40",
+       "snippet": "I'm planning to buy ipad 11 a16 2025 for studying, movies and gaming ... Yes, the USB-C Pencil is compatible with the 11” A16. ...",
+       "title": "Ipad 11 a16",
+       "url": "https://www.reddit.com/r/ipad/comments/1nfdpxd"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit41",
+       "snippet": "I am going to get an iPad 10th Gen 256 GB. ... Google compatible apple pencil for ipad 10th gen ... This is wild just",
+       "title": "Which Pencil for iPad 10th Gen?",
+       "url": "https://www.reddit.com/r/ipad/comments/1gktm4w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit42",
+       "snippet": "The 10th gen is more than a capable iPad, it works really good, I use the usb-c pencil with mine and haven’t had any issues",
+       "title": "iPad 10th gen owners how is it for light use? Media consumption, note taking etc?",
+       "url": "https://www.reddit.com/r/ipad/comments/1cemsh5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit43",
+       "snippet": "There is no 2024 version of the standard iPad; the 10th-generation model from 2022 is still the latest. It features a 10.9-inch Liquid Retina display,",
+       "title": "What’s the difference between iPad 10th gen 2022 and 2024?",
+       "url": "https://www.reddit.com/r/ipad/comments/1hknlyi"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit44",
+       "snippet": "put a screen protector on it (my Insignia for $25 is great). if it is 64gb be super careful not to fill that up with",
+       "title": "Just got the 10th gen",
+       "url": "https://www.reddit.com/r/ipad/comments/1fl2bf7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit45",
+       "snippet": "i have the a16 and a light user, i mainly use my ipad for studying, journaling, drawing and watching movies and it works pretty well",
+       "title": "IPAD AIR OR A16?",
+       "url": "https://www.reddit.com/r/ipad/comments/1ycrda1/ipad_air_or_a16/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Apple Pencil USB-C price Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Apple Pencil USB-C price Lebanon",
+       "Apple Pencil 1st generation price Lebanon 2026",
+       "site:apple.com iPad A16 Apple Pencil USB-C pressure sensitivity"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news12",
+       "snippet": "While the price may not be quite as low as we saw over Black Friday, the MacBook Neo is still $649 at Amazon, which is",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KqAf-4-sD9WwPGWqiOLEWdh322Nf5iUsQgi3MEVuaaSBniCxcudSBQ7YgziWbC40WrWhcWHvE5moibHsdra3ALDDSihk4sdt9WFBkXBy0OFyS8SqlK1PX39WGOuPV97t",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news13",
+       "snippet": "This model works with all devices that have a Lightning connector - which is iPhone 14 and before - so if you've got a newer",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UHCEn_10bKlQ5RM--DRv2778ojXZDnH2va5Smm1EhuSY1wfmbXtBLcbrcrnJEZDYuBHx6-DKOWD3V4hcukA_gMe7QOMCB1a8jv3KzhRAIe5TIKhtsDwLQ9HuVMJGqQPs",
+       "title": "The best Black Friday Apple deals -huge savings on AirPods, iPads and more",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-apple-deals-nov-29-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news14",
+       "snippet": "Pencil (2nd Gen): was $129 now $99 If you're an artist, using an iPad Pro with an Apple Pencil can be just as effective as",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/oehxV6LMUejj_cpwBO_f0J2hfyqXv1hVL4_cZ2nAx9iEmNK9Rd36ThjBv3O4W6TvKY0XGdJKXGQet6IiXkS6PnS7w6rxV6Lzb0edjD0C2YHX4ZUSM2FTViN1qH_2Etny",
+       "title": "Best iPad deals for December 2026",
+       "url": "https://www.tomsguide.com/news/ipad-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news15",
+       "snippet": "While the design hasn't changed much, the internals have been upgraded to deliver even better ANC performance, Lossless audio over USB-C and a wealth of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mDO1sJIUdAKcTcapL8X9wFe41-4O8VcJnwUeHKJXGDWWZvaibUtSMHKlS68UbIrohzYiPeT5ffOdT1xYAMXKKjFEde5aLEy4E7aO3cWIIYmbMX3urC41y7P4OivOYYcY",
+       "title": "Black Friday is over, but these Apple deals are still available - save up to AU$652 on iPhones, iPads, Macs and more in Australia",
+       "url": "https://www.techradar.com/seasonal-sales/apple-black-friday-au-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn1news16",
+       "snippet": "The standard iPad, including the 2025 iPad (A16), supports the Apple Pencil (USB-C) and the first-generation Apple Pencil.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2HW0RH33UzurF7thjkg69mwBOFJ3zHeCWUkd9MtgO7CwnYBmK7TnQYd5U7p0x2LBBzsHHCmK8v_YQdZoluDrfXdzzVF7IZoNEvj1YlPuVyQDuYzr4Mvhdqie4AYYiem_",
+       "title": "The best drawing apps for iPad",
+       "url": "https://www.creativebloq.com/digital-art/art-on-the-ipad-1232669"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn1news17",
+       "snippet": "Bambu Lab's H2C uses a Vortek system of seven swappable hotends to change colours and materials in seconds with no purge waste, supporting up to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/GgJa0a0JS5RtHO2J6oRo5-wIwag7qpDQLNqcHHvunvbWqY51iF6wCraen2z8nAar0Ca_CnVSIBRZES4iYugTmTWRyDd9kofVdFQBITg1TwUDdlcdn3GA0JS36UvPS7Km",
+       "title": "The 25+ best Black Friday deals LIVE: handpicked Cricut, Apple, drawing tablets, art supplies, Nintendo Switch, and more",
+       "url": "https://www.creativebloq.com/live/news/black-friday-deals-for-creatives-day-two"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "Apple Pencil 1st Generation ... Apple Pencil 1 price comparison in Lebanon (November 30, 2026)",
+       "title": "Apple Pencil 1 Price in Lebanon — $80 | One Souq",
+       "url": "https://onesouqlb.com/product/3726-apple-pencil-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "Apple White Pencil (1st Generation) ... Apple Pencil price comparison in Lebanon (November 5, 2026)",
+       "title": "Apple Pencil Price in Lebanon — $90 | Compare 9 Stores | One Souq",
+       "url": "https://onesouqlb.com/product/9955-apple-pencil"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search2",
+       "snippet": "Image: Phonefinity logo Phonefinity In stock Apple Pencil (USB-C)",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 12 stores",
+       "url": "https://www.bromlebnen.com/compare/apple/apple-pencil-usb-c-g1096"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search3",
+       "snippet": "3 Lebanese online stores list Apple Pencil USB-C right now. ... Image: Classcellulars logo Classcellulars In stock Apple Pencil USB-C",
+       "title": "Apple Pencil USB-C price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/compare/apple/apple-pencil-usb-c-g1098"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search4",
+       "snippet": "Apple Pencil 1st Generation ... 🛒 Available at iStore Plus Lebanon ... Price last read | 30 Nov 2026, 14:02 UTC",
+       "title": "Apple Pencil 1st Generation price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-pencil-1st-generation-p2347673"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search5",
+       "snippet": "The lowest price for Apple Pencil USB-C in Lebanon today is $85 (≈ 7,608,000 LBP) at Ayoub Computers, compared across 5 Lebanese stores with prices",
+       "title": "Apple Pencil USB-C Price in Lebanon — $85 | One Souq",
+       "url": "https://onesouqlb.com/product/1355-apple-pencil-usb-c"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn1search6",
+       "snippet": "The lowest price for Apple Pencil 1 in Lebanon today is $90.00 (≈ 8,055,000 LBP) at Classic Phones, compared across 2 shops with prices from",
+       "title": "Apple Pencil 1 price in Lebanon: $90.00, compare 2 shops | SoukCompare",
+       "url": "https://soukcompare.com/p/543913-apple-pencil-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search7",
+       "snippet": "Image: Phonefinity logo Phonefinity In stock Apple Pencil (USB-C) ... Image: Spexme logo Spexme In stock Apple Pencil (Usb-C)",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 12 stores",
+       "url": "https://www.bromlebnen.com/p/apple-pencil-usb-c-p3514362"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search8",
+       "snippet": "Image: Phonefinity logo Phonefinity In stock Apple Pencil (USB-C)",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 11 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-pencil-usb-c-p2344295"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search9",
+       "snippet": "Apple Pencil Price in Lebanon ... Get the Apple Pencil (USB-C) at CompuWorld at a competitive price, with fast delivery across Beirut and all Lebanese",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 12 stores",
+       "url": "https://www.bromlebnen.com/p/apple-pencil-usb-c-p3559487"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn1search10",
+       "snippet": "Apple Pencil 1st Generation ... * Delivery across Lebanon within 3 days",
+       "title": "Apple Pencil 1st Generation – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/apple-pencil-1st-generation"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search11",
+       "snippet": "Image: Phonefinity logo Phonefinity In stock Apple Pencil (USB-C) ... Image: Spexme logo Spexme In stock Apple Pencil (Usb-C)",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 11 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-pencil-usb-c-p432423"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdsassets.apple.com",
+       "ref_id": "turn1search18",
+       "snippet": "Draw with Apple Pencil on iPad as if you’re drawing with a pencil on paper. ... For example, while Apple Pencil is charging using an",
+       "title": "## English\n\n### Safety and handling\nDraw with Appl",
+       "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/ma1744_apple-pencil-1gen-rc.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "emax.a.bigcontent.io",
+       "ref_id": "turn1search19",
+       "snippet": "| Product | Configuration | Was | Price | Tabby (split in 4 months) | ... | Apple Pencil USB-C | 319 |",
+       "title": "## MacBook\n\n<table id=\"e1\">\n\n| Product | Configura",
+       "url": "https://emax.a.bigcontent.io/v1/static/Emax_Latest_Catalogue#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "isf.gov.lb",
+       "ref_id": "turn1search20",
+       "snippet": "Apple Pencil ... 1 | ... The first generation Apple",
+       "title": "�أبناءنا الأحباء",
+       "url": "https://isf.gov.lb/wp-content/uploads/2024/09/2_2020_12_324.pdf#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdsassets.apple.com",
+       "ref_id": "turn1search21",
+       "snippet": "Apple Pencil zawiera wrażliwe elementy elektroniczne, w tym baterię, i może ulec uszkodzeniu na skutek upuszczenia, przypalenia, zgniecenia, wygięcia lub kontaktu z cieczą. ... Asigurați-vă",
+       "title": "Safety and handling",
+       "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/locale/ro-ro/ma1850_applepencil-2nd-gen-safety.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn1search22",
+       "snippet": "Apple Education Price List (Apple Products) ... <tr><td>MWML3AM/A</td><td>USB-C to Apple Pencil Adapter</td><td>5/7/24</td><td>9.00</td></tr>",
+       "title": "Apple Education Price List (Apple Products) 4-1-2026",
+       "url": "https://www.apple.com/education/pricelists/pdfs/Apple_US_Education_Institution_Price_List.pdf#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdsassets.apple.com",
+       "ref_id": "turn1search23",
+       "snippet": "Apple Pencil, a także na iPadzie, ... w tym baterię, i może ulec uszkodzeniu",
+       "title": "Safety and handling",
+       "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/apple-pencil-usb-c.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit24",
+       "snippet": "Hello i am not interested but 90-70 is the price of the new apple pencil in store ... according to different stores here 3rd generation",
+       "title": "Apple pencil 2nd generation 90-70 USD (price negotiable)",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1xnjqsf/apple_pencil_2nd_generation_9070_usd_price/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn1news25",
+       "snippet": "Pricing: The Crayon retails at $69.99 in the US, sitting comfortably below Apple's own USB-C Pencil while offering a noticeably more trustworthy experience than cheaper",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3L7FkRl7aARdO601QStQxNO03KUXlsJulOXInVIZyHmimqOLNxT2INOB0eO3Y1q2ZJ4pkk-Kmi1lqtstjbovQjiFWdJSClMi_ZjKR5evLEDDV4L9wHBeqFvbYW3vnwRj",
+       "title": "The best Apple Pencil alternatives: top features, excellent value",
+       "url": "https://www.creativebloq.com/buying-guides/best-apple-pencil-alternatives"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search26",
+       "snippet": "In October 2023, Apple announced an entry-level Apple Pencil model, intended as an entry-level model for iPad models with USB-C ports; this version removes the",
+       "title": "Apple Pencil",
+       "url": "https://en.wikipedia.org/wiki/Apple_Pencil"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news27",
+       "snippet": "Pencil (USB-C): was $79 now $69 If you want a cheaper stylus that covers the basics, than the Apple Pencil USB-C is the one for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4wFZYzauzuSa3c1gV0w1lkbUQahQFm3Q7OJ6523YH0OOlnFD9_7Cl1KfA2k1rCOPnN6jZWB0nvzRT6t_XYm225mm43ZSrgx5WJVnvpWDqNhEAJaDICoUbuJo0i2Y6Rtr",
+       "title": "17 best Apple deals to shop before October Prime Day - AirPods, iPads, MacBooks and more from $14",
+       "url": "https://www.tomsguide.com/sales-events/17-best-apple-deals-to-shop-before-october-prime-day-airpods-ipads-macbooks-and-more-from-usd14"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn1news28",
+       "snippet": "Best for: Semi-professionals, students and creatives who also want a laptop-style everyday tablet | Stylus: Apple Pencil Pro, Apple Pencil (USB-C) | Screen: 13-inch, 2732",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JGGv4a5Fg0KwMjlLZk4nV140gLmHOT0ww6_IvdXnogRQlWaIu17qDdhf2Gf6FW2nz1cFmzlsv596pdSnJnF7-besPLQYFcfC0ASFl6fmlie_Lndy7obTrW_FtfQikcdH",
+       "title": "The best iPads for drawing tested and reviewed by a digital artist",
+       "url": "https://www.creativebloq.com/buying-guides/best-ipad-for-drawing"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit29",
+       "snippet": "( also there’s this shop in dahye that sells iPhones at a cheaper price than the market i think his name is Amhaz does anyone",
+       "title": "Ipads",
+       "url": "https://www.reddit.com/r/lebanon/comments/1emgw4d"
+      },
+      {
+       "type": "text_result",
+       "domain": "de.wikipedia.org",
+       "ref_id": "turn1search30",
+       "snippet": "## Technische Daten des Apple Pencil (USB-C)",
+       "title": "Apple Pencil",
+       "url": "https://de.wikipedia.org/wiki/Apple_Pencil"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search31",
+       "snippet": "November 1, 2023 | Apple Pencil (USB-C) | Pencil | current",
+       "title": "List of Apple products",
+       "url": "https://en.wikipedia.org/wiki/List_of_Apple_products"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube34",
+       "snippet": "With different pencils for different iPads that have different features and different price points.I wanted to share my Apple Pencil buying guide! ... Apple Pencil",
+       "title": "Which Apple Pencil Is Right For you? | Apple Pencil Buying Guide - YouTube",
+       "url": "https://www.youtube.com/watch?v=MQnejB-SLWw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube40",
+       "snippet": "In this video, I show you everything you need to know about the new Apple Pencil with USB-C port.",
+       "title": "✅ Apple Pencil USB-C: Is It Worth It? Comparison with Pencil 1, 2, and More ✍️ - YouTube",
+       "url": "https://www.youtube.com/watch?v=b2GHcF4ttKM"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:apple.com/shop/buy-ipad/ipad A16 Apple Pencil USB-C first generation compatibility ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:apple.com/shop/buy-ipad/ipad A16 Apple Pencil USB-C first generation compatibility",
+       "site:support.apple.com Apple Pencil USB-C pressure sensitivity",
+       "site:apple.com Apple Pencil USB-C pressure sensitivity tilt sensitivity"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn2search0",
+       "snippet": "* iPad (A16) ... See Pair and charge Apple Pencil (USB-C) with iPad.",
+       "title": "Apple Pencil compatibility with iPad models - Apple Support",
+       "url": "https://support.apple.com/en-euro/guide/ipad/ipad47ee2e98/26/ipados/26"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn2search1",
+       "snippet": "* Image: Front view of white adapter, USB-C slot at the bottom, with opening to connect first-generation Apple Pencil at top. ... The USB-C to",
+       "title": "USB-C to Apple Pencil Adapter",
+       "url": "https://www.apple.com/shop/product/mwml3am/a/usb-c-to-apple-pencil-adapter"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn2search2",
+       "snippet": "* * * * Image: Front view of white adapter, USB-C slot at the bottom, with opening to connect first-generation Apple Pencil at top. ...",
+       "title": "USB-C to Apple Pencil Adapter",
+       "url": "https://www.apple.com/shop/product/mwml3am/a/usb-c-to-apple-pencil-adapter?fnode=c63a29dfa858a5c80e0baa71299c87b7b7b84c59485569e9bd4dcf33745fc9118534ac85c1d6ca1ca5b4d897687e8140f40156c7fde5327a45ec9fedb92b994ebf054787e531f401c530232774d0fae37876932b4c49197abd5eb3b51da0e5c0"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn2search3",
+       "snippet": "You can use Apple Pencil (USB-C) only with these iPad models and iPadOS 17.1.1 or later: ... * iPad (A16)",
+       "title": "Apple Pencil compatibility - Apple Support",
+       "url": "https://support.apple.com/en-la/108937"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn2search4",
+       "snippet": "* iPad (A16) ... Apple Pencil (USB-C) is compatible with the following iPad models:",
+       "title": "Apple Pencil compatibility - Apple Support",
+       "url": "https://support.apple.com/en-euro/guide/ipad/ipad47ee2e98/27/ipados/27"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn2search5",
+       "snippet": "Apple Pencil (USB‑C) provides pixel-perfect precision, low latency, and tilt sensitivity and feels as natural and responsive as using a pencil on paper. ... Apple",
+       "title": "Apple Pencil - Apple",
+       "url": "https://www.apple.com/apple-pencil/"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn2search6",
+       "snippet": "# Apple Pencil (USB-C) - Tech Specs ... It delivers pixel‑perfect precision, low latency and tilt sensitivity.",
+       "title": "Apple Pencil (USB-C) - Tech Specs – Apple Support (UK)",
+       "url": "https://support.apple.com/en-gb/121318"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn2search7",
+       "snippet": "Apple Pencil (USB-C) supports Apple Pencil hover when used with iPad Pro 13-inch (M5), iPad Pro 11-inch (M5), iPad Pro 13-inch (M4), iPad Pro 11-inch",
+       "title": "Buy Apple Pencil (USB-C)",
+       "url": "https://www.apple.com/shop/product/muwa3am/a/apple-pencil-usb-c?fnode=e0eda18323e328652b8047089c1043a43916b863f074ce51f56e98499c120e5563302d1f41de6c5383f3262c9b9dba4ff7f2240e7db5513b9eca158bb26430cc9fbf43b70fc027850a00c429fb6f5dc9b240e1c1560d1ab4e6f046970367e1dc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn2search8",
+       "snippet": "Apple Pencil (USB-C) supports Apple Pencil hover when used with iPad Pro 13-inch (M5), iPad Pro 11-inch (M5), iPad Pro 13-inch (M4), iPad Pro 11-inch",
+       "title": "Buy Apple Pencil (USB-C)",
+       "url": "https://www.apple.com/shop/product/muwa3am/a/apple-pencil-usb-c?fnode=c09c6187fee3eb3ece8baf099e1719ab2f96cb99f10bdca6a80d7cf1bf49cefe6c6038c98854995d12ca8eebd46216f4c8c62937f4234a143376f3fb2aed7abd3be043632af2dc921804c4eb42b1b314e21b7bc114e5e26398c959ba550e3a9f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn2search9",
+       "snippet": "Apple Pencil (USB-C) supports Apple Pencil hover when used with iPad Pro 13-inch (M5), iPad Pro 11-inch (M5), iPad Pro 13-inch (M4), iPad Pro 11-inch",
+       "title": "Buy Apple Pencil (USB-C)",
+       "url": "https://www.apple.com/shop/product/muwa3am/a/apple-pencil-usb-c?fnode=a45e2c232551def4ad49eca9ca977ae0b0cac9093a48a8fe44dc19a5c07d6fff3154734fe3928cc1f79f4c581628f2724e13e71a26db853c2a1d29ad5567314608e7dbcdf12a658ecbbae2498db034f256198c5519bed704892bcaf9d43b8dd4"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn2search10",
+       "snippet": "# Apple Pencil (USB-C) - Tech Specs ... It delivers pixel‑perfect precision, low latency, and tilt sensitivity.",
+       "title": "Apple Pencil (USB-C) - Tech Specs - Apple Support (AL)",
+       "url": "https://support.apple.com/en-al/121318"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn2search11",
+       "snippet": "Apple Pencil (USB-C) supports Apple Pencil hover when used with iPad Pro 13-inch (M5), iPad Pro 11-inch (M5), iPad Pro 13-inch (M4), iPad Pro 11-inch",
+       "title": "Buy Apple Pencil (USB-C)",
+       "url": "https://www.apple.com/shop/product/muwa3am/a/apple-pencil-usb-c?fnode=8b7325cf1842951566f5d13dd7c193deabeef4f29efabefa54908020e6760d786b347863a13bd6e50cfedae2bdcbbe20593204bdad69ced0fa4a7ec9ffd5643bf58f4a5a875ca32e6d0b775bbe299207cbbaa98e465c9eaf3b0bfe1aec690836"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn2search12",
+       "snippet": "<tr><td>MWML3AM/A</td><td>USB-C to Apple Pencil Adapter</td><td>5/7/24</td><td>9.00</td></tr> ... <tr><td>MDEN4ZM/A</td><td>Smart Folio for iPad (A16) - Lemonade</td><td>3/5/25</td><td>79.00</td></tr>",
+       "title": "Apple Education Price List (Apple Products) 4-1-2026",
+       "url": "https://www.apple.com/education/pricelists/pdfs/Apple_US_Education_Institution_Price_List.pdf#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn2search13",
+       "snippet": "<tr><td>MQLU3AM/A</td><td>USB-C to Apple Pencil (1st Generation) Adapter</td><td>10/18/22</td><td>9.00</td></tr> ... <tr><td>MLUN2AM/A</td><td>Apple Pencil Tips - 4 Pack</td><td>3/21/16</td><td>19.00<",
+       "title": "Apple US Education Institution Price List - 10-27-2022",
+       "url": "https://www.apple.com/education/pricelists/pdfs/Apple_US_Education_Institution_Price_List-10-27-2022.pdf#page=27"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn2search14",
+       "snippet": "| None Specified | MWML3AM/A | USB-C to Apple Pencil Adapter | 9.00 | 9.00 | ... | None Specified | MDEN4ZM/A | Smart Folio",
+       "title": "NASPO PSS - Apple Branded_202609.xlsx",
+       "url": "https://www.apple.com/education/purchase/contracts/docs/NASPO_PSS_Apple_Branded.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.apple.com",
+       "ref_id": "turn2search15",
+       "snippet": "iPad Air (5th generation) features a Liquid Retina display and the Apple M1 chip. ... iPad (8th, 9th, and 10th generation) and iPad (A16)",
+       "title": "Apple Style Guide",
+       "url": "https://help.apple.com/pdf/applestyleguide/en_US/apple-style-guide.pdf#page=113"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn2search16",
+       "snippet": "You can find the model number of the Apple Pencil (1st generation) on the Lightning connector. ... Apple Pencil (1st generation) Recycler Guide",
+       "title": "Apple Pencil (1st generation)",
+       "url": "https://www.apple.com/ecc-shared/recycling/recycler-guides/pdf/products/accessories/Apple_Pencil_1st_Gen_Recycler_Guide_English.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn2search17",
+       "snippet": "<tr><td>None Specified</td><td>MWML3AM/A</td><td>USB-C to Apple Pencil Adapter</td><td>9.00</td><td>9.00</td></tr> <tr><td>None Specified</td><td>MDEN4ZM/A</td><td>Smart Folio for iPad (A16) - Lemonad",
+       "title": "NASPO PSS - Apple Branded_202509",
+       "url": "https://www.apple.com/education/purchase/contracts/docs/NASPO_PSS_Apple_Branded.pdf#page=19"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon iPad 10th gen 64GB new price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon iPad 10th gen 64GB new price",
+       "Lebanon iPad 10th generation 64GB USD shop in stock",
+       "Lebanon Samsung Galaxy Tab S6 Lite S Pen price Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news12",
+       "snippet": "Apple's iPad 2025 isn't a significant update over its predecessor, the iPad 10, but its A16 chip gives it a performance boost that's hard to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/oaT-SOBHmLTXdQE5Y_x1gpeL8YjH4ozXDP-xZ5DIkKThR5-Oyp0vrCGiGPDgH4Ye4Urtp1EmtpPjHNsQpCtI9ZvbEQ2-45-bjMluHK1zkncJLrabsg0oKOuMaNXUSq7g",
+       "title": "These are the 4 best cheap tablets we tested that are fast, reliable and under $500",
+       "url": "https://www.tomsguide.com/best-picks/best-cheap-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search0",
+       "snippet": "iPad prices in Lebanon start at $348 for the Apple iPad 10th Generation 64GB at Beirutic. ... iPad Price in Lebanon — lowest prices (Dec",
+       "title": "iPad Price in Lebanon (Dec 2026) — All Models Compared",
+       "url": "https://onesouqlb.com/guides/ipad-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "beirutic.com",
+       "ref_id": "turn3search1",
+       "snippet": "* ## Apple iPad 10th Generation – 64GB",
+       "title": "Apple - Shop Apple products online in Lebanon - Beirutic",
+       "url": "https://beirutic.com/apple/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search2",
+       "snippet": "30 Apple iPad Pro 13-inch 1TB Silver 1TB يبيعه متجرين · الأرخص عند CompuWorld Lebanon · فرق يصل إلى ‎$18 بين المتاجر · انخفض 31%",
+       "title": "سعر آيباد (iPad) في لبنان (كانون الأول 2026) — كل الموديلات",
+       "url": "https://onesouqlb.com/ar/guides/ipad-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn3search3",
+       "snippet": "# Tablets iPad 10 64GB 10.9 ... Available at CompuWorld — order online or visit our showroom in Dekwaneh, Beirut, Lebanon.",
+       "title": "Tablets iPad 10 64GB 10.9 Price in Lebanon - CompuWorld",
+       "url": "https://www.compuworld.me/product/tablets-ipad10-64gb-10-9/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search4",
+       "snippet": "575 USD In stock ... ### iPad 10.9 Inch 10th Generation 64 GB - Pink",
+       "title": "iPad at Loyabi - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/loyabi.com/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.karizmamegastore.com",
+       "ref_id": "turn3search5",
+       "snippet": "# Apple iPad 2022 (10th Generation) 10.9-Inch ... Capacity: 64GB ... * 3 business days delivery in Lebanon ... Apple iPad 2022 (10th Generation) 10.9-Inch",
+       "title": "Apple iPad 2022 (10th Generation) 10.9-Inch – Karizma Megastore",
+       "url": "https://www.karizmamegastore.com/products/apple-ipad-10"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search6",
+       "snippet": "This page lists every iPad model on sale today with its cheapest new price, how many shops stock it and its recent price history, and",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search7",
+       "snippet": "Compare Gomix Brands Outlet Apple Funda con Teclado para iPad 10$30 Compare Najem Starcall Apple Used Older 5th Gen CPU Used Apple iPad 5th Generation$80",
+       "title": "Apple Tablets under $300 in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/tablets?brand=Apple&max=300"
+      },
+      {
+       "type": "text_result",
+       "domain": "abedtahan.com",
+       "ref_id": "turn3search8",
+       "snippet": "What is the price of an iPad in Lebanon? ... Abed Tahan carries the full iPad lineup: iPad (10th gen), iPad mini (7th gen), iPad",
+       "title": "iPad in Lebanon | All Models | Official Apple Warranty | Abed Tahan",
+       "url": "https://abedtahan.com/collections/ipads"
+      },
+      {
+       "type": "text_result",
+       "domain": "beirutic.com",
+       "ref_id": "turn3search9",
+       "snippet": "* ## Apple iPad 10th Generation – 64GB",
+       "title": "Apple Ipads - Shop Ipad online in Lebanon - Beirutic",
+       "url": "https://beirutic.com/product-tag/apple-ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn3search10",
+       "snippet": "New Image: Apple 10.9″ iPad (10th Gen, 2022) ... Capacity | [Select]64Gb 256gb Clear ... ##### delivery all over lebanon",
+       "title": "Apple 10.9″ iPad (10th Gen, 2022) - Lebanon - DSLR Zone",
+       "url": "https://www.dslr-zone.com/product/apple-ipad-10/"
+      },
+      {
+       "type": "text_result",
+       "domain": "istoreplus.online",
+       "ref_id": "turn3search11",
+       "snippet": "* 64GB ### iPad 10th Gen Blue WiFi In stock ... Brand | Apple Brand Discover the latest Apple products at iStore Plus, your ultimate",
+       "title": "Electronic Shop In Lebanon - IStorePlus",
+       "url": "https://istoreplus.online/shop/?filter_product-type=tablet&per_page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "calnet-stage.att.com",
+       "ref_id": "turn3search13",
+       "snippet": "| Apple | iPad 10th Generation (2022) 64GB - Silver | 6696D | $449.99 | $199.99 |",
+       "title": "CALNET_19.1_Equipment_04012025.xlsx",
+       "url": "https://calnet-stage.att.com/Uploads/Link/CALNET_19.1_Equipment_04012025p.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn3search14",
+       "snippet": "Product layout illustration showing the Galaxy Tab S6 Lite front and back with numbered callouts: 1 points to the front camera at the top bezel",
+       "title": "Galaxy Tab S6 Lite",
+       "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/datasheet/Galaxy_Tab_S6_LiteDatasheet.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.cuit.columbia.edu",
+       "ref_id": "turn3search15",
+       "snippet": "# iPad (10th Gen) ... | MEMORY | Internal | 64GB, 256GB | ... | MISC | Price | About 580 EUR |",
+       "title": "# iPad (10th Gen)",
+       "url": "https://www.cuit.columbia.edu/sites/www.cuit.columbia.edu/files/content/ipadg10specs.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.computerhardwareinc.com",
+       "ref_id": "turn3search16",
+       "snippet": "# iPad (10th gen) ... <th>64GB</th> ... ⁴ USB-C to Apple Pencil Adapter required to work with iPad (10th generation).",
+       "title": "# iPad (10th gen)",
+       "url": "https://www.computerhardwareinc.com/wp-content/uploads/2023/02/Computer-Hardware-Inc_-compressed-compressed.pdf#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search17",
+       "snippet": "A Samsung Galaxy Tab S6 Lite tablet shown in a front three-quarter perspective, positioned horizontally in landscape orientation. ... A matching pink Samsung S Pen",
+       "title": "5833_Samsung_Galaxy_Tab e-catalogue",
+       "url": "https://images.samsung.com/is/content/samsung/p5/in/e-catalogues/eCalalogue-Tablets-Wearables_0909.pdf#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.shoprbc.com",
+       "ref_id": "turn3search18",
+       "snippet": "Samsung Galaxy Tab S6 LITE, SM-P610NZAEXAC, 10.4\" TFT WUXGA+, Octa-Core CPU, 128GB, S Pen, BT, WiFi, 7040mAh, Grey",
+       "title": "Samsung SM-P610NZAEXAC - Samsung Galaxy Tab S6 Lite SM-P610N Samsung Exynos 128 GB 26.4 cm (10.4\") 4 GB Wi-Fi 5 (802.11ac) Grey",
+       "url": "https://www.shoprbc.com/images/products/rbc_icecat/_documents_/585/product-pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit19",
+       "snippet": "For school work you should go for an Ipad air 5 or the Ipad 10 they’re not very expensive and amhaz sells them new. ...",
+       "title": "Ipads",
+       "url": "https://www.reddit.com/r/lebanon/comments/1emgw4d"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube20",
+       "snippet": "iPad 10th Generation Wi-Fi 64GB Price ฿17,900 ... Read more: Introducing the 10th Generation iPad with a Completely New Design Full-edge display, first-ever landscape FaceTime",
+       "title": "#iMoD iPad Gen 10 Launch Recap: Squared Edges, Touch ID, USB-C are great, but why use the 1st Gen... - YouTube",
+       "url": "https://www.youtube.com/watch?v=lQpdtDF3gkE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn3news21",
+       "snippet": "Certainly for those involved in lighter creative work or just looking for a general-purpose tablet, this iPad Air hits the sweet spot between price and",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DTjk9HVF5hDoOMVSaFZjQFS2KA22gG5jxk7soKd4endbKMbJ8QHylP3GPAx99m4FTAtiV1dqEIOhX9iSWRMUCUMJ0C1kib3wbPXukU6thethM07SovW2nflEC5E1WlVf",
+       "title": "iPad generations: which Apple tablet should you buy",
+       "url": "https://www.digitalcameraworld.com/buying-guides/ipad-generations"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn3search22",
+       "snippet": "A black S Pen that shipped with the Samsung Galaxy S22 Ultra (2022) ... 0.7 mm (new) | Note 10/20 series, S21 Ultra, S22 Ultra,",
+       "title": "S Pen",
+       "url": "https://en.wikipedia.org/wiki/S_Pen"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn3news23",
+       "snippet": "Weight: Wi-Fi: 461g Wi-Fi + Cellular 462g | Dimensions: 247.6 x 178.5 x 6.1 mm | OS: iPadOS 14 | Screen size: 10.9-inch | Resolution:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/aFpg4oMR-tktKHwVPwV9fqn1bYJ1UzddbxFuJQvC8hZKCcdIv4mGZ7EEOsbQC8aRS59MQmYaes_kiCPxliAVPdrJ1qQsRD0kGpdv_yjSlQupFAJUPcVSyed96vmuLA_X",
+       "title": "The best tablets for photo editing in 2026",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-tablets-for-photo-editing"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn3news24",
+       "snippet": "(AP) - Apple on Tuesday unveiled its next generation of iPad Pros and Airs - models that will boast faster processors, new sizes and a",
+       "title": "Apple's biggest announcements from its iPad event: brighter screen, faster chips and the Pencil Pro",
+       "url": "https://apnews.com/article/f86d22b96e3be3b58c2dc4556a646faf"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn3news25",
+       "snippet": "Below, we'll break down the iPad storage options available to help you make the most informed choice on your new purchase. ... The standard iPad",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-ERxEpXmXi0r9bBq4gjM7ABB4OqQTu0wy__KMoJAveOjLxt7edUEtS-SCjnH0UAjJtgPOFJ2-YwcyjfqDay-p2kPz1YGn4ziIecvR-E7WtcmFVT0OwGuQa1GCAisgZIT",
+       "title": "How much iPad storage do I need?",
+       "url": "https://www.creativebloq.com/features/how-much-ipad-storage"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn3news26",
+       "snippet": "This marks a historic new price low for a 10th-generation iPad with this much storage. ... Apple's 10th Gen iPad is a powerful tablet that",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/zcqRBdnFgMoJYJEbkLiS8M-845-80.jpg",
+       "title": "Skip the iPad 11, snag Laptop Mag's beloved iPad 10 for its lowest price ever instead",
+       "url": "https://www.laptopmag.com/deals/tablets/ipads/skip-the-ipad-11-snag-laptop-mags-beloved-pad-10-for-its-lowest-price-ever-instead"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn3search27",
+       "snippet": "\"Samsung Galaxy Tab S6 Tablet Review: Top technology at a premium price\". ... \"Samsung Galaxy Tab S6 Lite Review: Lite version of the flagship tablet",
+       "title": "Samsung Galaxy Tab S6",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_S6"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn3search28",
+       "snippet": "\"Samsung Galaxy Tab S4 10.5 flagship tablet comes with DeX, S Pen\". ... * \"Samsung Galaxy Tab S6 Lite (2022) - Full tablet specifications\".",
+       "title": "Samsung Galaxy Tab S series",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_S_series"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح أتحقق من الخيارات المتوفرة وأسعارها بلبنان، خصوصًا إذا الـ٤٠٠ دولار لازم تشمل القلم كمان، لأن هيدا بيغيّر الاختيار."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:47:26.350Z",
+     "received": "2026-12-05T02:48:14.864Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "الأرخص بينهم بيشتغل مع قلم آبل؟ وقديش سعر القلم لحالو؟",
+   "reply": "إيه، الأرخص هو **iPad الجيل العاشر، 64GB**، وبيشتغل مع **Apple Pencil USB‑C** أو **Pencil الجيل الأول**. سعره حوالي **348$**.\n\nالقلم لحاله بيبدأ تقريبًا من **80–85$**. إذا اخترتِ الجيل الأول، تأكدي إن العلبة فيها محوّل USB‑C؛ هالجيل حساس للضغط وبيفيد أكتر بالرسم. المجموع بيطلع تقريبًا **428–433$**. [توافق الأقلام](https://support.apple.com/en-la/108937) · [أسعار الأقلام بلبنان](https://onesouqlb.com/product/3726-apple-pencil-1)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:48:14.909Z",
+   "replied_at": "2026-12-05T02:48:29.560Z",
+   "searches": 0,
+   "events": [],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:48:14.909Z",
+     "received": "2026-12-05T02:48:29.560Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "إذا الآيباد مع القلم طالع غالي، بنتي بتقول ما في مشكلة نروح على تابلت سامسونج بيجي القلم معو بالعلبة. بس المجموع ما لازم يتعدى 450 دولار.",
+   "reply": "إيه، ضمن سقف **٤٥٠$ شامل القلم**، برشّح **Samsung Galaxy Tab S10 Lite، Wi‑Fi، 8GB RAM و256GB**. لقيت سعره بلبنان حوالي **٣٥٠$**، وقلم **S Pen مرفق بالعلبة**؛ شاشة 10.9 إنش ومساحة 256GB مناسبين للدراسة والملفات والرسومات. [السعر والتوفر](https://lebtechlb.com/product/e8ff3ff4-d00d-4a87-af89-54139858e145) · [مواصفات الجهاز ومحتويات العلبة](https://powershacklb.com/products/samsung-galaxy-tab-s10-lite)\n\nفي خيار أقوى شوي، **Tab S10 FE 8/128GB** بحوالي **٤٣٢$** والقلم مرفق كمان، بس بيضل مجال قليل للغلاف. [السعر](https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray-p2321552) · [تأكيد القلم من Samsung لبنان](https://lb.bmsmena.com/collections/bms-lbn-e-shop/products/sm-x520n)\n\n**أنا باختار S10 Lite 256GB**: بيوفّر مساحة أكبر وبيترك مجال تشتري غلاف، والمجموع بيضل تحت الميزانية. بس تأكدي من السعر النهائي ومحتويات العلبة والضمان قبل الشراء، لأن الأسعار بتختلف بين المحلات.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:48:29.609Z",
+   "replied_at": "2026-12-05T02:49:37.147Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:lb Galaxy Tab S9 FE S Pen included price Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lb Galaxy Tab S9 FE S Pen included price Lebanon",
+       "Samsung Galaxy Tab S9 FE price Lebanon S Pen",
+       "Samsung Galaxy Tab S10 Lite Lebanon price S Pen",
+       "Samsung Galaxy Tab S6 Lite 2024 Lebanon price S Pen"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news12",
+       "snippet": "Galaxy Tab S10 Lite: was $399 now $329 This mid-range Samsung tablet is a great deal at this price since you get an 11\" touchscreen,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/GBopXrD8aC71HB1nfwM5dIg22YU5o1-90r_3bOVDBsdhKhE2606FlqN_K1IvRmeZ4TrYhDBHV-9arg3DpVOJ2FQ9ivMLWYesD5Q3wy37h8HKiqmLGOzdR0iocGcikgMQ",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news13",
+       "snippet": "Samsung also integrates its Wacom-powered stylus tech directly into the package, letting you sketch and annotate effortlessly with the included S Pen. ... You can",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mZI8FgCBQYGx31tyU800jIdCKYp2OUXpXO9ForfuJBkM1XZxmq03xq3PZwmwwoQo1MkOQCQshl2O8-oacFdKrhD1WJjfR-haHFtkNgsMFIFsXKEnAg8OI2Y_5hkc58Ll",
+       "title": "The best tablet 2026",
+       "url": "https://www.techradar.com/news/best-tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news14",
+       "snippet": "The Tab S11 Ultra also features Samsung's Wacom pen technology, so you'll be able to draw to your heart's content using the included S Pen.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YrCg1qGS5PLnV_3o6fzczdbMtPUuR00FSqkWqWQxYUn00EDUQYQdyMZI_3Mj4oP3h9IIW6aiTVFS7J-SLnOagxooVCRa-qQE781scpzCEjHdRq6X9wE1xYNF0gpuvHO6",
+       "title": "The best Android tablets 2026",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/15-best-android-tablets-in-the-world-905504"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news15",
+       "snippet": "Galaxy Tab S10 FE (128GB): was $549.99 now $349.99 The Galaxy Tab S10 FE is also on sale at both Amazon and Samsung for Cyber",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Fg4AzAnm4KLXHNChCiwi9oqnlWSyC7WPjejZz6Nj4VYF4taaZhAci127xXyYfP2vWIpQVzMTrogub6cuURLWgste6GA75_h3LQl6N3r_-Ge0sznYjngfVLMdQiT-wQl9",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news16",
+       "snippet": "We loved the Galaxy Tab S11 as a competitor to the iPad Air and given its price tag in Australia, there's good value here amid",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8oYNeqWT62pQVN9_VjNa06cO_yddTXys3QjHcwvvO1jCi6Yhdb9mz97qA-v4WACjoVNEVyERd6M9UtnFd0Jqv0Z4l-ziXY6mwb457qI4r8LgKgTvG1KXiSEd9vXW17kw",
+       "title": "The best tablet in Australia for 2026",
+       "url": "https://www.techradar.com/best/the-best-tablet-in-australia-for-2023-the-top-tablets-you-can-buy-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news17",
+       "snippet": "For the tablet's price, you'll get the Samsung Galaxy Tab S12 Ultra, a charging cable, and an S Pen - Samsung's Apple Pencil equivalent. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Xh7GEImqFjI_baNEtaTuNNIUSA3-g1xtq-JqJpSqX3WJJrZ-RPaUsZ20YWe-uXM7MEBLecZRoqkC1T6yoaM8dp-YSVp2pO6CYz2IgIj4VMFG6AdmordV3LeExcvzRz8l",
+       "title": "Samsung Galaxy Tab S12 Ultra review: impressive display, middling performance",
+       "url": "https://www.techradar.com/tablets/samsung-galaxy-tab-s12-ultra-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search0",
+       "snippet": "As of 11 Nov 2026, the Samsung Galaxy Tab S10 Lite 6GB/128GB costs from $290 at iPhix to $389 at the shops in Lebanon that",
+       "title": "Samsung Galaxy Tab S10 Lite 6GB/128GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0091c915-1698-4d88-8d2a-eb066c9dcf75"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn4search1",
+       "snippet": "Samsung, Galaxy Tab S10 Lite 6GB/128GB, 10.9-inch, 90Hz Refresh Rate, S-Pen, 16 Hours Battery Life, Silver | HiCart | $309$330 | View → Samsung, Galaxy",
+       "title": "Samsung Galaxy Tab S10 Lite 128GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/af08ff9c-9318-462c-9304-57cb64aa27e8"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search2",
+       "snippet": "## $265 at Mr Cell (mrcell.net) is the lowest price in Lebanon ... Samsung Galaxy Tab S10 Lite + 10.9 inch Android Tablet 128GB Silver",
+       "title": "Samsung Galaxy Tab S10 Lite 6GB/128GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/db776a75-6bd4-470f-a7eb-c0af2db97cb3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search3",
+       "snippet": "Samsung Galaxy Tab S10 Lite ... The Samsung Galaxy Tab S10 Lite combines a vivid 10.9\" WUXGA+ display (2112x1320) with an included S Pen, making",
+       "title": "Samsung Galaxy Tab S10 Lite price in Lebanon - compare 9 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-lite-p2350950"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search4",
+       "snippet": "Samsung Galaxy Tab S10 Lite ... # Samsung Galaxy Tab S10 Lite ... Scribble with S Pen.",
+       "title": "Samsung Galaxy Tab S10 Lite price in Lebanon - compare 9 stores",
+       "url": "https://www.bromlebnen.com/p/samsung-galaxy-tab-s10-lite-p661899"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn4search5",
+       "snippet": "Delivery for all orders in Lebanon ... * Image: Samsung Galaxy Tab S10 Lite - Gray ... The Galaxy Tab S10 Lite is a 10.9-inch",
+       "title": "Samsung Galaxy Tab S10 Lite Price in Lebanon | LYNQED",
+       "url": "https://www.lynqed.net/products/samsung-galaxy-tab-s10-lite"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn4search6",
+       "snippet": "The Samsung Galaxy Tab S10 Lite 256GB is one of the best-value Android tablets you can buy in Lebanon: a large 10.9-inch 90Hz screen, a",
+       "title": "Samsung Galaxy Tab S10 Lite 256GB Wi-Fi Price in Lebanon | CompuWorld",
+       "url": "https://www.compuworld.me/product/samsung-galaxy-tab-s10-lite-wifi-256gb-8gb-sm-x400/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search7",
+       "snippet": "Samsung Galaxy Tab S10 Lite 128GB Lebanon – 10.9″ 90Hz Display | S Pen Included | Exynos 1380 | 8000mAh Battery | Android 15 |",
+       "title": "Samsung Galaxy Tab S10 Lite 128GB price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-lite-128gb-p666930"
+      },
+      {
+       "type": "text_result",
+       "domain": "powershacklb.com",
+       "ref_id": "turn4search8",
+       "snippet": "Image: Samsung Galaxy Tab S10 Lite tablet in Gray with S Pen ... The Samsung Galaxy Tab S10 Lite brings S Pen note-taking and sketching",
+       "title": "Samsung Galaxy Tab S10 Lite — 10.9\" Wi-Fi Tablet, 8GB / 256GB, S Pen Included | PowerShack Lebanon",
+       "url": "https://powershacklb.com/products/samsung-galaxy-tab-s10-lite"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn4search9",
+       "snippet": "The lowest price for Samsung Galaxy Tab S10 Lite 256GB in Lebanon today is $430 (≈ 38,485,000 LBP) at Gadget LB, compared across 2 Lebanese",
+       "title": "Samsung Galaxy Tab S10 Lite 256GB Price in Lebanon — $430 | Compare 2 Stores",
+       "url": "https://onesouqlb.com/product/24632-samsung-galaxy-tab-s10-lite-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn4search10",
+       "snippet": "The Samsung Galaxy Tab S10 Lite combines a vivid 10.9\" WUXGA+ display (2112x1320) with included S Pen support, making it a versatile choice for work,",
+       "title": "Samsung Galaxy Tab S10 Lite | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/samsung-galaxy-tab-s10-lite"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn4search11",
+       "snippet": "Home / Tablet / Samsung / Galaxy Tab S10 Lite 8RAM / 256GB ... Cash on delivery across Lebanon · ships in 24–48h · pay",
+       "title": "Galaxy Tab S10 Lite 8RAM / 256GB — Buy in Lebanon | MT Store Lebanon",
+       "url": "https://mtstorelb.com/product/galaxy-tab-s10-lite-8ram-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube18",
+       "snippet": "Stylus Support , S Pen included ... #najemstarcall #starcall #lebanonlatest #beirut #lebanon #numberonechannel #viral #صباحو_يلي_عندو_صباح #ستاركول #tablet #tab #tabs10lite #s10lite #galaxy #samsung #",
+       "title": "Samsung Galaxy Tab S10 Lite 128GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=mI7iUk_ZAgA"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube19",
+       "snippet": "Stylus Support , S Pen included ... #najemstarcall #starcall #lebanonlatest #beirut #lebanon #numberonechannel #viral #صباحو_يلي_عندو_صباح #ستاركول #tab #s10lite #tabs10 #samsung #samsunggalaxy #table",
+       "title": "Samsung Galaxy Tab S10 Lite - YouTube",
+       "url": "https://www.youtube.com/watch?v=Iar-YfgBpo0"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn4search20",
+       "snippet": "| Stylus | S Pen (included) | ... Samsung Galaxy Tab S10 Lite product imagery.",
+       "title": "PowerPoint Presentation",
+       "url": "https://manuals.plus/m/c96c81264a2f93e551e0ff34697dd700c6d8149a5fc20b71d679a5c01469f371.pdf#page=40"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn4search21",
+       "snippet": "# Galaxy Tab S9 FE ... تصویر محصول Samsung Galaxy Tab S9 FE در دو نمای جلو و پشت:",
+       "title": "General Catalog_2024 Oct-V3",
+       "url": "https://images.samsung.com/is/content/samsung/assets/iran/smartphones/mobile-catalogue/General-Catalog_2024-Dec_Final_V2.pdf#page=48"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn4search22",
+       "snippet": "| Galaxy Tab S6 Lite (2024) LTE 128GB | Oxford Grey | SM-P625NZAAEUE | 8806095572840 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/at/downloads/terms/2024/Terms_Galaxy-XMAS_2024-12.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "image.makewebeasy.net",
+       "ref_id": "turn4search23",
+       "snippet": "Samsung Galaxy Tab S9 FE 6/128GB Wi-Fi** ... Three Samsung Galaxy Tab S9 FE tablet product images arranged horizontally.",
+       "title": "smart phone&tablet_en_12_23.indd",
+       "url": "https://image.makewebeasy.net/makeweb/0/cIXcVWtdF/Document/smart_phone_tablet_en_12_23_DEC.pdf?v=202311151122#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn4search24",
+       "snippet": "**Contents of the Samsung Galaxy Tab S6 Lite (2024) retail box** ... Image caption: Image: Contents of the Samsung Galaxy Tab S6 Lite (2024) retail",
+       "title": "Samsung Galaxy Tab S6 Lite (2024) User Manual",
+       "url": "https://manuals.plus/asin/B0CWS8MNW1.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "boulanger.scene7.com",
+       "ref_id": "turn4search25",
+       "snippet": "Visuel principal du Samsung Galaxy Tab S6 Lite 2024 : tablette représentée de face, en orientation portrait, avec bordures noires et écran affichant un fond",
+       "title": "Présentation PowerPoint",
+       "url": "https://boulanger.scene7.com/is/content/Boulanger/3700062639626_f_0#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search26",
+       "snippet": "\"Samsung Galaxy Tab S6 Lite 2024 Review - An affordable tablet with an S Pen and wrinkles\".",
+       "title": "Samsung Galaxy Tab S6",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_S6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit27",
+       "snippet": "I am Lebanon, I'll check if I can find a better price ... The Tab S9 FE for that price is a good deal.",
+       "title": "Is Tab S9 FE still worth it?",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1nx6l8v"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit28",
+       "snippet": "From what's on the market, the Xiaomi Pad 6 is amazing bang for the buck ($300 for the 256GB/8GB version), and the Samsung Galaxy Tab",
+       "title": "NASI7A",
+       "url": "https://www.reddit.com/r/lebanon/comments/1aijies"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit29",
+       "snippet": "Try searching for the Samsung Galaxy Tab S6 Lite 2022 and 2024 versions (2020 one is obsolete). Not the best of tablets, but at least",
+       "title": "Need a laptop/tablet with stylus for less than [250] USD preferably new ok if it's open box",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1frg8i9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn4news30",
+       "snippet": "Galaxy Tab S10 Lite: was $399.99 now $299.99 Samsung's mid-range Galaxy Tab has received a significant price cut for Black Friday, and it's a strong",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/E-HJm4iKHA4nn_DceY5Ij-HdgZTTlNxJycgWKHCXN_CENbtkdYsT9cBMt9J_4NjrD-zMGONQddr49NX4tb0W3WKMIpPMsaFTDZp2VJ8j6LTKgUZLPPQ5bHVFQfEOr_5b",
+       "title": "I spent hours tracking down the 12 best Android tablet deals this Black Friday, with prices starting at under $100",
+       "url": "https://www.androidcentral.com/phones/i-spent-hours-tracking-down-the-12-best-android-tablet-deals-this-black-friday-with-prices-starting-at-under-usd100"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit31",
+       "snippet": "I was thinking about buying the galaxy tab S9 Fe and as a beginner drawer was wondering what pen comes with the tablet.",
+       "title": "What pen comes with the Galaxy Tab S9 FE, and what can it do? Do you need to charge it?",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1dbizf2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn4news32",
+       "snippet": "Samsung Galaxy Tab S9: was $799 now $649 Lowest price! ... Samsung Galaxy Tab S9 FE: was $449 now $379 For a limited time, save",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ffBQfDUvJZD8YfPyWzgJTR-845-80.jpg",
+       "title": "Amazon Prime Day deals 2025: When it starts and what to expect",
+       "url": "https://www.laptopmag.com/deals/best-prime-day-deals-2024-sale-july"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit33",
+       "snippet": "Can someone help me for those who have Samsung galaxy tab s9 fe? ... Hi.. so jus to confirm.. galaxy tab s9 fe s pen",
+       "title": "S pen included in S9 Fe",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/195kaj8"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search34",
+       "snippet": "Flat Galaxy Tab S9 model with the S-Pen Pro ... On October 3, 2023, Samsung announced the Galaxy Tab S9 FE and Galaxy Tab S9",
+       "title": "Samsung Galaxy Tab S9",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_S9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news35",
+       "snippet": "As Notebookcheck reports, a well-known France-based leaker has shared purported details of the Samsung Galaxy Tab S11, Galaxy Tab S11 Ultra, and Galaxy Tab S10",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/kYWuW8CXv63Agt9p5NDLte-1280-80.jpg",
+       "title": "Rumored Samsung Galaxy Tab S11 and Galaxy Tab S11 Ultra details shared in major specs dump",
+       "url": "https://www.techradar.com/tablets/samsung-galaxy-tab-s11-and-galaxy-tab-s11-ultra-details-shared-thanks-to-huge-new-leak"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit36",
+       "snippet": "S9 FE (second hand with minor crack) $325 S9 $378 (second hand but no s pen)",
+       "title": "Need a galaxy tab for school but don't know which one to choose",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1w0on4j/need_a_galaxy_tab_for_school_but_dont_know_which/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit37",
+       "snippet": "Not sure when and why, but the Samsung Galaxy Tab S9 in the Education store went from a 30% discount (PHP 43k) to a 15%",
+       "title": "What am I gonna miss if I buy the Tab S9 FE compared to the Tab S9?",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1gmhesz"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn4news38",
+       "snippet": "[Image 0: The Samsung Galaxy Tab S10 Lite promo material, displaying the device in gray with a white S Pen.] ... Once again, Samsung states",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/vSyfvjMh4zVpPstfaCHJWB-1280-80.jpg",
+       "title": "Samsung's 'practical' Galaxy Tab S10 Lite eyes September for a value-focused launch",
+       "url": "https://www.androidcentral.com/tablets/samsung-galaxy-tab/samsung-galaxy-tab-s10-lite-september-launch-confirmed"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit39",
+       "snippet": "I finally got my hands on the Galaxy Tab S9 FE (Wifi)! ... Hi all, I lost my pen for my GALAXY TAB S9 FE",
+       "title": "FINALLY BOUGHT THE GALAXY TAB S9 FE (Wifi)",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1lzo7oe/finally_bought_the_galaxy_tab_s9_fe_wifi/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit40",
+       "snippet": "I've been searching for a cheap tablet with pen for studying and so far, I only saw the S10 Lite as the best option. ...",
+       "title": "Thoughts on Samsung Galaxy S10 Lite?",
+       "url": "https://www.reddit.com/r/Tech_Philippines/comments/1oaoei3/thoughts_on_samsung_galaxy_s10_lite/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit41",
+       "snippet": "Buy what you want and save money for important things, S10 lite gives you a solid product with a pen to write. ... Maybe try",
+       "title": "Is s10 lite good for studying?",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1xr6ck3/is_s10_lite_good_for_studying/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit42",
+       "snippet": "I have purchased S9FE+ , while purchasing I research about various tabs here is the summary of pro's and cons (if you find any error",
+       "title": "Guide to buy Samsung Tab",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1gh0kub/guide_to_buy_samsung_tab/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit43",
+       "snippet": "I'd look for an open box one, in excellent condition, at Best Buy, or I'd wait for a sale. 250 bucks sounds like the price",
+       "title": "Is the S6Lite 2024 a good buy?",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1kk887w/is_the_s6lite_2024_a_good_buy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search44",
+       "snippet": "Compatible Galaxy devices for the S Pen make use of Wacom EMR technology, meaning that third-party pens made for the same technology will also work",
+       "title": "S Pen",
+       "url": "https://en.wikipedia.org/wiki/S_Pen"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search45",
+       "snippet": "Predecessor | Samsung Galaxy Tab S6 Lite (for S10 Lite) ... A Platinum Silver Samsung Galaxy Tab S10+ resting on a table face down with",
+       "title": "Samsung Galaxy Tab S10",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_S10"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search46",
+       "snippet": "Samsung Galaxy Tab S series ... Model | Tab S8 | Tab S8+ | Tab S8 Ultra | Tab S6 Lite 2022 | Tab S9",
+       "title": "Samsung Galaxy Tab S series",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_S_series"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search47",
+       "snippet": "Galaxy Tab S10 Lite | ... Galaxy Tab A 8.0 with S Pen (2019) | One UI 1.1 | One UI 3.1 |",
+       "title": "One UI",
+       "url": "https://en.wikipedia.org/wiki/One_UI"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:samsung.com Galaxy Tab S10 Lite S Pen included pressure sensitivity ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:samsung.com Galaxy Tab S10 Lite S Pen included pressure sensitivity",
+       "Samsung Galaxy Tab S10 Lite official S Pen pressure levels included in box",
+       "Samsung Lebanon Galaxy Tab S10 Lite price official"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news12",
+       "snippet": "Galaxy Tab S10 Lite: was $399 now $329 This mid-range Samsung tablet is a great deal at this price since you get an 11\" touchscreen,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nk3UeKCxy-7gsIIGZ1Lzc-stSknD1E7vve2LyKZEEKtxJ-bkXbNplOZCJ_Dz2otOfHGD6hOMSooCjmJEJpYjRu0iawU-8OC7jBCuNjUi0oJkc3iWGGa3ti6BrmPm2Dru",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news13",
+       "snippet": "When you do need to top up, 80W SuperVOOC charging refuels the tablet quickly, though you'll need to supply your own high-wattage adapter, as one",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/BOBBaOkb6jhVWx6B6r3XwbqvzlQQutxZDRVSBxeQeTB0tYit6rufFaEn_yA4DLgbmZp2eXaPiogPXalOrtdRqZ0UvPRXpX4XE0Zm2jNmp05WMMxbuac4Kc9FSv94ZJrA",
+       "title": "The best tablet 2026",
+       "url": "https://www.techradar.com/news/best-tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news14",
+       "snippet": "The compact design, premium build and 16:10 aspect ratio make the Tab S11 a great slate for watching videos on the go, and the included",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TusqeEzaQTjKndYLsKio1WZ7R42WpSxU7KyiMlPV9Zkud8gqEHbIq7wJOAYi2z_Kce4iKjzOuGseEpmYo4Twqn0kDa1j5tekGjkhB5TBtZ_4inDCpdaxnRxVWrhCBfqq",
+       "title": "The best tablet in Australia for 2026",
+       "url": "https://www.techradar.com/best/the-best-tablet-in-australia-for-2023-the-top-tablets-you-can-buy-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news15",
+       "snippet": "The Tab S11 Ultra also features Samsung's Wacom pen technology, so you'll be able to draw to your heart's content using the included S Pen.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/X9yoI1GR79e3xVIAlxNBS5zk1vPLc57TnGNpZGqZc0xMvAeAjREA4u-AGzfRL6VCilXJ5pns0erV34lZ0gbOS21RKdeSEm08WRGUg5ne6-j7ghUvmgGE8GwFJ8tXY5un",
+       "title": "The best Android tablets 2026",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/15-best-android-tablets-in-the-world-905504"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news16",
+       "snippet": "[Image 3: The Samsung Galaxy Tab S12 Ultra S Pen being held in the hand] ... Samsung's S Pen does lose some functionality compared to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LgRqjS70Uoztb8p6L1kKMtNFLki0nOV8MWnDCEtqngH9gjqHFdNKpJrzeJSx1pPs8m0LdEO5CHbIpssS0xW1HXMgwzqVCKz3tt_WMm8cAHfc9EK3nqCFlOB3gMO9XTmS",
+       "title": "Samsung Galaxy Tab S12 Ultra review: impressive display, middling performance",
+       "url": "https://www.techradar.com/tablets/samsung-galaxy-tab-s12-ultra-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news17",
+       "snippet": "Galaxy Tab S10 FE (128GB): was $549.99 now $349.99 The Galaxy Tab S10 FE is also on sale at both Amazon and Samsung for Cyber",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vMXJBQqvb_vEtAd2ZafISjEE__Skgd8yxbNaPyX1EUqbMoCLpJNgfu35IQg7ISMxabiqawOuuQtSxrGCIE_21lBbRWqMvCy9J1AsUv-VS6ZHZRdz0hKClEtirJH5w9fn",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search0",
+       "snippet": "As of 11 Nov 2026, the Samsung Galaxy Tab S10 Lite 6GB/128GB costs from $290 at iPhix to $389 at the shops in Lebanon that",
+       "title": "Samsung Galaxy Tab S10 Lite 6GB/128GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0091c915-1698-4d88-8d2a-eb066c9dcf75"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search1",
+       "snippet": "As of 11 Nov 2026, the Samsung Galaxy Tab S10 Lite 6GB/128GB costs from $290 at iPhix to $389 at the shops in Lebanon that",
+       "title": "Samsung Galaxy Tab S10 Lite 6GB/128GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/84258f47-46c0-4c75-a409-3582f141f95a"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search2",
+       "snippet": "As of 11 Nov 2026, the Samsung Galaxy Tab S10 Lite 8GB/256GB costs $450 at every shop we found with it in stock in Lebanon.",
+       "title": "Samsung Galaxy Tab S10 Lite 8GB/256GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/969320a1-e8c4-4b1e-baf5-4182d342a202"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search3",
+       "snippet": "As of 7 Nov 2026, the Samsung Galaxy Tab S10 Lite 128GB costs $350 at IT Promax, the lowest in-stock price we found in Lebanon.",
+       "title": "Samsung Galaxy Tab S10 Lite 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b94e68ea-5898-47f1-b29a-09acbaa25b10"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search4",
+       "snippet": "As of 11 Nov 2026, the Samsung Galaxy Tab S10 Lite 8GB/256GB costs from $350 at Doughman Unicell to $425 at the shops in Lebanon",
+       "title": "Samsung Galaxy Tab S10 Lite 8GB/256GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e8ff3ff4-d00d-4a87-af89-54139858e145"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search5",
+       "snippet": "## $265 at Mr Cell (mrcell.net) is the lowest price in Lebanon ... Samsung Galaxy Tab S10 Lite + 10.9 inch Android Tablet 128GB Silver",
+       "title": "Samsung Galaxy Tab S10 Lite 6GB/128GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/db776a75-6bd4-470f-a7eb-c0af2db97cb3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn5search6",
+       "snippet": "Samsung Galaxy Tab S10 Lite 10.9\" 6GB/128GB, Wi-Fi, X400 | MobileLeb | $295 | View → ... Samsung, Galaxy Tab S10 Lite 6GB/128GB, 10.9-inch, 90Hz",
+       "title": "Samsung Galaxy Tab S10 Lite 128GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/af08ff9c-9318-462c-9304-57cb64aa27e8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn5search7",
+       "snippet": "Image: Samsung Galaxy Tab S10 Lite + 10.9 inch Android Tablet 256GB Gray SM-X400 ... # Samsung Galaxy Tab S10 Lite + 10.9 inch Android",
+       "title": "Samsung Galaxy Tab S10 Lite 256GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/b648e41b-c7c5-4f9c-a1cf-d0eac4b36933"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search8",
+       "snippet": "The Samsung Galaxy Tab S10 Lite combines a vivid 10.9\" WUXGA+ display (2112x1320) with included S Pen support, making it a versatile choice for work,",
+       "title": "Samsung Galaxy Tab S10 Lite price in Lebanon - compare 9 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-lite-p2344821"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search9",
+       "snippet": "## Samsung Galaxy Tab S10 Lite at 9 stores ... Image: Rickycell logo Rickycell In stock Samsung Galaxy Tab S10 Lite - Gray / 6/128GB",
+       "title": "Samsung Galaxy Tab S10 Lite price in Lebanon - compare 9 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-lite-p8024"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn5search10",
+       "snippet": "Samsung Galaxy Tab S10 Lite 8RAM / 256GB ... Samsung Galaxy Tab S10 Lite 6RAM/128GB",
+       "title": "All Samsung — Official Authorized Dealer | MT Store Lebanon | MT Store Lebanon",
+       "url": "https://mtstorelb.com/products?brand_slug=samsung&category=33&in_stock=1&page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search11",
+       "snippet": "Samsung Galaxy Tab S10 Lite 10.9\" ... # Samsung Galaxy Tab S10 Lite 10.9\" - 256/8GB",
+       "title": "Samsung Galaxy Tab S10 Lite 10.9\" price in Lebanon - Selfanistore",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-lite-10-9-p1070687"
+      },
+      {
+       "type": "text_result",
+       "domain": "boulanger.scene7.com",
+       "ref_id": "turn5search18",
+       "snippet": "Section with feature icons and specifications for the Galaxy Tab S10 Lite, arranged in a grid on a white panel. ... - Écran: 10,9\", LCD",
+       "title": "Présentation PowerPoint",
+       "url": "https://boulanger.scene7.com/is/content/Boulanger/8806097638629_f_0#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube19",
+       "snippet": "This is the official unboxing video for the new Galaxy Tab S10 Series 📦 Introducing Galaxy Tab S10 Series-setting a new paradigm of possibilities on",
+       "title": "Unboxing Galaxy Tab S10 Series | Samsung - YouTube",
+       "url": "https://www.youtube.com/watch?v=By5yJUC6aFA"
+      },
+      {
+       "type": "text_result",
+       "domain": "eshop.hkcsl.com",
+       "ref_id": "turn5search20",
+       "snippet": "<tr><td>型號 / Model</td><td>Samsung GALAXY Tab S10 Lite Wi‑Fi (6GB+128GB) (SM-X400NZAATGY, SM-X400NZRATGY)</td></tr> ... Intelligent Productivity:<br>Emphasize the effective assistance of easily activa",
+       "title": "Product Information Sheet -Tab S10 Lite Wi-Fi (6GB+128GB)",
+       "url": "https://eshop.hkcsl.com/on/demandware.static/-/Library-Sites-HKTSharedLibrary/default/pdf/SAMSUNG/Product%20Information%20Sheet%20-Tab%20S10%20Lite%20Wi-Fi%20%286GB%2B128GB%29.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn5search21",
+       "snippet": "The page shows four items included in the Samsung Galaxy Tab S10 Lite Gray box, arranged on a white background in a two-column layout. ...",
+       "title": "Samsung Galaxy Tab S10 Lite User Manual - 10.9\" LCD Tablet with S Pen",
+       "url": "https://manuals.plus/asin/B0FF5JJ3CP.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube22",
+       "snippet": "# Galaxy Tab S10 Lite : เขียนลื่น จดไว ฟีลใช้ปากกาจริง | Samsung ... S Pen ในกล่อง ไม่ต้องชาร์จ",
+       "title": "Galaxy Tab S10 Lite : เขียนลื่น จดไว ฟีลใช้ปากกาจริง | Samsung - YouTube",
+       "url": "https://www.youtube.com/watch?v=G7ZhWFXjdm4"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.kyodonewsprwire.jp",
+       "ref_id": "turn5search23",
+       "snippet": "※2 「Samsung Galaxy Tab S10 Lite」に採用されているディスプレイは、ブルーライトの有害な影響を大幅に削減する能力に基づき、SGSの「低ブルーライト（Low Blue Light）」認証を取得しています。",
+       "title": "＜Samsung Galaxy Tab S10 Lite＞",
+       "url": "https://cdn.kyodonewsprwire.jp/prwfile/release/M108544/202509185450/_prw_PR1fl_k23TIIRe.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.secomp.ch",
+       "ref_id": "turn5search24",
+       "snippet": "Product images of the Samsung Galaxy Tab S10 Lite in two color variants, Silver and Gray. ... - S Pen supported (included)",
+       "title": "# Galaxy Tab S10 Lite",
+       "url": "https://www.secomp.ch/media/pdf/s06/06010319_en_data_2026.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn5search25",
+       "snippet": "**Device layout:** Galaxy Tab S10 Lite ... Bixby | Find | Flow | Gaming Hub | Global Goals | Kids | Members | News |",
+       "title": "SAMSUNG Galaxy Tab S10 Lite Tablet User Guide",
+       "url": "https://device.report/m/3bcc3e3e5dc86c8b416f28418800a9d68b3cbd3479b3d31e63168d18d2c48f3a_optim.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit26",
+       "snippet": "I've been searching for a cheap tablet with pen for studying and so far, I only saw the S10 Lite as the best option. ...",
+       "title": "Thoughts on Samsung Galaxy S10 Lite?",
+       "url": "https://www.reddit.com/r/Tech_Philippines/comments/1oaoei3/thoughts_on_samsung_galaxy_s10_lite/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit27",
+       "snippet": "Selling my Samsung Galaxy Tab S10 Lite 128GB tablet. ... Comes with the original box, official Samsung case, S Pen, 256GB onn microSD card, Staedtler",
+       "title": "[USA-DE] [H] Samsung Galaxy Tab S10 Lite 128GB 10.9\" + microSD card + S Pen + original box + extra Staedtler stylus [W] PayPal or trade for A16 iPad",
+       "url": "https://www.reddit.com/r/hardwareswap/comments/1w5p2hn/usade_h_samsung_galaxy_tab_s10_lite_128gb_109/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit28",
+       "snippet": "I have a brand new samsung galaxy tab s10 lite. i’ve never owned a sumsung product, so forgive my stupidity (apple user) ... That field",
+       "title": "How can i see the s pen charge level for galaxy tab s10 lite? cant find a tutorial ANYWHERE",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1qcb4bc/how_can_i_see_the_s_pen_charge_level_for_galaxy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit29",
+       "snippet": "I recently got a Galaxy Tab A11+ on Black Friday. ... S pen included, pressure sensitive, nice nice tablet for drawing. ... Return the A11",
+       "title": "Best stylus for drawing on Galaxy Tab A11+??",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1yblchj/best_stylus_for_drawing_on_galaxy_tab_a11/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit30",
+       "snippet": "I bought a Samsung Galaxy Tab S10 Lite 5G (SM-X406B). And the original standard Samsung S Pen was included in the box.",
+       "title": "S Pen alternative s for Galaxy Tab S10 Lite 5G",
+       "url": "https://www.reddit.com/r/tablets/comments/1xz2dba/s_pen_alternative_s_for_galaxy_tab_s10_lite_5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit31",
+       "snippet": "I bought a Samsung Galaxy Tab S10 Lite 5G (SM-X406B). And the original standard Samsung S Pen was included in the box.",
+       "title": "Galaxy Tab S10 Lite 5G: S Pen alternatives?",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1xz279c/galaxy_tab_s10_lite_5g_s_pen_alternatives/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit32",
+       "snippet": "The Samsung tab S10 lite is on sale for prime day right now within your price range. ... It also does come with a pen",
+       "title": "Best budget tablet for students?",
+       "url": "https://www.reddit.com/r/tablets/comments/1ufztsq/best_budget_tablet_for_students/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit33",
+       "snippet": "Since may included Pen inside the box, yun talaga hanap ko. I have my Galaxy S25, kaya prefer ko sana Samsung din para same same.",
+       "title": "Deinfluence Me: Samsung Galaxy Tab S10 Lite",
+       "url": "https://www.reddit.com/r/deinfluencingPH/comments/1r61a4j/deinfluence_me_samsung_galaxy_tab_s10_lite/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit34",
+       "snippet": "• Galaxy Tab S10 Lite ... The S10 Lite is the cheapest Samsung that can use an s-pen and an s-pen is included in the",
+       "title": "Best budget tablet for studying and reading PDFs?",
+       "url": "https://www.reddit.com/r/androidtablets/comments/1s4kexh/best_budget_tablet_for_studying_and_reading_pdfs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit35",
+       "snippet": "Also all samsung s series tablets include an s pen in the box ... Samsung Galaxy Tab S10 Lite 10.9\" 128GB Silver Wi-Fi SM-X400NZSAXAR |",
+       "title": "Best Tablet for University under $400",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1xwh19g/best_tablet_for_university_under_400/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit36",
+       "snippet": "I recently got the Samsung Galaxy Tab S10 Lite (6GB RAM / 128GB), mainly for medical college, note-taking, reading PDFs and watching lectures. ... Samsung",
+       "title": "Just got the Galaxy Tab S10 Lite! Any tips, app recommendations or things I should know?",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1xbo2k5/just_got_the_galaxy_tab_s10_lite_any_tips_app/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit37",
+       "snippet": "Oh, I also want to know how is the experience of Galaxy Tab S10+, or S10 ultra. ... All Tab S series devices (excluding FE",
+       "title": "Differences between Free S-pen",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1v0oe4u/differences_between_free_spen/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn5news38",
+       "snippet": "El tablet Samsung Galaxy Tab S10 Lite, con pantalla grande y S Pen, llega a España",
+       "thumbnail_url": "https://imagenes.elpais.com/resizer/v2/4DB7BBYUIFGPHAUUQO5VHWPZE4.jpg?auth=d299f4d1703af63bde1b1357d6e1a03400746466b4efede4a4456f981402666a&width=500",
+       "title": "El tablet Samsung Galaxy Tab S10 Lite, con pantalla grande y S Pen, llega a España",
+       "url": "https://cincodias.elpais.com/smartlife/tablets/2025-08-26/samsung-galaxy-tab-s10-lite-tablet-espana.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news39",
+       "snippet": "The Samsung Galaxy Tab S10 FE Plus is our top pick for most people, pairing a large display, long battery life and an included S",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8A4Mzve_xGPBfH_kqvuuEtzu_3twh1alWIjA-m4zRt-NIAWGMzEpiHmKGac5BgwtA0W4867F_xADmhTHdOnIJDQLH815RfqTyRZ_bhrnqHe64rfgkRQX-kuNtYLia8IR",
+       "title": "We ranked the best Samsung tablets of 2026 for work, drawing and streaming, and these 3 are worth buying",
+       "url": "https://www.tomsguide.com/computing/tablets/best-samsung-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn5news40",
+       "snippet": "Those in search of a deal might appreciate Amazon chopping 20% off the price of the Samsung Galaxy Tab S10 Lite, which is the company's",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UFr0qBVhcx88uPD8eyjsnNLH7DxaPcD71gl8H-F8BogmA1hoSg1GfA7BEcgjr2S27NlIpugN3RYu_8psutJQUEXJhTnVWzZVGapOpfHbSL2XA_Vcc-f61toeO2fJziKe",
+       "title": "The Galaxy Tab S10 Lite is 'perfect for streaming, browsing, and more', and now it's 20% off at Amazon",
+       "url": "https://www.androidcentral.com/tablets/samsung-galaxy-tab/the-galaxy-tab-s10-lite-is-perfect-for-streaming-browsing-and-more-and-now-its-20-percent-off-at-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn5news41",
+       "snippet": "[Image 3: Samsung Galaxy Tab S10 FE+] ... The Lenovo Tab Pen Plus offers a decent but not brilliant 4,096 pressure levels, but it does",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uiebiVBaWz-yIeao47twkVwVbXyg5LrBu1sCnmFY1iHshxtfUo2ehmXDapsU2ficWIMBhRklPjTbamgetdxR6JV12kL_7VMcFfdPwhU_r5fCL0LpLzcguQxRm3A04pWQ",
+       "title": "Best cheap Android drawing tablets for artists on a budget",
+       "url": "https://www.creativebloq.com/art/digital-art/cheapest-android-drawing-tablets-for-artists-on-a-budget"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search42",
+       "snippet": "A Platinum Silver Samsung Galaxy Tab S10+ resting on a table face down with the bundled S Pen charging ... In-box, the Galaxy S10+ and",
+       "title": "Samsung Galaxy Tab S10",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_S10"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search43",
+       "snippet": "Samsung Galaxy S10 * All models except S10e and S10 Lite: 3040×1440 1440p Dynamic AMOLED capacitive touchscreen Gorilla Glass 6 HDR10+ Infinity-O display ... *",
+       "title": "Samsung Galaxy S10",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S10"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search44",
+       "snippet": "Galaxy Tab S10 Lite | ... Galaxy Tab A 8.0 with S Pen (2019) | One UI 1.1 | One UI 3.1 |",
+       "title": "One UI",
+       "url": "https://en.wikipedia.org/wiki/One_UI"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search45",
+       "snippet": "0.7 mm (new) | Note 10/20 series, S21 Ultra, S22 Ultra, S23 Ultra, S24 Ultra | Tab S6, Tab S6 Lite, Tab S7 series, Tab",
+       "title": "S Pen",
+       "url": "https://en.wikipedia.org/wiki/S_Pen"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 181",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/R27ibxM7sTXFFAGAcegJl8MYohuOqjIpgEqFb2A_aGW3ZvE0QArJ0ThEOWRcVhxAVjaVSvnmCZOkZM6mFuuq3EqN-M0qaZuIeLf_G8IOjewP73Y607MQpDkgIHHiCuRiKWdwJMem4SdXxDH62LDzqw",
+       "title": "Samsung Galaxy Tab S10 Lite 8GB/256GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e8ff3ff4-d00d-4a87-af89-54139858e145"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view1",
+       "snippet": "Total lines: 194",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ElW7co9_AeZexZm8RNpS-bQe84kmB4s2jlEbDW2f7_dMKCcGeeC4kyQ1xjHFOmsAGI4ly4N8XKGwEhOAOA-1Gw",
+       "title": "Samsung Galaxy Tab S10 Lite 8GB/256GB Cellular in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/969320a1-e8c4-4b1e-baf5-4182d342a202"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn6view2",
+       "snippet": "Total lines: 42",
+       "title": "MT Store Lebanon | Official Samsung and Xiaomi Dealer",
+       "url": "https://mtstorelb.com/product/galaxy-tab-s10-lite-8ram-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "powershacklb.com",
+       "ref_id": "turn6view3",
+       "snippet": "Total lines: 218",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AlB9H4L0RM53LmHPy8Vqmva6ij1x085anB2fwwdJ_NQnBR4m7lhirXvzwBYUxA4CYSv1QXOg_c1q1klCIu_ZDyqKJXzpEnA4Je3QFFWB4vo",
+       "title": "Samsung Galaxy Tab S10 Lite — 10.9\" Wi-Fi Tablet, 8GB / 256GB, S Pen Included | PowerShack Lebanon",
+       "url": "https://powershacklb.com/products/samsung-galaxy-tab-s10-lite"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view4",
+       "snippet": "Total lines: 208",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-zkzgJYQbNLZ9q1Oy93GlNe-22KQzC4grYQAv8v7ZSus9muwmhizpfUeVKrIojo4WBZfXEWnp0Lxsb13bkmsdSDSqk9HAn2Yl4loZ3jd8kWULlRgPnf23wrl6dlehts2RoODWTH8_LRVeRTb5Jl8eg",
+       "title": "Samsung Galaxy Tab S10 Lite 6GB/128GB Wi-Fi in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0091c915-1698-4d88-8d2a-eb066c9dcf75"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "doughmanunicell.com",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 18",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hUEH-Xca0ilZSlM5IMhhZtR1h2Xm9BBxqbac5uJvYH_IKmqOWBQwudk_xa5iSGT5YVU49YCTIHecf2eZi-VLJJuU-wXytaDqC_teJT3W0-N4VbCsj6I3ifcn6C17LVlNlnItPUiBFpxjurgq8l8bWg",
+       "title": "Samsung Galaxy Tab S10 Lite 8GB 256GB - Doughman Unicell",
+       "url": "https://doughmanunicell.com/product/samsung-galaxy-tab-s10-lite-8gb-256gb/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Samsung Galaxy Tab S10 FE Lebanon price 128GB S Pen included ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Samsung Galaxy Tab S10 FE Lebanon price 128GB S Pen included",
+       "Galaxy Tab S10 FE WiFi 128GB Lebanon shop price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news12",
+       "snippet": "Galaxy Tab S10 FE (128GB): was $549.99 now $349.99 The Galaxy Tab S10 FE is also on sale at both Amazon and Samsung for Cyber",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IAPsmzx5YO9r3Q5hIeOswqyaAV0XtRBdwDPBjGAglkrfqgIlPhfHoMFNIOLbHIWRiAF3zXfFkU4zDtwvGAZRIpX_plE1K8PLb2PtriO8bS5vMddRu_gjUrMHEk5EyNl5",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news13",
+       "snippet": "Weight: 692g | Dimensions: 208.5 x 326.3 x 5.1mm | OS: One UI 8.5 on Android 16 | Screen size: 14.6 inches | Resolution: 1848",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dGrqQQT_GP9VDXJGhMQezlMgWdcZHDIat5Dolss7F4tIMSZVPR62gMoBLhC0MiILpMXEaXNTaIgo9udAHkOQzFn0jNZ6akiVS22Zz_8qKPSVkWsgcs0xPDfkyWeZAnor",
+       "title": "The best tablet 2026",
+       "url": "https://www.techradar.com/news/best-tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news14",
+       "snippet": "Galaxy Tab S10 Lite: was $399 now $329 This mid-range Samsung tablet is a great deal at this price since you get an 11\" touchscreen,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/T5g-NRYKMK5ttrS7yZOSMWFi6udmtlQ_m64lWy1z44lLhfVeV7v38va8QtU7EfWwR2NONUrF5TOZdjdR6MRqBMg93x0hzMHbOC4TEL2xNUq5oEcR3od7Md_gaLu1bRUF",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news15",
+       "snippet": "The Tab S11 Ultra also features Samsung's Wacom pen technology, so you'll be able to draw to your heart's content using the included S Pen.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7zDQjavPDwvq68ORd77H9yLeMKTvknNZZs5TgYHgO95VdPDAd5Emn9YjqV9YiT_F0yGYYPeAlhI_Ftrb4GKNu7ZxJiWCkvNelijOYum-zvQ-QiMUHM1cRpZ5iQvdTcIN",
+       "title": "The best Android tablets 2026",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/15-best-android-tablets-in-the-world-905504"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news16",
+       "snippet": "Specifically, Apple's newest base model offers a 10.9-inch Liquid Retina display - even though Apple inexplicably markets the screen as 11 inches - a powerful",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/aQsFp_nBRkHThGbG6jhcoEKnrUXeRni50OMxs9Z3G5aAEjkFvFUDcXRbSZHoMreqf6VVk17ZI6d9inS1ETvY8M95d2T5dJ8BGml4QeGUwtDmYwLl7oVoMsEF4sjlKLEp",
+       "title": "The best cheap tablets {year}",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/best-cheap-tablets-top-budget-options-967277"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news17",
+       "snippet": "The compact design, premium build and 16:10 aspect ratio make the Tab S11 a great slate for watching videos on the go, and the included",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/yoIWsDUZk_Y-Bm5Gc8POwECuBGiN8odyJbc0DIcRxX3ZCiqM15KA7YWQihGQROo_HmIxzNU1WH7T_hU9tBJZF7Z4WFzpV9G9aQV7tCsI6kLAbalNu0rg8NSXowlCsx6S",
+       "title": "The best tablet in Australia for 2026",
+       "url": "https://www.techradar.com/best/the-best-tablet-in-australia-for-2023-the-top-tablets-you-can-buy-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search0",
+       "snippet": "### Samsung Galaxy Tab A11 8.7\" WiFi - 8GB RAM - 128GB - Grey ... ### Samsung Galaxy Tab S10 FE 10.9\" WiFi - 8GB",
+       "title": "Tablets at Mobilezone LEB - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/mobilezone-leb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search1",
+       "snippet": "SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray ... Abedtahan lists SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray",
+       "title": "SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray price in Lebanon - Abedtahan",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray-p2321552"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search2",
+       "snippet": "Samsung Galaxy Tab S10 FE – 8/128GB | Phonefinity | $425 | View → ... Samsung Galaxy Tab S10 FE WiFi (SM-X520N) | BMS Samsung",
+       "title": "Samsung Galaxy Tab S10 Fe 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1b2710cf-5005-4e3a-ae9f-0a6e8a00ad47"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search3",
+       "snippet": "Samsung Galaxy Tab S10 FE 10.9\" Tablet, 8GB RAM, 128GB, Wi-Fi, Gray ... The Samsung Galaxy Tab S10 FE 10.9\" with 8GB RAM and 128GB",
+       "title": "Samsung Galaxy Tab S10 FE 10.9\" Tablet, 8GB RAM, 128GB, Wi-Fi, Gray price in Lebanon - Abedtahan",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-tablet-8gb-ram-128gb-wi-fi-p2321552"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn8search4",
+       "snippet": "Samsung Galaxy Tab S10 FE WiFi (SM-X520N) ... The device has 128 or 256GB of internal storage, expandable up to 2TB with a separate microSD",
+       "title": "Samsung Galaxy Tab S10 FE WiFi (SM-X520N) | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/samsung-galaxy-tab-s10-fe-wifi-sm-x520n-782006"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn8search5",
+       "snippet": "The Samsung Galaxy Tab S10 FE Wi-Fi is an AI-powered tablet that brings the precision of the S Pen and flagship-grade intelligence into a lightweight,",
+       "title": "Galaxy Tab S10 FE WiFi SM-X520N | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/collections/bms-lbn-e-shop/products/sm-x520n"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn8search6",
+       "snippet": "18 Samsung Galaxy Tab S10 Lite 128GB 128GB · 6GB RAM Sold by 6 stores · cheapest at CompuWorld Lebanon · up to $49 difference",
+       "title": "Samsung Galaxy Tab Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-tab-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn8search7",
+       "snippet": "What is the Samsung Galaxy Tab S10 FE WIFI price in Lebanon?",
+       "title": "Samsung Galaxy Tab S10 FE WIFI Price in Lebanon | Al Dealer Telecom",
+       "url": "https://aldealerlb.com/tablets/galaxy-tab-s10-fe"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn8search8",
+       "snippet": "* Image: Samsung Galaxy Tab S10 FE WiFi (SM-X520N) ... Storage | 128GB / 256GB | expandable via microSD up to 2TB ... S Pen",
+       "title": "Galaxy Tab S10 FE WiFi SM-X520N | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/ar/products/sm-x520n"
+      },
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn8search9",
+       "snippet": "Samsung tablet with a 10.9-inch display, 128GB or 256GB storage choices and Wi‑Fi connectivity. ... ## Galaxy Tab S10 FE WIFI",
+       "title": "Samsung Phones, Tablets & More | Al Dealer Telecom · Beirut",
+       "url": "https://aldealerlb.com/brands/samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "phonefinity.net",
+       "ref_id": "turn8search10",
+       "snippet": "Samsung Galaxy Tab S10 FE – 8/128GB ... Samsung Galaxy Tab S10 FE+ – 12/256GB",
+       "title": "Shop Android Tablets in Lebanon - Phonefinity",
+       "url": "https://phonefinity.net/collections/android-tablets/"
+      },
+      {
+       "type": "text_result",
+       "domain": "abedtahan.com",
+       "ref_id": "turn8search11",
+       "snippet": "* Image: SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray SAMSUNG ... Decrease quantity for SAMSUNG Galaxy Tab S10 FE- 10.9&quot;- 8GB-",
+       "title": "Samsung Galaxy Tab S10 Fe 10 9 8gb 128gb Storage Gray",
+       "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search18",
+       "snippet": "<tr><td>Galaxy Tab S10 FE - 128GB WIFI [E-Store only]</td><td>SM-X520NLBREUB</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/de/pdf/promotions/disclaimer_2026_Spring.pdf#page=42"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn8search19",
+       "snippet": "| SM-X520NZAAXAR | Samsung | Galaxy Tab S10 FE 8+128GB (Wi-Fi) Gray | | $499.99 | 365 | 1.71 | 887276992266 | ... | SM-X620NZAAXAR",
+       "title": "SAMSUNG\n\n# SAMSUNG Galaxy Tablet MSRP Price List -",
+       "url": "https://image-us.samsung.com/SamsungUS/business/solutions/industries/government/msrp-price-sheets/10092025/Samsung-Galaxy-Tablet-MSRP-Price-File-%28September-2025%29.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn8search20",
+       "snippet": "<tr><td>SM-X520NZAAXAR</td><td>Samsung</td><td>Galaxy Tab S10 FE 8+128GB (Wi-Fi) Gray</td><td></td><td>$499.99</td><td>365</td><td>1.71</td><td>887276992266</td></tr>",
+       "title": "SAMSUNG\n\nSAMSUNG Galaxy Tablet MSRP Price List - E",
+       "url": "https://image-us.samsung.com/SamsungUS/business/solutions/industries/government/msrp-price-sheets/01152026/Samsung_Galaxy_Tablet_MSRP_Price_File_%28December_2025%29.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search21",
+       "snippet": "| SM-X520NLBREUB | Galaxy Tab S10 FE \\| 128GB WIFI [Samsung.com only] | F⁶ |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/de/pdf/promotions/disclaimer_2026_BlackFriday.pdf#page=43"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn8search22",
+       "snippet": "Galaxy Android Tablets: SM-T630NZKAN20 | Samsung | Galaxy Tab Active4 Pro 4+64GB (Wi-Fi) Black | EOL | $519.20 | 365 | 1.49 | 887276711324 ---",
+       "title": "SAMSUNG Galaxy Tablet MSRP Price List - EFFECTIVE December 2025",
+       "url": "https://manuals.plus/m/eb4d931f7491ebfd5cf0e41765f06c68bc4def37791affdcc2508076978ddd97.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn8youtube24",
+       "snippet": "# Unboxing Galaxy Tab S10 FE | FE+ | Samsung ... 🎨 Enjoy a larger display for all your binge-watching 🎬, AI-powered features 🤖 that",
+       "title": "Unboxing Galaxy Tab S10 FE | FE+ | Samsung - YouTube",
+       "url": "https://www.youtube.com/watch?v=hSdQBZxMRFo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn8youtube25",
+       "snippet": "# Galaxy Tab S10 FE | DON'T BUY before seeing THIS! ... Know that what you're buying is a tablet with the same \"heart\" as",
+       "title": "Galaxy Tab S10 FE | DON'T BUY before seeing THIS! - YouTube",
+       "url": "https://www.youtube.com/watch?v=0kNhe6BQUxI"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح أشيّك على موديلات سامسونج المتوفرة بلبنان ضمن ٤٥٠$، وأتأكد إن القلم مرفق فعلًا بالعلبة، مش محسوب كإضافة."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:48:29.609Z",
+     "received": "2026-12-05T02:49:37.147Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "ما بدي شي ذاكرتو 64 جيغا، بدها أقل شي 128 لأنو برامج الرسم بتاخد مساحة. من اللي بيبقوا، شو الفرق بين الأول والتاني؟",
+   "reply": "الاثنين فوق ١٢٨ جيغا: **S10 Lite هو ٢٥٦GB** و**S10 FE هو ١٢٨GB**. الفرق العملي:\n\n|  | Tab S10 Lite | Tab S10 FE |\n|---|---|---|\n| السعر بلبنان | حوالي **٣٥٠$** | حوالي **٤٣٢$** |\n| الذاكرة | ٨GB RAM، **٢٥٦GB** تخزين | ٨GB RAM، **١٢٨GB** تخزين |\n| الشاشة | ١٠٫٩ إنش، 90Hz | ١٠٫٩ إنش، 90Hz ودقّة أعلى |\n| القلم | S Pen مرفق | S Pen مرفق |\n| نقاط إضافية | سعر أوفر ومساحة داخلية أكبر | معالج أقوى ومقاومة ماء وغبار IP68 |\n\nالأسعار والمواصفات: [S10 Lite](https://lebtechlb.com/product/e8ff3ff4-d00d-4a87-af89-54139858e145) · [S10 FE](https://www.samsung.com/us/support/answer/ANS10005059/) · [سعر S10 FE بلبنان](https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray-p2321552)\n\n**برأيي، للجامعة والرسم اختاروا S10 FE** إذا تأكدتوا إن السعر النهائي ٤٣٢$ والقلم ضمن العلبة؛ أداؤه وشاشته أحسن، ومساحته بتوصل ١٢٨GB، وبتتوسع ببطاقة microSD للملفات. بس انتبهوا إن الشاحن قد يُباع منفصلًا، فاسألوا عن السعر النهائي مع أي شي بدكن ياه. إذا بدكن مساحة داخلية أكبر وتوفّروا من الميزانية، **S10 Lite 256GB** صفقة قوية.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:49:37.195Z",
+   "replied_at": "2026-12-05T02:50:08.837Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:samsung.com Galaxy Tab S10 Lite specifications Exynos 1380 90Hz S Pen ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:samsung.com Galaxy Tab S10 Lite specifications Exynos 1380 90Hz S Pen",
+       "site:samsung.com Galaxy Tab S10 FE specs Exynos 1580 IP68 S Pen display",
+       "Samsung Lebanon Galaxy Tab S10 FE 128GB 432 S Pen Abed Tahan"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn9news12",
+       "snippet": "Samsung Galaxy Tab S10 FE Plus ... Weight: 668g | Dimensions: 300.6 x 194.7 x 6 mm | OS: One UI 7 / Android 15",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0neMALa-yk-fzG_wCwp0rFz_EA1SbeNfkqlgH17JrLtmDynUD93VWWymquzF-0l56vqxzAinaa56P1j4suoV5-Z0ga5UuAn5uRZ76yquOkCtwAXeUqhw721lkqzwPtFy",
+       "title": "The best Android tablets 2026",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/15-best-android-tablets-in-the-world-905504"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn9news13",
+       "snippet": "Galaxy Tab S10 Lite: was $399 now $329 This mid-range Samsung tablet is a great deal at this price since you get an 11\" touchscreen,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/r-03sEvxXWZW6lSGo5ia1krtQYUm1fNBCCHW5pfz2VWQFRf_MpNIqIWZCC_zypyRi3XKVU7zj_uZjmWi9RluNql-PkA-hdkaQ1SBK-uVtTvRqJzeo5VQlFYy2RLwegIU",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn9search0",
+       "snippet": "# Samsung Galaxy Tab S10 FE and S10 FE+ key features The Galaxy Tab S10 FE and Tab S10 FE+ offer exclusive Galaxy ecosystem features",
+       "title": "Samsung Galaxy Tab S10 FE and S10 FE+ key features",
+       "url": "https://www.samsung.com/us/support/answer/ANS10005059/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn9search1",
+       "snippet": "Abedtahan lists SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray at $432.00, in stock.",
+       "title": "SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray price in Lebanon - Abedtahan",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray-p2321552"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn9search2",
+       "snippet": "Samsung Galaxy Tab S10 FE 10.9\" Tablet, 8GB RAM, 128GB, Wi-Fi, Gray ... 432 USD In stock Price updated 16 hours ago ... Opens the",
+       "title": "Samsung Galaxy Tab S10 FE 10.9\" Tablet, 8GB RAM, 128GB, Wi-Fi, Gray price in Lebanon - Abedtahan",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-tablet-8gb-ram-128gb-wi-fi-p2321552"
+      },
+      {
+       "type": "text_result",
+       "domain": "abedtahan.com",
+       "ref_id": "turn9search3",
+       "snippet": "* Image: SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray SAMSUNG ... $390 USD $432 USD",
+       "title": "Samsung Galaxy Tab S10 Fe 10 9 8gb 128gb Storage Gray",
+       "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn9search4",
+       "snippet": "Samsung Galaxy Tab S10 FE 128GB | $432 | Abed Tahan | 2",
+       "title": "Samsung Galaxy Tab Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-tab-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn9search14",
+       "snippet": "- The thinnest and lightest tablet ever, equipped with the new S pen * Based on Ultra model 692g/5.1mm ... □ Galaxy Tab S10 Lite",
+       "title": "# DX Division",
+       "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf#page=171"
+      },
+      {
+       "type": "text_result",
+       "domain": "news.samsung.com",
+       "ref_id": "turn9search5",
+       "snippet": "For more information about Galaxy Tab S10 Lite, please visit: Samsung Newsroom or Samsung.com. ... Display | 10.9-inch, 2112x1320 (WUXGA+), TFT, 90Hz Refresh Rate ...",
+       "title": "Galaxy Tab S10 Lite: A Value-Packed Tablet for Everyday Needs",
+       "url": "https://news.samsung.com/us/samsung-galaxy-tab-s10-lite-value-packed-tablet-for-everyday-needs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "news.samsung.com",
+       "ref_id": "turn9search6",
+       "snippet": "Galaxy Tab S10 Lite ... AP | Exynos 1380 ... ^{2} The display used in Galaxy Tab S10 Lite has received the “Low Blue Light”",
+       "title": "Galaxy Tab S10 Lite: A Value-Packed Tablet for Everyday Needs – Samsung Global Newsroom",
+       "url": "https://news.samsung.com/global/galaxy-tab-s10-lite-a-value-packed-tablet-for-everyday-needs"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn9search7",
+       "snippet": "The Samsung Galaxy Tab S10 FE Wi-Fi is an AI-powered tablet that brings the precision of the S Pen and flagship-grade intelligence into a lightweight,",
+       "title": "Galaxy Tab S10 FE WiFi SM-X520N | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/collections/bms-lbn-e-shop/products/sm-x520n"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search8",
+       "snippet": "Samsung Galaxy Tab S10 FE – 8/128GB | Phonefinity | $425 | View → ... Samsung Galaxy Tab S10 FE WiFi (SM-X520N) | BMS Samsung",
+       "title": "Samsung Galaxy Tab S10 Fe 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1b2710cf-5005-4e3a-ae9f-0a6e8a00ad47"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn9search9",
+       "snippet": "With three sleek finishes to choose from, Galaxy Tab S10 FE Series adds a touch of cool to your days out and nights in. ...",
+       "title": "Galaxy Tab S10 FE & FE Plus | Tablets | Samsung US",
+       "url": "https://www.samsung.com/us/tablets/galaxy-tab-s10-fe/?msockid=34e24fd5c03267ff3f4559a8c13b661d"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn9search10",
+       "snippet": "* Image: Samsung Galaxy Tab S10 FE WiFi (SM-X520N) ... يحمل الجهاز ذاكرة تخزين داخلية بسعة 128 او 256 GB قابلة للزيادة عن طريق إضافة",
+       "title": "Galaxy Tab S10 FE WiFi SM-X520N | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/ar/products/sm-x520n"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn9search11",
+       "snippet": "With three sleek finishes to choose from, Galaxy Tab S10 FE Series adds a touch of cool to your days out and nights in. ...",
+       "title": "Galaxy Tab S10 FE & FE Plus | Tablets | Samsung US",
+       "url": "https://www.samsung.com/us/tablets/galaxy-tab-s10-fe/?msockid=2302c852f9f56d9e167bde2ff8bf6c5b"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn9search15",
+       "snippet": "&nbsp;&nbsp;&nbsp;&nbsp;• Achieved IP68 rating, the highest level of waterproof/dustproof accreditation<br> ... &nbsp;&nbsp;&nbsp;&nbsp;• Newly adopted recycled plastic on the S Pen dock surface<br> &",
+       "title": "DX Division",
+       "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_3Q_Interim_Report.pdf#page=175"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn9search16",
+       "snippet": "| Series / Specification | Galaxy Tab S10 Ultra with IP68 S Pen | Galaxy Tab S10+ with IP68 S Pen | Galaxy Tab S9",
+       "title": "NCM812352_Tab S10 B2B Tablet Portfolio Flyer.indd",
+       "url": "https://image-us.samsung.com/SamsungUS/home/tablets/galaxy-tab-s10/09232024/NCM812352_Tab-S10-B2B-Tablet-Portfolio-Flyer_c.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn9search17",
+       "snippet": "- **Galaxy Tab S10 FE SM-X520:** Grey tablet shown from front and rear, with a blue and green circular wallpaper on the front display and",
+       "title": "ZAS26076446 Samsung Store Birthday Showcase FA New Single Pages.indd",
+       "url": "https://images.samsung.com/is/content/samsung/assets/za/samsung-experience-store/about/Samsung-Store-Birthday-Celebration/Samsung-Store-Birthday-Showcase.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn9search18",
+       "snippet": "| SM-X400NZAPEUE | Galaxy Tab S10 Lite Wi-Fi, 10.9\", 256GB, 8GB Memory, Gray |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/ro/terms-and-conditions/Regulament-Campanie-BMSM-Cross-Nov-Feb-2025-2026.pdf#page=69"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn9search19",
+       "snippet": "| SM-X400NZAEINU | Galaxy Tab S10 Lite |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/in/tnc/bkc-bopis-benefits-tnc-oct24.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn9news20",
+       "snippet": "[Image 0: The S Pen docked magnetically to the Samsung Galaxy Tab S10 FE.] ... The Tab S10 FE's base spec offers 8GB of RAM",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vi2m1EeU-3GW93A_JjwXsAk1KxP3IKKjL19XrVCu-1V-XjyK_JmWGV64qaKCSAcePq_3sqrwN_aZHrUIU_Ou0krl3nU4PMyqb7hToLsGndErKqDNltc4VeCIvTbQZA3k",
+       "title": "Is last year's Samsung Galaxy Tab S10 FE still worth buying? I multi-screened movies, maxed out gaming graphics, and dunked it in a tank to find out",
+       "url": "https://www.techradar.com/tablets/samsung-galaxy-tab-s10-fe-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn9news21",
+       "snippet": "[Image 3: Samsung Galaxy Tab S10 FE+] ... Display: 10.9-inch TFT LCD, 2304 x 1440 resolution, 90Hz | Spec: Samsung Exynos 1580 octa-core processor, 8GB",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mC7d8oJTI1Atn2zMcADKjlwqkmyBoH99lvOrIt5OTEl6r7bGPas3ZEKwf4qiOH4Y3ab5hgC2K2n3q4JSa8Ej_8buKzHs7yqZj3UOXXmkx3DGnNXqjEM6L5s9snbWNZ3w",
+       "title": "Best cheap Android drawing tablets for artists on a budget",
+       "url": "https://www.creativebloq.com/art/digital-art/cheapest-android-drawing-tablets-for-artists-on-a-budget"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn9news22",
+       "snippet": "Samsung Galaxy Tab S10 FE ... CPU: Samsung Exynos 1580 8-core | Display: 10.9in IPS | RAM: 8GB | Storage : 128GB | Operating system",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/c96Ul5Ta1jHvIsfTSXn9Zf73UAWCmchph3gi_VdGy-EErkqGUxr9AIu9YaMD1hJuRVhIWcy3YYSLIiNLIsRpdhHbiLRw6xcl4KTdYjhyFV9GmhW84C1gaYSjvTJ3OpYl",
+       "title": "Best business tablets 2025",
+       "url": "https://www.itpro.com/tablets/21843/best-business-tablets-2023"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn9news23",
+       "snippet": "A fresh leak just spilled the accessories Samsung might roll out for the Galaxy Tab S10 FE series. ... Meanwhile, the Hybrid Book Cover for",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/uDQd7QJjjdrcg6R7miBvz4-200-80.jpg",
+       "title": "Take a sneak peek at the official accessories for the Galaxy Tab S10 FE",
+       "url": "https://www.androidcentral.com/tablets/samsung-galaxy-tab/take-a-sneak-peek-at-the-official-accessories-for-the-galaxy-tab-s10-fe"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn9search24",
+       "snippet": "Tab S10 FE/S10 FE+/Lite: 128GB/256GB UFS 3.1 ... A Platinum Silver Samsung Galaxy Tab S10+ resting on a table face down with the bundled S",
+       "title": "Samsung Galaxy Tab S10",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_S10"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "المقارنة هون بين **S10 Lite بسعة 256GB** و**S10 FE بسعة 128GB**. رح أراجع مواصفات سامسونج نفسها لأوضح الفرق العملي، خصوصًا الشاشة والقلم والأداء."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:49:37.195Z",
+     "received": "2026-12-05T02:50:08.837Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "تمام، اختارلي واحد بس: شو بتنصحني آخد، ومن أي محل، وبقديش؟",
+   "reply": "بنصحك تاخدي **Samsung Galaxy Tab S10 Lite Wi‑Fi، 8GB RAM و256GB** من **MT Store**. سعره المعروض **٣٣٥$**، والقلم S Pen مرفق بالعلبة، والمتجر يذكر إنّه متوفر مع كفالة سنة. هيك بيضل معكن حوالي **١١٥$** للغلاف أو بطاقة ذاكرة، وبتاخد بنتك ضعف مساحة خيار الـ128GB. [المنتج والسعر عند MT Store](https://mtstorelb.com/product/galaxy-tab-s10-lite-8ram-256gb)\n\nبس أكّدي معهم قبل الطلب إن السعر والتوفّر بعدن نفس الشي، واسألي عن الكفالة وشو مشمول فيها.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:50:08.893Z",
+   "replied_at": "2026-12-05T02:50:42.838Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Samsung Galaxy Tab S10 FE 128GB WiFi Lebanon $ price in stock site:com Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Samsung Galaxy Tab S10 FE 128GB WiFi Lebanon $ price in stock site:com Lebanon",
+       "\"Galaxy Tab S10 FE\" \"$\" Lebanon 128GB WiFi buy",
+       "Samsung Galaxy Tab S10 Lite 256GB 8GB Lebanon $350 store",
+       "\"S10 Lite\" \"256GB\" Lebanon \"S Pen\" price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn10news12",
+       "snippet": "Galaxy Tab S10 Lite: was $399 now $329 This mid-range Samsung tablet is a great deal at this price since you get an 11\" touchscreen,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZaJj48IbxzH_WTiyzp9JKlpHsvZUiEl4N5_xOdZ4AlAPHNbBqmmTiuMa-5VHNds4oS9Klru2A4vhq2lS2hJkgBrnzhFssTVTJOh9rVLr7kFoclzZsDt8YzST19c_sZZD",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn10news13",
+       "snippet": "Galaxy Tab S10 FE (128GB): was $549.99 now $349.99 The Galaxy Tab S10 FE is also on sale at both Amazon and Samsung for Cyber",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/C0JEi1c3Dbl6GUrBplcB2V__XWfxhtmUKYuDPoGFfBnC4RvPCOwiR-hVepi9O0wyTDnKdQcR8Xfaf4yoVIubuJQltr3VjtjimY--61oVc8uSETjYcj3msgJXTJkFfkFh",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn10news14",
+       "snippet": "Weight: 668g | Dimensions: 300.6 x 194.7 x 6 mm | OS: One UI 7 / Android 15 | Screen size: 13.1 inches | Resolution:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1JWB7x-FgwLYpbkeFxFXXKP0N8jNKJ1UstrhQxhhQqb8gCAQHgq6A9XUfGtv1Wrp3k8_cxk_6XEODm6kgPlRX6lhXsnMMMxyUH81OpnY-C-nAckuftsWwD3jSlonoD9W",
+       "title": "The best Android tablets 2026",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/15-best-android-tablets-in-the-world-905504"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn10news15",
+       "snippet": "Weight: 475g | Dimensions: 24.9 x 17.95 x 0.7mm | OS: iPadOS 18 (at launch), runs iPadOS 27 | Screen size: 11 inches | Resolution:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ozvXZMIjdHMHkZ2OMH5I2bsPqSub0XuNo5Rz6joDS2UKpUYu7onnt_SfwNaxBp-LVWg_nkV96y15Z2FPdKCElK7WRJViB8BAL8XeXG6SkHOdaK3Tv1fNeelzkpvex7HH",
+       "title": "The best tablet 2026",
+       "url": "https://www.techradar.com/news/best-tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn10search0",
+       "snippet": "Samsung, Galaxy Tab S10 Lite 8GB/256GB, 10.9-inch, 90Hz Refresh Rate, S-Pen, 16 Hours Battery Life, Silver | HiCart | $359$380 | View → Samsung, Galaxy",
+       "title": "Samsung Galaxy Tab S10 Lite 8GB/256GB in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/033874d4-343f-4bb9-a07b-85b8e5cc7207"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10search1",
+       "snippet": "# Samsung Galaxy Tab S10 Lite - Gray / 8GB/256GB ... The Samsung Galaxy Tab S10 Lite combines a vivid 10.9\" WUXGA+ display (2112x1320) with",
+       "title": "Samsung Galaxy Tab S10 Lite price in Lebanon - compare 9 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-lite-p2350951"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn10search2",
+       "snippet": "Home / Tablet / Samsung / Galaxy Tab S10 Lite 8RAM / 256GB ... Cash on delivery across Lebanon · ships in 24–48h · pay",
+       "title": "Galaxy Tab S10 Lite 8RAM / 256GB — Buy in Lebanon | MT Store Lebanon",
+       "url": "https://mtstorelb.com/product/galaxy-tab-s10-lite-8ram-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10search3",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy Tab S10 Lite - Gray / 8/256GB ... Image: Rickycell logo Rickycell In stock Samsung Galaxy Tab",
+       "title": "Samsung Galaxy Tab S10 Lite price in Lebanon - compare 9 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-lite-p8024"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10search4",
+       "snippet": "# Samsung Galaxy Tab S10 Lite - Gray / 8GB/256GB ... The Samsung Galaxy Tab S10 Lite combines a vivid 10.9\" WUXGA+ display (2112x1320) with",
+       "title": "Samsung Galaxy Tab S10 Lite price in Lebanon - compare 9 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-lite-p2344821"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10search5",
+       "snippet": "# Samsung Galaxy Tab S10 Lite - 8GB|256GB / Gray ... The Samsung Galaxy Tab S10 Lite combines a vivid 10.9-inch WUXGA+ display, powerful Octa-Core",
+       "title": "Samsung Galaxy Tab S10 Lite price in Lebanon - compare 9 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-lite-p1268321"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10search6",
+       "snippet": "The device may also support the S Pen, which is useful for writing notes and drawing. ... Discover the Samsung Galaxy Tab S10 Lite with",
+       "title": "Galaxy Tab S10 Lite price in Lebanon - compare 9 stores",
+       "url": "https://www.bromlebnen.com/samsung/galaxy-tab-s10-lite-p2360735"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10search7",
+       "snippet": "# Samsung Galaxy S10 Lite 10.9\" WIFI - 256 / 8 ... Opens the product page on cellandsell.com in a new tab. ... 350 USD",
+       "title": "Samsung Galaxy S10 Lite 10.9\" WIFI price in Lebanon - Cellandsell",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-s10-lite-10-9-wifi-p1465327"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn10search8",
+       "snippet": "* Image: Samsung Galaxy Tab S10 Lite 10.9\" ... # Samsung Galaxy Tab S10 Lite 10.9\" ... Storage: 256 GB ... RAM: 8 GB ...",
+       "title": "Samsung Galaxy Tab S10 Lite 10.9\" | CyberPlus",
+       "url": "https://cyberpluslb.com/products/samsung-galaxy-tab-s10-lite-10-9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10search9",
+       "snippet": "31 in-stock listings, from $120.00 to $1,300.00. ... ### Samsung Galaxy Tab S10 FE 10.9\" WiFi - 8GB RAM - 128GB - Grey ... Shown",
+       "title": "Tablets at Mobilezone LEB - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/mobilezone-leb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn10search10",
+       "snippet": "The lowest price for Samsung Galaxy Tab S10 Lite 256GB in Lebanon today is $430 (≈ 38,485,000 LBP) at Gadget LB, compared across 2 Lebanese",
+       "title": "Samsung Galaxy Tab S10 Lite 256GB Price in Lebanon — $430 | Compare 2 Stores",
+       "url": "https://onesouqlb.com/product/24632-samsung-galaxy-tab-s10-lite-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10search11",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy Tab S10 Lite - Gray / 8/256GB ... Image: Rickycell logo Rickycell In stock Samsung Galaxy Tab",
+       "title": "Samsung Galaxy Tab S10 Lite price in Lebanon - compare 9 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-lite-p506195"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn10search16",
+       "snippet": "<tr><td>SM-X520NZAAXAR</td><td>Samsung</td><td>Galaxy Tab S10 FE 8+128GB (Wi-Fi) Gray</td><td></td><td>$499.99</td><td>365</td><td>1.71</td><td>887276992266</td></tr> ... <tr><td>SM-X620NZAAXAR</td><t",
+       "title": "SAMSUNG\n\n# SAMSUNG Galaxy Tablet MSRP Price List -",
+       "url": "https://image-us.samsung.com/SamsungUS/business/solutions/industries/government/msrp-price-sheets/07142025/Samsung-Galaxy-Tablet-MSRP-Price-File-%28June-2025%29.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.my-samsung.com",
+       "ref_id": "turn10search17",
+       "snippet": "| Galaxy Tab S10 FE WiFi | SM-X520NZSREUE | 8+128GB | Silver | EF-DX720BBGGDE |",
+       "title": "<visual_element id=\"e1\">",
+       "url": "https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_87959.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn10search18",
+       "snippet": "| SM-X520NZSEXME | Galaxy Tab S10 FE | 12GB | 256GB | SILVER | Tablet | 2,399 | ... | SM-X400NZSAXME | Galaxy Tab S10",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/tnc/clean-20261027-samsung-mx-november-2026-double-digit-sales-campaign.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn10youtube19",
+       "snippet": "128GB / 256GB Storage (Under Your Choice) ... Stylus Support , S Pen included ... #najemstarcall #starcall #lebanonlatest #beirut #lebanon #numberonechannel #viral #صباحو_يلي_عندو_صباح #ستاركول #tab",
+       "title": "Samsung Galaxy Tab S10 Lite - YouTube",
+       "url": "https://www.youtube.com/watch?v=Iar-YfgBpo0"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn10search20",
+       "snippet": "| SM-X400NZAPEUE | Galaxy Tab S10 Lite Wi-Fi, 10.9\", 256GB, 8GB Memory, Gray |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/ro/terms-and-conditions/Regulament-Campanie-BMSM-Cross-Nov-Feb-2025-2026.pdf#page=47"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.ctfassets.net",
+       "ref_id": "turn10search21",
+       "snippet": "| 192170 | SAMS MICROSD PROPL 256GB | ... | 499571 | SAMS S PEN S10 LITE BK |",
+       "title": "<table id=\"e1\">",
+       "url": "https://assets.ctfassets.net/hzxov1nxpus5/56mzCJb1LywjYgHvN4Ul5U/272d122920f15e7d2caaffd0a36b0ce9/ESCLUSIONI_NO_IVA_11-13_SETTEMBRE_ALLEGATO_A.pdf#page=76"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.catalogomultimax.net",
+       "ref_id": "turn10search22",
+       "snippet": "<td>Samsung Galaxy Tab S10 Lite | Wi‑Fi | 10.9\" | Android</td> ... <td>Lenovo Idea Tab Pro | 12.7\" | 8GB RAM | 256GB | Wi‑Fi",
+       "title": "COMPU FEST. TABLETS. MULTIMAX CATÁLOGO #276",
+       "url": "https://www.catalogomultimax.net/276/pdf/catalogo.pdf#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn10youtube23",
+       "snippet": "# Samsung Galaxy Tab S10 Lite 128GB ... #najemstarcall #starcall #lebanonlatest #beirut #lebanon #numberonechannel #viral #صباحو_يلي_عندو_صباح #ستاركول #tablet #tab #tabs10lite #s10lite #galaxy #samsu",
+       "title": "Samsung Galaxy Tab S10 Lite 128GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=mI7iUk_ZAgA"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn10reddit24",
+       "snippet": "Our budget is probably under $350. ... Galaxy Tab A8 might be cutting it close on the RAM but check out the Tab S6 Lite",
+       "title": "What tablet should I get?",
+       "url": "https://www.reddit.com/r/samsunggalaxy/comments/1qmsnre/what_tablet_should_i_get/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn10news25",
+       "snippet": "All told, the Samsung Galaxy Tab S10 FE is an impressive tablet for the price. ... The Tab S10 FE's base spec offers 8GB of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZVHU0ww5cf3ABtDkVXIIwfgsNd2gw1Bdwu4_FlNC_XBAHg_AI51rbjH8b9sZfzNi3jR55rtLUyNuwkvOWBRlcOoy4gyNi34UxgAM0LBUulO0iYnUCFjQcfJiMw382ojI",
+       "title": "Is last year's Samsung Galaxy Tab S10 FE still worth buying? I multi-screened movies, maxed out gaming graphics, and dunked it in a tank to find out",
+       "url": "https://www.techradar.com/tablets/samsung-galaxy-tab-s10-fe-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn10reddit26",
+       "snippet": "S10 Lite 8gb RAM 256gb 320$ ... The options you have mentioned might not be upto the mark of you wanna use them for 6",
+       "title": "Tablet help",
+       "url": "https://www.reddit.com/r/tablets/comments/1rbjgsc/tablet_help/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn10news27",
+       "snippet": "The 10.1-inch panel has a 1920×1200 resolution for an improved viewing experience, and it comes with a microSD slot so you can upgrade the 128GB",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Skzfumct1ke2sQ3FDV7p9Zji94_OUuw9hZtgOtv7e8AFafDtrRYhDJ7thUDfV3_rErWEkAuP1AvDmNRFcoYdeEK4TJgnaT7IzcqI8n2nNV8_GCiuF4Tsrr8x_uyeREDk",
+       "title": "I spent hours tracking down the 12 best Android tablet deals this Black Friday, with prices starting at under $100",
+       "url": "https://www.androidcentral.com/phones/i-spent-hours-tracking-down-the-12-best-android-tablet-deals-this-black-friday-with-prices-starting-at-under-usd100"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn10news28",
+       "snippet": "The Galaxy S25 FE's 256GB model is now $749, up from $709, with the 128GB model staying at the same $649 price tag as before.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/K4G4tITL91UxMsBbsfYbHWLdIrDMH4MZteymxgMfnuJawEKs61dixKgTncYdG9dA0SU2IkYFH8k2IbP7ylUL1_CjKpRVR7nbnevgFv6yexAo5y0ibz_K2AUtkYYeqD0H",
+       "title": "Samsung just hiked the price of even more phones and tablets - including Galaxy Z Flip 7",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-just-hiked-the-price-of-even-more-phones-and-tablets-including-galaxy-z-flip-7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn10news29",
+       "snippet": "Those in search of a deal might appreciate Amazon chopping 20% off the price of the Samsung Galaxy Tab S10 Lite, which is the company's",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sJJw02KXk8cGTFd3dolCCf7YZIZoEbxbwFIjJ958NVZlLac8yOym2tpZvTRhnknuLmNs9wyZ324T2Tvn4VqPMnLphMjwHlszV0TgPY7E8GiUmeS9bFZLrQOvt4OihXq4",
+       "title": "The Galaxy Tab S10 Lite is 'perfect for streaming, browsing, and more', and now it's 20% off at Amazon",
+       "url": "https://www.androidcentral.com/tablets/samsung-galaxy-tab/the-galaxy-tab-s10-lite-is-perfect-for-streaming-browsing-and-more-and-now-its-20-percent-off-at-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn10reddit30",
+       "snippet": "\\- Galaxy Tab S10 Lite: 6GB + 128GB / 8GB + 256GB (Wi-Fi, LTE/4G) ... I bought the Samsung Galaxy Tab S10 Lite for 393",
+       "title": "Considering the present situation, how much do you pay for the tabs below?",
+       "url": "https://www.reddit.com/r/GalaxyTab/comments/1y396ff/considering_the_present_situation_how_much_do_you/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn11view0",
+       "snippet": "Total lines: 42",
+       "title": "MT Store Lebanon | Official Samsung and Xiaomi Dealer",
+       "url": "https://mtstorelb.com/product/galaxy-tab-s10-lite-8ram-256gb"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn11view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn11view2",
+       "snippet": "Total lines: 390",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cAJXacN7f-htbyKzOLZ9_T-oJ_iKeV_5cK2drHNMKCs7JnPoLiGKFrTwko2Dkh6ow7mEGrp-M5XJk3LMRSICi8e8q2ntYUjQFQnsninS2AAJezT5PflK_5gOFtRyNRMaBeo4SAFh6RKJvpTZ_3I0Pg",
+       "title": "Samsung Galaxy Tab S10 Lite 10.9\" | CyberPlus",
+       "url": "https://cyberpluslb.com/products/samsung-galaxy-tab-s10-lite-10-9"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح أحسمها على موديل واحد وأتأكد من محل عنده السعر والتوفّر، لأن صفحة السعر اللي لقيناها لـS10 FE بتعرض معلومات متضاربة بين المتجر ومقارنة الأسعار."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:50:08.893Z",
+     "received": "2026-12-05T02:50:42.838Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T02:47:26.311Z",
+ "finished": "2026-12-05T02:50:42.869Z"
+}

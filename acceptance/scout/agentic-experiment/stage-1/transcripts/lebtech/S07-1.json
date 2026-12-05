@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S07",
+ "run": 1,
+ "language": "ar",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "بلبنان، وين فيني لاقي إيربودز برو 3 من آبل، أصلية وجديدة بعلبتها المسكّرة؟ بدي أرخص سعر موجود.",
+   "reply": "أرخص سعر موجود عندنا هو $139 عند Al Dealer Telecom، وحالته جديدة.\n[أبغى تفاصيل المتجر]\n[أبحث بسعر أعلى]\nBrowse all headphones & speakers → https://lebtechlb.com/audio\nApple AirPods Pro 3 $139 Al Dealer Telecom https://lebtechlb.com/product/18ffbf98-61b2-401a-95ad-091e4252fad2",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:37:16.958Z",
+   "replied_at": "2026-12-05T01:37:26.868Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 1,
+     "links": 1
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T01:37:16.958Z",
+     "received": "2026-12-05T01:37:26.868Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T01:37:16.921Z",
+ "finished": "2026-12-05T01:37:26.879Z"
+}

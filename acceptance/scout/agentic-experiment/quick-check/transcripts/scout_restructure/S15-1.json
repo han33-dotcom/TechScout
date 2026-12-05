@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "arm": "scout_restructure",
+ "item": "S15",
+ "run": 1,
+ "language": "ar",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "عم فتش عن آيباد ميني (A17 Pro) سعة 1 تيرابايت، جديد، بلبنان. قديش سعره؟",
+   "reply": "الآيباد ميني (A17 Pro) ما بينزل بسعة ١ تيرابايت؛ أقصى سعة إله ٥١٢ غيغابايت، فنسخة الـ١ تيرابايت ما إلها سعر. هيدي بدائل بلبنان، وأسعارها مبيّنة حدّ كل خيار.\n1. IT Promax: iPad Mini 7 Apple Tablet Price in Lebanon | IT Promax (Apple iPad Mini 7) – USD 600.00 السعر المعروض، متوفر، جديد. هيدا آيباد ميني ٧ من نفس الجيل اللي عم تفتّش عليه، بس السعة مش مذكورة.\n2. Abed Tahan: iPad Mini 7 256GB Wifi  - Starlight (Default Title) – USD 649.00 السعر المعروض، متوفر، الحالة مش مأكدة. هيدا آيباد ميني ٧ واي فاي بسعة ٢٥٦ غيغابايت إذا بتناسبك سعة أقل.\nبتناسبك سعة ٥١٢ غيغابايت، أو الـ١ تيرابايت شرط؟\nغير مؤكد من صفحة المتجر: Abed Tahan: جديد | Gadget LB: جديد.\nالأسعار هي الأسعار المعلنة في المتاجر كما هي. لا نتحقق من الضريبة أو التوصيل.\nبدائل قريبة\n(1) [**iPad Mini 7 Apple Tablet Price in Lebanon | IT Promax - Apple iPad Mini 7**](https://itpromax.store/en/p/apple-ipad-mini-7): USD 600.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · جديد · افتح لدى IT Promax\n   ملاحظة من Scout، غير مؤكدة: نفس جيل الآيباد ميني وحالته جديدة، بس سعة النسخة المعروضة مش مذكورة.\n   الفحوصات: does not meet: سعة 1 تيرابايت\n(2) [**iPad Mini 7 256GB Wifi - Starlight**](https://abedtahan.com/products/ipad-mini-7-256gb-wifi-starlight-1?variant=44664318656691): USD 649.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · الحالة غير مؤكدة · افتح لدى Abed Tahan\n   ملاحظة من Scout، غير مؤكدة: نفس جيل الآيباد ميني بس بسعة 256GB.\n   غير مؤكد: جديد\n   الفحوصات: does not meet: سعة 1 تيرابايت\n(3) [**Apple iPad mini (A17 Pro) 8.3\" Wi-Fi - Space Gray - 256GB**](https://gadgetlb.com/products/apple-ipad-mini-a17-pro-8-3-wi-fi-space-gray?variant=63937417216371): USD 699.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · الحالة غير مؤكدة · افتح لدى Gadget LB\n   ملاحظة من Scout، غير مؤكدة: نفس موديل A17 Pro بس بسعة 256GB.\n   غير مؤكد: جديد\n   الفحوصات: does not meet: سعة 1 تيرابايت",
+   "links": [
+    "https://itpromax.store/en/p/apple-ipad-mini-7",
+    "https://abedtahan.com/products/ipad-mini-7-256gb-wifi-starlight-1?variant=44664318656691",
+    "https://gadgetlb.com/products/apple-ipad-mini-a17-pro-8-3-wi-fi-space-gray?variant=63937417216371"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T19:56:56.409Z",
+   "replied_at": "2026-12-04T19:58:03.676Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T19:58:03.691Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "alternative",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T19:57:47Z",
+      "shop": "IT Promax",
+      "title": "iPad Mini 7 Apple Tablet Price in Lebanon | IT Promax",
+      "variant": "Apple iPad Mini 7",
+      "price": "600.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/apple-ipad-mini-7",
+      "identity": "near"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "alternative",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T19:57:47Z",
+      "shop": "Abed Tahan",
+      "title": "iPad Mini 7 256GB Wifi  - Starlight",
+      "variant": "Default Title",
+      "price": "649.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://abedtahan.com/products/ipad-mini-7-256gb-wifi-starlight-1?variant=44664318656691",
+      "identity": "near"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "alternative",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T19:57:47Z",
+      "shop": "Gadget LB",
+      "title": "Apple iPad mini (A17 Pro) 8.3\" Wi-Fi - Space Gray",
+      "variant": "256GB",
+      "price": "699.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://gadgetlb.com/products/apple-ipad-mini-a17-pro-8-3-wi-fi-space-gray?variant=63937417216371",
+      "identity": "near"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T19:56:56.409Z",
+     "received": "2026-12-04T19:58:03.676Z",
+     "status": "ok",
+     "seconds": 67.265,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T19:56:56.404Z",
+ "finished": "2026-12-04T19:58:03.691Z",
+ "cost_usd": "0.0497023"
+}

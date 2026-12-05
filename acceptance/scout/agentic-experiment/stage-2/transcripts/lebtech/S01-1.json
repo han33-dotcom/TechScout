@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S01",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Hi, I'm in Lebanon and looking for the Samsung Galaxy A56 5G, 8GB RAM / 256GB, any colour, brand new. Which shop has the lowest price right now?",
+   "reply": "Right now the only new Samsung Galaxy A56 5G in stock is at Centrino Cell for $365.\n\nI don’t have the exact 8GB/256GB variant confirmed in the listing, so check the shop page before ordering.\n[Browse all phones]\n[Check another shop]\nBrowse all phones → https://lebtechlb.com/phones\nSamsung Galaxy A56 $365 Centrino Cell https://lebtechlb.com/product/bdfddb2b-827d-447b-8b11-7411963ecad0",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T11:47:39.291Z",
+   "replied_at": "2026-12-05T11:47:52.742Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 1,
+     "links": 1
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T11:47:39.291Z",
+     "received": "2026-12-05T11:47:52.742Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T11:47:39.276Z",
+ "finished": "2026-12-05T11:47:56.367Z"
+}

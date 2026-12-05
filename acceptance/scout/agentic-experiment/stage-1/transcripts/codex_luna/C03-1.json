@@ -1,0 +1,2184 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "C03",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Hello! I work from home in Lebanon and want a monitor to connect to my laptop, mostly for spreadsheets and coding. I'm thinking 27 inch, under $250.",
+   "reply": "For spreadsheets and coding, I’d choose a **27-inch QHD (2560×1440) IPS** monitor. It gives text more room and looks sharper than 27-inch 1080p.\n\n**My pick: Lenovo Legion R27qe Gen 2.** It’s listed in Lebanon for about **$199**. It has a QHD IPS screen, and its stand adjusts for height, swivel, tilt, and portrait rotation—useful for getting comfortable during long work sessions. Despite the “Legion” gaming branding, those features suit office work well. [Lebanon price listings](https://lebtechlb.com/product/82a09249-b717-45df-a2db-ddabbe15625b) · [Lenovo specs](https://psref.lenovo.com/Product/LenovoMonitors/Legion_R27qe_Gen_2_Monitor)\n\n**Cheaper option: ASUS VA27AQ**, listed at **$149** locally. It’s also 27-inch QHD IPS, with HDMI and DisplayPort, but tops out at 75 Hz. [Lebanon listing](https://compu-techno.com/shop/monitors) · [ASUS specs](https://www.asus.com/us/displays-desktops/monitors/eye-care/va27aq/techspec/)\n\nCheck which video port your laptop has: both monitors accept HDMI, and the Lenovo also has DisplayPort. If your laptop only has USB-C, you may need a USB-C-to-HDMI or DisplayPort adapter.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:21:54.679Z",
+   "replied_at": "2026-12-05T02:22:31.588Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon 27 inch monitor price 1440p IPS 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon 27 inch monitor price 1440p IPS 2026",
+       "site:lb 27 monitor 1440p Lebanon monitor",
+       "best 27 inch 1440p IPS monitor under $250 2025 coding"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news12",
+       "snippet": "MAG 275UPD | 27-inch | 1080p/4K | 144/288 Hz: was $269.99 now $199.99 A 4K, 27-inch gaming monitor for a cent under $250 is pretty",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_oE2XFef75pzTo4SW2q6I8PGpvbAnwGHr8CNDoMXlAZqD7smtPlauJww9KQ3MB65_BNVsNXsHyVjVc0lhAaQwnbdqezM5MS-0rs_8F1NGcik3uy7k16LUGbRW6JLLegm",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news13",
+       "snippet": "MAG 275UPD | 27-inch | 1080p/4K | 144/288 Hz: was $269.99 now $199.99 A 4K, 27-inch gaming monitor for a cent under $250 is pretty",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ssbdC0Gdw9P-BGPILbhpTJ_jkDbNNxcOApLmhWGdGfPcasJ4YxTbPswFM2XMXO1JAK4Od6AKwR9SAgY2fRNcUtEXB16KUZ7mh8V0lQ18OKjRAvPmGUjupnH_qv7Elllr",
+       "title": "I'm here all day, tracking down the best Cyber Monday gaming PC deals live!",
+       "url": "https://www.pcgamer.com/hardware/live/news/cyber-monday-gaming-pc-deals-live-2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news14",
+       "snippet": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend ... There's really not a whole lot to complain",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3FFin5x5FGM2CN5yR9sW3AdGRcBdVHaRef_u2A-4ZvaLMM-vu6HRLtCjBIqmWlFPFQB1jvEcpwzYpac4dMN9QcsKEbxQd5k4g94IUyoBe2RkftqkiufAS8qfyZ_sH4TM",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news15",
+       "snippet": "Dell's £90 monitor is the one I'd buy for working from home this Cyber Monday — the 27-inch display features an IPS panel, 1080p Full",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nL1n9JiaZiQ3RU94C9YymSvqKKv-Nd2cqj9iETdJ7CNn4kuI5M2Gy-AKk9xWR3kvkAkZPWCDD2XjR0ayXI8qlobZBdK6XOv1vrHILYkkUNmM5wGHxSCHLKl4KsMIMNKx",
+       "title": "Dell's £90 monitor is the one I'd buy for working from home this Cyber Monday - the 27-inch display features an IPS panel, 1080p Full HD resolution, and a 240Hz refresh rate that's perfect for smoothly scrolling through documents",
+       "url": "https://www.techradar.com/pro/dells-gbp90-monitor-is-the-one-id-buy-for-working-from-home-this-cyber-monday-the-27-inch-display-features-an-ips-panel-1080p-full-hd-resolution-and-a-240hz-refresh-rate-thats-perfect-for-smoothly-scrolling-through-documents"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news16",
+       "snippet": "Date: Mon Nov 30 15:09:23 2026 UTC ... We have a good best monitors guide for creatives, but as a rule, you're looking for colour",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RGfsrlGu9f9QU0vQi1FlVdjuktH35SEzmCK-qb6U4UJvDLCr0cW406jeDpYYCBi7XFNY4_LWEMtvmyKfXkr7qLWclQTpyAZY7MF8wZ2QPVLlyXgnCSfDrPf3BQymJe5s",
+       "title": "The best Cyber Monday deals LIVE: Creative picks from Apple, Cricut, Wacom, 3D printing, art supplies, Nintendo Switch and more",
+       "url": "https://www.creativebloq.com/inspiration/live/the-best-cyber-monday-deals-live-creative-picks-from-apple-cricut-wacom-3d-printing-art-supplies-nintendo-switch-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news17",
+       "snippet": "Date: Wed Dec 2 15:46:55 2026 UTC ... This 27in monitor is the device the we've long rated as the best budget option in our",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cFvezWwv5Nsi37K7y4I27Ckg-WNARF32Dx3fCxwJbr9BR4Rycu5ng1_FKAlPh0DhvBaDJNceA3xG0tHKIiP1UkueGa9N6LySR2Q0wEEOaZ7TMoNYNGar_usrPz3RUHB7",
+       "title": "The cheapest 4K monitor we can recommend for creatives is just $303 in this late Cyber Monday deal",
+       "url": "https://www.creativebloq.com/deals/the-cheapest-4k-monitor-we-can-recommend-for-creatives-is-just-usd303-in-this-late-cyber-monday-deal"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "A good monitor is one of the cheapest upgrades to how a computer feels to use, and in Lebanon as of August 2026 the value",
+       "title": "Monitor Buying Guide for Lebanon (2026)",
+       "url": "https://lebtechlb.com/guides/monitor-buying-guide-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "VAT BenQ MOBIUZ EX251 25″ 220Hz Gaming White Monitor 25\"$195 compare 10 Cheapest of 10 · up to $278 Compare Mojitech cheapest of 10 shops+9",
+       "title": "All Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn0search2",
+       "snippet": "# 1440p monitors in Lebanon ... Size 24-inch 27-inch 32-inch 34-inch and up Resolution 1080p 1440p 4K Refresh 144-165Hz 180-240Hz Over 240Hz Panel IPS OLED",
+       "title": "1440p monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/1440p"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "BUEROTIKA B27M2 27\" IPS Full HD Monitor price comparison in Lebanon (December 2, 2026)",
+       "title": "BUEROTIKA B27M2 27\" IPS Full HD Price in Lebanon — $115",
+       "url": "https://onesouqlb.com/product/4209-buerotika-b27m2-27-ips-full-hd-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn0search4",
+       "snippet": "MSI MSI 9S6-3PB4CH-297 27\" IPS FHD 144Hz ... How much are IPS monitors in Lebanon?",
+       "title": "IPS monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/ips"
+      },
+      {
+       "type": "text_result",
+       "domain": "nobadbuys.com",
+       "ref_id": "turn0search5",
+       "snippet": "Query: Monitor under $200 · For any desk · Under $250 ... The best all-round monitor under $200 — 27-inch 1440p IPS at 180Hz with",
+       "title": "Best Monitor under $200 for any desk, under $250: ViewSonic VX2728J-2K | nobadbuys",
+       "url": "https://nobadbuys.com/monitors-under-200/anyone/under-250"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "Image: MSI MAG 274QPF X32 27-Inch WQHD 320Hz Rapid IPS Gaming Monitor – 0.5ms GTG, HDMI 2.1 (WQHD@320Hz), DisplayPort 1.4a, VESA DisplayHDR 400, 97% DCI-P3,",
+       "title": "MSI 274QPFX32 27\" Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e5e57395-71eb-4ed2-a402-5f07884afd42"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn0search7",
+       "snippet": "* Samsung 27\" Odyssey G6 G60F IPS QHD 350Hz Gaming Monitor LS27FG600EMXUE G-Sync HAS — $559 ... * Asus VA27AQ 27″ QHD 2K 1440P 75Hz",
+       "title": "Monitors prices in Lebanon $22–$2450 | Compu Techno",
+       "url": "https://compu-techno.com/shop/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcstationlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "Price ... * Image: MSI MAG 274F 27 inch FHD 200Hz IPS gaming monitor front view ... * Image: MSI MAG 32C6X Black FHD curved",
+       "title": "Monitors in Lebanon | PC Station LB",
+       "url": "https://pcstationlb.com/collections/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcworld.com",
+       "ref_id": "turn0search9",
+       "snippet": "## Dell is selling its 27-inch 1440p gaming monitor, which was already a good deal, for the cheapest price we've ever seen. ... The current",
+       "title": "Get Dell's awesome 1440p IPS gaming monitor for insanely cheap: $140 | PCWorld",
+       "url": "https://www.pcworld.com/article/2688835/get-dell-1440p-ips-gaming-monitor-for-insanely-cheap-140.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.2kmonitor.com",
+       "ref_id": "turn0search10",
+       "snippet": "[Input][Button: ☆]Gigabyte GIGABYTE G27Q20-T[Button: View] | $189.99 | 27\" | 16:9 | IPS | 200 Hz | 0.5 ms | HDR10 | HDMI | No",
+       "title": "2K Monitor Comparison: Compare 1440p Monitors by Price and Size",
+       "url": "https://www.2kmonitor.com/?aspect=16%3A9"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search11",
+       "snippet": "Compare Mzone cheapest of 2 shops+1 LG LG 22MR410 22\"$89 compare 2 Cheapest of 2 · up to $109 Compare Mzone Dahua Dahua LM22A200Y 22\"$99",
+       "title": "Mzone - Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/434?cat=monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube18",
+       "snippet": "This video is a detailed review of the BenQ RD270Q Programming Monitor, one of the best 27-inch 2K monitors for coding, programming and productivity in",
+       "title": "BenQ RD270Q Monitor Review: Best 27 Inch 2K 144Hz USB-C Monitor for Coding & Programming? - YouTube",
+       "url": "https://www.youtube.com/watch?v=gHedski8tMU"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit19",
+       "snippet": "The budget is around 200-250. I was thinking about 27 inch 1440p monitor and IPS panel. ... For coding and reading, I'd advise you to",
+       "title": "Need help for a monitor mostly coding, reading and watching videos.",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1dugx72/need_help_for_a_monitor_mostly_coding_reading_and/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit20",
+       "snippet": "This is all you should spend for a 27” 1440p IPs 180hz tbh unless you want more Q27G40XMN - 27” 1440p 180hz miniled-VA for $250.",
+       "title": "What are some good 27inch 1440p IPS monitors I can buy for around $300",
+       "url": "https://www.reddit.com/r/buildapc/comments/1mqn22y"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.viewsonic.com",
+       "ref_id": "turn0search21",
+       "snippet": "- Versatile Monitor: 27 Inch QHD WQHD (2560x1440p) IPS monitor with 100Hz refresh rate",
+       "title": "ViewSonic 27\" 1440P Ergonomic IPS Monitor with HDMI, DP, VGA | Intelligent Sensing Features | USB Hub | VG2748A-2K",
+       "url": "https://www.viewsonic.com/us/xtento_pdf/pdfPrint/product/template_id/2/product_id/10388759/#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube22",
+       "snippet": "# BenQ EW270Q vs Lenovo L27h-4A | Best 27 inch 2K Monitor Under 20000 in 2026 ... Both monitors come with a 27-inch QHD (2560",
+       "title": "BenQ EW270Q vs Lenovo L27h-4A | Best 27 inch 2K Monitor Under 20000 in 2026 - YouTube",
+       "url": "https://www.youtube.com/watch?v=QMvS5Rf049o"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.viewsonic.com",
+       "ref_id": "turn0search23",
+       "snippet": "# VIEWSONIC 27\" 1440P ERGONOMIC IPS DOCKING MONITOR WITH 100W USB-C, RJ45 AND DAISY CHAIN | VG2756A-2K ... - **Versatile Monitor:** 27 Inch QHD (2560x1440p)",
+       "title": "ViewSonic\n\n# VIEWSONIC 27\" 1440P ERGONOMIC IPS DOC",
+       "url": "https://www.viewsonic.com/business/xtento_pdf/pdfPrint/product/template_id/2/product_id/77049/#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit24",
+       "snippet": "[Thursday August 06 2026] [+3 votes] ... Depending on how far you want to stretch “budget”, For $250 on Amazon you can get the ASUS",
+       "title": "1440p Budget monitor",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1vgqszp/1440p_budget_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "Pretty much these » **Alienware AW2724DM** - Best bang for the buck monitor for 1440p. ... At that budget, I’d stay focused on good 27-inch",
+       "title": "What are the best 1440p monitors for $150-$250 Each (USD)",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1vyh4eq/what_are_the_best_1440p_monitors_for_150250_each/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit26",
+       "snippet": "[Thursday September 18 2025] [+1 votes] ... I would like to get a new monitor, preferably at least 2k resolution and a refresh rate of",
+       "title": "Looking to buy a new monitor. Any suggestions?",
+       "url": "https://www.reddit.com/r/pcmasterrace/comments/1nk71kj"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "# 🎮 27-Inch 1440p Gaming Monitor Deals – After Black Friday & Cyber Monday (December 2026) ... | **Samsung Odyssey G5 G51F** | 27\" |",
+       "title": "🎮 27-Inch 1440p Gaming Monitors – After Black Friday & Cyber Monday (December 2026) No OLED, QD-OLED or Mini-LED panels",
+       "url": "https://www.reddit.com/r/monitordeals/comments/1ybfcab/27inch_1440p_gaming_monitors_after_black_friday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn0search28",
+       "snippet": "27 ... IPS ... 2560 x 1440 ... 0.5W",
+       "title": "VG2756A-2K - 27\" 1440P ERGONOMIC IPS DOCKING MONITOR WITH 100W USB C, RJ45",
+       "url": "https://cdn.cs.1worldsync.com/syndication/mediaserverredirect/ff793e3735edaf2fd788c13b683d9d9a/original.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn0search29",
+       "snippet": "Pricing Effective: 9/1/2025 ... | 27\" 1440p Ergonomic IPS Monitor with HDMI, DP, VGA, Intelligent Sensing Features,USB hub.",
+       "title": "Price exhibit 090125.xlsx",
+       "url": "https://manuals.plus/m/77ef57753d1f087ad537598b3777329357145cd32317f1a75ba2b6e3b59fcb4a.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn0search30",
+       "snippet": "<tr><td>IPS Grade Panel</td><td>Instantly optimize the screen colors and brightness to ensure that you enjoy every detail at its best while creating your own on-line video</td></tr>",
+       "title": "Modern MD272QXPW",
+       "url": "https://storage-asset.msi.com/datasheet/pro-monitors/th/Modern-MD272QXPW.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.oetc.org",
+       "ref_id": "turn0search31",
+       "snippet": "| Monitors (Non-Touch) | Monitors (Non-Touch) | XG250 | China | 25\" (24.5\" viewable) IPS Gaming Monitor, 1920x1080 resolution, 240Hz refresh rate, 1ms response time,",
+       "title": "OETC-19I-InteractiveDisplays-ViewSonic",
+       "url": "https://cdn.oetc.org/procurement-files/d5623adf4ac62c7197622e25636b9926/1d589d0f61fec73a0ea691ef50ca4460/OETC-19I-InteractiveDisplays-ViewSonic_Contract.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit32",
+       "snippet": "Acer Nitro Xv272U V3 27 Inch IPS Wqhd 2560 X 1440 Pixels Gaming Backlight Led LCD Monitor|Delta E<1,Dci-P3 95%|180Hz Refresh Rate,0.5Ms Resonse Time|HDR 400|AMD Free",
+       "title": "What is a good budget 1440p monitor?",
+       "url": "https://www.reddit.com/r/buildapc/comments/1feuaci/what_is_a_good_budget_1440p_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit33",
+       "snippet": "I've seen it for about $250 recently. ... I have a 2020 144hz VA monitor from Samsung and I hate the black smearing effect it",
+       "title": "1440p monitor suggestions - please keep it simple.",
+       "url": "https://www.reddit.com/r/Monitors/comments/1mtoxdp/1440p_monitor_suggestions_please_keep_it_simple/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news39",
+       "snippet": "For a 27-inch IPS monitor with a 200Hz refresh rate, 1440p resolution, and 90% DCI-P3, that's an exceptional price, and it's why this monitor deal",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KvjseiB66BIB4KKK3w4G5RJndernkvE1NyPiihes9uzaJkk-FhoqpS-5_FvFSzLytoW47RLFkOaRorRaPQkT-OzRnX-b2JA6X0s7_tWyhyBeg93MKDoK4E-HFI2r3nw6",
+       "title": "The Acer Nitro KGB271U is a 27-inch 1440p monitor at an almost absurdly low price right now",
+       "url": "https://www.techradar.com/pro/the-acer-nitro-kgb271u-is-a-27-inch-1440p-monitor-at-an-almost-absurdly-low-price-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn0news40",
+       "snippet": "Date: Fri Mar 13 09:14:10 2026 UTC ... Prod the RD320U's front-facing buttons, and you can flit quickly between the monitor's high contrast coding modes-",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/w9OsH3A2ond644jOHh9g2yiiFMWtIaqlLS5ks-7JKchgsuMzKWtc2RpPzGfkcr35icjRX543AjRoMLpTKmsaY1i-Gkv3vlUqxo0rGvDpsb-cMgIKa_Bexzwm0Xtt-VS5",
+       "title": "Best business monitors: Displays that mean business",
+       "url": "https://www.itpro.com/monitors/24975/best-monitors-for-business-users"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:compu-techno.com \"Asus VA27AQ\" ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:compu-techno.com \"Asus VA27AQ\"",
+       "Lebanon monitor 27 QHD IPS adjustable stand under 250 Asus VA27AQ",
+       "Lenovo 27q11 Lebanon $277 specs",
+       "site:lebtechlb.com/product 27 QHD IPS monitor Lebanon $"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news12",
+       "snippet": "TUF Gaming VG249QM5A | 24-inch | 1080p | 240 Hz: was $169.99 now $169 This Asus TUF provides a good middleground between the most budget",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lcca5j2z2sZFdmSocOXmgdtHBYlyCaWePy2JNVUYjXyfnbS1Du6wjoknw8w0W7ghewLc_1IrpieGS3GmF37vxN_PvDHV6e8LHuAtfGA25fQgBrtpSaA9l95zMqMyrw1O",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news13",
+       "snippet": "TUF Gaming VG249QM5A | 24-inch | 1080p | 240 Hz: was $169.99 now $99.99 This Asus TUF provides a good middleground between the most budget",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dFYwK-PEthATTtY09bpw2ZVucHBflmK0RrY6Y5WXLf5VzD6wBYLeKMBshl64ark-DdGYMt8r9Q5IxNIKcDkU_mNYIuU2nfa0NU9glB5RdKycyLUkAQYTqr3wEAti1DPt",
+       "title": "Black Friday gaming monitor deals 2026",
+       "url": "https://www.pcgamer.com/black-friday-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news14",
+       "snippet": "Aside from its being on the dim side (OLEDs tend to be), and being pricey (but we've seen it drop to under $900, so catch",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/r5jXnfv3pcId1ORm3vgzusmA1YhFkaLfjtydYdDMP0cBFL7mBfSIiMLeuKbtGGILb3ATJ4nKoaIsM_zPpw3_CD3Y1ud_x9Zo-Egoz0fo6-qw5OYR7246w1OMxNtI88rr",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news15",
+       "snippet": "Key specs: 27-inch | 180 Hz | 1 ms | IPS ... Key specs: 27-inch | 180 Hz | 0.5 ms | 1500R | VA",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/32qN6pK3uTQOSI7P64JSlQofFtpiGk1dHITP2iCZrV0ENckW1NtIOPz_luc4zFIsPcnd2liUGLpI8CXjigdLeS4F9kfRQ0JXxEXd0qfXRvg_4LRrueatZvzdcZK_YsSF",
+       "title": "Black Friday PC gaming deals UK",
+       "url": "https://www.pcgamer.com/black-friday-pc-gaming-deals-uk/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news16",
+       "snippet": "27-inch S30GD: was $149.99 now $94.98 For under a $100, this 27-inch Samsung S30GD is a solid all-rounder, with a 1080p resolution, IPS panel, and",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VCUnZ1Y4hfpuvwd9j6GudK5fWN4zNZu7cWto7BEAIPhorwXAePZHirHlfgTLL3wGMsG_eYPtg_02K_W2VZeE_tacnYJFCW_o2XV3eYOBNF_eLFYdCSRLSHVR5lJQ3bgD",
+       "title": "Cyber Monday monitor deals 2026: huge discounts on displays from Samsung, LG, Alienware, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-monitor-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news17",
+       "snippet": "Key specs: 27-inch | 180 Hz | 1 ms | IPS ... Key specs: 27-inch | 180 Hz | 0.5 ms | 1500R | VA",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2aJPgN7WF-AoOSBFruKcuNP7nc2DTwlHgwskoiv4C6l5DJEXUXfBwRPC9FQzm51df3-vFcRVVlt9Ncp4MOQHZaAPxucx1rxi7sig0KjzdhzI-3zNMxW_DMPgkYYaErdH",
+       "title": "Cyber Monday PC gaming UK deals 2026",
+       "url": "https://www.pcgamer.com/cyber-monday-pc-gaming-deals-in-uk/"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn1search0",
+       "snippet": "أدنى سعر لـLenovo Legion 27Q-11 - 27\" QHD 300Hz IPS Gaming Monitor في لبنان اليوم هو $277 (≈ 24,792,000 ل.",
+       "title": "سعر Lenovo Legion 27Q-11 - 27\" QHD 300Hz IPS Gaming Monitor في لبنان: $277، قارن 4 متاجر | SoukCompare",
+       "url": "https://soukcompare.com/ar/p/153602-lenovo-legion-27q-11-27-qhd-300hz-ips-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "VAT ViewSonic XG2431 24″ 240hz Gaming Monitor (TAX included)24\"$259 compare 13 Cheapest of 13 · up to $347 Compare CompuWorld cheapest of 12 shops+11 ASUS",
+       "title": "All Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search2",
+       "snippet": "VAT Lenovo Legion 24-10 23.8″ 240Hz 0.5ms FHD Monitor (TAX included)23.8\"$135 compare 2 Cheapest of 2 · up to $179 Compare ADKOM cheapest of 2",
+       "title": "Lenovo Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors?brand=Lenovo"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn1search3",
+       "snippet": "* Asus VA27AQSE 27″ QHD 2K 1440P Business Monitor (TAX included)",
+       "title": "Monitors prices in Lebanon $22–$2450 | Compu Techno",
+       "url": "https://compu-techno.com/shop/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "Image: Lenovo Legion R27qe Gen 2 27-inch QHD 200Hz IPS Gaming Monitor ... * Image Gadget LB In stock · checked 2 days ago Older",
+       "title": "Lenovo R27qe 27\" - Compare 5 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/82a09249-b717-45df-a2bd-ddabbe15625b"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search5",
+       "snippet": "The lowest price for Lenovo Legion 27Q-11 Gaming Monitor 27-inch in Lebanon today is $309 (≈ 27,656,000 LBP) at PC and Parts, compared across 3",
+       "title": "Lenovo Legion 27Q-11 Gaming Monitor Price in Lebanon — $309",
+       "url": "https://onesouqlb.com/product/1655-lenovo-legion-27q-11-gaming-monitor-27-inch"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search6",
+       "snippet": "Compare CompuWorld cheapest of 2 shops+1 MSI MSI PRO MP225 E12VL 22″ FHD 120Hz Business Monitor 22\"$75 compare 2 Cheapest of 2 · up to",
+       "title": "CompuWorld - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/185?cat=monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search7",
+       "snippet": "PC Station LB's prices, tracked and compared by LebTech. ... Compare Out of stock PC Station LB MSI MSI MAG 255PXF 24.5″ FHD 300Hz Rapid",
+       "title": "PC Station LB - Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/381?cat=monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search8",
+       "snippet": "Image: Lenovo Legion R27qe Gen 2 27″ QHD IPS Gaming Monitor, 200Hz DP, 0.5ms MPRT, HDR10, AMD FreeSync Premium, 400 Nits, 99% sRGB, 90% DCI-P3,",
+       "title": "Lenovo R27qe 27\" - Compare 4 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/86ff3764-5816-453c-8e10-8d3aa84be671"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search9",
+       "snippet": "VAT ASUS XG27JCG 27\"$779 compare 4 Cheapest of 4 · up to $820】Compare Laptops King cheapest of 4 shops+3 ASUS ASUS XG32UQDMS 32\"$1,050 compare 4",
+       "title": "ASUS Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors?brand=ASUS"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn1search10",
+       "snippet": "The LENOVO LEGION 27Q-11 67D3GAC1EU is available now at CompuWorld Lebanon, backed by official warranty and fast Beirut-wide delivery.",
+       "title": "LENOVO LEGION 27Q-11 67D3GAC1EU – Best Price | CompuWorld",
+       "url": "https://www.compuworld.me/product/lenovo-legion-27q-11-67d3gac1eu/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search11",
+       "snippet": "Compare Mtech Magnum / Ergoflex 22\" FHD 75Hz LED Monitor 22\"$58 Compare Mtech Used Monitor Power Max 24inch 200hz (USED)24\"$60 Compare Mtech AOC Used Monitor",
+       "title": "Mtech - Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/31?cat=monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn1search18",
+       "snippet": "Dimension with stand (WxHxD) | VA27AQ: 613.5mm x 444.3mm x 194.2mm<br>VA27AQSE:<br>613.5mm x 529.6mm x 225.0mm(High)<br>613.5mm x 379.6mm x 224.0mm(Low) | ... ASUS VA27AQ/VA27AQSE LCD Monitor",
+       "title": "3.2 Specifications",
+       "url": "https://cdn.cs.1worldsync.com/a4/86/a486f13a-e67d-4ce1-874a-801dea6bb6ad.pdf#page=32"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search19",
+       "snippet": "Lenovo Legion 27Q-11",
+       "title": "PSREF\nProduct Specifications\nReference\nLenovo Legi",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_Legion_27Q_11/Lenovo_Legion_27Q_11_Spec.PDF?v=dda84700-65d3-4d46-89e4-425a32a22477#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search20",
+       "snippet": "Lenovo Legion 27Q-11",
+       "title": "Lenovo Legion 27Q-11",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_Legion_27Q_11/Lenovo_Legion_27Q_11_Spec.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psrefstuff.lenovo.com",
+       "ref_id": "turn1search21",
+       "snippet": "# Lenovo Legion 27Q-11 Monitor ... Warranty: For a copy of applicable warranties, write to: Warranty Information, 500 Park Offices Drive, RTP, NC 27709, U.S.A.,",
+       "title": "# Lenovo Legion 27Q-11 Monitor",
+       "url": "https://psrefstuff.lenovo.com/syspool/Sys/PDF/datasheet/Legion-27Q-11-Monitor_Gaming_Datasheet_UPDATE.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "8ad48833d1ade579b77fe49652b73f00.r2.cloudflarestorage.com",
+       "ref_id": "turn1search22",
+       "snippet": "Side-view diagram of the VA27AQ monitor and stand showing tilt adjustment between -5° and 23°. ... ASUS VA27AQ/VA27AQSE LCD Monitor — 2-3",
+       "title": "ASUS ASUS VA27AQ computer monitor 68.6 cm (27\") 2560 x 1440 pixels Quad HD LCD Black",
+       "url": "https://8ad48833d1ade579b77fe49652b73f00.r2.cloudflarestorage.com/qxlstore-manuals/manuals/a/asus-va27aq-computer-monitor-68-6-cm-27-90lm06g1-b01171-user-manual.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=563a487b4bba244c5956338a5de5fcde%2F20261101%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261101T192436Z&X-Amz-Expires=3600&X-Amz-Signature=bcd94feba713b554b57f986413d9db4e6ae993c67ee78bced01d9e03e8ffe121&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B+filename%3D%22asus-va27aq-computer-monitor-68-6-cm-27-90lm06g1-b01171-user-manual.pdf%22#page=21"
+      },
+      {
+       "type": "text_result",
+       "domain": "8ad48833d1ade579b77fe49652b73f00.r2.cloudflarestorage.com",
+       "ref_id": "turn1search23",
+       "snippet": "VA27AQ Eye Care Monitor – 27-inch, IPS, QHD, 99% sRGB, Frameless, HDMI, DisplayPort, VGA, 1ms MPRT, Stereo Speakers, Low Blue Light, Flicker Free, Wall Mountable",
+       "title": "ASUS ASUS VA27AQ computer monitor 68.6 cm (27\") 2560 x 1440 pixels Quad HD LCD Black",
+       "url": "https://8ad48833d1ade579b77fe49652b73f00.r2.cloudflarestorage.com/qxlstore-manuals/manuals/a/asus-va27aq-computer-monitor-68-6-cm-27-90lm06g1-b01171-datasheet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=563a487b4bba244c5956338a5de5fcde%2F20261101%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261101T192436Z&X-Amz-Expires=3600&X-Amz-Signature=0e7e720038e6a4aa982dfacced77987ca548f50453e9dbe90e6a3a3ff14bef42&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B+filename%3D%22asus-va27aq-computer-monitor-68-6-cm-27-90lm06g1-b01171-datasheet.pdf%22#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube24",
+       "snippet": "ASUS 27\" 1080P Monitor (VA27EQSB) - Full HD, IPS, 75Hz, Adaptive-Sync, Speakers, Eye Care, Low Blue Light, Flicker Free, DisplayPort, HDMI, USB Hub, D-Sub, Frameless,",
+       "title": "ASUS VA27EQSB 27 inch Eye Care IPS Monitor Overview - YouTube",
+       "url": "https://www.youtube.com/watch?v=sMDGeDA1OvM"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube25",
+       "snippet": "# ASUS VA27AQ Review - Is This 27\" QHD IPS Monitor Worth It?",
+       "title": "ASUS VA27AQ Review – Is This 27” QHD IPS Monitor Worth It? - YouTube",
+       "url": "https://www.youtube.com/watch?v=mXkJETbN-CM"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn1news26",
+       "snippet": "This is the second generation of the brand's popular PA278QV model, and while it retains the 27in 2,560 x 1,440 canvas of its predecessor, it",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Q3nRXlK06_0T08IFHEKsbs6GtjQkhXxW-Y4PZXu3Zq9ZgImirCU2jt4gG5PnOihYvACJfB-w44db5sRao9uQuPx1HRbcUT9Gmhi4YK2C-oLMhPqNY5P6-nrZi9MCfyGe",
+       "title": "Asus ProArt PA278QGV review",
+       "url": "https://www.itpro.com/hardware/monitors/asus-proart-pa278qgv-review-color-accurate-well-connected-and-affordable"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news27",
+       "snippet": "27 Plus QHD Monitor: was $219.99 now $169.99 The Dell 27 Plus (S2725DSM) features a 27-inch QHD IPS display, 144Hz refresh rate, dual 3W speakers,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wWst8827vNv2UiRIJODuP86i0Nhnuyl73KhxM8YZ3qak5M4nZBvtp4hDSrSW92RCLYlYUWN68yAmgmaMLcs4dM3nKnwdHmuFvOYK1YlrZsS8eBUEFSk6_1XOdfmZkLWV",
+       "title": "This Dell 27-inch QHD monitor offers 144Hz performance and it's under $170",
+       "url": "https://www.techradar.com/pro/this-sharp-1440p-dell-27-inch-monitor-is-an-ideal-home-office-upgrade-at-usd170"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 182",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TlkVZHvK-F6QwHcnzNuscProuLfXsAcGk-wp-J3rQhKkCIDlh0QLKD-6CGcNMKuIMoL6LKQRIE5BbTKwk30kj89Efpss1E4qMgTzil6H8mczutezL1y6P7Ci2ulI_4n0gxof3qwVu3WkrEdEodXgB951dqbI73TgUSntqvr0p-o",
+       "title": "Lenovo R27qe 27\" - Compare 5 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/82a09249-b717-45df-a2bd-ddabbe15625b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 146",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TIImlaUAjZipKFS3NNjkV7I6OYYYlEC1vANcClq2XjOMNqDGw1bGBqdgjxUHoP9WieLDOJBukOr-pJqgqaTooM037CnCQNkMGVXbUeOyAeXYZA1685ewGlXhwlv0MmQ8WawwOUP10dq4tMiO5z-v8GeSetmW41k0QzxQPJIGsMhV5y00QDynLW_9FTprgMc1",
+       "title": "Lenovo R27qe 27\" Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/86ff3764-5816-453c-8e10-8d3aa84be671"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn2view2",
+       "snippet": "Total lines: 253",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QIoQt7NOauIajq1y_aokEOo-H4ZdwHMI5RwqDmIuRd_cmTEIUSpu4YBWga7e6UJJXdQNLwaSitYWS_4MNcStkg",
+       "title": "Monitors prices in Lebanon $22–$2450 | Compu Techno",
+       "url": "https://compu-techno.com/shop/monitors"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lenovo.com R27qe Gen 2 specs pivot stand USB HDMI DP ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lenovo.com R27qe Gen 2 specs pivot stand USB HDMI DP",
+       "site:asus.com VA27AQ specs 27 QHD IPS HDMI DisplayPort"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.asus.com",
+       "ref_id": "turn3search0",
+       "snippet": "VA27AQ ... VA27AQ ... Panel Type : IPS ... HDCP : Yes, 1.4 ... HDMI cable",
+       "title": "VA27AQ - Tech Specs｜Monitors｜ASUS USA",
+       "url": "https://www.asus.com/us/displays-desktops/monitors/eye-care/va27aq/techspec/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.asus.com",
+       "ref_id": "turn3search1",
+       "snippet": "ASUS VA27AQ Eye Care Monitor – 27-inch, IPS, QHD, 99% sRGB, Frameless, HDMI, DisplayPort, VGA, 1ms MPRT, Stereo Speakers, Low Blue Light, Flicker Free, Wall",
+       "title": "VA27AQ｜Monitors｜ASUS Global",
+       "url": "https://www.asus.com/displays-desktops/monitors/eye-care/va27aq/"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn3search12",
+       "snippet": "# Legion R27qe Gen 2 Monitor ... | Monitor with stand | 5.9 kg (13 lbs) | ... Supports -5° to +22° tilt, left &",
+       "title": "# Legion R27qe Gen 2 Monitor",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Legion_R27qe_Gen_2_Monitor/Legion_R27qe_Gen_2_Monitor_Spec.PDF?v=b2417a63-e056-4a62-a34b-3c043b9ec599#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn3search13",
+       "snippet": "Legion R27qe Gen 2 Monitor ... <tr><td>Monitor With Stand</td><td>5.9 kg (13 lbs)</td></tr> ... Supports -5° to +22° tilt, left & right 30° swivel, -90° to",
+       "title": "Legion R27qe Gen 2 Monitor",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Legion_R27qe_Gen_2_Monitor/Legion_R27qe_Gen_2_Monitor_Spec.PDF?v=c06eb1e8-1658-489f-95ab-ac9fae8c6327#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn3search14",
+       "snippet": "Lenovo Legion R27qe Gen 2 ... Monitor With Stand | 5.9 kg (13 lbs) ... Supports -5° to +22° tilt, left & right 30° swivel,",
+       "title": "PSREF\nProduct Specifications\nReference\nLenovo Legi",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_Legion_R27qe_Gen_2/Lenovo_Legion_R27qe_Gen_2_Spec.PDF?v=91b2f35e-f69e-4023-b2da-764a8a2d7d0e#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn3search15",
+       "snippet": "Legion R27qe Gen 2 Monitor ... Models Monitor With Stand | Weight 5.9 kg (13 lbs) --- | --- Models Monitor Head Only | Weight",
+       "title": "PSREF\nProduct Specifications\nReference\nLegion R27q",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Legion_R27qe_Gen_2_Monitor/Legion_R27qe_Gen_2_Monitor_Spec.PDF?v=7f1df9a9-de4d-4287-9c12-e5c1875b6f43#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn3search2",
+       "snippet": "| -5° to +22° tilt, left & right 30 swivel, -90° to +90° pivot, up to 135mm lift stand ... • 1x DisplayPort 1.4 |",
+       "title": "Product - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Product/LenovoMonitors/Legion_R27qe_Gen_2_Monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn3search16",
+       "snippet": "# Legion R27qe Gen 2 Monitor ... - **2** points to the first HDMI 2.1 TMDS connector, immediately to the right of the stand.",
+       "title": "# Legion R27qe Gen 2 Monitor",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Legion_R27qe_Gen_2_Monitor/Legion_R27qe_Gen_2_Monitor_Spec.PDF?v=b2417a63-e056-4a62-a34b-3c043b9ec599#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn3search17",
+       "snippet": "Legion R27qe Gen 2 Monitor ... 2x HDMI® 2.1 TMDS[2] ... USB 3.2 Gen 1 (SuperSpeed USB 5Gbps, formerly USB 3.0 / USB 3.1 Gen",
+       "title": "PSREF\nProduct Specifications\nReference\nLegion R27q",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Legion_R27qe_Gen_2_Monitor/Legion_R27qe_Gen_2_Monitor_Spec.PDF?v=fec572ea-15da-48fc-bc0c-32610d4ff2c0#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn3search3",
+       "snippet": "Lenovo Legion R27qe Gen 2 Last Modify Time: 2025-05-20 10:05:39 ... | HDMI 2.1 TMDS ... Monitor With Stand | 5.9 kg (13 lbs) ...",
+       "title": "Document",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_Legion_R27qe_Gen_2/Lenovo_Legion_R27qe_Gen_2_Spec.html%3Fver%3Dcd2504e3-d3d3-4fbc-ae11-37bdff67ac66"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn3search4",
+       "snippet": "## Legion R27qe Monitor Image: Actions ... | -5° to +22° tilt, left & right 30 swivel, -90° to +90° pivot, up to 120mm lift",
+       "title": "Product - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Product/LenovoMonitors/Legion_R27qe_Monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.asus.com",
+       "ref_id": "turn3search5",
+       "snippet": "Image: VA27AQ ASUS VA27AQ Eye Care Monitor – 27-inch, IPS, QHD, 99% sRGB, Frameless, HDMI, DisplayPort, VGA, 1ms MPRT, Stereo Speakers, Low Blue Light, Flicker",
+       "title": "VA27AQ - Online store｜Monitors｜ASUS USA",
+       "url": "https://www.asus.com/us/displays-desktops/monitors/eye-care/va27aq/where-to-buy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn3search6",
+       "snippet": "# Legion R27qe Gen 2 Monitor ... | -5° to +22° tilt, left & right 30 swivel, -90° to +90° pivot, up to 135mm lift",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/?M=68C7GAC3TK"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.asus.com",
+       "ref_id": "turn3search7",
+       "snippet": "VA27AQ VA27AQ ... Panel Type : IPS ... HDCP : Yes, 1.4",
+       "title": "VA27AQ - Caractéristiques techniques｜Moniteurs｜ASUS Canada",
+       "url": "https://www.asus.com/ca-fr/displays-desktops/monitors/eye-care/va27aq/techspec/"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.lenovo.com",
+       "ref_id": "turn3search8",
+       "snippet": "Stand | Tilt | Range: -5°~22° ... Image | Viewable image size | 686 mm (27 inches) Maximum height | 335.7 mm (13.2 inches) ...",
+       "title": "Lenovo Legion R27qe Gen2 - Overview - Lenovo Support AU",
+       "url": "https://support.lenovo.com/au/en/solutions/pd500849-lenovo-legion-r27qe-gen2-overview"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.asus.com",
+       "ref_id": "turn3search9",
+       "snippet": "ASUS VA27AQ Eye Care Monitor – 27-inch, IPS, QHD, 99% sRGB, Frameless, HDMI, DisplayPort, VGA, 1ms MPRT, Stereo Speakers, Low Blue Light, Flicker Free, Wall",
+       "title": "VA27AQ｜Monitors｜ASUS Middle East",
+       "url": "https://www.asus.com/me-en/displays-desktops/monitors/eye-care/va27aq/"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.lenovo.com",
+       "ref_id": "turn3search10",
+       "snippet": "Videoeingang (HDMI) | Eingangssignal | HDMI ... Videoeingang (DP) | Eingangssignal | DP ... * Monitor mit Stand; ... Alias-ID:R27QE_GEN2",
+       "title": "Lenovo Legion R27qe Gen2 - Übersicht - Lenovo Support DE",
+       "url": "https://support.lenovo.com/de/de/solutions/pd500849-lenovo-legion-r27qe-gen2-overview"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.asus.com",
+       "ref_id": "turn3search11",
+       "snippet": "ASUS VA27AQ Eye Care Monitor - 27 Zoll, IPS, QHD, 99% sRGB, rahmenlos, HDMI, DisplayPort, VGA, 1ms MPRT, Stereolautsprecher, Low Blue Light, Flicker Free, wandmontierbar",
+       "title": "VA27AQ｜Monitore｜ASUS Deutschland",
+       "url": "https://www.asus.com/de/displays-desktops/monitors/eye-care/va27aq/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current monitor options and pricing, with an eye to what’s available in or ships to Lebanon. For spreadsheets and coding, I’ll prioritize a sharp 27-inch screen, comfortable text, and useful height adjustment."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:21:54.679Z",
+     "received": "2026-12-05T02:22:31.588Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Do any of those have USB-C with charging? I'd like a single cable to my laptop.",
+   "reply": "No—the **Lenovo R27qe** and **ASUS VA27AQ** we discussed don’t have USB-C charging.\n\nI found two local alternatives:\n\n- **Best match for your work:** a Philips 27-inch QHD IPS with USB-C 65W charging is listed in stock at Compu Techno, but I couldn’t find a posted price, so I can’t confirm it fits your $250 limit. [Local listing](https://compu-techno.com/p/philips-27-qhd-ips-monitor-with-webcam-usb-c-65w) · [Philips specs for the likely model](https://www.documents.philips.com/assets/20240206/0d9db20a425e43ca85fbb10e0125e8b5.pdf)\n- **Under budget:** the MSI PRO MAX 271PHW E14 is listed at **$168** with USB-C 65W charging, but it’s 1080p. At 27 inches, QHD will make spreadsheet and code text noticeably sharper. [Lebanon listing](https://www.itpromax.store/shop?brand=MSI&category=monitors-displays)\n\nI’d ask Compu Techno for the Philips price before choosing. For one-cable video and charging, your laptop’s USB-C port also needs to support video output, and 65W needs to be enough for your laptop.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:22:31.629Z",
+   "replied_at": "2026-12-05T02:23:17.688Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon 27 monitor USB-C 65W power delivery monitor price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon 27 monitor USB-C 65W power delivery monitor price",
+       "site:lebtechlb.com 27 USB-C power delivery monitor Lebanon",
+       "Lebanon 27 inch USB-C monitor 65W PD",
+       "Lebanon monitor USB C 90W docking 27 price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news12",
+       "snippet": "This 27-inch QD-OLED panel delivers a Retina-class 166 PPI and supports up to 98W USB-C Power Delivery (PD) - so your MacBook can charge, drive",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1z61vC9J6w5xZ8AnPO36-Y-zZOR6irLzAl2lxj4c9EHn9TKguyejnnUUojZxwtdaEofA53fNLGCJabLsnU4WWTF_-h-0pvGx9QxoOIo6cL2IS7L0yvI0QaeGZE93YSOR",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news13",
+       "snippet": "A docking station is essential for modern remote working, allowing you to connect a host of peripherals and accessories to your device - everything from",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nbvxqRsdamltsNwfDVmLx47s9gfR7gw4QjjE8AZRwqnTdJKjrf3QUUnAXGe8gkgLOuuxMg8PpP2Pted61_OwGm33PTfLCzU6kJdKfvqnH6peODk3UDS-apuswiw-9J_Q",
+       "title": "I've reviewed a whole host of docking stations - here are the 8 worth buying in the holiday deals now Black Friday is done",
+       "url": "https://www.techradar.com/pro/ive-reviewed-a-whole-host-of-docking-stations-here-are-the-8-worth-buying-in-the-holiday-deals-now-black-friday-is-done"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn4news14",
+       "snippet": "This 27in monitor is the device the we've long rated as the best budget option in our guide to the best monitors for graphics artists,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rLQhtQTu4MotPO6rxJgXbdOZmal4KAG9Yfno8gd4lYWYoVG51_o52HJHSOlAleZUcVHJ88zrWLFZq9Li8QZN5Bb1PDkYPZ0cDY8YXxk1dTOPP8n2wKin1tVOyILFuvrr",
+       "title": "The cheapest 4K monitor we can recommend for creatives is just $303 in this late Cyber Monday deal",
+       "url": "https://www.creativebloq.com/deals/the-cheapest-4k-monitor-we-can-recommend-for-creatives-is-just-usd303-in-this-late-cyber-monday-deal"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news15",
+       "snippet": "Uno 65w 3-Port USB-C Fast Charger: was $52.99 now $34.49 Quirky little robot with three USB ports for fast charging devices on your desk. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XHasppLMTYwWCvc2SJ9B1ukv9hqbQ_XbpSqXyDiSBZWJY-22ZlTVcF7tMT4tXv6Ieh71sjm-lgtj4Zcf2Swm-mCbXhYNKJFRAfqoD4mgT4MDkfhJYKjbuQcxNbiNgUeO",
+       "title": "Cyber Monday home office deals 2026 live - last chance to save. The sale's over, but these deals are still live",
+       "url": "https://www.techradar.com/live/news/cyber-monday-home-office-deals-2026-live-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn4news16",
+       "snippet": "Apple Studio Display XDR monitor review ... The XDR is the more expensive of Apple's two monitors, both of which use 27-inch panels with a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/esD4XHWwmnCfHF5gDHKVZoF-wDcMWKxI65xiIh9hYHnmmvIpab0BgBC5GtmAO5aaM-5zPauz31zBygvJ3O5MwhyCcfcr85uYCyEbkN7F66l5LoX-gz0MXAwLXiRzjPUA",
+       "title": "Apple Studio Display XDR monitor review",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/apple-studio-display-xdr-review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn4search0",
+       "snippet": "Decrease quantity for Philips 27E1N5900R 27&quot; 4K UHD USB-C IPS Monitor [Input] Increase quantity for Philips 27E1N5900R 27&quot; 4K UHD USB-C IPS Monitor ... A",
+       "title": "Philips 27E1N5900R 27\" 4K UHD USB-C IPS Monitor | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/philips-27e1n5900r-27-4k-uhd-usb-c-ips-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search1",
+       "snippet": "Display Size (in.): 27 Viewable Area (in.): 27 Panel Type: IPS Technology Resolution: 1920 x 1080 Resolution Type: FHD (Full HD) Static Contrast Ratio: 1,000:1",
+       "title": "Viewsonic Vg2709 27\" Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bc5dbf09-0f4b-4f62-9bdb-56a9e1c4ad98"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn4search2",
+       "snippet": "Delivery across Lebanon from Furn el Chebbak. ... * Philips 27\" QHD IPS Monitor with Webcam & USB-C 65W ... * Wavlink WL-UMD303 USB-C 4K",
+       "title": "Monitors prices in Lebanon $22–$2450 | Compu Techno",
+       "url": "https://compu-techno.com/shop/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search3",
+       "snippet": "# BenQ MA270U 27″ 4K Nano Matte 90W USB-C – Business Monitor As of 25 Nov 2026, the BenQ MA270U 27\" costs $849 at DSLR",
+       "title": "BenQ MA270U 27\" - Compare 4 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/51bf04d6-3e48-4e02-9b8c-7741969b0c51"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search4",
+       "snippet": "ASUS Eye Care Monitor 27-inch Full HD 100Hz VU279CFE-B USB-C port with 15-watt Power Delivery ... ASUS VU279CFE Eye Care Gaming Monitor – 27 inch,",
+       "title": "ASUS Eye Care Monitor 27-inch Full HD 100Hz VU279CFE-B USB-C port with 15-watt Power Delivery price in Lebanon - Macrotronics",
+       "url": "https://www.bromlebnen.com/asus/asus-eye-care-monitor-27-inch-full-hd-100hz-vu279cfe-b-usb-p366332"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpromax.store",
+       "ref_id": "turn4search5",
+       "snippet": "### MSI PRO MAX 271PHW E14 27-Inch FHD 144Hz IPS Monitor, USB-C 65W, KVM, Circular Polarizer, HDR Ready, FreeSync, Pivot Stand, Delta-E ≤ 2 &",
+       "title": "Buy MSI in Lebanon | IT Promax Store",
+       "url": "https://www.itpromax.store/shop?brand=MSI&category=monitors-displays"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn4search6",
+       "snippet": "Experience productivity and comfort like never before with the BenQ GW2790QT 27-Inch 2K QHD Monitor, designed to meet the demands of modern hybrid workspaces. ...",
+       "title": "BenQ GW2790QT 27\" 2K QHD USB-C Monitor | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/benq-gw2790qt-27-2k-qhd-usb-c-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn4search7",
+       "snippet": "Lenovo Lenovo Legion 24-10 23.8\" 240Hz 0.5ms FHD Monitor Monitors Market price: $160$157 Add to Cart ... Open Box NEC LED Monitor 27\" HDMI Monitors$90",
+       "title": "Monitors in Lebanon: Gaming & Office | Technodel Lebanon",
+       "url": "https://technodel.net/shop/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn4search8",
+       "snippet": "# ViewSonic VP2768a 27\" QHD Pantone Validated USB-C Docking Monitor ... ViewSonic VP2768a, 27-Inch Premium IPS 1440p Monitor with Advanced Ergonomics, ColorPro 100% SRGB Rec",
+       "title": "سعر ViewSonic VP2768a 27\" QHD Pantone Validated USB-C Docking Monitor في لبنان: $415، قارن 6 متاجر | SoukCompare",
+       "url": "https://soukcompare.com/ar/p/159497-viewsonic-vp2768a-27-qhd-pantone-validated-usb-c-docking-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ndxcomputer.com",
+       "ref_id": "turn4search9",
+       "snippet": "27-inch white WQHD IPS business monitor with 144Hz, USB-C 65W power delivery, KVM, speakers and a height adjustable stand ... 2x HDMI 2.0b, 1x DisplayPort",
+       "title": "MSI PRO MAX 271QPHW E14 27\" WQHD 144Hz IPS Business Monitor - USB-C 65 – NDX Computer",
+       "url": "https://www.ndxcomputer.com/products/msi-pro-max-271qphw-e14-27-wqhd-144hz-ips-business-monitor-white"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebanonstores.com",
+       "ref_id": "turn4search10",
+       "snippet": "Experience stunning 4K gaming with the MSI MPG 274URF QD 27-inch Gaming Monitor. ... Available at Lebanon Stores with fast delivery across Lebanon. ... USB-C",
+       "title": "MSI MPG 274URF QD 27 4K 160Hz Monitor Lebanon | Lebanon Stores",
+       "url": "https://www.lebanonstores.com/shop-1/msi-mpg-274urf-qd-4k-160hz-gaming-monitor-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn4search11",
+       "snippet": "In stock, ready to ship · Ships across Lebanon in 3 days ... ### Benq 27\" IPS(E2E) 4K, Srgb, HDR10, KVM, USB C (PD 65W)",
+       "title": "Monitors – Shop online in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/c/monitors?page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "downloads.monoprice.com",
+       "ref_id": "turn4search17",
+       "snippet": "Power delivery of 65W via USB Type-C cable to charge your laptop and reduce cable clutter. ... A USB Type-C cable connects the monitor to",
+       "title": "44522_CrystalPro_SpecSheet_230630 copy",
+       "url": "https://downloads.monoprice.com/files/manuals/44522_CrystalPro_SpecSheet_230630.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "aoc.com",
+       "ref_id": "turn4search18",
+       "snippet": "27” productivity-focused monitor with QHD resolution, USB-C with PD and ... It features USB-C with 65W Power Delivery, 4",
+       "title": "Q27P2CA\n27” productivity-focused monitor with\nQHD",
+       "url": "https://aoc.com/ar/products/280/leaflet?language=en#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn4search19",
+       "snippet": "Picture/Display Monitor Panel Type | IPS Technology ... Picture/Display Panel Size | 27\" W (68.6 cm) ... Picture/Display Power Delivery | USB C: USB PD",
+       "title": "Monitor\n1000 Series\n27E1N1600AE\n27E1N1600AM\nEN\nUse",
+       "url": "https://device.report/m/fd35e96115c9a26be9a8acc8ce8e1802fca14978d4b206911dfc0787c72bec08.pdf#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn4search20",
+       "snippet": "LG 27-inch QHD Monitor Ergo Dual with two IPS displays mounted on an ergonomic stand. ... USB Type-C™ (PD 65W)",
+       "title": "Layout 1",
+       "url": "https://www.lg.com/us/support/products/documents/27bp88qd_bs_spec_sheet.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.jarcomputers.com",
+       "ref_id": "turn4search21",
+       "snippet": "• The USB power delivery is up to 65W. ... * Charging via USB-C™ in monitor power saving mode is available when the USB-C Awake",
+       "title": "User Manual",
+       "url": "https://www.jarcomputers.com/images/custom/docs/%D0%9F%D1%8A%D0%BB%D0%BD%D0%BE%20%D1%80%D1%8A%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20%D0%BD%D0%B0%20%D0%BF%D0%BE%D1%82%D1%80%D0%B5%D0%B1%D0%B8%D1%82%D0%B5%D0%BB%D1%8F_BenQ%20PD2705Q-1686105821.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "screenmoove.com",
+       "ref_id": "turn4search22",
+       "snippet": "PD:65W ... USB-C to C cable",
+       "title": "U27B3CF\n27-inch UHD monitor featuring an IPS\npanel",
+       "url": "https://screenmoove.com/cdn/shop/files/AOC_U27B3CF_Datasheet.pdf?v=5400712980908227590#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube23",
+       "snippet": "# RD270Q｜27\" 2K 144Hz BenQ Programming Monitor ... 🔹 USB-C with 65W Power Delivery single-cable video, data, and laptop charging",
+       "title": "RD270Q｜27” 2K 144Hz BenQ Programming Monitor - YouTube",
+       "url": "https://www.youtube.com/watch?v=5Ga5_vRd9L8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube24",
+       "snippet": "USB-C: 65W Power Delivery ... This coding monitor and programming monitor combines a 27-inch QHD display with a 144Hz refresh rate, making it suitable for",
+       "title": "The Ultimate Monitor for Coding & Programmers? ⚡️ BenQ RD270Q Review - YouTube",
+       "url": "https://www.youtube.com/watch?v=x3ocJeRWdQw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit25",
+       "snippet": "Any tips for a budget monitor with one cable power/video delivery? I am considering 27\" Dell 27 Plus (S2725DC) ... S2725DC will do it, one",
+       "title": "USB C power/video delivery monitor",
+       "url": "https://www.reddit.com/r/Monitors/comments/1yckjbp/usb_c_powervideo_delivery_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news26",
+       "snippet": "KTC H27P3 27in monitor: Price & availability ... Ports: USB-C (65W), HDMI 2.0, DisplayPort 1.4, 2× USB3.0, Headphone outScreen size: 27″ (diagonal)Resolution: 5120 × 2880",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QGyCStES1rQ0DeEqRLmoKM03u3At0yj9e27Mu8lT9vfxqEd5s5i1Wi2Kw00-vzGwlPu1W6YjbZh6D4fwutpwcKOEEThl0tIMweAzrdQdENB8WOTHMSQSv34BMUCK_r2P",
+       "title": "I tested the KTC H27P3 and this 27in 5K monitor is exceptional value and offers a dual-mode display to optimise the screen for work or games.",
+       "url": "https://www.techradar.com/computing/ktc-h27p3-27-monitor-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news27",
+       "snippet": "Yes, the Apple Studio Display still wins for build quality and Mac integration, but the Philips matches its resolution and undercuts it on price. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_aKs4pUfDNt0eLJ4rc264DNwJRgBnC3Te9IhEhKKeArMfrjgSResKlrSsZLyyLn8psqymIpQXPOhhCdIHUjAi8kJSMMgiFdCL5HryWwTssd1uCefQH2EJ69CBcPt1IqW",
+       "title": "Best monitor for MacBook Pro in 2026",
+       "url": "https://www.techradar.com/best/monitors-for-macbook-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news28",
+       "snippet": "The InnoCN 27in GA27W1Q QD-OLED monitor offers an outstanding 240Hz refresh rate for a 4K monitor. ... Connecting the MacBook via USB-C provided 65W power",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZvZNzb1tgRh9tGhqQB9atBqU65E11TB_jY9W1O8TIJMi780QL06nzJ5W5NEqH_yYN44dXFfY0MGzSZu9frQkk9u4_U-z3Ot69nv48A5AszHP8Jwuh6M8PDt7iz7A4oAH",
+       "title": "InnoCN 27in GA27W1Q 4K monitor review",
+       "url": "https://www.techradar.com/computing/innocn-27-ga27w1q-4k-monitor-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn4news29",
+       "snippet": "Size: 27in | Type: IPS, 2,560 x 1,440 | Refresh rate: 100Hz | Ports: HDMI 1.4, USB-C (65W PD), 2 x USB-A 3.2 Gen 1,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/M3vSD7mEC_rCAtycgBLlyPgZxv9gcWwka2h52nHsj9Nv-nW0w9tBYLcooeMDwb-_VrU4Dn6MWc53oWSUVymTE-2kg9wPkNaJAZBc9_4eu7QqvT3dFV9421rRoIZp0vBK",
+       "title": "Best business monitors: Displays that mean business",
+       "url": "https://www.itpro.com/monitors/24975/best-monitors-for-business-users"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit32",
+       "snippet": "DELL P2720DC — 27\" USB-C QHD IPS MONITOR ... ✅USB-C input with 65W Power Delivery (single-cable video + laptop charging)",
+       "title": "DELL P2720DC —USB-C MONITOR, 27\" IPS panel, QHD (2560 x 1440) KSH 25,000/=",
+       "url": "https://www.reddit.com/r/SellAnythingKe/comments/1wbeisd/dell_p2720dc_usbc_monitor_27_ips_panel_qhd_2560_x/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit33",
+       "snippet": "Have USB-C with PD, KVM ... 4k resolution, mini-LED IPS panel, USB-C (65w) and KVM! ... Edit: forgot to write it's 27' monitor",
+       "title": "27 to 32 inch, 4k, USB-C, office / media consuming monitor reco in PL",
+       "url": "https://www.reddit.com/r/Monitors/comments/1u5yjre/27_to_32_inch_4k_usbc_office_media_consuming/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit34",
+       "snippet": "* I'm planning to buy a 27” monitor with USB-C, ideally something reliable and built to last. ... * USB-C with 65W Power Delivery",
+       "title": "Looking for Monitor Recommendations for Photo Editing.",
+       "url": "https://www.reddit.com/r/Lightroom/comments/1luep0l"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit35",
+       "snippet": "For your setup, I'd aim for a 27-inch 1440p monitor with a 144Hz–180Hz refresh rate, USB-C connectivity, and built-in speakers. ... - USB-C with 65W",
+       "title": "Looking for a good compatible monitor to pair with my laptop for gaming and work! In the $400 ballpark!",
+       "url": "https://www.reddit.com/r/monitor/comments/1x8v8bu/looking_for_a_good_compatible_monitor_to_pair/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit36",
+       "snippet": "for a cheaper usb c option look at the 27 inch 1440p monitors with 65w usb c. they charge most laptops and carry video over",
+       "title": "Looking for a budget 2K/4K work monitor preferably with a thunderbolt dock function or usb-c pd",
+       "url": "https://www.reddit.com/r/Monitors/comments/1xshgf7/looking_for_a_budget_2k4k_work_monitor_preferably/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit37",
+       "snippet": "I totally agree it would be so nice to have a one-cable solution for this monitor with real laptop-capable power delivery... but maybe that's asking",
+       "title": "Does the USB-C port on M27Q support power delivery?",
+       "url": "https://www.reddit.com/r/gigabyte/comments/oqio4s"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit38",
+       "snippet": "Since you're mainly working with Excel, PDFs, and financial models, a 27 inch QHD monitor with USB-C and 65W charging would be the cleanest setup.",
+       "title": "Looking for a 27-inch monitor with USB-C laptop charging + display connectivity for Excel-heavy work",
+       "url": "https://www.reddit.com/r/Monitors/comments/1xbnz0e/looking_for_a_27inch_monitor_with_usbc_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit39",
+       "snippet": "MSI Modern 27\" QHD 100Hz USB-C 65W PD Monitor MD272QXPW **$374.00 aud** ... | **USB-C with Power Delivery** | ❌ No | ✅ Yes (75W)",
+       "title": "Hi I am looking for best overall monitors in price and quality, I would be using it to code.",
+       "url": "https://www.reddit.com/r/Monitors/comments/1knphah"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit40",
+       "snippet": "I recently bought a BenQ EW27Q and I'm having two issues when connecting my laptop through USB-C: ... I had issues with the cable reliability",
+       "title": "BenQ EW27Q USB-C charging and GPU/display issue",
+       "url": "https://www.reddit.com/r/BenQ/comments/1vosq2r/benq_ew27q_usbc_charging_and_gpudisplay_issue/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit41",
+       "snippet": "DELL P2720DC — 27\" USB-C QHD IPS MONITOR ... ✅USB-C input with 65W Power Delivery (single-cable video + laptop charging)",
+       "title": "DELL P2720DC —USB-C MONITOR, 27\" IPS panel, QHD (2560 x 1440) KSH 25,000/=",
+       "url": "https://www.reddit.com/r/marketplacekenya/comments/1wbek69/dell_p2720dc_usbc_monitor_27_ips_panel_qhd_2560_x/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit42",
+       "snippet": "I'm looking for a high-quality 27\" monitor that I can use for both work (on a laptop) and gaming (on a desktop PC). ... *",
+       "title": "Looking for a 27\" Monitor for Work & Gaming (USB-C PD 65W+, 2K/4K, G-Sync, 120Hz+)",
+       "url": "https://www.reddit.com/r/Monitors/comments/1ofgm1u/looking_for_a_27_monitor_for_work_gaming_usbc_pd/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 260",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4C5vvDSiMPiUJwG8B84CJ9Oatix8DSu14apBlG6jqvBpMsF04NAj3bFn3ghxV0CID79JMbEnGqrJ1FaYB4IweDpOqhw2LsmVPGZ7fEyskz5cpqlUqFT6z2nAKgOV9Be7-Sa8P8aJ7lQDFT1lsXN7uw",
+       "title": "Philips 27E1N5900R 27\" 4K UHD USB-C IPS Monitor | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/philips-27e1n5900r-27-4k-uhd-usb-c-ips-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 841",
+       "title": "BenQ GW2790QT 27\" 2K QHD USB-C Monitor  | Lebanon",
+       "url": "https://961souq.com/products/benq-gw2790qt-27-2k-qhd-usb-c-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn5view2",
+       "snippet": "Total lines: 253",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Qu13u7FIyq6m39T3zn7jpfZ-xOZUaUkwMoexRaft3FmCFhQn_mzPJ_Yt9tGwcl70bRlw6FdpHMCvQ_c__WoRdQ",
+       "title": "Monitors prices in Lebanon $22–$2450 | Compu Techno",
+       "url": "https://compu-techno.com/shop/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpromax.store",
+       "ref_id": "turn5view3",
+       "snippet": "Total lines: 456",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UXxeR-NXebquuEuR1wC0_OBj4fMWJfgbz30h9-V0Vj-Or32KfTBac5eVI1o8Tk2BSucQKIPIa3NELXJFsvsIsjv75x6tLEV2d5qLB5p4E9M",
+       "title": "Buy MSI in Lebanon | IT Promax Store",
+       "url": "https://www.itpromax.store/shop?brand=MSI&category=monitors-displays"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 7",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wjRPZI2jkPUqHY-fN-d4BqRRc01rRYjLlJ9Mif60wbvFhk-D_AVR6WF_GmdWwaRsWdRc72lORTt8E8pgKogF4-QbFnreHhGgIMHdcuV78lKBQbeKtaWYO26Pc2sDse7nlxYPshUOSwTGaXvYpCPdNY2v7e_fBxYDGxz1zqHeL-OITyVOu6bo6nnpnTqYp04yoAGnDDmGS35VeVQZFwcQZq1dGJFQMlxmso-j2EaqcZLItg3UMWc9MLxcd11O8pG3",
+       "title": "Philips 27\" QHD IPS Monitor with Webcam & USB-C 65W price in Lebanon | Compu Techno",
+       "url": "https://compu-techno.com/p/philips-27-qhd-ips-monitor-with-webcam-usb-c-65w"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Philips 27\" \"QHD IPS Monitor with Webcam\" Lebanon USB-C 65W price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Philips 27\" \"QHD IPS Monitor with Webcam\" Lebanon USB-C 65W price",
+       "site:compu-techno.com/p/philips-27-qhd \"price\"",
+       "Philips 27 QHD monitor webcam USB-C 65W model"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn7news12",
+       "snippet": "QHD still looks super sharp and detailed at 27 inches, and the QD-OLED panel is gorgeous, with bags of contrast and vivid color. ... This",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3X_fJyeSdxtqG6SgZzjybDZIIFT_NkGEi_MpBII1m5_zxSh2brxcwJuWSB7PnHwWAnoNT4M0uztenct9ao2hkcEKslzOfnTdPWbo2alfaEJOdOLmyC4_K-EgZzurBy0G",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news13",
+       "snippet": "Uno 65w 3-Port USB-C Fast Charger: was $52.99 now $34.49 Quirky little robot with three USB ports for fast charging devices on your desk. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IwhzgYyhwacbeSpTfY4rugJqMNWyGw8mnOxyupmppLCpFFgijQf_LemOh2MJdjZNvPvuoFednaq5zp-g600N1ldsy0cIPVjVnT3nF19XA3RY2fWtPcUPi_PFVS_ew4RV",
+       "title": "Cyber Monday home office deals 2026 live - last chance to save. The sale's over, but these deals are still live",
+       "url": "https://www.techradar.com/live/news/cyber-monday-home-office-deals-2026-live-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn7search0",
+       "snippet": "# Philips 27\" QHD IPS Monitor with Webcam & USB-C 65W",
+       "title": "Philips 27\" QHD IPS Monitor with Webcam & USB-C 65W price in Lebanon | Compu Techno",
+       "url": "https://compu-techno.com/p/philips-27-qhd-ips-monitor-with-webcam-usb-c-65w"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn7search1",
+       "snippet": "Buy monitors in Lebanon: 370 products with prices in USD from $22–$2450. ... * Philips 27\" QHD IPS Monitor with Webcam & USB-C 65W",
+       "title": "Monitors prices in Lebanon $22–$2450 | Compu Techno",
+       "url": "https://compu-techno.com/shop/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compu-techno.com",
+       "ref_id": "turn7search2",
+       "snippet": "* Philips 27\" QHD IPS Monitor with Webcam & USB-C 65W",
+       "title": "All products | Compu Techno Lebanon",
+       "url": "https://www.compu-techno.com/shop"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn7search14",
+       "snippet": "LCD monitor with Windows Hello Webcam 5000 series 27\" (68.6 cm), 2560 x 1440 (QHD) ... - Signal Input: HDMI 1.4 x 1, DisplayPort 1.2",
+       "title": "27E1N5600HE/89 Philips LCD monitor with Windows Hello Webcam",
+       "url": "https://www.documents.philips.com/assets/20240206/0d9db20a425e43ca85fbb10e0125e8b5.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn7search15",
+       "snippet": "LCD monitor with Windows Hello Webcam 5000 series 27\" (68.6 cm), 2560 x 1440 (QHD) ... - Signal Input: HDMI 1.4 x 1, DisplayPort 1.2",
+       "title": "27E1N5600HE/01 Philips LCD monitor with Windows Hello Webcam",
+       "url": "https://www.documents.philips.com/assets/20230609/f1a6bdc3c96d41158fc8b01c0126e80e.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn7search16",
+       "snippet": "# LCD monitor with Windows Hello Webcam **5000 series 27\" (68.6 cm), 2560 x 1440 (QHD)** ... - Signal Input: HDMI 1.4 x 1, DisplayPort",
+       "title": "27E1N5600HE/89 Philips LCD monitor with Windows Hello Webcam",
+       "url": "https://www.documents.philips.com/assets/20230609/14227a6a1fbc4d8dbe9fb01c00ffb118.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn7search17",
+       "snippet": "27\" (68.5 cm) 2560 x 1440 (QHD) ... Black Philips monitor shown from the front at a slight angle, on a stand with a rectangular",
+       "title": "27B1U5601H/27 Philips LCD monitor with USB-C docking",
+       "url": "https://www.documents.philips.com/assets/20240208/ae7d0047290f47a4bedcb11000c2aefd.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn7search18",
+       "snippet": "USB-C monitor 5000 series 27\" (68.6 cm), 2560 x 1440 (QHD) ... - Signal Input: HDMI 1.4 x 1, DisplayPort 1.2 x 1, USB-C 3.2",
+       "title": "27E1N5600AE/69 Philips USB-C monitor",
+       "url": "https://www.documents.philips.com/assets/20230530/78854b24587f46dd9967b0120127c795.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn7search19",
+       "snippet": "LCD monitor with USB-C C Line 27\" (68.47 cm), 2560 x 1440 (QHD) ... - Signal Input: HDMI 1.4 x 1, HDMI 2.0 x 1,",
+       "title": "276C8/00 Philips LCD monitor with USB-C",
+       "url": "https://www.documents.philips.com/assets/20230530/8eb43246b150438baf91b01200bf302d.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "xcellentpc.com",
+       "ref_id": "turn7search3",
+       "snippet": "## Philips 27E1N5600HE 27″ QHD IPS Monitor, 75 Hz, 5 MP Webcam, USB-C 65W",
+       "title": "Philips 27E1N5600HE QHD Monitor, Webcam | Xcellent PC",
+       "url": "https://xcellentpc.com/shop/pc-components-peripherals/monitors/philips-27e1n5600he-27-qhd-ips-monitor-75-hz-5-mp-webcam-usb-c-65w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.starshipcomputers.co",
+       "ref_id": "turn7search4",
+       "snippet": "The Philips 27E1N5600HE is a 27-inch QHD IPS monitor with a pop-up 5MP webcam that supports Windows Hello face sign-in, plus USB-C docking with 65W",
+       "title": "Philips 27E1N5600HE 27\" QHD Webcam Monitor Price in Pakistan | Starship Computers",
+       "url": "https://www.starshipcomputers.co/product/philips-27e1n5600he-27-qhd-monitor-built-in-5mp-windows-hello-webcam-and-usb-c/"
+      },
+      {
+       "type": "text_result",
+       "domain": "gear-up.me",
+       "ref_id": "turn7search5",
+       "snippet": "27\" IPS QHD monitor, 75Hz, 65W USB-C PD, Windows Hello 5MP webcam with noise-cancel mic, flicker-free, low blue light, ergonomic adjustability, VESA mount ... Model",
+       "title": "Philips 27E1N5600HE 27\" LCD Monitor IPS QHD 2560x1440 75Hz USB-C 65W Windows Hello Webcam",
+       "url": "https://gear-up.me/27-philips-27e1n5600he-120-quad-hd.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "greatecno.com",
+       "ref_id": "turn7search6",
+       "snippet": "* Image: Philips 27E1N5600HE 27 Professional Monitor/ QHD/ Webcam/ Multimedia/ Black ... * USB-C with 65W power delivery",
+       "title": "Philips 27E1N5600HE 27\" QHD Professional Monitor with Webcam - B…",
+       "url": "https://greatecno.com/gb/monitors/647562-philips-27e1n5600he-27-39-professional-monitor-qhd-webcam-multimedia-black-8712581783426.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "megacomputer.pk",
+       "ref_id": "turn7search7",
+       "snippet": "# Philips 27E1N5600HE 27″ QHD with IPS technology, HDMI/DisplayPort/USB-C connectivity, 5W built in speakers and 5MP built-in Windows Hello webcam, height adjustable, pivot Monitor ...",
+       "title": "Philips 27E1N5600HE 27\" QHD IPS Monitor with USB-C, Webcam",
+       "url": "https://megacomputer.pk/product/philips-27e1n5600he-27-qhd-with-ips-technology-hdmi-displayport-usb-c-connectivity-5w-built-in-speakers-and-5mp-built-in-windows-hello-webcam-height-adjustable-pivot-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.multitronic.fi",
+       "ref_id": "turn7search8",
+       "snippet": "# Philips 27E1N5600HE 27\" QHD, IPS Monitor with USB-C hub and Webcam ... USB-C max. power delivery | Up to 65 W (5V/3A, 9V/3A, 10V/3A,",
+       "title": "Philips 27E1N5600HE 27\" QHD, IPS Monitor with USB-C hub and Webcam - Multitronic",
+       "url": "https://www.multitronic.fi/en/products/3501821/philips-27e1n5600he-27--qhd--ips-monitor-with-usb-c-hub-and-webcam"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pccomponentes.com",
+       "ref_id": "turn7search9",
+       "snippet": "# Monitor Philips 5000 Series 27E1N5600HE/00 27\" LED IPS QHD 75Hz USB-C Webcam ... USB‑C con Power Delivery 65W, ajuste ergonómico, modo LowBlue y tecnología",
+       "title": "Monitor Philips 5000 Series 27E1N5600HE/00 27\" LED IPS QHD 75Hz USB-C Webcam | PcComponentes.com",
+       "url": "https://www.pccomponentes.com/philips-5000-series-27e1n5600he-00-27-led-ips-qhd-75hz-usb-c-webcam"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zylax.com.au",
+       "ref_id": "turn7search10",
+       "snippet": "Product Type: Business Monitor, Model: Philips 27B1U5601H, Display: 27\" 16:9 IPS, Resolution: 2560x1440 (QHD), Refresh Rate: 75Hz, Response Time: 4ms (GtG), USB-C: 100W Power Delivery,",
+       "title": "Philips 5000 Series 27",
+       "url": "https://www.zylax.com.au/philips-5000-series-27-75hz-qhd-ips-100w-usb-c-webcam-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bol.com",
+       "ref_id": "turn7search11",
+       "snippet": "Philips 27E1N5600HE - QHD Webcam Monitor - USB-C 65w - 27 inch",
+       "title": "USB-C Nieuwe Monitor voor foto-/videobewerking Philips E-line kopen? Kijk snel! | bol",
+       "url": "https://www.bol.com/nl/nl/l/nieuwe-monitoren-voor-foto-videobewerking-philips-e-line-usb-c/59204/7686506449%2B67261%2B14033/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube20",
+       "snippet": "# Philips 27B1U5601: Çok fonksiyonlu iş monitörü ... Bunun dışında cihazın bir diğer öne çıkan özelliği ise 100 Watt çıkışa sahip USB Tip C bağlantısı",
+       "title": "Philips 27B1U5601: Çok fonksiyonlu iş monitörü - YouTube",
+       "url": "https://www.youtube.com/watch?v=tU2f0pUKXAg"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube21",
+       "snippet": "With a USB-C one-cable connection and up to 65W power delivery, the Philips Monitors 24E1N1300AE, 27E1N1300AE, and 27E1N1600AE are productivity powerhouses designed to streamline your",
+       "title": "24E1N1300AE, 27E1N1300AE & 27E1N1600AE | Philips E1000 USB-C Monitors - YouTube",
+       "url": "https://www.youtube.com/watch?v=SN3dvmLD5RQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit22",
+       "snippet": "**PHILIPS 27E1N1600AM - 27 inch Quad HD monitor, speakers, height adjustable (2560x1440, 100Hz, HDMI 1.4, USB-C (65W PD), USB Hub) black**",
+       "title": "PHILIPS 27E1N1600AM - 27 inch Quad HD monitor, speakers, height adjustable (2560x1440, 100Hz, HDMI 1.4, USB-C £159.99",
+       "url": "https://www.reddit.com/r/PCPartsUK/comments/1j16cld"
+      },
+      {
+       "type": "text_result",
+       "domain": "cadenaser.com",
+       "ref_id": "turn7news23",
+       "snippet": "Probamos el monitor Philips 27B2U6903, el gran aliado para tu jornada laboral ... La pantalla cuenta con dos puertos HDMI, un DisplayPort 1.4, y hasta",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fA0eI1vwVOJMqiJbhM2paosXb4mqvdbryQywGitMPwEmwJszr7W92Gq7mtgQrFvAHEjqtdLzNHUGGk70TCH28Pkody4_G8jRInWbMYghaREloBkLYI3TK_6I7HlL7mSYr8u29SrFT026rUy6vyREZldC3x-_sHLjA7365mnKOexCaj58Qew_q8m39CQVRkzd0qayO4aM-LgpDGBfJ42QdKidLg1EfzyCR_pyQz1f0dLmkG9K-x6hF2kuZIKBTicFdOr_d_SwooCKqFTIY6BRXA",
+       "title": "Probamos el monitor Philips 27B2U6903, el gran aliado para tu jornada laboral",
+       "url": "https://cadenaser.com/nacional/2026/02/09/probamos-el-monitor-philips-27b2u6903-el-gran-aliado-para-tu-jornada-laboral-cadena-ser/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit24",
+       "snippet": "Bought a brand new Philips Evnia 27M2N5901A (27\" 4K 160Hz, 65W USB-C) to use as a one-cable hub for my work laptop (Dell Latitude 5430,",
+       "title": "Single USB-C keeps crashing/looping on Philips Evnia 27M2N5901A with Dell Latitude 5430 - works fine when laptop charger is also plugged in. Fixable or return?",
+       "url": "https://www.reddit.com/r/Monitors/comments/1ybd6ba/single_usbc_keeps_crashinglooping_on_philips/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn7news25",
+       "snippet": "Size: 27in | Type: IPS, 2,560 x 1,440 | Refresh rate: 100Hz | Ports: HDMI 1.4, USB-C (65W PD), 2 x USB-A 3.2 Gen 1,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sC-4aGJvjFiTuvN-6R0MvZhpsKVq6jrP2AASq6FADiJd0BX69V9sXkYu7ymffJg3iL1WfT0Yb3J9GTFSNjmpDfb3UwYtK2A9XkvfOxnrxce84j3MlSujm5jC6WdK8DZG",
+       "title": "Best business monitors: Displays that mean business",
+       "url": "https://www.itpro.com/monitors/24975/best-monitors-for-business-users"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn7news26",
+       "snippet": "Screen size: 27-inch | Resolution: 2560 x 1440 (QHD) | Brightness: 350 nits | Color gamuts: 100% sRGB | Contrast ratio: 1500:1 (typ) | Input:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WxG_yVPEt1BCj3F5ZW_fFF7mkMFaunZ7_Xk7v588EFJGnQBAmOYP9Le_nJW2uyNIFPZpKXl6wRMLIoj8vpCaDK2_CDm76DL1BbWmIhd0Of7zLzFCb2StWwwi42PJXb4p",
+       "title": "The best monitor with webcam in 2026: screens with an integrated webcam, for ultimate video conferencing convenience",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-monitor-with-webcam"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news27",
+       "snippet": "The Lenovo ThinkVision P27Q is a 27-inch QHD IPS monitor with a 2560x1440 resolution, built for professionals who need a workstation, especially if that workstation",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/47OCHN_kAeDho3oO3uPCdkU6QewZyeHVNa1unzhNS-Pxrn1phWB1xUMsqq3P615-GR9tqKLQzPvOA5AwhvXSjaLL7wdjCG6t4a7xt37NQevYNaJoqb6_f_lBAhK2Nata",
+       "title": "I tested the Lenovo ThinkVision P27Q-40 - and it's the IT manager's dream display, allowing for fleet control at scale, reliability by users, and ease of use for all",
+       "url": "https://www.techradar.com/pro/lenovo-thinkvision-p27q-40-monitor-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn7news28",
+       "snippet": "That kind of budget will easily stretch to a 27in QHD monitor, which will deliver a larger, significantly sharper desktop. For instance, at the time",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AjzOdF_qYK_Rbxv4HenjfzvHFmzilpw0LwXNoidArJIibd7Am0UKWKxo5J4qwyLHA6V1NZbTyrkysR-kK-9fHUtfPL_VP-eHuQm5terAKYdB9Wpgv2zKHSaZzU2HxBPZ",
+       "title": "MSI MP245PDG review",
+       "url": "https://www.itpro.com/hardware/monitors/msi-mp245pdg-review-is-this-the-perfect-24in-business-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit29",
+       "snippet": "If you want a QHD unit, they do have one available with the same design but without the 65W USB C. ... | 27E1N5500E/11 |",
+       "title": "Philips introduces four new monitors with 100 Hz and USB Type-C 65 W charging for budget pricing",
+       "url": "https://www.reddit.com/r/Monitors/comments/1aifdo3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit30",
+       "snippet": "* Philips 27E1N2600A – 27\" QHD IPS 120Hz USB-C, 65W PD, USB hub – $199 ... Would the cheaper $139 Philips + a good dock",
+       "title": "Looking for some advice on a dual-monitor setup.",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1w8et2v/looking_for_some_advice_on_a_dualmonitor_setup/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit31",
+       "snippet": "I plugged my keyboard, my webcam (why all the monitor does not have webcam integrated???) ... The usb-c carry 65w, so enough to charge most",
+       "title": "Review : Philips Curved Monitor 34\" 3440 x 1440 (346E2CUAE) (vs Dell u3818dw)",
+       "url": "https://www.reddit.com/r/ultrawidemasterrace/comments/upi109/review_philips_curved_monitor_34_3440_x_1440/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit32",
+       "snippet": "* Philips 27E1N2600A – 27\" QHD IPS 120Hz USB-C, 65W PD, USB hub – $199 ... Would the cheaper $139 Philips + a good dock",
+       "title": "Looking for some advice on a dual-monitor setup.",
+       "url": "https://www.reddit.com/r/monitor/comments/1w8om9m/looking_for_some_advice_on_a_dualmonitor_setup/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit33",
+       "snippet": "* Philips 27E1N2600A – 27\" QHD IPS 120Hz USB-C, 65W PD, USB hub – $199 ... Would the cheaper $139 Philips + a good dock",
+       "title": "Looking for some advice on a dual-monitor setup.",
+       "url": "https://www.reddit.com/r/bapcsalesaustralia/comments/1w7zoyc/looking_for_some_advice_on_a_dualmonitor_setup/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit34",
+       "snippet": "HP E27m G4 27-inch QHD USB-C Conferencing Monitor ... • 5MP integrated webcam, tilt-adjustable (±25° range) ... – Power Delivery up to 65W (laptop charging",
+       "title": "NEW HP E27m G4 27-inch USB-C Conferencing Monitor, 2560 x 1440 pixels (QHD/Quad HD), 5MP webcam, Price: KSH 32,000/=",
+       "url": "https://www.reddit.com/r/marketplacekenya/comments/1wkkbiu/new_hp_e27m_g4_27inch_usbc_conferencing_monitor/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.itpromax.store",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 528",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DJrbELQEeCa596iAu6w2LvPEvtCQOM-Vwi_4xp1a445UUtDvrzQZgk-L1Tnbs5gUyGTAykr_KDXMstnHLjbK8Z7wV01aK5hd4jB5JeAMkxg",
+       "title": "Gaming Monitor – Shop online in Lebanon | IT Promax",
+       "url": "https://www.itpromax.store/product/msi-pro-max-271phw-e14-27-inch-fhd-144hz-ips-monitor-usb-c-65w-kvm-circular-polarizer-hdr-ready-freesync-pivot-stand-delta-e-2-dual-speakers-white"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check for 27-inch monitors sold in Lebanon with USB-C video and enough power delivery to charge a laptop. A USB-C port alone isn’t enough for a one-cable setup, so I’ll verify the charging wattage too."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:22:31.629Z",
+     "received": "2026-12-05T02:23:17.688Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "What resolution is the second one? For text I'd prefer 1440p or higher. If USB-C charging costs more, I can raise my budget to $400, not a dollar more.",
+   "reply": "The MSI PRO MAX 271PHW E14 is **1080p (1920×1080)**, so I’d skip it for your text-heavy work.\n\nA better fit is the **BenQ GW2790QT**: 27-inch **QHD (2560×1440)** IPS, with USB-C video and **65W charging** over one cable. It’s listed by a Lebanese retailer for **$363.58**, under your $400 cap; check stock before ordering. [Local price listing](https://shop.itworkslb.net/brands/benq) · [BenQ specs](https://www.benq.com/en-us/monitor/home/gw2790qt/spec.html)\n\nOne caveat: 65W may charge slowly if your laptop normally uses a higher-wattage adapter.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:23:17.748Z",
+   "replied_at": "2026-12-05T02:23:48.154Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:benq.com GW2790QT 65W QHD USB-C specifications ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:benq.com GW2790QT 65W QHD USB-C specifications",
+       "BenQ GW2790QT Lebanon $375 65W stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.benq.com",
+       "ref_id": "turn9search0",
+       "snippet": "GW2790QT ... * HDCP ... * USB C(PowerDelivery 65W, DisplayPort Alt Mode, Data) ... * Will the Noise Filter function work when external speakers are",
+       "title": "GW2790QT Specifications | BenQ US",
+       "url": "https://www.benq.com/en-us/monitor/home/gw2790qt/spec.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn9search1",
+       "snippet": "OUT OF STOCK BenQ BenQ RE6504FV 65″ 4K UHD Interactive Flat Panel with Android 13 Monitors Market price: $2,399$2,351 Out of Stock ... OUT OF",
+       "title": "BenQ Monitors in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/monitors/benq"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn9search2",
+       "snippet": "Market price:$375 ... Technodel accepts cash on delivery, Wish Money transfer, and cryptocurrency (USDT, BTC, ETH). ... benq, gw2790qt, qhd, usb, monitor, Lebanon, Technodel, buy",
+       "title": "BenQ GW2790QT 27″ 2K QHD USB-C Monitor Price in Lebanon",
+       "url": "https://technodel.net/product/benq-gw2790qt-27-2k-qhd-usb-c-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn9search3",
+       "snippet": "# BenQ in Lebanon ... BenQ 27\" IPS(E2E) 4K, sRGB, HDR10, KVM, USB C (PD 65W)Call for availability ... BenQ LED 27\" GW2790QT$363.58",
+       "title": "BenQ in Lebanon | ITWorks",
+       "url": "https://shop.itworkslb.net/brands/benq"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn9search4",
+       "snippet": "# BenQ GW2790QT | 27″ 2K QHD USB-C Ergonomic Eye-Care Monitor SKU: BENQ-GW2790QT-27\" ... * USB C(PowerDelivery 65W, DisplayPort Alt Mode, Data)",
+       "title": "BenQ GW2790QT | 27\" 2K QHD USB-C Ergonomic Eye-Care Monitor - Tech Zone",
+       "url": "https://techzone.com.lb/product/benq-gw2790qt-27-2k-qhd-usb-c-ergonomic-eye-care-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "esupportdownload.benq.com",
+       "ref_id": "turn9search12",
+       "snippet": "GW2790QT/GW3290QT ... USB-C™ port (for signal transmission and power delivery up to 65W)",
+       "title": "User Manual",
+       "url": "https://esupportdownload.benq.com/esupport/WORK%20%26%20ENTERTAINMENT%20DISPLAY/UserManual/GW2490/UM_EN_251105184531.pdf#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "esupportdownload.benq.com",
+       "ref_id": "turn9search13",
+       "snippet": "(GW2790QT/GW3290QT only) ... • The USB power delivery is up to 65W.",
+       "title": "LCD Monitor",
+       "url": "https://esupportdownload.benq.com/esupport/WORK%20%26%20ENTERTAINMENT%20DISPLAY/UserManual/GW2490/UM_EN_240920131727.pdf#page=20"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gomicrocity.com",
+       "ref_id": "turn9search5",
+       "snippet": "## BENQ screens at MICROCITY lebanon ,africa and middle east ... Benq LED 27\" GW2790QT GW2790QT Productivity Monitor 27\" 1440p,IPS,99 Srgb,Brightness Intelligence Gen2, Noise-Cancelling Mic",
+       "title": "Benq monitor pricelist , Microcity",
+       "url": "https://www.gomicrocity.com/pricelist-category/ledbenq"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.benq.com",
+       "ref_id": "turn9search6",
+       "snippet": "GW2790QT ... Specifications ... * HDCP ... * USB C(PowerDelivery 65W, DisplayPort Alt Mode, Data)",
+       "title": "GW2790QT Specifications | BenQ Canada",
+       "url": "https://www.benq.com/en-ca/monitor/home/gw2790qt/spec.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn9search7",
+       "snippet": "# BENQ GW2790QT White 27-Inch IPS Monitor – 2560x1440 Resolution, 75Hz Refresh Rate, 5ms Response Time, USB-C, Ultra-Slim Design | GW2790QT ... Verified Marketplace Free",
+       "title": "BENQ GW2790QT White 27-Inch IPS Monitor – 2560x1440 Resolution, 75Hz Refresh Rate, 5ms Response Time, USB-C, Ultra-Slim Design | GW2790QT | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/benq-gw2790qt-white-27-inch-ips-monitor-2560x1440-resolution-75hz-refresh-rate-5ms-response-time-usb-c-ultra-slim-design-gw2790qt/"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn9search8",
+       "snippet": "Sold Out BenQ GW2790QT - 27\" 2K QHD USB-C Monitor Call for Price! ... Sold Out BenQ MX550 - 3600ml XGA Meeting Room Projector For",
+       "title": "BenQ Products | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/benq-products"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.benq.com",
+       "ref_id": "turn9search9",
+       "snippet": "BenQ GW2790QT ... Connectivity | USB-C (65W Power Delivery), HDMI, DP (in), DP (out) | USB-C (65W Power Delivery), USB C ( Downstream ), USB",
+       "title": "BenQ Best Monitor for Programming GW2790QT GW3290QT GW2485TC GW2785TC | BenQ Middle East",
+       "url": "https://www.benq.com/en-me/campaign/best-coding-monitor-for-programmers.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "esupportdownload.benq.com",
+       "ref_id": "turn9search14",
+       "snippet": "GW2790QT/GW3290QT ... GW2790Q ... USB-C™ port (for data transfer and power delivery up to 7.5W)",
+       "title": "User Manual",
+       "url": "https://esupportdownload.benq.com/esupport/WORK%20%26%20ENTERTAINMENT%20DISPLAY/UserManual/GW2490/UM_EN_251105184531.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.benq.com",
+       "ref_id": "turn9search10",
+       "snippet": "## The monitor's USB-C port delivers 65W which is sufficient for Windows laptops/ MacBook/ MacBook Pro. ... GW2790QT, GW3290QT, PD2705Q, PD2705U",
+       "title": "usbc 65w power delivery to macbook pro | BenQ Philippines",
+       "url": "https://www.benq.com/en-ph/support/downloads-faq/faq/pre-sales/specifications/usbc-65w-power-delivery-to-macbook-pro.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.benq.com",
+       "ref_id": "turn9search11",
+       "snippet": "Model name | GW2485TC | GW2785TC | GW2790QT | GW3290QT ... Resolution | FHD (1920x 1080) | QHD (2560x1440) ... Connectivity | USB-C (60W Power",
+       "title": "Monitor for Programmer GW2485TC GW2785TC | BenQ Malaysia",
+       "url": "https://www.benq.com/en-my/campaign/best-coding-monitor-for-programmers.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.benq.com",
+       "ref_id": "turn9search15",
+       "snippet": "<th>GW2790QT</th> ... <td colspan=\"2\">Full HD(1920 x 1080)</td> ... <td colspan=\"4\">HDMI 1.4 x 1<br>DisplayPort 1.2 x 1<br>USB Type-C(65W給電) x 1</td>",
+       "title": "PowerPoint プレゼンテーション",
+       "url": "https://www.benq.com/content/dam/newb2b/ja-jp/monitor/gw-series-flyer_20260108.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "esupportdownload.benq.com",
+       "ref_id": "turn9search16",
+       "snippet": "USB-C™ en su monitor (Sólo GW2790QT/GW3290QT) ... • El suministro de alimentación USB es hasta 65 W.",
+       "title": "Monitor LCD",
+       "url": "https://esupportdownload.benq.com/esupport/WORK%20%26%20ENTERTAINMENT%20DISPLAY/UserManual/GW2490/UM_ES_240920131727.pdf#page=20"
+      },
+      {
+       "type": "text_result",
+       "domain": "esupportdownload.benq.com",
+       "ref_id": "turn9search17",
+       "snippet": "The top-left diagram (GW2790QT/GW3290QT) shows labels 1–7 with a rear I/O panel containing power input, HDMI, DisplayPort, USB-C, DisplayPort out, USB 3.2 Gen 1 ports,",
+       "title": "User Manual",
+       "url": "https://esupportdownload.benq.com/esupport/WORK%20%26%20ENTERTAINMENT%20DISPLAY/UserManual/GW2490/UM_SV_251105184531.pdf#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn9youtube18",
+       "snippet": "# 27 Inch 1440P Monitor For Coders & Editors | BenQ GW2790QT",
+       "title": "27 Inch 1440P Monitor For Coders & Editors | BenQ GW2790QT - YouTube",
+       "url": "https://www.youtube.com/watch?v=GuT81h_2tEE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn9news19",
+       "snippet": "I reviewed the BenQ EW2790U - and I still can't believe this 4K business monitor is so cheap for what you get ... [Image 0:",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/xCo8XPZ8iHXe2LXXx287uZ-845-80.jpg",
+       "title": "I reviewed the BenQ EW2790U - and I still can't believe this 4K business monitor is so cheap for what you get",
+       "url": "https://www.techradar.com/pro"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:shop.itworkslb.net/product BenQ GW2790QT",
+     "action": {
+      "type": "search",
+      "query": "site:shop.itworkslb.net/product BenQ GW2790QT"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn10search0",
+       "snippet": "39 products in stock at ITWorks ... BenQ LED 27\" GW2790QT$363.58",
+       "title": "BenQ in Lebanon | ITWorks",
+       "url": "https://shop.itworkslb.net/brands/benq"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn10search1",
+       "snippet": "info@itworkslb.net ... Live product demos ... Shop online — same prices, same warranty.",
+       "title": "Visit Us | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/visit-us"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn10search2",
+       "snippet": "Delivery is a flat $5 anywhere in Lebanon — it's added as a separate line at checkout, so the price you see on the product",
+       "title": "FAQ — Delivery, Payment & Warranty | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/faq"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn10search3",
+       "snippet": "Image: QNAP - ITWorks Lebanon ... Image: Jeqang - ITWorks Lebanon",
+       "title": "ITWorks Lebanon — Electronics, PC Parts & Gaming Hardware",
+       "url": "https://shop.itworkslb.net/"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn10search4",
+       "snippet": "It is added as a separate line at checkout, so the price shown on a product is the price of the product. ... Contact: info@itworkslb.net",
+       "title": "Shipping Policy | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/policies/shipping-policy"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn10search5",
+       "snippet": "Welcome to ITWorks (shop.itworkslb.net). ... Warranty duration varies by product and brand.",
+       "title": "Terms of Service | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/policies/terms-of-service"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn10search6",
+       "snippet": "BenQ Mx560 Projector Brightness 4000$413.36 ... * Email Us (info@itworkslb.net)",
+       "title": "Projectors | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/collections/projectors"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn10search7",
+       "snippet": "BenQ GW2791 27″ Full HD Eye-Care Monitor Performance & Functionality The BenQ GW2791 features a 27-inch Full HD (1920×1080) IPS panel, delivering sharp and detailed",
+       "title": "BenQ GW2791 27\" Full HD Eye-Care Monitor | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/benq-gw2791-27-full-hd-eye-care-monitor-731327"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn10search8",
+       "snippet": "MSI MAG 274QPF X32 27-Inch WQHD 320Hz Rapid IPS Gaming Monitor – 0.5ms GTG, HDMI 2.1 (WQHD@320Hz), DisplayPort 1.4a, VESA DisplayHDR 400, 97% DCI-P3, Adaptive-Sync,",
+       "title": "Monitors & Displays | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/collections/monitors-displays"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn10search9",
+       "snippet": "BenQ PROJECTOR WXGA ... Shop for the best electronics and appliances online in Lebanon.",
+       "title": "BenQ PROJECTOR WXGA | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/benq-projector-wxga-876671"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn10search10",
+       "snippet": "BenQ 28\" 4K HDR 1ms GtG Monitor Image: BenQ 28\" 4K HDR 1ms GtG Monitor",
+       "title": "BenQ 28\" 4K HDR 1ms GtG Monitor | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/benq-28-4k-hdr-1ms-gtg-monitor-976224"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn10search11",
+       "snippet": "BenQ 75\" interactive Board RE7503A$1,906.10 ... Huawei IdeaHub Board 2 IHB2-65SU Education Display, 65-inch, 2x Stylus Pen, 4K UHD (3840 x 2160), D-LED Backlight, Zero-Gap",
+       "title": "Interactive Screens | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/collections/interactive-screens"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "The MSI is 1080p, so it misses your text-clarity preference. I’ll check the best QHD USB-C option I found against your new $400 ceiling and confirm its local price and charging specs."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:23:17.748Z",
+     "received": "2026-12-05T02:23:48.154Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Please no Samsung, my last one started flickering after a year. What's left that fits?",
+   "reply": "Excluding Samsung, two options fit your **27-inch, 1440p-or-higher, USB-C charging, under-$400** requirements:\n\n- **Best value: MSI PRO MAX 271QPHW E14** — QHD (2560×1440) IPS, USB-C with 65W charging, and an adjustable stand. One Lebanese listing shows it in stock at $222 before 11% VAT, or about **$246.42 with VAT**. That listing states a six-month warranty, so check the warranty terms before ordering. [MSI listing](https://itpromax.store/product/msi-pro-max-271qphw-e14-27-inch-wqhd-144hz-ips-monitor-delta-e-2-hdr-ready-usb-c-65w-pd-kvm-freesync-eyesergo-pivot-stand-dual-3w-speakers-usb-hub-white) · [MSI specs](https://www.msi.com/Business-Productivity-Monitor/PRO-MAX-271QPHW-E14/Specification)\n\n- **Office-focused alternative: Philips 27E1N5600HE** — QHD IPS, USB-C with 65W charging, and a built-in webcam. It’s listed in stock locally at **$380.73**. [Lebanon listing](https://gpudoctor.com/products/philips-27e1n5600he-27-75hz) · [Philips specs](https://www.documents.philips.com/assets/20230612/4e2734e70a9544c9a4b4b01f01293d27.pdf)\n\nI’d lean toward the **Philips** if its webcam and warranty matter to you; the **MSI** gives you the same resolution and charging for much less. For either, your laptop’s USB-C port needs to support video output.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:23:48.191Z",
+   "replied_at": "2026-12-05T02:24:26.397Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon 27 QHD USB-C 65W monitor price in stock monitor ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon 27 QHD USB-C 65W monitor price in stock monitor",
+       "site:lebtechlb.com/product 27 QHD \"USB-C\" monitor Lebanon 65W",
+       "Lebanon MSI PRO MAX 271QPHW E14 price 65W QHD",
+       "Lebanon Philips 27E1N5600HE price monitor USB C 65W"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn11news12",
+       "snippet": "The Alienware AW2726DM is exactly that value-first purchase we need right now, especially with nearly every other kind of device skyrocketing in price (thanks, RAM",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Gi7XTBiDlaQZ7_H-sJTjPT7Ss-qZSaR2ujA0-AaP3nzALLmX_a4itx9s0nymKh4L2NM_aADPnVvVNyc6Ip9X2wdHgVUJtbkbDsPjiuIVI21XU1MgWcrxHVogaFKvuXr1",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn11news13",
+       "snippet": "Out of stock View Deal ... UltraGear G6 | 27-inch | 1440p | 300 Hz: was $299.99 now $219.99 If you're looking for a 1440p",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pVUlLvZ--gfo0ZKmwDL2-8xTCKoZqLYv1fZ8HJkMLN0C1ck85WfCYJ8FgdvklnKbhTFTVFwVYle9xHl-CmLYO55nejsptzjqwSp0iScrPLN2-03AEEqide40AeO-ovw5",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn11news14",
+       "snippet": "** Out of stock **View Deal ... UltraGear G6 | 27-inch | 1440p | 300 Hz: was $299.99 now $219.99 If you're looking for a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rDS7aHjwSXYUspXsV6ylwvbq15WYiI3nfjN87BVidiPu1WjmZ82eH9H3p6FYIGWbhXF2L_iEWAr1eynzna4AzmOZ_kRe2JPWZC9NXqBVaf3RO1Y72TUDknH_fQt4rHjq",
+       "title": "Black Friday gaming monitor deals 2026",
+       "url": "https://www.pcgamer.com/black-friday-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn11news15",
+       "snippet": "This 27in monitor is the device the we've long rated as the best budget option in our guide to the best monitors for graphics artists,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/i6k10Lgi87Fq0BM4q3WwS-EtTyx_vWZ2M6z_Z5tJ1Wlfuua4HR9qAoVqP_8rFzCjjpzFd3lPptNoAHOb_9Hmlrrx43UOp-x0CDtHMFIze2fm1AFXvvPIlumbAiDLVMsq",
+       "title": "The cheapest 4K monitor we can recommend for creatives is just $303 in this late Cyber Monday deal",
+       "url": "https://www.creativebloq.com/deals/the-cheapest-4k-monitor-we-can-recommend-for-creatives-is-just-usd303-in-this-late-cyber-monday-deal"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn11news16",
+       "snippet": "27 Plus S2725DC: $248 Not a deal, but the price is really great. This QHD display scored 5 stars in our review. ... Samsung's 34-inch",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/f485ygol_gWzy6pjKKIKd0ZYW89d1zEwfXO4uKGsNO3Wczw1RXzIMBAGtPNAE7snFBAb_PFHiZciRmnGuzrPw5pKNMjwSpGKetLwZSqP93ZQngprB0_rDxuqay-d8pMF",
+       "title": "Cyber Monday home office deals 2026 live - last chance to save. The sale's over, but these deals are still live",
+       "url": "https://www.techradar.com/live/news/cyber-monday-home-office-deals-2026-live-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn11search0",
+       "snippet": "Buy the MSI PRO MAX 271QPHW E14 27″ WQHD IPS Monitor – White in Lebanon at CompuWorld.",
+       "title": "MSI PRO MAX 271QPHW E14 Price in Lebanon | CompuWorld",
+       "url": "https://www.compuworld.me/product/msi-pro-max-271qphw-e14-27-wqhd-ips-monitor-white/"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn11search1",
+       "snippet": "Shop PC components Monitors Philips 27E1N5600HE 27\" 75Hz ... The Philips 27E1N5600HE 27\" 75Hz is a 27-inch IPS monitor with a 75 Hz refresh rate.",
+       "title": "Philips 27E1N5600HE 27\" 75Hz price in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/products/philips-27e1n5600he-27-75hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn11search2",
+       "snippet": "Specification Value Brand MSI Model PRO MAX 271QPHW E14 Product Category Business & Productivity Monitor Product Condition New Color Matte White Screen Size 27 Inches",
+       "title": "MSI PRO MAX 271QPHW E14 27-Inch WQHD 144Hz IPS Monitor…",
+       "url": "https://itpromax.store/product/msi-pro-max-271qphw-e14-27-inch-wqhd-144hz-ips-monitor-delta-e-2-hdr-ready-usb-c-65w-pd-kvm-freesync-eyesergo-pivot-stand-dual-3w-speakers-usb-hub-white"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpromax.store",
+       "ref_id": "turn11search3",
+       "snippet": "### MSI PRO MAX 271PHW E14 27-Inch FHD 144Hz IPS Monitor, USB-C 65W, KVM, Circular Polarizer, HDR Ready, FreeSync, Pivot Stand, Delta-E ≤ 2 &",
+       "title": "Buy MSI in Lebanon | IT Promax Store",
+       "url": "https://www.itpromax.store/shop?brand=MSI&category=monitors-displays"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn11search4",
+       "snippet": "### Philips, LCD monitor with Windows Hello Webcam - 27E1N5600HE - Black / Brand New / 3 Years ... ### Philips 27E1N5900R 27\" 4K UHD",
+       "title": "Philips Desktops & Monitors Prices in Lebanon - 56 listings from 12 stores",
+       "url": "https://www.bromlebnen.com/computers-and-laptops/desktops-and-monitors/philips"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn11search5",
+       "snippet": "# Philips 27″ 75hz LCD Monitor with Windows Hello Webcam | 27E1N5600HE ... Philips 27″ 75hz LCD Monitor with Windows Hello Webcam | 27E1N5600HE ...",
+       "title": "Philips 27″ 75hz LCD Monitor with Windows Hello Webcam | 27E1N5600HE| AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/philips-27-75hz-lcd-monitor-with-windows-hello-webcam-27e1n5600he/"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn11search6",
+       "snippet": "# Philips 27\" QHD IPS Monitor with Webcam & USB-C 65W In stock",
+       "title": "Philips 27\" QHD IPS Monitor with Webcam & USB-C 65W price in Lebanon | Compu Techno",
+       "url": "https://compu-techno.com/p/philips-27-qhd-ips-monitor-with-webcam-usb-c-65w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn11search17",
+       "snippet": "**Model:** 27E1N5600HE/00 ... - **Signal Input:** HDMI 1.4 x 1, DisplayPort 1.2 x 1, USB-C 3.2 Gen 1 x 1 (upstream, Power Delivery up to",
+       "title": "27E1N5600HE/00 Philips LCD monitor",
+       "url": "https://www.documents.philips.com/assets/20230612/4e2734e70a9544c9a4b4b01f01293d27.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn11search7",
+       "snippet": "Buy monitors in Lebanon: 370 products with prices in USD from $22–$2450. ... * Philips 27\" QHD IPS Monitor with Webcam & USB-C 65W",
+       "title": "Monitors prices in Lebanon $22–$2450 | Compu Techno",
+       "url": "https://compu-techno.com/shop/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn11search8",
+       "snippet": "It offers USB-C with 90W power delivery and daisy chain support, and connects through HDMI, DisplayPort, USB-C, RJ45 Ethernet and audio out. ... ### How",
+       "title": "ViewSonic ColorPro VP2768a 27\" QHD 60Hz IPS Monitor by ViewSonic | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/fH2cwMZxsOSwGUFjK03N"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.msi.com",
+       "ref_id": "turn11search9",
+       "snippet": "### PRO MAX 271QPHW E14 ... 1x Type-C (DP alt.) w/ 65W PD ... Support: HDMI CEC/ MSI Power Link, KVM 1.0, FW Update, PI",
+       "title": "PRO MAX 271QPHW E14 | Redefine the Visual Comfort | Modernity, Acceleration, eXperience",
+       "url": "https://www.msi.com/Business-Productivity-Monitor/PRO-MAX-271QPHW-E14/Specification"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bhphotovideo.com",
+       "ref_id": "turn11search10",
+       "snippet": "# MSI PRO MAX 271QPHW E14 27\" 1440p HDR 144 Hz Monitor ... Stay comfortable and productive MSI PRO MAX 271QPHW E14 27\" 1440p HDR",
+       "title": "MSI PRO MAX 271QPHW E14 27\" 1440p HDR 144 Hz PRO MAX 271QPHW E14",
+       "url": "https://www.bhphotovideo.com/c/product/1967580-REG/msi_pro_max_271qphw_e14_27_qhd_ips_144hz.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn11search11",
+       "snippet": "## Philips, LCD monitor with Windows Hello Webcam - 27E1N5600HE ... Nationwide Coverage Delivering At Your Doorstep All Over Lebanon Within 1-2 Days.",
+       "title": "Philips Lebanon | Philips Products Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/philips?filter.v.option.color=Black"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn11search18",
+       "snippet": "| Power Delivery | USB C:<br>USB PD version 3.0, up to 65W (5V/3A, 9V/3A, 10V/3A, 12V/3A, 15V/3A, 20V/3.25A)<br>USB A: x1 fast charge B.C 1.2, up",
+       "title": "6. Technical Specifications",
+       "url": "https://www.documents.philips.com/assets/20230530/b4c24b1e8cdc4135a665b01200f93164.pdf#page=23"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn11search19",
+       "snippet": "# MSI PRO MAX 271QPHW E14 ... | VIDEO PORTS | 2x HDMI™ 2.0b (WQHD@144Hz)<br>1x DisplayPort 1.2a<br>1x Type-C (DP alt.) w/ 65W PD |",
+       "title": "PRO MAX 271QPHW E14",
+       "url": "https://storage-asset.msi.com/datasheet/pro-monitors/cl/PRO-MAX-271QPHW-E14.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn11search20",
+       "snippet": "**Model:** 27E1N5600HE/00 ... - **Sinyal Girişi:** HDMI 1.4 x 1, DisplayPort 1.2 x 1, USB-C 3.2 Nesil 1 x 1 (yukarı akış, 65 W'a kadar",
+       "title": "27E1N5600HE/00 Philips LCD monitör",
+       "url": "https://www.documents.philips.com/assets/20230530/8e3557eda5ff45b28888b01200f83e61.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn11search21",
+       "snippet": "PRO MAX 271QPHW E14 ... Type C 65W Power Delivery ... MSI is a registered trademark of Micro-Star Int'l Co.Ltd.",
+       "title": "B U S I N E S S",
+       "url": "https://storage-asset.msi.com/datasheet/pro-monitors/th/PRO-MAX-271QPHW-E14.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "download-2.msi.com",
+       "ref_id": "turn11search22",
+       "snippet": "| PRO MAX 271QPHW E14 None Monitor Contrast Ratio | PRO MAX 271PHW E14 1500 : 1 | PRO MAX 271QPHW E14 None Monitor Refresh",
+       "title": "PRO Series\nLCD Monitor\nPRO MAX 271PHW E14 (3PF5)\nP",
+       "url": "https://download-2.msi.com/archive/mnu_exe/monitor/PRO_MAX_271HW_271QPHW_E14v1.0_English.pdf#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn11youtube23",
+       "snippet": "# PRO MAX 271QPHW E14 | The New Era of Eye Care | MSI",
+       "title": "PRO MAX 271QPHW E14 | The New Era of Eye Care | MSI - YouTube",
+       "url": "https://www.youtube.com/watch?v=K7hojI9n4nw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn11youtube24",
+       "snippet": "# MSI PRO MAX 271QPHW E14 27\" 2K Monitor, Large Screen, Eye-Care, Color-Accurate for Graphic Design... ... The MSI PRO MAX 271QPHW E14 is a",
+       "title": "MSI PRO MAX 271QPHW E14 27\" 2K Monitor, Large Screen, Eye-Care, Color-Accurate for Graphic Design... - YouTube",
+       "url": "https://www.youtube.com/watch?v=ARMxfxXE1-0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn11news25",
+       "snippet": "The Dell 27 Plus QHD USB-C S2725DC is an affordable display with a 90-degree pivot that we called \"a perfect budget business monitor for every",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VAttx2lextNdxTvhLC_lHh3Pu_zIfnpkccOwux0nhuRKJIQAU_uQGoG9Go2I8uLau-QlpMvpmY9wTOLZiwfaa9cCzKVh80TLIEhB2XfVBTNuNSmBvVQY5rNGFxh1owZy",
+       "title": "Best vertical monitor of 2026: Top 90-degree pivoting screens tested for work and play",
+       "url": "https://www.techradar.com/pro/best-vertical-monitors-in-year"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn11news26",
+       "snippet": "Size: 27in | Type: IPS, 2,560 x 1,440 | Refresh rate: 100Hz | Ports: HDMI 1.4, USB-C (65W PD), 2 x USB-A 3.2 Gen 1,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZjRhI8NeHgoPYZDUKJDqvEC9Z_jFG8cUBmsqHJmW2c8Y9SbuBpY90dOtd9yYYHtXZ8Lw1-XqM7Tpbi7GjUgDE6Ac0LjNz03atqqN4tuAuHVb-eW9AJhLy2OxmiWSnIET",
+       "title": "Best business monitors: Displays that mean business",
+       "url": "https://www.itpro.com/monitors/24975/best-monitors-for-business-users"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn11news27",
+       "snippet": "InnoCN 27in GA27W1Q 4K monitor review ... Ports: 2 × HDMI 2.1, 2 × DP 1.4, 1 × USB-C (65W), 2 × USB-A, 1 ×",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/37bT_uTGjgxnc6Tj8Wyhp-HHpwKsbAGmcuQCKLVwwgkZSY-GVt6UeVKp-CBRM12JACjNlhGYOgxVmiRg2lQzOroFOjqviVGMDwavkrizETD6GCvfAms1-679q3KubvqV",
+       "title": "InnoCN 27in GA27W1Q 4K monitor review",
+       "url": "https://www.techradar.com/computing/innocn-27-ga27w1q-4k-monitor-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn11news28",
+       "snippet": "Each USB-C connection can output up to 65W to power a connected laptop, plus there are dual HDMI ports if you want to simultaneously connect",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/U1gBEPioPZhMLtBAnJXV2D6q4ix2BqerscvQjYRrngmdXEGSaIoDE19kLRM510m4md1e6XivCjOEIHzuMzCe_vL5ivCUrVvUB6VIIlr2_8yy2up01Npo07Nv6L60_zv-",
+       "title": "Philips just unveiled the most interesting monitor I've seen this year",
+       "url": "https://www.digitalcameraworld.com/tech/monitors/philips-just-unveiled-the-most-interesting-monitor-ive-seen-this-year"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn11reddit31",
+       "snippet": "DELL P2720DC — 27\" USB-C QHD IPS MONITOR ... ✅USB-C input with 65W Power Delivery (single-cable video + laptop charging)",
+       "title": "DELL P2720DC —USB-C MONITOR, 27\" IPS panel, QHD (2560 x 1440) KSH 25,000/=",
+       "url": "https://www.reddit.com/r/SellAnythingKe/comments/1wbeisd/dell_p2720dc_usbc_monitor_27_ips_panel_qhd_2560_x/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn11reddit32",
+       "snippet": "Since you're mainly working with Excel, PDFs, and financial models, a 27 inch QHD monitor with USB-C and 65W charging would be the cleanest setup.",
+       "title": "Looking for a 27-inch monitor with USB-C laptop charging + display connectivity for Excel-heavy work",
+       "url": "https://www.reddit.com/r/Monitors/comments/1xbnz0e/looking_for_a_27inch_monitor_with_usbc_laptop/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "Got it. I’ll exclude Samsung and narrow this to 27-inch QHD-or-better monitors with USB-C laptop charging that are listed in Lebanon under $400."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:23:48.191Z",
+     "received": "2026-12-05T02:24:26.397Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Thanks. Final question: which single monitor should I get? Shop, price and link please.",
+   "reply": "Get the **Philips 27E1N5600HE** from **GPU Doctor**. It’s listed **in stock for $380.73** and has a 27-inch QHD IPS screen plus USB-C with 65W laptop charging. [Buy from GPU Doctor](https://gpudoctor.com/products/philips-27e1n5600he-27-75hz) · [Philips specifications](https://www.documents.philips.com/assets/20230612/4e2734e70a9544c9a4b4b01f01293d27.pdf)\n\nThat keeps you under $400. Check that your laptop’s USB-C port supports video output.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:24:26.436Z",
+   "replied_at": "2026-12-05T02:24:42.947Z",
+   "searches": 0,
+   "events": [],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:24:26.436Z",
+     "received": "2026-12-05T02:24:42.947Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T02:21:54.650Z",
+ "finished": "2026-12-05T02:24:42.963Z"
+}

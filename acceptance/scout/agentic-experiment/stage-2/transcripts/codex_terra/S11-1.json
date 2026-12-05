@@ -1,0 +1,742 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "S11",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "مرحبا، بدي تلفون كاميرته كتير منيحة، خصوصاً بالليل. ميزانيتي حوالي 500 دولار، وما عندي مشكلة إذا مستعمل بس نضيف. شو في بلبنان؟",
+   "reply": "أهلا! إذا أهم شي عندك **الصور بالليل، ببلّش فتّش على Google Pixel 8 Pro مستعمل ونضيف**. الـNight Sight فيه قوي، وحتى الكاميرا الواسعة بتعطي نتائج منيحة بالإضاءة الخفيفة. مراجعة [DPReview للـPixel 8 Pro](https://www.dpreview.com/reviews/google-pixel-8-pixel-8-pro-review-two-top-smartphones-for-photography/) بتعرض أمثلة وصور للتقييم.\n\nلقيت عليه إعلان مستعمل بـ **$450 بمار إلياس** على [OLX لبنان](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-8-pro/)، بس نتيجة البحث قديمة تقريباً خمسة أشهر، فما فيني أكّد إنّه بعده موجود أو بنفس السعر. خده كمؤشّر للسعر واسأل البائع عن الحالة والتوفّر.\n\nإذا بتفضّل iPhone أو بتصوّر فيديو كتير، شوف **iPhone 13 Pro مستعمل**: كاميرته منيحة بالليل، وعنده كاميرا زوم، وهو خيار متوازن للصور والفيديو. لقيت [إعلانات بلبنان حوالي $450–$470](https://www.olx.com.lb/mobile-phones-accessories/q-iphone-13-pro-used/)، وفي أسعار أعلى وأقل حسب حالة الجهاز وسعته.\n\nوفي **Samsung Galaxy S23 Ultra** إذا بتحب الزوم، بس المثال اللي لقيته عند محل بلبنان سعره **$590 مستعمل**، يعني فوق الميزانية. إذا لقيته نضيف قريب من $500 بيستاهل تفحصه. [عرض IT Promax](https://itpromax.store/en/p/samsung-galaxy-s23-ultra-used-fully-tested)\n\nقبل ما تدفع، جرّب كل العدسات بصورة وفيديو، خصوصاً بمحل إضاءته خفيفة، وتأكد إنّ التركيز شغّال وما في ضباب أو خدوش عالعدسات. جرّب شريحتك ومكالمة وداتا، وتأكد من وضع الجهاز ورسومه بلبنان، واسأل إذا في ضمان أو مهلة تجربة. وللـiPhone تحديداً، افحص **Battery Health** وقطع الغيار من الإعدادات، وتأكد إنّ حساب صاحبه انشال وActivation Lock مطفّي.\n\nإذا بتخبرني بأي منطقة بلبنان، وإذا بتفضّل Android أو iPhone، بقدر ضيّقلك الخيارات أكتر.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:23:00.948Z",
+   "replied_at": "2026-12-05T14:23:30.941Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:ayoubcomputers.com Lebanon pixel 8 used price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:ayoubcomputers.com Lebanon pixel 8 used price",
+       "Lebanon used Samsung S23 ultra price phone camera",
+       "Lebanon Google Pixel 8 Pro used price phone",
+       "Lebanon iphone 13 pro used price phone"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Apple iPhone 13 Pro – Used – Fully Tested | ITWorks Lebanon | $480 | View → ... Lowest price across shops that sell this",
+       "title": "Apple iPhone 13 Pro 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d956c017-02ce-44c5-8194-5d16a165a71b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search1",
+       "snippet": "# Iphone 13 Pro Used in Lebanon ... * Image: Apple iPhone 13 Pro – 128GB – Black",
+       "title": "Iphone 13 Pro Used - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-iphone-13-pro-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn0search2",
+       "snippet": "Samsung Galaxy S23 Ultra-Used – Fully Tested ... Cash on delivery Delivery across Lebanon within 3 days ... This Samsung Galaxy S23 Ultra is offered",
+       "title": "Used Samsung S23 Ultra Price Lebanon | Tested | IT Promax",
+       "url": "https://itpromax.store/en/p/samsung-galaxy-s23-ultra-used-fully-tested"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search3",
+       "snippet": "# Iphone13 Pro in Lebanon",
+       "title": "Iphone13 Pro in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-iphone13-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search4",
+       "snippet": "### iPhone 13 Pro - silver/Used/512GB",
+       "title": "iPhone at Salloumcell - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/salloumcell.net/iphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search5",
+       "snippet": "Home›Smartphones›Samsung Phones›Samsung Galaxy S23 Ultra 12GB – 256GB – USED Image: Samsung Galaxy S23 Ultra 12GB – 256GB – USED ... Is this phone unlocked",
+       "title": "Samsung Galaxy S23 Ultra 12GB – 256GB – USED | Technodel Lebanon",
+       "url": "https://technodel.net/product/samsung-galaxy-s23-ultra"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search6",
+       "snippet": "Image: Google Pixel 8 Pro ( 256 Gb / 12 Ram ) Mint Condition 0",
+       "title": "Google Pixel 8 Pro ( 256 Gb / 12 Ram ) Mint Condition - Mobile Phones - 117105188",
+       "url": "https://www.olx.com.lb/ad/google-pixel-8-pro-256-gb-12-ram-mint-condition-ID117105188.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search7",
+       "snippet": "# Samsung S23 in Lebanon ... * Image: SAMSUNG GALAXY S23 Ultra 1TB USED",
+       "title": "Samsung S23 - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung-s23/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "✓ Best price for this phone across 2 shops. ... Dimensions & Weight 78.1 X 163.4 X 8.9mm, 234g Camera 12MP Ultra-Wide Camera F2.2, FOV",
+       "title": "Samsung Galaxy S23 Ultra 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e236242a-e826-45ee-a561-ad15280081ad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search9",
+       "snippet": "* Image: google pixel 8 pro used ... ## google pixel 8 pro used",
+       "title": "Google - Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/beirut/q-google/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search10",
+       "snippet": "# 8 Pro in Lebanon ... * Image: google pixel 8 pro used",
+       "title": "8 Pro - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-8-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "rawdacell.net",
+       "ref_id": "turn0search11",
+       "snippet": "Image: iPhone 13 Pro Gold 128Gb (Used) ... iPhone 13 Pro Gold 128Gb (Used) available at Rawda Cell — Saida, Lebanon. ... * Category: Phone",
+       "title": "iPhone 13 Pro Gold 128Gb (Used) – Rawda Cell",
+       "url": "https://rawdacell.net/products/iphone-13-pro-gold-128gb-used"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit12",
+       "snippet": "Like 10% of the phone's price? ... Ana jebit iPhone 13 Pro awal ma nezel La2ano bushel khaten Ntebeh Mish eSIM w khat la2 khaten",
+       "title": "If I want to pay the custom fees for a phone, how much do they need?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1nintba"
+      },
+      {
+       "type": "text_result",
+       "domain": "pe.ppa.gov.lb",
+       "ref_id": "turn0search13",
+       "snippet": "<th>Phone type</th> ... <th>Samsung Galaxy S23 Ultra</th>",
+       "title": "FTML",
+       "url": "https://pe.ppa.gov.lb/storage/annual-plans/files/rfq-ref-0184-24-purchase-of-mobile-handsets_20240228-081658_pxtzm7j74hcrynoo.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "s2.nidaalwatan.com",
+       "ref_id": "turn0search14",
+       "snippet": "مثلاً، قيمة الرسم الجمركي على جهاز Apple iPhone 13 Pro iPhone هي الآن 400 ألف ليرة في حين تخطى الرسم المماثل على جهاز Apple iPhone",
+       "title": "4031@36584_NID_04-01-2023_p01(4).indd",
+       "url": "https://s2.nidaalwatan.com/storage/pdfs/2023/2509_file2_4490031017dc4f4629bc33d3cb789d09.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit15",
+       "snippet": "You can have an iphone 13 pro 128gb mint condition for 800$",
+       "title": "iPhone prices in LB",
+       "url": "https://www.reddit.com/r/lebanon/comments/16nr1e4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit16",
+       "snippet": "I have Iphone 13 pro 128gb got it 2 years ago from France. ... If your phone doesn't have an authorized reseller like Google Pixel,",
+       "title": "MoF costum fees",
+       "url": "https://www.reddit.com/r/lebanon/comments/1unxvyu/mof_costum_fees/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit17",
+       "snippet": "wait a bit and buy the new 16e gonna be the same price haram to waste your money know for a 13pro and used kmn",
+       "title": "Recommend some very good phone stores in Beirut (Looking for an excellent condition 13 pro",
+       "url": "https://www.reddit.com/r/lebanon/comments/1iw3sa3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit18",
+       "snippet": "iPhone 13 pro .. 8/10 as said above never opened or anything still have receipt bought from kuwait w madfo3 jomrok akid . 2 sim",
+       "title": "iPhone 13 Pro. 8/10 condition (2SIM) Grey 450 USD ?",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1pn9p8c/iphone_13_pro_810_condition_2sim_grey_450_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit19",
+       "snippet": "I want to buy an old phone I can only find on eBay, plus a Razer product (directly from Razer, not eBay). ... Also, I’m",
+       "title": "Need help ordering from the US to Lebanon (eBay and US stores)",
+       "url": "https://www.reddit.com/r/lebanon/comments/1tg7ce1/need_help_ordering_from_the_us_to_lebanon_ebay/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit20",
+       "snippet": "BS, try to ask around or find genuine sellers (even the price difference from a seller and a shop will be different) ... I think",
+       "title": "Where do you guys buy used phones in good condition? I'm looking for a 16",
+       "url": "https://www.reddit.com/r/lebanon/comments/1w35tyd/where_do_you_guys_buy_used_phones_in_good/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit21",
+       "snippet": "The problem with the iphone is that wifi doesn’t work nor bluetooth nor airdrop basically the phone only operates on mobile data this the only",
+       "title": "Iphone 13 Pro [1usd]",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1mvwqo8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit22",
+       "snippet": "My sister's phone just broke I wanna buy 2 iphones for both of my sisters. ... I'm looking for 11,12 or 13 pro max. ...",
+       "title": "Trusted place to buy used iphones?",
+       "url": "https://www.reddit.com/r/lebanon/comments/18seb3w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit23",
+       "snippet": "Im from Lebanon, and I’d suggest to get the 13 pro for a few extra bucks. 120 fps, great battery, great camera, still very smooth.",
+       "title": "Is the 12 PM worth it for $500? im in Lebanon and the average prices are $450-600",
+       "url": "https://www.reddit.com/r/iPhone12Pro/comments/1lqibsw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vivadoo.com",
+       "ref_id": "turn0search24",
+       "snippet": "| Used cars | 2,923 | $6,900 | $4,350 – $13,500 | −4.5% | −7.1% | ... | Apartments for sale — Lebanon | 2,988",
+       "title": "# Vivadoo market report — October 2026",
+       "url": "https://www.vivadoo.com/en/classifieds/api/market-report-pdf?month=2026-10#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "Depends in your area but for me that price is close to a used s23 128GB ... OneUI made the phone snappier, so for speed,",
+       "title": "Would you guys recommend me buying a used 420$ slightly used s22 plus?",
+       "url": "https://www.reddit.com/r/Smartphones/comments/1kpldfr"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit26",
+       "snippet": "man iam not a banker or nabih berri talking, iam js a student studying business at lau lol, but logically n financially speaking, phones should",
+       "title": "To pay or not to pay?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1xl3t4w/to_pay_or_not_to_pay/"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn0search27",
+       "snippet": "| Samsung Galaxy S23 Ultra, Unlocked | Product image: dark green/gray phone with rear cameras and S Pen | 256GB 12GB RAM | SS3U-256 |",
+       "title": "# Mobile Phones – Product Catalogue",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1756135175154#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn0search28",
+       "snippet": "A Samsung Galaxy S23 Ultra smartphone shown from two viewpoints: - **Rear view (left):** Matte gray back panel with four prominent camera lenses arranged vertically",
+       "title": "General Catalog_2024 Oct-V3",
+       "url": "https://images.samsung.com/is/content/samsung/assets/iran/smartphones/mobile-catalogue/General-Catalog_2024-Dec_Final_V2.pdf#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "listas.mundodocelular.com",
+       "ref_id": "turn0search29",
+       "snippet": "| Code | Image | Description | Category | Brand | Price | ... | | Smartphone image: green phone, rear view | | |",
+       "title": "Lista de produtos",
+       "url": "https://listas.mundodocelular.com/?export=pdf&order_by=manufacturer_name&order_dir=ASC&show_all=1#page=25"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube30",
+       "snippet": "# Samsung Galaxy S23 Ultra Price in All Countries 🌍 From Cheapest To Most Expensive 2023 ... Lebanon",
+       "title": "Samsung Galaxy S23 Ultra Price in All Countries 🌍 From Cheapest To Most Expensive 2023 - YouTube",
+       "url": "https://www.youtube.com/watch?v=kyvGNLMgDmE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube31",
+       "snippet": "# Testing 2nd Hand Samsung S23 Ultra in 2025 - Best Flagship Reality? ... Testing 2nd Hand Samsung S23 Ultra in 2025 - Best Flagship",
+       "title": "Testing 2nd Hand Samsung S23 Ultra in 2025 - Best Flagship Reality? - YouTube",
+       "url": "https://www.youtube.com/watch?v=61pSZuyJDbE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news32",
+       "snippet": "PRICE - The then-flagship Samsung Galaxy S23 Ultra would have set you back, at minimum, $1,119.99/£1,249, with prices climbing as high as $1,599 or £1,499",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pFPMbgJdG6hW67u8Op8xH9bkygxnRwE2EIWgaI6dV9c55t03ofoTDHMrRVNn9g3dCBpFzO88znnuxUL4Axw37ZMfhkxXMkmWOcA0eDfPL7UDiaOSjXUhD492mMqru1mN",
+       "title": "These are the best budget camera phones - rated by a photographer",
+       "url": "https://www.creativebloq.com/features/best-budget-camera-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news33",
+       "snippet": "Marketplace figures from B-Stock, a large business-to-business platform for used smartphones, show pricing for both Apple and Samsung devices rose in the second quarter of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nV09CjN_ipzdbKiBP5tzZaSQdPWdHAdRb4RQZUNN5gqHufOwocjw3hCTCgEbDRNBIoxcxptkCL_My4E9TchDcFkTIefNNVsVR1v3Ngo4eWA3P9ib6_OiL7jWBzJOQRvO",
+       "title": "Good for Mother Nature? RAM-pocalyse encourages millions to recycle their old devices as expert says 'economics of component recovery are changing'",
+       "url": "https://www.techradar.com/pro/good-for-mother-nature-ram-pocalyse-encourages-millions-to-recycle-their-old-devices-as-expert-says-economics-of-component-recovery-are-changing"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news34",
+       "snippet": "The Samsung Galaxy S23 Ultra was released back in February 2023, with a starting price of $1,199 / £1,249 / AU$1,949 for 256GB of storage.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/W6Tj82md2SCdxsGal4_SvRTBmsZ6Ob3awXZdFhHgBW7I6ENqQn5vWSDrJh8sQRQpkU2FjNsNPjGvj7MbXiptjFcCsDmSgHKxwQOSVcXwdya6bmGPNf7M24UnkoAN4jk_",
+       "title": "Samsung Galaxy S26 Ultra vs Samsung Galaxy S23 Ultra: Should you upgrade?",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/galaxy-s26-ultra-vs-galaxy-s23-ultra"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn0news35",
+       "snippet": "In shops across Iran, iPhone 13s range in price starting from $330 for refurbished models to $1,020 for those still in the box - shiny",
+       "title": "A brazen iPhone scam in Iran reflects its economic struggles and tensions with the West",
+       "url": "https://apnews.com/article/5602ebcbbae9bbc28bfa4ba4dc514db4"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn0news36",
+       "snippet": "Meanwhile, the starting price of a new top of the line iPhone Pro Max could potentially rise 29%, from $1,200 to $1,550, according to a",
+       "title": "One Tech Tip: Thinking of buying a secondhand phone? Some tips on what to look for",
+       "url": "https://apnews.com/article/6b737ffdb8df39fd6d380be05b8be992"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news37",
+       "snippet": "Meanwhile, the Google Pixel 8 Pro launched on Oct. 12, 2023 at a retail price of $999. ... The choice between the Google Pixel 10",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/scfUdVxyWnHitQpX3n7tQh-1280-80.jpg",
+       "title": "Google Pixel 10 Pro XL vs. Pixel 8 Pro: A lot can change in two years",
+       "url": "https://www.androidcentral.com/phones/google-pixel/google-pixel-10-pro-xl-vs-pixel-8-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search38",
+       "snippet": "According to IGN, the Galaxy S23 Ultra \"truly delivers on every aspect of a premium Android phone\", praising its display, performance, camera, and battery life,",
+       "title": "Samsung Galaxy S23",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"pixel 8 pro\" \"used\" \"$\" Lebanon store ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"pixel 8 pro\" \"used\" \"$\" Lebanon store",
+       "\"pixel 8\" Lebanon price camera phone new",
+       "site:olx.com.lb \"pixel 8 pro\" 450 Lebanon",
+       "Pixel 8 pro review low light camera night photography review"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news12",
+       "snippet": "The selfie camera performed well, including in low light, and there's an added plus that you can turn on Portrait Mode for fancy-looking selfies. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nZ9iPRGbzIuIC9aVCv9fBdo3HzvoL_PWTQ4Dod0LVczlMxQEhGQQjqEItFvWXcWt_z5sNaFW8S30-BjU0CL1cGjXQWnFe-Ap7CK6NXOrLmkSnMoE9GPp1W9RCTpGy8U-",
+       "title": "Motorola Edge 70 Pro review: 4x 50MP cameras, a huge battery and barely 7mm thick",
+       "url": "https://www.digitalcameraworld.com/tech/android-phones/motorola-edge-70-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news13",
+       "snippet": "In Jacob Krol's review he found there were improvements in detail and low-light performance from both the iPhone 18 Pro Max and 18 Pro (we've",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kG5cIzjJn40nIi-UdDOtOJuHfMmByUkLcwZsU-t-aaMsClXOCgG8lxSZ7fGbUOAg2dWVoYXZkStZvxzCX3L2UHhqy0xnL29ro7JXlCTPyE0wHkz9U51f8ZnJUNd1Y3DF",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news14",
+       "snippet": "Display: 6.9-inch Dynamic AMOLED (3120x1440; 1-120Hz) | SoC: Snapdragon 8 Elite Gen 5 for Galaxy | RAM: 12GB / 16GB | Storage / Expandable: 256GB,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XZC8d_HZa4l6c73hve4APTrigOGdFDM4xojtoAluMblwYdM_HrHd8LHD29CwrOSJmOophOM_xUB8yGDXdVGgeWPoTlV-2wijaF2YqxDDckiChPXWqgVnX-TRn_Ndt-mY",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news15",
+       "snippet": "The Apple iPhone 18 Pro Max is now our standout camera phone, taking over from its brilliant predecessor - but don't discount Samsung's Galaxy S26",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ANucyagrYFJRrsQevYsF8qSDXKfTpnBH_uQC4xxf1gC12B2u3d4ClNPlWN3gQBWIjVt8hWKGsX4A5pbltihJdPeGZjlXpwf9pKGCLA2MVUCzb7hcLavBPJGoxg4ILFbQ",
+       "title": "The best camera phone in Australia for 2026: top handsets for photos and videos, tested by experts",
+       "url": "https://www.techradar.com/best/the-best-camera-phone-in-australia-year-top-snap-happy-handsets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news16",
+       "snippet": "You can choose from ƒ/1.48, ƒ/1.8, ƒ/2.8, or ƒ/4.0 for more flexibility with how much light you want in your photos. ... The Google Pixel",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JxZjofC6r3kse2exD1vksTUnjNBrcVmw2FbV1WguZLn2w74f9Y1DikztTGyqQM5_q_fBIRr1VCofaAMTJXWovTWqnl3JvFcVMqITJpdeedx2D5J54qgTXusThP8KEvHm",
+       "title": "The best phones in Australia in 2026: the top iPhones and Android handsets tested and recommended by experts",
+       "url": "https://www.techradar.com/news/best-phones-in-australia"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news17",
+       "snippet": "The best camera for street photography in 2026 ... The fact that you can carry the GFX100RF around like a point-and-shoot and then use it",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zrhI4XvOJ4MvgYwCjt1wwwn7QOihb4SmOwvhKv5mAZqgoQ_PTM5hAIybVT5mhJ5Z0CRPqK8gO1GZOOPo5P8uQDnZP3ackBABipQRMFHjsos08UNtLak3GWCYfd7yiATb",
+       "title": "The best camera for street photography in 2026",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-camera-for-street-photography"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search0",
+       "snippet": "# 8 Pro in Lebanon ... * Image: google pixel 8 pro used USD 450",
+       "title": "8 Pro - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-8-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn1search1",
+       "snippet": "Google Pixel 8 Pro – Ultra-wide night shot – Neutral white balance and good target exposure in low light, even when shooting with the ultra-wide",
+       "title": "Google Pixel 8 Pro Camera test | DXOMARK",
+       "url": "https://www.dxomark.com/google-pixel-8-pro-camera-test/"
+      },
+      {
+       "type": "text_result",
+       "domain": "amateurphotographer.com",
+       "ref_id": "turn1search2",
+       "snippet": "We review smartphones from the perspective of their photography and camera performance; so here we look mainly at the Google Pixel 8 Pro cameras and",
+       "title": "Google Pixel 8 Pro Review - Great Hardware meets AI Magic | Amateur Photographer",
+       "url": "https://amateurphotographer.com/review/google-pixel-8-pro-review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dpreview.com",
+       "ref_id": "turn1search3",
+       "snippet": "Overall, the Pixel 8 Pro ultra-wide delivers some of the best low-light results we have seen on a smartphone. ... However, without a dedicated telephoto",
+       "title": "Google Pixel 8 & Pixel 8 Pro review: software power delivers top smartphone camera performance | DPReview",
+       "url": "https://www.dpreview.com/reviews/google-pixel-8-pixel-8-pro-review-two-top-smartphones-for-photography/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1search4",
+       "snippet": "As you could expect, everything about the cameras on the Pixel 8 Pro are better, with Google claiming improved low light photography, sharper selfies, and",
+       "title": "Google Pixel 8 Pro review: A big leap for AI | Tom's Guide",
+       "url": "https://www.tomsguide.com/reviews/google-pixel-8-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn1search5",
+       "snippet": "The difference between the ultrawide camera in low light on the Pixel 8 Pro compared to both the Pixel 7 Pro and Galaxy S23 Ultra",
+       "title": "I've taken 100,000 photos with smartphones. The Pixel 8 Pro is the best | Android Central",
+       "url": "https://www.androidcentral.com/phones/google-pixel-8-pro-camera-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search6",
+       "snippet": "Image: Google Pixel 8 Pro ( 256 Gb / 12 Ram ) Mint Condition 0",
+       "title": "Google Pixel 8 Pro ( 256 Gb / 12 Ram ) Mint Condition - Mobile Phones - 117105188",
+       "url": "https://www.olx.com.lb/ad/google-pixel-8-pro-256-gb-12-ram-mint-condition-ID117105188.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn1search7",
+       "snippet": "سعر Google Pixel 8 في لبنان",
+       "title": "سعر Google Pixel 8 في لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/550572/%D8%B3%D8%B9%D8%B1-Google-Pixel-8-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search8",
+       "snippet": "* Image: google pixel 8 pro used ... USD 450 ## google pixel 8 pro used",
+       "title": "Used Mobile Phone - Mobile Phones & Accessories for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/beirut/q-used-mobile-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search9",
+       "snippet": "* Image: google pixel 8 pro used USD 450",
+       "title": "مار - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-%D9%85%D8%A7%D8%B1/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1search10",
+       "snippet": "Image: Google Pixel 8 Pro camera module up close ... Compared to my iPhone 15 Pro Max, some photos looked better when shot with the",
+       "title": "Google Pixel 8 Pro review: making more out of your phone | TechRadar",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-8-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search11",
+       "snippet": "* Image: google pixel 8 pro used ... USD 450",
+       "title": "Used Phone Mobile - موبايلات جوجل للبيع في بيروت | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/mobile-phones-accessories/mobile-phones/google/beirut/q-used-phone-mobile/"
+      },
+      {
+       "type": "text_result",
+       "domain": "web.stanford.edu",
+       "ref_id": "turn1search18",
+       "snippet": "All this computational photography stuff matters! ... - Low light ... A YouTube video screenshot titled “AVERAGE ELO” on a black dotted background, showing a",
+       "title": "2024 EE367 lecture: Computational Photography @ Google",
+       "url": "https://web.stanford.edu/class/ee367/slides/lecture7.pdf#page=134"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube19",
+       "snippet": "Testing the pixel 8 pro camera at night in the red light district of Tokyo, Kabukicho.",
+       "title": "Pixel 8 Pro 4K HDR Video Test - Shinjuku, Tokyo, Japan - YouTube",
+       "url": "https://www.youtube.com/watch?v=gH18j42XXec"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube20",
+       "snippet": "# Google Pixel 8 Pro Camera: In-Depth Review & Analysis ... Google Pixel 8 Pro Camera: In-Depth Review & Analysis ... 08:10 - 4K 60",
+       "title": "Google Pixel 8 Pro Camera: In-Depth Review & Analysis - YouTube",
+       "url": "https://www.youtube.com/watch?v=CTq14ZKar38"
+      },
+      {
+       "type": "text_result",
+       "domain": "science.nasa.gov",
+       "ref_id": "turn1search21",
+       "snippet": "- Camera modes along the bottom: Night, Pro, Photo, Video. ... Since about 2018, newer phones have been developed that allow you to photograph people",
+       "title": "A Guide to Smartphone Astrophotography",
+       "url": "https://science.nasa.gov/wp-content/uploads/2023/09/Astrophotography_Guide.pdf?emrc=667fcf0da7337#page=48"
+      },
+      {
+       "type": "text_result",
+       "domain": "irp-cdn.multiscreensite.com",
+       "ref_id": "turn1search22",
+       "snippet": "gran angular/Macro: 48 Mpíxeles f/1.95 Telefoto: 48 Mpíxeles f/2.8, zoom óptico 5x Super Res Zoom 30x Night Sight en foto y vídeo Cámara frontal 10,5",
+       "title": "Página de inicio › Google › Pixel 8 Pro Dimensiones: 76.5 x 162.6 x 8.8 mmPeso: 213 gSoC: Google Tensor G3Procesador: 1x 3.0 GHz Cortex-X3, 4x 2.4 GHz Cortex-A715, 4x 2.15 GHz Cortex-A510Procesador gráfico: ARM Mali-G715, 890 MHz, Número de núcleos: 10Memoria RAM: 12 GB, 4266 MHzMemoria interna: 128 GB, 256 GB, 512 GBPantalla:",
+       "url": "https://irp-cdn.multiscreensite.com/e6200f39/files/uploaded/newotegub.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit23",
+       "snippet": "I have a Google Pixel 8 Pro, and in very low-light situations, even though the camera absorbs light and increases brightness, if the room is",
+       "title": "Is it a limitation of the Pixel 8 Pro camera or aggressive post-processing?",
+       "url": "https://www.reddit.com/r/pixelography/comments/1pnwltg/is_it_a_limitation_of_the_pixel_8_pro_camera_or/"
+      },
+      {
+       "type": "text_result",
+       "domain": "webcdn.cox.com",
+       "ref_id": "turn1search24",
+       "snippet": "Four phone product images appear along the bottom of the comparison columns, in order: Pixel 8 in gray, Pixel 7 in dark gray/black, Pixel 8",
+       "title": "[EXT] Pixel 8 and Pixel 8 Pro | Infosheet | EN-US",
+       "url": "https://webcdn.cox.com/content/dam/cox/residential/support/Mobile/Print_Media/Pixel8_8Pro_Datasheet.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn1search25",
+       "snippet": "Left: a dark low-light/night scene with blue light trails and an on-screen camera control panel showing four labeled controls: Shutter Speed, ISO, Focus, Manual lens",
+       "title": "Google Pixel 8 Pro - Unlocked Android Smartphone with Telephoto Lens and Super Actua Display - 24-Hour Battery - Obsidian - 128 GB 128 GB Pixel 8 Pro Obsidian",
+       "url": "https://manuals.plus/asin/B0CGTJ12Z9.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit26",
+       "snippet": "Overall the main camera is mostly the same as the 7P, even in low light despite them claiming it should be improved, I don't really",
+       "title": "24+ Hours with the Pixel 8 Pro - My Review",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1770glo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit27",
+       "snippet": "https://www.dpreview.com/reviews/google-pixel-8-pixel-8-pro-review-two-top-smartphones-for-photography ... https://petapixel.com/2023/10/17/google-pixel-8-pro-review-for-photographers-androids-best-ca",
+       "title": "Pixel camera superiority - a thing of the past?",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1eoe82x"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn1search28",
+       "snippet": "# Smartphone Price List — Page 5 / 9 ... <td rowspan=\"2\">Google Pixel 8a, Unlocked</td> ... <td rowspan=\"3\">Black and silver Xiaomi 15 Ultra, front and",
+       "title": "# Smartphone Price List — Page 5 / 9",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1759057043813#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit29",
+       "snippet": "Last night, we were out chasing the northern lights, and I was super excited to try out the night sight and astrophotography mode. ... I",
+       "title": "Pixel 8 Pro Camera Quality",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1g1l8nn"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit30",
+       "snippet": "With the Pixel 8 Pro's camera, I was able to zoom in and find him! ... What I really like is it's even usable in",
+       "title": "The Pixel 8 Pro camera is impressive",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/18kqcis"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit31",
+       "snippet": "The Pixel's night mode really tries to compensate for the darker setting by lightening up the image a lot. I have a picture of a",
+       "title": "Is the pixel 8 pro 5x camera that bad in low light? First photo 5x with the pixel 8 pro, second photo with my iphone 16 pro max 5x. Both with night mode. Is this right or I got a defective device? And yes it used the 5x lens, not a crop from main camera. My dog bed was dark brown.",
+       "url": "https://www.reddit.com/r/pixel_phones/comments/1irgj2n"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit32",
+       "snippet": "So disappointed with pixel 8pro camera. ... - astrophotography mode is killer ... - back camera also affects skin tone in lower light. I'm not",
+       "title": "Weekly #teampixel Photos Megathread - November 09 2023",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/17retzx"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit33",
+       "snippet": "Watch a YouTube review of the pixel 8 pro.. that will tell you everything you need to know ... Monitor stress on your eyes Pixel",
+       "title": "Just bought my 1st Pixel phone: 8 Pro.",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1kxexg5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit34",
+       "snippet": "* ~~When putting the camera physically close to a window, focus changes to the window itself, thus making the view through the window very blurry.",
+       "title": "Potential Issues with Pixel 8 Pro Camera",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/18qcl5d"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit35",
+       "snippet": "I didn't even touch the camera settings other than night sight. ... It only takes a small amount of light pollution to blow out an",
+       "title": "My first attempt at astrophotography with my Pixel 8 Pro",
+       "url": "https://www.reddit.com/r/GooglePixel8Pro/comments/1fz4d44"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit36",
+       "snippet": "My Pixel 8 pro mąkę shitty pictutes on night mode ... This was taken while in complete darkness, only with a single light pole about",
+       "title": "I love my Pixel.🙂‍↕️",
+       "url": "https://www.reddit.com/r/pixel_phones/comments/1jdib8q"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit37",
+       "snippet": "I mean how can a phone from 2021 compete with my iPhone 15 for camera quality?! ... Night photos are another story. So I decided",
+       "title": "Just updated to the Pixel 8 pro... Maybe I missed something?",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1q2jcxs/just_updated_to_the_pixel_8_pro_maybe_i_missed/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news38",
+       "snippet": "I'm a pro photographer, and the best photo I took this month was shot on my Google Pixel 8 Pro, using a feature iPhone owners",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/O9yYwUlA9bK05c2c2hi2h3Qs-4by6eEyn1bLnNWs2yWCq4C83uKKoXNU_2_qezUA_R6TijM-D2gDpJwzEKfORwpNxrahhoos43WgsM3W-2lerjFloyvIpx4up1m0US3y",
+       "title": "I'm a pro photographer, and the best photo I took this month was shot on my Google Pixel 8 Pro, using a feature iPhone owners would give their right arm for",
+       "url": "https://www.techradar.com/cameras/photography/im-a-pro-photographer-and-the-best-photo-i-took-this-month-was-shot-on-my-google-pixel-8-pro-using-a-feature-iphone-owners-would-give-their-right-arm-for"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news39",
+       "snippet": "The camera features a 12MP backside-illuminated sensor, which, while relatively low in pixel count for a full-frame camera, contributes to its exceptional performance in low-light",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RXS6boC9DW1Fy7tRJls6MOiiEHi14G8S4XsG7xD1Eav73dPju_4P8LJTrl0IJGGCrC7jwjw1z8jHZUYCnLFaDr9m5FqjrIz1jihLCrtxkL8SXuaSlL3AZu2lVeAYjcoC",
+       "title": "The best low-light cameras in 2026: capture dark scenes with detail!",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-low-light-camera"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search43",
+       "snippet": "As of December 2015, the Canon EF 300mm f/2.8L IS II USM lens mounted on a Canon EOS 5DS R has the highest measured P-MPix",
+       "title": "DxOMark",
+       "url": "https://en.wikipedia.org/wiki/DxOMark"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search44",
+       "snippet": "\"Google announces event for Oct. 4, where new Pixel phone and smartwatch expected\". ... \"Google's Pixel 8 brings new camera tricks, better display and a",
+       "title": "Pixel 8",
+       "url": "https://en.wikipedia.org/wiki/Pixel_8"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search45",
+       "snippet": "* Camera: Pixel 8: Rear 50 MP Octa PD (f/1.68) main; 12 MP (f/2.2) ultrawide; Front 10.5 MP (f/2.2); Pixel 8 Pro: Rear 50 MP",
+       "title": "Google Pixel",
+       "url": "https://en.wikipedia.org/wiki/Google_Pixel"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح فتّش على خيارات متوفرة بلبنان ضمن ميزانيتك، وأقارن خصوصاً أداء الكاميرا بالليل وأسعار المستعمل النضيف."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:23:00.948Z",
+     "received": "2026-12-05T14:23:30.941Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:23:00.920Z",
+ "finished": "2026-12-05T14:23:30.969Z"
+}

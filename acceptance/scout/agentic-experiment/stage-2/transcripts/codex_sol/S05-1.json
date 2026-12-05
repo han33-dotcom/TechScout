@@ -1,0 +1,3060 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S05",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Does any shop in Lebanon have the base iPad 11-inch with the A16 chip, 128GB Wi-Fi, ideally in blue? I don't want to pay more than $420.",
+   "reply": "I couldn’t verify a Lebanese shop with a **new 11-inch iPad (A16), 128GB Wi‑Fi for $420 or less** as of December 5. The lowest blue price I found was **$435** on SoukCompare. Mobilezone LEB was also listed in stock in blue at **$445**. [SoukCompare](https://soukcompare.com/electronics/ipad) · [Mobilezone LEB listing](https://www.bromlebnen.com/apple/apple-ipad-11-a16-chip-2025-wi-fi-128gb-blue-p2384554)\n\n- **Rita Cell in Haret Hreik is the best shop lead within budget.** Its **$340** OLX ad lists both an iPad 11 128GB and an iPad 10 256GB. The ad preview leaves the price for each model, the color, and Wi‑Fi status unclear. [Rita Cell on OLX](https://www.olx.com.lb/companies/rita-cell-5955/?page=2)\n- **If you’re open to a private seller**, a Kaskas, Beirut listing asks **$380** for an A16 iPad with 128GB. The preview leaves the color and Wi‑Fi status unclear. [OLX listings](https://www.olx.com.lb/ads/q-a16-ipad/)\n\nTwo prices that look within budget at first glance: Klshi Shop’s **$418** Black Friday listing now shows **$449 and out of stock** on its French page, and Dash Mobile’s **$396.40** comes to **$440 with VAT** before delivery. [Klshi Shop](https://klshishop.com/fr/p/apple-ipad-11-a16-wi-fi-black-friday) · [Dash Mobile](https://dashmobilelb.com/products/apple-ipad-a16-128gb)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T12:02:26.728Z",
+   "replied_at": "2026-12-05T12:05:27.727Z",
+   "searches": 14,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon iPad A16 11 128GB WiFi blue $399 in stock Lebanon buy MD4A4 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon iPad A16 11 128GB WiFi blue $399 in stock Lebanon buy MD4A4",
+       "Lebanon iPad 11 A16 128GB WiFi Blue price in stock Lebanon 420 iPad 2025",
+       "Apple iPad A16 128GB blue Lebanon 365 385 399 2026 buy",
+       "Lebanon Apple iPad 11 A16 blue 128GB WiFi retailer iStyle Abed Tahan 961souq Phonefinity price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news12",
+       "snippet": "iPad (11-inch/A16/128GB): was $449 now $399 The iPad (11th Gen) remains the best Apple tablet for most people. ... 11\" iPad Air (WiFi/128GB): was $749",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mDgnE59JQU-tMi4oe5dvJjoqdx8bgb5u8nuY4fldLrDc8uutXbDTgGgsQ60iZPox6FnzVudp913BdtTOEI2rjSD_qs7tnM6bY50GP6k90S4AyFRR7ehkmE7ZhcBwMG8h",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news13",
+       "snippet": "11\" iPad (WiFi/128GB): was $449 now $379 The 2025 iPad features a larger 11-inch (2360 x 1640) screen, A16 CPU, 12MP rear/front cameras, USB-C connectivity,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/q7sv3qkEKJh951o0iA2jYBgs8QmLnvQAM00RAvJ_r9emndEkzEeSU1A_LBfa92gGlbaVAml-dSIn2N6SkHY6KkJeBRn2TUQ_Aew4FWaP4EWBupeIlHSu43hNZ6QA7Z2h",
+       "title": "Best iPad deals for December 2026",
+       "url": "https://www.tomsguide.com/news/ipad-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "iPad 11-inch (A16, 2025): was $449 now $399 Apple's latest base iPad is on sale for $379 at Amazon right now, and while it's been",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/oQ7LxdLEG_ZdejITfrR7_985z-Oek4GUF5e_goAmbfYuqnLsTQhvPX6fHB40HSDzeOlZvuNQwz4hno8TzwpFJC_ywqB7ZZsO2bnNtQ8XFA13oLormPUP64-W8lundgXx",
+       "title": "Cyber Monday iPad deals: record-low iPad mini prices, plus big savings on iPad Air, iPad Pro, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-ipad-deals-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news15",
+       "snippet": "Weight: 477g | Dimensions: 248.6 x 179.5 x 7 mm | OS: iPadOS 18 | Screen size: 10.9 inches | Resolution: 2360 x 1640 pixels",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1Guvdwhg3U_gC22R_Hcc3ZxVwU1HZ4L9YQDFtgAbPEWIEoQ0tYdpFaE7uJy-WRby-x4yPnKvNF77aApaYYWuegxKBpE18SGgbizS3hE2cy7V2spK7CH67POpNMPeyznP",
+       "title": "The best cheap tablets {year}",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/best-cheap-tablets-top-budget-options-967277"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news16",
+       "snippet": "Display: 11-inch (2360 x 1640) Liquid Retina display | CPU: Apple A16 Bionic | RAM: 4GB | Storage: 128GB, 256GB | Size: 9.79 x 7.07",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WL8I4DuMsEneJ-p2fLfD9WYTflDmhJ70tqSfke50APNbVo_JaqmGUaHCdKHIktMQ9HZFAv5LtT6pbrE8gVJeBDTJGjzEv2Iolqqey0SR4XwrFUqRTZDzina-HCvznwz_",
+       "title": "These are the 4 best cheap tablets we tested that are fast, reliable and under $500",
+       "url": "https://www.tomsguide.com/best-picks/best-cheap-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news17",
+       "snippet": "iPad (A16 chip, 2025): was $449 now $399 Looking for a tablet that covers the essentials, whether that's browsing, streaming box sets, sketching or taking",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zsc2dtvRyGCkuOWg5S-KQ3VwfhRMd94uKeQvwi5ZfOIc7qY4rQ3upnN_yHiLpyvvP-dHDxzKA2u7uglmW5ICTskiqvhRJ-VnwWLZl4xjehWcySWBMivjT9mIDy-kY8u8",
+       "title": "I'm calling it: this is the best iPad Cyber Monday deal of the year",
+       "url": "https://www.creativebloq.com/news/im-calling-it-this-is-the-best-ipad-cyber-monday-deal-of-the-year"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search0",
+       "snippet": "Image: Gadgetlb logo Gadgetlb In stock Apple iPad 11-inch (A16, 2025) Wi-Fi - Blue / 128GB",
+       "title": "Apple iPad 11-inch (A16, 2025) Wi-Fi price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-11-inch-a16-2025-wi-fi-p2353135"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "Image: Apple ipad 11 128GB + WiFi – BLUE (MD4A4) ... As of 28 Nov 2026, the Apple iPad 11 128GB Wi-Fi costs from $450",
+       "title": "Apple iPad 11 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/44e696e2-db5c-495d-84bc-171cbda356ba"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search2",
+       "snippet": "# Apple iPad 11\" - A16 Chip (2025) - Wi-Fi - 128GB / Blue ... Image: 961souq logo 961souq In stock Apple iPad 11\" -",
+       "title": "Apple iPad 11\" - A16 Chip (2025) - Wi-Fi price in Lebanon - 961souq",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-11-a16-chip-2025-wi-fi-p6731"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "Apple iPad A16 11\" 128GB 2025 Wifi 128GB Cheapest you're viewing this | Amhaz Trading | $210 | - ... iPad A16 11\" 128GB Wifi",
+       "title": "Apple Ipad 11 A16 128GB Price in Lebanon - 6 Shops | LebTech",
+       "url": "https://www.lebtechlb.com/product/0cc374f5-e4dc-4ed3-8ce5-103402b67ee3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search4",
+       "snippet": "Image: Gadgetlb logo Gadgetlb In stock Apple iPad 11-inch (A16, 2025) Wi-Fi - Blue / 128GB",
+       "title": "Apple iPad 11-inch (A16, 2025) Wi-Fi price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/compare/apple/apple-ipad-11-inch-a16-2025-wi-fi-g100507"
+      },
+      {
+       "type": "text_result",
+       "domain": "dashmobilelb.com",
+       "ref_id": "turn0search5",
+       "snippet": "Home / Phones & Tablets / Apple iPad (A16) 128GB ... * Delivery all over Lebanon$5 ... Meet the Apple iPad (A16) 128GB, a tablet",
+       "title": "Apple iPad (A16) 128GB Price in Lebanon | Dash Mobile",
+       "url": "https://dashmobilelb.com/products/apple-ipad-a16-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn0search6",
+       "snippet": "# iPad price in Lebanon ... * Apple iPad 11-inch A16 Wi-Fi 128GB – Blue Cheapest of 3 shops$435 * Apple iPad 11-inch (A16, 2025)",
+       "title": "iPad price in Lebanon today: compare 22 electronics shops | SoukCompare",
+       "url": "https://soukcompare.com/electronics/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search7",
+       "snippet": "Image: Gadgetlb logo Gadgetlb In stock Apple iPad 11-inch (A16, 2025) Wi-Fi - Blue / 128GB",
+       "title": "Apple iPad 11-inch (A16, 2025) Wi-Fi price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-11-inch-a16-2025-wi-fi-p2344378"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search8",
+       "snippet": "Image: Gadgetlb logo Gadgetlb In stock Apple iPad 11-inch (A16, 2025) Wi-Fi - Blue / 128GB",
+       "title": "Apple iPad 11-inch (A16, 2025) Wi-Fi price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-11-inch-a16-2025-wi-fi-p2353137"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search9",
+       "snippet": "### Apple iPad 11-inch (A16, 2025) Wi-Fi - Silver / 128GB ... ### Apple iPad 11-inch (A16, 2025) Wi-Fi - Blue / 128GB",
+       "title": "Tablets at Gadgetlb - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/gadgetlb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "Compare Out of stock iStyle Lebanon Apple+11% VAT iPad Wi-Fi 128GB - Pink (A16)128GB Pink$609 Compare Out of stock iStyle Lebanon Apple+11% VAT 11-inch iPad",
+       "title": "iStyle Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/11?cat=tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn0search11",
+       "snippet": "Storage: 128GB ... The best price for Apple iPad (11th Gen, 11-inch, 2025) | A16 Chip, Liquid Retina Display, All Screen Design, 4K Video and",
+       "title": "Apple iPad (11th Gen, 11-inch, 2025) | A16 Chip, Liquid Retina Display, All Screen Design, 4K Video and Apple Intelligence | Lebanon - OutGeeked",
+       "url": "https://outgeeked.net/products/apple-ipad-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn0search18",
+       "snippet": "Product display featuring three Apple devices against a red background: ... - **Centre/right:** White Apple iPad tablet, front-facing, displaying an iOS home screen with app",
+       "title": "# Your sole local Apple expert.",
+       "url": "https://usj.edu.lb/photos/pdf/discour_pdf2_2340.pdf#page=30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebarmy.gov.lb",
+       "ref_id": "turn0search19",
+       "snippet": "- **Center:** White Apple iPad tablet, positioned vertically in portrait orientation, with a circular Home button and front-facing camera. ... +961 1 283 989 |",
+       "title": "# All things Apple. Including experts.",
+       "url": "https://www.lebarmy.gov.lb/sites/default/files/army_magazine/mag371.pdf#page=131"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn0search20",
+       "snippet": "| 92221 | 195950086928 | APPLE 11 INCH IPAD A16 CHIP WIFI 128GB PINK | 5.00 | 480.00 | 7 DIAS | ... | 62452376",
+       "title": "P:\\PROFIT_A\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/aff574f0-8b74-44bd-bd17-c73aa7942dda/BOLEITA%20TECNO-HOGAR%2016-07-26.pdf?ver=1784214850452#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebarmy.gov.lb",
+       "ref_id": "turn0search21",
+       "snippet": "- **iPod touch:** Smaller white device with a blue outer edge, positioned vertically in front of the lower-right portion of the iPad. ... T +961",
+       "title": "# All things Apple. Including experts.",
+       "url": "https://www.lebarmy.gov.lb/sites/default/files/army_magazine/348.pdf#page=115"
+      },
+      {
+       "type": "text_result",
+       "domain": "static1.squarespace.com",
+       "ref_id": "turn0search22",
+       "snippet": "T +961 1 283 989 | istyle.ae ... Upper red advertisement panel: a MacBook, iPad and iPhone are pictured together on the left, with Apple",
+       "title": "All things Apple. Including experts.",
+       "url": "https://static1.squarespace.com/static/5ba67e8223552561e5f42f0b/t/5feca8936e5db17fe848fc6d/1609345181689/Jouzour%2BLoubnan%2BMag%2B2016%2B-%2BLR.pdf#page=64"
+      },
+      {
+       "type": "text_result",
+       "domain": "emploi.wallonie.be",
+       "ref_id": "turn0search23",
+       "snippet": "Product hero image of stacked iPad (A16) devices in four finishes: silver, yellow, pink, and blue, with the front-facing iPad shown in black bezel and",
+       "title": "iPad (A16) - Caractéristiques techniques - Assistance Apple (BE)",
+       "url": "https://emploi.wallonie.be/files/DOCS/Plan-numerique/EN22/Fiches%20techniques/Lot%2027%20-%20Tablette%20iOS%20-%20iPad%20%28A16%29.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search24",
+       "snippet": "11th-generation iPad in Blue ... Storage | 128, 256 or 512 GB ... * \"Apple Unveils 11th-Gen iPad With A16 Chip and More Storage\". ...",
+       "title": "IPad (11th generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_%2811th_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search25",
+       "snippet": "It uses the A16 chip and starts with the 128 GB storage capacity option and added the new 512 GB storage capacity option. ... March",
+       "title": "IPad",
+       "url": "https://en.wikipedia.org/wiki/IPad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news26",
+       "snippet": "Date: Mon Sep 7 11:47:42 2026 UTC ... iPad A16 (2025): was $449 now $399 The brand-new Apple iPad A16 is down to its lowest-ever",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kJ7X3GcrqzB5DiOuNY5o_OUjBNphm1WMDr03iYE2X_fMC7XCBjdrjI_u6Pe2S72vvg0IRxL71XMuN3zIiR3CdsEC5IQ6Tw1yWaeKAW_IKMGUNL43XEwlyMzuKnpv4SxC",
+       "title": "40+ top deals from the Best Buy Labor Day sale - TVs, appliances, laptops, headphones and more tech hand-picked by experts",
+       "url": "https://www.techradar.com/seasonal-sales/40-top-deals-from-the-best-buy-labor-day-sale-tvs-appliances-laptops-headphones-and-more-tech-hand-picked-by-experts"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news27",
+       "snippet": "iPad (11-inch/A16/128GB): was $449 now $399 The iPad (11th Gen) doesn't change the formula, but it's still the Apple tablet for most people.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/V2z93R78zh8Szrgk7GWAhEAEMgP5FBTNQf95TCGupxTc5dhIb8eqavHoNAhci4fz9P39Fc-10AGE4L1t0ZLaF-eKEZir0hrgcOLh96d-rwCBt9_FGRK0P1HHX6463ndL",
+       "title": "7 Black Friday tablet deals I'd buy with my own money - save up to $115 on iPads and Android tablets right now",
+       "url": "https://www.tomsguide.com/computing/tablets/black-friday-tablet-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn0news28",
+       "snippet": "[Image 12: The Apple iPad Air M3 in four color variations on a blue background] ... Weight: 475g (Wi-Fi), 480g (Wi-Fi + Cellular) | Dimensions:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Gfq4cLGJHmAi2OTEZ3E68biq3sEfjO5Hxc6yiuFdxDQjqWeP4OBU7HJlnKbQtxGQ41fyNmA8RKtaRvOqzzxcGiSW-7HdcSnCij_NN1Lz0ITMWVN43pon8URZFwVIntB-",
+       "title": "iPad generations: which Apple tablet should you buy",
+       "url": "https://www.digitalcameraworld.com/buying-guides/ipad-generations"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"ipad\" \"128gb\" \"a16\" \"420\" Lebanon store buy 11 wifi ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"ipad\" \"128gb\" \"a16\" \"420\" Lebanon store buy 11 wifi",
+       "\"ipad\" \"128gb\" \"a16\" \"$399\" OR \"$400\" OR \"$410\" OR \"$415\" Lebanon WiFi blue apple store LB",
+       "\"MD4A4\" Lebanon iPad \"$420\" OR \"$410\" OR \"$400\" OR \"$399\" OR \"$415\"",
+       "ipad 11 a16 Lebanon blue 128gb retailer 961souq phonefinity class ayoub amhaz outgeeked 420 $"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news12",
+       "snippet": "iPad (11-inch/A16/128GB): was $449 now $399 The iPad (11th Gen) remains the best Apple tablet for most people. ... 11\" iPad Air (WiFi/128GB): was $749",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bNS9v-xIt61S4TYOy9o17BaaL30SP9aWeuyUfKIqtZV5V7cUFSkoyfLVVLg15qJLkvk3RAkX8QqPwj_6t3aD9kZ2Kd_hbYvDD-kv6UbVq5P3HAhM4GnknGk2a65EBQJa",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news13",
+       "snippet": "11\" iPad (WiFi/128GB): was $449 now $379 The 2025 iPad features a larger 11-inch (2360 x 1640) screen, A16 CPU, 12MP rear/front cameras, USB-C connectivity,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HDG8tZ6mqAE5eaA5LNV1o1zhc4v5-69APhkxsEdtpYTcEVIyMUMr3f_fEZNGdCZQMGRUwK9ZkhuuGrP9yjKxEEHdIl15zA0Tp3zsDXqxlOAT9PIuuJWM2ABn4UHGh_bn",
+       "title": "Best iPad deals for December 2026",
+       "url": "https://www.tomsguide.com/news/ipad-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news14",
+       "snippet": "The Air is the best iPad for most people and gives you a nice Liquid Retina display, 128GB of storage, 12MP cameras front and back,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-hX3McHBNQVrOazEUy36ci3mbNa7KwzDfOo-GDs3ha9I1CWnPiQsBrw3ebZ18rv7gdupu7TuAXZgPnYf-9iV_qzDK651Sqjhef1pR31Q5dhpLmrDOXygE2TAoeckVxng",
+       "title": "The best Black Friday Apple deals -huge savings on AirPods, iPads and more",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-apple-deals-nov-29-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news15",
+       "snippet": "iPad 11-inch (A16, 2025): was $449 now $399 Apple's latest base iPad is on sale for $379 at Amazon right now, and while it's been",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LnjlxWLqvf8HUfZZM1tsoDzCnKgfJWm265PS-3VQoCNQYojMlMqpNjeY_GALymQ7CiQmoR-yRkY6-siE0ThXP1AbA8hdklM6mQWH6b9n0o4vj86WZDFAwq6Ud3ftFTl6",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news16",
+       "snippet": "iPad 11-inch (A16, 2025): was $449 now $399 Apple's latest base iPad is on sale for $379 at Amazon right now, and while it's been",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ek81Gg6VGrG-m-tyjbSdvVmAtjlplcQFVFce36Gq1-H0JuClc3xQNjNm7gm9_2Np8EVuIy8D55OJX3q7gVN6Hl1WRQ468t95njdrDSOscXhWJVk67nnr6elHpQstO75L",
+       "title": "Cyber Monday iPad deals: record-low iPad mini prices, plus big savings on iPad Air, iPad Pro, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-ipad-deals-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news17",
+       "snippet": "Display: 11-inch (2360 x 1640) Liquid Retina display | CPU: Apple A16 Bionic | RAM: 4GB | Storage: 128GB, 256GB | Size: 9.79 x 7.07",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/B1nUnHvC6B3iNsyHPsm8r-0o8pAjyKny41tesA5jOjj5CbWr6Ls66ZBP2Ye2MN9g8l1kNUB23IpnKqf471ewdMThurc5tfM4fVTOVXSyrI7dlTNKKeopfukJ_2MaA-Y8",
+       "title": "These are the 4 best cheap tablets we tested that are fast, reliable and under $500",
+       "url": "https://www.tomsguide.com/best-picks/best-cheap-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn1search0",
+       "snippet": "# iPad price in Lebanon ... * Apple iPad 11-inch A16 Wi-Fi 128GB – Blue Cheapest of 3 shops$435 ... * X-Level Tri-Fold Y for",
+       "title": "iPad price in Lebanon today: compare 22 electronics shops | SoukCompare",
+       "url": "https://soukcompare.com/electronics/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search1",
+       "snippet": "# Apple iPad 11\" - A16 Chip (2025) - Wi-Fi - 128GB / Blue ... Lowest 415 USD on 14 Oct, highest 427 USD on",
+       "title": "Apple iPad 11\" - A16 Chip (2025) - Wi-Fi price in Lebanon - 961souq",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-11-a16-chip-2025-wi-fi-p6731"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn1search2",
+       "snippet": "Image: iPad A16 11-inch blue ... [Input] Storage: 128GB ... Powered by Apple's A16 chip with 5-core processor and 16-core Neural Engine, it handles demanding",
+       "title": "Buy Apple iPad A16 11-inch | Best Price in Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/products/ipad-a16-11-inch"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search3",
+       "snippet": "3. iPad 11 (A16)128GB$435 Amhaz Trading 28 shops 18 for this config 90-day low $415 ... Usually a shop warranty, since there is no Apple",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "Apple iPad A16 11\" 128GB 2025 Wifi 128GB Cheapest | Amhaz Trading | $210 | View → ... Apple iPad (11th Gen, 11-inch, 2025) |",
+       "title": "Apple Ipad 11 A16 128GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/94337164-e405-49cd-8e03-01989cf7fe3f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search5",
+       "snippet": "### Apple iPad 11 (A16) - Blue/128GB",
+       "title": "Apple at Salloumcell - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/salloumcell.net/apple"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search6",
+       "snippet": "128GB 8GB RAM$170 compare 16 Cheapest of 16 · up to $220 Compare Beytech cheapest of 15 shops+14 Samsung Samsung Galaxy Tab A11 Plus 256GB",
+       "title": "All Tablets in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "powershacklb.com",
+       "ref_id": "turn1search7",
+       "snippet": "Image: iPad (A16) 11-inch - Apple product photo ... We stock it in Blue and Silver at 128GB, plus Silver at 256GB for anyone who",
+       "title": "iPad (A16) 11-inch — 11-inch Tablet, A16 chip | PowerShack Lebanon",
+       "url": "https://powershacklb.com/products/ipad-a16-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bestbuy.com",
+       "ref_id": "turn1search8",
+       "snippet": "# Apple - 11-inch iPad A16 chip with Wi-Fi - 128GB - Blue ... $399.00$399 00",
+       "title": "Apple 11 inch iPad A16 chip with Wi Fi 128GB Blue - Best Buy",
+       "url": "https://www.bestbuy.com/product/-/JJGCQG36LS"
+      },
+      {
+       "type": "text_result",
+       "domain": "460estore.com",
+       "ref_id": "turn1search9",
+       "snippet": "### Apple iPad 11 A16 128GB Wifi – Silver ... We deliver across Lebanon with a fast, secure, and seamless shopping experience, backed by product",
+       "title": "Apple iPads in Lebanon | Shop at 460estore",
+       "url": "https://460estore.com/product-category/computers-smart-devices/tablets/ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bestbuy.com",
+       "ref_id": "turn1search10",
+       "snippet": "* Apple - 11-inch iPad A16 chip with Wi-Fi - 128GB - Blue ... $399.00$399 00",
+       "title": "Blue and Apple A16 Tablets - Best Buy",
+       "url": "https://www.bestbuy.com/site/searchpage.jsp?browsedCategory=pcmcat209000050006&id=pcat17071&qp=colorcat_facet%3DColor~Blue%5Eprocessormodelsv_facet%3DProcessor+Model~Apple+A16&st=categoryid%24pcmcat209000050006"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search11",
+       "snippet": "Compare 961Tech Cidea Android Kids Smart Tablet 7$45 Compare 961Tech Cidea CM517 Smart Tablet$65 Compare 961Tech Samsung Samsung Galaxy Tab A11$150 Compare 961Tech Apple Used",
+       "title": "961Tech - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/43?cat=tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.ctfassets.net",
+       "ref_id": "turn1search18",
+       "snippet": "| 424285 | IPAD A16 WIFI 128GB BLU | | 424287 | IPAD A16 WIFI 128GB PNK | ... | 427278 | HONOR 400 LITE",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.ctfassets.net/hzxov1nxpus5/1xgrHwyQz72yOax1454Sz5/78b946371b18ca13579b92fce66dec5b/allegato-a.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.bechtle.com",
+       "ref_id": "turn1search19",
+       "snippet": "Product image of iPad (A16) shown as a stack of four colored backs (silver, yellow, pink, blue) with the front tablet in black bezel displaying",
+       "title": "iPad (A16) - Tech Specs – Apple Support (UK)",
+       "url": "https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/e9e19d2edbdb43248799f7cc237541e9/apple-ipad-a16-11-128-gb-kek-adatlap-1#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "cms-downloads.mmst.eu",
+       "ref_id": "turn1search20",
+       "snippet": "### iPad WiFi ... - A16 Chip ... UVP € 399.- ... - **iPhone 16 Pro 128GB:** Links unten groß abgebildetes graues Apple-Smartphone.",
+       "title": "# NEUERÖFFNUNG",
+       "url": "https://cms-downloads.mmst.eu/2rj3gcd43pmw/4hQOHBZw4eBG48lsqXUIxB/dfff7a8b70f332884b500cfa2d055a55/58491527_-_Binder_1.pdf?q=80#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "calnet-stage.att.com",
+       "ref_id": "turn1search21",
+       "snippet": "| Apple | iPad (A16) 2025 128GB - Blue | 6928E | $499.99 | $199.99 | ... | Apple | iPad Air 11-inch (M3) 2025",
+       "title": "CALNET_19.1_Equipment_04012025.xlsx",
+       "url": "https://calnet-stage.att.com/Uploads/Link/CALNET_19.1_Equipment_04012025p.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "resources.finalsite.net",
+       "ref_id": "turn1search22",
+       "snippet": "Front view has a black bezel and a screen displaying overlapping yellow, pink, blue, and gray oval shapes. ... | Apple iPad A16 11th Gen",
+       "title": "# iPADS\n\n<visual_element id=\"e1\">\nProduct images:",
+       "url": "https://resources.finalsite.net/images/v1770149815/conejousdorg/conejousdorg/conejousdorg/conejousdorg/conejousdorg/jmasmrc0440ap7zskgy7/MITechCatalogPY26-27.pdf#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.luxinformatique.be",
+       "ref_id": "turn1search23",
+       "snippet": "Apple iPad 11 2025 wifi 128gb blue ... Famille de processeur: Apple, Modèle de processeur: A16.",
+       "title": "Apple iPad 11 2025 wifi 128gb blue | PDF Download",
+       "url": "https://www.luxinformatique.be/fr/pr/apple-ipad-11-2025-wifi-128gb-blue/product-sheet#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news24",
+       "snippet": "11\" iPad (Wi-Fi/128GB): was $449 now $399 The 2025 iPad features a larger 11-inch (2360 x 1640) screen, A16 CPU, 12MP rear/front cameras, USB-C connectivity,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3_x_y6Zmxi0AgXKmLZ9JcX_zr4Zb_FFy0pQwU79pOa-IailWwKJP4JYXUbo7GNyEaEmaEr_KCGUmV9mTSO1WqWdPn98hT8hQeW1ecIxr7NrUgvGG_hOz9BXLQWaGUX33",
+       "title": "Apple's new devices are up for preorder, but these 21 deals are available now",
+       "url": "https://www.tomsguide.com/sales-events/apples-new-devices-are-up-for-preorder-but-these-21-deals-are-available-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news25",
+       "snippet": "Chromebook Plus 516: was $479 now $399 Display - 16 inchesProcessor - Intel i3RAM - 8GBStorage - 128GB ... iPad 11-inch (A16, 2025): was $449",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/flpVWP9d-qFWGULTRfk5eZMakDD_FYTgHky_KJoiHiOKydM1EZ-YCtmShy_iiLqrRwecv_rbIh0RbOOcSDLkqsiIutYv8UG68r3PDj1-d1rC6Y48SutQP_l39abozC4v",
+       "title": "The best back-to-school sales 2026: TechRadar's recommendations for laptops, headphones, essentials, and more",
+       "url": "https://www.techradar.com/seasonal-sales/the-best-back-to-school-sales-2026-techradars-recommendations-for-laptops-headphones-essentials-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news26",
+       "snippet": "Storage of 128GB is a bit miserly for the price, but battery life is solid. ... iPad A16 (2025): was $449 now $399 The brand-new",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FUEjQbTLWnQrvvw_hzWWYiXeprKJF4UWPnp1rFGsLaxclo76aXM734WKOJl_r8Jt9Fuhafgvr0oMbkjn1uuFmBzyZ9WULDiSsC3QCdxEi6_rwtqPRVBepowCObkdgwIB",
+       "title": "40+ top deals from the Best Buy Labor Day sale - TVs, appliances, laptops, headphones and more tech hand-picked by experts",
+       "url": "https://www.techradar.com/seasonal-sales/40-top-deals-from-the-best-buy-labor-day-sale-tvs-appliances-laptops-headphones-and-more-tech-hand-picked-by-experts"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 456",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/M9j4tLaPpYgNgxE-s7S1B2u2tXlp5D2j_7THCw4-VcvoclO1qZ9SMQp248WRKZAS_7cF5ZCPzYTVJBWZMrVhxMliX_vLJ4e0Xcfi10w1dbUrKVMxOWyYo-g-RCEdftRz",
+       "title": "Apple iPad 11th Gen Price in Lebanon | From $560 | OutGeeked",
+       "url": "https://outgeeked.net/products/apple-ipad-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 132",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Tt_WfgKgbvVm9r0wnOkIfxqxTeiXNY12uR0SZM1dPjeJBTxhpZ7Kypzhtvzj8TZG",
+       "title": "iPad price in Lebanon today: compare 14 electronics shops | SoukCompare",
+       "url": "https://soukcompare.com/electronics/ipad"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Apple iPad 11 A16 blue 128GB Lebanon MD4A4 price -bestbuy -tomsguide -techradar ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Apple iPad 11 A16 blue 128GB Lebanon MD4A4 price -bestbuy -tomsguide -techradar",
+       "961souq apple ipad 11 a16 chip 2025 blue lebanon 128gb Wi-Fi",
+       "Apple iPad 11 A16 128GB WiFi Lebanon new price Amhaz Trading Salloumcell Ranos blue",
+       "Apple iPad A16 128GB Lebanon used open box refurbished blue iPad 11 128GB WiFi site:lb OR \"Lebanon\""
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news12",
+       "snippet": "11\" iPad (WiFi/128GB): was $449 now $379 The 2025 iPad features a larger 11-inch (2360 x 1640) screen, A16 CPU, 12MP rear/front cameras, USB-C connectivity,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zOMX8igk5lfM83moZm5GklMrj4yzsAFs8ovm9upSfuMBO24ptvx-Sz-CylOH7Ke8Dz_smpewzy-mzLUBUz8sILayNVpbit-zS29No_vWzGPx6lhG-pj9KRDGcOTdRJxh",
+       "title": "Best iPad deals for December 2026",
+       "url": "https://www.tomsguide.com/news/ipad-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news13",
+       "snippet": "AirPods Pro 3 are sold out at Amazon and back to full price at Best Buy, but they're still available for $199 at Walmart. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/r0iVIoSXzTFEsyZdiigXKZ7IBaUtTcuWS1nRz3AFmlsFtH5KwJutiYD44Cd-6KRHlXECrYGstmuHXhRDwC14mFV-go14-eUDYuXCz9Mh78-e7obuYFPUeZleiaPR-o9r",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news14",
+       "snippet": "Idea Tab Pro (128GB): was $369.89 now $299.99 The Lenovo Idea Tab Pro is, for me, the best Android-powered tablet under $400, and Amazon's current",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4YU8rCmFzo6Jwyex17Vb4fdgWVaWzJaPZfgSJfU7hpV4GHath5qfOgXWs-7cvH7DJH39W8iTNQOFKW8fcq__gTkttmJNegHh_oj_uPSdbynC5H7XKKsyF_mF9obuTpOC",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news15",
+       "snippet": "Specifically, Apple's newest base model offers a 10.9-inch Liquid Retina display - even though Apple inexplicably markets the screen as 11 inches - a powerful",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tL9se3PbSE9Uqh767lWyiD5XeNKzRD4Drq3151i1fnCc0hZiV0tv-72zWgqrGp6E5lzLJypXZWjlLQVqNeVEzhE_Q7Rdbwfj1xQtGbtd8ctrvhqB5kcsLPK9Rx8xc1Rn",
+       "title": "The best cheap tablets {year}",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/best-cheap-tablets-top-budget-options-967277"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news16",
+       "snippet": "Weight: 475g | Dimensions: 24.9 x 17.95 x 0.7mm | OS: iPadOS 18 (at launch), runs iPadOS 27 | Screen size: 11 inches | Resolution:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/irHiF4Y1otouaYtQwgqH6mlhK06plj5WZobVNp5Uvt5HKy3JVaYJK6-B3EVCPsK_quFN86M6XbSX8tkYkxDHIrFkvXsdajivsagNpkkvDdlgiteJSfOyB7q2c-ZVRmx6",
+       "title": "The best tablet 2026",
+       "url": "https://www.techradar.com/news/best-tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news17",
+       "snippet": "That M5 chip makes the new iPad Pro just as fast as the very best MacBooks - in fact, the 2025 MacBook Pro is the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gLZqGRbFTz1XO8WK-SgmlsEDPclxB7ouqhonwqQngVj9KqJqofAMR-wG3qG5vNEW8ScmJzkRNs_FbzSAqxiRp69VbvDoTkjc9GlO8AQrn16ZVqfLbnLKYhd5wP_9y3mh",
+       "title": "The best iPad {year}",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/best-ipad-2016-how-to-choose-the-right-one-for-you-1322489"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news18",
+       "snippet": "Display: 11-inch (2360 x 1640) Liquid Retina display | CPU: Apple A16 Bionic | RAM: 4GB | Storage: 128GB, 256GB | Size: 9.79 x 7.07",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/815UMKU0I826AZhUxY0Uy9scG7Jn_SCphCUpIcseyZAFYS4qifDrt2ozg6lvBASnyhScbciDXm1NXYWU7y4Ipa9xKwB2SNo0pG-vRPA_r_xwjCBbUi-yg5dCq0VtgbuC",
+       "title": "These are the 4 best cheap tablets we tested that are fast, reliable and under $500",
+       "url": "https://www.tomsguide.com/best-picks/best-cheap-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search0",
+       "snippet": "Image: 961souq logo 961souq In stock Apple iPad 11\" - A16 Chip (2025) - Wi-Fi - 128GB / Blue",
+       "title": "Apple iPad 11\" - A16 Chip (2025) - Wi-Fi price in Lebanon - 961souq",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-11-a16-chip-2025-wi-fi-p2553050"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search1",
+       "snippet": "# Apple iPad A16 11\" 128GB 2025 White As of 24 Nov 2026, the Apple iPad 11 A16 128GB Wi-Fi costs from $430 at Amhaz",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ef1d9671-4839-47d5-9641-7280086eabd7"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search2",
+       "snippet": "As of 27 Nov 2026, the Apple iPad 11 A16 128GB Wi-Fi costs from $418 at 961Tech to $499 at the shops in Lebanon that",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d1e03c9d-e48e-4d5b-a4b6-a8bc69a79892"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search3",
+       "snippet": "### Apple iPad 11 (A16) - Blue/128GB",
+       "title": "Apple at Salloumcell - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/salloumcell.net/apple"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search4",
+       "snippet": "The Apple iPad A16 Chip 11\" – Wi-Fi Only – 2025 is a tablet for buyers comparing tablets in Lebanon. ... Image: 961tech logo 961tech",
+       "title": "Apple iPad A16 Chip 11″ – Wi-Fi Only – 2025 price in Lebanon - compare 4 stores",
+       "url": "https://www.bromlebnen.com/p/apple-ipad-a16-chip-11-wi-fi-only-2025-p92229"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn2search5",
+       "snippet": "Sold Out Apple iPad Pro 11\" (2025) - M5 Chip - WiFi$1,055.00 Sold Out Apple iPad 11\" - A16 Chip (2025) - Wi-Fi$427.00",
+       "title": "Apple iPad Pro, Air, Mini & More | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/apple-ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "istyle.com.lb",
+       "ref_id": "turn2search6",
+       "snippet": "* Image: iPad_A16_WiFi_Blue_PDP_Image_Position_1__en-AE ... Color - Blue [Input] Image: Disabled [Input] Image: Disabled [Input] Image: Disabled [Input] Image: Disabled Storage [Input] 128GB [Input] 2",
+       "title": "Buy iPad Wi-Fi 128GB - Blue (A16) Online in Beirut, Lebanon – iSTYLE Lebanon",
+       "url": "https://istyle.com.lb/products/2025-ipad-a16-md4a4qa-a"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn2search7",
+       "snippet": "Apple iPad 11\" - A16 Chip (2025) - Wi-Fi Call For Price",
+       "title": "Buy Apple iPad | Standard Model | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search8",
+       "snippet": "Internal: 128GB 6GB RAM, 256GB 6GB RAM, 512GB 6GB RAM ... Image: 961tech logo 961tech In stock Apple iPad 11″ A16 Wi-Fi ... Image: DSLR",
+       "title": "Apple 11-inch iPad A16 chip with Wi-Fi price in Lebanon - compare 4 stores",
+       "url": "https://www.bromlebnen.com/p/apple-11-inch-ipad-a16-chip-with-wi-fi-p363920"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn2search9",
+       "snippet": "Apple iPad Mini 7 128GB $439 1 store 5.1% Apple iPad 11 A16 128GB $445 ~~$469~~ 1 store 4.3% Apple iPad 11 2025 A16 11″",
+       "title": "Apple iPad 11\" 128GB Price in Lebanon — $439 | One Souq",
+       "url": "https://onesouqlb.com/product/1051-apple-ipad-11-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn2search10",
+       "snippet": "# iPad price in Lebanon ... * Apple iPad 11-inch A16 Wi-Fi 128GB – Blue Cheapest of 3 shops$435 ... * -16%iPad Pro M5 11\"",
+       "title": "iPad price in Lebanon today: compare 22 electronics shops | SoukCompare",
+       "url": "https://soukcompare.com/electronics/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search11",
+       "snippet": "3. iPad 11 (A16)128GB$435 Amhaz Trading 28 shops 18 for this config 90-day low $415 ... ›How much is the iPad 11 (A16) in Lebanon?",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage.afraa.shop",
+       "ref_id": "turn2search19",
+       "snippet": "128GB ... Technical dimension drawing of the iPad, shown in a perspective view with the display facing upward. ... - Width: 7.07 inches (179.5 mm)",
+       "title": "iPad 11-inch (A16) - Technical Specifications - Apple",
+       "url": "https://storage.afraa.shop/wp-content/uploads/2025/07/APPLE-iPad-Gen-11-2025-%D8%A7%D9%81%D8%B1%D8%A7%D8%B4%D8%A7%D9%BE.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "tmng-al.uspto.gov",
+       "ref_id": "turn2search20",
+       "snippet": "[ ] Apple iPad (A16) 11\" 2025 ... Apple - 11-inch iPad A16 chip with Wi-Fi - 128GB - Blue",
+       "title": "Non-Final Action [99297374]",
+       "url": "https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/99297374/office-action/OfficeAction8068129.pdf#page=64"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn2search21",
+       "snippet": "iPad Pro 11\" + 13\" ... 11th A16 Generation ... 128GB ... MD4A4 ... Apple Pencil Pro",
+       "title": "2025-09 Apple Range.cdr",
+       "url": "https://manuals.plus/m/1388b14b1f2497fcd037d7cfc456ad4be58633b400285fb9b0a98b8de1cafd8f.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search22",
+       "snippet": "Tablet computer developed by Apple released in 2025 ... 11th-generation iPad in Blue ... Storage | 128, 256 or 512 GB ... Improvements include the",
+       "title": "IPad (11th generation)",
+       "url": "https://en.wikipedia.org/wiki/IPad_%2811th_generation%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "c-data.co.il",
+       "ref_id": "turn2search23",
+       "snippet": "מפרט טכני- (A16 ,אינצ׳-11) iPad 2025 : שנת השקה ... 128GB ... (1 )דורApple Pencil-תומך ב",
+       "title": "מפרט טכני- (A16 ,אינצ׳-11) iPad",
+       "url": "https://c-data.co.il/images/uploaded/Nov%202024%20Products/iPad%2011-inch%20%28A16%29%202025%20-%20%D7%9E%D7%A4%D7%A8%D7%98%20%D7%98%D7%9B%D7%A0%D7%99.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.cuit.columbia.edu",
+       "ref_id": "turn2search24",
+       "snippet": "# iPad (11th Gen) Specifications ... <tr><td>LAUNCH</td><td>Announced</td><td>2025, March 04</td></tr> ... <tr><td>PLATFORM</td><td>Chipset</td><td>Apple A16 Bionic (4 nm)</td></tr> ... <tr><td>MEMORY",
+       "title": "# iPad (11th Gen) Specifications",
+       "url": "https://www.cuit.columbia.edu/sites/www.cuit.columbia.edu/files/content/CUIT%20Website%20Pages/Phone%20Specs/ipad11g.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mgs.net.au",
+       "ref_id": "turn2search25",
+       "snippet": "<tr><td>202</td><td></td><td>TABLET, APPLE iPAD A16 (2025) 11-INCH WI-FI 128GB - BLUE, MD4A4X/A<br>(RRP $599) (BOXED)<br>(SUBJECT TO INSURANCE CLAIM)<br>S/N:SD0CF7FQHDH</td><td></td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.mgs.net.au/catalogue.pdf?action=catalogue&d=3810#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit26",
+       "snippet": "[Tuesday October 14 2025] [+1 votes] ... The model \"MD4A4KN/A\" corresponds to the Apple iPad 11\" with the A16 chip, 128GB storage, and Wi-Fi only,",
+       "title": "Ipad A16 size?",
+       "url": "https://www.reddit.com/r/ipad/comments/1o6bjb1"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search27",
+       "snippet": "It uses the A16 chip and starts with the 128 GB storage capacity option and added the new 512 GB storage capacity option. ... March",
+       "title": "IPad",
+       "url": "https://en.wikipedia.org/wiki/IPad"
+      },
+      {
+       "type": "text_result",
+       "domain": "fr.wikipedia.org",
+       "ref_id": "turn2search28",
+       "snippet": "L'iPad de 11^{e} génération est disponible en trois capacités de stockage : 128 Go, 256 Go, et 512 Go. ... * « Un iPad 11",
+       "title": "IPad (11e génération)",
+       "url": "https://fr.wikipedia.org/wiki/IPad_%2811e_g%C3%A9n%C3%A9ration%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search29",
+       "snippet": "iPad (5th) | March 21, 2017 | iOS 10.3 | March 24, 2017 | March 27, 2018 | iPadOS 16.7.16 | May 11, 2026 |",
+       "title": "List of iPad models",
+       "url": "https://en.wikipedia.org/wiki/List_of_iPad_models"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube30",
+       "snippet": "# Apple 11 inch iPad A16 chip with Wi-Fi 128gb blue ... Published: 2025-07-31, 4575 views, 27 likes",
+       "title": "Apple 11 inch iPad A16 chip with Wi-Fi 128gb blue - YouTube",
+       "url": "https://www.youtube.com/watch?v=SJcXMu0Bt1U"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube31",
+       "snippet": "2025 iPad A16 (11th Gen) - Unboxing, Setup and Overview - Apple released an all new 11-inch iPad A16 the A16 CPU, has 6GB of",
+       "title": "2025 iPad A16 (11th Gen) - Unboxing, Setup and Overview - YouTube",
+       "url": "https://www.youtube.com/watch?v=mCm82_NvdJI"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search32",
+       "snippet": "List of Apple codenames ... * iPad (A16) – J481 (Wi-Fi), J482 (Cellular) * iPad (early 2027) – J581 (Wi-Fi), J582 (Cellular)",
+       "title": "List of Apple codenames",
+       "url": "https://en.wikipedia.org/wiki/List_of_Apple_codenames"
+      },
+      {
+       "type": "text_result",
+       "domain": "as.com",
+       "ref_id": "turn2news33",
+       "snippet": "Uno de ellos es este iPad A16 de 11 pulgadas, un modelo rápido y cómodo de usar, con 128 GB de almacenamiento y el chip",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/v8VKwAfyStS7WSUDBLj0XeOjVejGS3L6o7KVDmkaJfDPGBoMZWsYwnNBee2MMbNCkSmQWYLKCtnHzw8wFexpEd6n_RoFNlTa87eQtIW3HigUvJ9HHkgLV9Ul1MKulRLl5JG3ynzSth6hhRCCiWHAZ0Ynu1HSJwSm7af5WNyd74Yh_OeDOoj1NL0xnPgWL87wZrwYV5QI4qaLjVb5qy6Le5jIpGmMIvi480SBdW2tmq713M8P4HvTh-chzyBubcnDyEc4NpoNRnxyICaSVRA-6w",
+       "title": "Últimas horas del 'Choice Day' de AliExpress: ahorra más de 75 euros en este iPad A16",
+       "url": "https://as.com/showroom/ofertas/ultimas-horas-choice-day-aliexpress-ipad-16-barato-f202604-n/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ru.wikipedia.org",
+       "ref_id": "turn2search36",
+       "snippet": "IPad (11-го поколения) ... Дата выпуска | 4 марта 2025 года ... Процессор | 5-ядерный Apple A16 ... Флеш-память | 128, 256 или 512 ГБ",
+       "title": "IPad (11-го поколения)",
+       "url": "https://ru.wikipedia.org/wiki/IPad_%2811-%D0%B3%D0%BE_%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 561",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/MWxxaHF6w6DbngApLVJWKqYNzZxUcXrBgXsfQ7kCFyrKtK2l3RGpUuU2iyQbg_WLitmenDB_VhkcWHKc2tDeX-5ptMUQnVg5fT9nDgS74SqCUdEvlYpDeDyR_2LVlM5q9NQskVhuVnXAPKXN9IrwuA",
+       "title": "Buy Apple iPad A16 11-inch | Best Price in Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/products/ipad-a16-11-inch"
+      },
+      {
+       "type": "text_result",
+       "domain": "powershacklb.com",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 226",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Mr3ZYlxiksWgNVd8_sgZQZtXCA_VklzM_n_w_Q6hgNUv9L2PU1SifkxmB6vu0e-KESPJn1Cte3SS-xC2ssld1w",
+       "title": "iPad (A16) 11-inch — 11-inch Tablet, A16 chip | PowerShack Lebanon",
+       "url": "https://powershacklb.com/products/ipad-a16-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view2",
+       "snippet": "Total lines: 166",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn2view3",
+       "snippet": "Total lines: 144",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/G4MHemnvBAsWvJsVQ9C8MAm7mi5p8kMXdzCAOQ_3wD5ZdvIj3cnt8nV2Bt3mZIuIac1MTNpgutwhDKLS2_UwUdoP7JopWdva2Qj_vZeLOf55mCRU4GFtqG9yYqjAY96nNxo2OsmBSKXxRyXhUghx-Q",
+       "title": "Apple iPad 11-inch (A16, 2025) Wi-Fi 128GB price in Lebanon: $462, compare 2 shops | SoukCompare",
+       "url": "https://soukcompare.com/p/157330-apple-ipad-11-inch-a16-2025-wi-fi-128gb"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Apple iPad 11-inch A16 Wi-Fi 128GB\" \"Blue\" \"435\" lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Apple iPad 11-inch A16 Wi-Fi 128GB\" \"Blue\" \"435\" lebanon",
+       "\"Apple iPad 11″ A16 Wi-Fi\" 961tech lebanon",
+       "iPad 11 A16 128GB blue buy Lebanon shop \"$420\" OR \"$415\" OR \"$410\" OR \"$400\" -site:tomsguide.com -site:techradar.com -site:bestbuy.com -site:reddit.com -site:youtube.com",
+       "lebanon \"ipad a16\" \"128gb\" ipad 11 price mobile phone shop open box Black Friday December 2026 Beirut"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news12",
+       "snippet": "And they're very impressive buds for the price, especially if you like the more open-ear design. ... iPad Air 2026 11-inch (Wi-Fi + Cellular, 128GB):",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ICYrt7EG7HevkccdXV7VQ1m4O96bltxTrknWxW1Q2gsKkUYoHO5tCBNa94zrr9EJ-11m4W-f3CG58j8Vc_GSUktNUdRDLazUFagTREw6vNsCMdR7Bnbk_memYo5YSggS",
+       "title": "Black Friday is over, but these Apple deals are still available - save up to AU$652 on iPhones, iPads, Macs and more in Australia",
+       "url": "https://www.techradar.com/seasonal-sales/apple-black-friday-au-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news13",
+       "snippet": "Best iPad deals for December 2026 ... 11\" iPad (WiFi/128GB): was $449 now $379 The 2025 iPad features a larger 11-inch (2360 x 1640) screen,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-0BbtLu1BzVyTP50ckc8rv42BrUozSpJKeDDDi2IGRkapDxbCOvOU1WbBsV4oLqpj3zkhtIZ8iqRIiGGeE1i4P3_vXV5OeGV2qN-mYZ15EHnabIA_UqwCWEM-49wcjSr",
+       "title": "Best iPad deals for December 2026",
+       "url": "https://www.tomsguide.com/news/ipad-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn3news14",
+       "snippet": "With RAM shortages hiking tech prices across the globe, it's rare to see an iPad under $400 these days. ... Apple's standard iPad is still",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UtFeFyPUTLID3EJjOIWKBd907qofu6RdYZCxuDR1biDouAWkadSotTa6BU4aCaB-hsuMtvL2COv8cLyZVcW2h5AoXY5E-AAsOdiSVu7pOan4gAqprSkFFQVRZNEs_sxx",
+       "title": "I'm calling it: this is the best iPad Cyber Monday deal of the year",
+       "url": "https://www.creativebloq.com/news/im-calling-it-this-is-the-best-ipad-cyber-monday-deal-of-the-year"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search0",
+       "snippet": "As of 27 Nov 2026, the Apple iPad 11 A16 128GB Wi-Fi costs from $418 at 961Tech to $499 at the shops in Lebanon that",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d1e03c9d-e48e-4d5b-a4b6-a8bc69a79892"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search1",
+       "snippet": "3. iPad 11 (A16)128GB$435 Amhaz Trading 28 shops 18 for this config 90-day low $415 ... ›Where can I buy an iPad in Lebanon? ...",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn3search2",
+       "snippet": "tablet | Shop | Price | ... Apple iPad (11th Gen, 11-inch, 2025) | A16 Chip, Liquid Retina Display, All Screen Design, 4K Video and",
+       "title": "Apple Ipad 11 A16 128GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/94337164-e405-49cd-8e03-01989cf7fe3f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search3",
+       "snippet": "### Apple iPad 11\" - A16 Chip (2025) - Wi-Fi - 128GB - Blue",
+       "title": "Tablets at Mobilezone LEB - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/mobilezone-leb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search4",
+       "snippet": "# Apple iPad 11\" - A16 Chip (2025) - Wi-Fi - 128GB / Blue ... Buying from a Lebanese shop? ... Lowest 415 USD on",
+       "title": "Apple iPad 11\" - A16 Chip (2025) - Wi-Fi price in Lebanon - 961souq",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-11-a16-chip-2025-wi-fi-p6731"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search5",
+       "snippet": "As of 29 Nov 2026, the Apple iPad 11 A16 256GB Wi-Fi costs from $540 at GCS Computers Pro to $600 at the shops in",
+       "title": "Apple iPad 11 A16 256GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a8bce530-f3ab-4463-9f8b-c7f55746b71f"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search6",
+       "snippet": "Apple iPad 11\" 128GB price comparison in Lebanon (November 19, 2026) ... Apple iPad Mini 7 128GB $439 1 store 5.1% Apple iPad 11 A16",
+       "title": "Apple iPad 11\" 128GB Price in Lebanon — $439 | One Souq",
+       "url": "https://onesouqlb.com/product/1051-apple-ipad-11-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search7",
+       "snippet": "Image: ipad a16 100% 128 7 ... USD 420 ... Brand Apple Ipad",
+       "title": "ipad a16 100% 128 - Laptops, Tablets, Computers - 117058134",
+       "url": "https://www.olx.com.lb/ad/ipad-a16-100-128-ID117058134.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search8",
+       "snippet": "# A16 Ipad in Lebanon ... * Image: ipad 11 A16 used for sale 420$ ... * Image: New IPAD 11 A16 128/256GB",
+       "title": "A16 Ipad in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-a16-ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search9",
+       "snippet": "# iPad price in Lebanon (December 2026) ... 6 Apple iPad 11 A16 128GB 128GB Sold by 2 stores · cheapest at Mtech from$535 ...",
+       "title": "iPad Price in Lebanon (Dec 2026) — All Models Compared",
+       "url": "https://onesouqlb.com/guides/ipad-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search10",
+       "snippet": "Compare 961Tech Cidea Android Kids Smart Tablet 7$45 Compare 961Tech Cidea CM517 Smart Tablet$65 Compare 961Tech Samsung Samsung Galaxy Tab A11$150 Compare 961Tech Apple Used",
+       "title": "961Tech - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/43?cat=tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search11",
+       "snippet": "128GB 8GB RAM$170 compare 16 Cheapest of 16 · up to $220 Compare Beytech cheapest of 15 shops+14 Samsung Samsung Galaxy Tab A11 Plus 256GB",
+       "title": "All Tablets in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.akhbar-alkhaleej.com",
+       "ref_id": "turn3search15",
+       "snippet": "العدد (17772) – السنة الحادية والخمسون – الخميس 9 جمادى الآخرة 1448هـ – 19 نوفمبر 2026م. ... **Apple iPad** - iPad A16، سعة 128GB، Wi-Fi.",
+       "title": "الصفحة 7\n\n**أخبار الخليج**\n\nالعدد (17772) – السنة",
+       "url": "https://media.akhbar-alkhaleej.com/source/17772/pdf/1-Supplime/17772.pdf?fixed3=#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdnprod.mafretailproxy.com",
+       "ref_id": "turn3search16",
+       "snippet": "| Apple tablet iPad A16 | Ð 1269 | -9% | Ð 1399 | 11\" || Wi‑Fi || 128 GB Memory; Also available: 256 GB",
+       "title": "Untitled",
+       "url": "https://cdnprod.mafretailproxy.com/assets/files/DSF_2_Leaflet_20_P_LR_acf6f009d6.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.e-sei.com",
+       "ref_id": "turn3search17",
+       "snippet": "## iPad 10,2” (sauf v11 : 11”) ... | 128 Go | 410 € | N : 510 € | ... **Apple AI Compatible :",
+       "title": "# TARIF Juin 2026 - iPad Neufs & Reconditionnés (Garantie 1 an)",
+       "url": "https://www.e-sei.com/les_occasions_du_mois.pdf#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdnprod.mafretailproxy.com",
+       "ref_id": "turn3search18",
+       "snippet": "Each offer includes a brand logo, product image, red promotional price box, discount percentage, crossed-out previous price, specification strip, and product name in English and",
+       "title": "Untitled",
+       "url": "https://cdnprod.mafretailproxy.com/assets/files/DSF_3_Leaflet_30_Dec_LR_9ca06e05a5.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.cuit.columbia.edu",
+       "ref_id": "turn3search19",
+       "snippet": "# iPad (11th Gen) Specifications ... <tr><td>PLATFORM</td><td>Chipset</td><td>Apple A16 Bionic (4 nm)</td></tr> ... <tr><td>MEMORY</td><td>Internal</td><td>128GB 6GB RAM, 256GB 6GB RAM, 512GB 6GB RAM<",
+       "title": "# iPad (11th Gen) Specifications",
+       "url": "https://www.cuit.columbia.edu/sites/www.cuit.columbia.edu/files/content/CUIT%20Website%20Pages/Phone%20Specs/ipad11g.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.cellularrecycler.com",
+       "ref_id": "turn3search20",
+       "snippet": "# PRICING GUIDE, OCT, 2026 ... ## APPLE (iPhone) ... | A2068 128GB iPad Pro 11 2nd gen | $53.75 | ... | A3354 128GB",
+       "title": "NCOA-PG-OCT-2026-updated",
+       "url": "https://www.cellularrecycler.com/ncoa/library/priceGuide.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news21",
+       "snippet": "Black Friday iPad deals: save big on iPad A16, iPad Air, iPad Pro, and more ... iPad 11-inch (A16, 2025): was $449 now $379 Apple's",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/v22D8noakcr72zF_f81KKK9r7T9G7j9PMXw6p8P8HzFXR2rmzXFWC0aDQwontYgYFttx4e9gvwkptUk62-CwwQ5bu750SojDmkq0izE-CtPE9UCRvg-Z1W7g09z9E1EN",
+       "title": "Black Friday iPad deals: save big on iPad A16, iPad Air, iPad Pro, and more",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-ipad-deals-save-big-on-ipad-a16-ipad-air-and-ipad-pro-plus-discounts-on-the-brand-new-oled-ipad-mini"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news22",
+       "snippet": "Right now, you can grab the incredible Sony WH-1000XM6 for a record-low price in the Best Buy Black Friday sale. ... That equals the biggest",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zSnP1mHf-yp0KqJ_-8tAs1MOkd1mIfU-Dg89rFG7zZNxy6XUi_EMxPdIV2qsj7aRMDVsrmozpfnJbLuXBum4zt1DO5kt--1lvhVFECH0w4yvksye2a3Kv66R7pI22-ve",
+       "title": "21 top deals from the Best Buy Black Friday sale - HP laptops, LG OLED TVs, cheap PS5 games, MacBooks, Sony headphones, and more",
+       "url": "https://www.techradar.com/seasonal-sales/21-top-deals-from-the-best-buy-black-friday-sale-hp-laptops-lg-oled-tvs-cheap-ps5-games-macbooks-sony-headphones-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news23",
+       "snippet": "Best Buy's currently hosting a massive 'Techtober' sale until this Sunday, so there isn't long left to score what are quite possibly some of the",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/BBTewjpGVFqrpq95iMAoPM-1920-80.jpg",
+       "title": "PSA: Best Buy's 'Techtober' sale ends this Sunday - here are 50+ tech deals I'd buy on Apple, TVs, laptops, Google Pixel 11, and more",
+       "url": "https://www.techradar.com/seasonal-sales/psa-best-buys-techtober-sale-ends-this-sunday-here-are-50-tech-deals-id-buy-on-apple-tvs-laptops-google-pixel-11-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 148",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WKtEyQ6tzy30y2nmmkWTykaxHufVd1VCBhMiBuh1yYt1f03k3QnwwTD8K19hWC2ZbqstAn6I5kIkLoSLfuA3ke3PuclPueQE6kiqVl4ZrPs",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d1e03c9d-e48e-4d5b-a4b6-a8bc69a79892"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 134",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IlPPIwj_XcKp7dKVyDPl9zR-G-2eGaLMEIlJTrmCiPHG4aOwfucmwJ-HlU46OABG10uj9dyOGcnnyOD49Oh-EF_KZ1RttgYo3-p1CS_iEed0pdydxcG_VrZX6Zkxw0E_w7t5-0lnr-JAx7XGWhrdjKXhYsEWJ5BDV8qtbVqkHKg",
+       "title": "Apple iPad Pro, Air, Mini & More | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/apple-ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 561",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cCe3-wCWJNtr10UOrYcoLEMuOSNUI7dSYr49-wOPjOZ1u8-Bb6hkMK1xFxiS3rP6WJjuLAGPqNZI1M2aeiwojZ-uWqgAlWT3rbOh3S6Wpmkii4zht7IlHet3rTDrWAC_jYFvQmC3TnqCIEFZbOb7fg",
+       "title": "Buy Apple iPad A16 11-inch | Best Price in Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/products/ipad-a16-11-inch"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3view3",
+       "snippet": "Total lines: 200",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/--HlVT5VmILXz61gCBUpPmCuPQ9h-eP_nWDpqyXdT4NcYbtgJ88f8tlF59lycO1rM-MyLduIx0an8Z4X2Gpk3w",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0cc374f5-e4dc-4ed3-8ce5-103402b67ee3"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "GCS Computers Pro Apple MD4A4LL/A A3354 iPad 128Gb WiFi blue Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "GCS Computers Pro Apple MD4A4LL/A A3354 iPad 128Gb WiFi blue Lebanon",
+       "Apple iPad 11 128GB A16 blue Lebanon site:961tech.net OR site:amhaztrading.com OR site:mobilezone-leb.com OR site:gcscomputerspro.com",
+       "\"Apple iPad 11-inch A16 Wi-Fi 128GB\" lebanon site:soukcompare.com"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search0",
+       "snippet": "Apple (MD4A4LL/A) A3354 iPad 128Gb WiFi 2025 11\" - A16 Bionic chip - Blue↓ 128GB | GCS Computers Pro | $359 | View →",
+       "title": "Apple iPad 11 A16 256GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a8bce530-f3ab-4463-9f8b-c7f55746b71f"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search1",
+       "snippet": "Apple (MD4A4LL/A) A3354 iPad 128Gb WiFi 2025 11\" - A16 Bionic chip - Blue↓ 128GB | GCS Computers Pro | $359 | View →",
+       "title": "Apple iPad 11 A16 256GB Price in Lebanon - 9 Shops | LebTech",
+       "url": "https://lebtechlb.com/product/a60b6185-2cc3-4e7a-a2ed-c96c304b324b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search2",
+       "snippet": "Apple (MD4A4LL/A) A3354 iPad 128Gb WiFi 2025 11\" - A16 Bionic chip - Blue↓ 128GB | GCS Computers Pro | $359 | View →",
+       "title": "Apple Ipad 11 A16 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0506ef3d-1ca2-46a1-ac5b-0cf787d70997"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn4search3",
+       "snippet": "# iPad price in Lebanon ... * Apple iPad 11-inch A16 Wi-Fi 128GB – Blue Cheapest of 3 shops$435",
+       "title": "iPad price in Lebanon today: compare 22 electronics shops | SoukCompare",
+       "url": "https://soukcompare.com/electronics/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn4search4",
+       "snippet": "# Apple iPad 11-inch (A16, 2025) Wi-Fi 128GB",
+       "title": "سعر Apple iPad 11-inch (A16, 2025) Wi-Fi 128GB في لبنان: $465، قارن 3 متاجر | SoukCompare",
+       "url": "https://soukcompare.com/ar/p/157330-apple-ipad-11-inch-a16-2025-wi-fi-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn4search5",
+       "snippet": "* Apple iPad 11-inch A16 Wi-Fi 128GB – Blue الأرخص بين 3 متاجر$435",
+       "title": "سعر آيباد في لبنان اليوم: قارن 22 متجراً | SoukCompare",
+       "url": "https://soukcompare.com/ar/electronics/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "gcscomputerpro.com",
+       "ref_id": "turn4search6",
+       "snippet": "Apple (MD4H4LL/A) A3354 iPad 256Gb WiFi 2025 11\" - A16 Bionic chip - Blue",
+       "title": "GCS | Apple (MD4H4LL/A) A3354 iPad 256Gb WiFi 2025 11\" - A16 Bionic chip - Blue",
+       "url": "https://gcscomputerpro.com/shop/products/apple-md4h4ll-a-a3354-ipad-256gb-wifi-2025-11-a16-bionic-chip-blue"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn4search7",
+       "snippet": "* Apple iPad 11-inch A16 Wi-Fi 128GB – Blue الأرخص بين 3 متاجر$435 * Apple iPad 11-inch (A16, 2025) Wi-Fi 128GB الأرخص بين متجرين$462",
+       "title": "أسعار أجهزة لوحية في لبنان: قارن 35 متجراً | SoukCompare",
+       "url": "https://soukcompare.com/ar/electronics/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "compuonelb.com",
+       "ref_id": "turn4search8",
+       "snippet": "### iPad 11 (128GB, A3354) – Powerful Apple Tablet in Lebanon ... With 128GB of storage, you’ll have plenty of space for apps, files, and",
+       "title": "IPAD 11 128GB A3354 | CompuOne Lebanon",
+       "url": "https://compuonelb.com/ipad-11-128gb-a3354/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn4search9",
+       "snippet": "Storage: 128 GB ... Pink Silver Blue ... The Apple iPad 11th Gen is a 10.9-inch tablet. ... * Model: A3354",
+       "title": "Apple iPad 11th Gen 10.9\" | CyberPlus",
+       "url": "https://cyberpluslb.com/products/apple-ipad-11th-gen-10-9"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn4search10",
+       "snippet": "* Apple iPad 11-inch (A16) 128GB (11th Gen, 2025) Brand New 1 Year موبايل ليب$458 ... * Apple iPad 11, 128 GB, WIFI, 11\" Liquid",
+       "title": "سعر آيباد في لبنان اليوم: قارن 22 متجراً | SoukCompare (صفحة 2)",
+       "url": "https://soukcompare.com/ar/electronics/ipad?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "media2store2.blob.core.windows.net",
+       "ref_id": "turn4search12",
+       "snippet": "<td>14-inch MacBook Pro: Apple M5 chip with 10-core CPU and 10-core GPU, 32GB, 1TB SSD - Silver (Packaged in a 5-pack)</td> ... <td>MD7G4LL/A</td> ... <td>iPad",
+       "title": "Apple US Education Institution Price List - 3-6-2026",
+       "url": "https://media2store2.blob.core.windows.net/storage/item_spec/25/256010.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn4search11",
+       "snippet": "# Apple ipad 11 128GB + WiFi – BLUE (MD4A4) ... MD4A4 APPLE IPAD 11 128GB WIFI BLUE",
+       "title": "Apple ipad 11 128GB + WiFi - BLUE (MD4A4) - Rano Cell",
+       "url": "https://ranocell.com/product/md4a4-apple-ipad-11-128gb-wifi-blue/"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn4search13",
+       "snippet": "<tr><td>62452376</td><td>195950086461</td><td>APPLE IPAD 11 A16 CHIP WI-FI 128GB BLUE MD4A4LL A3354</td><td>11.00</td><td>480.00</td><td>7 DIAS</td></tr> ... <tr><td>62453289</td><td>195950784688</td>",
+       "title": "P:\\PROFIT_A\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/20e00b97-215b-4cad-842e-8235da8c17cb/BOLEITA%20TECNO-HOGAR%2002-07-26.pdf?ver=1783020009443#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn4search14",
+       "snippet": "| 92221 | 195950086928 | APPLE 11 INCH IPAD A16 CHIP WIFI 128GB PINK | 2.00 | 500.00 | 7 DIAS | | 62452376 |",
+       "title": "P:\\PROFIT_A\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/c76a844e-b6c2-44b3-9f58-1155094cdeb4/BOLEITA%20TECNO-HOGAR%2006-06-26.pdf?ver=1780771794573#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn4search15",
+       "snippet": "| 62452376 | 195950086461 | APPLE IPAD 11 A16 CHIP WI-FI 128GB BLUE MD4A4LL A3354 | 11.00 | 480.00 | 7 DIAS | ... |",
+       "title": "P:\\PROFIT_A\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/2f45b475-da9a-4004-aa17-22384767574e/BOLEITA%20TECNO-HOGAR%2004-07-26.pdf?ver=1783180935557#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn4search16",
+       "snippet": "<tr><td>92221</td><td>195950086928</td><td>APPLE 11 INCH IPAD A16 CHIP WIFI 128GB PINK</td><td>3.00</td><td>530.00</td><td>7 DIAS</td></tr> <tr><td>62452376</td><td>195950086461</td><td>APPLE IPAD 11 ",
+       "title": "P:\\PROFIT_A\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/a7e03887-6596-4cd1-8a6d-a534fd4c1de6/BOLEITA%20TECNO-HOGAR%2011-04-26.pdf?ver=1775917255446#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn4search17",
+       "snippet": "| 92221 | 195950086928 | APPLE 11 INCH IPAD A16 CHIP WIFI 128GB PINK | 3.00 | 480.00 | 7 DÍAS | | 62452376 |",
+       "title": "P:\\PROFIT_A\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/e5515fc2-3ad2-4acb-9fb2-6ebadd1d14bc/BOLEITA%20TECNO-HOGAR%2011-07-26.pdf?ver=1783779786214#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 148",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VTgOsqDX0N7WBw1cwz6ICkx-qezZxEs_v3u7MjiICIgY3Lpc3PSl3XOV8pBYuiZm0fyApu7fIQx5TyJDN1SEfNlwKRSqLNAaI7i_HUhUV8w",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d1e03c9d-e48e-4d5b-a4b6-a8bc69a79892"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 203",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vFt5jYLeKuTGq1FAcvIbHtPTXoeDNzVAkmo9w5rEUTKE7eYJ6huXYVjHWHbmhM0YioPCBUEtoMwMOr3TpBETsg",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0cc374f5-e4dc-4ed3-8ce5-103402b67ee3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4view2",
+       "snippet": "Total lines: 357",
+       "title": "A16 Ipad in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-a16-ipad/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:gcscomputerpro.com/shop/products \"md4a4\" iPad blue 128gb ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:gcscomputerpro.com/shop/products \"md4a4\" iPad blue 128gb",
+       "site:olx.com.lb \"ipad a16 blue 28gb\" OR \"Ipad 11th generation (A16),128Gb\""
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search0",
+       "snippet": "* Image: Ipad 11th generation (A16),128Gb ... * Image: Apple iPad mini 8th Gen 128GB A20 Pro Chip",
+       "title": "Ipad Tablets in Beirut, Classifieds in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/beirut/q-ipad-tablets/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search1",
+       "snippet": "* Image: Ipad 11th generation (A16),128Gb",
+       "title": "Ipad11 - Electronics & Home Appliances for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/q-ipad11/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search2",
+       "snippet": "* Image: Ipad 11th generation (A16),128Gb ... * Image: Apple iPad Pro 11\" A12Z 512GB WiFi - Silver",
+       "title": "Ipad 11 - Laptops, Tablets, Computers for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/q-ipad-11/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search3",
+       "snippet": "* Image: Ipad 11th generation (A16),128Gb ... * Image: Apple iPad mini 8th Gen 128GB A20 Pro Chip",
+       "title": "Ipad Apple - Laptops, Tablets, Computers for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/beirut/q-ipad-apple/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search4",
+       "snippet": "* Image: Ipad 11 A16 + apple warranty + box (open box) ... * Image: ipad a16 blue 28gb",
+       "title": "A16 Ipad in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-a16-ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search5",
+       "snippet": "* Image: Ipad 11th generation (A16),128Gb ... * Image: Apple iPad Air 1st Generation – 16GB – Model A1474 –",
+       "title": "ايباد - الكترونيات وأجهزة منزلية للبيع في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/electronics-home-appliances/q-%D8%A7%D9%8A%D8%A8%D8%A7%D8%AF/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search6",
+       "snippet": "* Image: Ipad 11th generation (A16),128Gb ... * Image: Apple iPad Air 1st Generation – 16GB – Model A1474 –",
+       "title": "Ipad Apple Used in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/q-ipad-apple-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search7",
+       "snippet": "* Image: ipad a16 blue 28gb",
+       "title": "برج البراجنة in Beirut, Classifieds in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/beirut/q-%D8%A8%D8%B1%D8%AC-%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D8%AC%D9%86%D8%A9/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search8",
+       "snippet": "* Image: Ipad 11th generation (A16),128Gb ... * Image: Apple iPad Air 1st Generation – 16GB – Model A1474 –",
+       "title": "Ipad Used - Laptops, Tablets, Computers for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/q-ipad-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search9",
+       "snippet": "* Image: Apple iPad 9th Generation – 64GB ... * Image: Ipad 11th generation (A16),128Gb",
+       "title": "Apple Ipad 5 - Electronics & Home Appliances for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/q-apple-ipad-5/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search10",
+       "snippet": "* Image: Apple iPad 11th Generation (A16) | 128GB | Silver | Like New",
+       "title": "New Laptop - Laptops, Tablets, Computers for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/beirut/q-new-laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search11",
+       "snippet": "* Image: apple ipad air 16Gb ios 12.5 ... * Image: ipad a16 blue 28gb",
+       "title": "Ipad 4 in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-ipad-4/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 203",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ce7zWC3S9pnP07Gx-W2IfkKafNflFgnScNcEDIx0kHZs12fKMSiqK6l3WABGTqs1ZFQbb5r1cEuxN0xKDgd4hoODuzIwhWYu09LsCgFO9UspCNSS_-PKDzH48t71LcG4KbO64F4Dc8ploN8X2vAs5OGurFWncm62VnRiUp2CSFk",
+       "title": "Apple iPad 11 A16 256GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a8bce530-f3ab-4463-9f8b-c7f55746b71f"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 203",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ytSVI9jnauGuQ9Sh2-mt9EkDaPgh3f9W8_ZOgJTZexossmyF0OzkxaMRSYec4hRMymUZec_WkUzabfSdy2brSg",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0cc374f5-e4dc-4ed3-8ce5-103402b67ee3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5view2",
+       "snippet": "Total lines: 781",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jrpUKhUIRpdxtv9BDsbGR3pn5KIcV_-N3-_LbmCiOOZ4D_qzEjMZ6p2Fpv-0R3SH2gJBKOrUQcviyY7xK0qtEQ",
+       "title": "Tablets at Mobilezone LEB - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/mobilezone-leb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5view3",
+       "snippet": "Total lines: 804",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1vhGhy_5MGWmIMj4mHBNgjQyeBIF16i_LlbkXOHNfEG8syCppX4pNbf7ElBKE4lNhjRUwe861WfY1W0aDUVkkA",
+       "title": "Apple at Salloumcell - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/salloumcell.net/apple"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn5view4",
+       "snippet": "Total lines: 128",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/N_SuxKDh8OgIVgJ3bOL431z3SjJNrlLp5smtPOBInqyiDRiPkGh0081c9fwJdhTL8xX_2jIqVC5nj277d4OavunHfQXEXMhg567Q_ZBfPM21VmkFXfjpST73mpMgnAt-4ncu8qpWjHcfVEKzl6jYHg",
+       "title": "سعر آيباد في لبنان اليوم: قارن 13 متجراً | SoukCompare",
+       "url": "https://soukcompare.com/ar/electronics/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn5view5",
+       "snippet": "Total lines: 397",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qyLmLTh0sJO8bP5InJ2_V7urcHy81BVvAyEP98pmmMuXJQaZXlu5wwsraZhHto0o3W-t6udN3TdpOi8hMwjjp-R-u1p4bdxHhYr8XhMW2sCAWvCu-m4XeAWFgmOL9217ifgvOiYoc4UIQaSd8tV7fA",
+       "title": "Apple iPad 11th Gen 10.9\" | CyberPlus",
+       "url": "https://cyberpluslb.com/products/apple-ipad-11th-gen-10-9"
+      },
+      {
+       "type": "text_result",
+       "domain": "compuonelb.com",
+       "ref_id": "turn5view6",
+       "snippet": "Total lines: 641",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Dx9Qu8M8uL13L0L9Ufe_z6Lil716y_kl1AD3qUkTS7gcunv7fSn22bsIb3A2xMb6wwRmxb8ZzMLOfRYbIn9Fx6-vpPW_35KOjdJfZgkV8d6xdZP_aZ6cr41IRyQeQRFNTqvFtTx2EACiblaSDXrVW3ADo0VldSw5I2etMsxXcy0",
+       "title": "IPAD 11 128GB A3354 | CompuOne Lebanon",
+       "url": "https://compuonelb.com/ipad-11-128gb-a3354/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://gcscomputerpro.com/shop/products/apple-md4a4ll-a-a3354-ipad-128gb-wifi-2025-11-a16-bionic-chip-blue",
+     "action": {
+      "type": "open_page",
+      "url": "https://gcscomputerpro.com/shop/products/apple-md4a4ll-a-a3354-ipad-128gb-wifi-2025-11-a16-bionic-chip-blue"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "gcscomputerpro.com",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 48",
+       "title": "Loading...",
+       "url": "https://gcscomputerpro.com/shop/products/apple-md4a4ll-a-a3354-ipad-128gb-wifi-2025-11-a16-bionic-chip-blue"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view1",
+       "snippet": "Total lines: 203",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mYgWdwfhQa7LinYVFC4lxqbIlUBgxC9i2A34Ax-3DtN1C2qlDXDu8ta9j-qs0igumQMtubTmfd4NVAoxKPopog",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0cc374f5-e4dc-4ed3-8ce5-103402b67ee3"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn6view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view3",
+       "snippet": "Total lines: 203",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vdvRYXWqi1JQuXTfxJ9kpfRc66Gj_Psmm1R8bM0JCPvxzfB9-Uk3qiM3YMaU3pWkuXChfamORO4141ejB1gkNHv2TmUGZzpXJmvN1ErR0hf6oan2NWI2rl3VAGsHyTFLtQ5lB5QskUkeyCqvl86i5w",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2daedb17-403e-4713-9489-9a30a04acf39"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn6view4",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn6view5",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:olx.com.lb/ad \"Ipad 11 - 128GB & Ipad 10 - 256GB\" Rita cell ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:olx.com.lb/ad \"Ipad 11 - 128GB & Ipad 10 - 256GB\" Rita cell",
+       "site:olx.com.lb/ad ipad \"Kaskas\" \"A16\" 128",
+       "site:olx.com.lb/ad \"ipad a16\" \"Borj el Barajneh\" Blue",
+       "site:mobilezone-leb.com apple ipad 11 a16 2025 128gb blue OR site:salloumcell.net apple ipad 11 a16 128gb blue"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7search0",
+       "snippet": "# Ipad 10 in Lebanon ... * Image: New IPAD 11 A16 128/256GB ... Kaskas, Beirut•1 week ago",
+       "title": "Ipad 10 - Laptops, Tablets, Computers for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/q-ipad-10/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7search1",
+       "snippet": "# برج البراجنة in Borj el Barajneh ... * Image: ipad a16 blue 28gb",
+       "title": "برج البراجنة - Laptops, Tablets, Computers for sale in Borj el Barajneh | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/borj-el-barajneh/q-%D8%A8%D8%B1%D8%AC-%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D8%AC%D9%86%D8%A9/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7search2",
+       "snippet": "# Used Ipad in Lebanon ... * Image: ipad a16 blue 28gb ... Borj el Barajneh, Beirut•1 week ago",
+       "title": "Used Ipad - Laptops, Tablets, Computers for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/q-used-ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7search3",
+       "snippet": "# Ipad 128gb in Lebanon ... * Image: ipad a16 blue 28gb ... Borj el Barajneh, Beirut•3 weeks ago",
+       "title": "Ipad 128gb in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-ipad-128gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7search4",
+       "snippet": "# Ipad in Lebanon ... * Image: New IPAD 11 A16 128/256GB ... Kaskas, Beirut•3 days ago",
+       "title": "Ipad in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7search5",
+       "snippet": "* Image: ipad a16 blue 28gb ... Borj el Barajneh, Beirut•1 week ago",
+       "title": "A. in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-a./?page=186"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7search6",
+       "snippet": "مستعمل in Borj el Barajneh ... * Image: ipad a16 blue 28gb ... * Image: Adidas X Speedportal.3 TF Al Rihla",
+       "title": "...مستعمل in Borj el Barajneh, Classifieds in Borj el Barajneh | olx Lebanon",
+       "url": "https://www.olx.com.lb/borj-el-barajneh/q-...%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7search7",
+       "snippet": "* Image: Ipad 11 - 128GB & Ipad 10 - 256GB ... Image: Rita Cell Image: Verified Badge Verified Business * Image: S10 Lite X400",
+       "title": "السعر - Electronics & Home Appliances for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/q-%D8%A7%D9%84%D8%B3%D8%B9%D8%B1/?page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7search8",
+       "snippet": "* Image: Apple iPad 11th Generation (A16) | 128GB | Silver | Like New ... Kaskas, Beirut•3 weeks ago",
+       "title": "Ipad 11 - Laptops, Tablets, Computers for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/beirut/q-ipad-11/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7search9",
+       "snippet": "* Image: Apple iPad Air 11\" (A2903) – M2 Chip | 512GB | Wi-Fi + Cellular (5G) ... * Image: Ipad 11 - 128GB &",
+       "title": "Ipad 11 - الكترونيات وأجهزة منزلية للبيع في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/electronics-home-appliances/q-ipad-11/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7search10",
+       "snippet": "Image: Rita Cell Image: Verified Badge حساب عمل موثوق ... * Image: Ipad 11 - 128GB & Ipad 10 - 256GB",
+       "title": "Rita في لبنان ، إعلانات مبوبة في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/ads/q-rita/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7search11",
+       "snippet": "* Image: ipad a16 blue 28gb ... Borj el Barajneh, Beirut•3 weeks ago ... Borj el Barajneh, Beirut•3 weeks ago",
+       "title": "Laptop 4gb in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-laptop-4gb/?page=2"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn7view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn7view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn7view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn7view3",
+       "snippet": "Total lines: 628",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bIBC9wdgiTohoOkop9XljFX4GXDohOcfT3ZejiV8rnxdIhGys3_rLEr3mlcbqWivfQtBUZkeQzfMJ1P92uoAZ589G4uzaIZONrkRVRa5A3G6ROw9jHusU3jIO3655iAgwhm7dDhUteAtwniwzPTdSw",
+       "title": "Mr. Phone | Product View Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/product_view/5573"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn7view4",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "abedtahan.com",
+       "ref_id": "turn7view5",
+       "snippet": "Total lines: 1576",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/m2t4mkB1gsxFewbiRXsdioVmwcjGlBLGVvfGXXTr8fgD7eKmVgUIOe9mGzONzf45_mTVzQiNx6v1fYt-VH3lZW_MA1jNGpunKHf_QnJ57fthWMrkAAp65lm55vavZWkQ",
+       "title": "iPad (A16) 11'' 128GB - Blue – Abed Tahan",
+       "url": "https://abedtahan.com/products/ipad-a16-11-128gb-blue"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Rita Cell Haret Hreik Apple iPad 11 128 used 340 Lebanon blue phone ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Rita Cell Haret Hreik Apple iPad 11 128 used 340 Lebanon blue phone",
+       "\"apple ipad 11\" \"a16\" \"128GB\" Lebanon \"In stock\" retailer tablet -site:lebtechlb.com -site:bromlebnen.com -site:tomsguide.com -site:techradar.com -site:bestbuy.com",
+       "\"ipad 11\" \"a16\" \"128\" site:961tech.com OR site:mobilezone-leb.com OR site:salloumcell.net OR site:najemstarcall.com lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search0",
+       "snippet": "Rita Cell ... Haret Hreik, Baabda 23 hours ago ... * Image: Ipad 11 - 128GB & Ipad 10 - 256GB ... USD 340",
+       "title": "Rita Cell | OLX",
+       "url": "https://www.olx.com.lb/companies/agency-5955/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn8search1",
+       "snippet": "### How much does the Apple iPad 11\" A16 Wi-Fi 128GB - Silver cost in Lebanon? ... ### Is the Apple iPad 11\" A16 Wi-Fi",
+       "title": "Apple iPad 11\" A16 Wi-Fi 128GB - Silver by Apple | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/Q0GPBlORTle4lYrADzPP"
+      },
+      {
+       "type": "text_result",
+       "domain": "460estore.com",
+       "ref_id": "turn8search2",
+       "snippet": "In stock ... ### Apple iPad 11 A16 128GB Wifi – Silver ... 460estore, affiliated with ITG Holding, is your trusted online store in Lebanon",
+       "title": "Apple iPads in Lebanon | Shop at 460estore",
+       "url": "https://460estore.com/product-category/computers-smart-devices/tablets/ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn8search3",
+       "snippet": "# Apple iPad 11-inch (A16) 128GB (11th Gen, 2025) ... Fast Delivery in Lebanon ... Notify me when this item is in stock Get notified",
+       "title": "Apple iPad 11-inch (A16) 128GB (11th Gen 2025) Best Price In Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/all/products/apple-ipad-11-inches-a16-128gb-11th-gen-2025"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search4",
+       "snippet": "Haret Hreik, Baabda•2 weeks ago ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Apple iPad Air 13\" M2 128GB WiFi -",
+       "title": "Ipad 128gb in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-ipad-128gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn8search5",
+       "snippet": "Pay cash on delivery anywhere in Lebanon. ... In stock, ready to ship ... size: 128GB ... The Apple iPad 11″ (A16) is a brand-new,",
+       "title": "iPad 11 A16 Wi-Fi Lebanon Price | Klshi Shop",
+       "url": "https://klshishop.com/en/p/apple-ipad-11-a16-wi-fi-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "seonline.store",
+       "ref_id": "turn8search6",
+       "snippet": "in stock ... Decrease Quantity of Apple iPad 11″ A16 Wi-Fi 128GB Silver (MD3Y4LL/A) [Input] Increase Quantity of Apple iPad 11″ A16 Wi-Fi 128GB Silver",
+       "title": "Apple iPad 11″ A16 Wi-Fi 128GB Silver (MD3Y4LL/A)",
+       "url": "https://seonline.store/apple-ipad-11-inch-a16-wi-fi-128gb-silver-md3y4ll-a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "compuline-lb.com",
+       "ref_id": "turn8search7",
+       "snippet": "# APPLE iPad 11″ 128GB Storage ... In Stock ... Apple A16 5-Core Chip 4-Core GPU | 16-Core Neural Engine 11″ Liquid Retina Touchscreen 2360",
+       "title": "APPLE iPad 11″ 128GB Storage | Compuline Computers & Parts",
+       "url": "https://compuline-lb.com/en/computers/product/apple-ipad-11--128gb-storage-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search8",
+       "snippet": "# 256 Gb in Haret Hreik ... * Image: Ipad 11 - 128GB & Ipad 10 - 256GB ... USD 340 ... Image: Rita Cell",
+       "title": "256 Gb - Laptops, Tablets, Computers for sale in Haret Hreik | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/haret-hreik/q-256-gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search9",
+       "snippet": "Haret Hreik, Baabda•3 weeks ago ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Ipad 11 - 128GB & Ipad 10 -",
+       "title": "Ipad Tablets - Electronics & Home Appliances for sale in Baabda | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/baabda/q-ipad-tablets/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search10",
+       "snippet": "# Used Ipad in Lebanon ... * Image: iPad pro gen II (11 inches) + apple pen gen 2 ... Haret Hreik, Baabda•2 weeks ago",
+       "title": "Used Ipad - Electronics & Home Appliances for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/q-used-ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn8search11",
+       "snippet": "# Apple iPad 11\" A16 (2025) – 128GB Wi-Fi Apple iPad 11\" A16 (2025) – 128GB Wi-Fi ... Buy from iSolved IT Solutions – order",
+       "title": "Apple iPad 11\" A16 (2025) – 128GB Wi-Fi Price in Lebanon",
+       "url": "https://isolvedit.me/products/apple-ipad-11-a16-chip-2025-wi-fi-ttc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.e-sei.com",
+       "ref_id": "turn8search12",
+       "snippet": "## iPad 10,2” (sauf v11 : 11”) ... | 128 Go | 340 € | ... - Rouge : indication de compatibilité Apple Intelligence.",
+       "title": "# TARIF Juin 2026 - iPad Neufs & Reconditionnés (Garantie 1 an)",
+       "url": "https://www.e-sei.com/les_occasions_du_mois.pdf#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.schools.nsw.gov.au",
+       "ref_id": "turn8search13",
+       "snippet": "- Product: Apple iPad (A16) 11-inch / 128GB / Wi-Fi Only / iOS / Silver ... - Availability: In Stock",
+       "title": "Copy of Epping West Public School- BYOD",
+       "url": "https://assets.schools.nsw.gov.au/content/dam/doe/sws/schools/e/eppingwest-p/Epping%20West%20Public%20School-%20BYOD.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.opl.org.lb",
+       "ref_id": "turn8search14",
+       "snippet": "<tr><td>Bazzi Cell</td><td>MOUNT LEBANON</td><td>BAABDA</td><td>HARET HREIK</td><td>Bir al abed - Dakkach Street</td><td>baydoun supermarket</td></tr> <tr><td>City Phone</td><td>MOUNT LEBANON</td><td>",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.opl.org.lb/pdf/Circular%20BoB%20Finance%20Subagents.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "portal.ksba.org",
+       "ref_id": "turn8search15",
+       "snippet": "| Apple iPad 11-inch: A16 chip, 11-inch Model, Liquid Retina Display, 128GB, Wi-Fi 6, 12MP | In Stock; FREE delivery **Mon, Nov 24** for Prime",
+       "title": "11/19/25, 12:39 PM",
+       "url": "https://portal.ksba.org/public/Meeting/Attachments/DisplayAttachment.aspx?AttachmentID=927403#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www-fet-prod.adobecqms.net",
+       "ref_id": "turn8search16",
+       "snippet": "<tr><td>Apple</td><td>iPad Pro 2 11 inch (Cellular)</td><td>128</td><td>7,000</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://www-fet-prod.adobecqms.net/content/dam/fetnet/user_resource/cbu/documents/tradein/pdf/%E8%88%8A%E6%8F%9B%E6%96%B0%E7%B6%B2%E9%A0%81_%E5%83%B9%E6%A0%BC%E8%A1%A80416.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.ctfassets.net",
+       "ref_id": "turn8search17",
+       "snippet": "| 1498533 | 3P340Z/A (DEMO) WATCH ULTRA 3 GPS+CEL 49 BL T MED. ... | 1486712 | (DEMO) 3N318ZM/A IPAD MINI WIFI+CELL 128GB BLUE |",
+       "title": "<table id=\"e1\">",
+       "url": "https://assets.ctfassets.net/4lyxhctxrf55/70qo3Lk8MaZUfxCdDpvpvH/59df8c6c77b6ffd60a7445496603401c/5157_Regulamin_APPLE_DAYS_W_ZESTAWIE_TANIEJ.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn8news18",
+       "snippet": "iPad A16 (128GB) | $349 $279 at Amazon Save $70 - The latest A16 11th generation iPad has received a $70 discount for Prime Day",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/6sgnr5eF4BhWmeocVZsp3P-845-80.jpg",
+       "title": "Last-chance Amazon Prime Day iPad deals 2025: the biggest savings still live now",
+       "url": "https://www.gamesradar.com/prime-day-ipad-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 622",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qNBV7xyfFD9POzs9ZsKQlePcODW6DDzp7lE3XYGDgkpdLMJ_86dF7TLayn-iXZEXwyskSHnoy8_PszixvhaUIFMVVE1bPU85GR3bG7tOWVrzhItBqogK4TDkL1P-mJCT0wEKqPTu9AdtW5f_vPr5Ug",
+       "title": "Mr. Phone | Product View Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/product_view/5573"
+      },
+      {
+       "type": "text_result",
+       "domain": "abedtahan.com",
+       "ref_id": "turn8view1",
+       "snippet": "Total lines: 1575",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mflvaprlX10Ii07aJDudVUrTawxstbOb2Sp3lpNLjtuZPoPf310K2HazYFE0rXubpJidK7zZlo3nQ-QzfAsGFDiUEgZcT_mlOC5YPzR4Tq-7cvMOI443D6uAHuXLmcZq",
+       "title": "iPad (A16) 11'' 128GB - Blue – Abed Tahan",
+       "url": "https://abedtahan.com/products/ipad-a16-11-128gb-blue"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8view2",
+       "snippet": "Total lines: 572",
+       "title": "Ipad 11 - Laptops, Tablets, Computers for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/q-ipad-11/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8view3",
+       "snippet": "Total lines: 357",
+       "title": "A16 Ipad in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-a16-ipad/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Regular price'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Regular price"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 501",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CS1mhiM8US3XqcsrkMw7jOGSk_IF3LwDLXCNP406KMR-BfqeRLmS7aXSb2uZUiMtNIUrwe08KNG0Ea1QcHNs7b59KpfVa3kOzGaC70LmbOtDuOKqAk5kQ36qnJZyGJ2WECkm5ItbGppMElIyjRTDfWAeq3YlOr7G4quQXhWetKI",
+       "title": "iPad 11 A16 Wi-Fi Lebanon Price | Klshi Shop",
+       "url": "https://klshishop.com/en/p/apple-ipad-11-a16-wi-fi-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "seonline.store",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 337",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uHD2Xbo50m_dfDG-W0XSt1gzL-Xv-IKh7w-2LIc34-fEcOXYlwZWZXfJisNbQnTRpagMLXkFMMIxrjzWeKiIuLH8kgUdZeo8UaxfdIAFh2ADaxdH5uZ1XQkpTf5F2Phz2H-d0cdZ6CBO0psL7pxLfRo8jiU7ghbe9Qa6cQ-MMoWkbWrLUYLXO74dFb2nmu9bhnMqU3f99V4RdUM7HsM6VM6KWKnI4dyJ3FaLklK8Zaujjn7rQYCoXKMNZcUK9Umts9cfHQfdnbucIx16m9ErYg",
+       "title": "Apple iPad 11″ A16 Wi-Fi 128GB Silver (MD3Y4LL/A)",
+       "url": "https://seonline.store/apple-ipad-11-inch-a16-wi-fi-128gb-silver-md3y4ll-a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "compuline-lb.com",
+       "ref_id": "turn9view2",
+       "snippet": "Total lines: 165",
+       "title": "APPLE iPad 11″ 128GB Storage | Compuline Computers & Parts",
+       "url": "https://compuline-lb.com/en/computers/product/apple-ipad-11--128gb-storage-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn9view3",
+       "snippet": "Total lines: 173",
+       "title": "Rita Cell | OLX",
+       "url": "https://www.olx.com.lb/companies/agency-5955/"
+      },
+      {
+       "type": "text_result",
+       "domain": "abedtahan.com",
+       "ref_id": "turn9view4",
+       "snippet": "Total lines: 1575",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YLpe6u_t5K3VtseLlfl-p9s44I7JbgZmymp595r-gjmSmSFXKaUYXWejji9Sg3ijlFyRJKnyzS2zkeDvK-WIi672GGSPBxEDi7Ak9_2BFyjFSosFLHPMH_aHOBzfvhBI",
+       "title": "iPad (A16) 11'' 128GB - Blue – Abed Tahan",
+       "url": "https://abedtahan.com/products/ipad-a16-11-128gb-blue"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn9view5",
+       "snippet": "Total lines: 622",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/X8_YsYTN2ifjCVsyHtIjtMTaWEThjCHFVVoBhAz1KZX1PEgGAstkCZOOuHCvi9xNfxmngGWeUEwExsPHzQQxvfQDLie67rwgKnlv7PT-hsHj1PL3lIF-_-OQyi0YCQvscFcFnobgMcCyP1ieMSsi2A",
+       "title": "Mr. Phone | Product View Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/product_view/5573"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:klshishop.com \"iPad 11\" \"A16\" \"418\" blue ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:klshishop.com \"iPad 11\" \"A16\" \"418\" blue",
+       "klshishop Lebanon location delivery fee Klshi shop 70 649 773 961tech ipad",
+       "\"apple ipad 11\" \"a16\" \"418\" lebanon klshi 961tech"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search0",
+       "snippet": "As of 27 Nov 2026, the Apple iPad 11 A16 128GB Wi-Fi costs from $418 at 961Tech to $499 at the shops in Lebanon that",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d1e03c9d-e48e-4d5b-a4b6-a8bc69a79892"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn10search1",
+       "snippet": "# Delivery prices across Lebanon: what you pay ... The delivery charge is paid in cash to the driver together with your order.",
+       "title": "Delivery prices across Lebanon: what you pay | Klshi Shop",
+       "url": "https://klshishop.com/en/blog/delivery-prices-in-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn10search2",
+       "snippet": "klshishop.com is operated by Klshi Shop, a business established in Lebanon. You can reach us at info@klshishop.com or +961 70 649 773.",
+       "title": "Terms and Conditions | Klshi Shop",
+       "url": "https://klshishop.com/en/pages/terms"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn10search3",
+       "snippet": "# How cash on delivery works at Klshi Shop ... Every order inside Lebanon can be paid in cash when it is delivered.",
+       "title": "How cash on delivery works at Klshi Shop | Klshi Shop",
+       "url": "https://klshishop.com/en/blog/how-cash-on-delivery-works"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn10search4",
+       "snippet": "### Apple iPad Pro M4 11inch 2024 ... People also search for us as Kelshi Shop, Kalshi Shop, Kilshi or كلشي شوب: our only website",
+       "title": "Klshi Shop Lebanon: shop online, pay cash on delivery | Klshi Shop",
+       "url": "https://klshishop.com/index.php/en"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn10search5",
+       "snippet": "# Klshi Shop Lebanon: shop online, pay cash on delivery ... * -70% Gaming ... * -54% Computers & Office Tech ... * Cash on",
+       "title": "Klshi Shop Lebanon: shop online, pay cash on delivery | Klshi Shop",
+       "url": "https://klshishop.com/en"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn10search6",
+       "snippet": "[Input] 3MPLAST [Input] AG Power [Input] ATOMOS [Input] AceFast [Input] Acer [Input] Amazfit [Input] Amazon [Input] Anker [Input] Apple [Input] Atouch [Input] BLUE FIRE [Input]",
+       "title": "Phones & Tablets – Shop online in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/c/phones-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn10search7",
+       "snippet": "This Privacy Policy explains how Klshi Shop (\"we\", \"us\") collects, uses and protects your personal data when you use klshishop.com or buy from us, in",
+       "title": "Privacy Policy | Klshi Shop",
+       "url": "https://klshishop.com/en/pages/privacy"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn10search8",
+       "snippet": "### Apple iPad 11″ A16 Wi-Fi Black friday ... Klshi Shop delivers to every town in Lebanon, with cash on delivery. ... Klshi Shop: thousands",
+       "title": "In Store only – Shop online in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/c/in-store-only"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn10search9",
+       "snippet": "Beirut and its suburbs, the rest of Mount Lebanon, the South, the Bekaa and the North: here is how the delivery price is set. ...",
+       "title": "Guides & tips | Klshi Shop",
+       "url": "https://klshishop.com/en/blog"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn10search10",
+       "snippet": "Klshi Shop delivers phones and tablets across Lebanon, with cash on delivery in every town. ... Yes, we deliver to every town in Lebanon, and",
+       "title": "Phones & Tablets – Shop online in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/c/phones-tablets?page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn10search11",
+       "snippet": "تنظّم هذه الشروط والأحكام استخدامك للموقع klshishop.com وكل عملية شراء تقوم بها من Klshi Shop (\"نحن\"). ... يمكنك التواصل معنا عبر info@klshishop.com أو +961 70",
+       "title": "الشروط والأحكام | Klshi Shop",
+       "url": "https://klshishop.com/ar/pages/terms"
+      },
+      {
+       "type": "text_result",
+       "domain": "thehealthyparashop.com",
+       "ref_id": "turn10search12",
+       "snippet": "The payment method is cash on delivery. ... We deliver across Lebanon either directly through our delivery team or through courier professionals to the delivery",
+       "title": "Microsoft Word - Terms and conditions  copy.docx",
+       "url": "https://thehealthyparashop.com/wp-content/uploads/2020/08/Terms-and-conditions.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "maisondesfleurslb.com",
+       "ref_id": "turn10search13",
+       "snippet": "Delivery Fees by Area – Lebanon ... $80: Sour - Nabatieh - Chtaura - Faraya - Zahle - Western Bekaa - Arez - Jezzine -",
+       "title": "Delivery Fees by Area – Lebanon",
+       "url": "https://maisondesfleurslb.com/pub/media/MDF-Lebanon-Delivery-Rate-Card.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "seu-e.cat",
+       "ref_id": "turn10search14",
+       "snippet": "| F/2026/418 | 16/02/2026 | E2392026 60771618 | 13/02/2026 | 578,99 | A82037292 | MEDIA MARKT SATURN SAU | OC:210222493 APPLE IPAD 11 A16 256GB",
+       "title": "Ajuntament de Cabrils",
+       "url": "https://seu-e.cat/documents/2298189/20914593/5.-%2BACTA%2B%2B4.03.26_anonimitzat.pdf/e43afbed-e22d-4bdc-959e-dce223118f68#page=38"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.investinlebanon.gov.lb",
+       "ref_id": "turn10search15",
+       "snippet": "It offers special deals on restaurants, spas, entertainment, retail and more in Lebanon.It helps local businesses acquire new targeted customers via a proven / efficient",
+       "title": "List of E-Commerce Companies in Lebanon",
+       "url": "https://www.investinlebanon.gov.lb/Content/uploads/SideBlock/130726023510519~List%20of%20E-Commerce%20Companies%20in%20Lebanon.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn10search16",
+       "snippet": "Parman Kav.28 Jakarta Barat 11470, INDONESIA ... Mas Musika ... TEL: (2) 830 20270 ... **LEBANON** ... Beirut, LEBANON ... Zabeel Road, Al Sherooq Bldg.,",
+       "title": "UM-ONEmk2_l_iPad_e",
+       "url": "https://device.report/m/2cc8fa902d99013cdff2d08e69d533871d6fd1f88def04c0832651361bdd1d4b.pdf#page=28"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.usek.edu.lb",
+       "ref_id": "turn10search17",
+       "snippet": "• Home delivery is not applicable.",
+       "title": "25% discount is granted to all USEK community members on all products available",
+       "url": "https://www.usek.edu.lb/Content/Assets/Sanita%20Offers.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn10view2",
+       "snippet": "Total lines: 488",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5noCjMilB55GBSnDBNVuwErvUyHwQEJYddZ50lGZrEaLguiM6c1YbtDu7X_je_p4fWoQt3DO-tcXx72e2ke3tNk0eB-tGxX3i0ISYI_f4RsP9637YE4bpTV6gipq0nmSdP-60NaRjpqEWMM2WygB-LEhGdidDMMhWCVcbIfVDMs",
+       "title": "iPad 11 A16 Wi-Fi Lebanon Price | Klshi Shop",
+       "url": "https://klshishop.com/ar/p/apple-ipad-11-a16-wi-fi-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn10view3",
+       "snippet": "Total lines: 537",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/9DND-PbLxS7lJutkBydFc-sOood6wyVIuyLmnDe9izStC0EUQIxx8P7JJFdoK5_gl1oA3AsXcmSuGG_nIui_zJQlrl9PZbVsg2nfqRS9rjE",
+       "title": "Black Friday – Shop online in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/c/black-friday"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view4",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10view5",
+       "snippet": "Total lines: 127",
+       "title": "Rita Cell | OLX",
+       "url": "https://www.olx.com.lb/companies/rita-cell-5955/?page=2"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://klshishop.com/index.php/en/p/apple-ipad-11-a16-wi-fi-black-friday",
+     "action": {
+      "type": "open_page",
+      "url": "https://klshishop.com/index.php/en/p/apple-ipad-11-a16-wi-fi-black-friday"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn11view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn11view1",
+       "snippet": "Total lines: 482",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kk0aGiKZ5qMEssDZLSHnho3h1GbNQqd77EdgpUftnc0VFAI39_7kZkDmFB1BKnB84rT7kpU9B65PriNwGcXJ_IuHHlnhfPG19q0rIFg4CDT5z0BxsGW4aK-zLHkKJT7F6xWxl5FiMZ8y7ptLSMQQkPyk3uhGqrBae0j8M9iCCmM",
+       "title": "iPad 11 A16 Wi-Fi Lebanon Price | Klshi Shop",
+       "url": "https://klshishop.com/fr/p/apple-ipad-11-a16-wi-fi-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn11view2",
+       "snippet": "Total lines: 488",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KH7BskiqA-LSSgZuhmDtSifzuBMaLJbdm8CxVRQdlElP4c_sV0cqXHWclVR59ZpTdqkoGiMfyCa9o1jvhJw8afpBGXJCmc885tQo9iPhuDF8MuxLnNr23qUyr2w6QrlNx79NP9BFGSZZ3BKQ5GwAAdDOA-9B8Tz1-vbl83E1XS4",
+       "title": "iPad 11 A16 Wi-Fi Lebanon Price | Klshi Shop",
+       "url": "https://klshishop.com/ar/p/apple-ipad-11-a16-wi-fi-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn11view3",
+       "snippet": "Total lines: 396",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CGtp49if8niXA67o8WKK344PM3VE59I0YM2hBrven-waxhLgHEwUtTDeax9Xz8SrPAMVNMZ8F_CTyw4_EswaDg",
+       "title": "In Store only – Shop online in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/c/in-store-only"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn11view4",
+       "snippet": "Total lines: 127",
+       "title": "Rita Cell | OLX",
+       "url": "https://www.olx.com.lb/companies/rita-cell-5955/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "abedtahan.com",
+       "ref_id": "turn11view5",
+       "snippet": "Total lines: 1575",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/J9kiKf5mGiZpNPATMjbq6CPMejIzgMWYIaJKYCHhg6iuK-s9MB2Ov9zWO7Pb-ZVtaNt5iwAlHJQcCrwsTiI5szclb4LZnktNdd78iFOAobxrN7gmk2yqheXF1mh89POI",
+       "title": "iPad (A16) 11'' 128GB - Blue – Abed Tahan",
+       "url": "https://abedtahan.com/products/ipad-a16-11-128gb-blue"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Apple iPad 11\" Lebanon 128 wifi a16 \"$419\" OR \"$420\" OR \"$399.00\" localized digital shop tablets checkout -site:bestbuy.com -site:tomsguide.com -site:techradar.com -site:reddit.com -site:lebtechlb.com ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Apple iPad 11\" Lebanon 128 wifi a16 \"$419\" OR \"$420\" OR \"$399.00\" localized digital shop tablets checkout -site:bestbuy.com -site:tomsguide.com -site:techradar.com -site:reddit.com -site:lebtechlb.com",
+       "\"ipad a16\" \"128\" new Lebanon \"400$\" OR \"410$\" OR \"420$\" site:instagram.com OR site:facebook.com"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "igoteck.com",
+       "ref_id": "turn12search0",
+       "snippet": "$419 ... * ## Apple iPad 11″ 128GB Storage ... Chip: Apple A16, 5-core CPU, 4-core GPU, 16-core Neural Engine Storage: 256GB Display: 11″ Liquid",
+       "title": "Electronics Price in Lebanon | iGoteck",
+       "url": "https://igoteck.com/shop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn12search1",
+       "snippet": "# Used Apple Ipad in Lebanon ... * Image: ipad 11 A16 used for sale 420$ ... * Image: Apple iPad mini 8th Gen 128GB",
+       "title": "Used Apple Ipad in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-used-apple-ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn12search2",
+       "snippet": "* Image: ipad 11 A16 used for sale 420$ ... * Image: Apple iPad mini 8th Gen 128GB A20 Pro Chip",
+       "title": "تابلت Ipad - Laptops, Tablets, Computers for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/beirut/q-%D8%AA%D8%A7%D8%A8%D9%84%D8%AA-ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "icall.com.lb",
+       "ref_id": "turn12search3",
+       "snippet": "PRODUCT DESCRIPTION: Apple A16 5-Core Chip 4-Core GPU | 16-Core Neural Engine 11″ Liquid Retina Touchscreen 2360 x 1640 Screen ... ### Apple iPad Pro",
+       "title": "Tablets – iCall",
+       "url": "https://icall.com.lb/product-category/tablets/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn12search4",
+       "snippet": "* Image: ipad 11 (A16) 128g new ... * Image: ipad 11 A16 used for sale 420$ ... * Image: Apple iPad Pro 11\" A12Z",
+       "title": "Ipad 11 - الكترونيات وأجهزة منزلية للبيع في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/electronics-home-appliances/q-ipad-11/"
+      },
+      {
+       "type": "text_result",
+       "domain": "hamdanelectronics.com",
+       "ref_id": "turn12search5",
+       "snippet": "Lenovo Lenovo 10.1\" Tab Android Tablet, 128 GB, Android 14 ... Apple Apple iPad 11, 128 GB, WIFI, 11\" Liquid Retina Display ... $369.00 $399.00",
+       "title": "Back To School | Buy Online in Lebanon | Hamdan Electronics",
+       "url": "https://hamdanelectronics.com/collections/back-to-school"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn12search6",
+       "snippet": "Lebanon ... * Image: ipad 11 A16 used for sale 420$ ... * Image: Apple iPad Pro MHNF3LL-O 12.9\" 5th Gen WI-FI 2021 128GB (Open",
+       "title": "Computer Ipad - Electronics & Home Appliances for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/beirut/q-computer-ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "keel.delivery",
+       "ref_id": "turn12search12",
+       "snippet": "Apple iPad 11” 2025 A16 WiFi 128GB Silver** ... - Price: €419 ... - Row 2: Apple iPad 11-inch 2025, represented by overlapping tablet illustrations",
+       "title": "Keel Delivery Product Catalog - November 2026",
+       "url": "https://keel.delivery/wp-content/keel-delivery-catalog.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn12search7",
+       "snippet": "* Image: ipad 11 A16 used for sale 420$ ... * Image: Stylus Pens for iPad Tablet and Phone ... * Image: Apple iPad mini",
+       "title": "Ipad Used في بيروت ، إعلانات مبوبة في بيروت | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/beirut/q-ipad-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn12search8",
+       "snippet": "# Ipad 128 Gb in Lebanon ... * Image: Apple iPad 11 (A16) 128GB Wi-Fi – Brand New, Sealed ... * Image: ipad mini 3",
+       "title": "Ipad 128 Gb in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-ipad-128-gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.shopmyexchange.com",
+       "ref_id": "turn12search9",
+       "snippet": "$399.00 ... The 11-inch Apple iPad is now more capable than ever with the superfast A16 chip, Liquid Retina display, advanced cameras, fast Wi-Fi 6,",
+       "url": "https://www.shopmyexchange.com/catalog/4419899"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn12search10",
+       "snippet": "Samsung Galaxy Tab A11 Wifi 8GB 128GB With Free Eastpack Backpack ... Amazon Fire 7 Kids Tablet ... Apple iPad 11-inches (A16) 128GB",
+       "title": "Best Phone Store in Lebanon | Najem Starcall",
+       "url": "https://najemstarcall.com/page/2/?add-to-cart=99984"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.walmart.com",
+       "ref_id": "turn12search11",
+       "snippet": "iPad Accessories New from Apple Apple Deals Shop All Apple ... Best seller, Apple iPad 11-inch, A16, Wi-Fi, 128GB, Silver $399.00 Was $449.00",
+       "title": "New iPad - Walmart.com",
+       "url": "https://www.walmart.com/shop/new-ipad?povid=ETS_computing_visualnav_newfromapple_iPad"
+      },
+      {
+       "type": "text_result",
+       "domain": "meetings.boardbook.org",
+       "ref_id": "turn12search13",
+       "snippet": "<tr><td>B0DZ75JXN6 Apple iPad 11-inch: A16 chip, 11</td><td>$399.00</td></tr>",
+       "title": "District # 0361",
+       "url": "https://meetings.boardbook.org/Public/DownloadAgenda/1332?meeting=775629#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.o2.sk",
+       "ref_id": "turn12search14",
+       "snippet": "<tr><td>Apple iPad 11\" Wi-Fi 128GB Strieborný</td><td>0 €</td><td>17,50 €</td><td>420 €</td></tr> <tr><td>Apple iPad 11\" Wi-Fi + Cellular 128GB Strieborný</td><td>0 €</td><td>25,00 €</td><td>600 €</td",
+       "title": "## Cenník Tlačidlových telefónov",
+       "url": "https://www.o2.sk/documents/2355222/17953437/Cennik_od_09.01.2026.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.utilis.ch",
+       "ref_id": "turn12search15",
+       "snippet": "**Datenblatt zu Apple iPad 11th gen (2025) - 128 GB - silver - WiFi** ... **Preis: CHF 399.00** ... - **Chip:** Apple A16 Bionic Chip",
+       "title": "Datenblatt zu Apple iPad 11th gen (2025) - 128 GB - silver - WiFi",
+       "url": "https://shop.utilis.ch/product-datasheet/019621339aee73eca8c39723684bd926/create#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.drei.at",
+       "ref_id": "turn12search16",
+       "snippet": "<td><strong>Tablets</strong></td> ... <td><strong>Apple iPad 11\" Wi‑Fi + Cellular</strong><br>silber (128 GB)</td> <td>-</td><td>75</td><td>165</td><td>300</td><td>420</td><td>465</td><td>444,17</td>",
+       "title": "28.11.2025\n\nGerätepreise bei Neuanmeldung.  \nAktue",
+       "url": "https://www.drei.at/media/common/pdf/preislisten/drei-preisliste-neukunden-business.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "fs.siteor.com",
+       "ref_id": "turn12search17",
+       "snippet": "| Tablet Apple iPad 11\" A16 128GB WiFi Silver | 2 949 | 2 398 | ... | Tablet gamingowy REDMAGIC ASTRA (WiFi) | 3",
+       "title": "<table id=\"e1\">",
+       "url": "https://fs.siteor.com/gsmonline/article_attachments/attachments/327095/original/cennik_niepromocyjny_produktow_20261015.pdf?1792061312=#page=30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn12news18",
+       "snippet": "While the M4 MacBook Air 13 is sure to wow - with its impressive performance, 13-inch Liquid Retina display, and 15+ hours of battery life",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/Z6TkMFApsDH7iawVm4zbtW-845-80.jpg",
+       "title": "5-star MacBooks and many other Apple products now on sale for Memorial Day",
+       "url": "https://www.laptopmag.com/deals/apple-memorial-day-sale"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn12view0",
+       "snippet": "Total lines: 502",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tnzf3B6clo2Tj2kw074urkR5mhGlKKAplNZvUo67Vg3y9sNb09Bzkx15DWwIqttD-wDJu_AHDgHc_2xMIE2UM9EJwg255PgDvzTEXncckOGazNOvwACzPhUExkR66DLm4CLrd6cHIgwoKriJBOzo56sCbWjY8ms6khn409l7Lv0",
+       "title": "iPad 11 A16 Wi-Fi Lebanon Price | Klshi Shop",
+       "url": "https://klshishop.com/en/p/apple-ipad-11-a16-wi-fi-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "abedtahan.com",
+       "ref_id": "turn12view1",
+       "snippet": "Total lines: 1575",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zYd1GPTtE7Dh10gN0xnbOfWQg2wZdAUqw0pvH2FMaRNlef5OX-cd5Kd6GuR9KhwzbwbC7iaBfr6Zvumzl820nTA05OpjqdeivdkmRR_kj_ZJKBVBKMorfxJYZlVtFaNQ",
+       "title": "iPad (A16) 11'' 128GB - Blue – Abed Tahan",
+       "url": "https://abedtahan.com/products/ipad-a16-11-128gb-blue"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn12view3",
+       "snippet": "Total lines: 488",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mrZlMPrnALAN5bj-Iejewr_PCfXTEEkdC7SCf7ipHdGEFyrFg0hPUHyKtzR7dE1Dp2vR7S-k_ttftHmR45xkRTvD6sB-y5t4iGe-DPtXQes-_Oct2pqGZ0H33k_-WhVvBnrX4wtNW2ptD98DDndIBhoR5zGZMbKO-njep8SIfFg",
+       "title": "iPad 11 A16 Wi-Fi Lebanon Price | Klshi Shop",
+       "url": "https://klshishop.com/ar/p/apple-ipad-11-a16-wi-fi-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn12view4",
+       "snippet": "Total lines: 501",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ytCdIod-5WOUVTQkoLpyTrBiRPxg0oYtrk-OISXoT7EGnGAbZbAt0pJr3lSaOyy8HlzPHLQXRfvTeHUHgqgtJ_lI_venx8tXP3fGkQtUM5jx9xmcmeX8F-t5d2n8XlZx8vljFGSupixFhfZ-0pcFj73EZcJvDBBcCVKW_y5Vz3Y",
+       "title": "iPad 11 A16 Wi-Fi Lebanon Price | Klshi Shop",
+       "url": "https://klshishop.com/en/p/apple-ipad-11-a16-wi-fi-black-friday"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Apple iPad 11 (A16) 128GB Wi-Fi\" \"Brand New, Sealed\" Lebanon olx ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Apple iPad 11 (A16) 128GB Wi-Fi\" \"Brand New, Sealed\" Lebanon olx",
+       "\"iPad\" \"A16\" \"128\" \"open box\" Lebanon online store tablet blue 11",
+       "\"iPad 11\" \"blue\" \"128GB\" Lebanon \"$435\""
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn13search0",
+       "snippet": "# Ipad 128 Gb in Lebanon ... * Image: Apple iPad 11 (A16) 128GB Wi-Fi – Brand New, Sealed",
+       "title": "Ipad 128 Gb in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-ipad-128-gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn13search1",
+       "snippet": "As of 24 Nov 2026, the Apple iPad 11 A16 128GB Wi-Fi costs from $430 at Amhaz Trading and iPhix to $489 at the shops",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ef1d9671-4839-47d5-9641-7280086eabd7"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn13search2",
+       "snippet": "# iPad price in Lebanon ... * Apple iPad 11-inch A16 Wi-Fi 128GB – Blue Cheapest of 3 shops$435",
+       "title": "iPad price in Lebanon today: compare 22 electronics shops | SoukCompare",
+       "url": "https://soukcompare.com/electronics/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn13search3",
+       "snippet": "* Image: Apple iPad 11 (A16) 128GB Wi-Fi – Brand New, Sealed ... ## Apple iPad 11 (A16) 128GB Wi-Fi – Brand New, Sealed",
+       "title": "Brand New - Laptops, Tablets, Computers for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/q-brand-new/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn13search4",
+       "snippet": "* Image: Apple iPad 11 (A16) 128GB Wi-Fi – Brand New, Sealed ... ## Apple iPad 11 (A16) 128GB Wi-Fi – Brand New, Sealed",
+       "title": "Computers جديد - Electronics & Home Appliances for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/q-computers-%D8%AC%D8%AF%D9%8A%D8%AF/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn13search5",
+       "snippet": "* Apple iPad 10.9-inch 10th Gen Wi-Fi 256GB – Yellow ميدياتك$435 ... * -16%iPad Air M4 11\" 128GB Wifi Blue عبد طحان$715 ~~$851~~",
+       "title": "سعر آيباد في لبنان اليوم: قارن 22 متجراً | SoukCompare (صفحة 2)",
+       "url": "https://soukcompare.com/ar/electronics/ipad?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "quickshipelectronics.com",
+       "ref_id": "turn13search6",
+       "snippet": "* * * Image: Apple iPad 11\" 11th Gen A16 chip Wi-Fi Tablet 128GB Blue MD4A4LL/A 2025 Model ... Blue / 128 GB / Wi-Fi",
+       "title": "Apple iPad 11\" 11th Gen A16 chip Wi-Fi Tablet 128GB Blue MD4A4LL/A 202",
+       "url": "https://quickshipelectronics.com/products/apple-ipad-11-11th-gen-a16-chip-wi-fi-tablet-128gb-blue-md4a4ll-a-2025-model"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn13search7",
+       "snippet": "* Image: ipad 11 (A16) 128g new ... * Image: Ipad 11 A16 + apple warranty + box (open box)",
+       "title": "Ipad 11 - الكترونيات وأجهزة منزلية للبيع في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/electronics-home-appliances/q-ipad-11/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn13search8",
+       "snippet": "* Image: IPad Pro 11-inch 1 terra Open box ... * Image: Apple iPad 11-inches (A16) 128GB",
+       "title": "Ipad 11 في لبنان ، إعلانات مبوبة في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/ads/q-ipad-11/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bestbuy.com",
+       "ref_id": "turn13search9",
+       "snippet": "# Apple - 11-inch iPad A16 chip with Wi-Fi - 128GB - Blue - Open Box - Excellent ... # Apple - 11-inch iPad A16",
+       "title": "Apple 11 inch iPad A16 chip with Wi Fi 128GB Blue - Open Box - Best Buy",
+       "url": "https://www.bestbuy.com/product/apple-11-inch-ipad-a16-chip-with-wi-fi-128gb-blue/6578268/openbox?condition=good"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.walmart.com",
+       "ref_id": "turn13search10",
+       "snippet": "Restored Apple iPad A16 11-inch Wi-Fi Tablet 128GB Blue $435.99",
+       "title": "Shop Blue iPad Tablets in Electronics",
+       "url": "https://www.walmart.com/c/kp/blue-ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bestbuy.com",
+       "ref_id": "turn13search11",
+       "snippet": "$435.00$435 00 ... The Apple iPad 11-inch with the A16 chip and 128GB of storage in Blue is an excellent tablet that offers fast performance,",
+       "title": "Apple 11 inch iPad A16 chip with Wi Fi 128GB Blue - Best Buy",
+       "url": "https://www.bestbuy.com/product/apple-11-inch-ipad-a16-chip-with-wi-fi-128gb-blue/JJGCQG36LS/sku/12317042/reviews"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn13view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn13view1",
+       "snippet": "Total lines: 462",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bBnKxqh0EALHsnUlx45vc3Ywt0C9WStNEHB5S11iFCalZyjSjGdu9EOdF9fa3sGBNF9SwX4uhZ7vos-jSj6NMD8Y_LpdYx1dulcxMx4mtDZgOxNFMRzz8BJQX-IEVAfb",
+       "title": "Apple iPad 11\" A16 (2025) – 128GB Wi-Fi Price in Lebanon",
+       "url": "https://isolvedit.me/products/apple-ipad-11-a16-chip-2025-wi-fi-ttc"
+      },
+      {
+       "type": "text_result",
+       "domain": "abedtahan.com",
+       "ref_id": "turn13view2",
+       "snippet": "Total lines: 1575",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/28Jp5rPMSF4Lr9fsW1XFHbyM_hWzmqNnnf2aKlATc0WSniM2bf2emfVRf3Cttmyd8KX90Zg4mIxXd40gg_a3C44C6aqJ3rNW18yHuTvMQugTOZiY7Lmfsd8im2GTXX6x",
+       "title": "iPad (A16) 11'' 128GB - Blue – Abed Tahan",
+       "url": "https://abedtahan.com/products/ipad-a16-11-128gb-blue"
+      },
+      {
+       "type": "text_result",
+       "domain": "icall.com.lb",
+       "ref_id": "turn13view3",
+       "snippet": "Total lines: 318",
+       "title": "Tablets – iCall",
+       "url": "https://icall.com.lb/product-category/tablets/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:icall.com.lb \"Apple iPad 11 (11 Inch)\" 128 324 419 blue iCall Lebanon",
+     "action": {
+      "type": "search",
+      "query": "site:icall.com.lb \"Apple iPad 11 (11 Inch)\" 128 324 419 blue iCall Lebanon"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "icall.com.lb",
+       "ref_id": "turn14search0",
+       "snippet": "# Apple iPad 11 (11 Inch) ... SKU: IC-29283 Categories: Apple, Tablets ... * 128GB Storage Capacity ... COLOR | Silver , Pink , Blue",
+       "title": "Apple iPad 11 (11 Inch) – iCall",
+       "url": "https://icall.com.lb/product/apple-ipad-11-11-inch/"
+      },
+      {
+       "type": "text_result",
+       "domain": "icall.com.lb",
+       "ref_id": "turn14search1",
+       "snippet": "### Apple iPad 11 (11 Inch) ... ### Apple iPad Pro M4 (11 Inch)",
+       "title": "Shop – iCall",
+       "url": "https://icall.com.lb/shop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "icall.com.lb",
+       "ref_id": "turn14search2",
+       "snippet": "### Apple iPad 11 (11 Inch) ... PRODUCT DESCRIPTION: 11″ IPS LCD, 90Hz, 1920×1200, 500 nits Metal Reliable Body Android 16, MagicOS 10 128GB Storage",
+       "title": "Tablets – iCall",
+       "url": "https://icall.com.lb/product-category/tablets/"
+      },
+      {
+       "type": "text_result",
+       "domain": "icall.com.lb",
+       "ref_id": "turn14search3",
+       "snippet": "### Apple iPad 11 (11 Inch) ... ### Apple iPad Pro M4 (11 Inch)",
+       "title": "Apple – iCall",
+       "url": "https://icall.com.lb/product-category/apple/"
+      },
+      {
+       "type": "text_result",
+       "domain": "icall.com.lb",
+       "ref_id": "turn14search4",
+       "snippet": "### Apple iPad 11 (11 Inch)",
+       "title": "Shop – iCall",
+       "url": "https://icall.com.lb/shop/?opts=login_see_prices"
+      },
+      {
+       "type": "text_result",
+       "domain": "icall.com.lb",
+       "ref_id": "turn14view0",
+       "snippet": "Total lines: 343",
+       "title": "Apple iPad 11 (11 Inch) – iCall",
+       "url": "https://icall.com.lb/product/apple-ipad-11-11-inch/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Apple iPad 11-inch A16 Wi-Fi 128GB\" \"435\" Lebanon Mediatek Shop Blue price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Apple iPad 11-inch A16 Wi-Fi 128GB\" \"435\" Lebanon Mediatek Shop Blue price",
+       "\"ipad\" \"128gb\" \"A16\" \"Blue\" \"445\" Lebanon buy mobilezone salloum",
+       "\"ipad 11\" \"128gb\" \"WiFi\" lebanon \"400$\" OR \"415$\" OR \"420$\" new متجر ايباد لبنان"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn15search0",
+       "snippet": "Prices are read from Mobilezone LEB's own site and compared with every other Lebanese store on BromLebnen, so the full Mobilezone LEB listing and each",
+       "title": "Tablets at Mobilezone LEB - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/mobilezone-leb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn15search1",
+       "snippet": "# iPad price in Lebanon ... Sold by two or more shops: 24; we show each at its cheapest shop, and its page lists every",
+       "title": "iPad price in Lebanon today: compare 22 electronics shops | SoukCompare",
+       "url": "https://soukcompare.com/electronics/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn15search2",
+       "snippet": "As of 24 Nov 2026, the Apple iPad 11 A16 128GB Wi-Fi costs from $430 at Amhaz Trading and iPhix to $489 at the shops",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ef1d9671-4839-47d5-9641-7280086eabd7"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn15search3",
+       "snippet": "* Apple iPad 11-inch A16 Wi-Fi 128GB – Blue الأرخص بين 3 متاجر$435 * Apple iPad 11-inch (A16, 2025) Wi-Fi 128GB الأرخص بين متجرين$462",
+       "title": "أسعار أجهزة لوحية في لبنان: قارن 35 متجراً | SoukCompare",
+       "url": "https://soukcompare.com/ar/electronics/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn15search4",
+       "snippet": "VAT New ... Apple iPad A16 11\" 128GB 2025 Wifi 128GB Cheapest | Amhaz Trading | $210 | View → ... Apple iPad (11th Gen,",
+       "title": "Apple Ipad 11 A16 128GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/94337164-e405-49cd-8e03-01989cf7fe3f"
+      },
+      {
+       "type": "text_result",
+       "domain": "phonefinity.net",
+       "ref_id": "turn15search5",
+       "snippet": "$445 – $535 ... * Image: Blue ... Now with the superfast A16 chip and 128GB of storage, iPad is more capable than ever. ...",
+       "title": "Apple 11-inch iPad (11th Gen, 2025) in Lebanon with Warranty - Phonefinity",
+       "url": "https://phonefinity.net/products/apple-11-inch-ipad-11th-gen-2025/?attribute_pa_capacity=128gb&attribute_pa_color=blue"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn15search6",
+       "snippet": "* -16%iPad (A16) 11'' 128GB - Pink عبد طحان$445 ~~$530~~ ... * iPad Wi-Fi 128GB - Blue (A16)iSTYLE$609.39",
+       "title": "سعر آيباد في لبنان اليوم: قارن 22 متجراً | SoukCompare (صفحة 2)",
+       "url": "https://soukcompare.com/ar/electronics/ipad?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search7",
+       "snippet": "# Ipad 128 Gb في لبنان ... * Image: Apple iPad 11-inches (A16) 128GB new ... USD 415 ... * Image: IPAD 11 A16 128GB",
+       "title": "Ipad 128 Gb في لبنان ، إعلانات مبوبة في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/ads/q-ipad-128-gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search8",
+       "snippet": "* Image: ipad 11 A16 used for sale 420$ ... * Image: New IPAD 11 A16 128/256GB",
+       "title": "Ipad 11 - الكترونيات وأجهزة منزلية للبيع في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/electronics-home-appliances/q-ipad-11/"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn15search9",
+       "snippet": "## New IPAD 11 A16 128/256GB ... * Image: New IPAD 11 A16 128/256GB",
+       "title": "60 Laptops, Tablets, Computers for Sale in Lebanon | OLX / dubizzle Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/electronics-home-appliances/laptops-tablets-computers/?filter=make_eq_47"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search10",
+       "snippet": "* Image: Apple iPad 11-inches (A16) 128GB new USD 415 ... * Image: IPAD 11 A16 128GB WIFI 2025",
+       "title": "Ipad 2 in Beirut, Classifieds in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/beirut/q-ipad-2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "icall.com.lb",
+       "ref_id": "turn15search11",
+       "snippet": "### Apple iPad Pro M5 WIFI ... PRODUCT DESCRIPTION: 11″ IPS LCD, 90Hz, 1920×1200, 500 nits Metal Reliable Body Android 16, MagicOS 10 128GB Storage",
+       "title": "Tablets – iCall",
+       "url": "https://icall.com.lb/product-category/tablets/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.teletec.ee",
+       "ref_id": "turn15search12",
+       "snippet": "415 € ... Apple iPad 11\" 2025 128GB WiFi Blue",
+       "title": "07.03.2026*",
+       "url": "https://www.teletec.ee/wp-content/uploads/2026/03/Pricelist_7.03.2026-S26-seeria.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn15search13",
+       "snippet": "<tr><td>IPAD AIR 11&quot; (M3) WIFI+CELL 128GB</td><td>3399</td><td>1.25%</td><td>609</td><td>326</td><td>232</td><td>185</td><td>156</td><td>137</td></tr> ... <tr><td>IPAD 13 PRO 14&quot; (M5) WIFI 1",
+       "title": "APPLE\n\nAEON\n\n<table id=\"e1\">\n<tr>\n<th>Model</th>\n<",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_11a328cb86064505a8f495dd3ae710b1.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdnc.heyzine.com",
+       "ref_id": "turn15search14",
+       "snippet": "<tr><td>16</td><td>Tablet</td><td>Apple</td><td>iPad 8 Wi-Fi + Cellular (A2428 / A2429 / A2430)</td><td>3GB/128GB</td><td>415</td></tr> ... <tr><td>43</td><td>Tablet</td><td>Apple</td><td>iPad Air 6 1",
+       "title": "<table id=\"e1\">",
+       "url": "https://cdnc.heyzine.com/files/uploaded/v3/c1e565152a5db4e3fdb037d4ec117245917c1347.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdnc.heyzine.com",
+       "ref_id": "turn15search15",
+       "snippet": "| 25 | 12378 | TAP0081.1 | Apple | iPad 11 Wi-Fi (A3354) | 4GB/128GB | 765 | ... | 32 | 5598 | TAP0041.2",
+       "title": "(anonymous)",
+       "url": "https://cdnc.heyzine.com/files/uploaded/v3/59c3a40987e2ff0e866503b7a5c4e17cb79b95da.pdf#page=115"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn15search16",
+       "snippet": "<tr><td>IPAD AIR 11\" (M3) WIFI 256GB</td><td>3399</td><td>1.25%</td><td>609</td><td>326</td><td>232</td><td>185</td><td>156</td><td>137</td></tr> ... <tr><td>IPAD AIR 13\" (M3) WIFI 128GB</td><td>3699<",
+       "title": "APPLE\n\nAEON\n\n<table id=\"e1\">\n<tr>\n<th>Model</th>\n<",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_a231351482d74915b217f31cd3ca9f7f.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.drei.at",
+       "ref_id": "turn15search17",
+       "snippet": "<td><b>Apple iPad 11“ (WiFi + Cellular)</b><br><small>silber (128 GB)</small></td> ... <td>480<br>420</td>",
+       "title": "TreueBonus.",
+       "url": "https://www.drei.at/media/common/pdf/preislisten/preisliste-drei-kunden-business.pdf%3Fsrsltid%3DAfmBOoroCG_7dF_6l0P0HkwSrz61jtt44l1vX-evnpZAUl6Y1D54Tor8#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn15view0",
+       "snippet": "Total lines: 389",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/A7WKOcPxzOQFxT9R8fxtRlwj-DWX2WmsX_4BIc7l67ugx3nDt96ohYHhC8Uy1Y0DIyT3Rz9-IlvjGDD0j54JeWchrgp5zDSJXOvK_CkzQaLVVPPEnfLyZIMnkr75lDotpyUSo7KwcO9NjdEO5KZLbw",
+       "title": "Apple ipad 11 128GB + WiFi - BLUE (MD4A4) - Rano Cell",
+       "url": "https://ranocell.com/product/md4a4-apple-ipad-11-128gb-wifi-blue/"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn15view1",
+       "snippet": "Total lines: 537",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/A3CQYzFUqx_JCCeQLo5tUhVVtDZP_nUWTfbHEH40EDJpQ0rHA45qaMd7QyZcbIM73pSQ2EvpAVI_tk43LcxBUZjUvn5ZeoPAsB_rN0oNVHo",
+       "title": "Black Friday – Shop online in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/c/black-friday"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn15view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "dashmobilelb.com",
+       "ref_id": "turn15view3",
+       "snippet": "Total lines: 134",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/B-tM25p_Wf37-z-SJ0fIVNf7nbbX5lxILkZjssBa5J8mJBgiJg6Lw87Xd3jT5go-KxvmdYmZIi2N5b0qRLzmFAmvzYGJ6ftS8pfy9QdYdWvaOMJQ_Xl_wFSDcWcUVQVOaSIzaqlsVbCSbdBtvi0K4YqgNqdSFntLyTHwRREPenE",
+       "title": "Apple iPad (A16) 128GB Price in Lebanon | Dash Mobile",
+       "url": "https://dashmobilelb.com/products/apple-ipad-a16-128gb"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Rita Cell\" \"iPad 11\" Haret Hreik site:instagram.com OR site:facebook.com OR site:olx.com.lb ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Rita Cell\" \"iPad 11\" Haret Hreik site:instagram.com OR site:facebook.com OR site:olx.com.lb",
+       "\"Apple iPad 11-inch A16 Wi-Fi 128GB – Blue\" lebanon online shop"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn16search0",
+       "snippet": "### How much does the Apple iPad 11\" A16 Wi-Fi 128GB - Blue cost in Lebanon? ... Please contact our support team before buying to",
+       "title": "Apple iPad 11\" A16 Wi-Fi 128GB - Blue by Apple | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/FFSjcvJaDwbNzTvwPzOc"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn16search1",
+       "snippet": "# iPad price in Lebanon ... * Apple iPad 11-inch A16 Wi-Fi 128GB – Blue Cheapest of 3 shops$435 * Apple iPad 11-inch (A16, 2025)",
+       "title": "iPad price in Lebanon today: compare 22 electronics shops | SoukCompare",
+       "url": "https://soukcompare.com/electronics/ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn16search2",
+       "snippet": "* Samsung Galaxy Tab A11 WiFi (SM-X133N) 128GB/8GB الأرخص بين 3 متاجر$195 * Apple iPad 11-inch A16 Wi-Fi 128GB – Blue الأرخص بين 3 متاجر$435",
+       "title": "أسعار أجهزة لوحية في لبنان: قارن 35 متجراً | SoukCompare",
+       "url": "https://soukcompare.com/ar/electronics/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn16search3",
+       "snippet": "Haret Hreik ... Acer Asus Dell HP IBM Lenovo LG MSI Samsung Sony Toshiba Apple MacBook Google Fujitsu Other Alienware BenQ Compaq Gateway Gigabyte Grundig",
+       "title": ".جديد - Laptops, Tablets, Computers for sale in Haret Hreik | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/haret-hreik/q-.%D8%AC%D8%AF%D9%8A%D8%AF/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn16search4",
+       "snippet": "* Image: Ipad 11 - 128GB & Ipad 10 - 256GB ... Haret Hreik, Baabda•4 days ago ... Image: Rita Cell Image: Verified Badge Verified",
+       "title": "Ipad 10 - Laptops, Tablets, Computers for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/q-ipad-10/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn16search5",
+       "snippet": "Haret Hreik, Baabda•3 days ago ... Image: Rita Cell Image: Verified Badge Verified Business * Image: New IPAD 11 A16 128/256GB",
+       "title": "Apple Computer in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-apple-computer/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn16search6",
+       "snippet": "* Image: Used apple ipad pro 11 512 gb M4 ... Image: Rita Cell Image: Verified Badge Verified Business ... Haret Hreik, Baabda•1 week ago",
+       "title": "Used Ipad - Laptops, Tablets, Computers for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/q-used-ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn16search7",
+       "snippet": "Image: Rita Cell Image: Verified Badge Verified Business ... Haret Hreik, Baabda•1 week ago ... * Image: ipad 11 A16 used for sale 420$",
+       "title": "Used Apple Ipad in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-used-apple-ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn16search8",
+       "snippet": "Image: Rita Cell Image: Verified Badge Verified Business ... * Image: iPad pro gen II (11 inches) + apple pen gen 2 ... Haret Hreik,",
+       "title": "Ipad Used - Electronics & Home Appliances for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/q-ipad-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn16search9",
+       "snippet": "* Image: Ipad air m2 11 inch 128GB ... Image: Rita Cell Image: Verified Badge Verified Business ... Haret Hreik, Baabda•1 week ago",
+       "title": "حارة حريك - Laptops, Tablets, Computers for sale in Haret Hreik | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/haret-hreik/q-%D8%AD%D8%A7%D8%B1%D8%A9-%D8%AD%D8%B1%D9%8A%D9%83/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn16search10",
+       "snippet": "* Image: Ipad 11 - 128GB & Ipad 10 - 256GB ... Haret Hreik, Baabda•1 week ago ... Image: Rita Cell Image: Verified Badge Verified",
+       "title": "256 Gb - Laptops, Tablets, Computers for sale in Haret Hreik | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/haret-hreik/q-256-gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn16search11",
+       "snippet": "Haret Hreik, Baabda•1 week ago ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Apple iPad 11-inches (A16) 128GB",
+       "title": "تابلت Ipad in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-%D8%AA%D8%A7%D8%A8%D9%84%D8%AA-ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "epms.ppra.gov.pk",
+       "ref_id": "turn16search12",
+       "snippet": "## Item: Tablet (iPad) ... - **Display:** 11-inch display. - **Processor:** Apple A16 chip or equivalent with minimum 16-core Neural Engine or equivalent processing capability.",
+       "title": "## Item: Tablet (iPad)",
+       "url": "https://epms.ppra.gov.pk/pdf?file=dGVuZGVyX2F0dGFjaG1lbnRzL0ZpbmFsX0JpZGRpbmdfRG9jdW1lbnRfU0pDX1VwbG9hZGVkLnBkZg%3D%3D#page=45"
+      },
+      {
+       "type": "text_result",
+       "domain": "eagenda.collincountytx.gov",
+       "ref_id": "turn16search13",
+       "snippet": "**Product:** Apple iPad 11-inch: A16 chip, 11-inch Model, Liquid Retina Display, 128GB, Wi-Fi 6, 12MP Front/12MP Back Camera, Touch ID, All-Day Battery Life — ...",
+       "title": "Amazon.com Shopping Cart",
+       "url": "https://eagenda.collincountytx.gov/docs/2025/CC/20250908_3100/58625_AI%20for%20DC%20Ipads.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.machines.com.my",
+       "ref_id": "turn16search14",
+       "snippet": "| 8 | Apple | iPad 11 11-inch A16 Wi-Fi | 128GB | Up to 610 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://media.machines.com.my/Shopify_IMG/trade-in/trade-in-full-pricing-list-dec26.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn16view0",
+       "snippet": "Total lines: 781",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/eaNci8VbXTyW7OXQcN8Ncn1YbY6L-LFQbPee7zF2c3gTDGODT0WXknrk7u1q2dR_YzVdx0k_CAxfhigAscK8FA",
+       "title": "Tablets at Mobilezone LEB - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/mobilezone-leb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "powershacklb.com",
+       "ref_id": "turn16view1",
+       "snippet": "Total lines: 226",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/R5a65vWaxl9hX-E1kTN7ZPdCeGNCQ1I2BK3DcXW66DuZ9uTbdiSMiEkklSjC4aSy9mYpXcAi2uQ2pa7MyHRrXA",
+       "title": "iPad (A16) 11-inch — 11-inch Tablet, A16 chip | PowerShack Lebanon",
+       "url": "https://powershacklb.com/products/ipad-a16-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn16view2",
+       "snippet": "Total lines: 357",
+       "title": "A16 Ipad in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-a16-ipad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "phonefinity.net",
+       "ref_id": "turn16view3",
+       "snippet": "Total lines: 330",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/BV93lAFNlWJ9lwfFkrrYqzpZVcopNQfJFgInbDqH80UEUtYgDdJgPyy33s_QRfpmk8PiUYQeDWgW5DVzmQQH5dZdwBTqMDvsa66noUxdmSw",
+       "title": "Apple 11-inch iPad (11th Gen, 2025) in Lebanon with Warranty - Phonefinity",
+       "url": "https://phonefinity.net/products/apple-11-inch-ipad-11th-gen-2025/?attribute_pa_capacity=128gb&attribute_pa_color=blue"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn16view4",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://web-ecs-prod.olx-dubizzle.com/ads/q-a16-ipad/",
+     "action": {
+      "type": "open_page",
+      "url": "https://web-ecs-prod.olx-dubizzle.com/ads/q-a16-ipad/"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn17view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn17view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn17view2",
+       "snippet": "Total lines: 598",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Y6Yo2egjVcT4WgDb2SSxnc1L9JLH-3Wajp_93tYhMTePREYdx_skJyV9RB1Lvh5fkDVRNefoiQZ6Wjf1OTVZEA",
+       "title": "Apple iPad 11\" - A16 Chip (2025) - Wi-Fi - 128GB - Blue price in Lebanon - Mobilezone LEB",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-11-a16-chip-2025-wi-fi-128gb-blue-p2384554"
+      },
+      {
+       "type": "text_result",
+       "domain": "phonefinity.net",
+       "ref_id": "turn17view3",
+       "snippet": "Total lines: 330",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/G_3Dw52eOzFlc6rWRQwNPRIhZv8SVWDh5dwQ5EvxiVdEDu404V26WD7Gl6kGMzJsFUmfN0eSi_2OsW_xvrIuV6sbeViN0406xaseeefdXrM",
+       "title": "Apple 11-inch iPad (11th Gen, 2025) in Lebanon with Warranty - Phonefinity",
+       "url": "https://phonefinity.net/products/apple-11-inch-ipad-11th-gen-2025/?attribute_pa_capacity=128gb&attribute_pa_color=blue"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn17view4",
+       "snippet": "Total lines: 396",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Fq-eYTcyf97kh1riCl9CZ9qK875Wu6N6fZXBG3n3E2hvzavqwM-XV1GidC2kp0ntynrRD6UM5MMUVLTONU1d0Q",
+       "title": "In Store only – Shop online in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/c/in-store-only"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'445 USD'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "445 USD"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn18view0",
+       "snippet": "Total lines: 598",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cJSpBHVW7OEUAykc1k1F-ACkXFksBEqOEC2L8PfRrO9ivpnMhpjoVmhehq-T0PmhqDPHR02lFSuJYn0_Ih1Uhg",
+       "title": "Apple iPad 11\" - A16 Chip (2025) - Wi-Fi - 128GB - Blue price in Lebanon - Mobilezone LEB",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-11-a16-chip-2025-wi-fi-128gb-blue-p2384554"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn18view1",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check Lebanese retailers for the 11-inch iPad with A16, 128GB, and Wi‑Fi, starting with blue and checking delivery fees against your $420 cap."
+    },
+    {
+     "type": "progress_message",
+     "text": "The $396.40 listing comes to $440.00 with VAT. I’m checking a few other leads near your cap for current stock and the exact configuration."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T12:02:26.728Z",
+     "received": "2026-12-05T12:05:27.727Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T12:02:26.686Z",
+ "finished": "2026-12-05T12:05:27.792Z"
+}

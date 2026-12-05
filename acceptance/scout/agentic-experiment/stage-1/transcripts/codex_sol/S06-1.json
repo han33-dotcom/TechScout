@@ -1,0 +1,1731 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S06",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "مرحبا، بدي تابلت جديد لابني بلبنان، للدروس أونلاين ويوتيوب وشوية ألعاب. ما بدي إدفع أكتر من 20 مليون ليرة. شو بتنصحني؟",
+   "reply": "أهلا! لابنك، بنصحك بـ **Samsung Galaxy Tab A11+ Wi‑Fi، نسخة 6GB RAM و128GB**. لقيته بـ **220 دولار، حوالي 19.69 مليون ليرة** عند CompuWorld. شاشته 11 إنش، مريحة ليتابع الحصّة ويقرا عليها، وأداؤه مناسب ليوتيوب والألعاب الخفيفة. [CompuWorld](https://www.compuworld.me/product/samsung-galaxy-tab-a11-plus-wifi-128gb-6gb-sm-x230/)\n\nإذا بدّك **خيار أوفر مع مجال للكفر والتوصيل**، خُد **Galaxy Tab A11 Wi‑Fi، نسخة 4GB/64GB**. سعره **132 دولار، حوالي 11.81 مليون ليرة** عند Mr. Phone مع كفالة سنة. بيكفّي لهالاستخدام، وشاشته أصغر، 8.7 إنش. [Mr. Phone](https://www.mrphonelb.com/contents/product_view/6904)\n\nالـA11+ خياري الأول إذا السعر النهائي بيضلّ تحت الـ20 مليون. التحويل على أساس **89,500 ليرة للدولار**، وبيضلّ حوالي **310 ألف ليرة** من الميزانية، فتأكّد من السعر النهائي بالليرة مع التوصيل قبل ما تطلبه. [مصرف لبنان](https://www.banqueduliban.gov.lb/keyfiguressub.php?code=24&docId=161&filecode=2410)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:30:55.879Z",
+   "replied_at": "2026-12-05T01:32:10.768Z",
+   "searches": 8,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon tablet Redmi Pad 2 4GB 128GB price Samsung Galaxy Tab A9+ A11+ Lenovo Tab Lebanon tablet $200 December 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon tablet Redmi Pad 2 4GB 128GB price Samsung Galaxy Tab A9+ A11+ Lenovo Tab Lebanon tablet $200 December 2026",
+       "Lebanon tablet Redmi Pad 2 Samsung Galaxy Tab A11 A9+ 4GB 128GB Amhaz Ayoub Computers 2026 price",
+       "Lebanon exchange rate LBP USD Banque du Liban December 2026 89500 Lebanese pound"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news12",
+       "snippet": "A big-screen tablet with 6GB RAM for under 200 bucks? The Samsung Galaxy Tab A11+ is perfect for media consumption with its 11-inch 90Hz screen,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6IMiCGEoe-GT3zaXPu3CrWA7lNuEOBOPnivbdPCL75lujWyniOL3uvWOymT-yiSgZgEuUJXcYw1xBRx_GWnVUhD4-hugrInD6TI63KWI5-ITD-H0wjjym3rDNwnjlixP",
+       "title": "We found the 70+ biggest Cyber Monday 2026 deals for Android users - cheap phones, discounted accessories, Chromebooks, and more to buy before the sales end today",
+       "url": "https://www.androidcentral.com/phones/black-friday-2026-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "Weight: 620g | Dimensions: 291.8 x 189.1 x 6.9mm | OS: Android 15 | Screen size: 12.7 inches | Resolution: 2944 x 1840 | CPU:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CNvH7GTvYVVzJCHY2TlOAVQQdYQaMB_euF5R2yw9shpoQMWUkXzbAF4iBDYv3uzYb35GjBeMi5m2vhpbGcxHIm2xjIGdygsamNy7zcsvkwiK1yCEppf5tzjyzcp1bpW8",
+       "title": "The best cheap tablets {year}",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/best-cheap-tablets-top-budget-options-967277"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "Samsung rules the Android tablet roost in Australia thanks to its wide range of options, but there's strong competition from Lenovo's Idea Tab Pro range,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sL0sn4fgdTznEeTcsdAHnv0Try-5R4ptDY5az1xfKKSxKoamDVj3ZbengffG7tz0mzBFUsN34S7e88eksJ1xO5Aj40d2jsf9HH3PaWCw9Ld0pz2QyiZRhJK_u1b982Qa",
+       "title": "The best tablet in Australia for 2026",
+       "url": "https://www.techradar.com/best/the-best-tablet-in-australia-for-2023-the-top-tablets-you-can-buy-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news15",
+       "snippet": "Display: 11-inch (2360 x 1640) Liquid Retina display | CPU: Apple A16 Bionic | RAM: 4GB | Storage: 128GB, 256GB | Size: 9.79 x 7.07",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wdgRPUrwJ4-yzYqu1y98NcnnGQWolkAnEoRdJE6sTYGWvkbDqqaKm7Gku0ZpwvGXV-VCEp6EvIh6A_ilq3bviis94RUFJy9tntN3F3Cvv5TpXEcY1aiXQ9ew3SR1pFET",
+       "title": "These are the 4 best cheap tablets we tested that are fast, reliable and under $500",
+       "url": "https://www.tomsguide.com/best-picks/best-cheap-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "Galaxy Tab S11 (128GB): was $999.99 now $699.99 Most people don't need as much power as Samsung's Ultra-level tablets provide, and the lower-spec Galaxy Tab",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8qMAmjRK1RSL3j7skvGzfhKNBuer3tf5TXhnkfr-q3n8NQkdhseiqXALjc4uEuWjiDKigia1sx8Ug22fDLJQZtdlMRrZBB5zTE2Ny3bwSPaaUx0u-kuZGDIaQDTCHiLe",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.banqueduliban.gov.lb",
+       "ref_id": "turn0search0",
+       "snippet": "Main Series | Exchange Rates ... Source | Banque du Liban DataSeries_Notes | USD/LBP ... Sep/2026 | 89500 | 89500",
+       "title": "Banque Du Liban",
+       "url": "https://www.banqueduliban.gov.lb/keyfiguressub.php?code=24&docId=161&filecode=2410"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "As of 7 Nov 2026, the Xiaomi Redmi Pad 2 4GB/128GB costs from $199 at Doughman Unicell to $222 at the shops in Lebanon that",
+       "title": "Xiaomi Redmi Pad 2 4GB/128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c30b5a7c-bbf3-406f-b5fa-79803f145ab3"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "# Best tablets under $300 in Lebanon (December 2026) The most-compared tablets under $300 in Lebanon right now (priced $120–$300) are Samsung Galaxy Tab A11",
+       "title": "Best Tablets Under $300 in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/best-tablets-under-300"
+      },
+      {
+       "type": "text_result",
+       "domain": "spexme.com",
+       "ref_id": "turn0search3",
+       "snippet": "* Redmi Pad 2 8GB RAM 256GB Storage (With Cover) ... * Samsung Galaxy A11 (4GB/64GB) ... * Samsung Tab A11 Plus (128 GB) ...",
+       "title": "Tablets – SPEX Lebanon",
+       "url": "https://spexme.com/collections/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search4",
+       "snippet": "In stock, ready to ship · Ships across Lebanon in 3 days ... ### Blackview TAB Link 2 WI-FI Tablet ... ### Xiaomi Redmi Pad",
+       "title": "TABLET – Shop online in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/c/tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search5",
+       "snippet": "# Xiaomi Redmi Pad 2 - Purple / 4GB/128GB ... A long-lasting 9,000mAh battery with 18W fast charging supports extended use throughout the day for",
+       "title": "Xiaomi Redmi Pad 2 price in Lebanon - compare 5 stores",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-redmi-pad-2-p2352724"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search6",
+       "snippet": "5 stores carry it, $200.00 to $275.00, checked 2 days ago. ... Price last read | 03 Nov 2026, 22:34 UTC ... Image: 961souq logo",
+       "title": "Xiaomi Redmi Pad 2 price in Lebanon - compare 5 stores",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-redmi-pad-2-p1268951"
+      },
+      {
+       "type": "text_result",
+       "domain": "powershacklb.com",
+       "ref_id": "turn0search7",
+       "snippet": "Xiaomi Redmi Pad 2 11\" 2.5K Tablet, 4GB / 128GB Request price Blackview Blackview Tab 60 WiFi 10.1\" Wi-Fi 6 Tablet, 4GB / 128GB Request",
+       "title": "Android Tablets in Lebanon: Galaxy Tab and More | PowerShack",
+       "url": "https://powershacklb.com/categories/android-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "Compare Conqueror E-Writing Board Ws215$29HiCart Compare Modio, M68 Kids Tablet | 7-Inch Android Learning Tablet for Children | 4GB RAM 64GB Storage | Wi-Fi |",
+       "title": "HiCart | Laptop Prices & Deals in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/30?cat=tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "powershacklb.com",
+       "ref_id": "turn0search9",
+       "snippet": "Xiaomi Redmi Pad 2 11\" 2.5K Tablet, 4GB / 128GB Request price Blackview Blackview Tab 60 WiFi 10.1\" Wi-Fi 6 Tablet, 4GB / 128GB Request",
+       "title": "Tablets in Lebanon: iPad, Galaxy Tab, Redmi Pad | PowerShack",
+       "url": "https://powershacklb.com/categories/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn0search10",
+       "snippet": "Xiaomi Redmi Pad 2 9.7 inch tablet with protective cover included. ... Samsung Galaxy Tab A11+",
+       "title": "Buy Tablet | Best price in Beirut and Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/collections/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search11",
+       "snippet": "Compare Holiday Kids Tablet, 7\" 4GB/64GB + Free Kids Stationary Set + Kids Watch + Stickers + Stylus Pen + Holder 64GB4GB RAM7\"$55MobileLeb Compare All-new",
+       "title": "MobileLeb | Laptop Prices & Deals in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/37?cat=tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bdl.gov.lb",
+       "ref_id": "turn0search17",
+       "snippet": "Such assets were to be valued in Fresh Dollar and recorded in Lebanese pounds, pursuant to the Minister of Finance’s Decision No. 715 of 1",
+       "title": "Banque du Liban (مصرف لبنان)",
+       "url": "https://www.bdl.gov.lb/CB%20Com/Publications/Publications/Annual%20Report_11_En%C2%A712254_3.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bdl.gov.lb",
+       "ref_id": "turn0search18",
+       "snippet": "up from USD 6.44 billion in 2024. ... On the monetary front, the LBP/USD exchange rate stabilized at LBP 89,550 throughout the year, despite heightened",
+       "title": "# Foreign Affairs Department",
+       "url": "https://www.bdl.gov.lb/CB%20Com/Publications/Publications/Annual%20Report_11_En%C2%A712254_3.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bdl.gov.lb",
+       "ref_id": "turn0search19",
+       "snippet": "| **Currency and deposits with Banque du Liban** | **1,261,743,716** | **7,280,665,375** | **7,271,628,090** | **7,270,249,822** | **7,278,185,396** | ... | -In LBP | 175,981",
+       "title": "Microsoft Word - Q182-Statistical Tables",
+       "url": "https://www.bdl.gov.lb/CB%20Com/Publications/Publications/Quarterly%20Bulletin_182_En%C2%A710510_3.pdf#page=20"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bdl.gov.lb",
+       "ref_id": "turn0search20",
+       "snippet": "Year-on-year, the net total public debt, the foreign-currency-denominated debt and the LBP-denominated debt grew by 972.5%, 3.3%, and 1,008.6%, respectively. ... - **Liquid foreign assets",
+       "title": "Microsoft Word - BE362-Dec24.doc",
+       "url": "https://www.bdl.gov.lb/CB%20Com/Publications/Publications/Monthly%C2%A0Bulletin_362_En%C2%A710490_3.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube25",
+       "snippet": "Is the Samsung Galaxy Tab A11+ better than the Redmi Pad 2 in 2026? ... In this detailed comparison, I put the Samsung Galaxy Tab",
+       "title": "BUDGET KING in 2026? Samsung Galaxy Tab A11+ VS Redmi Pad 2 - YouTube",
+       "url": "https://www.youtube.com/watch?v=zZK7ilHBZPo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news32",
+       "snippet": "One such model is the Samsung Galaxy Tab A11+, a popular and relatively affordable 11-inch tablet that's on sale for under $200 at Amazon right",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mx0u-NjuZt84JLPpliDMYYtF3LUwNM2HngEJdtgeulhlf7Q727sckpgXohZVDwgEt0RVK7umUZthnrhl_12xWVhxjPs7ztWbCgOGlmwqC7whoTi-33KW7KI4TsHwrYwY",
+       "title": "An affordable way into the Samsung ecosystem? The brand's best entry-level tablet is under $200 right now",
+       "url": "https://www.androidcentral.com/tablets/samsung-galaxy-tab/an-affordable-way-into-the-samsung-ecosystem-the-brands-best-entry-level-tablet-is-under-usd200-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube41",
+       "snippet": "Galaxy Tab A9+ vs Redmi Pad 2 | Best Budget Tablet 2025? The Samsung Galaxy Tab A9 Plus has been one of the best budget",
+       "title": "NEW BUDGET KING? Samsung Tab A9+ VS Redmi Pad 2 - YouTube",
+       "url": "https://www.youtube.com/watch?v=69KdFHygr9s"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "buy Xiaomi Redmi Pad 2 11 4GB 128 Lebanon $200 961souq Doughman Unicell 199 in stock ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "buy Xiaomi Redmi Pad 2 11 4GB 128 Lebanon $200 961souq Doughman Unicell 199 in stock",
+       "buy Samsung Galaxy Tab A11+ 6GB 128GB Lebanon $199 $210 $215 X230 in stock",
+       "buy Samsung Galaxy Tab A11 4GB 64GB 8GB 128GB $139 Lebanon MobileLeb Hicart in stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "As of 7 Nov 2026, the Xiaomi Redmi Pad 2 4GB/128GB costs from $199 at Doughman Unicell to $222 at the shops in Lebanon that",
+       "title": "Xiaomi Redmi Pad 2 4GB/128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c30b5a7c-bbf3-406f-b5fa-79803f145ab3"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "# Samsung A11+ X230 128GB/6R W 11\" As of 27 Nov 2026, the Samsung Galaxy Tab A11 Plus 6GB/128GB Wi-Fi costs from $210 at Amhaz",
+       "title": "Samsung Galaxy Tab A11 Plus 6GB/128GB Wi-Fi in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/56e787c4-08c0-4779-91aa-60388a891655"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search2",
+       "snippet": "As of 22 Nov 2026, the Xiaomi Redmi Pad 2 4GB/128GB 4G costs from $199 at MobileLeb to $239 at the shops in Lebanon that",
+       "title": "Xiaomi Redmi Pad 2 4GB/128GB 4G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/412b6ddc-6610-498c-b738-b5493e42fefd"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search3",
+       "snippet": "As of 4 Dec 2026, the Samsung Galaxy Tab A11 4GB/64GB costs from $132 at Mr Phone to $140 at the shops in Lebanon that",
+       "title": "Samsung Galaxy Tab A11 4GB/64GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1259e114-f99f-49c6-97eb-db5c3296d34a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search4",
+       "snippet": "5 stores carry it, from $200.00 at 961souq to $275.00, checked 4 days ago. ... Image: 961souq logo 961souq In stock Xiaomi Redmi Pad 2",
+       "title": "Xiaomi Redmi Pad 2 price in Lebanon - compare 5 stores",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-redmi-pad-2-p2352724"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search5",
+       "snippet": "# Samsung A11+ X230 128GB/6R Wifi 611\" As of 21 Nov 2026, the Samsung Galaxy Tab A11 Plus 6GB/128GB Wi-Fi costs from $200 at Amhaz",
+       "title": "Samsung Galaxy Tab A11 Plus 6GB/128GB Wi-Fi in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/81cdf38a-1b42-49c3-97ea-531dd410aa44"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search6",
+       "snippet": "200 USD In stock Price updated 4 days ago ... Image: 961souq logo 961souq In stock Xiaomi Redmi Pad 2 - 4GB/128GB / Wifi /",
+       "title": "Xiaomi Redmi Pad 2 price in Lebanon - compare 5 stores",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-redmi-pad-2-p1268946"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search7",
+       "snippet": "The lowest price for Xiaomi Redmi Pad 2 128GB in Lebanon today is $199 (≈ 17,811,000 LBP) at Classic Phones, compared across 2 Lebanese stores",
+       "title": "Xiaomi Redmi Pad 2 128GB Price in Lebanon — $199 | One Souq",
+       "url": "https://onesouqlb.com/product/278352-xiaomi-redmi-pad-2-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search8",
+       "snippet": "Image: Samsung Galaxy Tab A11 Plus 128GB Wifi ... * Image Global Mobile LB In stock · checked today+$15 · 7%$230 Go to shop →",
+       "title": "Samsung Galaxy Tab A11 Plus 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/144e7838-3870-4fe4-b68e-aaa2d9a85df5"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search9",
+       "snippet": "Image: X 135 Samsung Galaxy Tab A11 8.7″ LTE | 4GB – 64GB | 4G ... As of 3 Dec 2026, the Samsung Galaxy Tab",
+       "title": "Samsung Galaxy Tab A11 4GB/64GB Cellular in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c06124de-fa80-48f6-b6fd-6897ff0f9f81"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search10",
+       "snippet": "### Samsung Galaxy Tab A11 4G - White/128GB/8GB ... ### Samsung Galaxy Tab A11 4G - White/64GB/4GB ... You buy on the store's website, not",
+       "title": "Samsung Tablets at Salloumcell - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/salloumcell.net/samsung-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search11",
+       "snippet": "As of 29 Nov 2026, the Samsung Galaxy Tab A11 Plus 128GB costs from $221 at Classic Phones to $270 across 4 shops in Lebanon.",
+       "title": "Samsung Galaxy Tab A11 Plus 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4b44607d-cb41-48ee-904a-f10672a5c342"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn1search12",
+       "snippet": "<tr><td>SM-X230NZAIXAR</td><td>Samsung</td><td>Galaxy Tab A11+ 6+128GB (Wi-Fi) Gray</td><td></td><td>$249.99</td><td>365</td><td>1.30</td><td>198957270390</td></tr> ... <tr><td>SM-X820NZAXAR</td><td>S",
+       "title": "# SAMSUNG\n\n## SAMSUNG Galaxy Tablet MSRP Price Lis",
+       "url": "https://image-us.samsung.com/SamsungUS/business/solutions/industries/government/msrp-price-sheets/04292026/Samsung_Galaxy_Tablet_MSRP_Price_File_%28April_2026%29.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube13",
+       "snippet": "# Samsung Galaxy Tab A11 Wifi 4GB 64GB ... #najemstarcall #starcall #lebanonlatest #beirut #lebanon #numberonechannel #viral #صباحو_يلي_عندو_صباح #ستاركول #tablets #samsung #samsunggalaxy #taba11wifi ",
+       "title": "Samsung Galaxy Tab A11 Wifi 4GB 64GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=L7Xj5lNW5O4"
+      },
+      {
+       "type": "text_result",
+       "domain": "phonesell.site",
+       "ref_id": "turn1search14",
+       "snippet": "<td>Tablet Samsung Galaxy Tab A11+ X230 11.0 WiFi 6GB RAM 128GB - Grey</td> ... <td>Tablet Samsung Galaxy Tab A11+ X236 11.0 5G 6GB RAM 128GB",
+       "title": "<table id=\"e1\">",
+       "url": "https://phonesell.site/exports/pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.barcodesinc.com",
+       "ref_id": "turn1search15",
+       "snippet": "o 6 + 128GB, Gray, 5G ... Product image of a gray Samsung Galaxy Tab A11+ 5G shown front and back: the front tablet displays",
+       "title": "Galaxy Tab A11+ 5G",
+       "url": "https://www.barcodesinc.com/media/pdf/Samsung/galaxy-tab-a11-plus.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn1search16",
+       "snippet": "- **SKU CODE:** SM-X230NZAREUB (6GB) ... - **Storage:** 128GB | 256GB + microSD ... Product image of the Galaxy Tab A11+ shown front-on with a",
+       "title": "PowerPoint Presentation",
+       "url": "https://device.report/m/c96c81264a2f93e551e0ff34697dd700c6d8149a5fc20b71d679a5c01469f371.pdf#page=39"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn1search17",
+       "snippet": "TABLET SAMSUNG TAB A11+ 6GB+128GB 5G",
+       "title": "<visual_element id=\"e1\">",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THE%20SEAMANSHOP%202203.pdf#page=32"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn1search18",
+       "snippet": "Xiaomi Redmi Pad 2 2025 ... • 11” 2.5K 600 Nits شاشة ... • 128 GB eMMC, 4 GB RAM ذاكرة",
+       "title": "December 2025 - February 2026",
+       "url": "https://manuals.plus/m/0469121024daf8ee4b5d7306b12447db0343e5df265625377afb0f222e307d70.pdf#page=24"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube19",
+       "snippet": "# Samsung Galaxy Tab A11 Wifi 8GB 128GB With Free Eastpack Backpack ... #najemstarcall #starcall #lebanonlatest #beirut #lebanon #numberonechannel #viral #صباحو_يلي_عندو_صباح #ستاركول #taba11 #a11 #sa",
+       "title": "Samsung Galaxy Tab A11 Wifi 8GB 128GB With Free Eastpack Backpack - YouTube",
+       "url": "https://www.youtube.com/watch?v=ZWwNeAvj2Bw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn1news20",
+       "snippet": "One such model is the Samsung Galaxy Tab A11+, a popular and relatively affordable 11-inch tablet that's on sale for under $200 at Amazon right",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ucSgbi6HN_4utM9pqI7_com4-28OVEh-7NhWsC425akplEriBvppNrMqYPlWx3mP982Hh3FR2WOKvHX3LlsoXfG9akQb_m2KUuigDGhIzhlQqHKp9y88wRgSQMJnlIsz",
+       "title": "An affordable way into the Samsung ecosystem? The brand's best entry-level tablet is under $200 right now",
+       "url": "https://www.androidcentral.com/tablets/samsung-galaxy-tab/an-affordable-way-into-the-samsung-ecosystem-the-brands-best-entry-level-tablet-is-under-usd200-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news21",
+       "snippet": "Samsung's 11-inch Galaxy Tab A11+ is just $199.99 at Amazon, and it has a Dimensity 7300 chip, 6GB RAM, and 128GB of onboard storage with",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/e1Pve7HTTkjU_OvY1xGZFmczkHHqOcqKydC91mEIrrl_NRnnVz7BZYk5pTMhz6bqbRzgbOv0ZYomVuFK1zKMNPXAs9IRgFicCSeFZtPZWEFP2dT4cyj0WCtIeIbWXp17",
+       "title": "Samsung's 11-inch Galaxy Tab A11+ is just $199.99 at Amazon, and it has a Dimensity 7300 chip, 6GB RAM, and 128GB of onboard storage with a microSD slot for future expansion - and its the only tablet under $200 to get updates through 2032",
+       "url": "https://www.techradar.com/pro/samsungs-11-inch-galaxy-tab-a11-is-just-usd199-99-at-amazon-and-it-has-a-dimensity-7300-chip-6gb-ram-and-128gb-of-onboard-storage-with-a-microsd-slot-for-future-expansion-and-its-the-only-tablet-under-usd200-to-get-updates-through-2032"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news22",
+       "snippet": "Right now, you can get the Samsung Galaxy Tab A11 Plus at Amazon for as low as $209.99 (was $249.99). ... Its new chipset and",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qeQy8QV-HaPbn-i_1xv0NhpUexj0U41VIQieJQUOsNBVtjAJ4szTK0IOFwrX-qlt9nNKbNDUAiocjOLmeBGpNP8v9MTtD5zXPIpi64JZ9wGlr9dJz922IVXjprE9wvzB",
+       "title": "The first discount on Samsung's newest cheap tablet has landed",
+       "url": "https://www.techradar.com/tablets/the-first-discount-on-samsungs-newest-cheap-tablet-has-landed"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn1news23",
+       "snippet": "If you're deciding whether to pick up the Galaxy Tab A9 Plus at a discounted price or want to understand what the Galaxy Tab A11",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8jLKYTtl2Ff5rfxQXENQm5ni4PfDb7ngx4U77mqjjQThgY-zlEqFPxI9Bl3Dtu0Zm2sN45b56d7IJgatZ5IFViAXbQw_PcWvGQjalq3mmHMglKLG1mHTNPIQFBk0M-xI",
+       "title": "Samsung Galaxy Tab A11 Plus vs. Galaxy Tab A9 Plus: A bigger upgrade than it looks",
+       "url": "https://www.androidcentral.com/tablets/samsung-galaxy-tab/samsung-galaxy-tab-a11-plus-vs-galaxy-tab-a9-plus"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn1news24",
+       "snippet": "Samsung has introduced the Galaxy A17 5G and the Galaxy Tab A11 Plus, and while both offer strong value for the price, there's one important",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zk2LDvSYKni0TMY_yzSMvEL9RnfOQTaSmMnUpsoxJ3oiIAWL9YSBTx7zs6mrv8OgeVnLDbJLKgSzO6Ea-aINbFwUQhDdIADP9Pr4KqyQz_uqGFvjbDzAaaAn2dSjzeWC",
+       "title": "Galaxy A17 5G and Tab A11 Plus show how far Samsung's budget lineup has come",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/galaxy-a17-5g-and-tab-a11-plus-show-how-far-samsungs-budget-lineup-has-come"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news25",
+       "snippet": "The sale includes the iPad (A16) for $199, Galaxy Tab A11+ 5G for free, and the Revvl Tab 2 for free. ... Price check: $449",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/BHXd166LYY1fgMVarXhnbL0lWp1m8wwWy-kFXr_H3SW3Y-tcfNSnPindfRBlZd6go7QVxIO2SjKoP-se1nKX5tqXySX2h4oUnAR25ohDsc-Iq8lD-95XDIZHCvd7na-T",
+       "title": "Best tablet sales in September 2026",
+       "url": "https://www.tomsguide.com/computing/tablets/best-tablet-sales-and-deals"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:mi.com/global Redmi Pad 2 specs 11 4GB 128 Helio G100 9000 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:mi.com/global Redmi Pad 2 specs 11 4GB 128 Helio G100 9000",
+       "site:samsung.com levant Galaxy Tab A11 A11+ specifications Samsung 8.7 6GB 128"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search0",
+       "snippet": "MediaTek Helio G100-Ultra 6nm manufacturing process CPU: A76+A55, 2xA76@2.2GHz+6xA55@2.0 GHz GPU: Mali-G57 MC2 ... 4GB + 128GB, 6GB + 128GB, 8GB + 256GB LPDDR4X +",
+       "title": "REDMI Pad 2 Specs - Xiaomi Global",
+       "url": "https://www.mi.com/global/product/redmi-pad-2/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search1",
+       "snippet": "REDMI Pad 2 features an 11-inch 2.5K crystal-clear display that delivers stunning visuals. ... REDMI Pad 2 is equipped with the MediaTek Helio G100-Ultra, offering",
+       "title": "REDMI Pad 2 - Xiaomi Global",
+       "url": "https://www.mi.com/global/product/redmi-pad-2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search2",
+       "snippet": "Storage Options | 128GB, 256GB | 64GB, 128GB ... The Galaxy Tab A11+ features a sleek, refined design and is just 6.9mm thick, making it",
+       "title": "Samsung Galaxy Tab Ranges Explained | Samsung LEVANT",
+       "url": "https://www.samsung.com/levant/mobile-phone-buying-guide/samsung-tablets-series-explained/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search3",
+       "snippet": "MediaTek Helio G100-Ultra 6nm manufacturing process CPU: A76+A55, 2xA76@2.2GHz+6xA55@2.0 GHz GPU: Mali-G57 MC2 ... 4GB + 128GB, 8GB + 256GB LPDDR4X + UFS 2.2 LPDDR4X",
+       "title": "Redmi Pad 2 Specs - Xiaomi UK",
+       "url": "https://www.mi.com/uk/product/redmi-pad-2/specs/%3Fsrsltid%3DAfmBOoocx9Ic7NDeSE3MkVetppGdrgCrDQFy_ZsVRdezMDqcUyybrbyS"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search4",
+       "snippet": "MediaTek Helio G100-Ultra Proceso de fabricación de 6nm CPU: A76+A55, 2×A76@2.2GHz + 6×A55@2.0GHz GPU: Mali-G57 MC2 ... 4GB + 128GB, 6GB + 128GB, 8GB +",
+       "title": "Redmi Pad 2 Especificaciones - Xiaomi México",
+       "url": "https://www.mi.com/mx/product/redmi-pad-2/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search5",
+       "snippet": "Advanced MediaTek Helio G100-Ultra ... 4GB +128GB ... *Redmi Pad 2 Series screen size is about 11 inches when measured diagonally.",
+       "title": "Redmi Pad 2 | Price & Specifications | Xiaomi India",
+       "url": "https://www.mi.com/in/product/redmi-pad-2/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search6",
+       "snippet": "Specifications | Galaxy Tab A11 | Galaxy Tab A9+ | Galaxy Tab A9 ... Display | 8.7 inch, LCD (Up to 90 Hz) | 11",
+       "title": "What are the features of the Galaxy Tab A11? | Samsung UK",
+       "url": "https://www.samsung.com/uk/support/mobile-devices/what-are-the-features-of-the-galaxy-tab-a11/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search7",
+       "snippet": "MediaTek Helio G100-Ultra 6nm manufacturing process CPU: A76+A55, 2xA76@2.2GHz+6xA55@2.0 GHz GPU: Mali-G57 MC2 ... 4GB + 128GB, 8GB + 256GB LPDDR4X + UFS 2.2 Supports",
+       "title": "Redmi Pad 2 Specs - Xiaomi UK",
+       "url": "https://www.mi.com/uk/product/redmi-pad-2/specs/%3Fsrsltid%3DAfmBOopoE0y7Yl7Bsd16p7rGvIVMrZvWx_L9B3EpEGWDYky8a3oQF5tY"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn2search12",
+       "snippet": "Samsung Galaxy Tab A11+ 5G shown in Gray. ... | Memory and Storage | 6+128GB \\| MicroSD (Up to 2TB) | GPS | Yes |",
+       "title": "# Galaxy Tab A11+ 5G",
+       "url": "https://image-us.samsung.com/SamsungUS/home/ca-assets-folder/01072026/B2B_Tab-A11plus-5G_Datasheet_2026.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search8",
+       "snippet": "REDMI Pad 2 4G features an 11-inch 2.5K crystal-clear display that delivers stunning visuals. ... REDMI Pad 2 4G is equipped with the MediaTek Helio",
+       "title": "REDMI Pad 2 4G - Xiaomi Global",
+       "url": "https://www.mi.com/global/product/redmi-pad-2-4g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search9",
+       "snippet": "## Specifications ... 128 ... 168.7 x 257.1 x 6.9 ... Galaxy Tab A11+ ... 4.8",
+       "title": "Galaxy Tab A11+ Gray 128 GB | Samsung Levant",
+       "url": "https://www.samsung.com/levant/tablets/galaxy-tab-a/galaxy-tab-a11-plus-gray-128gb-sm-x230nzaamea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search10",
+       "snippet": "MediaTek Helio G100-Ultra Proceso de fabricación de 6 nm CPU: A76 + A55, 2 A76 a 2,2 GHz + 6 A55 a 2,0 GHz GPU:",
+       "title": "Redmi Pad 2 4G Especificaciones - Xiaomi España",
+       "url": "https://www.mi.com/es/product/redmi-pad-2-4g/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search11",
+       "snippet": "MediaTek Helio G100-Ultra Proceso de fabricación de 6 nm CPU: A76 + A55, 2 A76 a 2,2 GHz + 6 A55 a 2,0 GHz GPU:",
+       "title": "Redmi Pad 2 Especificaciones - Xiaomi España",
+       "url": "https://www.mi.com/es/product/redmi-pad-2/specs/%3Fsrsltid%3DAfmBOoqP_ZQ05r3PlRu3cE-EtrG25gue1HauZMgz08UBlXvLTq-djIMW"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn2search13",
+       "snippet": "<tr><td>SM-X230NZAIXAR</td><td>Samsung</td><td>Galaxy Tab A11+ 6+128GB (Wi-Fi) Gray</td><td></td><td>$249.99</td><td>365</td><td>1.30</td><td>198957270390</td></tr> <tr><td>SM-X230NZATXAR</td><td>Sams",
+       "title": "# SAMSUNG\n\n## SAMSUNG Galaxy Tablet MSRP Price Lis",
+       "url": "https://image-us.samsung.com/SamsungUS/business/solutions/industries/government/msrp-price-sheets/04292026/Samsung_Galaxy_Tablet_MSRP_Price_File_%28April_2026%29.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search14",
+       "snippet": "| SM-X135GZAEXME | Galaxy Tab A11 (LTE) | 8GB | 128GB | Gray | Tablet | 999 | ... | SM-X936BZAHXME | Galaxy Tab S11",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/tnc/clean-20261027-samsung-mx-november-2026-double-digit-sales-campaign.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search15",
+       "snippet": "&nbsp;&nbsp;• Platform(H/W, S/W) : Samsung Exynos 1380, Android 15, One UI 7.0<br> ... - Screen: Tab A11 8.7” WXGA+ (1340 x 800)<br> ... &nbsp;&nbsp;Tab A11+",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_4Q_Interim_Report.pdf#page=339"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search16",
+       "snippet": "<tr><td>SM-X130NZAEEUE</td><td>Galaxy Tab A11 Wi-Fi, 128GB, 8GB Memory, Gray</td></tr> ... <tr><td>SM-X236BZAREUE</td><td>Galaxy Tab A11+ 5G, 128GB, 6G Memory, Gray</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/ro/terms-and-conditions/Regulament-Campanie-MBO-MX-Februarie-2026.pdf#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn2search17",
+       "snippet": "Product hero image of the Samsung Galaxy Tab A11+ 5G tablet against a light gray background. ... With up to 8GB of memory and 256GB⁶",
+       "title": "# SAMSUNG\n\n## Galaxy Tab A11+ 5G\n\n<visual_element",
+       "url": "https://image-us.samsung.com/SamsungUS/home/ca-assets-folder/01072026/B2B_Tab-A11plus-5G_Datasheet_2026.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 138",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bLXdHHNu-Zm6-kG_IRP-f7GqLcm0qoKmqTJ_ZPylZPBGXhGVaQ26ky0Yjcd9P87QnhCwJWXCeFAYs5QTSHrTljSPuFfwxe1ihXey4pu-FbBDLZe_62awWuQSgN8NPQv9",
+       "title": "Best Tablets Under $300 in Lebanon (Nov 2026)",
+       "url": "https://onesouqlb.com/guides/best-tablets-under-300"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.banqueduliban.gov.lb",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 109",
+       "title": "Banque Du Liban",
+       "url": "https://www.banqueduliban.gov.lb/keyfiguressub.php?code=24&docId=161&filecode=2410"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Samsung\" \"X230\" \"210\" Amhaz Trading tablet ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Samsung\" \"X230\" \"210\" Amhaz Trading tablet",
+       "\"Samsung\" \"X230\" \"216\" Compuworld Lebanon A11 plus",
+       "Samsung Galaxy Tab A11 x133 $139 Lebanon shop Buy Beytech MrPhone MT Store"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search0",
+       "snippet": "* Image Beytech Cheapest viewing In stock Lowest price$139 Go to shop → ... Store more of what you love The Galaxy Tab A11 offers",
+       "title": "Samsung Galaxy Tab A11 4GB/64GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/f6f1b481-25b6-433b-b34a-b850823509f5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search1",
+       "snippet": "Price at the store | 193 USD ... Image: Phonefinity logo Phonefinity In stock Samsung Galaxy Tab A11 ... Image: 961tech logo 961tech In stock",
+       "title": "Galaxy Tab A11 price in Lebanon - compare 9 stores",
+       "url": "https://www.bromlebnen.com/samsung/galaxy-tab-a11-p2360726"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search2",
+       "snippet": "# Samsung A11 X133 128GB/8R Wifi 687 As of 21 Nov 2026, the Samsung Galaxy Tab A11 8GB/128GB Wi-Fi costs from $170 at Amhaz Trading",
+       "title": "Samsung Galaxy Tab A11 8GB/128GB Wi-Fi in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a39e6124-147f-42d0-9eba-80308691c609"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search3",
+       "snippet": "Compare Beytech Samsung Samsung Tab A11 8 7″ WIFI Grey and Silver 64GB 4GB RAM Grey$139 Compare Beytech Samsung Samsung X840 Tab S12 + Wifi",
+       "title": "Beytech - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/15?cat=tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search4",
+       "snippet": "4 Samsung Galaxy Tab A11 Sold by 2 stores · cheapest at Beytech · up to $6 difference between stores · −16% recently from$139 ...",
+       "title": "Samsung Galaxy Tab Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-tab-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "privatetech-lb.com",
+       "ref_id": "turn3search5",
+       "snippet": "# Samsung Galaxy Tab A11 8.7″ WiFi (X133)",
+       "title": "Samsung Galaxy Tab A11 8.7″ WiFi (X133) – Privatetech Lebanon",
+       "url": "https://privatetech-lb.com/product/samsung-galaxy-tab-a11-8-7-wifi-x133/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search6",
+       "snippet": "### Samsung Galaxy Tab A11 4G - White/128GB/8GB ... Shown in USD at index time; a * marks a price the store listed in another",
+       "title": "Samsung Tablets at Salloumcell - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/salloumcell.net/samsung-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "beytech.com.lb",
+       "ref_id": "turn3search7",
+       "snippet": "# Samsung Tab A11 8 7″ 4 G | Grey and Silver ... Samsung Tab A11 8.7″ 4 G",
+       "title": "Samsung Tab A11 8 7\" 4 G | Grey And Silver | Beytech",
+       "url": "https://beytech.com.lb/product/samsung-tab-a11-8-7-4-g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn3search8",
+       "snippet": "# Samsung Galaxy Tab A11 8.7″ Wi-Fi 64GB 4GB RAM SM-X133 ... ## Buy the Samsung Galaxy Tab A11 in Lebanon at CompuWorld",
+       "title": "Samsung Galaxy Tab A11 64GB Wi-Fi Price in Lebanon | CompuWorld",
+       "url": "https://www.compuworld.me/product/samsung-galaxy-tab-a11-wifi-64gb-4gb-sm-x133/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search9",
+       "snippet": "### Samsung Galaxy Tab A11 8.7″ Wi-Fi 128GB 8GB RAM SM-X133 ... Shown in USD at index time; a * marks a price the store",
+       "title": "Tablets at Compuworld - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/compuworld.me/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "milleniumcell.net",
+       "ref_id": "turn3search10",
+       "snippet": "# Samsung Galaxy X133 Tab A11 WIFI ... View store information ## Samsung Galaxy X133 Tab A11 WIFI ... * Country/region: Lebanon",
+       "title": "Samsung Galaxy Tab A11 WiFi 8.7\" | SM-X133 – Millenium Cell",
+       "url": "https://milleniumcell.net/products/samsung-galaxy-tab-a11-wifi"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search11",
+       "snippet": "LebTech compares prices - the shop sells, ships and answers questions. ... X 133 Samsung Galaxy Tab A11 | 8GB – 128GB WIFI | Silver",
+       "title": "Samsung Galaxy Tab A11 8GB/128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b4f4c02e-2ec5-4083-8066-470a352985f5"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search12",
+       "snippet": "| Samsung | Galaxy Tab A11+ WiFi 256GB X230 | 200 | 60 | | Samsung | Galaxy Tab A11+ 5G 128GB X236 | 210",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/it/offer/samsung-promozioni/tradein/gnow-tc-tab071026.pdf#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube13",
+       "snippet": "model : x133 ... #najemstarcall #starcall #lebanonlatest #beirut #lebanon #numberonechannel #viral #صباحو_يلي_عندو_صباح #ستاركول #taba11 #a11 #samsung #samsunggalaxy #galaxya11 #samsungelectronics #sa",
+       "title": "Samsung Galaxy Tab A11 Wifi 8GB 128GB With Free Eastpack Backpack - YouTube",
+       "url": "https://www.youtube.com/watch?v=ZWwNeAvj2Bw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube14",
+       "snippet": "# Samsung Galaxy Tab A11 Wifi 4GB 64GB ... model : x133 #najemstarcall #starcall #lebanonlatest #beirut #lebanon #numberonechannel #viral #صباحو_يلي_عندو_صباح #ستاركول #tablets #samsung #samsunggalaxy",
+       "title": "Samsung Galaxy Tab A11 Wifi 4GB 64GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=L7Xj5lNW5O4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.catalogomultimax.net",
+       "ref_id": "turn3search15",
+       "snippet": "- Samsung Galaxy Tab A11 | Wi‑Fi | 8.7\" | Android — USD 139.97",
+       "title": "COMPU FEST.",
+       "url": "https://www.catalogomultimax.net/276/pdf/catalogo.pdf#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "phonesell.site",
+       "ref_id": "turn3search16",
+       "snippet": "<td>Tablet Samsung Galaxy Tab A11 X130 8.7 WiFi 4GB RAM 64GB - Silver</td>",
+       "title": "<table id=\"e1\">",
+       "url": "https://phonesell.site/exports/pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobileshop.eu",
+       "ref_id": "turn3search17",
+       "snippet": "Phone: +421233329584 Samsung Galaxy Tab A11 WiFi 64GB 4GB RAM Price: 139.00 €",
+       "title": "Mobileshop",
+       "url": "https://www.mobileshop.eu/specifications-pdf/f72670cb6f2d62a519cc6adfbd4d254e567604705ff788f95b8a11d6a90d5334/#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobileshop.eu",
+       "ref_id": "turn3search18",
+       "snippet": "Samsung Galaxy Tab A11 WiFi 64GB Τιμή: 139.00 €",
+       "title": "Mobileshop",
+       "url": "https://www.mobileshop.eu/gr/specifikacije-pdf/f72670cb6f2d62a519cc6adfbd4d254e567604705ff788f95b8a11d6a90d5334/#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn3search19",
+       "snippet": "Top banner with a circular “THE SEAMAN’S SHOP · PATRICIA & GUSTAVO” logo at left and the text “SAMSUNG” and “TABLETS” at right on a",
+       "title": "<visual_element id=\"e1\">",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THE%20SEAMANSHOP%202203.pdf#page=32"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 202",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/20W9tDxjSV9022oKBrpllwCh_6KV9F7lfJdy5gUHvo2FxQwpRLQXHTlbvLEHQKBNeDUz8x4kQe9Qx82ihCI7Xw",
+       "title": "Samsung Galaxy Tab A11 Plus 6GB/128GB Wi-Fi in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/56e787c4-08c0-4779-91aa-60388a891655"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 191",
+       "title": "Samsung Galaxy Tab A11 Plus 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4b44607d-cb41-48ee-904a-f10672a5c342"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 169",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UHXDStM11nnVn8D9ltggYT11Grf4Yj4iy22as0w700BlBmpxxpLzXJVaKFdCPFPHbA6LySmlk3M5LPeQmJL-rQD_cBT78oxM6tIIJvtD-2o3rMVuD7jGcfxcHYUYLViK3t2Iq0F2ECTGla0jYdg_CjJ54INqWYUrg2N4uEM7Gm7gdJ1uPfX4i99NMwPz3Kzp",
+       "title": "Samsung Galaxy Tab A11 4GB/64GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1259e114-f99f-49c6-97eb-db5c3296d34a"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3view3",
+       "snippet": "Total lines: 165",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0oTOrMNangh3XhDll8hdt2UhloDUMdWZQow42VvPDuUNY128NItyJd-Mf0bZj3torBaBiJ947wQ6rG3XdlL4in_gOBXC_XLFZWi54GtCDQLwDjVJ0RGZk3tVdpmCPG22Ahv4ksmyTtfwUCb__Gv69N6gn-drqjgp1OWROBatqmo",
+       "title": "Xiaomi Redmi Pad 2 4GB/128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c30b5a7c-bbf3-406f-b5fa-79803f145ab3"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Samsung Galaxy Tab A11+ 11 128gb Classic Phones Lebanon classic-phones.com CompuWorld A11 plus ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Samsung Galaxy Tab A11+ 11 128gb Classic Phones Lebanon classic-phones.com CompuWorld A11 plus",
+       "Redmi Pad 2 11 4GB 128 Lebanon Technodel classic phones Mojitech 199",
+       "Samsung Galaxy Tab A9+ X210 159 Beirutic 4GB 64GB WiFi Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search0",
+       "snippet": "Samsung Galaxy Tab A9+ X210 11″ WIFI – 4/64GB | Beirutic | $159 | View →",
+       "title": "Samsung Galaxy Tab A9 Plus 64GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/9ce9ac8f-fdb9-499e-a3f0-44d60a443807"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search1",
+       "snippet": "As of 29 Nov 2026, the Samsung Galaxy Tab A11 Plus 128GB costs from $221 at Classic Phones to $270 across 4 shops in Lebanon.",
+       "title": "Samsung Galaxy Tab A11 Plus 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4b44607d-cb41-48ee-904a-f10672a5c342"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search2",
+       "snippet": "As of 21 Nov 2026, the Samsung Galaxy Tab A11 Plus 6GB/128GB Wi-Fi costs from $200 at Amhaz Trading to $272 at the shops in",
+       "title": "Samsung Galaxy Tab A11 Plus 6GB/128GB Wi-Fi in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/81cdf38a-1b42-49c3-97ea-531dd410aa44"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn4search3",
+       "snippet": "The lowest price for Xiaomi Redmi Pad 2 128GB in Lebanon today is $199 (≈ 17,811,000 LBP) at Classic Phones, compared across 2 Lebanese stores",
+       "title": "Xiaomi Redmi Pad 2 128GB Price in Lebanon — $199 | One Souq",
+       "url": "https://onesouqlb.com/product/278352-xiaomi-redmi-pad-2-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search4",
+       "snippet": "As of 7 Nov 2026, the Xiaomi Redmi Pad 2 4GB/128GB costs from $199 at Doughman Unicell to $222 at the shops in Lebanon that",
+       "title": "Xiaomi Redmi Pad 2 4GB/128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c30b5a7c-bbf3-406f-b5fa-79803f145ab3"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search5",
+       "snippet": "Samsung Galaxy Tab A9+ X210 11″ WIFI – 4/64GB | Beirutic | $159 | View →",
+       "title": "Samsung Galaxy Tab A9 Plus 4GB/64GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0b8bb8de-3100-494e-b58f-8c6357da1edd"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search6",
+       "snippet": "As of 22 Nov 2026, the Xiaomi Redmi Pad 2 4GB/128GB 4G costs from $199 at MobileLeb to $239 at the shops in Lebanon that",
+       "title": "Xiaomi Redmi Pad 2 4GB/128GB 4G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/412b6ddc-6610-498c-b738-b5493e42fefd"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn4search7",
+       "snippet": "The lowest price for Xiaomi Redmi Pad 2 4G in Lebanon today is $198 (≈ 17,721,000 LBP) at Mojitech, compared across 3 Lebanese stores with",
+       "title": "Xiaomi Redmi Pad 2 4G Price in Lebanon — $198 | One Souq",
+       "url": "https://onesouqlb.com/product/12734-xiaomi-redmi-pad-2-4g"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn4search8",
+       "snippet": "Samsung Galaxy Tab A9+ X210 11″ WIFI 64GB | $159 | Beirutic | 1 ... Samsung Galaxy Tab A11+ Wi Fi 128GB | $245 |",
+       "title": "سعر سامسونج غالاكسي تاب في لبنان (كانون الأول 2026)",
+       "url": "https://onesouqlb.com/ar/guides/samsung-galaxy-tab-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search9",
+       "snippet": "# Xiaomi Redmi Pad 2 - Purple / 4GB/128GB ... Image: 961souq logo 961souq In stock Xiaomi Redmi Pad 2 - 4GB/128GB / Wifi /",
+       "title": "Xiaomi Redmi Pad 2 price in Lebanon - compare 5 stores",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-redmi-pad-2-p2352724"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search10",
+       "snippet": "Prices are read from Compuworld's own site and compared with every other Lebanese store on BromLebnen, so the full Compuworld listing and each product page",
+       "title": "Tablets at Compuworld - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/compuworld.me/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search11",
+       "snippet": "Image: Selfanistore logo Selfanistore In stock Samsung galaxy tab A11+ plus - Wi-Fi / 6/128GB ... Image: Phonefinity logo Phonefinity In stock Samsung Galaxy Tab",
+       "title": "Galaxy Tab A11 Plus price in Lebanon - compare 9 stores",
+       "url": "https://www.bromlebnen.com/samsung/galaxy-tab-a11-plus-p2360950"
+      },
+      {
+       "type": "text_result",
+       "domain": "doi-product-assets.s3.amazonaws.com",
+       "ref_id": "turn4search12",
+       "snippet": "# Galaxy Tab A9 / A9+ ... | **Memory & Storage** | 4GB + 64GB<br>8GB + 128GB | 4GB + 64GB<br>8GB + 128GB | ...",
+       "url": "https://doi-product-assets.s3.amazonaws.com/pub/Manufacturer-Brochure/1079511436.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn4search13",
+       "snippet": "<tr><td>Tablet</td><td>SM-X210NDBA</td><td>X210NA</td><td>Galaxy Tab A9+ Wifi (4GB_64GB)</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/in/tnc/pre-reserve_tnc__book4_09.02.2024.pdf#page=22"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn4search14",
+       "snippet": "Xiaomi Redmi Pad 2 2025 ... • 11” 2.5K 600 Nits شاشة ... • 128 GB eMMC, 4 GB RAM ذاكرة",
+       "title": "December 2025 - February 2026",
+       "url": "https://manuals.plus/m/0469121024daf8ee4b5d7306b12447db0343e5df265625377afb0f222e307d70.pdf#page=24"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn4search15",
+       "snippet": "The Samsung Galaxy Tab A9+ (SM-X210) is a versatile and affordable tablet designed for entertainment and ... This model is Wi-Fi only and comes with",
+       "title": "SAMSUNG Galaxy Tab A9+ User Manual",
+       "url": "https://manuals.plus/asin/B0D42BSXGQ.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "pimcontent2.ingrammicro.com",
+       "ref_id": "turn4search16",
+       "snippet": "# Galaxy Tab A9+ ... Grille d'icônes des applications Samsung : icônes Samsung Galaxy Store, applications Samsung de lecture et de services, outils Samsung et",
+       "title": "Présentation PowerPoint",
+       "url": "https://pimcontent2.ingrammicro.com/fr/assets/media/brochure/cj14343_b2b-fiche-produit---galaxy-tab-a9--wi-fi---64-go-sm-x210-.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.procie.com",
+       "ref_id": "turn4search17",
+       "snippet": "Galaxy Tab A9+ Version Wifi 64Go Argent — SM‑X210NZSAEUB — 8806095360812 Galaxy Tab A9+ Version Wifi 64Go Bleu marine — SM‑X210NDBAEB — 8806095360850",
+       "title": "Galaxy Tab A9+",
+       "url": "https://www.procie.com/mediaprovider/index/index/media_type/notice/filename/GALTX210BUN01-MGF.pdf/#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search18",
+       "snippet": "The Tab A11 kept the available options from its predecessor, with 4 or 8 GB of RAM, and 64 or 128 GB of internal storage.",
+       "title": "Samsung Galaxy Tab A11",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_A11"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn4news19",
+       "snippet": "One such model is the Samsung Galaxy Tab A11+, a popular and relatively affordable 11-inch tablet that's on sale for under $200 at Amazon right",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/yaSOipeqr6JXpbCngnfUudEKjKXuY8eZhqj62EkEEHN0z2ai606Z4St8BLpJMtnMEW42nJlkPA2ZauiF-WXDF-_AVs35BTQZJLjrYe7LQgIJDZT1j3D1ROt8YDxaINou",
+       "title": "An affordable way into the Samsung ecosystem? The brand's best entry-level tablet is under $200 right now",
+       "url": "https://www.androidcentral.com/tablets/samsung-galaxy-tab/an-affordable-way-into-the-samsung-ecosystem-the-brands-best-entry-level-tablet-is-under-usd200-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news20",
+       "snippet": "Samsung's 11-inch Galaxy Tab A11+ is just $199.99 at Amazon, and it has a Dimensity 7300 chip, 6GB RAM, and 128GB of onboard storage with",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4gkNyMkvE_lqu7tlEac8mP0x1sd-6iSwR6_cgrD-vU7yEympwT3rUOoiIlpocYVmOuj2KDl3W33FsbnTsPX-1E18xDVxmTfPYXnIAnALLIM8hWdPw5a87iAkJte3E1Iq",
+       "title": "Samsung's 11-inch Galaxy Tab A11+ is just $199.99 at Amazon, and it has a Dimensity 7300 chip, 6GB RAM, and 128GB of onboard storage with a microSD slot for future expansion - and its the only tablet under $200 to get updates through 2032",
+       "url": "https://www.techradar.com/pro/samsungs-11-inch-galaxy-tab-a11-is-just-usd199-99-at-amazon-and-it-has-a-dimensity-7300-chip-6gb-ram-and-128gb-of-onboard-storage-with-a-microsd-slot-for-future-expansion-and-its-the-only-tablet-under-usd200-to-get-updates-through-2032"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn4news21",
+       "snippet": "The Galaxy Tab A9 Plus launched at $220 with 64GB of storage, while the Galaxy Tab A11 Plus starts at $250 in the U.S. with",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/O8r_FbCLNbUCcxugwe19lETYnP36-ODt7a7dEX4baPeLks2pl8575-Fdkf6C2pXwalJweRwyaoL83qWxRlxAoAainXQiCmbqAQTg92F_6lZvQANGJvOqOLZqIRt0QCBx",
+       "title": "Samsung Galaxy Tab A11 Plus vs. Galaxy Tab A9 Plus: A bigger upgrade than it looks",
+       "url": "https://www.androidcentral.com/tablets/samsung-galaxy-tab/samsung-galaxy-tab-a11-plus-vs-galaxy-tab-a9-plus"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn4news22",
+       "snippet": "Galaxy A17 5G and Tab A11 Plus show how far Samsung’s budget lineup has come ... The Galaxy A16 5G was the top-selling Android phone",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/54TK_S8D7naQ2hOMk8de6gXnklrGlSia8NwyMgR15w9Wq29HV0Qex4CVhZXVLNlD93j0MmAL8w8cBPHNearwg9VrbpIEdHUbsldkwvZPv07DpNpzvcn1C-I3FDaquq57",
+       "title": "Galaxy A17 5G and Tab A11 Plus show how far Samsung's budget lineup has come",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/galaxy-a17-5g-and-tab-a11-plus-show-how-far-samsungs-budget-lineup-has-come"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news23",
+       "snippet": "Right now, you can get the Samsung Galaxy Tab A11 Plus at Amazon for as low as $209.99 (was $249.99). ... Its new chipset and",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hptqkSzFRZH-tGZeznpYdqlMLQA6f1eLv8EhvudKJ3R61FdGQRJycns8ZYwoc-SwsMkDeBst79Pe6mql-f2EpZVBAlMiA9bhQRNbRRy41TiloCxgGg_Uyo-EHFMm0jrp",
+       "title": "The first discount on Samsung's newest cheap tablet has landed",
+       "url": "https://www.techradar.com/tablets/the-first-discount-on-samsungs-newest-cheap-tablet-has-landed"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn4news24",
+       "snippet": "Estamos ante un panel LCD de 11 pulgadas con una resolución 2.5K (2560 x 1600 píxeles) que presume de una tasa de refresco de 90",
+       "thumbnail_url": "https://imagenes.elpais.com/resizer/v2/YCYTGU4WDJETRJ2MZCZLNYVX4U.jpg?auth=9bbeed0ebd807a8065b161372587358153cc606529b37831cbbb0e5bad10a02f&width=500",
+       "title": "La tablet Redmi Pad 2 llega a España desde 199 euros y con prestaciones muy completas",
+       "url": "https://cincodias.elpais.com/smartlife/tablets/2025-06-03/redmi-pad-2-precio-lanzamiento-espana.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube25",
+       "snippet": "Samsung Tab A9 WIFI available on amazon : ... Versions: Galaxy Tab А9+ 11\" Wi-Fi SM-X210; Galaxy Tab А9+ 11\" SM-X215 LTE; Galaxy Tab А9+",
+       "title": "Samsung Galaxy Tab A9+ 5G Unboxing & Review for metro by t-mobile - YouTube",
+       "url": "https://www.youtube.com/watch?v=OdlNGl6gkRE"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 202",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HSI4bPomNSKIyk5cUH-VG9M1dpPDi4ZEGCzKqTlELWMtyP7mn9bPJJ0HoUzQVNFUMbYddjNqDMhqsgYE4WN3dw",
+       "title": "Samsung Galaxy Tab A11 Plus 6GB/128GB Wi-Fi in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/56e787c4-08c0-4779-91aa-60388a891655"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 191",
+       "title": "Samsung Galaxy Tab A11 Plus 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4b44607d-cb41-48ee-904a-f10672a5c342"
+      },
+      {
+       "type": "text_result",
+       "domain": "privatetech-lb.com",
+       "ref_id": "turn4view2",
+       "snippet": "Total lines: 149",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/q5Vj-E7QRiT9tH08tZOlP4KWK6jV3kamyxSiKuDekDGil8ZGaXeJ8_0jyGVcKzSVQXaSAl4pM-e1piCFOw0z3vrqjwueQ1LggzWogTUf_NDNTTJvx1yr1SZqmXN2r3VswrR3-kpVFDsIXyuYrTO8Jr0uLQhA2nZdNRn86Gh-6mkPPLc7aeg_lbB8ALFDEiRp",
+       "title": "Samsung Galaxy Tab A11 8.7″ WiFi (X133) – Privatetech Lebanon",
+       "url": "https://privatetech-lb.com/product/samsung-galaxy-tab-a11-8-7-wifi-x133/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view3",
+       "snippet": "Total lines: 169",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0Du0qiIhUDcJyCQ5BerI8WzJ0HlT3GMTQ5rqyfCSch2Rzoagl_9bQ2AnqCXTU8WhG40Q0LwwF8vSvkVXFfzwDi3OJYSJfR1hJGWNgGB4_owVW2VmUegxl42YB1XBX4M7RaiE_k3Muyofq5exuVrd2Zpf62ykzephkt7A8U20vESrqp1q42IKJTDsdRWPzNXX",
+       "title": "Samsung Galaxy Tab A11 4GB/64GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1259e114-f99f-49c6-97eb-db5c3296d34a"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Selfanistore'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Selfanistore"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 202",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-E0r8-fdaW6RZq5EJs6KQ3fbtR0YCqOSPgh9A7IDKCFv6BJZUkImyASacW2D-PRnHmZLU1PRKre26ZX6djg-3g",
+       "title": "Samsung Galaxy Tab A11 Plus 6GB/128GB Wi-Fi in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/56e787c4-08c0-4779-91aa-60388a891655"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 191",
+       "title": "Samsung Galaxy Tab A11 Plus 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4b44607d-cb41-48ee-904a-f10672a5c342"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn5view2",
+       "snippet": "Total lines: 229",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sU4YOhaK4OPAzHVh6QLphnAQhrSBAp1aL5WJDhZ7REjpTllR4lQ2DnAztbKyCLYvCaGQxoU4FAgnG60xJzdVvPPaiQ1RiTg4ZMqzAdn_rkZYuiFz2csKd8-1In7UiWJdoRkwh0gJymCLCv5WBB36yXC9Ahdu4tV4tnwN0zQcsjctYuPJgYRjSlGD0D2lYf-7KkRVVHF2EF0LTc-pfBWdsdLu5vOqJXAlGZB24wtQWxOXQJcgu1_5irTtFiOsL5-qa2wouzM73ckEIV36MkPD7w",
+       "title": "Xiaomi Redmi Pad 2 4G Price in Lebanon — $198 | One Souq",
+       "url": "https://onesouqlb.com/product/12734-xiaomi-redmi-pad-2-4g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn5view3",
+       "snippet": "Total lines: 628",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Vhg1cJ_1zSbt71hYleHlU4Qa4uTiQ_oQz_k23Rb25ULAQfdgiYQphxB6Ud4AAlcv9NCHJ7I43I6QrbQvW03_2YuaWI0xTXF6SFB45yyn3ewx0WcqKG5m9WdsCEFtXBxEvAI0001Fa_OnqyaoXKshRw",
+       "title": "Mr. Phone | Product View Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/product_view/6904"
+      },
+      {
+       "type": "text_result",
+       "domain": "doughmanunicell.com",
+       "ref_id": "turn5view4",
+       "snippet": "Total lines: 18",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_ELvpiejVxX8dw-a7RkfR5QoEf0lE7IcAgbvTeIhfWEfEjcPImDV4NbO7C6jVgSAWsaC1UJ_5RQqSQauGzTE-3HaX93o8c_UyUkEThoNtZMv9MNUY3XplptmgqpJDcVPqI798LPaeQBtBw4siuBtBgOvLDRX36jnzR48tiCFML0",
+       "title": "Xiaomi Redmi Pad 2 - 4/128GB (Bundle with Cover) - Doughman Unicell",
+       "url": "https://doughmanunicell.com/product/xiaomi-redmi-pad-2-4-128gb-bundle-with-cover/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5view5",
+       "snippet": "Total lines: 724",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gMDDS0FNGrFzTSpm1r207Js-Qd41ZuZhB2Ws_NAnTu7ghrKjlDq_DdWtK-xSYzHmy_NQ1VRMYWPT8of2Mbhi2w",
+       "title": "Galaxy Tab A11 Plus price in Lebanon - compare 9 stores",
+       "url": "https://www.bromlebnen.com/samsung/galaxy-tab-a11-plus-p2360950"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:mobileleb.com \"Xiaomi Redmi Pad 2\" \"11 Inches\" 128GB 4g price Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:mobileleb.com \"Xiaomi Redmi Pad 2\" \"11 Inches\" 128GB 4g price Lebanon",
+       "site:beirutic.com Samsung Galaxy Tab A9+ X210 WIFI 159"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn6search0",
+       "snippet": "# Xiaomi Redmi Pad 2, 11 Inches 8GB/128GB (4GB Extended RAM) 2 Years Warranty + 6 Months Screen Replacement Warranty ... Fast Delivery in Lebanon",
+       "title": "Xiaomi Redmi Pad 2 11 Inches 8GB/128GB Best Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/products/xiaomi-redmi-pad-2-11-inches-8gb-128gb-4gb-extended-ram?_fid=1ec0b8435&_pos=8&_ss=c&variant=51681948795012"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn6search1",
+       "snippet": "## Xiaomi Redmi Pad 2, 11 Inches 8GB/128GB (4GB Extended RAM) 2 Years... ... ## Xiaomi Redmi Pad 2 4G, 11 Inches 16GB/256GB (8GB Extended",
+       "title": "Android Tablets Best & Lowest Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/android-tablets?filter.p.vendor=Xiaomi"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn6search2",
+       "snippet": "## Xiaomi Redmi Pad 2, 11 Inches 8GB/128GB (4GB Extended RAM) 2 Years... ... ## Xiaomi Redmi Pad 2 4G, 11 Inches 16GB/256GB (8GB Extended",
+       "title": "Android Tablets Best & Lowest Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/android-tablets?filter.p.vendor=Xiaomi&variant=41862690275460"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn6search3",
+       "snippet": "11.5-inch 120 Hz HUAWEI PaperMatte Display 120Hz 2.5K Resolution 4nm High-Performance Processor Eye Protection Anti-glare Display Qualcomm Snapdragon 7 Gen 1 Mobile Platform HarmonyOS 4.3",
+       "title": "Android Tablets Best & Lowest Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/android-tablets?variant=41862690275460"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn6search4",
+       "snippet": "# Xiaomi Redmi Pad 2 4G, 11 Inches 16GB/256GB (8GB Extended RAM) 2 Years Warranty + 6 Months Screen Replacement Warranty ... Fast Delivery in",
+       "title": "Xiaomi Redmi Pad 2 4G 11 Inches 16GB/256GB Best Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/products/xiaomi-redmi-pad-2-4g-11-inches-16gb-256gb-8gb-extended-ram-2y-warranty"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn6search5",
+       "snippet": "## Xiaomi Redmi Pad 2, 11 Inches 8GB/128GB (4GB Extended RAM) 2 Years... ... ## Xiaomi Redmi Pad 2 4G, 11 Inches 16GB/256GB (8GB Extended",
+       "title": "Android Tablets Best & Lowest Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/android-tablets?filter.v.option.color=Purple&variant=41862690275460"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn6search6",
+       "snippet": "## Xiaomi Redmi Pad 2 4G, 11 Inches 16GB/256GB (8GB Extended RAM) 2... ... ## Xiaomi Redmi Pad 2, 11 Inches 8GB/128GB (4GB Extended RAM)",
+       "title": "Xiaomi Lebanon | Xiaomi Best Price in Lebanon – Page 8 – Mobileleb",
+       "url": "https://mobileleb.com/collections/xiaomi?page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn6search7",
+       "snippet": "## Xiaomi Redmi Pad 2 9.7\" 4G 8GB/128GB (4GB Extended RAM), 2 Years... ... ## Xiaomi Redmi Pad 2, 11 Inches 16GB/256GB (8GB Extended RAM)",
+       "title": "Android Tablets Best & Lowest Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/android-tablets?filter.v.option.color=Gray&variant=41862690275460"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn6search8",
+       "snippet": "## Xiaomi Redmi Pad 2 9.7\" 4G 8GB/128GB (4GB Extended RAM), 2 Years... ... ## Xiaomi Redmi Pad 2, 11 Inches 16GB/256GB (8GB Extended RAM)",
+       "title": "Android Tablets Best & Lowest Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/android-tablets?filter.v.option.color=Gray"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn6search9",
+       "snippet": "## Xiaomi Redmi Pad 2 9.7\" 8GB/128GB (4GB Extended RAM), 2 Years Warranty ... ## Xiaomi Redmi Pad 2, 11 Inches 16GB/256GB (8GB Extended RAM)",
+       "title": "Xiaomi Lebanon | Xiaomi Best Price in Lebanon – Page 5 – Mobileleb",
+       "url": "https://mobileleb.com/collections/xiaomi?page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn6search10",
+       "snippet": "## Xiaomi Redmi Pad 2 4G, 11 Inches 16GB/256GB (8GB Extended RAM) 2... ... ## Xiaomi Redmi Pad 2, 11 Inches 8GB/128GB (4GB Extended RAM)",
+       "title": "What's New? – Mobileleb",
+       "url": "https://mobileleb.com/collections/whats-new?filter.v.option.color=Green"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn6search11",
+       "snippet": "## Xiaomi Redmi Pad 2, 11 Inches 8GB/128GB (4GB Extended RAM) 2 Years...",
+       "title": "xiaomi – Mobileleb",
+       "url": "https://mobileleb.com/collections/vendors?filter.v.option.color=Green&q=xiaomi"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 204",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iz-NhprPm_RqsDjhUCPc0LAu_29MWd-EGfsLfeF0JIr3aYmhquqhHCRJap2_UHWUjBWSdZIIL73opAfoyJd2Lz3FjB4Wscj-AhkQ-uw9vgKwrq-JR612YIeYnJEoNdHA3kipWjDtSO03HiYJJr26dA",
+       "title": "Samsung Galaxy Tab A11+ 128GB Wi-Fi Price in Lebanon | CompuWorld",
+       "url": "https://www.compuworld.me/product/samsung-galaxy-tab-a11-plus-wifi-128gb-6gb-sm-x230/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn6view1",
+       "snippet": "Total lines: 385",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xTGT1_88HwglCV9ZnucDxQo06wqI5gZhdM5fepeXqLl-fGWkDy7YNA0DPXR-6AXUQS3l3kgGS2CEHKxa1nqxxmqkynjCoEqqDROoM1FajOaOGiQZVkzCO14qgErXmxHzh4UDJHUL-zLh9OaZ0mr_fg",
+       "title": "Samsung Galaxy A11 plus tablet",
+       "url": "https://www.classic-phones.com/products/samsung-galaxy-a11-plus-tablet"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn6view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn6view3",
+       "snippet": "Total lines: 627",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sf8FUSFDDU1TtgNnABwI4xAxV9I0WNqSJlDvRW1r5Vnrq-mCTB2t-C4XwpISF_-iWLbWdKEa9dK2VH6XYFGz-GeE2liE0e8AbbIGaf91wMyT7VEkebP67JkTHq2CRWAYkP_VXwko1nJsCrqcDkUjwA",
+       "title": "Mr. Phone | Product View Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/product_view/6904"
+      },
+      {
+       "type": "text_result",
+       "domain": "doughmanunicell.com",
+       "ref_id": "turn6view4",
+       "snippet": "Total lines: 17",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Rq4qQIsGj4Bjb5lZi7URm_SVnSdNFcW115nwW2v20q-TcoB1_w_CJdlqQsHPgCGXFEBh1bKBuyMExWF6Deh-jiRSTD74CUoBxlP9j6NeiWjP1LNIQneAW0S9muMJ53EoPLYSoPHtdG48jMWnkPBxI1-_nNhZRpFyxqq-_YBFqiE",
+       "title": "Xiaomi Redmi Pad 2 - 4/128GB (Bundle with Cover) - Doughman Unicell",
+       "url": "https://doughmanunicell.com/product/xiaomi-redmi-pad-2-4-128gb-bundle-with-cover/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'$220'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "$220"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 203",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_qDMjdvRMVkaejOoJxiqAd_e13Fzm6SW_7qqKBKXLPg0QsPv3wB8G9SNmDonCRLzsfyqNGQq-PhRMJjH9EEx2rhhf7E0ndGTR8l2Cq0fmPIkdG2PcVIUIUg4LeaOi73fwgqdqLwQEHnU50jGcJEuSw",
+       "title": "Samsung Galaxy Tab A11+ 128GB Wi-Fi Price in Lebanon | CompuWorld",
+       "url": "https://www.compuworld.me/product/samsung-galaxy-tab-a11-plus-wifi-128gb-6gb-sm-x230/"
+      },
+      {
+       "type": "text_result",
+       "domain": "doughmanunicell.com",
+       "ref_id": "turn7view1",
+       "snippet": "Total lines: 17",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wckBNU9BwOpUGc3IeV5PXwvEuL9_S--kGT68XNGE50Uh7jNsAtof-SN88lkgEf0ZfU3fRmLGVSNFK36Yrs6LVDnjbU6Vy-QWrL3vNaHsO3dj4LTg7tswPQbaZZySOE6gX7lu-fwVHwkSvEDZrkBN8wfMpEtZEirUAMJtT53wPaU",
+       "title": "Xiaomi Redmi Pad 2 - 4/128GB (Bundle with Cover) - Doughman Unicell",
+       "url": "https://doughmanunicell.com/product/xiaomi-redmi-pad-2-4-128gb-bundle-with-cover/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn7view2",
+       "snippet": "Total lines: 203",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XIuMDIJ6qqVJXotK4LwSkDGUExmJNj6-ve9OhoAyGeU-bTtPTqKjaUVsmzqf6_VlaN0ixN3VghB2EecIKR-3ywXM0QKqGbBSLCaWFqRfV8wWz-YNfD7RucPDZuYUkSRrlctBIm8LB2wq7ZPwCS5mwQ",
+       "title": "Samsung Galaxy Tab A11+ 128GB Wi-Fi Price in Lebanon | CompuWorld",
+       "url": "https://www.compuworld.me/product/samsung-galaxy-tab-a11-plus-wifi-128gb-6gb-sm-x230/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn7view3",
+       "snippet": "Total lines: 384",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NaO8q4KnPvAiAgM3Sc06TlAN2CIMGSxAHIoI0m9nJ87-Ovdc0k9pDydK2CY8BKl7YUMllNwOvUlM8kL4BT5t3smPp4FdUgcitU0p5I-ieBVhoYtEoYQHmuD8lkv9iFTgoXuwYhztGL4yPwqUJGgdpg",
+       "title": "Samsung Galaxy A11 plus tablet",
+       "url": "https://www.classic-phones.com/products/samsung-galaxy-a11-plus-tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn7view4",
+       "snippet": "Total lines: 2301",
+       "title": "Galaxy Tab A11+ Gray 128 GB | Samsung Levant",
+       "url": "https://www.samsung.com/levant/tablets/galaxy-tab-a/galaxy-tab-a11-plus-gray-128gb-sm-x230nzaamea/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Samsung Galaxy Tab A9+ X210\" \"Beirutic\" tablet 159 Lebanon link ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Samsung Galaxy Tab A9+ X210\" \"Beirutic\" tablet 159 Lebanon link",
+       "\"Samsung Galaxy Tab A9+\" \"11″ 4/64GB\" iSolvedIT 155 Lebanon",
+       "site:samsung.com levant galaxy tab a9 plus 11 wi-fi 64gb"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search0",
+       "snippet": "Samsung Galaxy Tab A9+ X210 11″ WIFI – 4/64GB | Beirutic | $159 | View → ... Compare Oscal Pad 30 WiFi$105$110−5%Goldcall Compare DOOGEE U10KID",
+       "title": "Samsung Galaxy Tab A9 Plus 64GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c16ecebc-3219-4201-81ef-09cd80ff2e26"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search1",
+       "snippet": "C-Tech StoreCheapest$140 iSolvedIT this page+$15$155 Beirutic+$19$159 TechZone Lebanon+$190$330 ... Samsung Galaxy Tab A9+ X210 11″ WIFI – 4/64GB | Beirutic | $159 | View →",
+       "title": "Samsung Galaxy Tab A9 Plus 64GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/9ce9ac8f-fdb9-499e-a3f0-44d60a443807"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn8search2",
+       "snippet": "Samsung Galaxy Tab A9+ 11″ 4/64GB Black | SM-X210 WIFI | iSolvedIT | $155 | View → Samsung Galaxy Tab A9+, 11 Inch, 64GB, Kids",
+       "title": "Samsung Galaxy Tab A9 Plus 64GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/7d656cfe-89fb-4d07-8a82-655936750d35"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn8search3",
+       "snippet": "13 Samsung Galaxy Tab A9+ X210 11″ WIFI 64GB 64GB · 4GB RAM يبيعه متجر واحد · الأرخص عند Beirutic $159 ... Samsung Galaxy Tab",
+       "title": "سعر سامسونج غالاكسي تاب في لبنان (كانون الأول 2026)",
+       "url": "https://onesouqlb.com/ar/guides/samsung-galaxy-tab-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn8search4",
+       "snippet": "Samsung Galaxy Tab prices in Lebanon start at $125 for the Samsung Galaxy Tab A9 X110 8.7″ 64GB at Beirutic. ... 13 Samsung Galaxy Tab",
+       "title": "Samsung Galaxy Tab Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-tab-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search5",
+       "snippet": "## The lowest price in Lebanon is $182, at Pixels & Bytes ... Samsung Galaxy Tab A9 Plus 64GB | C-Tech Store | $140 |",
+       "title": "Samsung Galaxy Tab A9 Plus 4GB/64GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0b8bb8de-3100-494e-b58f-8c6357da1edd"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn8search6",
+       "snippet": "* Image: Samsung Galaxy Tab A9+ 11″ 4/64GB Black | SM-X210 WIFI Image: Samsung Galaxy Tab A9+ 11″ 4/64GB Black | SM-X210 WIFI ### Samsung",
+       "title": "Samsung Tablets, Monitors & SSD in Lebanon | iSolved IT",
+       "url": "https://isolvedit.me/collections/samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn8search12",
+       "snippet": "<tr><td>Memory and Storage²</td><td>4GB (RAM) + 64GB<br>8GB (RAM) + 128GB</td></tr> ... <tr><td>Connectivity</td><td>Wi‑Fi</td></tr> ... ¹Measured diagonally, the Galaxy Tab A9+ screen size is 11.0\" i",
+       "title": "SAMSUNG\n\nGalaxy Tab A9+\n\n<table id=\"e1\">\n<tr><td>C",
+       "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdf/spec-sheets/NCM449612_Tab_A9_B2B_Spec_Sheet_r2Lc.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search7",
+       "snippet": "Samsung Galaxy Tab A9 X110 8.7″ – 4/64 GB | Beirutic | $125 | View → ... Compare All-new Fire HD 8 Plus tablet, HD",
+       "title": "Samsung Galaxy Tab A9 64GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/7d8572df-06a4-4789-9fff-53045ffb5b86"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn8search13",
+       "snippet": "<tr><td>SM-X110NZAAXAR</td><td>Samsung</td><td>Galaxy Tab A9 4+64GB (Wi-Fi) Graphite</td><td></td><td>$191.99</td><td>365</td><td>0.81</td><td>887276991672</td></tr> <tr><td>SM-X230NZAIXAR</td><td>Sam",
+       "title": "# SAMSUNG\n\n## SAMSUNG Galaxy Tablet MSRP Price Lis",
+       "url": "https://image-us.samsung.com/SamsungUS/business/solutions/industries/government/msrp-price-sheets/04292026/Samsung_Galaxy_Tablet_MSRP_Price_File_%28April_2026%29.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.barcodesinc.com",
+       "ref_id": "turn8search8",
+       "snippet": "Tablet Computer, Samsung Galaxy Tab A9+, 11\", 4+64GB, Graphite, AT&T",
+       "title": "Samsung Galaxy Tab A9+ Computing and Tablets - Barcodesinc.com",
+       "url": "https://www.barcodesinc.com/samsung/galaxy-tab-a9.htm"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search14",
+       "snippet": "Galaxy Tab A9+ - 64GB WIFI",
+       "title": "Tab A9+ Launch Offer – Disclaimer Samsung Online Shop｜Shop App",
+       "url": "https://images.samsung.com/is/content/samsung/assets/de/pdf/promotions/Disclaimer_TabA9_Public.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search15",
+       "snippet": "| Galaxy Tab A9+ 5G | SM-X216BZAAEUE | 4+64GB | Graphite | EF-DX211BBGGDE | ... | Galaxy Tab A9+ (2025) Wi-Fi 256GB | SM-X210RZAPEUE |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/at/downloads/terms/2025/Teilnahmebedingungen_Tablet_KBD_Cover_Promotion_2025.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search16",
+       "snippet": "| Galaxy Tab A9+ Wi-Fi | SM-X210NZAEUB | | | ... | Galaxy Tab A11 (Wi-Fi, 8.7\") | SM-X130NZAAEUB | | |",
+       "title": "<visual_element id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/be/actievoorwaarden/25-311_BENL_Actievoorwaarden_TAB_Always-on_COMBO_plus_Watch.Buds.Tab.NPC.MX_ACC.MEM_13.10.2025_till_02.11.2025.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search17",
+       "snippet": "| SM-P620NLGAEUE | Tabletă Galaxy Tab S6 Lite (2024) 10.4\", 64GB, 4GB RAM, Wi-Fi, Mint | ... | SM-X210NDBAEUE | Galaxy Tab A9+ (Wi-Fi, 11.0\")",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/ro/terms-and-conditions/Regulament-Campanie-Samsung-Festival-Mobile-Q3-2024.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search9",
+       "snippet": "# Galaxy Tab A9+ (Wi-Fi) ... ويبلغ مقاس شاشة ‎Galaxy Tab A9+‎ ما قدره 11.0 بوصة كهيكل مستطيلي كامل من دون احتساب الزوايا المنحنية.",
+       "title": "Galaxy Tab A9+ (Wi-Fi) فضي مستيك 64 GB | سامسونج المشرق العربي",
+       "url": "https://www.samsung.com/levant_ar/tablets/galaxy-tab-a/galaxy-tab-a9-plus-wifi-mystic-silver-64gb-sm-x210nzsamea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search10",
+       "snippet": "****يتوفر خياران للذاكرة والتخزين لكلٍّ من الجهازين اللوحيين طراز Galaxy Tab A9 وTab A9+‎: ذاكرة بسعة 4 جيجابايت وتخزين بسعة 64 جيجابايت، وذاكرة بسعة 8",
+       "title": "Galaxy Tab A9+ (Wi-Fi) جرافيتي 64 GB | سامسونج المشرق العربي",
+       "url": "https://www.samsung.com/levant_ar/tablets/galaxy-tab-a/galaxy-tab-a9-plus-wifi-graphite-64gb-sm-x210nzaamea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search11",
+       "snippet": "Voir plus ... * Stockage (Go) 64 Go ... * Wi-Fi 802.11 a/b/g/n/ac 2.4G+5GHz, VHT80 ... * Dimensions (L x l x h, mm) 168.7",
+       "title": "Galaxy Tab A9+ Wi-Fi 64 Go Anthracite | Samsung Professionnels FR",
+       "url": "https://www.samsung.com/fr/business/tablets/galaxy-tab-a/galaxy-tab-a9-wi-fi-sm-x210nzaaeub/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 198",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3qgYabHet4gHFoDyuSm36bhWU8CkMmqjlch_4DQgt6op8N7LvEc4i26Et59AfklRrpeAhH-H2WmrNqqM-gUalc__-YCdNykQCPxqigqKQZ0",
+       "title": "سعر سامسونج غالاكسي تاب في لبنان (تشرين الثاني 2026)",
+       "url": "https://onesouqlb.com/ar/guides/samsung-galaxy-tab-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view1",
+       "snippet": "Total lines: 162",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wNib2lheoOApPK77pBoHB2ol4z-rQmcjljigC1j9dIYZl-eFD8uWUp2bQIm1VHSBZr3efXgB1C0F_nwc9RNNzNzs7nuDt-dBvMK9YTj5T5kROLQgAy2a4JVmmlq1cdqpOzZHQ6ZMJiYMwsR2PemvX4rVEt7WGjugZLPsg18mmHNFEypXA3R7PA4HpuDqJJ7Ll9PuC25KEoPgXMr5a-TpJQ",
+       "title": "Samsung Galaxy Tab A9 Plus 4GB/64GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/9ce9ac8f-fdb9-499e-a3f0-44d60a443807"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'SM-X210 WIFI'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "SM-X210 WIFI"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn9view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 348",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nI0E94trMLXeQCfGtLtp_kqgAumKsF6StOMOtVhCgkQDByL-Zj-CZPm5IQ25y7TTQktZSLJ5Ki2TPNyRgoFEAhnwo251S0SRur4vRBsTWSuaA6UtkupztkhyAE18I2H2",
+       "title": "Samsung Tablets, Monitors & SSD in Lebanon | iSolved IT",
+       "url": "https://isolvedit.me/collections/samsung"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon \"Galaxy Tab A9 Plus 128GB\" \"Goldcall\" \"Najem Starcall\" 165 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon \"Galaxy Tab A9 Plus 128GB\" \"Goldcall\" \"Najem Starcall\" 165",
+       "site:technodel.net \"Lenovo Tab\" \"10.1\" 128GB $160 Lebanon tablet",
+       "site:beirutic.com \"Galaxy Tab A9+\" X210 64GB",
+       "site:classic-phones.com \"Redmi Pad 2\" 11 128GB $199"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search0",
+       "snippet": "Samsung Galaxy Tab A9 Plus 128GB↑ 128GB | Goldcall | $165 | View → ... Samsung Galaxy Tab A9 Plus 128GB↑ 128GB | Najem Starcall",
+       "title": "Samsung Galaxy Tab A9 Plus 4GB/64GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/44f5388e-3880-4234-958d-621885e9b1dc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search1",
+       "snippet": "Samsung Galaxy Tab A9 Plus 128GB↑ 128GB | Goldcall | $165 | View → Samsung Galaxy Tab A9 Plus 128GB↑ 128GB | Najem Starcall |",
+       "title": "Samsung Galaxy Tab A9 Plus 64GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/9ce9ac8f-fdb9-499e-a3f0-44d60a443807"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search2",
+       "snippet": "Samsung Galaxy Tab A9 Plus 128GB↑ 128GB | Najem Starcall | $165 | View → ... Compare Oscal Pad 30 WiFi$105$110−5%Goldcall Compare DOOGEE U10KID 9GB",
+       "title": "Samsung Galaxy Tab A9 Plus 64GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c16ecebc-3219-4201-81ef-09cd80ff2e26"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search3",
+       "snippet": "Samsung Galaxy Tab A9 Plus 128GB↑ 128GB | Goldcall | $165 | View → Samsung Galaxy Tab A9 Plus 128GB↑ 128GB | Najem Starcall |",
+       "title": "Samsung Galaxy Tab A9 Plus 4GB/64GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0b8bb8de-3100-494e-b58f-8c6357da1edd"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn10search4",
+       "snippet": "* * * * * * * * Image: Xiaomi redmi pad 2 (9.7\") 2025 ... $199 - $219 Size: 8/128gb (4G) ... 802.11a/b/g/n/ac, 2.4GHz&5GHz,",
+       "title": "Xiaomi redmi pad 2 (9.7\") 2025",
+       "url": "https://www.classic-phones.com/collections/nascode-tablets-xiaomi/products/xiaomi-redmi-pad-6-128gb-graphite-gray"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn10search5",
+       "snippet": "* Image: Xiaomi Redmi Pad 2 (11\") 2026 Image: Xiaomi Redmi Pad 2 (11\") 2026 ... ### Xiaomi Redmi Pad 2 (11\") 2026",
+       "title": "Products – tagged \"xiaomi\" – Page 10",
+       "url": "https://www.classic-phones.com/collections/all/xiaomi?page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn10search6",
+       "snippet": "* Image: Xiaomi Redmi Pad 2 (11\") 2026 Image: Xiaomi Redmi Pad 2 (11\") 2026 ... ### Xiaomi Redmi Pad 2 (11\") 2026",
+       "title": "Tablets | Xiaomi | Classic Phone Lebanon",
+       "url": "https://www.classic-phones.com/collections/nascode-tablets-xiaomi"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn10search7",
+       "snippet": "* Image: Xiaomi Redmi Pad 2 (11\") 2026 Image: Xiaomi Redmi Pad 2 (11\") 2026 ... ### Xiaomi Redmi Pad 2 (11\") 2026",
+       "title": "Tablets | Classic Phone Lebanon",
+       "url": "https://www.classic-phones.com/collections/nascode-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn10search8",
+       "snippet": "* Image: Xiaomi Redmi Pad 2 (11\") 2026 Image: Xiaomi Redmi Pad 2 (11\") 2026 ... ### Xiaomi Redmi Pad 2 (11\") 2026",
+       "title": "Products – tagged \"Redmi\"",
+       "url": "https://www.classic-phones.com/collections/all/redmi"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn10search9",
+       "snippet": "* * * * * Image: Xiaomi Redmi Pad 2 (11\") 2026 ... Size: 8/128gb",
+       "title": "Xiaomi Redmi Pad 2 (11\") 2026",
+       "url": "https://www.classic-phones.com/products/xiaomi-redmi-pad-se"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.classic-phones.com",
+       "ref_id": "turn10search10",
+       "snippet": "Increase quantity for Xiaomi Redmi pad 2 pro with keyboard &amp; Xiaomi smart pen Decrease quantity for Xiaomi Redmi pad 2 pro with keyboard &amp;",
+       "title": "Xiaomi Redmi pad 2 pro with keyboard & Xiaomi smart pen",
+       "url": "https://www.classic-phones.com/products/xiaomi-lcd-writing-tablet-13-5-color-edition"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'VAT'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "VAT"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn11view0",
+       "snippet": "Total lines: 627",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/__9VbptKaf2GsZfbTF5zu6RaFKzPbYgBWXSAITNUsI9yvrmVLEIdpGJz7RViUgP76Ovt_QocacDNrkj0_iA8pigai0srhPoCF5WqtXS_i0DBR9ipUe4li-Qrxfhqnd_tkhbAuOMuUSKrQHUXo59Xkg",
+       "title": "Mr. Phone | Product View Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/product_view/6904"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn11view1",
+       "snippet": "Total lines: 203",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3v9fJ74SF_WmpS8DzL203usXG7sNEtr64PE75qSy3f4ebe_GWbnyvsr1u7GfodbGkkCUFjfMi31pTbE5k64rhq0x6Ip7QUFxbWJRsc-U0LhGFTFsfBE8WmXmT5NUqyPN3cOK-gG_ytL5ZF0mx5_zsA",
+       "title": "Samsung Galaxy Tab A11+ 128GB Wi-Fi Price in Lebanon | CompuWorld",
+       "url": "https://www.compuworld.me/product/samsung-galaxy-tab-a11-plus-wifi-128gb-6gb-sm-x230/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح شوف شو في تابلتات جديدة بالسوق اللبناني ضمن الـ٢٠ مليون، وقارن بينها للدروس ويوتيوب والألعاب الخفيفة."
+    },
+    {
+     "type": "progress_message",
+     "text": "لقيت الـGalaxy Tab A11+ بسعر قريب من السقف، وفي خيار أوفر بيترك مجال للكفر والتوصيل. عم تحقّق من السعر على صفحات المحلات."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T01:30:55.879Z",
+     "received": "2026-12-05T01:32:10.768Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T01:30:55.861Z",
+ "finished": "2026-12-05T01:32:10.786Z"
+}

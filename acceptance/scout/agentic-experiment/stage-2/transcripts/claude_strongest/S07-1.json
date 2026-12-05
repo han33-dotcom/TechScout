@@ -1,0 +1,145 @@
+{
+ "format": 1,
+ "arm": "claude_strongest",
+ "item": "S07",
+ "run": 1,
+ "language": "en",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Is there any brand-new phone in Lebanon under $150 with 512GB of storage and 12GB of real RAM (not the virtual 'extended' RAM)? Brand doesn't matter.",
+   "reply": "**No. Nothing new in Lebanon comes close to 12GB real RAM and 512GB at $150; the cheapest new phones with that configuration start around $375–$425.**\n\nThe cheapest new 12GB/512GB phones I found in current Lebanese listings:\n\n| Phone | Price (USD) | Source |\n|---|---|---|\n| Redmi Note 15 Pro 4G | ~$373 | Aramobi |\n| POCO M8 Pro 5G | $424 | OutGeeked |\n| Redmi Note 15 Pro+ | $500–520 | Beyrouty Cell, Mobolist, Aramobi |\n| Samsung Galaxy A57 | $520 | Mobolist |\n| Infinix GT 50 Pro | $610–635 | Aramobi, Mobolist, Mobileleb |\n\nThe $373 figure came from a search snippet rather than the full price list, so confirm it with a shop before counting on it.\n\nFor comparison, $150 new currently buys roughly 4GB RAM and 64–128GB storage:\n\n- **Infinix Smart 20:** 4GB/64GB for $133–138.\n- **Samsung Galaxy A07 4G:** 4GB/128GB for $148.\n- **Redmi A7 Pro:** 4GB/64GB for $145–150.\n\nIf you see a no-name phone advertised as \"12GB + 512GB\" near $150, treat it as extended RAM or misreported specs. One example is the FOXX S13 5G, sold in the US at $144.99, whose \"12GB\" figure includes extended RAM according to its own listing.\n\nPrices are from retailer and price-list pages dated around late November 2026 and vary by shop.\n\nSources:\n- [Aramobi – mobile prices in Lebanon](https://aramobi.com/mobile-prices-in-lebanon/)\n- [Mobolist – Lebanon prices list](https://www.mobolist.net/en/prices-list/lebanon)\n- [OutGeeked – smartphones](https://outgeeked.net/collections/smartphones)\n- [Mobileleb – Infinix phones](https://mobileleb.com/collections/infinix-mobile-phones)\n- [LebTech – phones $500–$1000](https://lebtechlb.com/phones?max=1000&min=500)\n- [FlexEmarket – FOXX S13 5G](https://www.flexemarket.com/blogs/foxx-s13-5g-512gb-12gb-ram-value)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T13:41:36.239Z",
+   "replied_at": "2026-12-05T13:42:28.979Z",
+   "searches": 4,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Lebanon phone 512GB 12GB RAM price USD December 2026",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "cheapest phone 12GB RAM 512GB storage 2026 budget (Infinix OR Tecno OR itel OR Redmi OR Poco OR Realme)",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "mobile phone prices Lebanon 512GB 12GB Infinix Tecno Xiaomi price list",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"cheapest phone 12GB RAM 512GB storage 2026 budget (Infinix OR Tecno OR itel OR Redmi OR Poco OR Realme)\"\n\nLinks: [{\"title\":\"The best cheap phones 2026: budget smartphones from Apple, Samsung, Google, and more that are actually worth your money\",\"url\":\"https://www.techradar.com/best/best-cheap-phones\"},{\"title\":\"12GB RAM Phone Guide: How to Choose Wisely in 2026\",\"url\":\"https://electronics.alibaba.com/buyingguides/12gb-ram-phone-guide-is-it-worth-it-in-2026\"},{\"title\":\"Best midrange all-rounders 2026 - buyer’s guide - GSMArena.com tests\",\"url\":\"https://www.gsmarena.com/best_midrange_allrounders_buyers_guide-review-2032.php\"},{\"title\":\"12GB RAM Mobile Phones in United States (Nov 2026)\",\"url\":\"https://us.smartprix.com/mobiles/12gb-ram-phones-list\"},{\"title\":\"FOXX S13 5G: Best-Value 512GB Phone With 12GB RAM\",\"url\":\"https://www.flexemarket.com/blogs/foxx-s13-5g-512gb-12gb-ram-value\"},{\"title\":\"Best smartphones with 12GB RAM and 512GB storage: 12 Picks From $33.34 (Nov 2026) — Deal.ai\",\"url\":\"https://deal.ai/best/best-smartphones-with-12gb-ram-and-512gb-storage\"},{\"title\":\"512GB Cell Phones - Unlocked\",\"url\":\"https://www.newegg.com/p/pl?N=100167543+601321980\"},{\"title\":\"12GB RAM & 512GB ROM Mobile Phones in USA\",\"url\":\"https://mobilekishop.net/us/mobile-phones-with-12gb-ram-512gb-storage\"},{\"title\":\"Infinix Hot 12 Pro is the cheapest phone with 8GB RAM and 128GB internal storage\",\"url\":\"https://www.techradar.com/news/infinix-hot-12-pro-will-be-the-cheapest-phone-with-8gb-ram-and-128gb-internal-storage\"}]\n\nThe search turned up no Infinix, Tecno, or itel listings with 12GB RAM and 512GB storage. The closest budget matches are from Redmi, Poco, and a non-listed brand.\n\n- **FOXX S13 5G (not on your brand list):** A FlexEmarket comparison from November 2026 put it at $144.99 for 12GB RAM, 512GB storage, a 120Hz AMOLED screen, and a 5000mAh battery, making it the cheapest phone that review compared with that configuration. Note that the 12GB figure includes 12GB of extended RAM, per the product listing.\n- **Redmi Note 15 Pro (imported):** $339.99 at Amazon, with 12GB RAM, 512GB storage, a 120Hz AMOLED screen, and a 6580mAh battery.\n- **Redmi Note 14 Pro and Poco options:** A Deal.ai roundup from late November 2026 lists the Redmi Note 14 Pro and Poco X8 Pro among 12GB/512GB phones, but it gives no prices for those in the snippet I saw. It describes the Motorola Edge 60 and Redmi Note 14 Pro as the value route to 12GB/512GB.\n- **Poco X7 Pro:** An Alibaba buying guide lists it at €285 and says the median price for 12GB phones fell to €279 by Q1 2026. That guide has questionable details (for example, its Redmi Note 13 Pro+ refurbished price), so verify it before relying on it.\n\nCaveats: these results mix regions, currencies, and dates, and the snippets are thin. The FOXX listing is the cheapest single match, but it is an unfamiliar brand, so check reviews. Redmi or Poco phones with 12GB/512GB are the best match for your brand list, but I could not confirm current prices for them.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Lebanon phone 512GB 12GB RAM price USD December 2026\"\n\nLinks: [{\"title\":\"Prices List in Lebanon - Latest Prices for Mobile Phones, Tablets & Smart Watches\",\"url\":\"https://www.mobolist.net/en/prices-list/lebanon\"},{\"title\":\"Buy Online - Carrefour Lebanon\",\"url\":\"https://www.carrefourlebanon.com/maflbn/en/c/NFLEB1200000\"},{\"title\":\"Buy Smartphones Online - Carrefour Lebanon\",\"url\":\"https://www.carrefourlebanon.com/maflbn/en/c/NFLEB1220200\"},{\"title\":\"Used Phones - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-phones/\"},{\"title\":\"Infinix Mobiles Best Price In Lebanon Fast Delivery\",\"url\":\"https://mobileleb.com/collections/infinix-mobile-phones\"},{\"title\":\"Tecno Mobile Phones\",\"url\":\"https://961souq.com/collections/tecno-mobile-phones\"},{\"title\":\"Buy Samsung Mobile Phones\",\"url\":\"https://961souq.com/collections/samsung-mobile-phones\"},{\"title\":\"Smartphones Price in Lebanon\",\"url\":\"https://outgeeked.net/collections/smartphones\"},{\"title\":\"OutGeeked\",\"url\":\"https://outgeeked.net/\"}]\n\nRetailer listings show 12GB RAM / 512GB phones in Lebanon mostly between about $400 and $1,900 USD. The results don't give a clear December 2026 date, so treat these as listing prices that may have changed.\n\n- **Mid-range:** OutGeeked lists the POCO M8 Pro 5G at Regular price $424.00 USD and the POCO F9 Pro at $855.00 USD. It also shows a Tecno Pova 8 Pro 5G at $823.00 USD.\n- **Flagship:** OutGeeked lists the Oppo Find X10 Pro Max at $1,899.00 USD. Its Samsung Galaxy S26 listing starts From $900.00 USD for 12GB/512GB and other storage options.\n- **Foldables:** Mobolist lists the Galaxy Z Fold8 at (12GB/512GB) $1,700 and the Z Flip8 at (12GB/512GB) $1,100. 961souq shows the Z Fold 8 at $1,709.00, but marked Sold Out.\n- **Budget:** Mobileleb lists the Infinix GT50 Pro at $625.00 with 24GB total RAM (12GB physical plus 12GB extended).\n- **Used:** OLX Lebanon lists a used Samsung Z Fold 5 512GB/12GB at USD 625.\n- **Carrefour Lebanon** prices in Lebanese pounds only, for example 58,305,000 LBP for the Samsung A57 12GB/512GB. I found no reliable LBP-to-USD rate in these results, so I haven't converted them.\n\nI couldn't confirm which listings are current as of December 2026. Mobolist's page is a general price list without a visible update date, and OutGeeked's homepage result is marked 304 days ago. Verify prices on the retailer sites before relying on them.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"mobile phone prices Lebanon 512GB 12GB Infinix Tecno Xiaomi price list\"\n\nLinks: [{\"title\":\"قائمة أسعار الهواتف في لبنان\",\"url\":\"https://aramobi.com/mobile-prices-in-lebanon/\"},{\"title\":\"brand logo\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-infinix/\"},{\"title\":\"قائمة أسعار الهواتف في لبنان\",\"url\":\"https://aramobi.com/?p=31955\"},{\"title\":\"World Cup 2026\",\"url\":\"https://www.mobolist.net/en/prices-list/lebanon\"},{\"title\":\"World Cup 2026\",\"url\":\"https://www.mobolist.net/ar/prices-list/lebanon\"},{\"title\":\"World Cup 2026\",\"url\":\"https://www.mobolist.net/de/prices-list/lebanon\"},{\"title\":\"infinix gt 30 pro 5g 24gb 512gb 12gb extended ram full pack\",\"url\":\"https://mobileleb.com/products/infinix-gt-30-pro-5g-24gb-512gb-12gb-extended-ram-full-pack\"},{\"title\":\"q 2 2\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/xiaomi/q-2-2/\"},{\"title\":\"A Photo Of Infinix GT 30 Pro 5G Gaming Kit – 12GB RAM - 512GB Storage\",\"url\":\"https://www.961souq.com/products/infinix-gt-30-pro-5g-gaming-kit\"},{\"title\":\"q xiaomi\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/infinix/q-xiaomi/\"},{\"title\":\"Infinix Note 60 Ultra Price in Lebanon – Features & Full Specifications\",\"url\":\"https://www.mobile57.com/lb/phones/infinix-note-60-ultra-15567\"},{\"title\":\"Infinix GT 50 Pro Price in Lebanon – Features & Full Specifications\",\"url\":\"https://www.mobile57.com/lb/phones/infinix-gt-50-pro-15313\"},{\"title\":\"A Photo Of Infinix Note 50 Pro - 12GB RAM - 256GB  Storage\",\"url\":\"https://www.961souq.com/products/infinix-note-50-pro-12gb-ram-256gb\"},{\"title\":\"A Photo Of Infinix Note 60 Ultra - 12GB Ram - 512GB Storage\",\"url\":\"https://www.961souq.com/products/infinix-note-60-ultra-12gb-ram-512gb-storage\"},{\"title\":\"GSMArena.com GSMArena.com\",\"url\":\"https://www.gsmarena.com/infinix_hot_50-price-13305.php\"},{\"title\":\"Xiaomi 15T Pro\",\"url\":\"https://najemstarcall.com/product/xiaomi-15t-pro-512gb/\"},{\"title\":\"Infinix Note 50 Pro Plus 5G Price in Lebanon – Features & Full Specifications\",\"url\":\"https://www.mobile57.com/lb/phones/infinix-note-50-pro-plus-5g-14422\"}]\n\nThe search turned up a few Lebanese price points for 512GB/12GB models, but no current Tecno figure and no single authoritative list. Most results are retailer or classified listings, so the numbers vary and may be stale.\n\n- **Infinix:** Aramobi lists the GT 50 Pro at $610 for the 512GB/12GB version (610 دولار لنسخة 512GB/12GB). Mobile57 gives the Note 60 Ultra as roughly $750 (12,488,000 LBP (US$: 750.00)). Used or new OLX ads for the Note 60 Ultra 512GB/12GB run from about $810 to $830 (Infinix Note 60 Ultra By pinin farina 512Gb/12Ram Limited edition). The 961souq shop lists the same 512GB/12GB model at $815 (Infinix Note 60 Ultra - 12GB Ram - 512GB Storage).\n- **Xiaomi:** Aramobi lists the Redmi Note 15 Pro 4G at $373 for 512GB/12GB (373 دولار لنسخة 512GB/12GB). OLX has a Xiaomi 17 512GB at $870 (USD 870 Xiaomi 17 512GB). A Lebanese retailer lists the 15T Pro in 12GB/512GB but the results show no price (RAM Options | 12GB LPDDR5X).\n- **Tecno:** I found no 512GB/12GB Tecno price in these results.\n\nPrices differ by source, dates, and whether they are new, used, or pre-order. Retailer pages such as Mobile57 convert from LBP, so their USD figures depend on the exchange rate used. For a current list, check the individual retailer sites directly.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://aramobi.com/mobile-prices-in-lebanon/",
+      "prompt": "List every phone with a 512GB storage variant and its USD price and RAM, sorted cheapest first. Also list all phones priced under $200 with their RAM/storage configurations. Note the page's last-updated date."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.mobolist.net/en/prices-list/lebanon",
+      "prompt": "List every phone with a 512GB storage variant and its USD price and RAM, sorted cheapest first. Also list all phones priced under $200 with their RAM/storage configurations. Note the page's last-updated date."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Lebanon 12GB RAM 512GB phone cheapest \"512GB\" Tecno Spark OR \"Infinix Hot\" OR itel OR Blackview OR Oukitel OR Doogee price $",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Lebanon 12GB RAM 512GB phone cheapest \"512GB\" Tecno Spark OR \"Infinix Hot\" OR itel OR Blackview OR Oukitel OR Doogee price $\"\n\nLinks: [{\"title\":\"Prices List in Lebanon - Latest Prices for Mobile Phones, Tablets & Smart Watches\",\"url\":\"https://www.mobolist.net/en/prices-list/lebanon\"},{\"title\":\"Buy Smartphones Online - Carrefour Lebanon\",\"url\":\"https://www.carrefourlebanon.com/maflbn/en/c/NFLEB1220200\"},{\"title\":\"512GB Cell Phones - Unlocked\",\"url\":\"https://www.newegg.com/p/pl?N=100167543+601321980\"},{\"title\":\"Phones $500-$1000 in Lebanon\",\"url\":\"https://lebtechlb.com/phones?max=1000&min=500\"},{\"title\":\"Used Phones - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-phones/\"},{\"title\":\"Tecno Mobile Phones\",\"url\":\"https://961souq.com/collections/tecno-mobile-phones\"},{\"title\":\"OutGeeked\",\"url\":\"https://outgeeked.net/\"},{\"title\":\"Smartphones Price in Lebanon\",\"url\":\"https://outgeeked.net/collections/smartphones\"},{\"title\":\"Buy Samsung Mobile Phones\",\"url\":\"https://961souq.com/collections/samsung-mobile-phones\"}]\n\nI found no budget-brand phone (Tecno Spark, Infinix Hot, itel, Blackview, Oukitel, Doogee) listed with 12GB/512GB in Lebanon in these results. The cheapest 12GB/512GB options I found are from mid-range brands:\n\n- **POCO M8 Pro 5G, $424 (USD):** Regular price $424.00 USD for the 12GB/512GB configuration at OutGeeked. This is the lowest 12GB/512GB price I found.\n- **Xiaomi Redmi Note 15 Pro+, $500:** Beyrouty Cell lists Xiaomi Redmi Note 15 Pro+ – 12/512GB at $500.\n- **Xiaomi Redmi 15T, $560:** Listed at Mr Phone's competitor set as XIAOMI REDMI PHONE 15T 512GB/12GB RAM 2 YEARS WARRANTY at $560.\n- **Mobolist price list:** Shows a (12GB/512GB) $ 510 entry, but the model name is not visible in the snippet, so I can't attribute it.\n\nFor the budget brands you named, the only related results were a Tecno Spark 50 listed at $178.00 and a Tecno Spark Go 3 at $159 on 961Souq. Neither listing mentions 512GB storage, and the snippets don't show their RAM. Tecno's 12GB/512GB Phantom V Fold2 is $999.00, so it is not a budget option.\n\nRetailers mostly quote in USD, and Carrefour Lebanon lists some phones in LBP instead. The Carrefour snippet doesn't say whether these are current or dated listings, so check the live prices before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Phones with a 512GB variant, sorted by USD price (cheapest first):**\n\n| # | Phone | Price (USD) | RAM for 512GB variant |\n|---|---|---|---|\n| 1 | Xiaomi Redmi Note 15 Proplus | $520 | 12GB |\n| 2 | Infinix GT 50 Pro | $635 | 12GB |\n| 3 | Xiaomi 17T | $695 | 12GB |\n| 4 | Apple iPhone 17e | $780 | Not listed |\n| 5 | Infinix Note 60 Ultra | $820 | 12GB |\n| 6 | Xiaomi 17T Pro | $919 | 12GB |\n| 7 | Apple iPhone 18 Pro | $1,825 | Not listed |\n| 8 | Apple iPhone 18 Pro Max | $2,015 | Not listed |\n| 9 | Apple iPhone Duo | $3,225 | Not listed |\n\n**Phones under $200 and their configurations:**\n\n- **Honor Play20C:** $125 (64GB/4GB)\n- **Samsung Galaxy A07s:** $145 (64GB/4GB)\n- **Infinix Smart 20:** $138 (64GB/4GB), $169 (128GB/4GB), $183 (256GB/4GB)\n- **Samsung Galaxy A08 4G:** $160 (64GB/4GB), $195 (128GB/4GB)\n- **Xiaomi Redmi A7 Pro:** $150 (64GB/4GB), $160 (128GB/4GB)\n- **Tecno Spark 50 4G:** $170 (128GB/4GB), $195 (256GB/4GB)\n- **Oppo A6c:** $182 (128GB/4GB)\n- **Honor X6e:** $192 (128GB/4GB)\n- **Honor Play20A:** Listed as \"192,400\" in the price field, which is almost certainly a formatting error. If the intended price is $192.40, it would fall under $200 with a 128GB/4GB configuration. The page's FAQ also lists it at 192,400, so I can't confirm the correct value.\n\n**Last-updated date:** The page states \"آخر تحديث للأسعار: 24/11/2026\" (prices last updated 24/11/2026). The page also says \"آخر تحديث: منذ يومين\" (two days ago) and gives a next update of 2026-12-02, so the dates on the page are not fully consistent."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Phones with a 512GB variant, sorted by USD price (cheapest first)**\n\n| # | Phone | USD price (512GB variant) | RAM (512GB variant) |\n|---|---|---|---|\n| 1 | Redmi Note 15 Pro+ | $510 | 12 GB |\n| 2 | Samsung Galaxy A57 | $520 | 12 GB |\n| 3 | Infinix GT 50 Pro | $625 | 12 GB |\n| 4 | Xiaomi 17T | $685 | 12 GB |\n| 5 | iPhone 17e | $770 | 8 GB |\n| 6 | Infinix Note 60 Ultra | $810 | 12 GB* |\n| 7 | Honor 600 Pro | $875 | 12 GB |\n| 8 | Xiaomi 17T Pro | $909 | 12 GB |\n| 9 | Samsung Galaxy S26 | $950 | 12 GB |\n| 10 | Tecno Phantom V Fold2 | $980 | 12 GB |\n| 11 | Samsung Galaxy S26+ | $1,020 | 12 GB |\n| 12 | Samsung Galaxy Z Flip8 | $1,100 | 12 GB |\n| 13 | iPhone Air | $1,200 | 12 GB |\n| 14 | iPhone 17 | $1,220 | 8 GB |\n| 15 | Samsung Galaxy S26 Ultra | $1,280 | 12 GB |\n| 16 | iPhone 17 Pro | $1,500 | 12 GB |\n| 17 | iPhone 17 Pro Max | $1,620 | 12 GB |\n| 18 | Samsung Galaxy Z Fold8 | $1,700 | 12 GB |\n| 19 | iPhone 18 Pro | $1,810 | 12 GB |\n| 20 | Samsung Galaxy Z Fold8 Ultra | $1,880 | 12 GB |\n| 21 | iPhone 18 Pro Max | $2,000 | 12 GB |\n| 22 | iPhone Duo | $3,200 | 12 GB |\n\n*The Note 60 Ultra's spec summary lists 8 GB RAM, but its 512GB variant is listed as 12GB/512GB.\n\n**Phones priced under $200 with RAM/storage configurations**\n\n- **Samsung Galaxy A07 4G:** 4GB/64GB $128; 4GB/128GB $148; 6GB/128GB $170; 8GB/256GB $195\n- **Honor Play20C:** 4GB/64GB $120\n- **Honor X5c:** 4GB/64GB $122\n- **Samsung Galaxy A07s:** 4GB/64GB $140\n- **Redmi A7 Pro 4G:** 4GB/64GB $145; 4GB/128GB $155\n- **Samsung Galaxy A08 4G:** 4GB/64GB $155; 4GB/128GB $190\n- **Honor X5c Plus:** 4GB/128GB $157\n- **Tecno Spark 50 4G:** 4GB/128GB $165; 4GB/256GB $190\n- **Infinix Smart 20:** 4GB/64GB $133; 4GB/128GB $164; 4GB/256GB $178\n- **Oppo A6c:** 4GB/128GB $177\n- **Samsung Galaxy A17 5G:** 4GB/128GB $180\n- **Honor X6e:** 4GB/128GB $187\n- **Honor Play20A:** 4GB/128GB listed as \"$192,000\", which is almost certainly a typo. Treat this price as unreliable.\n\n**Last-updated date:** The page does not show a last-updated date. The only date present is the copyright notice, \"© 2026 Mobolist.\""
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T12:06:12.964Z",
+     "received": null,
+     "status": "interrupted",
+     "model": null,
+     "effort": null,
+     "detail": null,
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T13:41:36.239Z",
+     "received": "2026-12-05T13:42:28.979Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [
+  "turn 1: the run was interrupted while a message was out; it was sent again"
+ ],
+ "interface": "command-line app",
+ "app": "claude",
+ "started": "2026-12-05T12:06:12.959Z",
+ "finished": "2026-12-05T13:42:28.996Z"
+}

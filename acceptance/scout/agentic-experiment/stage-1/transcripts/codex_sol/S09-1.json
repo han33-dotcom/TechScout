@@ -1,0 +1,1867 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S09",
+ "run": 1,
+ "language": "arabizi",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Shu a7san b lebnen hala2: iPhone 15 aw Samsung Galaxy S24? Ma3le iza used bas tkoun b 7ale mni7a, w ma baddi etla3 3an 550$.",
+   "reply": "**Ana b ekhod l Galaxy S24 bi $450** iza l jhez ndif w l battery mni7a. L screen 120 Hz bybayyen far2 bel scrolling, 3ando zoom optical 3x, w Samsung wa3adet bi 7 snin security updates men wa2et l launch. Rita Cell bi Haret Hreik 3aradin wa7ad bi $450 3a OLX. T2akkad men l storage, l 7ale, w iza ba3do mawjoud. [OLX](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-24/) · [Samsung](https://news.samsung.com/us/enter-new-era-of-mobile-ai-samsung-galaxy-s24-series/)\n\n**Khod l iPhone 15 iza btfaddel iOS aw 3andak Apple Watch.** Technodel 3aradin l 128GB open box bi **$509** w zher in stock. 3a OLX fi used 128GB ma3roud bi **$450** kamen. [Technodel](https://technodel.net/product/apple-iphone-15-128gb-open-box) · [OLX](https://www.olx.com.lb/ads/q-iphone-apple/)\n\n**Abel ma tedfa3**, jarreb khattak, l screen, l cameras w l charging. 3al S24, shaghghel **Samsung Members → Phone diagnostics**. 3al iPhone, ana bfaddel **90% battery health aw aktar**. Check **Parts & Service History**, jarreb Face ID, w t2akkad enno l seller sheel **Activation Lock**. [Samsung diagnostics](https://www.samsung.com/uk/support/mobile-devices/check-device-status-and-run-diagnostics-samsung-galaxy/) · [Apple used iPhone guide](https://support.apple.com/en-us/104999)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:51:37.421Z",
+   "replied_at": "2026-12-05T01:52:58.541Z",
+   "searches": 9,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Apple iPhone 15 technical specifications 60 hz A16 48 megapixel Apple official ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Apple iPhone 15 technical specifications 60 hz A16 48 megapixel Apple official",
+       "Samsung Galaxy S24 specs 120Hz 3x optical zoom Exynos 2400 seven years security official Samsung Levant Lebanon S24"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "api.samsungmobilepress.com",
+       "ref_id": "turn0search0",
+       "snippet": "Display | 6.2-inch FHD+^{*} Dynamic AMOLED 2X Display Super Smooth 120Hz refresh rate (1~120Hz) Vision booster ... 10MP Telephoto Camera · 3x Optical Zoom, F2.4,",
+       "title": "Galaxy S24",
+       "url": "https://api.samsungmobilepress.com/media-assets/galaxy-s24?tab=specs"
+      },
+      {
+       "type": "text_result",
+       "domain": "news.samsung.com",
+       "ref_id": "turn0search1",
+       "snippet": "Galaxy S24 and Galaxy S24+Specifications ... Super Smooth 120Hz refresh rate (1~120Hz) ... • 3x Optical Zoom, F2.4, FOV 36˚ ... Rated (minimum) capacity is",
+       "title": "Enter the New Era of Mobile AI with Samsung Galaxy S24 Series",
+       "url": "https://news.samsung.com/us/enter-new-era-of-mobile-ai-samsung-galaxy-s24-series/?na=s"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn0search2",
+       "snippet": "The iPhone 15 display has rounded corners that follow a beautiful curved design, and these corners are within a standard rectangle. ... * A16 Bionic",
+       "title": "iPhone 15 - Tech Specs - Apple Support",
+       "url": "https://support.apple.com/en-mide/111831"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn0search3",
+       "snippet": "Galaxy S24 and S24+ both come with a 12MP Selfie Camera and a triple Rear Camera consisting of a 50MP Wide-angle Camera with 2x optical",
+       "title": "Galaxy S24 & S24+ | Galaxy AI | Samsung LB",
+       "url": "https://www.samsung.com/lb/smartphones/galaxy-s24/"
+      },
+      {
+       "type": "text_result",
+       "domain": "news.samsung.com",
+       "ref_id": "turn0search4",
+       "snippet": "Galaxy S24 and Galaxy S24+Specifications ... Super Smooth 120Hz refresh rate (1~120Hz) ... • 3x Optical Zoom, F2.4, FOV 36˚",
+       "title": "Enter the New Era of Mobile AI with Samsung Galaxy S24 Series",
+       "url": "https://news.samsung.com/us/enter-new-era-of-mobile-ai-samsung-galaxy-s24-series//"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn0search5",
+       "snippet": "The iPhone 15 display has rounded corners that follow a beautiful curved design, and these corners are within a standard rectangle. ... * A16 Bionic",
+       "title": "iPhone 15 - Tech Specs - Apple Support (SG)",
+       "url": "https://support.apple.com/en-sg/111831"
+      },
+      {
+       "type": "text_result",
+       "domain": "news.samsung.com",
+       "ref_id": "turn0search6",
+       "snippet": "Camera | 12MP Ultra-Wide Camera · F2.2, FOV 120˚ 50 MP Wide Camera · OIS F1.8, FOV 85˚ 10MP Telephoto Camera · 3x Optical Zoom,",
+       "title": "Enter the New Era of Mobile AI with Samsung Galaxy S24 Series – Samsung Newsroom U.K.",
+       "url": "https://news.samsung.com/uk/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn0search12",
+       "snippet": "Galaxy S24 Ultra Galaxy S24+ Galaxy S24 ... <td>6.7\" Dynamic AMOLED 2X<br>QHD+ Screen Resolution<br>120Hz Adaptive Refresh Rate<br>2600 nits Brightness</td> ... <td>2x | 3x | 5x",
+       "title": "SAMSUNG\n\nGalaxy S24 Ultra  Galaxy S24+  Galaxy S24",
+       "url": "https://images.samsung.com/is/content/samsung/assets/us/2401/business/mobile/phones/galaxy/Galaxy_S24_Series_B2B_Spec_Sheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn0search13",
+       "snippet": "Environmental experts participate throughout product development at Samsung Electronics so that our customers can more sustainably use our devices. ... Galaxy S24 has IP68 [15]",
+       "title": "Galaxy S24 Product Environmental Report",
+       "url": "https://www.samsung.com/global/sustainability/landing_hub-file/AY_wBhhKBSUALYNu/Galaxy_S24_Environmental_Report_EN.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn0search7",
+       "snippet": "# Galaxy S24 ... Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x ... 240fps @FHD,",
+       "title": "Galaxy S24 - 128 GB, Onyx Black | Samsung Gulf",
+       "url": "https://www.samsung.com/ae/smartphones/galaxy-s/galaxy-s24-onyx-black-128gb-sm-s921bzkbmea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "doi-product-assets.s3.amazonaws.com",
+       "ref_id": "turn0search14",
+       "snippet": "Water and dust resistance of the S Pen is not permanent and may diminish over time because of normal wear and tear.Galaxy S24 and Galaxy",
+       "title": "Enter the New Era of Mobile AI with Samsung Galaxy S24 Series",
+       "url": "https://doi-product-assets.s3.amazonaws.com/pub/Manufacturer-Brochure/1080163847.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn0search8",
+       "snippet": "120 Hz ... Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x ... 240fps @FHD, 120fps",
+       "title": "Galaxy S24 - 128 GB, Marble Gray | Samsung Gulf",
+       "url": "https://www.samsung.com/ae/smartphones/galaxy-s/galaxy-s24-marble-gray-128gb-sm-s921bzabmea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn0search9",
+       "snippet": "La pantalla del iPhone 15 tiene esquinas redondeadas que siguen el elegante diseño curvo del teléfono, y las esquinas se encuentran dentro de un rectángulo",
+       "title": "iPhone 15 - Especificaciones técnicas - Soporte técnico de Apple",
+       "url": "https://support.apple.com/es-lamr/111831"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn0search10",
+       "snippet": "# Galaxy S24 (Online Exclusive) ... Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x ...",
+       "title": "Galaxy S24 (Online Exclusive) - 128 GB, Sapphire Blue | Samsung Gulf",
+       "url": "https://www.samsung.com/ae/smartphones/galaxy-s/galaxy-s24-sapphire-blue-128gb-sm-s921blbbmea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn0search11",
+       "snippet": "# iPhone 15 - Spesifikasi Teknis ... * Chip A16 Bionic ... * Utama 48 MP: 26 mm, bukaan ƒ/1.6, penstabilan gambar optik sensor bergerak,",
+       "title": "iPhone 15 - Spesifikasi Teknis - Apple Support (ID)",
+       "url": "https://support.apple.com/id-id/111831"
+      },
+      {
+       "type": "text_result",
+       "domain": "nfc.dgtechsoln.com",
+       "ref_id": "turn0search15",
+       "snippet": "# SAMSUNG GALAXY S24 ... | | Chipset | Qualcomm SM8650-AC Snapdragon 8 Gen 3 (4 nm) - USA/Canada/China<br>Exynos 2400 (4 nm) - International |",
+       "title": "# SAMSUNG GALAXY S24",
+       "url": "https://nfc.dgtechsoln.com/wp-content/uploads/2025/05/S24.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ccsmedia.com",
+       "ref_id": "turn0search16",
+       "snippet": "# Galaxy S24 ... - Exynos 2400 for Galaxy ... - 6.7” QHD+ (3,120 x 1,440) ... - Rear Ultra Wide: 12MP F2.2, FOV 120°,",
+       "title": "Product Specifications",
+       "url": "https://www.ccsmedia.com/wp-content/uploads/Product-Spec-Galaxy-S24.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn0search17",
+       "snippet": "Product image of a Samsung Galaxy S24 in a light gold/yellow color, showing both the back and front of the phone side by side. ...",
+       "title": "General Catalog-2024-July",
+       "url": "https://images.samsung.com/is/content/samsung/assets/iran/General-Catalog-2024-July.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube18",
+       "snippet": "# iPhone 15 ... Using the Apple A16 Bionic Chipset, Like the iPhone 14 Pro Max ... Superior main camera with 48MP 2X Optical Zoom",
+       "title": "iPhone 15 - YouTube",
+       "url": "https://www.youtube.com/watch?v=5p8O_y_3a70"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search19",
+       "snippet": "S24 and S24+ Worldwide: Samsung Exynos 2400 (4 nm) ... 8 MP, f/2.4, 75mm (telephoto), PDAF, OIS, 3x optical zoom ... The S24 series uses",
+       "title": "Samsung Galaxy S24",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube20",
+       "snippet": "# Officially Samsung Galaxy S24 - Price and Specs of the Smallest in the Series, but Different! ... 6.2-inch Dynamic AMOLED display (second generation) with",
+       "title": "Officially Samsung Galaxy S24 - Price and Specs of the Smallest in the Series, but Different! - YouTube",
+       "url": "https://www.youtube.com/watch?v=EbIi6bsNo14"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search21",
+       "snippet": "Users have claimed that they did not receive Apple Intelligence with the iOS 18.1 update, and Apple has confirmed that the iPhone 15 does not",
+       "title": "IPhone 15",
+       "url": "https://en.wikipedia.org/wiki/IPhone_15"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search22",
+       "snippet": "The Galaxy S24 series are the first Samsung devices alongside the Galaxy Z6 series, Galaxy Tab S10 and Galaxy Tab A11 series in which it",
+       "title": "Samsung Galaxy S series",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+      },
+      {
+       "type": "text_result",
+       "domain": "de.wikipedia.org",
+       "ref_id": "turn0search23",
+       "snippet": "Kritisiert wurden am iPhone 15 und 15 Plus hauptsächlich Bildwiederholrate, Ladeleistung und USB-Version: Eine Bildwiederholfrequenz von 60 Hertz und eine Ladeleistung von maximal 20 Watt",
+       "title": "IPhone 15",
+       "url": "https://de.wikipedia.org/wiki/IPhone_15"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search24",
+       "snippet": "SM-S926x | S24 Ultra ... Exynos 2400e | Samsung ... Snapdragon 8 Gen 3 for Galaxy",
+       "title": "Comparison of Samsung Galaxy S smartphones",
+       "url": "https://en.wikipedia.org/wiki/Comparison_of_Samsung_Galaxy_S_smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news26",
+       "snippet": "More importantly, however, Samsung has committed to seven years of software updates with the Galaxy S24 range, which is even longer than Apple currently. ...",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ca8yfTojVscEeM6PotcZ9N-1280-80.jpg",
+       "title": "The best Samsung Galaxy S24 deals for August 2025: free devices, plans, and more",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/best-samsung-galaxy-s24-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news27",
+       "snippet": "If you're more of an Android fan then there's always the Samsung Galaxy S24 or the Google Pixel 8, both of which have their own",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZwKVck8JA4bvfi6tddhn75-845-80.jpg",
+       "title": "Best used smartphones in 2025",
+       "url": "https://www.tomsguide.com/round-up/best-used-smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news28",
+       "snippet": "With the iPhone 16e now occupying that $599 slot in Apple's lineup, the iPhone 15 disappeared with the release of the iPhone 17 in September.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/x9muigWrC09bZURMzs8X7urc0NSHTMw_k_lGlzX-x_6uXR5CxUlh8TXQD9q_ngnMMUcDYOHCkykOLeiqai9OdykGiaY1L-nJWGtXfoK3Mxx0PFcYsDRolz24rAH3Bves",
+       "title": "iPhone 17 vs. iPhone 15: Should you upgrade?",
+       "url": "https://www.tomsguide.com/phones/iphones/iphone-17-vs-iphone-15"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news29",
+       "snippet": "With seven years of software and security support behind it, the Galaxy S24 is still a viable option, the first model to integrate AI into",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/v88KSr6Ujbc4mH42P4lUDkwMW2fPzz6rvePJkjXTHP2Nb7x9DVMGMq2pEf5xB1CuWh5jmslcI_0EgGAd4F-yonUcIFj8OdcYQ04xPzY9DsEoRyxven0J66Eip_0PJwfR",
+       "title": "Samsung Galaxy S26 vs. Galaxy S24: Is it finally time to upgrade?",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy-s26-vs-galaxy-s24"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn0news30",
+       "snippet": "Apple has upgraded both cameras to 48MP resolution, with the ultra-wide lens being a particular improvement over the 12MP version in the iPhone 16. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/E2XmC-_mn8MgGz1p5p53g6kXiLGEYFthE-99lQDVCr4z-GNJNPDhKp7I15Lf08Fy2Mh1zXfeY7f8GPhOcFp2fOCViryYU_-Cjzqi602R2ICEunpDHvFYbaYTIGmHYO_4",
+       "title": "iPhone generations: which Apple iPhone model is right for you?",
+       "url": "https://www.digitalcameraworld.com/features/iphone-generations-which-apple-iphone-model-is-the-right-one-for-me"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn0news31",
+       "snippet": "Weight: 218g | Dimensions: 162.8 x 77.6 x 8.2mm | Screen: 6.9 inches, Dynamic AMOLED, 1440 x 3120 pixel resolution, 120Hz refresh rate | CPU:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/K8eeLLB8vnmTNdPujnAZNCi68umQFECfmxkp7sMebenMdVxnEwhAPL2jSvza-9r3gAYXb79FjeFY4vcn-9DkkoYL05MDyzjhFBXhJdMJ-7uYd3pOH3RioZSOyfEN4o1-",
+       "title": "Best Samsung phones 2026: Top Samsung phones to buy now",
+       "url": "https://www.t3.com/features/best-samsung-phone"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon used iPhone 15 128gb $ 450 500 December 2026 Dubizzle OLX Beirut iPhone 15 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon used iPhone 15 128gb $ 450 500 December 2026 Dubizzle OLX Beirut iPhone 15",
+       "Lebanon Samsung Galaxy S24 256GB used price $ 350 450 December 2026 Dubizzle S24 Beirut Lebanon",
+       "Lebanon iPhone 15 128gb used refurbished grade A price 2026 phone Lebanon 500 iphone 15",
+       "Lebanon Samsung Galaxy S24 128gb 256gb new used price 2026 Samsung S24 Lebanon 500"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search0",
+       "snippet": "* Image: Iphone 15 128gb used with original box USD 450 ## Iphone 15 128gb used with original box ... Basta, Beirut•4 hours ago",
+       "title": "موبايلات مستعمل in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn1search1",
+       "snippet": "# Apple iPhone 15 – Used – Fully Tested - **Brand:** Apple - **SKU:** apple-iphone-15-used-fully-tested - **GTIN:** n/a - **Category:** Phones & Tablets > Smartphones",
+       "title": "Apple iPhone 15 – Used – Fully Tested – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/apple-iphone-15-used-fully-tested"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search2",
+       "snippet": "# Iphone 15 in Lebanon ... Price ... Mar Elias, Beirut•2 weeks ago ... * Image: Used iphone 15 pro 128 gb Battery changed ...",
+       "title": "Iphone 15 - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-iphone-15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search3",
+       "snippet": "* Image: Iphone 15 128gb used with original box USD 450 ... Ghobeiry, Beirut•10 hours ago ... * Image: iphone 15 + original apple charger",
+       "title": "Apple Iphone in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/q-apple-iphone/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search4",
+       "snippet": "Ain El Remmaneh, Beirut•6 days ago ... USD 450 ... * Image: Iphone 15 128gb used with original box",
+       "title": "Iphone Apple in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-iphone-apple/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search5",
+       "snippet": "USD 500 ... * Image: IPHONE 15 PRO 128GB USED ... Hamra, Beirut•6 days ago ... Beirut, Lebanon•3 weeks ago",
+       "title": "Iphone 15 in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-iphone-15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search6",
+       "snippet": "## Iphone 15 128gb used with original box ... Ghobeiry, Beirut•1 week ago ... * Image: iphone 15 + original apple charger",
+       "title": "128gb - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-128gb/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn1search7",
+       "snippet": "●In Stock SKU: AZ-YY6GCHV2 ... Delivery is a flat $4 anywhere in Lebanon, free on orders of $500 or more. ... Apple iPhone 15 128GB",
+       "title": "Apple iPhone 15 128GB (Open Box) Price in Lebanon",
+       "url": "https://technodel.net/product/apple-iphone-15-128gb-open-box"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search8",
+       "snippet": "* Image: iPhone 15 128gb Black ... Malaab, Beirut•6 days ago ... * Image: iphone 15 + original apple charger ... * Image: used iphone",
+       "title": "Iphone 128gb - Apple Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-iphone-128gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search9",
+       "snippet": "As of 3 Nov 2026, the Apple iPhone 15 128GB costs from $555 at MT Store to $955 across 7 shops in Lebanon. ... phone",
+       "title": "Apple iPhone 15 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/00e6b275-3a6a-4313-ad23-99626feebdd5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search10",
+       "snippet": "* Image: IPHONE 15 128GB OPEN BOX ... Fassouh, Beirut•3 days ago ... * Image: IPHONE 17 PROMAX 256GB USED ... USD 500 ... *",
+       "title": "Mobile Used - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-mobile-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search11",
+       "snippet": "* Apple For Sale ... # Iphone 15 in Lebanon ... 6 7 8 11 12 13 14 15 16 17 18 18 duo 18",
+       "title": "Iphone 15 - Apple Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-iphone-15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "pe.ppa.gov.lb",
+       "ref_id": "turn1search12",
+       "snippet": "# RFQ Ref# 0184-24: Purchase of Mobile Handsets ... <td>128GB 8GB RAM</td> <td>256GB 8GB RAM</td> ... <td>Li-Ion 5000 mAh</td> ... <th>Samsung Galaxy S24 Ultra</th>",
+       "title": "FTML",
+       "url": "https://pe.ppa.gov.lb/storage/annual-plans/files/rfq-ref-0184-24-purchase-of-mobile-handsets_20240228-081658_pxtzm7j74hcrynoo.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn1search13",
+       "snippet": "| Samsung Galaxy S24, Unlocked | Product image: dark gray/black phone, front and rear views | 128GB 8GB RAM | SG24-128 | US$182.00 | ...",
+       "title": "# Mobile Phones – Product Catalogue",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1756135175154#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "listas.mundodocelular.com",
+       "ref_id": "turn1search14",
+       "snippet": "<tr><td>150705</td><td></td><td>IPHONE 15 128GB GRADE A AMARELO SWAP</td><td>SMARTPHONES</td><td>APPLE</td><td>U$ 445.00</td></tr>",
+       "title": "Lista de produtos",
+       "url": "https://listas.mundodocelular.com/index.php?export=pdf&order_by=product_name&order_dir=ASC&show_all=1#page=25"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vivadoo.com",
+       "ref_id": "turn1search15",
+       "snippet": "Asking prices of the ads published on Vivadoo in Lebanon, August – October 2026 ... | Used cars | 2,923 | $6,900 | $4,350 –",
+       "title": "# Vivadoo market report — October 2026",
+       "url": "https://www.vivadoo.com/en/classifieds/api/market-report-pdf?month=2026-10#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit16",
+       "snippet": "I'm flying to Beirut next month for my honeymoon and I wanted to know what's the cheapest place to buy a phone (S24 FE) without",
+       "title": "Buying a new phone during my honeymoon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1kgulve"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.e-sei.com",
+       "ref_id": "turn1search17",
+       "snippet": "# TARIF Septembre 2026 - iPhone Reconditionnés & Neuf (garantie 1 an) ... Apple AI Compatible : 15 Pro & Pro Max & tous les",
+       "title": "# TARIF Septembre 2026 - iPhone Reconditionnés & Neuf (garantie 1 an)",
+       "url": "https://www.e-sei.com/les_occasions_du_mois.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit18",
+       "snippet": "[Sunday September 06 2026] [+1 votes] Does anyone know a trustworthy cellphone shop in Lebanon where I can buy a brand-new iPhone 15, 16 or",
+       "title": "I want to buy a new phone",
+       "url": "https://www.reddit.com/r/lebanon/comments/1w90ufb/i_want_to_buy_a_new_phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ccsmedia.com",
+       "ref_id": "turn1search19",
+       "snippet": "# Galaxy S24 ... - Dimensions: 70.6 x 147 x 7.6mm ... - 128GB | 256GB ... - Samsung Knox",
+       "title": "Product Specifications",
+       "url": "https://www.ccsmedia.com/wp-content/uploads/Product-Spec-Galaxy-S24.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit20",
+       "snippet": "[Wednesday September 04 2024] [+44 votes] ... s24 128gb 700-750$ ... Especially since most of the updates are coming to the 23 series, ^(Like OneUI",
+       "title": "overpriced",
+       "url": "https://www.reddit.com/r/samsunggalaxy/comments/1f8nz38"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit21",
+       "snippet": "FB marketplace here had a listing for a Galaxy Tab A(2016) Priced at 220€. ... You can get a 14 Pro max for that price",
+       "title": "Is the 12 PM worth it for $500? im in Lebanon and the average prices are $450-600",
+       "url": "https://www.reddit.com/r/iPhone12Pro/comments/1lqibsw"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn1news22",
+       "snippet": "If you're on a budget, a refurbished secondhand phone can be 15 to 50% cheaper than new, and they now come with warranties, flexible financing",
+       "title": "One Tech Tip: Thinking of buying a secondhand phone? Some tips on what to look for",
+       "url": "https://apnews.com/article/6b737ffdb8df39fd6d380be05b8be992"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news23",
+       "snippet": "Best used smartphones in 2025 ... The best phones often get healthy price cuts when their successors appear, and because of how people upgrade, it's",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZwKVck8JA4bvfi6tddhn75-845-80.jpg",
+       "title": "Best used smartphones in 2025",
+       "url": "https://www.tomsguide.com/round-up/best-used-smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news24",
+       "snippet": "128GB / 256GB / 512GB ... The Samsung Galaxy S25 arrived in shops on February 3, 2025, a solid year after the Galaxy S24, which",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/S6QtyWjEZBZjzLM8GUV3xU-1280-80.jpg",
+       "title": "Samsung Galaxy S25 vs Samsung Galaxy S24: how much of an upgrade are we talking about?",
+       "url": "https://www.techradar.com/phones/samsung-phones/samsung-galaxy-s25-vs-galaxy-s24"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit25",
+       "snippet": "I am tired of this bullshit and no im not talking about new flagships bas laysh an old midrange phone costs as much as when",
+       "title": "WHY ARE PHONES SO OVERPRICED",
+       "url": "https://www.reddit.com/r/lebanon/comments/1wmf67t/why_are_phones_so_overpriced/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news26",
+       "snippet": "Date: Wed Sep 10 12:51:59 2025 UTC ... The larger phone starts at $799 for a 128GB model, with the price increasing to $899 if",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/hWnchLrjuZTNSGtYFWnF5m-1280-80.jpg",
+       "title": "iPhone 17 launch means these iPhones are now discontinued - here's what's going away",
+       "url": "https://www.tomsguide.com/phones/iphones/iphone-17-launch-means-some-older-iphones-have-been-discontinued-heres-whats-affected"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news27",
+       "snippet": "We've fully reviewed the biggest and best new Galaxy phone, as you'll see in our Samsung Galaxy S24 Ultra review; and it's one heck of",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/VxHxSjMXgENg9c3cGnzCf3-845-80.jpg",
+       "title": "Samsung Galaxy S24: price, release date, camera, and everything you need to know",
+       "url": "https://www.techradar.com/news/samsung-galaxy-s24"
+      },
+      {
+       "type": "text_result",
+       "domain": "as.com",
+       "ref_id": "turn1news28",
+       "snippet": "Y de potencia, claro, va sobrado: 6 GB de memoria, 128 GB de almacenamiento (aunque puedes elegir otras opciones más grandes) y una cámara principal",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4KKxsNNuTbm72dJX9DGMmA6Fm1PZ3ZJ9xneaxWOrwutQjvxj9tktcNxziYn9o8CZi05Ad2CfYidsBxiFP8C6vjLq7qwFhotEFfXQi-l31PeFZxFD0afZQ535RNm_5pEgnmswNiQGxFNqaBPvUFit8aju2oFSJ1Z7YbXkj8-KezPCm9Y_CVT-urRj3vbXq7GmS3wTGLJtqxWi-ca8qX_gg9nmraspjt0hzIM1Sr1YwZVqIoX-ingWXMYTIxX5ouiC7JAW0_UqiO2FNjODDrRAcQ",
+       "title": "Tiene más de 300 € de descuento y ahora todos lo quieren: así es el iPhone 15 que Back Market ha rebajado de forma increíble",
+       "url": "https://as.com/showroom/ofertas/iphone-15-rebajado-back-market-septiembre-f202609-n/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube30",
+       "snippet": "# Officially Samsung Galaxy S24 - Price and Specs of the Smallest in the Series, but Different! ... Samsung One UI 6.1 interface Android 14",
+       "title": "Officially Samsung Galaxy S24 - Price and Specs of the Smallest in the Series, but Different! - YouTube",
+       "url": "https://www.youtube.com/watch?v=EbIi6bsNo14"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:support.apple.com buying a preowned iPhone battery health activation lock parts service history Apple ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:support.apple.com buying a preowned iPhone battery health activation lock parts service history Apple",
+       "site:samsung.com Samsung Members phone diagnostics battery status support"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search0",
+       "snippet": "Samsung Members and Device care provide self-diagnostic features that help identify issues and monitor device performance, battery health, storage usage, memory status, and security. ...",
+       "title": "How to check your Samsung Galaxy device status and run diagnostics | Samsung UK",
+       "url": "https://www.samsung.com/uk/support/mobile-devices/check-device-status-and-run-diagnostics-samsung-galaxy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search1",
+       "snippet": "You can use the Phone diagnostics feature in the Samsung Members app to check your battery status. ... Once the diagnostic is complete, tap the",
+       "title": "How to check the battery status on your Samsung Galaxy phone | Samsung Ireland",
+       "url": "https://www.samsung.com/ie/support/mobile-devices/how-to-check-the-battery-status-on-your-samsung-galaxy-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn2search2",
+       "title": "iPhone Parts and Service History - Apple Support",
+       "url": "https://support.apple.com/en-us/102658"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search3",
+       "snippet": "You can use the Phone diagnostics feature in the Samsung Members app to check your battery status. ... Once the diagnostic is complete, tap the",
+       "title": "How to check the battery status on your Samsung Galaxy phone | Samsung United Kingdom",
+       "url": "https://www.samsung.com/uk/support/mobile-devices/how-to-check-the-battery-status-on-your-samsung-galaxy-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search4",
+       "snippet": "You can easily check your Galaxy phone’s battery condition using the Samsung Members app. ... Once the diagnostic is complete, tap the Battery status icon",
+       "title": "How to check when to replace your Samsung Galaxy phone battery | Samsung United Kingdom",
+       "url": "https://www.samsung.com/uk/support/mobile-devices/how-to-check-when-to-replace-your-samsung-galaxy-phone-battery/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search5",
+       "snippet": "You can use the Phone diagnostics feature in the Samsung Members app to check your battery status. ... Once the diagnostic is complete, tap the",
+       "title": "How to check the battery status on your Samsung Galaxy phone | Samsung Singapore",
+       "url": "https://www.samsung.com/sg/support/mobile-devices/how-to-check-the-battery-status-on-your-samsung-galaxy-phone/?msockid=0402c3b315a966182ebed55b14576784"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search6",
+       "snippet": "You can use the Phone diagnostics feature in the Samsung Members app to check your battery status. ... Once the diagnostic is complete, tap the",
+       "title": "How to check the battery status on your Samsung Galaxy phone | Samsung Africa",
+       "url": "https://www.samsung.com/africa_en/support/mobile-devices/how-to-check-the-battery-status-on-your-samsung-galaxy-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search7",
+       "snippet": "Samsung Members and Device care provide self-diagnostic features that help identify issues and monitor device performance, battery health, storage usage, memory status, and security. ...",
+       "title": "How to check your Samsung Galaxy device status and run diagnostics",
+       "url": "https://www.samsung.com/my/support/mobile-devices/check-device-status-and-run-diagnostics-samsung-galaxy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn2search8",
+       "title": "If you want to buy a preowned iPhone - Apple Support",
+       "url": "https://support.apple.com/en-us/104999?trk=article-ssr-frontend-pulse_little-text-block"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search9",
+       "snippet": "Image: View of Samsung Members App with Support icon highlighted. ... Check your battery status through \"Phone diagnostics\". ... From diagnostic options choose “Battery status",
+       "title": "Galaxy Battery - About Battery",
+       "url": "https://www.samsung.com/us/support/galaxy-battery/about-battery/?msockid=0247530ac9f1612a224245c1c80160c9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search10",
+       "snippet": "Samsung Members and Device care provide self-diagnostic features that help identify issues and monitor device performance, battery health, storage usage, memory status, and security. ...",
+       "title": "How to check your Samsung Galaxy device status and run diagnostics",
+       "url": "https://www.samsung.com/ph/support/mobile-devices/check-device-status-and-run-diagnostics-samsung-galaxy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search11",
+       "snippet": "# How to check the battery status on your Samsung Galaxy phone ... To check your Samsung Galaxy phone's battery health, use the Phone diagnostics",
+       "title": "How to check the battery status on your Samsung Galaxy phone | Samsung Pakistan",
+       "url": "https://www.samsung.com/pk/support/mobile-devices/how-to-check-the-battery-status-on-your-samsung-galaxy-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "pages.samsung.com",
+       "ref_id": "turn2search12",
+       "snippet": "Quality Test Using the Samsung Members App ... 2 Tap Support → Phone diagnostics. ... check the test status and items.",
+       "title": "REPAIR GUIDE",
+       "url": "https://pages.samsung.com/us/epeat/pdfs/Service_Manual_TabS10_ENG_250620.0.pdf#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search13",
+       "snippet": "** Tap **Support → Phone diagnostics**. The diagnostics screen will appear and you can check the test status and items. ... **Samsung Members app screenshot",
+       "title": "SM-A556B_RepairGuide_Open_Eng_Rev.1.0_240327_",
+       "url": "https://images.samsung.com/is/content/samsung/assets/br/support/self-repair/guides/a55/SM-A556B_RepairGuide_Open_Eng_Rev.1.0_240327_.pdf#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search14",
+       "snippet": "Captura de pantalla de Samsung Members en un teléfono: en la parte superior aparecen iconos de búsqueda y notificaciones; se ve el dispositivo “S22 Ultra",
+       "title": "Prueba de calidad",
+       "url": "https://images.samsung.com/is/content/samsung/assets/latin/support/repara-contigo/manuales-de-reparaci%C3%B3n/s22-series/SM-S908B_S22U_RepairGuide_Open_Spa_Rev.1.0_230616.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search15",
+       "snippet": "## Prueba de calidad con la aplicación Samsung Members",
+       "title": "Prueba de calidad",
+       "url": "https://images.samsung.com/is/content/samsung/assets/cl/support/self-repair/guides/s22/SM-S901B_RepairGuide_Open_Spa_Rev.1.0_230616.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search16",
+       "snippet": "Samsung Members offers support services to customers, such as device problem diagnosis, and lets users submit questions and error reports. ... Visible app sections and",
+       "title": "Apps and features",
+       "url": "https://images.samsung.com/is/content/samsung/assets/ca/support/mobile-devices/galaxy-s9-plus-how-do-i-access-the-user-manual-on-my-samsung-galaxy-s9-plus/pdf/SM-G96X_UG_EN4.pdf#page=153"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search17",
+       "snippet": "A tela de diagnóstico aparecerá e você poderá verificar o status do teste e os itens. ... Captura de tela do aplicativo Samsung Members em",
+       "title": "Teste de qualidade",
+       "url": "https://images.samsung.com/is/content/samsung/assets/br/support/self-repair/guides/s20/SM-G988B_RepairGuide_BR_Por_Rev.1.0_230907.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 237",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/J5mEOZ-HDksen4sKqB2cMydvaE3TJryG_zCpASamWm7UnAfmqgcpY-Mr9tA0e6qKuJtRVwpvgd_jQQEdq7YK8U52eQmzwpvAudjls_AcEvw",
+       "title": "Apple iPhone 15 128GB (Open Box) Price in Lebanon",
+       "url": "https://technodel.net/product/apple-iphone-15-128gb-open-box"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn2view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn2view2",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:olx.com.lb \"s24\" \"256gb\" Samsung used Lebanon Galaxy S24 256 $ -ultra -plus -fe ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:olx.com.lb \"s24\" \"256gb\" Samsung used Lebanon Galaxy S24 256 $ -ultra -plus -fe",
+       "\"Samsung Galaxy S24\" Lebanon 256GB \"in stock\" price shop Beirut S921 -ultra -plus -fe",
+       "Lebanon Galaxy S24 used base \"S24\" \"USD\" site:olx.com.lb -Ultra -FE",
+       "\"Samsung Galaxy S24\" 256GB used Lebanon Beirut buy phone -ultra -plus -fe"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search0",
+       "snippet": "# Used Samsung Galaxy in Lebanon ... * Image: SAMSUNG GALAXY S24 Ultra 256GB USED",
+       "title": "Used Samsung Galaxy - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-used-samsung-galaxy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search1",
+       "snippet": "On 4 December 2026, 42 shops in Lebanon listed 621 new Samsung Galaxy phones that we could compare. ... Samsung Galaxy S24 Plus 12GB/256GB$960 Beirutic",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search2",
+       "snippet": "Beirut, Lebanon•23 hours ago ... * Image: Used samsung galaxy a26 8/256 gb ... * Image: Samsung S24 Ultra 256gb Open Box",
+       "title": "Samsung Used Phones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung-used-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search3",
+       "snippet": "A01 A02 A02s A07 5G A10 A11 A12 A13 A14 A14e A15 5G A16 A20 A21 A23 A24 A25 5G A26 A3 A30 A31 A32",
+       "title": "Phone 256gb - Samsung Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-phone-256gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search4",
+       "snippet": "* Image: SAMSUNG GALAXY S24 Ultra 256GB USED ... ## SAMSUNG GALAXY S24 Ultra 256GB USED",
+       "title": "Used S - Samsung Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-used-s/"
+      },
+      {
+       "type": "text_result",
+       "domain": "olx.com.lb",
+       "ref_id": "turn3search5",
+       "snippet": "Image: SAMSUNG GALAXY S24 Ultra 256GB USED 4",
+       "title": "SAMSUNG GALAXY S24 Ultra 256GB USED - Mobile Phones - 117103814",
+       "url": "https://olx.com.lb/ad/samsung-galaxy-s24-ultra-256gb-used-ID117103814.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search6",
+       "snippet": "* Image: SAMSUNG GALAXY S24 Ultra 256GB USED ... * Image: Samsung S25 Fe 256gb/8ram Brand new sealed",
+       "title": "256gb - Samsung Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-256gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search7",
+       "snippet": "* Image: Used like new samsung s26 ultra 12/256 gb BMS Warranty:07.16.2027 ... * Image: SAMSUNG GALAXY S24 ULTRA TITANIUM BLACK | 256GB BRAND NEW",
+       "title": "Phones Samsung S - Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/beirut/q-phones-samsung-s/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search8",
+       "snippet": "# Samsung 256gb in Lebanon ... * Image: SAMSUNG GALAXY S24 Ultra 256GB USED",
+       "title": "Samsung 256gb - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/en/mobile-phones-accessories/mobile-phones/q-samsung-256gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search9",
+       "snippet": "# Used Samsung S in Lebanon ... * Image: Samsung Galaxy S25 Ultra - 1TB & 256GB ... * Image: Samsung S24 Ultra 256gb Open",
+       "title": "Used Samsung S in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-used-samsung-s/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search10",
+       "snippet": "## Samsung Galaxy S25 Ultra - 1TB & 256GB ... * Image: Samsung Galaxy S24",
+       "title": "Samsung Galaxy Used - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung-galaxy-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search11",
+       "snippet": "* Image: jouayya -south Lebanon ... * Image: SAMSUNG GALAXY S24 Ultra 256GB USED ... ## SAMSUNG GALAXY S24 Ultra 256GB USED ... * Image:",
+       "title": "Used Samsung Phones in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-used-samsung-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "pe.ppa.gov.lb",
+       "ref_id": "turn3search12",
+       "snippet": "Purchase of original Samsung S23 & S24, 5G capable, as per below options: ... <th>Phone type</th> ... <td>256GB 8GB RAM</td> ... <th>Samsung Galaxy S24 Ultra</th>",
+       "title": "FTML",
+       "url": "https://pe.ppa.gov.lb/storage/annual-plans/files/rfq-ref-0184-24-purchase-of-mobile-handsets_20240228-081658_pxtzm7j74hcrynoo.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.telstra.com.au",
+       "ref_id": "turn3search13",
+       "snippet": "**SAMSUNG GALAXY S24 5G 256GB BLACK** ... | 4 | Configure your device and select payment option: <br><br> a) Select the **colour** (where applicable) <br><br>",
+       "title": "Telstra Enterprise – Telstra Order Exchange (TOX) Customer Portal",
+       "url": "https://www.telstra.com.au/content/dam/shared-component-assets/tecom/support/telstra-order-exchange/ordering-new-devices-and-accessories.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.telstra.com.au",
+       "ref_id": "turn3search14",
+       "snippet": "- **SAMSUNG GALAXY S24 5G 256GB BLACK** ... - Unit price: $1,868.90 ... - In stock.",
+       "title": "Telstra Enterprise – Telstra Order Exchange (TOX) Customer Portal",
+       "url": "https://www.telstra.com.au/content/dam/shared-component-assets/tecom/support/telstra-order-exchange/ordering-new-devices-and-accessories.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.telstra.com.au",
+       "ref_id": "turn3search15",
+       "snippet": "SAMSUNG GALAXY S24 5G 256GB BLACK - In stock",
+       "title": "Telstra Enterprise – Telstra Order Exchange (TOX) Customer Portal",
+       "url": "https://www.telstra.com.au/content/dam/shared-component-assets/tecom/support/telstra-order-exchange/ordering-new-devices_withplans_withamf.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.telstra.com.au",
+       "ref_id": "turn3search16",
+       "snippet": "<td>Refer to visual element e3: Device configuration screen for Samsung Galaxy S24 5G 256GB Black, with callouts a, b, c and d identifying the configuration",
+       "title": "Telstra Enterprise – Telstra Order Exchange (TOX) Customer Portal",
+       "url": "https://www.telstra.com.au/content/dam/shared-component-assets/tecom/support/telstra-order-exchange/ordering-new-devices_withplans_withamf.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.telstra.com.au",
+       "ref_id": "turn3search17",
+       "snippet": "- Product: SAMSUNG GALAXY S24 5G 256GB BLACK. - Stock status: In stock (green indicator).",
+       "title": "Telstra Enterprise – Telstra Order Exchange (TOX) Customer Portal",
+       "url": "https://www.telstra.com.au/content/dam/shared-component-assets/tecom/support/telstra-order-exchange/ordering-new-devices-and-accessories.pdf#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news18",
+       "snippet": "Plus with software support lasting longer than ever with the right devices, you're a lot less likely to need to worry about losing update support.",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZwKVck8JA4bvfi6tddhn75-845-80.jpg",
+       "title": "Best used smartphones in 2025",
+       "url": "https://www.tomsguide.com/round-up/best-used-smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news19",
+       "snippet": "We've fully reviewed the biggest and best new Galaxy phone, as you'll see in our Samsung Galaxy S24 Ultra review; and it's one heck of",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/VxHxSjMXgENg9c3cGnzCf3-845-80.jpg",
+       "title": "Samsung Galaxy S24: price, release date, camera, and everything you need to know",
+       "url": "https://www.techradar.com/news/samsung-galaxy-s24"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn3news20",
+       "snippet": "[Image 14: Samsung Galaxy S24 review][Image 11: T3 Approved badge] ... Weight: 167g | Dimensions: 147 x 70.6 x 7.6mm | Screen: 6.2 inches, Dynamic",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/EYhAELeCwh5ms1MJDdFdUS0reJF7fuowcpuraQVXKC9OoNvu3EMvXkF8Yx3-M8YvSl-pVbDCzDSG3pRNIlgUa2dHudQD2u-Kws5NUgVKl1AtPsx27dZk1iIvJtdTBW-H",
+       "title": "Best Samsung phones 2026: Top Samsung phones to buy now",
+       "url": "https://www.t3.com/features/best-samsung-phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news21",
+       "snippet": "We've spent a lot of time with both phones, and awarded them both highly respectable 4 out of 5 reviews (check out our Samsung Galaxy",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/S6QtyWjEZBZjzLM8GUV3xU-1280-80.jpg",
+       "title": "Samsung Galaxy S25 vs Samsung Galaxy S24: how much of an upgrade are we talking about?",
+       "url": "https://www.techradar.com/phones/samsung-phones/samsung-galaxy-s25-vs-galaxy-s24"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news22",
+       "snippet": "Alternatively, head on over to our main Samsung Galaxy S24 review, Galaxy S24 Plus review, or Samsung Galaxy S24 Ultra review pages for an in-depth",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ca8yfTojVscEeM6PotcZ9N-1280-80.jpg",
+       "title": "The best Samsung Galaxy S24 deals for August 2025: free devices, plans, and more",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/best-samsung-galaxy-s24-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news23",
+       "snippet": "• Bonus trade-in value (up to AU$350) for eligible old phone• 1 year Samsung Care+ for free (valued at AU$129)• 2 years Samsung Care+ 5-%",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/rzm9VqZWrFGA3iWfRAiz5b-200-80.jpg",
+       "title": "Best Samsung Galaxy S24 deals - top plans and offers in Australia",
+       "url": "https://www.tomsguide.com/deals/samsung-galaxy-S24-deals-au"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Galaxy S24 8GB'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Galaxy S24 8GB"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 237",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rgARWQdacqecNbNOg_1TYHKOxy3KCn4BbWOsQQvmurFYughd-72nJpBK3DyJpwb4T7hULGzsXvk0r50thB8P6bVh0F4_pAXOsACuA_AGNIY",
+       "title": "Apple iPhone 15 128GB (Open Box) Price in Lebanon",
+       "url": "https://technodel.net/product/apple-iphone-15-128gb-open-box"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 237",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/90rOKu3BRp4SKVGOzKdZ027M3_PbZDUF210uiLuFTqLW5xWFXoPR0j-OEp5ADH2WbQ3vEa1I7364OIfWJ9oy0uizJtGvL52bgklC5uRxB_I",
+       "title": "Apple iPhone 15 128GB (Open Box) Price in Lebanon",
+       "url": "https://technodel.net/product/apple-iphone-15-128gb-open-box"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view2",
+       "snippet": "Total lines: 186",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "news.samsung.com",
+       "ref_id": "turn4view3",
+       "snippet": "Total lines: 395",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YVKK0BQIBBuITRvykBliI2BZoE--Rp5mpZi3dEfOQbYpMCXbEWOAl6NcGpB3Qz7QHzqQxL5tBHiq-57hFl5mmNR7p2nj8jVCsI3chAKWHjfB2WsbclyKp5Wwa9lZ9LRkTTxL-hdWr62rG6FHlcoM4symn8bcYvBukr2nYjkM6Tr5ervn0FgZfAL9TUkD_z6ocPlGcgAzl1ylOgk9XZH-bg",
+       "title": "Enter the New Era of Mobile AI with Samsung Galaxy S24 Series",
+       "url": "https://news.samsung.com/us/enter-new-era-of-mobile-ai-samsung-galaxy-s24-series/?na=s"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Samsung Galaxy S24 base phone price Lebanon 128GB 256GB where buy M2 Amhaz Beirutic technodel Mojitech Class Phone ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Samsung Galaxy S24 base phone price Lebanon 128GB 256GB where buy M2 Amhaz Beirutic technodel Mojitech Class Phone",
+       "\"samsung galaxy s24\" \"lebanon\" \"128gb\" price $ -ultra -plus -fe",
+       "\"samsung galaxy s24\" \"lebanon\" \"256gb\" price $ -ultra -plus -fe",
+       "\"S24\" \"Samsung\" used Lebanon marketplace vivadoo opensooq 128gb 256gb"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search0",
+       "snippet": "# Galaxy S24 | S24+ ... * 128GB | 8GB RAM * 256GB | 8GB RAM",
+       "title": "Buy now the new Galaxy S24, S24+ | Price & Deals | Samsung Lebanon",
+       "url": "https://www.samsung.com/lb/smartphones/galaxy-s24/buy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search1",
+       "snippet": "Image: Samsung s24 4 ... Condition Used Storage 128 GB",
+       "title": "Samsung s24 - Mobile Phones - 116985492",
+       "url": "https://www.olx.com.lb/ad/samsung-s24-ID116985492.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search2",
+       "snippet": "Samsung Galaxy S24 Ultra 12GB/256GB Used from $700$1,090 Beirutic 2 shops 1 for this config At its 90-day low ... Our data consistently shows the",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn5search3",
+       "snippet": "OUT OF STOCK Samsung Samsung Galaxy S24 FE – 8 RAM – 256GB + 25W Travel Adapter Smartphones Market price: $599$587 Out of Stock ...",
+       "title": "Samsung Phones in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/smartphones/samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search4",
+       "snippet": "Compare No image Amhaz Trading Samsung Samsung Spak 50C 128GB/4R 128GB 4GB RAM$170 Compare No image Amhaz Trading Tecno Tecno Spark 50 256GB/4R 256GB 4GB",
+       "title": "Amhaz Trading - Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/52?cat=phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search5",
+       "snippet": "Compare Najem Starcall cheapest of 26 shops+25 Apple Apple iPhone 17 256GB Esim Active 256GB 5G+2$950$1,040−9%compare 26 Cheapest of 26 · up to $1,294 Compare",
+       "title": "All Phones in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn5search6",
+       "snippet": "Home›Smartphones›Samsung Phones›Samsung Galaxy S24 – 8GB – 128GB ... Samsung Galaxy S24 smartphone with 8GB memory, 128GB storage, a Dynamic LTPO AMOLED 2X display and",
+       "title": "Samsung Galaxy S24 – 8GB – 128GB Price in Lebanon",
+       "url": "https://technodel.net/product/samsung-galaxy-s24"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search7",
+       "snippet": "* Image: Samsung s24 ... * Image: Samsung Galaxy S25 Ultra - 1TB & 256GB ... * Image: Samsung S25 Ultra 1 Terra Open Box",
+       "title": "Samsung Phone Used - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung-phone-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search8",
+       "snippet": "* Image: SAMSUNG GALAXY S24 Ultra 256GB USED ... * Image: Samsung S24 Ultra 256gb Open Box",
+       "title": "S24 في لبنان ، إعلانات مبوبة في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/ads/q-s24/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search9",
+       "snippet": "# Samsung Phones in Lebanon ... * Image: Samsung Galaxy S25 Ultra - 1TB & 256GB ... * Image: samaung s24 ultra 256",
+       "title": "Samsung Phones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.opensooq.com",
+       "ref_id": "turn5search10",
+       "snippet": "Samsung Galaxy S24 256 GB Mobiles for Sale in Lebanon (0) ... Samsung Galaxy S24 256 GB Pearl White Used - Excellent Condition Personal Use",
+       "title": "Samsung Galaxy S24 256 GB Mobiles for Sale in Lebanon | OpenSooq",
+       "url": "https://lb.opensooq.com/en/mobile-phones-tablets/mobile-phones/mobiles-samsung/Galaxy-S24/256-gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search11",
+       "snippet": "* Image: jouayya -south Lebanon ... * Image: SAMSUNG GALAXY S24 Ultra 256GB USED",
+       "title": "Used Samsung Phones in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-used-samsung-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn5search12",
+       "snippet": "2. This Promotion is provided by Samsung and designed for its customers (“Customer(s)”) purchasing the Device from the Lebanese market. ... Only Devices that purchased",
+       "title": "2. This Promotion is provided by Samsung and designed for its customers (“Customer(s)”) purchasing the Device from the Lebanese market.",
+       "url": "https://images.samsung.com/is/content/samsung/assets/lb/offer/samsung-care-adh/terms-and-conditions/deals/ADH_TC_LB_202507.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "pe.ppa.gov.lb",
+       "ref_id": "turn5search13",
+       "snippet": "# RFQ Ref# 0184-24: Purchase of Mobile Handsets ... Purchase of original Samsung S23 & S24, 5G capable, as per below options: ... <td>128GB 8GB",
+       "title": "FTML",
+       "url": "https://pe.ppa.gov.lb/storage/annual-plans/files/rfq-ref-0184-24-purchase-of-mobile-handsets_20240228-081658_pxtzm7j74hcrynoo.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn5search14",
+       "snippet": "| Samsung Galaxy S24, Unlocked | Same product | 256GB 8GB RAM | SG24-256 | US$210.00 | ... | Samsung Galaxy Z Flip4, Unlocked |",
+       "title": "# Mobile Phones – Product Catalogue",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1756135175154#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn5search15",
+       "snippet": "Product image of Samsung Galaxy S24 in a light cream/yellow color, shown from front and rear: ... | نمایشگر | 6.2” FHD+, Dynamic AMOLED 2x,",
+       "title": "General Catalog_2025-July",
+       "url": "https://images.samsung.com/is/content/samsung/assets/iran/smartphones/mobile-catalogue/07-2025/general-catalog-july-2025.pdf#page=21"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.also.com",
+       "ref_id": "turn5search16",
+       "snippet": "# SAMSUNG GALAXY S24 ... The phone has a black frame, a centered front-camera hole, and a gray, yellow, and black abstract screen image with",
+       "title": "Endgeräte-Produktinformation | Produkte für unterwegs",
+       "url": "https://www.also.com/pub/assets/34306728-16e2-4dfa-b125-63dce2abb5fd.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "boulanger.scene7.com",
+       "ref_id": "turn5search17",
+       "snippet": "Illustration présentant une grille de 20 icônes d'applications et services Samsung et Google, disposées sur fond blanc en 4 colonnes et 5 rangées. ... |",
+       "title": "Présentation PowerPoint",
+       "url": "https://boulanger.scene7.com/is/content/Boulanger/8806095299808_f_0#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news18",
+       "snippet": "Samsung Galaxy S24 preorders for all three models kicked off on the same day, with the phones going on sale two weeks later on January",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/VxHxSjMXgENg9c3cGnzCf3-845-80.jpg",
+       "title": "Samsung Galaxy S24: price, release date, camera, and everything you need to know",
+       "url": "https://www.techradar.com/news/samsung-galaxy-s24"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news19",
+       "snippet": "While Amazon, Gazelle, Swappa, and eBay are all good places to search for the best used smartphones, don't forget to shop around in other places",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZwKVck8JA4bvfi6tddhn75-845-80.jpg",
+       "title": "Best used smartphones in 2025",
+       "url": "https://www.tomsguide.com/round-up/best-used-smartphones"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:olx.com.lb/ad \"samsung s24\" -ultra -plus -fe ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:olx.com.lb/ad \"samsung s24\" -ultra -plus -fe",
+       "site:olx.com.lb/ad \"galaxy s24\" \"s24\" -ultra -plus -fe",
+       "Lebanon \"SM-S921\" buy samsung S24 \"$\" Lebanon",
+       "Lebanon \"S24\" \"S24 256GB\" \"Samsung\" price Beirut online S921"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search0",
+       "snippet": "Image: Samsung S24 ultra 256gb 1 ... Ad id 117088612",
+       "title": "Samsung S24 ultra 256gb - Mobile Phones - 117088612",
+       "url": "https://www.olx.com.lb/ad/samsung-s24-ultra-256gb-ID117088612.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search1",
+       "snippet": "Compare No image Amhaz Trading Samsung Samsung Spak 50C 128GB/4R 128GB 4GB RAM$170 Compare No image Amhaz Trading Tecno Tecno Spark 50 256GB/4R 256GB 4GB",
+       "title": "Amhaz Trading - Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/52?cat=phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search2",
+       "snippet": "# Samsung Used Mobile in Lebanon ... * Image: Samsung Galaxy S24 Ultra 1TB",
+       "title": "Samsung Used Mobile in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-samsung-used-mobile/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search3",
+       "snippet": "Lebanon ... * Image: samsung s24 ultra",
+       "title": "Samsung Used Mobile in Beirut, Classifieds in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/beirut/q-samsung-used-mobile/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search4",
+       "snippet": "* Image: Samsung Galaxy s24 / s24 plus clear gadget case ... * Image: Samsung Standing Grip Case Galaxy s24 ultra",
+       "title": "S24 في لبنان ، إعلانات مبوبة في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/ads/q-s24/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search5",
+       "snippet": "# Phones Samsung in Lebanon ... * Image: Samsung S24 Ultra 256Gb/12Ram Super clean in excellent condition : ... * Image: S10 FE+ X620 256GB12R",
+       "title": "Phones Samsung in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-phones-samsung/"
+      },
+      {
+       "type": "text_result",
+       "domain": "olx.com.lb",
+       "ref_id": "turn6search6",
+       "snippet": "Image: SAMSUNG GALAXY S24 Ultra 256GB USED 4",
+       "title": "SAMSUNG GALAXY S24 Ultra 256GB USED - موبايلات - 117103814",
+       "url": "https://olx.com.lb/ar/ad/samsung-galaxy-s24-ultra-256gb-used-ID117103814.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search7",
+       "snippet": "* Image: Samsung Galaxy S24 ... * Image: samaung s24 ultra 256",
+       "title": "مستعمل Samsung Mobile in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84-samsung-mobile/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search8",
+       "snippet": "## Samsung Galaxy S24 ... ## used Samsung s24 ultra 1tb 12gb gray",
+       "title": "اس - Samsung Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-%D8%A7%D8%B3/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search9",
+       "snippet": "# Galaxy S in Lebanon ... * Image: SAMSUNG GALAXY S24 Ultra",
+       "title": "Galaxy S - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-galaxy-s/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search10",
+       "snippet": "# Galaxy S Samsung in Lebanon ... * Image: Samsung Galaxy S24 Ultra 1TB",
+       "title": "Galaxy S Samsung in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-galaxy-s-samsung/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search11",
+       "snippet": "Lebanon ... Mar Elias, Beirut•2 days ago ... * Image: Samsung S24 ultra 256 Gb excellent condition ... ## Samsung S24 ultra 256 Gb excellent",
+       "title": "Used Do - Samsung Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-used-do/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.my-samsung.com",
+       "ref_id": "turn6search12",
+       "snippet": "| Galaxy S24 256GB | SM-S921BZYGEUE | Amber Yellow | 8806095299624 | ... Die Daten werden von Samsung Electronics Romania SRL – Shared Services Centre",
+       "title": "<table id=\"e1\">",
+       "url": "https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_81224.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn6search13",
+       "snippet": "SAMSUNG ... <td>SM-S921BZADEUB</td> ... <td>Galaxy S24 Ultra 256GB TITANIUM BLACK</td>",
+       "title": "SAMSUNG\n\nBijzondere actievoorwaarden – Ontvang Gal",
+       "url": "https://images.samsung.com/is/content/samsung/assets/be/actievoorwaarden/BENL-12476_Terms_and_conditions_S24_met_buds3_pro.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn6search14",
+       "snippet": "| Galaxy S24 - 256GB | SM-S921BZYGEUB | ... **Galaxy Buds FE Multi Buy Bundle – Samsung Online Shop | Shop App**",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/de/pdf/promotions/Disclaimer_EM_2024_Public.pdf#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn6search15",
+       "snippet": "Berechtigte Samsung Produkte sind folgende: ... <tr><td>Galaxy S24 256GB</td><td>SM-S921BZYGEUE</td><td>Amber Yellow</td><td>8806095299624</td></tr>",
+       "title": "5. Berechtigte Samsung Produkte sind folgende:",
+       "url": "https://images.samsung.com/is/content/samsung/assets/at/downloads/terms/2025/Terms_Galaxy-Summer_2025-05.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn6search16",
+       "snippet": "SAMSUNG ... <td>SM-S921BZADEUB</td> ... <td>Galaxy S24 Ultra 256GB TITANIUM BLACK</td>",
+       "title": "SAMSUNG\n\nBijzondere actievoorwaarden – Ontvang een",
+       "url": "https://images.samsung.com/is/content/samsung/assets/be/actievoorwaarden/BENL-12851_Terms_and_conditions_S24_met_Watch7.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn6search17",
+       "snippet": "Berechtigte Samsung Produkte sind folgende: ... <tr><td>Galaxy S24 256GB</td><td>SM-S921BZYGEUE</td><td>Amber Yellow</td><td>8806095299624</td></tr>",
+       "title": "5. Berechtigte Samsung Produkte sind folgende:",
+       "url": "https://images.samsung.com/is/content/samsung/assets/at/downloads/terms/2024/Terms_Galaxy-Summer_2024-05.pdf#page=2"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'## Samsung Galaxy S24'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "## Samsung Galaxy S24"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn7view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn7view1",
+       "snippet": "Total lines: 242",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Rq_jx8ruK5np3hpRdJeRfWMo9cwcpWUO_DvkzqM0oR0qDpLJDpZOAEJgABkDUXTq5gst003HqKQQyR3GWyj5Yuvw9lqyBzSqz0e4xTQm0c2J_Rwc_d3-gKi1YG-P7JtnornmT-zssr3prLIcJD_GL91FwvB-wDNbSAlkJJBGuSIS_L5LrjL_yqgv9CP8U6iWC9WI6YVTJhA0nMjSqIqwExUrJk-ns6kJTPSNUHcYhuc",
+       "title": "Samsung Galaxy S24 – 8GB – 128GB Price in Lebanon",
+       "url": "https://technodel.net/product/samsung-galaxy-s24"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn7view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn7view3",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7view4",
+       "snippet": "Total lines: 1157",
+       "title": "Samsung Phone Used - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-samsung-phone-used/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:olx.com.lb \"Samsung Galaxy S24\" \"Samsung Galaxy S24\" \"USD\" Lebanon December \"S24\" 450 400 350 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:olx.com.lb \"Samsung Galaxy S24\" \"Samsung Galaxy S24\" \"USD\" Lebanon December \"S24\" 450 400 350",
+       "site:olx.com.lb/ad/ \"samsung galaxy s24\" -ultra -plus -fe samsung 128 256",
+       "\"Samsung Galaxy S24\" \"used\" Lebanon -ultra -plus -fe Beirut 350 400 450 dollar olx",
+       "site:olx.com.lb/ad \"Iphone 15 128gb used with original box\" \"450\""
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search0",
+       "snippet": "USD 450 Negotiable ... Image: Techh Mobile Agency Image: Verified Badge Verified Business Image: OLX Champion Champion ... * Image: Iphone 15 128gb used with",
+       "title": "موبايلات مستعمل in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search1",
+       "snippet": "* Image: iphone x ... USD 450 ... * Image: Iphone 15 128gb used with original box",
+       "title": "Iphone Apple in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-iphone-apple/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search2",
+       "snippet": "* Image: iphone x ... USD 450 ... * Image: Iphone 15 128gb used with original box ... * Image: iphone 15 + original apple",
+       "title": "Apple مستعمل - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-apple-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search3",
+       "snippet": "# Apple. in Lebanon ... USD 450 ... * Image: iphone x ... * Image: Iphone 15 128gb used with original box",
+       "title": "Apple. in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-apple./?page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search4",
+       "snippet": "* Image: iphone x ... USD 450 ... * Image: Iphone 15 128gb used with original box",
+       "title": "Used Phone - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-phone/?page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search5",
+       "snippet": "* Image: Iphone 15 128gb used with original box USD 450 ## Iphone 15 128gb used with original box",
+       "title": "Apple. - Mobile Phones & Accessories for sale in Zgharta | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/zghorta/q-apple./"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search6",
+       "snippet": "* Image: iphone x ... * Image: Iphone 15 128gb used with original box USD 450",
+       "title": "مستعمل... - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84.../"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search7",
+       "snippet": "* Image: Iphone 15 128gb used with original box USD 450 ... * Image: iphone 15 + original apple charger",
+       "title": "Apple Iphone in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/q-apple-iphone/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search8",
+       "snippet": "USD 450 ... * Image: Iphone 15 128gb used with original box",
+       "title": "Iphone - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone/?page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search9",
+       "snippet": "* Image: Iphone X look iphone 15 PRO ... * Image: Iphone 15 128gb used with original box USD 450",
+       "title": "Iphone 15 في لبنان ، إعلانات مبوبة في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/ads/q-iphone-15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn8search10",
+       "snippet": "* Image: Samsung Galaxy S22 Ultra - 256/12GB USD 450 ... Tariq el Jdideh, Beirut•3 hours ago ... * Image: Samsung Galaxy S24",
+       "title": "Used Used - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/q-used-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search11",
+       "snippet": "# Used Phone in Lebanon ... * Image: Samsung Galaxy S24 USD 450 ... USD 1,350",
+       "title": "Used Phone - Samsung Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-used-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search12",
+       "snippet": "USED PHONE TRADE IN VALUE ... <tr><td>8</td><td>Samsung Galaxy S24 FE 5G (SM-S721B) 256GB</td><td>$351</td><td>$333</td><td>$300</td><td>$298</td><td>$88</td><td>$53</td></tr> ... <tr><td>10</td><td>S",
+       "title": "Slide 1",
+       "url": "https://images.samsung.com/is/content/samsung/assets/sg/tradeup/2024/PCDREAMS_SES_Trade_up_Process_Grading_condition_12_Apr-23_May_2025.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news13",
+       "snippet": "Plus with software support lasting longer than ever with the right devices, you're a lot less likely to need to worry about losing update support.",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZwKVck8JA4bvfi6tddhn75-845-80.jpg",
+       "title": "Best used smartphones in 2025",
+       "url": "https://www.tomsguide.com/round-up/best-used-smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn8search14",
+       "snippet": "USED PHONE TRADE IN VALUE ... 4 | Model Samsung Galaxy S24+ 5G (SM-S926B) 256GB | Trade in Value exclude Samsung Overtrade Promotion Price Valid",
+       "title": "Slide 1",
+       "url": "https://device.report/m/0a0b7ee77a5bdca59a325da813b8c03d0997b3c6428f474bbd1007cc13d04f01.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn8search15",
+       "snippet": "# USED PHONE TRADE IN VALUE ... | Samsung | 8 | Samsung Galaxy S24 FE 5G (SM-S721B) 256GB | $351 | $333 | $300",
+       "title": "Slide 1",
+       "url": "https://manuals.plus/m/c6d9d33e9a53df5b04d148ce84d7a5fc53dcebfb833171c984a6ecdeb2e72dad.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search16",
+       "snippet": "USED PHONE TRADE IN VALUE ... 1 | Model Samsung Galaxy S24 Ultra 5G (SM-S928B) 256GB | Trade in Value exclude Samsung Overtrade Promotion Price",
+       "title": "How the Samsung Trade-Up Program works",
+       "url": "https://images.samsung.com/is/content/samsung/assets/sg/tradeup/2024/PCDREAMS_SES_Trade_up_Process_Grading_condition_14_Feb-14_Mar_2025.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search17",
+       "snippet": "$489 value quoted is based on a $350 trade-in bonus used towards the purchase of a new Galaxy S24 device with an eligible device trade-in,",
+       "title": "# Samsung Galaxy S24 Series On Sale Terms & Conditions",
+       "url": "https://images.samsung.com/is/content/samsung/assets/au/terms/galaxy/samsung-galaxy-s24-tnc-on-sale-email2.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search18",
+       "snippet": "USED PHONE TRADE IN VALUE ... <tr><td rowspan=\"58\">SAMSUNG</td><td>1</td><td>Samsung Galaxy S24 Ultra 5G (SM-S918B) 256GB</td><td>√</td><td>$840</td><td>$756</td><td>$630</td><td>$504</td><td>$210</td",
+       "title": "Slide 1",
+       "url": "https://images.samsung.com/is/content/samsung/assets/sg/tradeup/2024/PCDREAMS_SES_Trade-up_Process_Grading_condition_11_Jan-13_Feb-2025.pdf#page=7"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Samsung Galaxy S24\" \"Rita Cell\" \"450\" Haret Hreik OLX ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Samsung Galaxy S24\" \"Rita Cell\" \"450\" Haret Hreik OLX",
+       "\"Samsung Galaxy S24\" \"Rita Cell\" Haret Hreik 128 256 OLX $450",
+       "site:olx.com.lb/ad \"Samsung Galaxy S24\" \"Haret Hreik\" \"Rita Cell\""
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn9search0",
+       "snippet": "* Image: Samsung Galaxy S24 USD 450 ... Haret Hreik, Baabda•15 hours ago ... Image: Rita Cell Image: Verified Badge Verified Business",
+       "title": "Baabda - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/q-baabda/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn9search1",
+       "snippet": "# Mobile Phones in Lebanon ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Samsung Galaxy S24 ... Haret Hreik, Baabda•3 hours",
+       "title": "Mobile Phones in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-mobile-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn9search2",
+       "snippet": "# 24 in Lebanon ... * Image: Samsung Galaxy S24 ... Image: Rita Cell Image: Verified Badge Verified Business ... Haret Hreik, Baabda•3 weeks ago",
+       "title": "24 - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-24/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn9search3",
+       "snippet": "* Image: Samsung Galaxy S24 USD 450 ... Haret Hreik, Baabda•16 hours ago ... Image: Rita Cell Image: Verified Badge Verified Business",
+       "title": "128 Gb - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-128-gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn9search4",
+       "snippet": "* Image: Samsung Galaxy S24 ... Haret Hreik, Baabda•14 hours ago ... Image: Rita Cell Image: Verified Badge Verified Business",
+       "title": "مستعمل Samsung Mobile in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84-samsung-mobile/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn9search5",
+       "snippet": "Haret Hreik, Baabda•1 week ago Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Samsung Galaxy S24 ... * Image: POCO X8 PRO",
+       "title": "1,159 Mobile Phones for Sale in Lebanon | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn9search6",
+       "snippet": "USD 450 ... Haret Hreik, Baabda•8 hours ago ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Samsung Galaxy S24",
+       "title": "Samsung Mobile Phones for sale in Lebanon at Best Prices | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/mobile-phones/samsung/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn9search7",
+       "snippet": "Haret Hreik, Baabda•15 hours ago ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Samsung Galaxy S24",
+       "title": "حارة in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-%D8%AD%D8%A7%D8%B1%D8%A9/"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn9search8",
+       "snippet": "Haret Hreik, Baabda•1 week ago ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Samsung Galaxy S24 USD 450",
+       "title": "94 Mobile Phones for Sale in Lebanon | OLX / dubizzle Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/mobile-phones/?filter=new_used_eq_2%2Cseller_type_eq_2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn9search9",
+       "snippet": "Lebanon ... * Image: Samsung Galaxy S24 ... Image: Rita Cell Image: Verified Badge Verified Business ... Haret Hreik, Baabda•3 weeks ago",
+       "title": "24' - Mobile Phones & Accessories for sale in Baabda | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/baabda/q-24%27/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn9search10",
+       "snippet": "# Used Phones Samsung in Lebanon ... Image: Rita Cell Image: Verified Badge Verified Business ... Haret Hreik, Baabda•4 hours ago ... * Image: Samsung",
+       "title": "Used Phones Samsung in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-used-phones-samsung/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn9search11",
+       "snippet": "## Samsung Galaxy S24 Haret Hreik, Baabda•5 hours ago ... Image: Rita Cell Image: Verified Badge Verified Business",
+       "title": "اس - Samsung Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-%D8%A7%D8%B3/"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn9view0",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://support.apple.com/en-us/104999",
+     "action": {
+      "type": "open_page",
+      "url": "https://support.apple.com/en-us/104999"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn10view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn10view1",
+       "snippet": "Total lines: 237",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cGcWXzoUHErT5DvEZ-quo4uwrD0E6b2KMNXOsJ86L0Npp2tuSDTbM-R5FV_YJ8ijnrQSmFo2h--F_TJJz-FUhVfp-7xDV9gAvPCOWUSpFFc",
+       "title": "Apple iPhone 15 128GB (Open Box) Price in Lebanon",
+       "url": "https://technodel.net/product/apple-iphone-15-128gb-open-box"
+      },
+      {
+       "type": "text_result",
+       "domain": "news.samsung.com",
+       "ref_id": "turn10view2",
+       "snippet": "Total lines: 395",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VFk_Y4A50gHEpIYMjRt0Nzd4GoTAbmwVFOQws2VM_XqryGATcho6f7EPrxJIslCj3PS4vMsSraqKOs3IQ998noYdwhEb2gCvF6lo8LFwlOJs5KaOkGqGe0tzPsMxh9Wpt5J7cAFjazTSjcczUEbQDdTc_BQNdrlX4VcAFZhkpMGTG22cjHJr9RlwwMzdrNgW_GbYM33WoqTVkgFJmT0rgw",
+       "title": "Enter the New Era of Mobile AI with Samsung Galaxy S24 Series",
+       "url": "https://news.samsung.com/us/enter-new-era-of-mobile-ai-samsung-galaxy-s24-series/?na=s"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Samsung Galaxy S24\" \"Rita Cell\" \"128 GB\" \"450\" \"OLX\" Haret Hreik ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Samsung Galaxy S24\" \"Rita Cell\" \"128 GB\" \"450\" \"OLX\" Haret Hreik",
+       "\"Samsung Galaxy S24\" \"Rita Cell\" \"450\" \"256GB\" Haret Hreik"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn11search0",
+       "snippet": "Haret Hreik, Baabda•1 week ago ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Samsung Galaxy S24 USD 450 ... * Image:",
+       "title": "1,166 Mobile Phones for Sale in Lebanon Page-2 | OLX / dubizzle Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/mobile-phones/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn11search1",
+       "snippet": "Haret Hreik, Baabda•1 week ago ... Image: Rita Cell Image: Verified Badge Verified Business ... USD 450 ... * Image: Samsung Galaxy S24 ... *",
+       "title": "Mobile Phones in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-mobile-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn11search2",
+       "snippet": "Haret Hreik, Baabda•5 hours ago ... Image: Rita Cell Image: Verified Badge Verified Business * Image: Samsung Galaxy S24 USD 450 ... * Image: s20",
+       "title": "Used مستعمل - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn11search3",
+       "snippet": "USD 450 ... Haret Hreik, Baabda•1 hour ago ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Samsung Galaxy S24 Ultra 256GB",
+       "title": "24 - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-24/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn11search4",
+       "snippet": "* Image: Iphone 17 pro 256GB ... Haret Hreik, Baabda•15 hours ago ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Samsung",
+       "title": "حارة in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-%D8%AD%D8%A7%D8%B1%D8%A9/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn11search5",
+       "snippet": "## Samsung A17 128gb Brand new sealed ... * Image: Samsung Galaxy S24 USD 450 ... Haret Hreik, Baabda•16 hours ago ... Image: Rita Cell",
+       "title": "128 Gb - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-128-gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn11search6",
+       "snippet": "* Image: Samsung Galaxy S22 Ultra - 256/12GB USD 450 ... Haret Hreik, Baabda•10 hours ago ... Image: Rita Cell Image: Verified Badge Verified Business",
+       "title": "Used - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/q-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn11search7",
+       "snippet": "USD 450 ... Haret Hreik, Baabda•14 hours ago ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Samsung Galaxy S26 Ultra 256GB",
+       "title": "مستعمل Samsung Mobile in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84-samsung-mobile/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn11search8",
+       "snippet": "Haret Hreik, Baabda•3 hours ago ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Samsung Galaxy S24 USD 450 ... * Image:",
+       "title": "Used Phone - Samsung Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-used-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn11search9",
+       "snippet": "* Image: Iphone 17 pro 256GB ... Haret Hreik, Baabda•2 hours ago ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Samsung",
+       "title": "3,013 Mobile Phones & Accessories for Sale in Lebanon | OLX / dubizzle Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn11search10",
+       "snippet": "USD 450 ... Haret Hreik, Baabda•18 hours ago ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: SAMSUNG GALAXY S24 Ultra 256GB",
+       "title": "24' - Mobile Phones & Accessories for sale in Baabda | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/baabda/q-24%27/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn11search11",
+       "snippet": "USD 450 ... Haret Hreik, Baabda•4 hours ago ... Image: Rita Cell Image: Verified Badge Verified Business ... * Image: Samsung Galaxy S24 ... *",
+       "title": "Used Phones Samsung in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-used-phones-samsung/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn11view0",
+       "snippet": "Total lines: 904",
+       "title": "24 - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-24/"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn11view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn11view2",
+       "snippet": "Total lines: 1141",
+       "title": "Baabda - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/q-baabda/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Warranty terms are'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Warranty terms are"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn12view0",
+       "snippet": "Total lines: 237",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/efoKrymn5SPN20r1KoBMZL-C4CrVqiflb5VROaI7JqFyoIJuqjnO6fZE4oHVVnJkaDIG3PL7eTNZNJtIHk5C_LmIudn6Omhapq85W6XVVnU",
+       "title": "Apple iPhone 15 128GB (Open Box) Price in Lebanon",
+       "url": "https://technodel.net/product/apple-iphone-15-128gb-open-box"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn12view1",
+       "snippet": "Total lines: 237",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Lhy-TuqxP1lt1Rpp_bHCKAVVqcQbwGXsjsnvy1G1eiblUb21gVUWRlumqdy2siLqsFC2sQ8qC8rYwUs9KDbWnqspYz16e4QFTWkt6jGJ5I4",
+       "title": "Apple iPhone 15 128GB (Open Box) Price in Lebanon",
+       "url": "https://technodel.net/product/apple-iphone-15-128gb-open-box"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn12view2",
+       "snippet": "Total lines: 769",
+       "title": "iPhone 15 - Tech Specs - Apple Support",
+       "url": "https://support.apple.com/en-mide/111831"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "Ra sheek l as3ar w l listings b Lebnen hala2, w shouf aya wa7ad byestahel aktar ta7t $550."
+    },
+    {
+     "type": "progress_message",
+     "text": "Le2et S24 ma3roud bi $450 w iPhone 15 open box bi $509. 3am et2akkad men tafasil l i3lenet la ybayyan aya deal byestahel."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T01:51:37.421Z",
+     "received": "2026-12-05T01:52:58.541Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T01:51:37.386Z",
+ "finished": "2026-12-05T01:52:58.569Z"
+}

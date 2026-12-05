@@ -1,0 +1,2802 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S11",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "مرحبا، بدي تلفون كاميرته كتير منيحة، خصوصاً بالليل. ميزانيتي حوالي 500 دولار، وما عندي مشكلة إذا مستعمل بس نضيف. شو في بلبنان؟",
+   "reply": "أهلا! إذا أهم شي عندك **الصور بالليل**، أنا ببلّش بـ **Google Pixel 9 مستعمل ونضيف**. شفت واحد معروض بـ**435 دولار بطرابلس**. كاميرته الأساسية هي نفسها الموجودة بالـPixel 9 Pro، ووضع **Night Sight** ممتاز لصور الشوارع والمناظر بالإضاءة الخفيفة. [إعلانات OLX](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/) · [مواصفات الكاميرا من Google](https://blog.google/products-and-platforms/devices/pixel/google-pixel-9-ai-camera-features/)\n\n- **Pixel 8 Pro بـ410 دولار بجونية** — خيار أوفر، وتصويره الليلي قوي. فيه كمان زوم بصري 5× إذا بتصوّر أشياء بعيدة. [OLX](https://www.olx.com.lb/mobile-phones-accessories/jounieh/) · [اختبار الكاميرا](https://www.dxomark.com/google-pixel-8-pro-camera-test/)\n- **iPhone 14 Pro بـ440 دولار بالحدث أو 500 دولار بالمطيلب** — خياري إذا بتصوّر فيديو كتير. عنده تثبيت منيح وتصوير 4K HDR. [إعلانات OLX](https://www.olx.com.lb/ar/mobile-phones-accessories/mobile-phones/q-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/) · [مواصفات Apple](https://support.apple.com/en-la/111849)\n- **Galaxy A57 جديد بـ480 دولار** عند Najem Starcall. خيار إذا بتفضّل جهاز جديد، وللصور الليلية أنا بفضّل الـPixel 9. [صفحة المتجر](https://najemstarcall.com/product/samsung-a57-8gb-256gb/?attribute_pa_color=icy-blue)\n\nهيدي أسعار العرض، فأكّد التوفّر قبل المشوار. وبالمستعمل، قبل ما تدفع جرّب **صورة وفيديو بإضاءة خفيفة**، شيّك عالعدسات والبطارية، وتأكد إنّ حساب المالك القديم انشال. إذا اخترت آيفون، شيّك كمان على سجلّ القطع والتصليح. [دليل Apple للمستعمل](https://support.apple.com/en-mide/104999)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:23:00.948Z",
+   "replied_at": "2026-12-05T14:24:52.086Z",
+   "searches": 13,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon used iPhone 15 Pro 500 USD iPhone 14 Pro 450 dubizzle Lebanon December 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon used iPhone 15 Pro 500 USD iPhone 14 Pro 450 dubizzle Lebanon December 2026",
+       "Lebanon Google Pixel 9 Pro used price 500 Lebanon dubizzle Facebook 2026 Pixel 8 Pro",
+       "Lebanon used Samsung Galaxy S24 Ultra 500 S23 Ultra dubizzle December 2026",
+       "Lebanon new Google Pixel 9a Samsung Galaxy S25 FE 500 price Lebanon 2026 phone camera"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news12",
+       "snippet": "We've tested the best Android phones available right now from Samsung, Google and Motorola ... Display: 6.9-inch Dynamic AMOLED (3120x1440; 1-120Hz) | SoC: Snapdragon 8",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jfh7sZxzrKRoW07regnnxZU3t4mNaGdRkQD82KNZdUM1U7GU7KuEibFNiid2MWflJoWYOEolRe48G_6mioLVUyczEiM84R4y5V2c1f6OsxSg9LCQYNVWNPdobvWqLVeo",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "The best camera phone 2026 ... There's also the little wrinkle that when comparing the Samsung Galaxy S26 Ultra to the Galaxy S25 Ultra, the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/eIOo7_troYALwCH3WnksRg1SCDwx-y5ihckI_fXybC-eM8bT061GH-InHwtB9DzCXJhpfSNRLAjqRxJjOgpLOOY3B0MdgsLziJ--D7RnPZW0EFuL20QwB3LcJ-fQ5nY2",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "Release date: February 2026 | Main camera resolution: 48MP | Main sensor size: 0.5\" | Main lens: 25mm, f/1.7 | Ultra wide resolution: 13MP |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LMZlvyCt7TsFo0osoF4pmMWCoS37KfhHksnKmvasgVUoG15o_0BuVe2GTrx4_IvI9XXYHFMjEUMwAQcHQmJSfCKU1nyPCMDpYJQex_UWHr4hxtAxTHj7XYEiCbXaWSRY",
+       "title": "The best camera phone in Australia for 2026: top handsets for photos and videos, tested by experts",
+       "url": "https://www.techradar.com/best/the-best-camera-phone-in-australia-year-top-snap-happy-handsets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news15",
+       "snippet": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia — save up to AU$1,100 iPhone, Samsung and Pixel",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PGtlHp1hvCbjRIG1_apbrYO21KvQrB877UxzinaeiUCyFrSYTX3h2IPOmO-GvoKqBWbEJEzUgWlxOL5IhOdBQCZ8A9mdGt7fcuqakWByEZBncvOCnmY-MoJhoe_CDZc0",
+       "title": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia - save up to AU$1,100 iPhone, Samsung and Pixel",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-phone-deals-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn0search0",
+       "snippet": "# Mobile Phones for Sale in Lebanon ... * Image: iPhone 15 Pro Max 256gb Esim Open Box ... USD 450 ... Tariq el Jdideh,",
+       "title": "914 Mobile Phones for Sale in Lebanon | OLX / dubizzle Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/mobile-phones/?filter=new_used_eq_2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search1",
+       "snippet": "500 USD In stock Used ... ### Used Apple iPhone 14 Pro",
+       "title": "Used Apple Mobiles at Najemstarcall - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/najemstarcall.com/used-apple-mobiles"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search2",
+       "snippet": "* Image: iPhone 15 Pro Max 256gb Esim Open Box ... * Image: iphone 14 pro used ... * Image: Apple iPhone 13 Pro –",
+       "title": "Apple مستعمل - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/en/mobile-phones-accessories/mobile-phones/q-apple-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn0search3",
+       "snippet": "# Google Mobile Phones for sale in Lebanon ... Nexus 5X Nexus 6P Other Model Pixel Pixel 2 Pixel 2 XL Pixel 3 Pixel 3a",
+       "title": "Google Mobile Phones for sale in Lebanon at Best Prices | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/mobile-phones/google/?filter=seller_type_eq_1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search4",
+       "snippet": "# Used Mobile Phone in Lebanon ... Nexus 5X Nexus 6P Other Model Pixel Pixel 2 Pixel 2 XL Pixel 3 Pixel 3a Pixel 3a",
+       "title": "Used Mobile Phone - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-used-mobile-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search5",
+       "snippet": "## iphone 14 pro used very good ... USD 450 Negotiable ... * Image: iphone 14promax 256Gb batery 100% 500$",
+       "title": "Used Phones in Beirut, Classifieds in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/beirut/q-used-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search6",
+       "snippet": "* Image: Iphone 14 Pro Used ... * Image: iPhone 15 Pro 256GB White Titanium ... USD 450 Negotiable ... * Image: iphone 14promax 256Gb",
+       "title": "Apple Mobile Phones for sale in Beirut at Best Prices | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search7",
+       "snippet": "Beirut, Lebanon ... * Image: google pixel 9 pro fold black used ... USD 500 ... * Image: google pixel 8 128gb 8+6ram بيع او",
+       "title": "Last Price - Google Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/beirut/q-last-price/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search8",
+       "snippet": "* Image: Pixel 8 Pro - 128gb ... * Image: Pixel 9 Pro - 128gb ... Beirut, Lebanon•2 days ago ... USD 1,500",
+       "title": "Used Mobile Phones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-mobile-phones/?page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search9",
+       "snippet": "* Image: google pixel 8 pro used ... * Image: Used Google Pixel 9 Pro Fold",
+       "title": "Google - Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/beirut/q-google/"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn0search10",
+       "snippet": "USD 549 ... * Image: Iphone 14 Pro Used ... * Image: Apple AirPods Pro 3 – Original – Excellent Condition",
+       "title": "Classifieds in Lebanon, classified ads in Lebanon (For Sale in Lebanon, Vehicles in Lebanon, Real Estate in Lebanon, Community in Lebanon,...)",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/ads/?filter=make_eq_2_and_22"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search11",
+       "snippet": "Price on request ... USD 500 ... * Image: google pixel 10 pro ... * Image: honor x6c ... * Image: Pixel 9 Pro -",
+       "title": "Mobile Phones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-mobile-phones/?page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit16",
+       "snippet": "[Monday September 21 2026] [+8 votes] ... That's how I see it yes, they're going above and beyond to hide how nonsensical their spending is,",
+       "title": "WHY ARE PHONES SO OVERPRICED",
+       "url": "https://www.reddit.com/r/lebanon/comments/1wmf67t/why_are_phones_so_overpriced/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit17",
+       "snippet": "Computers used to be sold for thousands of dollars back in the 2000's now they are worth less than 5$. ... You can get a",
+       "title": "Is the 12 PM worth it for $500? im in Lebanon and the average prices are $450-600",
+       "url": "https://www.reddit.com/r/iPhone12Pro/comments/1lqibsw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit18",
+       "snippet": "Last time I bought a Pixel, it was the 9 Pro XL 256 at 1250$. ... I agree about the price, as it's a grey",
+       "title": "Pixel 11 (Pro) (XL) in Lebanon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1vldbyx/pixel_11_pro_xl_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit19",
+       "snippet": "i have used the Pixel 6 Pro, and currently using the Pixel 7 Pro. my experience with these phones has been very good, definitely one",
+       "title": "Is anyone using the new Google Pixel 10 Pro Fold or any other Pixel phones? What is your experience like? Are all the AI features available in Lebanon? Where did you purchase yours? Only 2-3 cellphone shops seem to be selling it",
+       "url": "https://www.reddit.com/r/lebanon/comments/1q6dfeo/is_anyone_using_the_new_google_pixel_10_pro_fold/"
+      },
+      {
+       "type": "text_result",
+       "domain": "pe.ppa.gov.lb",
+       "ref_id": "turn0search20",
+       "snippet": "<th>Samsung Galaxy S23 Ultra</th> ... <td>Li-Ion 5000 mAh</td> ... <th>Samsung Galaxy S24 Ultra</th>",
+       "title": "FTML",
+       "url": "https://pe.ppa.gov.lb/storage/annual-plans/files/rfq-ref-0184-24-purchase-of-mobile-handsets_20240228-081658_pxtzm7j74hcrynoo.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn0search21",
+       "snippet": "| SM-S731BZKHXME | Galaxy S25 FE | 8GB | 512GB | JETBLACK | Mobile | 3,899 | ... | SM-S938BAKCXME | Galaxy S25 Ultra |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/tnc/clean-20261027-samsung-mx-november-2026-double-digit-sales-campaign.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.awraqthaqafya.com",
+       "ref_id": "turn0search22",
+       "snippet": "| التلفاز | النسبة | %9.7 | %9.6 | %5.7 | %4.0 | 0.019 | ... | Facebook | النسبة | %95.3 | %74.1 |",
+       "title": "أرقام ثقافية",
+       "url": "https://www.awraqthaqafya.com/wp-content/uploads/2024/09/%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D8%AD%D8%B3%D9%86-%D8%AF%D9%8A%D8%A7%D8%A8.pdf#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit23",
+       "snippet": "S23 Ultra? ... The s24 in the middle east has the exynos, all s23 models has the snapdreagon, it was during covid, and there was",
+       "title": "Is Starcall a good trusted mobile store?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1idtjr0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ncacpa.org",
+       "ref_id": "turn0search24",
+       "snippet": "- Galaxy S25 Ultra – 6.9” display - $1,299 ... - Pixel 9a - 6.3” display - $499 ... - Left: Light green phone with",
+       "title": "Technology Update",
+       "url": "https://www.ncacpa.org/wp-content/uploads/2025/05/GS8_Jack-Cathey_Technology-Update-NCACPA-June-2025-Final.pdf#page=99"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vivadoo.com",
+       "ref_id": "turn0search25",
+       "snippet": "| Used cars | 2,923 | $6,900 | $4,350 – $13,500 | −4.5% | −7.1% | ... | Apartments for sale — Lebanon | 2,988",
+       "title": "# Vivadoo market report — October 2026",
+       "url": "https://www.vivadoo.com/en/classifieds/api/market-report-pdf?month=2026-10#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn0search26",
+       "snippet": "| Apple | iPhone 14 Pro 128 LL | $1,700 | ... | Apple | iPhone 15 128 ZP | $2,500 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://manuals.plus/m/23ada45306dec3519d1cc1314e6efcaddf16756a032ce1d2f092ecd95459ab14.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "I checked the official Apple reseller in Lebanon and, to my surprise, they had an iPhone 14 Pro Max 1 TB listed for sale. ...",
+       "title": "Finally switched back to iPhone",
+       "url": "https://www.reddit.com/r/iPhone14Pro/comments/1jrwdhw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news28",
+       "snippet": "There isn't a single phone in the Pixel 10a's class priced at $500 or less - the Samsung Galaxy S25 FE, OnePlus 15R, and iPhone",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/joasyhW7KCDVgc6Chyz_E68n852k4oZz86NvQsahkuf0ZlAH-FT23b4L0MBgtFDxAHjUQEanMSLlKRo3dXMOgAi3_g7ZAAOaBiMr1px8yjEAeSPVPOOlq8jbCbYZOZaD",
+       "title": "I used the Google Pixel 10a for two weeks, and it makes me question if price is a feature",
+       "url": "https://www.androidcentral.com/phones/google-pixel/google-pixel-10a-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news29",
+       "snippet": "On paper, it doesn't look like Samsung has changed the display with the Galaxy S25 FE - it's still a 6.7-inch Dynamic AMOLED 2X Display",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/6BsT7u48QRwxkmGcRC6vgE-1280-80.jpg",
+       "title": "Samsung Galaxy S25 FE review: A mid-range phone that falls flat",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s25-fe-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news30",
+       "snippet": "My top choice is the Google Pixel 9a, which delivers next-gen capabilities and seven years of software support for under $500/£400. ... 🔎 Google Pixel",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pjLXZP-02n5iji5670LWoqI5fiKQrsdKfcK9GLXgmb00rpEA6lczNAQKXWiAhALC9zlQIPJEXic9i03gWAPxjJmv5gnIReF4mavKm7vNP4RVNVW035f94CXLyBXcWXKy",
+       "title": "These are the best budget camera phones - rated by a photographer",
+       "url": "https://www.creativebloq.com/features/best-budget-camera-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit31",
+       "snippet": "Are they available like samsung phones', or do I have to search Lebanon kello la le2e something. ... S21+ since 2021, the phone is good.",
+       "title": "Fellow Lebs, what phone do you use, and how's the experience?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1n2kl8o"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news32",
+       "snippet": "In this vein, the 6.7-inch screen on the FE absolutely delivers, and it's one of my favorite features on this phone. A peak brightness of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/juSvOGHG2vbO6HPqgJgPQ14NsQyx6EfYbmOejNXNzzLdBQOACIiGV4nL8JP10tI3fffGtN5bvecYoTNzJ7DhSRDMWDSrtryBmbb2qnntr93ps8XApR0AlEdohUyPqI2X",
+       "title": "The Galaxy S25 FE has all the looks of the Galaxy S25 Plus, but none of the snap",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-s25-fe-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn0news33",
+       "snippet": "The affordable phone market is where the action is in 2026 - even from major brands like Apple, Google, and Samsung. ... It's the only",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CdBvU9tIvFOI54XMzo3Uv4wg3KFR_cb-WvaQ2GOEX8QzpEeHgThhmigdeSBmAty0wN7PVCaVLh8013V7IjnUM_jtlv3r7svXSX0z2boKEl-UdalaDjcgyL9iXFRSxvtp",
+       "title": "Best cheap phones 2026: the best affordable phones right now",
+       "url": "https://www.t3.com/news/best-cheap-smartphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search34",
+       "snippet": "2018 | Samsung Galaxy S9 / S9+ ... Battery | 4000 mAh | 4900 mAh | 5000 mAh | 3900 mAh | 4900 mAh ...",
+       "title": "Samsung Galaxy S series",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search35",
+       "snippet": "On February 25, 2026, Samsung announced the successor to the Galaxy S25 series, the Samsung Galaxy S26 series. ... Whilst iterative, the S25 was reviewed",
+       "title": "Samsung Galaxy S25",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Google Pixel 9 Pro low light night camera DXOMARK camera test night sight Google store specs ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Google Pixel 9 Pro low light night camera DXOMARK camera test night sight Google store specs",
+       "iPhone 14 Pro camera low light video DXOMARK Apple camera support technical specs Night mode",
+       "Pixel 9a Lebanon buy price 128GB new Google site:lb OR site:com.lb OR Outgeeked phone",
+       "Lebanon Xiaomi 15T price new 450 camera 15T Pro Samsung S25 FE Lebanon price shop"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news12",
+       "snippet": "Release date: September 2026 | Main camera resolution: 48MP | Main sensor size: 1/1.28 inches | Main lens: 24mm, ƒ/1.48, ƒ/1.8, ƒ/2.8, ƒ/4.0 | Telephoto",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/j6rDymxdvnLkh8bwZjdDcKt_40F97p1GKl0I-eZKJ-q3YZr5_yTCnBdDq7o07fJC77FwgrMnGzt0wquGuLBgorOgzMbJ018rX8KrhJSyxehkiCPUW6OWFVxIBzN_eDns",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news13",
+       "snippet": "The Apple iPhone 18 Pro Max is now our standout camera phone, taking over from its brilliant predecessor - but don't discount Samsung's Galaxy S26",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/I1Ts_B7YQkOwLGDk3GNkwydM5elOJcE929RVR2JHSG4iHlVzO5Ph-dcIV7UknOAnbfsqG1X80TzsvBLVE8jfA8VLszqtqtW7wqvzrq5OpZcQ-ghQ1_nGNdclz0V9af8p",
+       "title": "The best camera phone in Australia for 2026: top handsets for photos and videos, tested by experts",
+       "url": "https://www.techradar.com/best/the-best-camera-phone-in-australia-year-top-snap-happy-handsets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news14",
+       "snippet": "That's when we'll find out key details about the phone's battery life, how performance compares to Pixel 9a and whether the camera quality has changed",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RPGAbSM3LLeQka3yfWxUsw9cpw9-ZdT_rFWnintLmZMgrLKnIDlDk-QT8_UjAbkGOo9sFgQO91Zpo02hVUYb0HYSS9RyXoTISu0GD4UGij5b5P78_j__TTZWdIgGyKmD",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news15",
+       "snippet": "And when I say serious, I mean 14 stops of dynamic range in 8K, with 8K open gate video arriving soon via firmware. With internal",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/OgHS2jP1lJcwDk4mnElz6oSyq0h-G7cEFquhHAhSXxwiZ2x1BgKUVN5GnXvBFIZGUoiViwoefSqLJAZCHYR6Oo62KPQx_OWI_W9cioULBobpNsInKytXwbhYzpEF0y70",
+       "title": "The best camera for filmmaking",
+       "url": "https://www.digitalcameraworld.com/buying-guides/the-best-4k-camera-for-filmmaking"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news16",
+       "snippet": "The Google Pixel 11 Pro XL might not have received the most stars possible in its review, but it carries the torch from the Pixel",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/aOUj3xyr-8vIFEAb8qjxWYYrVX6WZ0Qnw2Bs4YVf9VToNBnrWtGgUB1ScgFpMaO9WBQ3ynojINXyBMo1qLu915Zl1fFOpTMwdaElMQ1htyaWlbyw6O4-BJJb9XPw4oSS",
+       "title": "The best phones in Australia in 2026: the top iPhones and Android handsets tested and recommended by experts",
+       "url": "https://www.techradar.com/news/best-phones-in-australia"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn1search0",
+       "snippet": "The best price for Google Pixel 9a 8GB/128GB is at OutGeeked.net — your trusted tech store in Beirut, Lebanon. ... The best price for Google",
+       "title": "Google Pixel 9a 8GB/128GB | Lebanon - OutGeeked",
+       "url": "https://outgeeked.net/products/google-pixel-9a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn1search1",
+       "snippet": "We put the Apple iPhone 14 Pro through our rigorous DXOMARK Camera test suite to measure its performance in photo, video, and zoom quality from",
+       "title": "Apple iPhone 14 Pro Camera test | DXOMARK",
+       "url": "https://www.dxomark.com/apple-iphone-14-pro-camera-test-results/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn1search2",
+       "snippet": "### Google Pixel 9a 8GB/128GB ... Notify me also lets you know when the price drops, so you can wait for the right moment to",
+       "title": "Google Price in Lebanon from $125 | Pixel Phones & Watch – OutGeeked",
+       "url": "https://outgeeked.net/collections/google"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn1search3",
+       "snippet": "* ProRes video recording up to 4K at 30 fps (1080p at 30 fps for 128GB storage) ... * Slo‑mo video support for 1080p at",
+       "title": "iPhone 14 Pro - Technical Specifications - Apple Support",
+       "url": "https://support.apple.com/en-us/111849"
+      },
+      {
+       "type": "text_result",
+       "domain": "corp.dxomark.com",
+       "ref_id": "turn1search4",
+       "snippet": "# Apple iPhone 14 Pro ... * State-of-the-art video experience on both front and back cameras ... * In challenging conditions, low-light or backlit scenes,",
+       "title": "Apple iPhone 14 Pro - DXOMARK",
+       "url": "https://corp.dxomark.com/smartphones/Apple/iPhone-14-Pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn1search5",
+       "snippet": "# Google Pixel 9 Pro ... * Well-balanced front-camera performance, whether taking photos or videos, with consistently accurate skin tones ... Read the test results",
+       "title": "Google Pixel 9 Pro - DXOMARK",
+       "url": "https://www.dxomark.com/smartphones/Google/Pixel-9-Pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn1search6",
+       "snippet": "Image: Samsung Galaxy S25 FE view 1 Image: Samsung Galaxy S25 FE view 2 Image: Samsung Galaxy S25 FE view 3 Image: Samsung Galaxy S25",
+       "title": "Samsung Galaxy S25 FE Price in Lebanon | Rano Cell",
+       "url": "https://ranocell.com/products/samsung-galaxy-s25-fe"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn1search7",
+       "snippet": "Pay cash on delivery anywhere in Lebanon. ... Xiaomi 15T Pro ... The Xiaomi 15T Pro is a high-performance flagship smartphone designed for power users",
+       "title": "Xiaomi 15T Pro Price in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/p/xiaomi-15t-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn1search8",
+       "snippet": "$5 delivery across Lebanon. ... [Input] Apple 22 [Input] Google 2 [Input] Honor 10 [Input] Infinix 7 [Input] Nokia 2 [Input] Oppo 6 [Input] Redmi",
+       "title": "Mobile Phones Price in Lebanon: iPhone, Samsung | Rano Cell",
+       "url": "https://ranocell.com/collections/phones?filter.p.vendor=Xiaomi"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn1search9",
+       "snippet": "* With a DXOMARK Selfie score of 145, the Apple iPhone 14 Pro achieves a new top score in our front camera ranking, surpassing the",
+       "title": "Apple iPhone 14 Pro Selfie test - DXOMARK",
+       "url": "https://www.dxomark.com/apple-iphone-14-pro-selfie-test/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search10",
+       "snippet": "Shops can't pay for a review or remove one. ... Ask anything about Samsung Galaxy S25 FE 256GB/8R - other members and shops answer in",
+       "title": "Samsung Galaxy S25 Fe 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b5fdc63e-a2cc-4882-8535-c5170ba4dbf6"
+      },
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn1search11",
+       "snippet": "New ADAPTER 45W+SMART TAG COVER & GLASS FREE ... Samsung Galaxy S25 FE price in Lebanon — the listed options are shown above. ... Rear",
+       "title": "Samsung Galaxy S25 FE Price in Lebanon | Al Dealer Telecom",
+       "url": "https://aldealerlb.com/smartphones/galaxy-s25-fe"
+      },
+      {
+       "type": "text_result",
+       "domain": "auth.vapi.ai",
+       "ref_id": "turn1search17",
+       "snippet": "iPhone 14 Pro - Technical Specifications - Apple Support (PH) ... - Slo-mo video support for 1080p at 120 fps or 240 fps ... -",
+       "title": "iPhone 14 Pro - Technical Specifications - Apple Support (PH)",
+       "url": "https://auth.vapi.ai/storage/v1/object/public/files/1727200012863-87f1330b-b6cb-42d3-b4d8-4ea23829f158.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "dalnoboy.net",
+       "ref_id": "turn1search18",
+       "snippet": "Overview Key camera specifications: Primary: 48MP sensor, 24 mm equivalent f/1.78 -aperture lens, second generation sensor-shift OIS, Dual Pixel AF Ultra-wide: 12MP sensor, 13mm equivalent",
+       "title": "Camera details iphone 14",
+       "url": "https://dalnoboy.net/data/filestorage/upload/files/afdd8092-b5ed-4976-b27d-8f68db42761b.pdf#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube19",
+       "snippet": "# Apple iPhone 14 Pro Camera Score Summary | DXOMARK ... In addition to ranking second overall, DxOMark also recognizes the iPhone 14 Pro to",
+       "title": "Apple iPhone 14 Pro Camera Score Summary | DXOMARK - YouTube",
+       "url": "https://www.youtube.com/watch?v=CYE8__MLVug"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube20",
+       "snippet": "# Apple iPhone 14 Series (14, 14 Plus, 14 Pro & 14 Pro Max) - DXOMARK Review ... In this review, we talk about the",
+       "title": "Apple iPhone 14 Series (14, 14 Plus, 14 Pro & 14 Pro Max) - DXOMARK Review - YouTube",
+       "url": "https://www.youtube.com/watch?v=62C52DO3nCw"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn1search21",
+       "snippet": "With a game-changing Google Tensor G4 chip, a 24-hour battery,⁸ and 7 years of security updates and Pixel Drops,¹⁴ it’s built to keep up with",
+       "title": "Google Pixel 9 Pro User Manual",
+       "url": "https://manuals.plus/asin/B0D7HVCD91.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "fcc.report",
+       "ref_id": "turn1search22",
+       "snippet": "You can capture Portrait mode photos with Night mode on iPhone 12 Pro, iPhone 12 Pro Max, iPhone 13 Pro, iPhone 13 Pro Max, iPhone",
+       "title": "iPhone User Guide",
+       "url": "https://fcc.report/FCC-ID/BCG-E8151A/6092752.pdf#page=76"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn1search23",
+       "snippet": "Xiaomi 15 Ultra Xiaomi 15T Pro • Leica Quad Camera System • 512 GB, 12 GB RAM ةركاذ 200 + 50 + 50 + 50",
+       "title": "December 2025 - February 2026",
+       "url": "https://manuals.plus/m/0469121024daf8ee4b5d7306b12447db0343e5df265625377afb0f222e307d70.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.uc.assets.prezly.com",
+       "ref_id": "turn1search24",
+       "snippet": "<th>Pro triple rear camera system</th>",
+       "title": "Pixel 9, Pixel 9 Pro, Pixel 9 Pro XL Spec Sheet",
+       "url": "https://cdn.uc.assets.prezly.com/05fc1248-3c32-4f54-b0ce-f8752f25e6f4/-/inline/no/Pixel%25209%2C%2520Pixel%25209%2520Pro%2C%2520Pixel%25209%2520Pro%2520XL%2520Spec%2520Sheet.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search25",
+       "snippet": "In September 2019, the DXOMARK Mobile score was renamed DXOMARK Camera. ... * Night (enhanced from Flash, September 2019) ... DXOMARK's tests are conducted by",
+       "title": "DxOMark",
+       "url": "https://en.wikipedia.org/wiki/DxOMark"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search26",
+       "snippet": "IPhone 14 Pro ... | Apple A16 Bionic ... The new camera system also incorporates a new \"Photonic Engine\" for improved image and video quality.",
+       "title": "IPhone 14 Pro",
+       "url": "https://en.wikipedia.org/wiki/IPhone_14_Pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search27",
+       "snippet": "List of iPhone models ... Apple ProRAW | No | Yes | No | Yes | No | Yes | No | Yes ... Night",
+       "title": "List of iPhone models",
+       "url": "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit28",
+       "snippet": "Uses the middle pixels to capture a full 12 MP shot at a significantly increased quality compared to 1.9x (without any negative impact at low",
+       "title": "In-Depth analysis of the 9 Pro camera at various zoom levels",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1flk1ia"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit29",
+       "snippet": "Dies anyone here know a store that sells Google Pixel phones? ... /u/outgeeked 's website ... The Pixel 4a 5G at $499 is just right",
+       "title": "Google Pixel",
+       "url": "https://www.reddit.com/r/lebanon/comments/jdxu3w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit30",
+       "snippet": "Example comparison, the top photo is the pixel 11 pro and the bottom is the 9 pro: ... Yeah I tried at 12mp, 50mp, different",
+       "title": "Way worse Night Sight results on pixel 11 pro?",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1vta2pi/way_worse_night_sight_results_on_pixel_11_pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit31",
+       "snippet": "A we are on the eve of the official release of the Google Pixel 11 series, I am opening this topic so we can discuss",
+       "title": "Pixel 11 (Pro) (XL) in Lebanon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1vldbyx/pixel_11_pro_xl_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search32",
+       "snippet": "IPhone 14 ... Night Mode | Ultra Wide, Main, and Night Mode Portrait ... Apple ProRAW | No ... optical image stabilization for Video |",
+       "title": "IPhone 14",
+       "url": "https://en.wikipedia.org/wiki/IPhone_14"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit33",
+       "snippet": "Just got my Pixel 9Pro (non-XL) last weekend and am noticing some issues with the camera. - First, all the cameras (1x, 2x, 5x) all",
+       "title": "Pixel 9Pro (non-XL) camera issues",
+       "url": "https://www.reddit.com/r/pixel_phones/comments/1g3t9wd"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit34",
+       "snippet": "I’m a longtime iPhone user and don’t think I’ve ever been disappointed with the camera as much as I have been on the 14 pro",
+       "title": "iPhone 14 Pro camera is.. not great?",
+       "url": "https://www.reddit.com/r/iphone/comments/1pw9ez1/iphone_14_pro_camera_is_not_great/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news35",
+       "snippet": "[Image 35: Google Pixel 9 Pro camera sample neon sign low light] ... Piccadilly Circus by night ... [Image 38: Google Pixel 9 Pro camera",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/3HKST5y8WwtcquzFtaXq6Y-845-80.jpg",
+       "title": "Clash of the camera phones 2025: I compared the iPhone 16 Pro, Pixel 9 Pro, and Galaxy S25 Ultra - here are the pictures",
+       "url": "https://www.techradar.com/phones/clash-of-the-camera-phones-2025-iphone-16-pro-pixel-9-pro-galaxy-s25-ultra-pictures"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news36",
+       "snippet": "The Sony A7S III is a full-frame camera with a focus on video capabilities, particularly in low-light settings. ... [Image 14: Close-up of the burgundy",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7WSZRbxyIrAr7LjsoGdLD668wW_3ETzLVwnXUB5IlCbSVfNzXch9x5SK2DK5tMYRNUezpY4Edut3l9l_A9IcQVo_iauOUDJrmSUeoSNvA-AqG2WTYqtyAnLH8saOYfVL",
+       "title": "The best low-light cameras in 2026: capture dark scenes with detail!",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-low-light-camera"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit37",
+       "snippet": "I've noticied for a while now that my iPhone 14 Pro takes very dark photos when using night mode. ... Camera specs posted below: ...",
+       "title": "iPhone 14 Pro - Night mode photos are very dark, is it normal or should I visit apple care? [with example]",
+       "url": "https://www.reddit.com/r/iphonehelp/comments/17i9yrg"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news38",
+       "snippet": "That said, compared to many phones at this price point - the Google Pixel 10a and Samsung Galaxy A57, for instance -the Xiaomi 15T looks",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/s1WnX8ZCwPDEV-SOR5vYXWO_rWui8iKtvHgWxmhwQWWhsYRAcDh6k26pgWAza4on1GuK1BXsZqAdhArwZGNZ0ir2hawGIuG79ccVGl--xo6S2Y3skcbwcvP_fc6cGOmk",
+       "title": "The Xiaomi 15T is an impressive mid-ranger that feels way more premium than the Google Pixel 10a",
+       "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-15t-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit39",
+       "snippet": "I never had a chance to test this on older models, but I gotta commend google for this feature, the results on the Pixel 9",
+       "title": "Pixel 9 Pro Astrophotography",
+       "url": "https://www.reddit.com/r/pixel_phones/comments/1mtxdof"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:olx.com.lb \"s24 ultra\" \"500\" Lebanon used Galaxy ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:olx.com.lb \"s24 ultra\" \"500\" Lebanon used Galaxy",
+       "site:olx.com.lb \"pixel 9 pro\" \"500\" Lebanon used",
+       "Google Pixel 9a 10a buy Lebanon price 128 store outgeeked amhaz najem",
+       "site:olx.com.lb used \"s23 ultra\" \"450\" Lebanon current"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn2search0",
+       "snippet": "The best price for Google Pixel 9a 8GB/128GB is at OutGeeked.net — your trusted tech store in Beirut, Lebanon. ... ## Where can I buy",
+       "title": "Google Pixel 9a 8GB/128GB | Lebanon - OutGeeked",
+       "url": "https://outgeeked.net/products/google-pixel-9a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search1",
+       "snippet": "# Samsung S 23 in Lebanon ... USD 450 Negotiable ... * Image: s23 ultra (new)",
+       "title": "Samsung S 23 in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-samsung-s-23-/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search2",
+       "snippet": "Beirut, Lebanon ... * Google For Sale in Beirut ... * Image: google pixel 9 pro fold black used ... USD 500",
+       "title": "Last Price - Google Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/beirut/q-last-price/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search3",
+       "snippet": "# Samsung S Used in Lebanon ... * Image: s23 ultra (new)",
+       "title": "Samsung S Used - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-samsung-s-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search4",
+       "snippet": "* Image: s23 ultra (as new)",
+       "title": "Used Mobile Phones - Samsung Mobile Phones for sale in Metn | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/metn/q-used-mobile-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search5",
+       "snippet": "# 24' in Lebanon ... * Image: SAMSUNG GALAXY S24 Ultra 256GB USED ... USD 500",
+       "title": "24' - Samsung Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-24%27/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search6",
+       "snippet": "# Mobile Samsung S in Lebanon ... * Image: s23 ultra 512G ... USD 450 ... * Image: Samsung Galaxy s26 ultra used",
+       "title": "Mobile Samsung S in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/en/ads/q-mobile-samsung-s/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn2search7",
+       "snippet": "If you want a Pixel and price matters most, start with the 10a or Pixel 10. ... You can order any Google product online at",
+       "title": "Google Price in Lebanon from $125 | Pixel Phones & Watch – OutGeeked",
+       "url": "https://outgeeked.net/collections/google"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search8",
+       "snippet": "## Samsung Galaxy S23 Ultra ... USD 450 ... * Image: A37 Samsung 256 16g as new used 2 days ... Beirut, Lebanon•1 day ago",
+       "title": "Phones Used - Samsung Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/q-phones-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn2search9",
+       "snippet": "Looking for a Google Pixel in Lebanon? ... If you mainly want a reliable camera and a simple phone, the Pixel 10a or Pixel 10",
+       "title": "Google Pixel Lebanon | Pixel 11 & 10a from $680 – OutGeeked",
+       "url": "https://outgeeked.net/collections/google-pixel"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search10",
+       "snippet": "* Google For Sale ... # Pixel in Lebanon ... Nexus 5X Nexus 6P Other Model Pixel Pixel 2 Pixel 2 XL Pixel 3 Pixel",
+       "title": "Pixel - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-pixel/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search11",
+       "snippet": "# Galaxy S in Lebanon ... * Image: SAMSUNG GALAXY S24 Ultra",
+       "title": "Galaxy S - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-galaxy-s/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tag.global",
+       "ref_id": "turn2search12",
+       "snippet": "<td colspan=\"2\">Logo: CompuWorld – YOUR ULTIMATE IT & MOBILE STORE</td> ... <td colspan=\"2\">Saida, Eastern Boulevard - South Lebanon</td>",
+       "title": "# Lebanon\n\n<visual_element id=\"e1\">\nLebanon nation",
+       "url": "https://www.tag.global/UploadFiles/TAGTech_Profile.pdf#page=27"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn2search13",
+       "snippet": "# Smartphone Price List — Page 5 / 9 ... | Google Pixel 9a, Unlocked | Pink phone, front and back views | 128GB 8GB",
+       "title": "# Smartphone Price List — Page 5 / 9",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1756135175154#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn2search14",
+       "snippet": "# Smartphone Price List — Page 5 / 9 ... <td rowspan=\"2\">Google Pixel 9a, Unlocked</td> ... <td>128GB 8GB RAM</td><td>GP9A-1SB</td><td>US$239.00</td>",
+       "title": "# Smartphone Price List — Page 5 / 9",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1759057043813#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.general-security.gov.lb",
+       "ref_id": "turn2search15",
+       "snippet": "Lebanon's leading smartphone distributors ... Promotional brochure cover split into two halves: left side shows Arabia Mobiles branding, smartphone images for Samsung, Nokia, and Infinix,",
+       "title": "Arabia Mobiles",
+       "url": "https://www.general-security.gov.lb/uploads/magazines/128-05-2024.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.staff.sgul.ac.uk",
+       "ref_id": "turn2search16",
+       "snippet": "| Handset | Code | Price | SIM | Data | 4G Call¹ | OS | CO-OB² | Notes | ... | Google Pixel 9a",
+       "title": "Pricelist-Mobiles",
+       "url": "https://www.staff.sgul.ac.uk/legal-governance/procurement-services/documents/Pricelist-Mobiles.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.easy-informatique.exellent.be",
+       "ref_id": "turn2search17",
+       "snippet": "# Google pixel 9a 128gb obsidian",
+       "title": "Google pixel 9a 128gb obsidian | PDF Download",
+       "url": "https://www.easy-informatique.exellent.be/fr/pr/google-pixel-9a-128gb-obsidian/product-sheet#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news18",
+       "snippet": "Google Pixel 10a vs Pixel 9a — here's why I'd choose the older model ... This makes the Pixel 9a on sale a stellar and",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DComMxZrDaEaInnkP0vX_WRfCGgEtrsuxTlSuvoQBHlcpoVKHgkWvxEc2afjzmP4vYZifzruiVw2b6fv20qKyE4flCDu0VyaKxBsBNczvSMT5AE8offwH_-KKGKbCYkV",
+       "title": "Google Pixel 10a vs Pixel 9a - here's why I'd choose the older model",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/ive-used-both-the-google-pixel-10a-and-pixel-9a-if-the-price-is-right-id-choose-the-older-model-this-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn2news19",
+       "snippet": "Even with the astronomical prices of RAM these days, we appreciate Google keeping the price of the Pixel 10a the same as the 9a. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/94wrREVDuDx01GMICjKMHmrcCDVEaFcUzIs2mE0LoschJRBs8ZCmQ4z4dCK_wskkjjYtROkl3p1q5qtmjrJkg_eNqf5D8qqacMCgEjL3YXmvpgCArao_pZbtwCAaiXxa",
+       "title": "Google Pixel 10a vs. Pixel 9a: Not as clear-cut as we imagined it to be",
+       "url": "https://www.androidcentral.com/phones/google-pixel/google-pixel-10a-vs-pixel-9a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn2news20",
+       "snippet": "The Pixel 10a is, more or less, an improved Pixel 9a at the same price. ... The Google Pixel 10a starts at $499 and includes",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/m1MqGuhO9erWJLZ35InWW6y9KIAOKadOjwp9e6zytBoVVTzY-4VX2datUdae1rtf03JzqzgweyFJ86E9Z_RNU8Q92urN1wYnS9hgnpnYeUEdNtrnPvd8UKA_uV0OQYGH",
+       "title": "Google Pixel 10a: Price, specs, release date, and everything you need to know",
+       "url": "https://www.androidcentral.com/phones/google/google-pixel-10a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news21",
+       "snippet": "Pixel 9a matchup plays out. ... 128GB, 256GB ... Until Google and more retailers drop the price of the Pixel 9a, there's no way I'd",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NrxO9SvM7_hOq5VmJC6NFvGEOu9ukumk1J25m81KhlO48RjRnHcySEp07QP1PGK8J-4R5p3L0Itatrnk9IPpxodFs0AWFSUYi7YXSNlvC_km1_7THzhNW_dFBT-8PdaO",
+       "title": "I put the Pixel 10a vs Pixel 9a through a 7-round face-off - here's the winner",
+       "url": "https://www.tomsguide.com/phones/google-pixel-phones/pixel-10a-vs-pixel-9a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news22",
+       "snippet": "In fact, some regions have already seen the Pixel 9a drop in price on the official Google Store. ... I will caveat this by pointing",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TtciBYpRGiqDtYngi3wNJFMgfLtVfMkW1X8RXVPDkEHMMEl_PfhoynNA8izwKrSuiEjvYfRbsOJy_kdAOUiku11EtLW1602cyC45Fb0yAnaXRYR2yQ24AYy0ovInNQbU",
+       "title": "There is no good reason to buy a Pixel 10a - buy a Pixel 9a instead",
+       "url": "https://www.tomsguide.com/phones/google-pixel-phones/there-is-no-good-reason-to-buy-a-pixel-10a-buy-a-pixel-9a-instead"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news23",
+       "snippet": "Google Pixel 9a drops to its lowest price ever amidst Pixel 10a leaks — now $349 at Amazon ... If you'd like to explore more",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tXnjAq5BNGgYB8NwWRfschccT9oLOd2Pac0qaHbemmSZPzXGx-78AwLrWuzXwIcEnfUXyUeFMR6AVFwLGi7Ieu6LANrchVnjV8HQMDE0_SQuqYH1djr4zPHCHoFaMIl6",
+       "title": "Google Pixel 9a drops to its lowest price ever amidst Pixel 10a leaks - now $349 at Amazon",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-9a-drops-to-lowest-price-ever-amidst-pixel-10a-leaks-now-usd349-at-amazon"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Xiaomi 15T Lebanon 256  price $ buy Xiaomi 15T Lebanon smartphone retailer 15T 256 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Xiaomi 15T Lebanon 256  price $ buy Xiaomi 15T Lebanon smartphone retailer 15T 256",
+       "site:dxomark.com google pixel 9 pro xl camera low light pixel 8 pro camera iphone 14 pro camera"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn3search0",
+       "snippet": "* Delivery to every town in Lebanon. ... The Xiaomi 15T is a high-performance flagship smartphone designed to bring professional technology to a wider audience.",
+       "title": "Xiaomi 15T Price in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/p/xiaomi-15t"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn3search1",
+       "snippet": "The Pixel 9 Pro XL’s ultra-wide camera uses a slightly smaller image sensor than the Pixel 8 Pro from last year. ... In low light,",
+       "title": "Google Pixel 9 Pro XL Camera test | DXOMARK",
+       "url": "https://www.dxomark.com/google-pixel-9-pro-xl-camera-test/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn3search2",
+       "snippet": "The Google Pixel 9 Pro XL captured photos with an accurate target exposure and a very wide dynamic range, down to low light. ... Google",
+       "title": "Google Pixel 9 Pro XL Camera test - Retested - DXOMARK",
+       "url": "https://www.dxomark.com/google-pixel-9-pro-xl-camera-test-retested/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobile57.com",
+       "ref_id": "turn3search3",
+       "snippet": "Xiaomi 15T Pro 5G LBP 1,589,235 ... We are trying to provide the latest Mobile Phone prices in Lebanon and Specs, but we cannot guarantee",
+       "url": "https://www.mobile57.com/lb/phones/new-released-xiaomi-phones.php"
+      },
+      {
+       "type": "text_result",
+       "domain": "swaply-lb.com",
+       "ref_id": "turn3search4",
+       "snippet": "256 GB / 512 GB UFS 4.1 storage ... The Xiaomi 15T is a powerful flagship smartphone that combines high performance, stylish design, and advanced",
+       "title": "Xiaomi 15T - Swaply",
+       "url": "https://swaply-lb.com/product/xiaomi-15t/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn3search5",
+       "snippet": "Overall noise characteristics were better than on the iPhone 15 Pro Max, particularly when shooting in low light. ... In our front camera video tests,",
+       "title": "Google Pixel 9 Pro XL Selfie test - DXOMARK",
+       "url": "https://www.dxomark.com/google-pixel-9-pro-xl-selfie-test/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobile57.com",
+       "ref_id": "turn3search6",
+       "snippet": "Xiaomi 15T Pro 5G LBP 1,589,235 ... The Redmi 15C 4G is currently the most budget-friendly Xiaomi Smartphone available in Lebanon, with prices starting at",
+       "title": "Xiaomi Mobile Phones Prices in Lebanon December 2026 | Lebanese Pound Rates",
+       "url": "https://www.mobile57.com/lb/phones/xiaomi/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobile57.com",
+       "ref_id": "turn3search7",
+       "snippet": "# Xiaomi 15T Price in Lebanon – Features & Full Specifications",
+       "title": "Xiaomi 15T Price in Lebanon (LBP) – September 2026",
+       "url": "https://www.mobile57.com/lb/phones/xiaomi-15t-14816"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn3search8",
+       "snippet": "Google Pixel 8 Pro – Ultra-wide night shot – Neutral white balance and good target exposure in low light, even when shooting with the ultra-wide",
+       "title": "Google Pixel 8 Pro Camera test | DXOMARK",
+       "url": "https://www.dxomark.com/google-pixel-8-pro-camera-test/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search9",
+       "snippet": "16 Xiaomi Redmi Note 15 Pro 5G 256GB 256GB · 8GB RAM Sold by 2 stores · cheapest at Gadget LB from$395 ... 23 Xiaomi",
+       "title": "Xiaomi, Redmi & Poco phone Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/xiaomi-phone-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn3search10",
+       "snippet": "Image: Xiaomi 15T ... Image: WhatsApp Icon Buy via WhatsApp ... Storage Options | 256GB / 512GB UFS 4.1",
+       "title": "Xiaomi 15T - Leica Camera & 5500mAh Battery | Lebanon",
+       "url": "https://najemstarcall.com/product/xiaomi-15t/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search11",
+       "snippet": "Lebanon ... 17 17 Pro Mini 17 Ultra Civi 5 Leica Leitzphone 4 Mi 10 Mi 10 Pro Mi 11 Mi 11 Pro Mi 12",
+       "title": "New Phone - Xiaomi Mobile Phones for sale in Tripoli | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/xiaomi/tripoli/q-new-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn3search12",
+       "snippet": "Xiaomi 15 Ultra Xiaomi 15T Pro • Leica Quad Camera System • 512 GB, 12 GB RAM ةركاذ 200 + 50 + 50 + 50",
+       "title": "December 2025 - February 2026",
+       "url": "https://manuals.plus/m/0469121024daf8ee4b5d7306b12447db0343e5df265625377afb0f222e307d70.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn3search13",
+       "snippet": "<tr><td>MI 15T 5G 12GB+256GB</td><td>1899</td><td>1.25%</td><td>182</td><td>103</td><td>77</td></tr> ... <tr><td>ROG PHONE 9 FE 12GB+256GB</td><td>2999</td><td>1.25%</td><td>288</td><td>163</td><td>12",
+       "title": "NEW\n\nJCL\n\n<table id=\"e1\">\n<tr><th>Model (RMO DEPOS",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_11a328cb86064505a8f495dd3ae710b1.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.also.com",
+       "ref_id": "turn3search14",
+       "snippet": "Xiaomi 15T 256 GB ... Below the phone image is a green energy label marked “A” with an arrow scale from A to G.",
+       "title": "Endgeräte-Produktinformation",
+       "url": "https://www.also.com/pub/assets/41307348-1f13-41e6-91b7-60c5d8dfe368.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn3search15",
+       "snippet": "**8 Mp eq. low light** ... - 8 Mp eq. = images are scaled so that an 8 Mp image is viewed at 1:1 size",
+       "title": "DxOMark Mobile Report",
+       "url": "https://www.dxomark.com/itext/mobile/how_we_test/DxOMark_Report_Evaluation_Comments.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn3search16",
+       "snippet": "Below are the detailed technical specifications for the Xiaomi 15T smartphone: ... <tr><td>Storage Capacity</td><td>256 GB</td></tr>",
+       "title": "Xiaomi 15T Smartphone User Manual",
+       "url": "https://manuals.plus/asin/B08N9XTWHK.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn3search17",
+       "snippet": "The device has a physical home button, a front-facing camera and earpiece, and a touchscreen displaying an iOS-style home screen with application icons. The screen",
+       "title": "# DxOMark Mobile Report",
+       "url": "https://www.dxomark.com/itext/mobile/how_we_test/DxOMark_Report_Evaluation_Comments.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn3search18",
+       "snippet": "* \"Xiaomi 15T - Full phone specifications\". gsmarena.com. ... The Xiaomi 15T comes with 256 GB or 512 GB of internal storage, while the Xiaomi",
+       "title": "Xiaomi 15T",
+       "url": "https://en.wikipedia.org/wiki/Xiaomi_15T"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news19",
+       "snippet": "Measuring 7.5mm thick and weighing 194g, the Xiaomi 15T is not the heaviest, lightest, thinnest, or thickest phone that you can buy. ... At the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bn7VFYrHTp90elhD8IziH6BDl_l7ifswb4KOXOMeSnU6rGOWf-xpzaV-jq3tuVaCb68MOHZZDgaZiQ-KRV5JkfmvAHO72f2FdXYrm3k0oWZhZYOdjinDrmOrnLkQetz_",
+       "title": "The Xiaomi 15T is an impressive mid-ranger that feels way more premium than the Google Pixel 10a",
+       "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-15t-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news20",
+       "snippet": "At the phone's launch, the company also brought Google out on stage to reveal a three-month free Google AI Pro offer and (at the time",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/dYEaX4GNfYMX48TYCsktvg-1280-80.jpg",
+       "title": "The Xiaomi 15T Pro may borrow from the competition, but I love it anyway",
+       "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-15t-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news21",
+       "snippet": "The Xiaomi 15T Pro starts at 799 Euros (approximately £700) for the model with 256GB of storage. ... Xiaomi devices rarely make our list of",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/omPn2HhguwPsfaUFVVbmAg-1280-80.jpg",
+       "title": "The Xiaomi 15T and 15T Pro bring flagship camera specs to the brand's mid-range handsets",
+       "url": "https://www.techradar.com/phones/xiaomi-phones/the-xiaomi-15t-and-15t-pro-bring-flagship-camera-specs-to-the-brands-mid-range-handsets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn3news22",
+       "snippet": "Essentially, the 15T Pro is the phone you buy if you don't need the absolute best cameras and want to save a few hundred dollars.",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/35PmuvHFXVESif3igEisBB-1280-80.jpg",
+       "title": "Xiaomi's 15T Pro is a fabulous phone - there's just one problem",
+       "url": "https://www.androidcentral.com/phones/xiaomi/xiaomi-15t-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn3news25",
+       "snippet": "According to a report from French website Dealabs, the regular Xiaomi 17T is expected to start at €749 (about $876) for the 12GB/256GB version. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nBEuEpOAe9Kznm0sjsuP4KIvBgD5HuPije0Sc8fe6xHrvkE90mthE9FpuMqAu3oA-sH5Rrp6g3m-ou49_CLZqoNdaLekEUO4JyHa_jLY68lI-9gofCspQi5F6WoiBAhu",
+       "title": "Xiaomi's next flagship killer could get more expensive, and that stings",
+       "url": "https://www.androidcentral.com/phones/xiaomi/xiaomis-next-flagship-killer-could-get-more-expensive-and-that-stings"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube26",
+       "snippet": "In this video, I've reviewed the Xiaomi 15T in detail, covering price, design, display, camera, performance, battery, and connectivity. ... • Performance: MediaTek Dimensity 8400-Ultra,",
+       "title": "Xiaomi 15T review! - This price is worth discussing! - YouTube",
+       "url": "https://www.youtube.com/watch?v=1PVzZq37YtU"
+      },
+      {
+       "type": "text_result",
+       "domain": "los40.com",
+       "ref_id": "turn3news28",
+       "snippet": "Parece que el Xiaomi 15T estándar vendrá en una sola versión, con 12GB de RAM y 256GB de almacenamiento a un precio de 649€.",
+       "thumbnail_url": "https://los40.com/resizer/v2/RMNOCJYSNFFITDWVEH2TVJHTIE.jpg?auth=af25920cbf9d10b63700ff1d52dae3351a684996f538ffff73d2a1a9767a80a7&width=500",
+       "title": "Xiaomi quiere darnos una buena razón para pasar de Apple y Samsung",
+       "url": "https://los40.com/2025/08/24/xiaomi-quiere-darnos-una-buena-razon-para-pasar-de-apple-y-samsung/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube29",
+       "snippet": "We also answered the question, 'Should you buy the Xiaomi 15T?' ... Xiaomi 15T Cheapest Secure Purchase Link (Xiaomi Turkey Guaranteed) 256 GB: URL",
+       "title": "Three Months with the Xiaomi 15T! Long-Term Review ! - YouTube",
+       "url": "https://www.youtube.com/watch?v=-xlMaR2tUfs"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 735",
+       "title": "Pixel - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-pixel/"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn3view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn3view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn3view3",
+       "snippet": "Total lines: 704",
+       "title": "Google Mobile Phones for sale in Lebanon at Best Prices | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/mobile-phones/google/?filter=seller_type_eq_1"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Pixel 9 Pro - 128gb - Like NEW\" \"Pixel 8 Pro - 128gb\" olx Lebanon Jounieh ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Pixel 9 Pro - 128gb - Like NEW\" \"Pixel 8 Pro - 128gb\" olx Lebanon Jounieh",
+       "\"iphone 14 pro used\" \"Hadath\" \"$440\" olx Lebanon ID",
+       "\"Samsung S23 Ultra\" \"Dbaye\" \"400\" site:olx.com.lb/ad",
+       "site:olx.com.lb/ad \"google pixel 9\" \"435\" tripoli"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4search0",
+       "snippet": "Jounieh, Keserouan•9 hours ago ... * Image: Pixel 9 Pro - 128gb - Like NEW ... * Image: Pixel 8 Pro - 128gb",
+       "title": "Used Phones - Mobile Phones & Accessories for sale in Jounieh | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/jounieh/q-used-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4search1",
+       "snippet": "Image: Techh Mobile Agency Image: Verified Badge Verified Business Image: OLX Champion Champion ... * Image: Pixel 8 Pro - 128gb ... * Image: Pixel",
+       "title": "27 Mobile Phones for Sale in Jounieh | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/jounieh/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4search2",
+       "snippet": "* Image: Pixel 9 Pro - 128gb - Like NEW ... * Image: Pixel 8 Pro - 128gb",
+       "title": "37 Mobile Phones & Accessories for Sale in Jounieh | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/jounieh/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4search3",
+       "snippet": "Beirut, Lebanon•3 days ago ... Jounieh, Keserouan•3 days ago ... * Image: Pixel 9 Pro - 128gb - Like NEW ... * Image: Pixel 8",
+       "title": "موبايلات مستعمل in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/q-%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/?page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4search4",
+       "snippet": "* Image: Pixel 9 Pro - 128gb - Like NEW ... * Image: Pixel 8 Pro - 128gb",
+       "title": "Used Phones - Mobile Phones for sale in Jounieh | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/jounieh/q-used-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4search5",
+       "snippet": "## Pixel 9 Pro - 128gb - Like NEW ... * Image: Pixel 8 Pro - 128gb",
+       "title": "128 - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-128/?page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4search6",
+       "snippet": "Image: Samsung S23 Ultra 1 ... أ 400 ... Dbaye Metn",
+       "title": "Samsung S23 Ultra - موبايلات - 117009143",
+       "url": "https://www.olx.com.lb/ar/ad/samsung-s23-ultra-ID117009143.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn4search7",
+       "snippet": "# Used Phones in Lebanon ... Jounieh, Keserouan•4 weeks ago ... * Image: Pixel 9 Pro - 128gb - Like NEW ... * Image: Pixel",
+       "title": "Used Phones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/mobile-phones/q-used-phones/?filter=deliverable_eq_no_and_yes&page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn4search8",
+       "snippet": "* Image: iphone 14 pro used ... USD 440 ... Hadath, Baabda•5 hours ago",
+       "title": "Used Phones - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/q-used-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4search9",
+       "snippet": "# Pro in Lebanon ... * Image: Pixel 8 Pro - 128gb ... * Image: Pixel 9 Pro - 128gb - Like NEW",
+       "title": "Pro - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-pro/?page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn4search10",
+       "snippet": "# Iphone in Lebanon ... * Image: iphone 14 pro used USD 440 ... Hadath, Baabda•4 hours ago",
+       "title": "Iphone in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/q-iphone/?filter=seller_type_eq_1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn4search11",
+       "snippet": "Nexus 5X Nexus 6P Other Model Pixel Pixel 2 Pixel 2 XL Pixel 3 Pixel 3a Pixel 3a XL Pixel 3 XL Pixel 4 Pixel",
+       "title": "مستعمل مستعمل - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn4view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn4view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn4view2",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:samsung.com Galaxy S23 Ultra Nightography 10x optical zoom samsung",
+     "action": {
+      "type": "search",
+      "query": "site:samsung.com Galaxy S23 Ultra Nightography 10x optical zoom samsung"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search0",
+       "snippet": "The Galaxy S23, S23+, and S23 Ultra offer incredible camera functions so taking portraits, selfies, and videos are a breeze. ... The Nightography features on",
+       "title": "The best camera features on your Galaxy S23",
+       "url": "https://www.samsung.com/us/support/answer/ANS10003680/?msockid=096bc7fd10c26a8701d3d19811776b6a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search1",
+       "snippet": "The Galaxy S23, S23+, and S23 Ultra offer incredible camera functions so taking portraits, selfies, and videos are a breeze. ... The Nightography features on",
+       "title": "The best camera features on your Galaxy S23",
+       "url": "https://www.samsung.com/us/support/answer/ANS10003680/?msockid=0de728ad5eba638b06b43e015ffb62b9"
+      },
+      {
+       "type": "text_result",
+       "domain": "news.samsung.com",
+       "ref_id": "turn5search2",
+       "snippet": "Samsung Galaxy’s epic camera gives users more freedom to explore their creativity, like capturing truly cinematic Nightography videos with transformative AI. ... • 10x Optical",
+       "title": "Take Your Passions Further with the New Samsung Galaxy S23 Series: Designed for a Premium Experience Today and Beyond",
+       "url": "https://news.samsung.com/us/samsung-new-galaxy-s23-series-take-passions-further-designed-premium-experience-today-beyond-unpacked-2023/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search3",
+       "snippet": "# Are there new improvements to Nightography Zoom, And what are these improvements? ... Note the pixel size comparison (S23 Ultra: 1.12μm → Ultra: 1.4μm).",
+       "title": "Are there new improvements to Nightography Zoom, And what are these improvements? | Samsung Gulf",
+       "url": "https://www.samsung.com/ae/support/mobile-devices/are-there-new-improvements-to-nightography-zoom-and-what-are-these-improvements/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search4",
+       "snippet": "- Galaxy S23 Ultra / S23+ / S23 ... - Galaxy S10",
+       "title": "Nightography | The Best Samsung Night Mode Camera | Samsung UK",
+       "url": "https://www.samsung.com/uk/mobile-phone-buying-guide/samsung-night-mode-camera/?pubDate=20260802"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn5search12",
+       "snippet": "Select **0.6x/1x/3x/10x** or drag it to the left or right to zoom in or out. ... (Galaxy S23 Ultra)",
+       "title": "Apps and features",
+       "url": "https://images.samsung.com/is/content/samsung/assets/fr/support/warranty/refurbished-devices-information-warranty/s23-series-sm-s91x-um-eu-uu-eng-rev-1-1-240417.pdf#page=91"
+      },
+      {
+       "type": "text_result",
+       "domain": "news.samsung.com",
+       "ref_id": "turn5search5",
+       "snippet": "Samsung Galaxy’s epic camera gives users more freedom to explore their creativity, like capturing truly cinematic Nightography videos with transformative AI. ... * 10x Optical",
+       "title": "Take Your Passions Further With the New Samsung Galaxy S23 Series: Designed for a Premium Experience Today and Beyond – Samsung Global Newsroom",
+       "url": "https://news.samsung.com/global/take-your-passions-further-with-the-new-samsung-galaxy-s23-series-designed-for-a-premium-experience-today-and-beyond"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn5search13",
+       "snippet": "<tr><td>Video</td><td>8K@24fps, 4K@60fps all lens<br>3x/10x Optical / 20x Digital Zoom</td></tr> ... Device illustration of Galaxy S23 Ultra front and back with S Pen, showing numbered callouts",
+       "title": "Galaxy S23 Ultra",
+       "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdf/spec-sheets/s23-ultra/att/hhp-s23ultra-spec-att.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn5search14",
+       "snippet": "- If you use the video zoom feature for a long time while recording a video, the video quality may diminish to prevent your device",
+       "title": "Apps and features",
+       "url": "https://images.samsung.com/is/content/samsung/assets/fr/support/warranty/refurbished-devices-information-warranty/s23-series-sm-s91x-um-eu-uu-eng-rev-1-1-240417.pdf#page=95"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search6",
+       "snippet": "# Enhanced zoom and Nightography on Galaxy devices ... The Galaxy S24 and several other Galaxy models come with refined photography capabilities like Nightography and",
+       "title": "Enhanced zoom and Nightography on Galaxy devices | Samsung Australia",
+       "url": "https://www.samsung.com/au/support/mobile-devices/enhanced-zoom-and-nightography-on-galaxy-devices/"
+      },
+      {
+       "type": "text_result",
+       "domain": "news.samsung.com",
+       "ref_id": "turn5search7",
+       "snippet": "The Galaxy S23 Ultra allows users to capture memories with its pro-grade camera zoom and Nightography features, so fans can get closer to the experience",
+       "title": "‘Concerts You Can Capture’ With the Samsung Galaxy S23 Ultra Camera and Sabrina Carpenter – Samsung Global Newsroom",
+       "url": "https://news.samsung.com/global/concerts-you-can-capture-with-the-samsung-galaxy-s23-ultra-camera-and-sabrina-carpenter"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search8",
+       "snippet": "Check out the latest Galaxy S23 Ultra Nightography cameras and see how easy and amazing it is to take portraits at night and videos at",
+       "title": "Nightography | The Best Samsung Night Mode Camera | Samsung AU",
+       "url": "https://www.samsung.com/au/mobile/buying-guide/samsung-night-mode-camera/"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn5search15",
+       "snippet": "<tr><td>Video</td><td>8K@24fps, 4K@60fps all lens<br>3x/10x Optical / 20x Digital Zoom</td></tr> ... Device illustration showing front and back of Galaxy S23 Ultra with numbered callouts and an",
+       "title": "Galaxy S23 Ultra",
+       "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/mobile/phones/galaxy-s/galaxy-s23-ultra/hhp-s23ultra-spec-vzw_apr23.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search9",
+       "snippet": "Boasting a head-spinning 200MP Ultra High Resolution camera, 12MP Ultra-wide,10MP 3x Optical Zoom Telephoto and 10MP 10x Optical Zoom Telephoto lens. ... So, if it's",
+       "title": "Which is The Best Samsung Camera Phone? | Samsung Singapore",
+       "url": "https://www.samsung.com/sg/mobile/mobile-phone-buying-guide/which-phone-has-the-best-camera/"
+      },
+      {
+       "type": "text_result",
+       "domain": "news.samsung.com",
+       "ref_id": "turn5search10",
+       "snippet": "The Galaxy S23 Ultra allows users to capture memories with its pro-grade camera zoom and Nightography features, so fans can get closer to the experience",
+       "title": "‘Concerts You Can Capture’ With the Samsung Galaxy S23 Ultra Camera and Sabrina Carpenter",
+       "url": "https://news.samsung.com/us/concerts-you-can-capture-samsung-galaxy-s23-ultra-camera-sabrina-carpenter/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn5search16",
+       "snippet": "If you set the time that appears at the right bottom of the screen to **Max**, you may get clearer pictures. 2 Tap ○ and",
+       "title": "Apps and features",
+       "url": "https://images.samsung.com/is/content/samsung/assets/fr/support/warranty/refurbished-devices-information-warranty/s23-series-sm-s91x-um-eu-uu-eng-rev-1-1-240417.pdf#page=101"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn5search17",
+       "snippet": "Galaxy S23 Ultra ... - Create incredible content for your business with the highest resolution camera available on a phone; Main camera: 200MP; Ultra-Wide camera:",
+       "title": "Galaxy S23 Ultra",
+       "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdf/spec-sheets/s23-ultra/uscellular/hhp-s23ultra-spec-uscc.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "r2.community.samsung.com",
+       "ref_id": "turn5search11",
+       "snippet": "# S23 Ultra - Nightography 📸 ... One of the main reasons why I decided to go for the Galaxy S23 Ultra is the all",
+       "title": "S23 Ultra - Nightography 📸 - Samsung Members",
+       "url": "https://r2.community.samsung.com/t5/Galaxy-S/S23-Ultra-Nightography/td-p/13774715"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 577",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kRMwvq4CaB8p3y8evbUwsyoEYxAq2gMFwiwd3KhSXNjnoalATEYR_hGWVUmSUDEm-a1euSDHGccshorIxqEvPPvGY9Oa0RdZZPs3NO4k7iJ12h_GR3qv0TCOU46LF2JKf0QaKSp8oJ-bc9wk9mDym1WxG-X03HUhAb2SAfy-cfY",
+       "title": "Xiaomi 15T Price in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/p/xiaomi-15t"
+      },
+      {
+       "type": "text_result",
+       "domain": "swaply-lb.com",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 555",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-_q-VLcF0w3lukYGYMgyHkIEpWcy12pmGbbqJr_4-xw_TXMSjzJDxjydidVILTxWbDhjKRZPX-usPeUb9MGXxi_zpdfSLINm2s1ta23MLeZ1vTAvZSuTehpvy60FddR-",
+       "title": "Xiaomi 15T - Swaply",
+       "url": "https://swaply-lb.com/product/xiaomi-15t/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn5view2",
+       "snippet": "Total lines: 719",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nug9gowtNL1A-eIyKIsMWAk4hhgjK45TJ2JMF7Ih3pL_i2X3VJChBU7VQlMZ8jBH-yH77JBJcfXDBXG28qVGzaKFfhDg4zZZx0TM9bABqXE0V81Dwg6aUJRpCa9sX-mE",
+       "title": "Xiaomi 15T - Leica Camera & 5500mAh Battery | Lebanon",
+       "url": "https://najemstarcall.com/product/xiaomi-15t/"
+      },
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn5view3",
+       "snippet": "Total lines: 142",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cblqgCdhv7MbMPOJNOPW4BJmqji8zaihL1ZQKixng-ScyJnwVYcGKCpY0ZtJVYJL70UGpoObTppS2kP6nsI7G1Dou9JTL4PfqPEhuDMMPOZF6aTyZcthYS_JBrKR8ShW7ttAA6Yp9tFd2O_IlwDIuVgqPCEfntSoJZ6rI2iWNOA",
+       "title": "Samsung Galaxy S25 FE Price in Lebanon | Al Dealer Telecom",
+       "url": "https://aldealerlb.com/smartphones/galaxy-s25-fe"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:najemstarcall.com \"Used Apple iPhone 14 Pro\" \"$500\" ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:najemstarcall.com \"Used Apple iPhone 14 Pro\" \"$500\"",
+       "site:olx.com.lb/ad \"iphone 14 pro\" \"Mtayleb\" 500",
+       "Lebanon Xiaomi 15T \"490\" \"500\" buy Lebanon 256",
+       "site:olx.com.lb/ad \"Pixel 8 Pro\" \"Jounieh\" 410"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search0",
+       "snippet": "Jounieh, Keserouan•3 weeks ago ... * Image: Pixel 8 Pro - 128gb USD 410",
+       "title": "37 Mobile Phones & Accessories for Sale in Jounieh | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/jounieh/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search1",
+       "snippet": "* Image: Iphone 14 pro ... Mtayleb, Metn•31 minutes ago ... * Image: Apple iPhone 13 Pro – 128GB – Black",
+       "title": "برو - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-%D8%A8%D8%B1%D9%88/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search2",
+       "snippet": "* Apple For Sale in Mtayleb ... Lebanon ... 6 7 8 11 12 13 14 15 16 17 11 Pro 11 Pro Max 12",
+       "title": "Apple Mobile Phones for sale in Mtayleb at Best Prices | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/mtayleb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search3",
+       "snippet": "# 14\" in Lebanon ... Xtouch ... Mtayleb, Metn•11 hours ago ... * Image: iphone 14promax 256Gb batery 100% 500$",
+       "title": "14\" - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-14%22/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn6search4",
+       "snippet": "# Used Apple iPhone 14 Pro 500$",
+       "title": "Used Apple iPhone 14 Pro - Best Price | Fast Delivery",
+       "url": "https://najemstarcall.com/product/used-apple-iphone-14-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search5",
+       "snippet": "# مستعمل مستعمل in Lebanon ... Nexus 5X Nexus 6P Other Model Pixel Pixel 2 Pixel 2 XL Pixel 3 Pixel 3a Pixel 3a XL",
+       "title": "مستعمل مستعمل - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search6",
+       "snippet": "USD 410 ... Jounieh, Keserouan•1 week ago ... * Image: نظيف جدا للبيع POCO X8 Pro ... Beirut, Lebanon•2 weeks ago",
+       "title": "8+ - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-8%2B/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search7",
+       "snippet": "## iphone 14 pro used ... * Image: Apple iPhone 13 Pro – 128GB – Black",
+       "title": "Used Phones in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-used-phones/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search8",
+       "snippet": "## Iphone 14 pro 256gb ... Mtayleb, Metn•6 hours ago",
+       "title": "Phones Battery - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-phones-battery/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search9",
+       "snippet": "# موبايلات مستعمل in Lebanon ... * Image: honor x6c ... Jounieh, Keserouan•3 days ago ... * Image: Pixel 8 Pro - 128gb",
+       "title": "موبايلات مستعمل in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/q-%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/?page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search10",
+       "snippet": "Mtayleb, Metn•19 hours ago ... * Image: iphone 14 pro 256gb",
+       "title": "248 Mobile Phones for Sale in Lebanon | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/?filter=deliverable_eq_yes"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search11",
+       "snippet": "* Image: iphone 14 pro 256gb ... Mtayleb, Metn•4 days ago ... ## iPhone X 256GB Battery 100% Face ID With Box",
+       "title": "Iphone Phones - Mobile Phones & Accessories for sale in Metn | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/metn/q-iphone-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdnc.heyzine.com",
+       "ref_id": "turn6search12",
+       "snippet": "| 2325 | 9609 | SXM0142.3 | Xiaomi | 12S Ultra | 12GB/512GB | 490 | ... | 2331 | 9316 | SXM0008.4 | Xiaomi",
+       "title": "(anonymous)",
+       "url": "https://cdnc.heyzine.com/files/uploaded/v3/59c3a40987e2ff0e866503b7a5c4e17cb79b95da.pdf#page=98"
+      },
+      {
+       "type": "text_result",
+       "domain": "fc.darty.com",
+       "ref_id": "turn6search13",
+       "snippet": "Цей пристрій заборонено використовувати в приватній квартирі чи іншій житловій зоні, а діапазон частот від 5250 до 5350 МГц, від 5490 до 5625 МГц, а",
+       "title": "Xiaomi 15T",
+       "url": "https://fc.darty.com/notices/8/a/7/c/8a7c0e928daff061284c2f1a9400586b9e128f78.pdf#page=28"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn6search14",
+       "snippet": "<tr><td>XIAOMI</td><td>Smartphone</td><td>MI MIX 4</td><td>128GB</td><td>490</td></tr> <tr><td>XIAOMI</td><td>Smartphone</td><td>MI MIX 4</td><td>256GB</td><td>500</td></tr>",
+       "title": "# June'25 Trade-In Program Price List",
+       "url": "https://device.report/m/a9c8d62938862c39c67d02bff49bf3abeeebcf1f67a72ac7f4efd6449e5f93a6.pdf#page=24"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn6search15",
+       "snippet": "<tr><td>Smartphone</td><td>Xiaomi</td><td>Mi 11 Ultra</td><td>256GB</td><td>490</td></tr> ... <tr><td>Smartphone</td><td>Xiaomi</td><td>Mix 4</td><td>512GB</td><td>500</td></tr>",
+       "title": "April'26 Trade-In Program Price List",
+       "url": "https://device.report/m/6169a1c2d400a96be89a2b150d10613f5ab9fd5d3ebd967beb3bb38211997f9a.pdf#page=31"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 467",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/s_vcH6jonw8G_8iOBHgS8EfrVRMMIsvql2iBo-30Px26YlNt0j5pPb6qGYUuK-NbzNJkUnsi0Le2p75KlX8ZI4gNwZlJ4x-whtY4sW9JZBKBzJgNToJTfx2o2feTxw_p",
+       "title": "Samsung S23 Ultra - موبايلات - 117009143",
+       "url": "https://www.olx.com.lb/ar/ad/samsung-s23-ultra-ID117009143.html"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:support.apple.com iPhone 14 Pro Technical Specifications Apple 4K Dolby Vision buying preowned iPhone Apple ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:support.apple.com iPhone 14 Pro Technical Specifications Apple 4K Dolby Vision buying preowned iPhone Apple",
+       "site:blog.google Pixel 9 Pro camera Night Sight Pixel 9 Pro XL same camera Google Pixel 9 camera 2024",
+       "Samsung Galaxy A57 price Lebanon in stock 2026 499 Gadget By Samsung official Al Dealer"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search0",
+       "snippet": "As of 18 Nov 2026, the Samsung Galaxy A57 8GB/256GB costs from $474 at Mr Phone to $561 at the shops in Lebanon that have",
+       "title": "Samsung Galaxy A57 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2b1facc1-33f3-4f1e-a397-09e059d4c50a"
+      },
+      {
+       "type": "text_result",
+       "domain": "blog.google",
+       "ref_id": "turn7search1",
+       "snippet": "Pixel 9 Pro and Pixel 9 Pro XL share the same best-in-class pro triple rear camera system to get the best photos and videos ever",
+       "title": "Google Pixel 9: New camera specs and AI photo features",
+       "url": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-9-ai-camera-features/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search2",
+       "snippet": "Image: Beytech logo Beytech In stock Samsung Mobile Galaxy A57 ... The cheapest price listed by these 3 stores on each day, in stock or",
+       "title": "Samsung A57 price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-a57-g95214"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn7search3",
+       "snippet": "In stock ... Samsung Samsung Galaxy Tab A11+ 6RAM / 128GB 5G ... Samsung A57 12/256 ... Ships across Lebanon·Need help?",
+       "title": "All Samsung — Official Authorized Dealer | MT Store Lebanon | MT Store Lebanon",
+       "url": "https://mtstorelb.com/products?brand_slug=samsung&category=33&in_stock=1&page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search4",
+       "snippet": "Mojitech lists Samsung Galaxy A57 5G at $465.00, in stock. ... Price last read | 06 Sep 2026, 14:59 UTC ... Image: 961souq logo 961souq",
+       "title": "Samsung Galaxy A57 5G price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/p/samsung-galaxy-a57-5g-p444564"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn7search5",
+       "snippet": "Image: Samsung Galaxy A57 5G ... New, sealed, with the official Samsung warranty serviced in Lebanon. ... Support | 6 years of OS upgrades and",
+       "title": "Samsung Galaxy A57 5G Price in Lebanon | Rano Cell",
+       "url": "https://ranocell.com/products/samsung-galaxy-a57-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn7search6",
+       "snippet": "# Samsung Galaxy A57 5G ... Its 6.7\" Super AMOLED display delivers vivid color, deep contrast, and a smooth 120Hz refresh rate, staying bright and",
+       "title": "Samsung Galaxy A57 5G | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/samsung-galaxy-a57-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn7search7",
+       "snippet": "Contact Al Dealer Telecom to confirm current stock, configuration, and price. ... Samsung tablet with a 14.6-inch display, 512GB or 1TB storage choices and 5G",
+       "title": "Samsung Phones, Tablets & More | Al Dealer Telecom · Beirut",
+       "url": "https://aldealerlb.com/brands/samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "blog.google",
+       "ref_id": "turn7search8",
+       "snippet": "Along with Pixel 9 Pro Fold, they are all powered by our brand new Google Tensor G4 chip to bring you the very best of",
+       "title": "New Pixel 9, Pixel 9 Pro, Pixel 9 Pro XL: Specs, design, price and more",
+       "url": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-9-pro-xl/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn7search9",
+       "snippet": "Samsung Galaxy A57 price comparison in Lebanon (October 29, 2026) ... Is Samsung Galaxy A57 in stock in Lebanon?",
+       "title": "Samsung Galaxy A57 Price in Lebanon — $500 | Compare 2 Stores",
+       "url": "https://onesouqlb.com/product/13106-samsung-galaxy-a57"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn7search10",
+       "snippet": "$1,499 ... * Image: Samsung Galaxy A57 5G - SM-A576B Image: Samsung Galaxy A57 5G - SM-A576B ... BMS Samsung is an official partner of",
+       "title": "All – BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/collections/all?page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search11",
+       "snippet": "# Samsung Galaxy Prices in Lebanon (December 2026): A, S and Z Series ... Budget pick Samsung Galaxy A07$110 at Centrino Cell 35 shops stock",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn7search12",
+       "snippet": "If the device with the card was proven to be untitled for the offer (not an original Samsung product or not from Samsung authorized distributors",
+       "title": "2. This Promotion is provided by Samsung and designed for its customers (“Customer(s)”) purchasing the Device from the Lebanese market.",
+       "url": "https://images.samsung.com/is/content/samsung/assets/lb/offer/samsung-care-adh/terms-and-conditions/deals/ADH_TC_LB_202507.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn7search13",
+       "snippet": "| SM-R420NZKAXME | Galaxy Buds3 FE | | | BLACK | Hearables | 499 | ... | SM-A576BDBUXME | Galaxy A57 5G | 12GB |",
+       "title": "[CLEAN v.4 20261110] Samsung MX November 2026 Black Friday Campaign",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/tnc/clean-v4-20261110-samsung-mx-november-2026-black-friday-campaign.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.eros.ae",
+       "ref_id": "turn7search14",
+       "snippet": "- NOW Ð 6,799 ... **Galaxy A57 - 5G** ... The product cards are separated by dotted horizontal and vertical lines. Each card has a",
+       "title": "# SMARTPHONES",
+       "url": "https://www.eros.ae/Booklet/EROS%20-%20DHF_2026_Booklet.pdf#page=33"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn7search15",
+       "snippet": "- These Terms and Conditions for Samsung Promotion (the “Promotion”) is provided for Samsung Devices mentioned below (the “Device”) this Promotion is provided by Samsung",
+       "title": "Terms and Conditions",
+       "url": "https://images.samsung.com/is/content/samsung/assets/levant/terms-and-conditions/deals/MX-JO_Galaxy-A57_A37_5G-Launch-Offer-TCs.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "red.mediamarkt.at",
+       "ref_id": "turn7search16",
+       "snippet": "## Samsung Galaxy A57 5G **Preis ohne Tarif: 499,-** ... Daneben Tarifkarte mit weißem Kopfbereich „LET'S GO MOBILE“, „powered by A1“ und dunklem Bereich „Red",
+       "title": "## Samsung Galaxy A57 5G",
+       "url": "https://red.mediamarkt.at/bilder/PDFs/MM_WM_Flyer_2026.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "webshop.vanhavere.be",
+       "ref_id": "turn7search17",
+       "snippet": "Productafbeelding van de Samsung Galaxy A57 5G in Awesome Gray. ... - Geldig tot 30/11/2026 ... Powered by Niwzi Media Group",
+       "title": "Galaxy A57 5G 256GB Awesome Gray Samsung",
+       "url": "https://webshop.vanhavere.be/index.php?product_id=687146&route=product%2Fpdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news18",
+       "snippet": "The Samsung Galaxy A57 was announced on March 25, 2026, alongside the more affordable A37. ... That model started at $499 / £499 / AU$699",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qgz1qqhduzN0u4EBbombAD9Irk6sRd3SMeqKyvgrQMlEkZs3RjFNA13ecI2x5nuP4Z2CHNENdkJgjx2_piH67Ma7ajWESKN9eie-KKKNonXd4FvM7SrgdZXEKk9hMLhQ",
+       "title": "'A phone that just works' - I tested the Samsung Galaxy A57, and it's a competent all-rounder with no wow factor",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a57-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit19",
+       "snippet": "[Friday September 04 2026] [+2 votes] ... Your budget is in Galaxy A57 territory. ... Personally I'm a Samsung S series fanatic, so what I'm",
+       "title": "[Removed]",
+       "url": "https://www.reddit.com/r/lebanon/comments/1w73ihm/removed/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn7news20",
+       "snippet": "Date: Fri Apr 10 08:08:00 2026 UTC ... Let's get the elephant in the room out of the way first: Samsung has increased prices by",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1S8j04uJCYUKI14UtViEaqwaB-JbC2j4i5nH3w83MSWYMRIhnjvibnRQP0EhjNN6WBpLfOu_Xf0dOAvaRO59k3aU3AUvsFfShDpJ2zSRnjrJ-zh3UZ3aKv4AEKokbkQw",
+       "title": "Samsung's new A-series phones cost $50 more - but there's a way to get them for cheap",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsungs-new-a-series-phones-cost-usd50-more-but-theres-a-way-to-get-them-for-cheap"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn7news21",
+       "snippet": "The Samsung Galaxy A37 5G is the 2026 follow-up to the A36 5G. ... The Samsung Galaxy A57 5G is currently the best Galaxy A",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jYELtUt0vLCqqarRUx7ub8C2Ibb66qAQxBpPcR224QX8mIR3UX0uko4espNq20rp0KhMS82NHGzVSmNiHBt5kvZ5HNiXSnrIHVMqpVskR9WfmzqWvWHgMruF8P1gJ-UT",
+       "title": "Best cheap Samsung phones 2026",
+       "url": "https://www.androidcentral.com/cheapest-samsung-phones-you-can-buy-today"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn7news22",
+       "snippet": "Date: Sat Apr 18 10:00:00 2026 UTC ... The elephant in the room is that Samsung has increased the price of the Galaxy A57 by",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gBXrFuYnHc66rJbAxwDqpoPd5Hmo7A-CKdI8comBWT17LYwV6NNfm4kRniN4NPCC4yh5QTc3wtoHetPRKcxWc67zKlxkI1eiq5-E6fv5Kt8Vz4YcAaw6Mm-IImbxA9Dr",
+       "title": "Samsung Galaxy A57 review: A surprisingly premium phone for budget shoppers",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-a57-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn7news23",
+       "snippet": "If you're out shopping for a new mid-range phone in 2026, let's find out which is the best cheap phone you should be putting your",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ODsNRrrhaRLJACbeh3kL1gw-Zr1MWR10Yk_rozCb6zp1rIGCze9s7SHIbSGPCRcwffXa0lz4s_v1J1_R_mJ34hy0rQrvafrNe4TIa9nAcfWSjV5y_9QS-MmHespjDaXn",
+       "title": "Samsung Galaxy A57 vs. Galaxy A56: Is it a worthy successor?",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a57-vs-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn7news24",
+       "snippet": "Both the Galaxy A57 and Galaxy A37 offer large 6.7-inch screens that offer FHD+ resolution and 120Hz refresh rate. ... AI assistants can be summoned",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qIB7U5Kia0k75AmhZSt0xMIfKZALqt_XzEKuvqBxGYxLCRV36uE-pPIMlUADMHk0gqCY9aLAXgXDQFXLCFBId37qBusd5HE-VzuNX-IKT3L6Fbc2XZUPdwZqCSJDLvzJ",
+       "title": "I just went hands-on with the Galaxy A57 and Galaxy A37 - and I'd be a lot happier if the price hadn't gone up again",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/galaxy-a57-and-galaxy-a37-hands-on-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 577",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WuYYQImrjkzhpQVAYZ8bWqpDsSoa2hJJE9H7Xmvv0mil0euZXEG-AZNWCD-lziw1Hq8otcfDNDkbMzff6pie3c4UPOkZde01mp_yrKBsHnzpQLEHB2YHng90pUKjSBpLisgTLCdTcJX3qet1AvKdihipRgJNxzmv-mRURlSPuW4",
+       "title": "Xiaomi 15T Price in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/p/xiaomi-15t"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn7view1",
+       "snippet": "Total lines: 719",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/C_iucQMvgTdS9Lf9xZQKEIJWcWcB6aQSYKi3wCTtttCdh4nrp4QPcwXm-Nuou9gPfRrlDoweIC4Vg9lL1tTlk_XkOEHqE1tRPVcwbWISDAnFT3w9b_38VC5SEAFcW-OW",
+       "title": "Xiaomi 15T - Leica Camera & 5500mAh Battery | Lebanon",
+       "url": "https://najemstarcall.com/product/xiaomi-15t/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "iPhone 14 Pro Technical Specifications Apple Support 4K Dolby Vision cinematic stabilization iPhone 14 Pro ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "iPhone 14 Pro Technical Specifications Apple Support 4K Dolby Vision cinematic stabilization iPhone 14 Pro",
+       "if you want to buy a preowned iPhone Apple Support battery health parts and service history activation lock",
+       "Samsung Galaxy A57 Samsung official Nightography A57 5G OIS Samsung Lebanon",
+       "site:olx.com.lb/ad \"google pixel 9\" \"Abdul Latif El Bissar\" Google"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news12",
+       "snippet": "One quirky afternoon does not automatically mean you have been hacked, since an aging battery or a buggy app update can mimic malware on its",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/J-8Ho_AQFNzxw7mZeQYy-cbqhll4DzDlshRiBNZ2dHIt2QnhVhvFflbnwTiYHKqVefurbP4ZyRYoOa9DRsWc3uUDvGaHOmQgrGvrifTIHlO_OeZEh2ZAiTR1f3QLGOtL",
+       "title": "Is someone spying on your iPhone? The 4 built-in settings you should check right now",
+       "url": "https://www.tomsguide.com/phones/iphones/is-someone-spying-on-your-iphone-the-4-built-in-settings-you-should-check-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn8search0",
+       "snippet": "* HDR video recording with Dolby Vision up to 4K at 60 fps * ProRes video recording up to 4K at 30 fps (1080p at",
+       "title": "iPhone 14 Pro - Technical Specifications - Apple Support",
+       "url": "https://support.apple.com/en-la/111849"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn8search1",
+       "snippet": "# If you want to buy a preowned iPhone ... Apple designs products to last and provides industry-leading device support for software updates. ... *",
+       "title": "If you want to buy a preowned iPhone - Apple Support",
+       "url": "https://support.apple.com/en-mide/104999"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search2",
+       "snippet": "Image: google pixel 9 0 ... Abdul Latif El Bissar, Tripoli",
+       "title": "google pixel 9 - Mobile Phones - 117078641",
+       "url": "https://www.olx.com.lb/ad/google-pixel-9-ID117078641.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search3",
+       "snippet": "The device turns around again to show a full view of Galaxy A57 from the front and back, showcasing the overall sleek design.†images.samsung.com】 ... Galaxy",
+       "title": "Galaxy A57 5G Awesome Gray 128GB | Samsung Lebanon",
+       "url": "https://www.samsung.com/lb/smartphones/galaxy-a/galaxy-a57-5g-awesome-gray-128gb-sm-a576bzammea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search4",
+       "snippet": "Equipped with a 50 MP OIS Wide-angle Camera, a 12 MP Ultra Wide Camera and a 5 MP Macro Camera, Galaxy A57 5G lets you",
+       "title": "Galaxy A57 5G Awesome Navy 128GB | Samsung Lebanon",
+       "url": "https://www.samsung.com/lb/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-128gb-sm-a576bdbmmea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn8search5",
+       "snippet": "# iPhone 14 Pro - Technical Specifications ... * Support for display of multiple languages and characters simultaneously ... * HDR with Dolby Vision, HDR10",
+       "title": "iPhone 14 Pro - Technical Specifications – Apple Support (UK)",
+       "url": "https://support.apple.com/en-gb/111849"
+      },
+      {
+       "type": "text_result",
+       "domain": "auth.vapi.ai",
+       "ref_id": "turn8search13",
+       "snippet": "iPhone 14 Pro - Technical Specifications - Apple Support (PH) ... - HDR video recording with Dolby Vision up to 4K at 60 fps ...",
+       "title": "iPhone 14 Pro - Technical Specifications - Apple Support (PH)",
+       "url": "https://auth.vapi.ai/storage/v1/object/public/files/1727200012863-87f1330b-b6cb-42d3-b4d8-4ea23829f158.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn8search6",
+       "snippet": "# Google Mobile Phones for sale in Lebanon ... Nexus 5X Nexus 6P Other Model Pixel Pixel 2 Pixel 2 XL Pixel 3 Pixel 3a",
+       "title": "Google Mobile Phones for sale in Lebanon at Best Prices | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn8search7",
+       "snippet": "Il display di iPhone 14 Pro è un rettangolo dagli angoli arrotondati; se si considera il corrispondente rettangolo con gli angoli retti, la diagonale misura",
+       "title": "iPhone 14 Pro - Specifiche tecniche - Supporto Apple (IT)",
+       "url": "https://support.apple.com/it-it/111849"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn8search8",
+       "snippet": "* MagSafe wireless charging up to 15W^{14} ... Built-in accessibility features supporting vision, mobility, hearing, and cognitive disabilities help you get the most out of",
+       "title": "iPhone 14 Pro - Technical Specifications - Apple Support",
+       "url": "https://support.apple.com/en-us/111849"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.cuit.columbia.edu",
+       "ref_id": "turn8search14",
+       "snippet": "# iPhone 14 Pro Specifications ... | MAIN CAMERA | Video | 4K@24/25/30/60fps, 1080p@25/30/60/120/240fps, 10-bit HDR, Dolby Vision HDR (up to 60fps), ProRes, Cinematic mode",
+       "title": "# iPhone 14 Pro Specifications",
+       "url": "https://www.cuit.columbia.edu/sites/www.cuit.columbia.edu/files/content/iPhone%2014%20Pro%20Specifications.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search9",
+       "snippet": "* Rear Camera - OIS ... 802.11a/b/g/n/ac/ax 2.4GHz+5GHz+6GHz, HE80, MIMO, 1024-QAM ... Galaxy Ring, Galaxy Buds Core, Galaxy Buds4 Pro, Galaxy Buds3 Pro, Galaxy Buds2",
+       "title": "Galaxy A57 5G Awesome Icyblue 256GB, 12GB RAM | Samsung Lebanon",
+       "url": "https://www.samsung.com/lb/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-256gb-sm-a576blbvmea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "doberi.ge",
+       "ref_id": "turn8search10",
+       "snippet": "The key check on a used iPhone is Activation Lock: Apple advises against buying a phone that is still linked to the previous owner's Apple",
+       "title": "How to check a used iPhone before buying — doberi",
+       "url": "https://doberi.ge/en/move/buy-used-iphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn8search11",
+       "snippet": "iPhone 14 Pro ... * Pro camera system (48MP Main, 12MP Ultra Wide, and 12MP Telephoto) with Portrait mode, Night mode, Night mode portraits, Deep",
+       "title": "iPhone - Compare Models - Apple",
+       "url": "https://www.apple.com/iphone/compare/?modelList=iphone-14%2Ciphone-XS-max%2Ciphone-X"
+      },
+      {
+       "type": "text_result",
+       "domain": "redingtonconnect.com",
+       "ref_id": "turn8search15",
+       "snippet": "• With Photonic Engine, iPhone 14 Pro gets up to 2x better low-light ... motion and records in Dolby Vision HDR ... more detail and",
+       "title": " \nIntroducing\niPhone 14 Pro and\niPhone 14 Pro Max",
+       "url": "https://redingtonconnect.com/AppleDPP/Assets/Introducing%20iPhone%2014%20Pro%20and%20iPhone%2014%20Pro%20Max.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn8search16",
+       "snippet": "• To change to a different shooting mode, swipe the screen right or left. ... – Macro: Capture close-up images of objects from 3-5 cm",
+       "title": "Samsung Galaxy A57 5G A576 User Guide",
+       "url": "https://cdn.cs.1worldsync.com/5a/75/5a752fd3-f5ae-4206-ae69-58ac3e87875c.pdf#page=33"
+      },
+      {
+       "type": "text_result",
+       "domain": "auth.vapi.ai",
+       "ref_id": "turn8search17",
+       "snippet": "iPhone 14 Pro - Technical Specifications - Apple Support (PH) ... - HDR with Dolby Vision, HDR10, and HLG - Up to 4K HDR AirPlay",
+       "title": "iPhone 14 Pro - Technical Specifications - Apple Support (PH)",
+       "url": "https://auth.vapi.ai/storage/v1/object/public/files/1727200012863-87f1330b-b6cb-42d3-b4d8-4ea23829f158.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn8youtube18",
+       "snippet": "# Nightography video | Galaxy A57 | A37 5G | Samsung",
+       "title": "Nightography video | Galaxy A57 | A37 5G | Samsung - YouTube",
+       "url": "https://www.youtube.com/watch?v=7QTL8KW0at8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn8youtube19",
+       "snippet": "# Photowalk with Galaxy A57 5G | Awesome Nightography | Samsung",
+       "title": "Photowalk with Galaxy A57 5G | Awesome Nightography | Samsung - YouTube",
+       "url": "https://www.youtube.com/watch?v=57hbDyuwRMg"
+      },
+      {
+       "type": "text_result",
+       "domain": "auth.vapi.ai",
+       "ref_id": "turn8search20",
+       "snippet": "iPhone 14 Pro - Technical Specifications - Apple Support (PH) ... - Smart HDR 4",
+       "title": "iPhone 14 Pro - Technical Specifications - Apple Support (PH)",
+       "url": "https://auth.vapi.ai/storage/v1/object/public/files/1727200012863-87f1330b-b6cb-42d3-b4d8-4ea23829f158.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn8search21",
+       "snippet": "The iPhone 14 Pro and Pro Max feature a Super Retina XDR OLED display with a typical maximum brightness of 1,000 nits. ... Both models",
+       "title": "IPhone 14 Pro",
+       "url": "https://en.wikipedia.org/wiki/IPhone_14_Pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn8search22",
+       "snippet": "Cinematic Mode | Up to 4K Dolby Vision at 60 fps | No | Up to 4K Dolby Vision at 25 fps or 30 fps",
+       "title": "List of iPhone models",
+       "url": "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit23",
+       "snippet": "If you haven't used iphone before ... Go to settings>General>About>Parts & Service history to check if any part is replaced or repaired Check battery health",
+       "title": "FB MARKETPLACE",
+       "url": "https://www.reddit.com/r/Refurbishedguide/comments/1wigdhi/fb_marketplace/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit24",
+       "snippet": "I made a list on how or what to check before buying 2nd hand iphones because Im planning to buy one soon in fb marketplace",
+       "title": "What to check before buying 2nd hand iphones",
+       "url": "https://www.reddit.com/r/Tech_Philippines/comments/1y6pcj8/what_to_check_before_buying_2nd_hand_iphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit25",
+       "snippet": "• If you are outside Delhi NCR and found an interested buyer, you can still use Resellpur as a trusted mediator to complete your deal",
+       "title": "Need a Guide for buying a 2nd hand iphone",
+       "url": "https://www.reddit.com/r/resellpur/comments/1wjd7vr/need_a_guide_for_buying_a_2nd_hand_iphone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn8search26",
+       "snippet": "* Primary: Sony IMX 906 or Samsung ISOCELL (S5K)GNJ (region dependent); 50 MP, f/1.8, 23mm, FoV 85.3°, 1/1.56\", 1.0 μm, PDAF, OIS ... * Official",
+       "title": "Samsung Galaxy A57 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A57_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit27",
+       "snippet": "cameras, speaker, microphone, buttons, i cloud lock, carrier lock, charging port, battery health and charge cycles (settings -> battery -> battery health ! ... Serial",
+       "title": "What to check when buying iphone 15 pro?",
+       "url": "https://www.reddit.com/r/iPhone15Pro/comments/1hh9z3t"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit28",
+       "snippet": "also check battery health face id and cameras a shiny exterior does not guarantee a healthy iphone😅 ... So I buy used iphone from Amazon",
+       "title": "How to verify a used iPhone with its IMEI: blacklist, iCloud lock, carrier lock, financing, warranty",
+       "url": "https://www.reddit.com/r/iphone/comments/1xoeld6/how_to_verify_a_used_iphone_with_its_imei/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit29",
+       "snippet": "I so want to buy it, but just curious to know is there any thing I can do to check charging cycles or if the",
+       "title": "How to check if battery is not replaced?",
+       "url": "https://www.reddit.com/r/iPhone13Mini/comments/1e72a1x"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news35",
+       "snippet": "There's clearly also been some weight loss, with the Galaxy A57 tipping the scales to 179g; again, this is a spec beaten only by Samsung's",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qgLNUnbEzjOfr58NXT2BocaiRxgNOSiCNWsWdQE1L7_uRI5TnZ_h_48DX4HB7sW8snDHZ1aT_puwhsPiroBjU_XMVF7C3rqG5y8B13eOaSuH581P7rZ-7JMDIZoKZQOu",
+       "title": "'A phone that just works' - I tested the Samsung Galaxy A57, and it's a competent all-rounder with no wow factor",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a57-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn8news36",
+       "snippet": "The Samsung Galaxy A57's 12MP ultra-wide takes solid if slightly soft images during the day, and the pics take a turn to fuzzy town noticeably",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Se5zskZWyEWFGjzdCV19YD9ZYY3WT_XixcHemO8XkUoWDJh2qbUFRj9lqskOWNucVz0IKlFU1p0LlQoL-emHunnH9KV0xU8D9ZbNz6UAvoXy1HMM4F1I43FZpJbW9TPD",
+       "title": "Samsung Galaxy A57 review",
+       "url": "https://www.t3.com/tech/phones/samsung-galaxy-a57-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn8news40",
+       "snippet": "If you're on a budget, a refurbished secondhand phone can be 15 to 50% cheaper than new, and they now come with warranties, flexible financing",
+       "title": "One Tech Tip: Thinking of buying a secondhand phone? Some tips on what to look for",
+       "url": "https://apnews.com/article/6b737ffdb8df39fd6d380be05b8be992"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.axios.com",
+       "ref_id": "turn8news42",
+       "snippet": "The big picture: Apple said the new process is designed to maintain an iPhone user's privacy, security and safety. ... Zoom in: Apple said Thursday",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TbsfCTWjQ30Dcb-oIPImK67RVrEXgnqcO2QRLWbXS8fvCvV2Bgzom8lxl6MIGfCW9ocozbg2bk3bafim6q2bw64SBbA9K4YAOfT3HmDCJgSCK8o1sxIJ2CNK156TGBz5QVU0UwVdlSuJI9uAOPQ9xnrgcElIVSF5YszCzN151Wg",
+       "title": "A big change is coming to Apple iPhone repairs soon",
+       "url": "https://www.axios.com/2024/04/11/apple-iphone-repair-fall-2024-used-parts"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news43",
+       "snippet": "Currently, retailers like The Good Guys and Amazon are selling the Galaxy A57 at well below the official AU$749 starting price - at just AU$599",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/A7RWDNLRiBt8sDuKYApiy7cceXlPGXeS20BH3suh4t1ADrVOSshugYZ4IBsSoWNH9OjowcYxduIqOg0umEJMqCZNr8bpQCxJD2qIDz26KEmye31jzS0ghAJg2oLucMj4",
+       "title": "Samsung's Galaxy A57 is a smart alternative to the Galaxy S26 if you keep these three things in mind",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsungs-galaxy-a57-is-a-smart-alternative-to-the-galaxy-s26-if-you-keep-these-three-things-in-mind"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn8news44",
+       "snippet": "Tanto el Samsung Galaxy A57 5G como el Galaxy A37 5G comparten una configuración de triple cámara trasera con sensor principal de 50 megapíxeles, ultra",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4wAV-PwCrFc_S-mLf5DEXgdgyz3PO9fdRff4vca9FusumnjL91N_1wl2f56bF9SAewHPBFkBxXQK-Vgc3JECGOGst4AGJodn0SNZxKc3ZxfFUgci3MNIyFoSpTqnARmcCYF_TWUoD3uhTwBftHsOIstL9pPSTHJuKN4_P3oDQ_3IWkaD0V2mmadrIuv5wcYpri_HL1ocnvM9Pr-w3T1IX-yU9ALRsH2CVpdXS5W6FWQ",
+       "title": "Ya están aquí los Samsung Galaxy A57 5G y Galaxy A37, y son más inteligentes que nunca",
+       "url": "https://cincodias.elpais.com/smartlife/smartphones/2026-03-25/samsung-galaxy-a57-5g-galaxy-a37-5g-oficiales.html"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'500$'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "500$"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 530",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PQNtLrjvKxJkEE4i1NQ9S-bfeA_1zM40xlgb0TcjUBWsUSienK7ffZvt4IWaGrWn7Y2eKviF8m8Au7t08Spz9LXz-4OiqkyKEfeFkPdTwP0",
+       "title": "Used Apple iPhone 14 Pro - Best Price | Fast Delivery",
+       "url": "https://najemstarcall.com/product/used-apple-iphone-14-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 472",
+       "title": "Samsung Galaxy A57 5G Price in Lebanon | Rano Cell",
+       "url": "https://ranocell.com/products/samsung-galaxy-a57-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn9view2",
+       "snippet": "Total lines: 277",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jD4X47WUjXkLcl7yOt_Td-3ohisEUHHXDaKXtikFbq44jKiKiCiihBJHu3Qez53KY4-VjltHZ2TeVfw3007b4rAv_3qcxipnReDaDxs60D-_jzz73IBPkP8le8Kq6Idn",
+       "title": "Samsung Galaxy A57 5G | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/samsung-galaxy-a57-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn9view3",
+       "snippet": "Total lines: 704",
+       "title": "Google Mobile Phones for sale in Lebanon at Best Prices | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/mobile-phones/google/?filter=seller_type_eq_1"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"iphone 14 pro used\" \"Hadath, Baabda\" site:olx.com.lb/ad ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"iphone 14 pro used\" \"Hadath, Baabda\" site:olx.com.lb/ad",
+       "\"Pixel 9 Pro - 128gb - Like NEW\" site:olx.com.lb/ad",
+       "\"Pixel 8 Pro - 128gb\" \"Jounieh\" site:olx.com.lb/ad",
+       "site:lb.bmsmena.com/products Samsung Galaxy A57 $499"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn10search0",
+       "snippet": "### Galaxy A57 ... Price $499 ... Provides all Samsung mobile products and home appliances. ... info-lb@bmsmena.com",
+       "title": "Gift now, pay later – BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/pages/gift-now-pay-later"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn10search1",
+       "snippet": "Image: Samsung Galaxy A57 5G - SM-A576B ... From $499",
+       "title": "Samsung Lebanon Official Store - Mobiles, TVs & Appliances - BMS – BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search2",
+       "snippet": "## iphone 14 pro used Hadath, Baabda•13 hours ago",
+       "title": "Used Phones in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-used-phones/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search3",
+       "snippet": "# Mobile Phones for Sale in Jounieh ... Image: Techh Mobile Agency Image: Verified Badge Verified Business Image: OLX Champion Champion ... * Image: Pixel",
+       "title": "27 Mobile Phones for Sale in Jounieh | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/jounieh/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search4",
+       "snippet": "Jounieh, Keserouan•5 days ago ... * Image: Pixel 8 Pro - 128gb",
+       "title": "37 Mobile Phones & Accessories for Sale in Jounieh | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/jounieh/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search5",
+       "snippet": "# 8 Pro in Lebanon ... * Image: POCO X8 PRO 12/512 GB ... * Image: Pixel 8 Pro - 128gb ... Jounieh, Keserouan•4 weeks",
+       "title": "8 Pro - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-8-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn10search6",
+       "snippet": "~~ ~~ $1,499 ... * Image: Samsung Galaxy A57 5G - SM-A576B Image: Samsung Galaxy A57 5G - SM-A576B ... info-lb@bmsmena.com",
+       "title": "All – BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/collections/all?page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search7",
+       "snippet": "Hadath, Baabda•1 day ago ... * Image: Iphone 14 pro 256gb 77% battery ... * Image: iphone 15 pro max used like new",
+       "title": "Iphone Phone - Mobile Phones for sale in Hadath | olx Lebanon",
+       "url": "https://www.olx.com.lb/en/mobile-phones-accessories/mobile-phones/hadath/q-iphone-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search8",
+       "snippet": "# 14\" in Lebanon ... Xtouch ... * Image: iphone 14 pro used ... Hadath, Baabda•11 hours ago",
+       "title": "14\" - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-14%22/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search9",
+       "snippet": "# Apple مستعمل in Lebanon ... Xtouch ... * Image: Iphone 14 pro ... Hadath, Baabda•3 days ago",
+       "title": "Apple مستعمل - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-apple-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search10",
+       "snippet": "## iphone 14 pro used Hadath, Baabda•7 hours ago",
+       "title": "Iphone 256 - Mobile Phones for sale in Baabda | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/baabda/q-iphone-256/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search11",
+       "snippet": "# Phone 8 in Lebanon ... Nexus 5X Nexus 6P Other Model Pixel Pixel 2 Pixel 2 XL Pixel 3 Pixel 3a Pixel 3a XL",
+       "title": "Phone 8 - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-phone-8/"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view0",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Regular price'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Regular price"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn11view0",
+       "snippet": "Total lines: 472",
+       "title": "Samsung Galaxy A57 5G Price in Lebanon | Rano Cell",
+       "url": "https://ranocell.com/products/samsung-galaxy-a57-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn11view1",
+       "snippet": "Total lines: 277",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_fKECfHtFkZA_ZMZScjy7S_g3OzXGsQazPFAs34nR26rd6rLpc8Jcf2PlApS8ZKFH_1PH-obCf7vqP_a1c0T4BjWvuGEOHg9b5fUqpDmwdmbCHYYIluFYUVbS3zQHNNk",
+       "title": "Samsung Galaxy A57 5G | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/samsung-galaxy-a57-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11view2",
+       "snippet": "Total lines: 195",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-KvqJmQ_tSkayM9C-r35W49_guPRabSba8cN4u06khzlM8KO_oSto4_i93h4xECsWLfwN8mKxIA4pfFSSY3f7wdOvYZCUGBMWzN6LcYsvC8dtxqm64mcQ7smwXm5hxIO5MybwrKmHCmHSJTbhhijDsriMK4a5KkgeQ0G_XYDvbux6kCDu0TnnAOFFAu6c5VrgNp2xlX3K1EvQJ1-7gsJPwHCWfej_2AiITlYtqsgGmNDq37tLXBgPk_lQ0DmfpjpB2rZPIHRPaK5h2sMACVpHuW5zHd8oR3mQURvYGtj95W-395pASuxvLApKmbxXK3-Skc9fe5VCzp0jdDKdg5-8pEa-ehHoix7IfCn02UXDfd6CqZS_Fmf5x3QTgWWEHByD9XWyGYKRTwZHd_7rvhNdlI8XVSzgOOKUgbhUFVx9oR2IBhiLmUeRvTmIltD_3PR5M18mv1oIAYBXv3L2LtrDIvwI3cR9PttK_e5apzcAYIxp1yWJr7lwnCWIwo_qEB2O-3lasVXVb3eCqTYgys8vgcUFmLA0B25kz5FCO5-_OwFpHiBRIVowt09h2lgV4KyyzvxCzXR40NhIMkrGpMHd6GvdaZGOrBpv97IcrATmcBRQ_lgtPeIty-74l8pTMP5OZplhm7Wnne695RhJNBfj8cb3FzlHIIcpedCRZ4fR4GNVuzbJS_DNlM9Bdg-f8SIrXhYTFZHapvSIcmV8RWPN1sUtxI4w3LXPzBuoz-fIVt4RRi0fAXLuyyHkYhIo4oUQc-WGkYGhMjKI-VK7VekjUgxKOwhxIniG8Ken3Ec_Fyypq-DHLJ6adcBAkePF8UmWIhuKX3t0egl6wp4NCfeGlwDbx3zPkEBwj9zkkiyDZ3tbrbUSiZNB_RXSJXeOPac5RcYfoEtgOG9HYYT43cWbz-a11YVbN_slQU1Ou3ATkkuGv_15XHsFpcTpgBLb0LAVdhvOT7FKMZ8WoG6g5akEJd1mvZfGSR7AUp65o3aVKWGEQtbcEYvsvjeCLyVoYnok7ktClIgW68dqJS70w9CsmVTTBcrA23VZWfs7z9c_oj7o2eUP29OBajux3OE1Ie72tOAouI0nnXRQRk6WnTM8efhnUmWkTaF3lm8IBekly0_ItOKlyvUMnxP1ZzSkxKhTq2OsL8cma_QrkLpzV8NO9VfDMmExTCVVSIPRqmXRjxpDVdoGL4LGVmMk6FfoMeFkugakZrHUHTDE_sOSpBo9PobfalXWeyQHfxMgHofhVDaoLDeUIgduOV3P8Tap23Qw9fO6I5LohhAZ2Dc7OAp7ViCOZuxw-UJ92ZSbjzfkNIJnul0kAfveY3WRzurujms8KoSU4qo2Sh00jIfVZD6BA",
+       "title": "Samsung Galaxy A57 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2b1facc1-33f3-4f1e-a397-09e059d4c50a"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://web-ecs-prod.olx-dubizzle.com/ad/google-pixel-9-ID117078641.html",
+     "action": {
+      "type": "open_page",
+      "url": "https://web-ecs-prod.olx-dubizzle.com/ad/google-pixel-9-ID117078641.html"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn12view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn12view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn12view2",
+       "snippet": "Total lines: 803",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_Caf2_hC7M0vdHVGwktmQcm3fBOg6RGzo0eWfG-uEODpQj12XThuwhAC6jR2j_WV-3mzaQ0yaFn7XaSxtBZqrnyzRxg9TvDE9QPSxgSpaSdoba6AHW21kmpEJ-3ISjYB",
+       "title": "Samsung Lebanon Official Store - Mobiles, TVs & Appliances - BMS – BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Google Pixel 9 night sight site:support.google.com/pixelcamera Take photos low light night sight",
+     "action": {
+      "type": "search",
+      "query": "Google Pixel 9 night sight site:support.google.com/pixelcamera Take photos low light night sight"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "support.google.com",
+       "ref_id": "turn13search0",
+       "snippet": "# Take photos in low light or at night on your Pixel phone or tablet ... Open your Camera app Image: Google Camera. ... *",
+       "title": "Take photos in low light or at night on your Pixel phone or tablet - Pixel Camera Help",
+       "url": "https://support.google.com/pixelcamera/answer/9708795?hl=en"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.google.com",
+       "ref_id": "turn13search1",
+       "snippet": "If you are looking for support on a Pixel Camera, visit Pixel Camera Help Center ... To take pictures in low light, you can use",
+       "title": "Take photos in low light - Camera from Google Help",
+       "url": "https://support.google.com/camerafromgoogle/answer/10071957?hl=en"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.google.com",
+       "ref_id": "turn13search2",
+       "snippet": "Use Night Sight: For enhanced low-light photography, switch to Night Sight. ... Open the Camera app Image: Google Camera. ... * For Pixel Pro models,",
+       "title": "Fix photo or video quality issues - Pixel Camera Help",
+       "url": "https://support.google.com/pixelcamera/answer/18623896?hl=en-ID"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.google.com",
+       "ref_id": "turn13search3",
+       "snippet": "Learn how to open your Google Camera app on your Pixel phone. ... * When you take a photo in low-light conditions and the Photo",
+       "title": "Take photos in low light or at night on your Pixel phone or tablet - Pixel Camera Help",
+       "url": "https://support.google.com/pixelcamera/answer/9708795?hl=en-ID"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.google.com",
+       "ref_id": "turn13search4",
+       "snippet": "Use Night Sight: For enhanced low-light photography, switch to Night Sight. ... * Turn off flash: If you notice a halo or glare in your",
+       "title": "Fix photo or video quality issues - Pixel Camera Help",
+       "url": "https://support.google.com/pixelcamera/answer/18623896?hl=en-SD"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.google.com",
+       "ref_id": "turn13search5",
+       "snippet": "* The wide (1x) camera is the best performer in low light. ... With your Pixel camera, you can create different types of 360-degree photo",
+       "title": "Take high quality photos on your Pixel phone or tablet - Pixel Camera Help",
+       "url": "https://support.google.com/pixelcamera/answer/14106982?hl=en-4"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.google.com",
+       "ref_id": "turn13search6",
+       "snippet": "Use Pixel Video Modes ... Open your Camera app Image: Google Camera. ... * To take a high-resolution photo while you record a slow motion",
+       "title": "Record a video on your Pixel phone - Pixel Camera Help",
+       "url": "https://support.google.com/pixelcamera/answer/7064897?hl=en-4"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.google.com",
+       "ref_id": "turn13search7",
+       "snippet": "* The wide (1x) camera is the best performer in low light. ... With your Pixel camera, you can create different types of 360-degree Photo",
+       "title": "Take high-quality photos on your Pixel phone or tablet - Pixel Camera Help",
+       "url": "https://support.google.com/pixelcamera/answer/14106982?hl=en-GB"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.google.com",
+       "ref_id": "turn13search8",
+       "snippet": "If you need Camera support on a non-Pixel Phone, visit the Camera from Google Help Center ... Take photos in low light or at night",
+       "title": "Pixel Camera Help",
+       "url": "https://support.google.com/pixelcamera"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.google.com",
+       "ref_id": "turn13search9",
+       "snippet": "Open your Camera app Image: Google Camera. ... * To take a high-resolution photo while you record a slow motion video, tap Shutter Image: Capture",
+       "title": "Record a video on your Pixel phone - Pixel Camera Help",
+       "url": "https://support.google.com/pixelcamera/answer/7064897?hl=en-SD"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.google.com",
+       "ref_id": "turn13search10",
+       "snippet": "Tip: For Pixel 10 Pro and Pixel 10 Pro XL, you can also take 50 MP photos while your camera is in Portrait mode. ...",
+       "title": "Take high quality photos on your Pixel phone or tablet - Pixel Camera Help",
+       "url": "https://support.google.com/pixelcamera/answer/14106982?hl=en"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.google.com",
+       "ref_id": "turn13search11",
+       "snippet": "Get bright, detailed photos in low light ... Image: Camera Go settings: Night mode ... On the 'Photo aspect ratio' screen, tap 4:3 or 16:9.",
+       "title": "Change camera settings - Camera from Google Help",
+       "url": "https://support.google.com/camerafromgoogle/answer/9722610?hl=en-GB"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn13view0",
+       "snippet": "Total lines: 224",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FpQUxYItqLSX2WCzFr35uXpY5A8IChrqQvDwweGqWWuWkaBqhfVCPXtL3QEAuvAjmli3uT6cESUs4oBZVBGaF5cPw6jUthUpAM6xkwStSSw",
+       "title": "Samsung Galaxy A57 5G SM-A576B | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/collections/all/products/sm-a576b"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn13view1",
+       "snippet": "Total lines: 1152",
+       "title": "Used Phones - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/q-used-phones/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'499'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "499"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn14view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn14view1",
+       "snippet": "Total lines: 224",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KfeYrPzfYhMZo1dD_PE2YEcEmTmS48lCckUolgm0cp0lrIAkwQ9jOCksLW_ztpR5OGeqJTAU_kW2zF8r1OLepSMfTmCCRBxKstx_YGamuEA",
+       "title": "Samsung Galaxy A57 5G SM-A576B | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/collections/all/products/sm-a576b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn14view2",
+       "snippet": "Total lines: 224",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cvFyz6mAIJMzV74ibPPi_Y26QWnhxZ-xDl1ngtVSyr9A7FOVMp2hWCsLKm7EVuObUyNOdS4HYACGwwHWoubjCCo37ilbyyy0bml9C8nqGZg",
+       "title": "Samsung Galaxy A57 5G SM-A576B | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/collections/all/products/sm-a576b"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:olx.com.lb/ad iphone 14 pro \"$500\" \"Battery\" Lebanon used very good December 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:olx.com.lb/ad iphone 14 pro \"$500\" \"Battery\" Lebanon used very good December 2026",
+       "site:olx.com.lb/ad \"iphone 14 pro used very good\" OLX Beirut",
+       "site:olx.com.lb/ad \"iphone 14 pro used\" \"440\" Lebanon",
+       "site:olx.com.lb/ad \"google pixel 9\" \"435\" \"117078641\""
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search0",
+       "snippet": "Lebanon ... 6 7 8 11 12 13 14 15 16 17 18 18 duo 18 pro 18 pro max 11 Pro 11 Pro Max",
+       "title": "Apple Mobile Phones for sale in Beirut at Best Prices | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search1",
+       "snippet": "* Image: iphone 14 pro used USD 440",
+       "title": "مستعمل مستعمل - موبايلات للبيع في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/mobile-phones-accessories/mobile-phones/q-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search2",
+       "snippet": "* Image: iphone 14 pro used USD 440",
+       "title": "موبايلات أبل للبيع في بعبدا بأفضل الأسعار | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/mobile-phones-accessories/mobile-phones/apple/baabda/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search3",
+       "snippet": "* Image: iphone 14 pro used USD 440",
+       "title": "Used مستعمل - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search4",
+       "snippet": "USD 500 ... * Image: iphone 14 pro used ... Jdaide, Metn•6 hours ago",
+       "title": "برو - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-%D8%A8%D8%B1%D9%88/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search5",
+       "snippet": "Lebanon ... ## iphone 14 pro used very good ... * Image: iphone 14promax 256Gb batery 100% 500$ ... * Image: Iphone 15promax 512Gb battery",
+       "title": "Used Phones in Beirut, Classifieds in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/beirut/q-used-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search6",
+       "snippet": "Lebanon Beirut ... * Image: iphone 14 pro used very good",
+       "title": "بدارو بيروت - Mobile Phones & Accessories for sale in Badaro | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/badaro/q-%D8%A8%D8%AF%D8%A7%D8%B1%D9%88-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search7",
+       "snippet": "## POCO X8 PRO 12/512 GB ... USD 500 ... * Image: iphone 14 pro used ... * Image: used iphone 17 pro max battery",
+       "title": "Used Phones in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-used-phones/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search8",
+       "snippet": "Halba, Akkar•6 hours ago ... * Image: iphone 14 pro used ... * Image: Apple iPhone 13 Pro – 128GB – Black",
+       "title": "Apple مستعمل - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/en/mobile-phones-accessories/mobile-phones/q-apple-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search9",
+       "snippet": "* Image: Iphone 17 Pro 256GB - 95% Battery Health ... USD 500 ... * Image: iphone 14 pro used ... Hadath, Baabda•6 hours ago",
+       "title": "Iphones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search10",
+       "snippet": "Lebanon ... * Image: used iphone 16 pro max 256gb black ... Fassouh, Achrafieh•6 days ago ... * Image: 14pro USD 500 Negotiable",
+       "title": "مستعمل. مستعمل - Mobile Phones & Accessories for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/beirut/q-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84.-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn15search11",
+       "snippet": "* Image: IPhone x ... * Image: iPhone 14 pro used USD 500",
+       "title": "Used - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn15view0",
+       "snippet": "Total lines: 224",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/a9WZ36ULb164j2TPrtxZ7waPTycwte184kNw5eu9K9h2IjYYvDPIqKVI6jrRTwJZSn3JSXXrTg8jHFzn3J0t-FL5zwSac6se9AuxHZKxQ04",
+       "title": "Samsung Galaxy A57 5G SM-A576B | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/collections/all/products/sm-a576b"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:mojitech.net samsung galaxy a57 5g Lebanon 479 465 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:mojitech.net samsung galaxy a57 5g Lebanon 479 465",
+       "site:mrphonelb.com Samsung Galaxy A57 256 Lebanon price",
+       "site:beytech.com.lb samsung mobile galaxy a57 500",
+       "site:najemstarcall.com samsung galaxy a57 5g 480 256"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn16search0",
+       "snippet": "SAMSUNG A57 8GB RAM 256GB NAVY, 1 YEAR WARRANTY",
+       "title": "Mr. Phone | List Products Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/products_list/limit%3A40/page%3A1?cat_id=134&category=samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "beytech.com.lb",
+       "ref_id": "turn16search1",
+       "snippet": "Samsung Mobile Galaxy A57 USD 500.00 – USD 680.00",
+       "title": "Mobiles - Beytech Beirut Lebanon",
+       "url": "https://beytech.com.lb/product-category/electronics/mobiles-tablets/mobiles/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn16search2",
+       "snippet": "Samsung Galaxy A57 5G 8GB 256GB 480$",
+       "title": "Best Mobile Phone Prices Lebanon | Flagship to Budget Smartphones",
+       "url": "https://najemstarcall.com/product-category/mobile-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn16search3",
+       "snippet": "# Samsung Galaxy A57 5G 8GB 256GB 480$",
+       "title": "Samsung A57 - Super AMOLED+ 120Hz 8GB 256GB | Lebanon",
+       "url": "https://najemstarcall.com/product/samsung-a57-8gb-256gb/?attribute_pa_color=icy-blue"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn16search4",
+       "snippet": "# Samsung Galaxy A57 5G $479.0 – $658.0 ... Delivery all over Lebanon",
+       "title": "Samsung Galaxy A57 5G | 120Hz AMOLED Smartphone - Mojitech",
+       "url": "https://mojitech.net/shop/brands/samsung/samsung-galaxy-a57-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn16search5",
+       "snippet": "SAMSUNG A56 8GB RAM 256GB AWESOME GRAPHITE, 1 YEAR SAMSUNG WARRANTY ... SAMSUNG GALAXY BUDS CORE WHITE, 1 YEAR SAMSUNG WARRANTY",
+       "title": "Mr. Phone | Home Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/product_view/8132"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn16search6",
+       "snippet": "# Used Samsung Galaxy A57 5G ... * 8GB, 256GB",
+       "title": "Used Samsung Galaxy A57 5G - Best Price | Fast Delivery",
+       "url": "https://najemstarcall.com/product/used-samsung-galaxy-a57-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn16search7",
+       "snippet": "Samsung Galaxy Z Fold 7 256GB ... Samsung Galaxy A57 5G 12GB 512GB ... ~~480$~~ 475$",
+       "title": "Best Phone Store in Lebanon | Premium Mobiles Service",
+       "url": "https://najemstarcall.com/best-phone-store-in-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn16search8",
+       "snippet": "Samsung Galaxy A57 5G 8GB 256GB",
+       "title": "Samsung Archives » Page 2 of 20 » Najem Starcall",
+       "url": "https://najemstarcall.com/brand/samsung/page/2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn16search9",
+       "snippet": "BUY NOW",
+       "title": "Mr. Phone | Home Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn16search10",
+       "title": "Mr. Phone | Contact Us Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/process_content/contact_us"
+      },
+      {
+       "type": "text_result",
+       "domain": "beytech.com.lb",
+       "ref_id": "turn16search11",
+       "snippet": "Image: Samsung Mobile Galaxy A27 256GB Storage 8GB Ram ... Image: Galaxy A27 5G is shown. 5000 mAh is written above the device for all-day",
+       "title": "Samsung Mobile Galaxy A27 256GB Storage 8GB Ram | Beytech",
+       "url": "https://beytech.com.lb/product/samsung-mobile-galaxy-a27-256gb-storage-8gb-ram/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح شوف شو في معروض بلبنان بحدود الـ500 دولار، وقارن الخيارات حسب التصوير بالليل."
+    },
+    {
+     "type": "progress_message",
+     "text": "لقيت خيارات مستعملة ضمن الميزانية، بينها Pixel 9 وiPhone 14 Pro. عم دقّق بتفاصيل الإعلانات وبشوف شو في جديد بنفس السعر."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:23:00.948Z",
+     "received": "2026-12-05T14:24:52.086Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:23:00.918Z",
+ "finished": "2026-12-05T14:24:52.158Z"
+}

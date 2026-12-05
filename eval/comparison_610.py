@@ -26,6 +26,19 @@ KINDS = {'exact', 'needs', 'compare'}
 CONDITIONS = {'new', 'any'}
 WHEN = {'always', 'options>=1', 'options>=2'}
 TURNS = 5
+# Item sets in this format: #610 itself, and the smaller sets written later for experiments (by ``issue``).
+SHAPES = {
+    610: dict(singles=SINGLES, cards=CARDS, singles_need={'nothing', 'out_of_scope'},
+              cards_need={'nothing', 'out_of_scope'}),
+    'agentic-1': dict(singles={'en': 5, 'ar': 2, 'arabizi': 2}, cards={'en': 4, 'ar': 1, 'arabizi': 1},
+                      singles_need={'nothing', 'out_of_scope'}, cards_need={'nothing'}),
+    'agentic-2': dict(singles={'en': 10, 'ar': 4, 'arabizi': 4}, cards={'en': 8, 'ar': 2, 'arabizi': 2},
+                      singles_need={'nothing', 'out_of_scope'}, cards_need={'nothing'}),
+    # The agentic experiment's made-up development items, graded once for a check (never evaluation items).
+    'agentic-dev': dict(ids=dict(singles=[('S01', 'en'), ('S02', 'ar'), ('S03', 'arabizi'), ('S04', 'en')],
+                                 cards=[('C01', 'en'), ('C02', 'ar'), ('C03', 'arabizi')]),
+                        categories=False, singles_need=set(), cards_need=set()),
+}
 MAIN = ('scout', 'chatgpt_strongest', 'claude_strongest', 'control')
 DEFAULTS = ('chatgpt_default', 'claude_default')
 SINGLE_KEYS = {'id', 'language', 'category', 'kind', 'expect', 'text', 'must', 'prefer', 'max_usd', 'condition',
@@ -79,6 +92,14 @@ def _list(x) -> bool:
     return isinstance(x, list) and all(_words(v) for v in x)
 
 
+def _changes(x) -> bool:
+    """Changes of mind: plain text (#610), or each with the turn it happens in (agentic-1's brief asked for that)."""
+    return isinstance(x, list) and all(
+        _words(v) or (isinstance(v, dict) and set(v) == {'turn', 'change'} and _words(v['change'])
+                      and isinstance(v['turn'], int) and not isinstance(v['turn'], bool) and 1 <= v['turn'] <= TURNS)
+        for v in x)
+
+
 def _money(value) -> bool:
     """Decimal text or unknown; never a float, zero or negative."""
     if value is None:
@@ -114,19 +135,22 @@ def validate(doc: dict) -> list[str]:
     if not isinstance(doc, dict) or set(doc) != {'format', 'issue', 'singles', 'cards'}:
         return ['file: keys']
     errors, openings = [], Counter()
-    if (doc['format'], doc['issue']) != (1, 610):
+    shape = SHAPES.get(doc['issue']) if isinstance(doc['issue'], (int, str)) else None
+    if doc['format'] != 1 or shape is None:
         errors.append('file: format or issue')
-    for name, prefix, sizes in (('singles', 'S', SINGLES), ('cards', 'C', CARDS)):
+        shape = SHAPES[610]
+    for name, prefix in (('singles', 'S'), ('cards', 'C')):
         rows = doc[name]
         if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
             return errors + [f'{name}: not a list of objects']
-        want = [(x, lang) for lang, v in ids(prefix, sizes).items() for x in v]
+        want = (list(shape['ids'][name]) if 'ids' in shape
+                else [(x, lang) for lang, v in ids(prefix, shape[name]).items() for x in v])
         if [(r.get('id'), r.get('language')) for r in rows] != want:
             errors.append(f'{name}: ids, order or languages')
         missing = CATEGORIES - {r.get('category') for r in rows}
-        if missing:
+        if missing and shape.get('categories', True):
             errors.append(f'{name}: categories missing')
-        if not {'nothing', 'out_of_scope'} <= {r.get('expect') for r in rows}:
+        if not shape[f'{name}_need'] <= {r.get('expect') for r in rows}:
             errors.append(f'{name}: no "nothing found" or out-of-scope item')
     for r in doc['singles']:
         w = str(r.get('id'))
@@ -148,7 +172,7 @@ def validate(doc: dict) -> list[str]:
         w = str(r.get('id'))
         if not _common(r, w, CARD_KEYS, errors):
             continue
-        if not _words(r['goal']) or not _list(r['limits']) or not r['limits'] or not _list(r['changes']):
+        if not _words(r['goal']) or not _list(r['limits']) or not r['limits'] or not _changes(r['changes']):
             errors.append(f'{w}: goal, limits or changes')
         if not isinstance(r['facts'], dict) or not r['facts'] or not all(
                 _words(k) and _words(v) and _script(v, r['language']) for k, v in r['facts'].items()):

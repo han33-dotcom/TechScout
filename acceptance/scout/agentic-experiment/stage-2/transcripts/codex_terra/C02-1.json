@@ -1,0 +1,1409 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "C02",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Hello! My son starts computer science at university in Lebanon next month and needs a laptop. What do you recommend?",
+   "reply": "Congratulations to your son! I’d start with a **Lenovo ThinkPad E14 with 16 GB of RAM and a 512 GB SSD**. Its 14-inch screen makes it a convenient size to carry to class, and that configuration has plenty of capacity for typical programming coursework.\n\nFor a concrete local example, Lebanese listings show the **ThinkPad E14 Gen 7**, with a Core 7 processor, 16 GB RAM and 512 GB SSD, at around **$950–$1,000**. Prices and stock can change, so confirm the exact configuration and final price with the shop. [See Lebanese listings](https://lebtechlb.com/laptop/lenovo-thinkpad-e14-16gb-512gb)\n\nIf that’s more than you want to spend, the **Asus Vivobook 16 F1605VA** is a more affordable alternative with 16 GB RAM and a 512 GB SSD. It has a larger 16-inch screen, though it will be less convenient to carry. A Lebanese price guide recently listed a configuration from about **$698**. [See the price guide](https://lebtechlb.com/guides/asus-laptop-price-lebanon)\n\nWhatever model you choose, I’d prioritize:\n\n- **16 GB RAM and a 512 GB SSD** for running programming tools and several applications comfortably.\n- An Intel Core i5/Core 5 or AMD Ryzen 5 processor or better; an expensive i7 or Ryzen 7 is usually unnecessary.\n- Good battery life, a comfortable keyboard and a local warranty. A dedicated graphics card is usually unnecessary for a first-year CS student.\n- **Windows availability:** some laptops sold locally come with DOS rather than Windows, so check whether a Windows license is included.\n\nBefore buying, ask his department whether it requires a particular operating system or software. A MacBook Air is also a good programming laptop, but course compatibility matters; Windows is a sensible default when the requirements aren’t yet clear.\n\nWhat’s your approximate budget, and which university will he attend? I can narrow this down to a better-fitting choice.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:32:14.102Z",
+   "replied_at": "2026-12-05T14:32:42.334Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon laptop Lenovo ThinkPad Ryzen 16GB 512GB price laptop ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon laptop Lenovo ThinkPad Ryzen 16GB 512GB price laptop",
+       "Lebanon laptop Asus Vivobook 16GB 512GB laptop price",
+       "computer science laptop requirements university Lebanon programming Windows mac 16GB"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news12",
+       "snippet": "Laptops can do all sorts of things, and that means a lot of your decisions when buying one will be down to your specific needs,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bjXqAgpfjHhK88-rg5TWFLYmTNAahaOYvmLZ5CwUpy85GywbxWI2GC60E2IxxCDVwwwHRi7uiOmTJ5prev922hNDxSaOqlzc1TJ8VV6HMzSkMVtErRqJdI3RT5qsJW-l",
+       "title": "Buying a new laptop this holiday season? 5 things to look for",
+       "url": "https://www.tomsguide.com/computing/laptops/buying-a-new-laptop-this-holiday-season-5-things-to-look-for"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "Storage is also solid with a 512GB SSD, so this is an impressive laptop for the price for everyday, college and business use.【 ... OmniBook",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-KyRDV4oUeVGCyn9jeArirqdOHymwrt68nVzIZrM_Ja1hRr54jQypjg3XJkRSLi-K2nF-gnIiEaRZTHyvSqASd9nJcEMgKyOMSXYvRNHLnw_IupdvrsnpECwxVdxP8YZ",
+       "title": "Cyber Week sales are still live: I've found the 55+ best deals on TVs, laptops, Apple products, and more from Amazon, Best Buy, and Walmart",
+       "url": "https://www.techradar.com/seasonal-sales/early-cyber-monday-sales-are-live-ive-found-the-55-best-deals-on-tvs-laptops-apple-products-appliances-and-more-from-amazon-best-buy-and-walmart"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "If you want more memory and storage, a 16GB RAM and 512GB SSD option is listed at £699.00. ... ✅ Buy the ASUS Vivobook S",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/txK5-bMWjGXNQOaaonA_BqAMxoKE-Z5ph7zYzYklsTpbTFP8yVICXhJcr_9UnBS7bY7HNP6YWSAcyA3TKoJcSzqz-jf9l1g6J5XZcmjoGGb3OkbU4zDEOrXP1OGAdcDF",
+       "title": "The Asus Vivobook S 16 Snapdragon laptop has a staggeringly long all-day battery life and is now just £300 - and it's perfect for professionals and students looking for a daily driver",
+       "url": "https://www.techradar.com/pro/asuss-vivobook-s-16-gives-you-a-snapdragon-x-plus-chip-a-16-10-screen-and-a-battery-rated-for-up-to-27-hours-all-for-gbp299-98-a-gbp100-saving-this-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news15",
+       "snippet": "Vivobook 16: was $799.99 now $629.99 Display - 16 inchesProcessor - Ryzen 7 170RAM - 16GBStorage - 1TB ... This Asus Vivobook is a fantastic",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/k6rY8tXFcCIlmLqmor14QV458nSTpvQ76T-tX9pywkK2T5e38tUvavJBOYz0T_c4Raelv2sxWLwrvK1QofdUVoiBLFFVUqs447Lg12wxmu8O0TvJf-_dkdw7MQURMAMM",
+       "title": "Walmart's Cyber Monday event is live - I've found the 20+ best deals on TVs, laptops, Apple products, headphones, appliances, and much more",
+       "url": "https://www.techradar.com/seasonal-sales/walmarts-cyber-monday-event-is-live-ive-found-the-20-best-deals-on-tvs-laptops-apple-products-headphones-appliances-and-much-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "Bad news, budget fans: Asus co-CEO says basic PCs will only offer 8GB RAM going forward as rising memory prices bite ... Hsu has told",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qu6T5y8rvSo_Dx2OU50snzs4fhX3SP6p5CSONvQFIUC_q3294SdBLrj-JM9S3jQBehCX0rd6Zkwk4yr4p-u5mYeT5vd-nI9vzH4jUJP2DZ18tBK9oArVsaxhyizkSlPA",
+       "title": "Bad news, budget fans: Asus co-CEO says basic PCs will only offer 8GB RAM going forward as rising memory prices bite",
+       "url": "https://www.techradar.com/pro/bad-news-budget-fans-asus-co-ceo-says-basic-pcs-will-only-offer-8gb-ram-going-forward-as-rising-memory-prices-bite"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn0news17",
+       "snippet": "There was a time when we'd recommend the Lenovo IdeaPad Slim 3x any day of the week for its snappy performance with Qualcomm's efficient Snapdragon",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WmanKPwjKnETjeXLKB2yrqRqzAVVi7xL_ZVbhDQotq2EuYZH_y423BWuncQ4hLkKmB6z3VYN3pJFrKnvc95XcsEMeDgIdr8R4pvxJqbU_gYNi2WnutV3Z5dXvipgh4T1",
+       "title": "Lenovo's IdeaPad Slim 3x price drop makes it a budget-friendly pick for Cyber Monday",
+       "url": "https://www.windowscentral.com/hardware/laptops/lenovo-ideapad-slim-3x-budget-friendly-early-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Budget pick ASUS Vivobook X1404VAP Core 5 · 8GB/256GB$539 at Mojitech 14 shops stock it · 90-day low $527 Why: The cheapest new ASUS laptop",
+       "title": "ASUS Laptop Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/asus-laptop-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "›What is the cheapest price for the Lenovo Thinkpad T16 G2 16GB / 512GB in Lebanon? ... VAT Lenovo ThinkPad T16 Gen 2 21HJS7DL00 –",
+       "title": "Lenovo Thinkpad T16 G2 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-thinkpad-t16-g2-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "As of 3 Dec 2026, the Lenovo ThinkPad T16 G3 16GB/512GB costs from $1,689 at Mojitech to $1,943 at the shops in Lebanon that have",
+       "title": "Lenovo ThinkPad T16 G3 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/9d9e5753-8ef7-4319-96e1-227beb3eb221"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.trusttechnologylb.com",
+       "ref_id": "turn0search3",
+       "snippet": "# How to choose a university laptop in Lebanon (2026) ... Computer science sits in between: prioritize 16GB RAM and a fast SSD over a",
+       "title": "How to choose a university laptop in Lebanon (2026) – Trust Technology · Trust Technology",
+       "url": "https://www.trusttechnologylb.com/guides/best-laptop-university-students-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "Lenovo ThinkPad E16 Gen 3 21ST0014ED AMD Ryzen 7 250 16GB RAM 512GB SSD WUXGA Laptop 16\" (New) | Laptops King | $1,075$1,140 | View",
+       "title": "Lenovo Thinkpad E16 G3 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/5f70ce50-ef53-4c0a-b242-30e262dfabdb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search5",
+       "snippet": "For most developers in Lebanon, the best programming laptop has at least 16GB of RAM, a fast SSD (512GB or more), and a recent-generation CPU,",
+       "title": "Best Laptops for Programming & Developers in Lebanon",
+       "url": "https://lebtechlb.com/guides/best-laptop-programming-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "ar-lb.com",
+       "ref_id": "turn0search6",
+       "snippet": "# Lenovo ThinkPad E16 Gen 3 21ST0014ED Laptop Ryzen 7 250, 16GB DDR5, 512GB NVMe SSD, 16″ WUXGA, Brand New ... Across Lebanon, usually 1–3",
+       "title": "Lenovo ThinkPad E16 Gen 3 21ST0014ED | Price in Lebanon – AR ELECTRONICS",
+       "url": "https://ar-lb.com/products/lenovo-thinkpad-e16-gen-3-21st0014ed-laptop-ryzen-7-250-16gb-ddr5-512gb-nvme-ssd-16-wuxga-brand-new"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn0search7",
+       "snippet": "Image: Lenovo ThinkPad E16 G1 Ryzen 5-7530U, 16GB, 512GB ... # Lenovo ThinkPad E16 G1 Ryzen 5-7530U, 16GB, 512GB",
+       "title": "Lenovo ThinkPad E16 G1 Ryzen 5-7530U | IT Promax Store",
+       "url": "https://itpromax.store/product/lenovo-thinkpad-e16-g1-ryzen-5-7530u-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.csd.uwo.ca",
+       "ref_id": "turn0search8",
+       "snippet": "We are occasionally approached by prospective students looking for advice on what sort of a laptop to purchase to pursue a degree in Computer Science.",
+       "title": "Computer Requirements - Computer Science - Western University",
+       "url": "https://www.csd.uwo.ca/undergraduate/future/computer_requirements.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "gammalb.com",
+       "ref_id": "turn0search9",
+       "snippet": "### Lenovo ThinkPad E14 G5 Ryzen 7-7730U, 16GB, 5126GB",
+       "title": "Lenovo Laptops in Lebanon | Best Prices & Models | Gamma Computers",
+       "url": "https://gammalb.com/lenovo-laptops-in-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "Asus VIVOBOOK S16 M3607GA IS99T | $1,440 | CompuWorld Lebanon | 2 ... C58256 14\" Laptop 256GB 8GB RAM⁩، ⁨Asus Vivobook 15 X1504VA NJ1924 15.6\"",
+       "title": "سعر لابتوب أسوس (Asus laptop) في لبنان (كانون الأول 2026)",
+       "url": "https://onesouqlb.com/ar/guides/asus-laptop-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn0search11",
+       "snippet": "* Image: Lenovo ThinkPad E14 Gen 7 Laptop – Ryzen 7 250, 16GB DDR5 RAM, 512GB SSD, 14\" Image: Lenovo ThinkPad E14 Gen 7 Laptop",
+       "title": "Lenovo Laptops in Lebanon | ThinkPad & IdeaPad | iSolved IT",
+       "url": "https://isolvedit.me/collections/lenovo-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "cecs.utk.edu",
+       "ref_id": "turn0search18",
+       "snippet": "Laptop Requirements ... <th>WINDOWS PC<br>(strongly recommended)</th> ... <td><b>RECOMMENDED</b><br>Minimum Mac OS 15 (Sequoia)</td> ... <td><b>MINIMUM</b><br>16 GB RAM</td>",
+       "title": "Laptop Requirements",
+       "url": "https://cecs.utk.edu/wp-content/uploads/2026/03/2025-2026-Laptop-Specifications.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.usm.edu",
+       "ref_id": "turn0search19",
+       "snippet": "**Students in all CSCE majors are strongly encouraged to have regular access to a reliable laptop or computer. ... | Memory (RAM) | 16 GB",
+       "title": "Recommended Laptop Configuration",
+       "url": "https://www.usm.edu/computing-sciences-computer-engineering/_files/laptop-configuration-rem.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "bpb-eu-w2.wpmucdn.com",
+       "ref_id": "turn0search20",
+       "snippet": "# University of Reading Department of Computer Science ... For an undergraduate Computer Science student, having a laptop that can handle a variety of tasks",
+       "title": "2025-05-20\n\n# University of Reading Department of",
+       "url": "https://bpb-eu-w2.wpmucdn.com/blogs.reading.ac.uk/dist/c/259/files/2025/05/CS_Spec.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ecs.baylor.edu",
+       "ref_id": "turn0search21",
+       "snippet": "Incoming Computer Science, Data Science and Informatics students are required to have a laptop computer. ... - 16GB+ of system memory ... **Required Laptop OS:",
+       "title": "# EQUIPMENT RECOMMENDATIONS FOR INCOMING COMPUTER SCIENCE, DATA SCIENCE & BIOINFORMATICS STUDENTS",
+       "url": "https://www.ecs.baylor.edu/sites/g/files/ecbvkj776/files/2024-06/CS%20%26%20INF%20Equipment%20Recommendations%202024.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ut.edu",
+       "ref_id": "turn0search22",
+       "snippet": "The University of Tampa ... The table below lists the minimum and recommended laptop requirements for students taking computer science courses: ... | Memory |",
+       "title": "Laptop Requirements",
+       "url": "https://www.ut.edu/content/dam/ut/uploadedFiles/Academics/CSSME/Computer%20Science/ComputerScienceLaptopSpecs.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "dd54fg6izixkl.cloudfront.net",
+       "ref_id": "turn0search23",
+       "snippet": "The Computer Science Department recommends the following laptop computer configurations for students. ... VMWare Workstation (Windows, Linux) and VMWare Fusion (MacOS) is provided free of",
+       "title": "# Laptop Requirements",
+       "url": "https://dd54fg6izixkl.cloudfront.net/Assets/csudh-sites/csc/docs/Student-Documents/Laptop-Requirements.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit24",
+       "snippet": "MacBook M2 or Lenovo Thinkpad ... I have the lenovo yoga 7 ryzen 5 ai 16 gb ram 512 gb I really recommend (has a",
+       "title": "Laptop Recommendations and where to buy in lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1qdf9uz/laptop_recommendations_and_where_to_buy_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "I'm a psychology uni student, I'm searching for a Thinkpad laptop that suits my needs: ... Hello there, i recently bought a T14 gen1 for",
+       "title": "Thinkpad recommendations for psychology student.",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1s72iqe/thinkpad_recommendations_for_psychology_student/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube26",
+       "snippet": "# Asus Vivobook 14 M1402IA-IB56 Ryzen 5 4600h Vga Radeon 14\" Laptop Hands-on ... #asus #vivobook #vivobook14 #business #laptop #backlitkeyboard #14inch #ryzen5 #ryzen4000series #ryzen5_4000_series #16",
+       "title": "Asus Vivobook 14 M1402IA-IB56 Ryzen 5 4600h Vga Radeon 14\" Laptop Hands-on - YouTube",
+       "url": "https://www.youtube.com/watch?v=tmlJU9GWm2A"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "I’m looking for a Lenovo t14 second gen with an amd processor. ... I have thinkpad E14 gen2 with ryzen 5 5500U (6C/12T) ... 512/16",
+       "title": "Thinkpad t14 (gen2) amd 300usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1wvb29r/thinkpad_t14_gen2_amd_300usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube28",
+       "snippet": "# Lenovo - ThinkPad E16 Gen2 16\" WUXGA Laptop - AMD Ryzen 7 with 16GB Memory - 512GB SSD - Windows 11",
+       "title": "Lenovo - ThinkPad E16 Gen2 16\" WUXGA Laptop - AMD Ryzen 7 with 16GB Memory - 512GB SSD - Windows 11 - YouTube",
+       "url": "https://www.youtube.com/watch?v=0FlWg1gSfBE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit29",
+       "snippet": "Lenovo ThinkPad E14 Gen 2 for sale ✅ Processor: Ryzen 5 Pro 4650U (6C/12T, 2.1 GHz up to 4.0 GHz ) ✅ Ram: 16GB DDR4",
+       "title": "Lenovo ThinkPad E14 Gen 2 - 240 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1wqutiq/lenovo_thinkpad_e14_gen_2_240_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "An SSD of 1TB is recommended and I will need a minimum of 16GB of RAM. ... If you are fine with buying from a",
+       "title": "I need a laptop. 1500 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1fmpzpw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news31",
+       "snippet": "Just about any of them will make a suitable laptop for programming, but I've selected the T16 as the best pick for most users. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mlpXUOr5r8OgGgqnXK-JctqmFbZQQdFF747d3pXhc9g2kR2G81G8CvvFbBrqkMhKc6zmgqDMwZe-TP1HA-Q6k6celroOjDkP_810Bwjirzzcjaoh7gufj4oIcV7-eRkp",
+       "title": "Best laptops for programming of 2026",
+       "url": "https://www.techradar.com/news/best-laptop-for-programming"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn0news32",
+       "snippet": "How to choose a laptop for programming ... 16GB will give you headroom for most development requirements, including AI coding tools. ... MacBooks and some",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TvCUd-30H2TgE0dfiJObgcXVYpVb0uGvhrhDRm3TPBfdF1OfMcw6Ez1LSMan8r8u9stGLm_L94IuDP1MoC7hphRJTXunl-BxLlmIMuhRLCT9IdETOke4OkLuhvoskPu8",
+       "title": "How to choose a laptop for programming",
+       "url": "https://www.itpro.com/hardware/laptops/360012/4-best-laptops-for-programming"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit34",
+       "snippet": "For a MacBook, Apple silicon is very capable too, but I'd check your university's software requirements first because some CIS programs may use Windows-specific software.",
+       "title": "What computer to get for Computer Information Systems",
+       "url": "https://www.reddit.com/r/MRU/comments/1w1bqhz/what_computer_to_get_for_computer_information/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit38",
+       "snippet": "Hi, so my ceo told me to pick a laptop for work under 1k, I told him to get this t16 gen1 from a reputable",
+       "title": "Did I get scammed? (new T16 with broken key and slow performance)",
+       "url": "https://www.reddit.com/r/thinkpad/comments/14b52v4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit39",
+       "snippet": "For anything that requires large amounts of GPU or GPU performance you will be required to run your code on a University server anyway, so",
+       "title": "Hi, I'm starting a computer science degree in September, and I'm not sure what laptop to get",
+       "url": "https://www.reddit.com/r/computers/comments/1kgr55s"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit40",
+       "snippet": "I’m pursuing a bachelor degree in Computer Science next year and currently I do all my coding from a Windows desktop. I would need a",
+       "title": "Do I need a Mac for CS",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1h2knjh"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit41",
+       "snippet": "Macs are frequently the standard company issue developer laptop now. 10 years ago the story would be different but now the industry standard software in",
+       "title": "What laptop should I get as an incoming cs freshman",
+       "url": "https://www.reddit.com/r/laptops/comments/1ctu1g7"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search42",
+       "snippet": "Screen size | 13.3″ | 14.1″ | 15.6″ | 16″ ... The ThinkPad Yoga is an Ultrabook-class convertible device that functions as both a laptop",
+       "title": "ThinkPad",
+       "url": "https://en.wikipedia.org/wiki/ThinkPad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit43",
+       "snippet": "1) **ThinkPad T14 Gen 2 FHD 2.3 GHz Ryzen 5 PRO 5650U 16GB 256GB SSD US $360.99** **2) Lenovo ThinkPad P14s Gen 4 Black FHD+",
+       "title": "Which thinkpad to buy?",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1upa9m4/which_thinkpad_to_buy/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"F1605VA\" \"16GB\" \"512GB\" Lebanon $ laptop ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"F1605VA\" \"16GB\" \"512GB\" Lebanon $ laptop",
+       "\"ThinkPad E14\" \"16GB\" \"512GB\" price Lebanon laptop",
+       "site:pcandparts.com laptop 16gb 512gb vivobook"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "The lowest price for Lenovo ThinkPad E14 Gen 7 (Core 7 240H, 16GB, 512GB) in Lebanon today is $990 (≈ 88,605,000 LBP) at Mojitech, compared",
+       "title": "Lenovo ThinkPad E14 Gen 7 (Core 7 240H, 16GB, 512GB) Price in Lebanon — $990 | Compare 5 Stores",
+       "url": "https://onesouqlb.com/product/3330-lenovo-thinkpad-e14-gen-7-core-7-240h-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "As of 16 Nov 2026, the Lenovo ThinkPad E14 16GB/512GB costs from $949 at Mojitech to $1,225 at the shops in Lebanon that have it",
+       "title": "Lenovo ThinkPad E14 Core 7, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/71867ebc-fbd9-48bf-8388-cb2d4692cc02"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search2",
+       "snippet": "›What is the cheapest price for the Lenovo Thinkpad E14 16GB / 512GB in Lebanon? ... VAT Lenovo ThinkPad E14 G7 Business Laptop - Core",
+       "title": "Lenovo Thinkpad E14 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-thinkpad-e14-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search3",
+       "snippet": "›What is the cheapest price for the Lenovo Thinkpad E14 G5 16GB / 512GB in Lebanon? ... ›Has the price of the Lenovo Thinkpad E14",
+       "title": "Lenovo Thinkpad E14 G5 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-thinkpad-e14-g5-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "As of 25 Nov 2026, the Thinkpad E14 G7 16GB/512GB costs from $965 at CompuWorld to $1,093 at the shops in Lebanon that have it",
+       "title": "Thinkpad E14 G7 Ryzen 7, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/fa654e29-ffdd-4038-bb03-acc7adce7eb6"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search5",
+       "snippet": "As of 24 Nov 2026, the Lenovo ThinkPad E14 G8 16GB/512GB costs from $1,331 at Ayoub Computers to $1,400 at the shops in Lebanon that",
+       "title": "Lenovo ThinkPad E14 G8 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2228b74b-4102-4e40-9375-4d584ca60867"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn1search6",
+       "snippet": "›What is the cheapest price for the Thinkpad E14 G7 16GB / 512GB in Lebanon? ... WUXGA (1920 x 1200), VGA AMD Radeon 780M, Software",
+       "title": "Thinkpad E14 G7 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/laptop/thinkpad-e14-g7-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn1search7",
+       "snippet": "ASUS Vivobook 16 F1605VA-WS74 - 16\" - Core i7-1355U - 16GB Ram - 512GB SSD - Intel Graphics you're viewing this | 961Souq | $720$755+VAT",
+       "title": "ASUS Vivobook F1605va 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/601c8b16-f81e-41ba-b9f7-474735d7ef0e"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search8",
+       "snippet": "As of 1 Nov 2026, the Lenovo ThinkPad E14 G7 16GB/512GB costs from $999 at Mojitech to $1,275 across 15 shops in Lebanon. ... Lowest",
+       "title": "Lenovo ThinkPad E14 G7 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2ebcd99d-2f4e-4268-81e0-21ba45fbcb6b"
+      },
+      {
+       "type": "text_result",
+       "domain": "ncslb.com",
+       "ref_id": "turn1search9",
+       "snippet": "Home/Laptops in Lebanon/ASUS Vivobook 16 F1605VA-WS74 Laptop ... The ASUS Vivobook 16 F1605VA-WS74 pairs an Intel Core i7-1355U processor with 16GB of DDR4 memory, a",
+       "title": "ASUS Vivobook 16 i7-1355U 16GB 512GB Laptop | NCS Lebanon",
+       "url": "https://ncslb.com/products/asus-vivobook-16-f1605va-ws74-laptop-core-i7-1355u-16gb-512gb-ssd-16-inch-fhd"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search10",
+       "snippet": "As of 4 Nov 2026, the Lenovo Thinkpad E14 G7 16GB costs from $949 at Global Eye Solutions to $989 at the shops in Lebanon",
+       "title": "Lenovo Thinkpad E14 G7 Core 7, 16GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/647393b5-79b4-45df-b597-df87cc2a4f78"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search11",
+       "snippet": "Image: 961souq logo 961souq In stock ASUS Vivobook 16 F1605VA-WS74 - 16\" - Core i7-1355U - 16GB Ram - 512GB SSD - Intel Graphics",
+       "title": "ASUS Vivobook 16 F1605VA-WS74 - 16\" - Core i7-1355U - 16GB Ram - 512GB SSD - Intel Graphics price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/asus/asus-vivobook-16-f1605va-ws74-16-core-i7-1355u-16gb-ram-p3489513"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn1search12",
+       "snippet": "| 816510 | Notebook Asus F1605VA-WS74 I7 1355U/16/512/16\" Preto | 652.00 | ... | 845533 | Notebook ASUS Vivobook 16.0\" WUXGA Intel Core i9-13900H 16GB",
+       "title": "Lista de precios",
+       "url": "https://manuals.plus/m/484fe0caecb616a56f1e8caf32267946840c1a5765fbd9d7fca93f9542f15ec4.pdf#page=54"
+      },
+      {
+       "type": "text_result",
+       "domain": "itcraftstore.com",
+       "ref_id": "turn1search13",
+       "snippet": "| Image placeholder | LENOVO THINKPAD E14 G8 21Y60041TX U5-325 16GB 512GB SSD 14\" FDOS | Lenovo | 3 | 1.454,75 USD | ... |",
+       "title": "Product listing – Laptop computers",
+       "url": "https://itcraftstore.com/k/notebook/1798/stok/sayfa-1/d_pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage.googleapis.com",
+       "ref_id": "turn1search14",
+       "snippet": "# ASUS Vivobook 16 F1605VA-MB312W ... Three views of the ASUS Vivobook 16 laptop in Indie Black: ... <tr><td>Storage</td><td>512GB PCIe Gen4 M.2 SSD | 1x",
+       "title": "Vivobook 16 F1605VA-MB312W - 90NB10N3-M00D70",
+       "url": "https://storage.googleapis.com/static-shops/products/document/f035a826310cd16f4014a8ac5b48c940e3ae.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn1search15",
+       "snippet": "| 93090 | 197105808041 | LAPTOP ASUS F1605VA-WS74 VIVOBOOK 16\" WUXGA I7-1355U | 2.00 | 710.00 | | ... | 93363 | 199272184157 | LENOVO",
+       "title": "P:\\PROFIT\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/a2c2b2ed-ac14-453a-9669-23d9be187a20/CHAGUARAMOS%20TECNO%2009-03-2026.pdf?ver=1773069034625#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn1search16",
+       "snippet": "| 62451491 | 198415975584 | HP 15.6\" FHD TOUCHSCREEN INTEL CORE i7-16GB RAM 512GB SSD | 1.00 | 999.00 | 15 DÍAS | ... |",
+       "title": "P:\\PROFIT_A\\REPORTS\\xjrart_BOLE.FRX",
+       "url": "https://img1.wsimg.com/blobby/go/3935d194-8487-4ef5-b5f5-8874d01cfca6/downloads/6fcb43b3-2d01-4213-bc2b-ea26a603e44e/BOLEITA%20TECNO-HOGAR%2018-12-25.pdf?ver=1766071569681#page=35"
+      },
+      {
+       "type": "text_result",
+       "domain": "supertechwebstore.com",
+       "ref_id": "turn1search17",
+       "snippet": "# Lenovo ThinkPad E14 Gen 5 Intel Core i7-13700H 16GB RAM 512GB SSD Arabic 1 Year – 21JK00DAGR ... **Lenovo ThinkPad E14 Gen 5 Intel",
+       "title": "SUPERTECH WEB STORE",
+       "url": "https://supertechwebstore.com/product/lenovo-thinkpad-e14-gen-5-intel-core-i7-13700h-16gb-ram-512gb-ssd-arabic-1-year-21jk00dagr?action=genpdf&id=52669#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube18",
+       "snippet": "# 🟢 ThinkPad E14 Gen 7 / Core 5 220U / 16GB / M.2 512GB / 14\" WUXGA IPS / ≈ 22-Month Manufacturer W... ...",
+       "title": "🟢 ThinkPad E14 Gen 7 / Core 5 220U / 16GB / M.2 512GB / 14\" WUXGA IPS / ≈ 22-Month Manufacturer W... - YouTube",
+       "url": "https://www.youtube.com/watch?v=oSg4bdaaIBM"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit19",
+       "snippet": "I found refurb e14 gen 3 with r5 5500u, 16gb ram, 512gb ssd for $260. my budget is around $300 so i thought this one",
+       "title": "need advice for buying laptop",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1wibw38/need_advice_for_buying_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news24",
+       "snippet": "Lenovo ThinkPad E14 Gen 6 laptop review ... Processor: Intel Core Ultra 7 155U (12 cores, up to 4.8 GHz)Graphics: Integrated Intel GraphicsMemory: 16GB DDR5,",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/D7c8WpG7V8Axi9YC9eSGDN-845-80.jpg",
+       "title": "Lenovo ThinkPad E14 Gen 6 laptop review",
+       "url": "https://www.techradar.com/pro/lenovo-thinkpad-e14-gen-6-laptop-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube27",
+       "snippet": "Lenovo ThinkPad E14 Unboxing || ThinkPad E14 Unboxing LENOVO THINKPAD E14 CORE I5-10210U / 8GB RAM / 1TB HDD INTEL HD GRAPHICS 14'' FHD WIN10",
+       "title": "Lenovo ThinkPad E14 Unboxing || ThinkPad E14 Unboxing ||  NPRS Tech and Vlogs - YouTube",
+       "url": "https://www.youtube.com/watch?v=CKzcKsPSSwU"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn1news33",
+       "snippet": "[Image 16: Lenovo ThinkPad E14 Gen 5 review] ... CPU: Intel Core i7-1355U | GPU: Intel Iris Xe | RAM: 16GB | Storage: 512GB PCIe",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/EbZN4E4a6GPAy3UBeKL3en-845-80.jpg",
+       "title": "I found the 6 best business laptops for 2025 based on our expert testing and reviews",
+       "url": "https://www.laptopmag.com/articles/best-business-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn1news34",
+       "snippet": "[Image 26: Lenovo Winter Clearance sale -Lenovo ThinkPad E14 Gen 5 laptop] ... CPU: Intel Core i7-1355U | GPU: Intel Iris Xe integrated graphics |",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/aSkwXvx66Tez47Pdx8vFwm-845-80.jpg",
+       "title": "Power, battery life, and value - these are the 5 best laptops under $1,000 right now",
+       "url": "https://www.laptopmag.com/articles/best-laptops-under-1000"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn1news35",
+       "snippet": "The best budget business laptopFor under $1,000, the Lenovo ThinkPad E14 Gen 5 is an excellent choice for budget-conscious businesses. ... CPU: Intel Core Ultra",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Aj3HHFaQm16YXmA4lBGUS_nY2eGEejdpc_ATnOS9pvgOBcCZ31hIcti0fPh_-Q7KgDaRltqHol6grwkniLbx0gEMp1Le0vQdkfkB78dlZ_GoOSSDYqWFnF3t0ipJryoZ",
+       "title": "I found the 6 best business laptops based on our expert testing and reviews",
+       "url": "https://www.laptopmag.com/laptops/best-business-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn1news36",
+       "snippet": "CPU: Apple M4 | GPU: Apple M4 | RAM: 16GB | Storage: 256GB SSD | Display: 13.6 inches, 2560 x 1664-pixel | Size: 11.97 x",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6dlg1Y81AxMrBPRWUQJOTTkvC6Itfvoaw9EKhuYzpiqc3g5814RTzYHO1u0TzqOG_mddaovP4A7pdgXFfYw43OxBZenAVUAZX7Tk-XtHl_IAn1_79T_8weTu_fTeJSRy",
+       "title": "I found the 6 best business laptops for 2025 based on our expert testing and reviews",
+       "url": "https://www.laptopmag.com/articles/best-business-laptop"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news37",
+       "snippet": "This laptop has an impressive spec for the price, with an AMD Ryzen AI 7 350 CPU, 32GB of RAM and a 1TB SSD. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/t7dSLSBQyOMIhaGEe5Uj8XpGWxz-5P68vIC3RhCwr7RnHJ8BRXGeMUajXMCAGCx9KGp_ZYFXPyfjWpbtnAl30r9ACfJUZYsImTj9LOO--vYI6R2caF2oIo59NKWwQC1f",
+       "title": "Lenovo Black Friday laptop sales 2025 in Australia: great deals are still available at up to 46% off",
+       "url": "https://www.techradar.com/black-friday/lenovo-australia-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 568",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/so_r25-HJZHK_9hyvw9D9qVdVg2SY3RJDxuqU9ZDjKyyzejzFFhMWRq9ugiovsA4M3px2YlBSBYlpj_ppLshEtSmaorZLQtlm6Xodh3N5PNxFN-NeKeZHGHYH9EZT5BB3zJEdsOW_VVoyAAcuLabUw",
+       "title": "Best Lenovo Laptops of [current year] - High Performance and Quality – iSolved IT Solutions",
+       "url": "https://isolvedit.me/collections/lenovo-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "ar-lb.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 293",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/x1oweR1mdv3rXIHcbJTOyEk5z66FN_lEHrrD2cd1tnTQ-cDf6JgrM7AU-gOSVc7JD_Ta2hCbqwx0C8GSIh4X9QkKRXCe4ZGyLReAPgsTt9h3UcnkVOxG7dpmaY5MFdYTEiRbrOKYgXELDCb_ceFpWQ",
+       "title": "Lenovo ThinkPad E16 Gen 3 21ST0014ED | Price in Lebanon – AR ELECTRONICS",
+       "url": "https://ar-lb.com/products/lenovo-thinkpad-e16-gen-3-21st0014ed-laptop-ryzen-7-250-16gb-ddr5-512gb-nvme-ssd-16-wuxga-brand-new"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 168",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mz91WuO4vzQB83QNeyshZJBqdforzf7exubLo4v1HwHOOc-7-7w-cDBT1kEZ6K7OEF4Mtb_etoVph7D2ETJWtw",
+       "title": "ASUS Laptop Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/asus-laptop-price-lebanon"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current options and availability in Lebanon, along with the specifications that matter for a computer science degree."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:32:14.102Z",
+     "received": "2026-12-05T14:32:42.334Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Up to $700. Programming (VS Code, Python, Java), a couple of virtual machines, streaming. Thanks. Windows suits him better than a Mac. To save money, used or refurbished is fine too if it's in good shape. Anything better for the same money?",
+   "reply": "Yes. For his combination of programming and **two virtual machines**, I’d choose a used business laptop with **32 GB of RAM** over the new 16 GB Vivobook I suggested earlier. The extra memory will give Windows and both VMs more room to run at the same time.\n\nMy first choice to investigate is a **used Dell Latitude 7430** with a 12th-generation Core i7, **32 GB RAM and a 512 GB SSD**. A Lebanese price comparison lists one at **$530**; it has a 14-inch Full HD touchscreen and is listed with Windows. That leaves room in the budget if the battery needs replacing or he later wants more storage. Confirm availability, condition, warranty and the final price with the seller—the listing is for a used unit. [See the Latitude 7430 listing](https://lebtechlb.com/product/8f1aa190-b92f-4ea8-a1ff-993d556bbcfb)\n\nA second option is the **used ThinkPad T14s Gen 2**: iSolved lists an 11th-generation Core i7 version with **32 GB RAM and a 256 GB SSD for $550**, including VAT. The seller says its used laptops are tested and come with a six-month warranty. I’d ask what it would cost to upgrade the SSD to at least 512 GB, since VM files can fill 256 GB quickly. [See iSolved’s used laptop list](https://isolvedit.me/pages/used-business-laptops-lebanon)\n\nBefore paying for either, I’d ask the shop to demonstrate:\n\n- **Battery health:** request a Windows battery report and compare full-charge capacity with design capacity; aim for roughly 80% or better.\n- **Windows 11 activation** and that hardware virtualization is enabled in the BIOS.\n- The screen, keyboard, ports, webcam, Wi-Fi and charger, plus the seller’s written warranty and return terms.\n\nI’d pick the **Latitude 7430** if it passes those checks: its 32 GB RAM and 512 GB SSD are the best fit of these two as listed. The ThinkPad becomes particularly attractive if iSolved can upgrade its storage within budget and he prefers its keyboard.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:32:42.427Z",
+   "replied_at": "2026-12-05T14:33:10.000Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon refurbished ThinkPad T14 32GB 512GB laptop price windows ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon refurbished ThinkPad T14 32GB 512GB laptop price windows",
+       "Lebanon refurbished dell latitude 32gb 512gb laptop i7 price warranty",
+       "site:isolvedit.me refurbished 32GB 512GB thinkpad laptop Lebanon",
+       "Lebanon refurbished laptop 32gb ram latitude thinkpad $ 2026"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news12",
+       "snippet": "It has 8GB of LPDDR5X memory running at 7467 MT/s, listed as onboard, and a 61.2Wh integrated battery. ... The warranty is a 12-month mail-in",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Qgyg4T1NebsoThCRe735aA2qxfrYk1I2PJEyl6KGaucYmqc5q61EEh89lzdukH5lUEJ8OdN3OInFtQKwTybDBdwwWow4zjLKh4fn8qrZtBgtmHu9EvnHupWfpBVoCl7U",
+       "title": "Dell's 14S laptop is at its cheapest ever, and you don't need to be a student to grab it for $499.99",
+       "url": "https://www.techradar.com/pro/dells-14s-laptop-is-at-its-cheapest-ever-and-you-dont-need-to-be-a-student-to-grab-it-for-usd499-99"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news13",
+       "snippet": "Date: Fri Dec 4 02:02:57 2026 UTC ... MacBook Neo 13-inch (Certified Refurbished, Silver) | A18 Pro / 8GB RAM / 512GB SSD: was $1249",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_nS39oilfQasnSDUiUZhSmLHa9Qkqa6rmeNRejXrECdBviEMFAbfZ1QFZv2J7XXyy1KRvyZhRm6Y2WV7f64WTUlTnwdzggq-mxSz8QTskmGDs6M1CsKozd7oBSZJtW5Z",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search0",
+       "snippet": "As of 20 Nov 2026, the Lenovo ThinkPad T14 G6 32GB/512GB costs from $1,850 at Pixel Zones and Mediatech LB to $2,099 across 3 shops",
+       "title": "Lenovo ThinkPad T14 G6 32GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bb81e5d0-731b-462f-a125-1abc24643e80"
+      },
+      {
+       "type": "text_result",
+       "domain": "electromania-lb.com",
+       "ref_id": "turn2search1",
+       "snippet": "### Dell Latitude 5521 - Refurb ... ### Lenovo ThinkPad P50 - Refurb",
+       "title": "Refurbished Laptops in Lebanon with Warranty – Electromania.lb",
+       "url": "https://electromania-lb.com/collections/refurbished-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search2",
+       "snippet": "Image: Used Laptop Dell Latitude 7430 CPU Intel Core I7 1265U 12TH Gen RAM 32GB DDR4 Nvme 512GB GPU Integrated Intel Iris Xe Graphics Screen",
+       "title": "Dell Latitude 7430 i7, 32GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/8f1aa190-b92f-4ea8-a1ff-993d556bbcfb"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn2search3",
+       "snippet": "Lenovo ThinkPad T490 | Core i7 8th Gen | 32GB | 512GB | $295 ... ### How much is a used business laptop in Lebanon?",
+       "title": "Used ThinkPad & EliteBook Laptops in Lebanon | iSolved IT",
+       "url": "https://isolvedit.me/pages/used-business-laptops-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn2search4",
+       "snippet": "# Lenovo ThinkPad T14 21ML008NUS 14\" IPS Touch Screen, Core Ultra 7 165U vPro, 32GB RAM, 512GB NVMe, Windows 11 Pro ... Fast Delivery in",
+       "title": "Lenovo ThinkPad T14 21ML008NUS 14\" Touch 32GB 512GB Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/products/lenovo-thinkpad-t14-21ml008nus-laptop-core-ultra-7-165u-vpro-32gb-512gb-touch"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn2search5",
+       "snippet": "### Dell Laptop Latitude 3410 I5-10310U 1.7GHZ, 8GB-256GB- WIN11 Pro-FHD, 14″ ... ### Lenovo ThinkPad L390 i5-8265U, 8GB, 256GB, Used ... ### Dell Latitude 7410",
+       "title": "Laptops Used – Shop online in Lebanon | IT Promax",
+       "url": "https://itpromax.store/en/c/laptops-used"
+      },
+      {
+       "type": "text_result",
+       "domain": "telerock-lb.com",
+       "ref_id": "turn2search6",
+       "snippet": "Image: Dell Latitude 2in1 7430 Core I7-12th Gen -32GB Ram -512GB NVMe -Flip & Touch Image: Dell Latitude 2in1 7430 Core I7-12th Gen -32GB Ram",
+       "title": "Dell Latitude 2in1 7430 Core I7-12th Gen -32GB Ram -512GB NVMe -Flip &",
+       "url": "https://telerock-lb.com/products/dell-latitude-2in1-7430-core-i7-12th-gen-32gb-ram-512gb-nvme-flip-touch"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.advantec.com.lb",
+       "ref_id": "turn2search7",
+       "snippet": "# Dell Latitude 5330 – Intel Core i7 12th Gen, 32GB RAM, 256GB NVMe SSD, 13.3″ ... Dell Latitude 5330 laptop, used, checked and tested",
+       "title": "Dell Latitude 5330 – Intel Core i7 12th Gen, 32GB RAM, 256GB NVMe SSD, 13.3″ – Advantec",
+       "url": "https://www.advantec.com.lb/product/dell-latitude-5330-intel-core-i7-12th-gen-32gb-ram-256gb-nvme-ssd-13-3/"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn2search8",
+       "snippet": "Pay cash on delivery anywhere in Lebanon. ... ### Lenovo ThinkPad E14 i7-1265U, 16GB, 256GB, Used ... ### Dell Latitude 7320 i7-1165G7, 32GB, 256GB Used",
+       "title": "Laptops Used – Shop online in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/index.php/en/c/laptops-used"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn2search9",
+       "snippet": "Lenovo THINKPAD T14 G3 Core i5-1235U 1.3GHz 16GB 512GB SSD 14″ WUXGA (1920×1200) TOUCHSCREEN Intel Iris Xe Graphics MIL-STD-810H Thunder Black WIN11 IR Webcam Backlit",
+       "title": "Lenovo Thinkpad T14 G3 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/1ff32b47-e968-453a-b1b6-dfed6eafd0ca"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn2search10",
+       "snippet": "The lowest price for Dell Latitude 5420 (Intel Core i7 11th Gen, 16GB, 512GB) in Lebanon today is $399 (≈ 35,711,000 LBP) at Laptops King.",
+       "title": "Dell Latitude 5420 (Intel Core i7 11th Gen, 16GB, 512GB) Price in Lebanon — $399",
+       "url": "https://onesouqlb.com/product/1047-dell-latitude-5420-intel-core-i7-11th-gen-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "duxcomputers.com",
+       "ref_id": "turn2search11",
+       "snippet": "All products 503 SPECIAL DEALS 15 Laptops 26 Gaming Laptops 14 Apple–MacBook 30 Refurbished laptops 11 Desktops PCs-Gaming PCs 8 Gaming consoles 10 Multimedia 37",
+       "title": "Refurbished laptops in Lebanon | DUX COMPUTERS",
+       "url": "https://duxcomputers.com/categories/refurbished-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit14",
+       "snippet": "[Friday October 23 2026] [+5 votes] ... get a used thinkpad, something that's i5 newer than 8th generation and with 16gb or higher ram ...",
+       "title": "Can someone recommend a good budget laptop that I can use for work?",
+       "url": "https://www.reddit.com/r/lebanonLounge/comments/1xd99wh/can_someone_recommend_a_good_budget_laptop_that_i/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube15",
+       "snippet": "# Dell Latitude 5320 Core i7-1185G7 VGA Iris Xe Touch Laptop Preview ... #dell #latitude #laptop #13inch #corei7 #i7 #i711thgen #32gbram #512gbssdnvme #1tbssdnvme #ssdnvme #irisxe",
+       "title": "Dell Latitude 5320 Core i7-1185G7 VGA Iris Xe Touch Laptop Preview - YouTube",
+       "url": "https://www.youtube.com/watch?v=Ggkm1tREQuw"
+      },
+      {
+       "type": "text_result",
+       "domain": "ifixlb.com",
+       "ref_id": "turn2search16",
+       "snippet": "| Dell | Latitude 5480 | 14 INCH | C.I5 6TH (HQ) | 8GB | 256GB | | 1 | $139 | 1387 | ...",
+       "title": "CHECK MORE PAGES",
+       "url": "https://ifixlb.com/storage/2025/07/NEW-LIST-WIN.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "importedbrands.ca",
+       "ref_id": "turn2search17",
+       "snippet": "•512GB M.2 PCIe SSD ... •WINDOWS 11 PRO | $452 | Refurbished (A) ... 3 | NB-LE-749 | Lenovo ThinkPad T14 ... •32GB",
+       "title": "IBC's WHOLESALE PRICE LIST (USD)  |  |  |  |  | Wednesday, June 11, 2025",
+       "url": "https://importedbrands.ca/wp-content/uploads/Price_List/IBCdealer_pricelist_us.pdf?srsltid=AfmBOorVl65YDvabnffzLjRxMJubjX7abZE3m4LFOLeLwRqqqBqaY1LN#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit18",
+       "snippet": "[Sunday September 13 2026] [+5 votes] ... I refurbish laptops myself so I think I can help. ... Minimum 16gb RAM and try to look",
+       "title": "Want to shop for a used laptop but no trust",
+       "url": "https://www.reddit.com/r/lebanon/comments/1wfexry/want_to_shop_for_a_used_laptop_but_no_trust/"
+      },
+      {
+       "type": "text_result",
+       "domain": "importedbrands.ca",
+       "ref_id": "turn2search19",
+       "snippet": "**Date:** Wednesday, August 26, 2026 ... | 6 | NB-LE-675 | Lenovo ThinkPad T14 (GEN 1) | $290 | Refurbished (A) | ... | 6",
+       "title": "# RenewedIT Wholesale Price List (USD)",
+       "url": "https://importedbrands.ca/wp-content/uploads/Price_List/IBCdealer_pricelist_us.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit20",
+       "snippet": "I have a dell latitude 3520 i5-11 gen with 512gb SSD up for sale. ... ask him if its availbe its good but you could",
+       "title": "Anyone selling a laptop for 300-400 USD $?",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1w7jqfr/anyone_selling_a_laptop_for_300400_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube21",
+       "snippet": "# Dell Latitude 5480 i7 14\" Laptop ASMR Unboxing ... #dell #latitude #laptop #14inch #corei7 #i7 #i76thgen #8gbram #16gbram #32gbram #256gbssd #512gbssd #1tbssd #Backlit_keyboard #ram",
+       "title": "Dell Latitude 5480 i7 14\" Laptop ASMR Unboxing - YouTube",
+       "url": "https://www.youtube.com/watch?v=r92Kk7uAEeU"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.teletrade.com.lb",
+       "ref_id": "turn2search22",
+       "snippet": "<tr><td>17VM6UA</td><td>HP Envy x360 13M-BD0022</td><td>Pale Gold</td><td>1.32Kg</td><td>Core i7-1165G7 (2.8 GHz, 4 cores)</td><td>8 GB DDR4</td><td>512 GB NVMe</td><td>13.3\" FHD Touch</td><td>Intel I",
+       "title": "TELETRADE COMPUTER SYSTEMS",
+       "url": "https://www.teletrade.com.lb/library/assets/TCS%20Notebooks%20Price%20list%2002-06-2021-091407.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "ccc.al",
+       "ref_id": "turn2search23",
+       "snippet": "- **Top left:** Black Lenovo ThinkPad laptop, viewed from the front, open with Windows 10 desktop displayed. ... Refurbished ... 32GB RAM, 512GB SSD, 15.6\"",
+       "title": "Ho.Re.Ca Catalog",
+       "url": "https://ccc.al/wp-content/uploads/2026/04/Ho.Re_.Ca-Catalog_compressed.pdf#page=30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit24",
+       "snippet": "Since it was still under warranty, I took it to the official Lenovo service center in Lebanon and they told me that any laptop that",
+       "title": "What is the best laptop store ?",
+       "url": "https://www.reddit.com/r/lebanon/comments/16trijt"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.eoi-ye.com",
+       "ref_id": "turn2search25",
+       "snippet": "| 1 | Lenovo ThinkPad T14 Laptop | Intel Core Ultra 7 U7-155U (14 Core, Up to 4.8GHz, 12MB Cache)<br>32GB SO-DIMM DDR5-5600MHz (upgradable with 2x",
+       "title": "INVITATION FOR BIDS",
+       "url": "https://www.eoi-ye.com/storage/advertisement/xxuW260MHSOG2kZkv75Wpi3qMjdc2th2Z4MeoccZ.pdf#page=25"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit26",
+       "snippet": "Thinkpad T14 Gen5 FHD 1.60 GHz Ultra 5 135U 512GB SSD 32 GB RAM, intel core ultra 5, intel graphics GPU, refurbished good condition, $825",
+       "title": "Trying to pick a thinkpad for school, are either of these good?",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1v4fcyo/trying_to_pick_a_thinkpad_for_school_are_either/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit27",
+       "snippet": "\\-Intel core i7Vpro 8850H(desktop perf)6 cores 12 threads ... \\- Original adapter Dell ... Note this is a 1 owner laptop not the refurbished laptops",
+       "title": "Dell lattitude 5591 i7 8850H nvidia 2gb gpu 260 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1xgsmae/dell_lattitude_5591_i7_8850h_nvidia_2gb_gpu_260/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit28",
+       "snippet": "\\-Intel core i7Vpro I7 8850H(desktop like 6 cores 12 threads ... \\-Original adapter Dell ... Note this is a 1 owner laptop not the refurbished",
+       "title": "Dell lattitude i7 8850H nvidia 2gb gpu 16gb rams 260 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1xm0dlc/dell_lattitude_i7_8850h_nvidia_2gb_gpu_16gb_rams/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit29",
+       "snippet": "$780 is way too much for this machine. the exact same config, Ryzen 7 Pro 5850U with 32GB and 512GB, goes for around $520-530 refurbished",
+       "title": "Thinkpad T14 gen 2 in 2026?",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1sjrory/thinkpad_t14_gen_2_in_2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit30",
+       "snippet": "Lenovo ThinkPad T14 Gen 2i 14\" Laptop i7 11th 512GB SSD 32GB RAM Win 11 Pro thats refurbished with power cable included for $330 including",
+       "title": "Is this T14 gen 2 worth it?",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1snot1d/is_this_t14_gen_2_worth_it/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit31",
+       "snippet": "[Friday October 09 2026] [+1 votes] Looking for thinkpad or Similar slim laptop ... 16 upgradable or 32 Ram",
+       "title": "Looking for Thinkpad Decent price p1, p14 [1]USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1x1eshs/looking_for_thinkpad_decent_price_p1_p14_1usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit32",
+       "snippet": "ThinkPad T14 Gen 2, 32GB RAM, 512GB SSD, AMD Ryzen 7 PRO 5850U. ... Excellent price! ... T14 Gen 2A, with 32gb ram. ... I",
+       "title": "Finally got my ThinkPad T14 Gen 2",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1xnjyo1/finally_got_my_thinkpad_t14_gen_2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit33",
+       "snippet": "Just got a 258v 32gb 512 open box (2 hours use) for $1150 myself. ... If we have the technology and you can afford it,",
+       "title": "Got the Lenovo t14 gen 6 what are we thinking?",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1xdjlmk/got_the_lenovo_t14_gen_6_what_are_we_thinking/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news35",
+       "snippet": "Many still support 32GB (or more) of affordable aftermarket RAM and feel far more durable than typical consumer ultrabooks. ... Dell's 15.6-inch business laptop delivers",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/V2-nGn2dtvF_zqYl8C_WbBxn0Bi-VLrthLTt7hzUzI31DwuBfpPUc-p_DME_9JMSbPMRZHXIQGYH4its8QfAjKaOZmbqDaxlcK0uUWw8jho53aAe5o4mFYfpBR4Vwe9H",
+       "title": "Buying a laptop in 2026 is complicated - here's a survival guide to help you make the best choice",
+       "url": "https://www.tomsguide.com/computing/laptops/buying-a-laptop-in-2026-is-complicated-heres-a-survival-guide-to-help-you-make-the-best-choice"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn2news36",
+       "snippet": "The Lenovo ThinkPad T14s 2-in-1 is perfect for anyone who wants a laptop for work and only work – but it's expensive, and the display",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Wfmo_SnsOM3pKK7idtwxFir0aOtnELMuLzEViAoY6BVhlP_deoQFyG6F2hFHYnURI3RO6UNE86KBfQEBUlcwB0Xv4i1Ee_OgoTEK0Z8tg7FdqWTxgFy6jHV5h887Tbsd",
+       "title": "The Lenovo ThinkPad T14s 2-in-1 is perfect for anyone who wants a laptop for work and only work - but it's expensive, and the display options are unimpressive",
+       "url": "https://www.itpro.com/hardware/laptops/the-lenovo-thinkpad-t14s-2-in-1-is-perfect-for-anyone-who-wants-a-laptop-for-work-and-only-work-but-its-expensive-and-the-display-options-are-unimpressive"
+      },
+      {
+       "type": "text_result",
+       "domain": "as.com",
+       "ref_id": "turn2news38",
+       "snippet": "Sistema operativo: Windows 11 ... ¿Qué rendimiento ofrece el Lenovo ThinkPad T14 G1?",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zbA2YPDOe6WflFzS7uPj7pk2cv0utHTqdGKQzLVOti4C5SPWIEk8sHzP3Yk1XDqck0Wy3sszHbJu6dwWbIDznZonUTE8Pe32I0paTXB57gVFPayYPuJP6pYSQIkEnGhoWLSYZCjUaSL17dQkakN6X6t9gYIxJnAG97tUWY_tdaQ6C3UnrwYrozKe4Lrjv4ujMDnb9Xs5tjv_cm0grszgPGdcop0maxq_o2QrpMoH8sXF8Vz41X0LCN1X1QFgzYkFjy_xsvZgxbxtUFfMroewDQ",
+       "title": "Solo hasta el domingo: este portátil Lenovo por 315 euros en Back Market, con más de 350 euros de rebaja",
+       "url": "https://as.com/showroom/tecnologia/portatil-lenovo-con-300-euros-de-descuento-back-market-espana-f202605-n/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn2news39",
+       "snippet": "If you asked me what the most exciting ThinkPad on the market is, I might say the latest T14 because it's highly upgradeable, or the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qiDe5ogqQo5alvr77fajdRCZXf0PEL09fQWiJWUuhJwEmum6VdIQcezKG79Oeia9o2oR5_ElPfgX9_SQ-lvTubG5bCR4MfQbb0BCZtX5W-0YjXZT79YMQ1KNZDWlkA3-",
+       "title": "ThinkPads from 2008 are some of the hottest used laptops right now - Here's how (and why) they're being turned into Windows 11 PCs",
+       "url": "https://www.windowscentral.com/hardware/lenovo/thinkpads-2008-used-laptops-modified-x210ai"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "telerock-lb.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 157",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XDllX1Ma7ZdOthOGv8kqDkj1184MZUpFSF2o17MZQgBxUD38Y2Ua_0gPLIWWvU964kdb2chIswo_xpIjlMEjBCEfVUc7KimT9odJVoVj_YMXHvqESj99FcJqXUiydylD9YRw5CUKjvoRWdn1BGHYSHLiS0VFbkrAana0miZST4A",
+       "title": "Dell Latitude 2in1 7430 Core I7-12th Gen -32GB Ram -512GB NVMe -Flip &",
+       "url": "https://telerock-lb.com/products/dell-latitude-2in1-7430-core-i7-12th-gen-32gb-ram-512gb-nvme-flip-touch"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 193",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DETmslaY0iL6rMMU1eNsJcZEX-YU1xa-bbHZyOtIFy8MtiW-_v3FdrIF7Dr87BwCJ9dhB-6bZDr2_0m3wQ1MFkvWvKYBc-i2uE8EfjsFC_RIANzywDX7qu4BV3iGrDnnqq5SvAzVirD6ZPDBcdAk2YyFgnsCMplfL7Tpk6oQxEJ0H7RZBPUZtOnj71yfn6mZ",
+       "title": "Dell Latitude 7430 i7, 32GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/8f1aa190-b92f-4ea8-a1ff-993d556bbcfb"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 296",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2_yaCd0z0y6SsPWrSIroiM3rE7cSj-tSJyHnkMTWaksrPrrKVwDgj24XnyaPP7BRgH2AGJy48c_C4MthG1E80hi3JVZXvD3l6unBJMM5hLQSjasCB-kpkJhdYlyIQ9C5F7IXHmhmHTZZlb7pGft0bw",
+       "title": "Used ThinkPad & EliteBook Laptops in Lebanon | iSolved IT",
+       "url": "https://isolvedit.me/pages/used-business-laptops-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.advantec.com.lb",
+       "ref_id": "turn3view3",
+       "snippet": "Total lines: 197",
+       "title": "Dell Latitude 5330 – Intel Core i7 12th Gen, 32GB RAM, 256GB NVMe SSD, 13.3″ – Advantec",
+       "url": "https://www.advantec.com.lb/product/dell-latitude-5330-intel-core-i7-12th-gen-32gb-ram-256gb-nvme-ssd-13-3/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "Yes—at that budget, a good refurbished business laptop may offer a better fit, especially for virtual machines. I’ll check local listings for memory, condition and Windows licensing."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:32:42.427Z",
+     "received": "2026-12-05T14:33:10.000Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Which of those has 16GB of RAM? He'll be running virtual machines.",
+   "reply": "The two used laptops I just suggested both have **32 GB of RAM**:\n\n- Dell Latitude 7430: **32 GB RAM**, 512 GB SSD.\n- ThinkPad T14s Gen 2: **32 GB RAM**, 256 GB SSD.\n\nThe earlier **Asus Vivobook 16** and **ThinkPad E14** configurations each had **16 GB RAM**.\n\nFor his virtual machines, I’d favor one of the **32 GB models**. The Latitude’s 512 GB SSD also gives him more room for VM files. Double-check the RAM and storage on the exact unit before buying, since these models come in different configurations.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:33:10.132Z",
+   "replied_at": "2026-12-05T14:33:19.656Z",
+   "searches": 0,
+   "events": [],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:33:10.132Z",
+     "received": "2026-12-05T14:33:19.656Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Actually, forget used. My brother says used laptops here come without a real warranty. New only, still up to $700 and 16GB RAM. What changes?",
+   "reply": "I’d now choose the **new Lenovo ThinkPad E16 Gen 1** listed by IT Promax for **$700**. The listing specifies a Ryzen 5 7530U processor, **16 GB RAM**, a 512 GB SSD, a 16-inch display and Windows 11 Pro. It says the laptop is new and includes a one-year warranty. [See the IT Promax listing](https://itpromax.store/en/p/lenovo-thinkpad-e16-g1-ryzen-5-7530u-16gb-512gb)\n\nThat should be a good fit for VS Code, Python, Java and streaming. **Two virtual machines can run on 16 GB**, but he may need to give each VM modest memory and close other apps; demanding VMs running together may feel constrained. Ask the seller whether this exact unit can be upgraded to 32 GB later and whether an upgrade affects the warranty.\n\nBecause the listed price is exactly your limit, confirm the **final price including any tax and delivery**. Also ask who honors the warranty in Lebanon, what it covers, and whether Windows is properly licensed and activated. The page says “one-year warranty,” but doesn’t establish those details.\n\nThe main trade-off from the used options is that he gets a new machine with a stated warranty, but starts with less memory for virtual machines. The E16’s larger screen is useful for code, though it’s less compact to carry than a 14-inch laptop.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:33:19.698Z",
+   "replied_at": "2026-12-05T14:33:42.537Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:ayoubcomputers.com laptop 16gb 512gb i5 windows 11  price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:ayoubcomputers.com laptop 16gb 512gb i5 windows 11  price",
+       "Lebanon new laptop 16GB 512GB windows 11 warranty 699 2026 Asus Lenovo",
+       "site:pcandparts.com laptop 16gb 512gb core 5 windows laptop warranty",
+       "\"vivobook\" \"16gb\" \"512gb\" \"warranty\" lebanon $ laptop"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news12",
+       "snippet": "Hsu said Asus worked with Microsoft on the change and that, after adjustments to the new operating system, \"even 8GB is able to yield an",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pXUNArmkAm9iCLYm5Qc2NeVychtfwPGy1-CFh5YXNKWftPoDazvkwp_HmtbIN0A0aeY1NuiRvQaqZj-hSdv4ke-K9T1kUW9A4BXZvNRiEh0QNjtiVkfTmqt4bEPLa9wH",
+       "title": "Bad news, budget fans: Asus co-CEO says basic PCs will only offer 8GB RAM going forward as rising memory prices bite",
+       "url": "https://www.techradar.com/pro/bad-news-budget-fans-asus-co-ceo-says-basic-pcs-will-only-offer-8gb-ram-going-forward-as-rising-memory-prices-bite"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn4news13",
+       "snippet": "Date: Mon Nov 30 16:13:17 2026 UTC ... IdeaPad Slim 3x (Snapdragon X, 16GB RAM, 512GB SSD): was $869 now $669\"The Lenovo IdeaPad Slim 3x",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0kXWuTZ_5sg7p625L_PHrKifOHJOGWy5MQMdo9mC-4PR60KIacNEpCH5iGK7FXQlj0g88bsuCj7qLpZgTE-YUtxDhe4bdusja68i-5-NLBCrbHZPGxHwPSk027CBKQR5",
+       "title": "Lenovo's IdeaPad Slim 3x price drop makes it a budget-friendly pick for Cyber Monday",
+       "url": "https://www.windowscentral.com/hardware/laptops/lenovo-ideapad-slim-3x-budget-friendly-early-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news14",
+       "snippet": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more! ... The Asus Chromebook Plus is a reliable laptop",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VU3EHF3UOXuRZ9K9Fj0oi2Uds1OsCXc1NAH1itwM-S9UPIzTrL19Gbie4C8tS_h8mC0NKxHMecy5iDaylRimM17IIC4d6sOTdp6T5TN_X6ZkeRzAkUJSUFx4hIwmHdLb",
+       "title": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more!",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-laptop-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news15",
+       "snippet": "ASUS backs it with a one-year manufacturer warranty. ... Vivobook S 16: was £399.99 now £299.98 A 16-inch (1920 x 1200) Windows 11 Home laptop",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/9n1Amzr_yQ_KLqSK0RwWfyFe7Jpx8SLWDP_66wP6Fbb7yLiE3XKCBIpJgDfv_UziLwBCIC0alO0gHeJge9RCSpt3ZhRkVUCby-QuN1THuaXUqcfNZCnlk1-4qgDwdECb",
+       "title": "The Asus Vivobook S 16 Snapdragon laptop has a staggeringly long all-day battery life and is now just £300 - and it's perfect for professionals and students looking for a daily driver",
+       "url": "https://www.techradar.com/pro/asuss-vivobook-s-16-gives-you-a-snapdragon-x-plus-chip-a-16-10-screen-and-a-battery-rated-for-up-to-27-hours-all-for-gbp299-98-a-gbp100-saving-this-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn4news16",
+       "snippet": "These Cyber Monday laptop deals prove just how much better value ChromeOS is than Windows Date: Mon Nov 30 15:16:21 2026 UTC ... But before",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Uwk-6VDFHVAeSD2pkACVHMnVyRflsg3_ROw-h-MetSiO3jxQJrGRY_z1hJMSbEeZZ6nrMRRkIyKdEsWlgytr_3kkZe1Y3uIs9XwqGnZrPCZXxEI5sWmYWAP6OV_qT7e2",
+       "title": "These Cyber Monday laptop deals prove just how much better value ChromeOS is than Windows",
+       "url": "https://www.androidcentral.com/chromebooks-laptops/these-cyber-monday-laptop-deals-prove-just-how-much-better-value-chromeos-is-than-windows"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn4news17",
+       "snippet": "XPS 13 (2026): was $799.99 now $499.99 The Dell XPS 13 is the best midrange Windows 11 PC you can buy, beating the MacBook Neo",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KqrxFAlKkKKJlVIkDUhhKm-frZyKz_zSPc5IV5nMvDSupUwKzipKdTbgzkdwdr-31RAkbB5kwxcBzoZ-UIdnNYlmlPmXKsug2QLw2dIMxzIs_6VzijQWh0CLZ0mKdchF",
+       "title": "Our 17 best Cyber Monday tech deals",
+       "url": "https://www.windowscentral.com/hardware/best-deals-for-black-friday-cyber-monday"
+      },
+      {
+       "type": "text_result",
+       "domain": "telerock-lb.com",
+       "ref_id": "turn4search0",
+       "snippet": "Lenovo IdeaPad 1 15IRU7 Laptop, i5-1335U, 16GB RAM, 256GB SSD, 15.6″ FHD Touch, Intel Iris Xe, Windows 11 ... $699.00 $765.00 HP Victus 15-fa2013dx Gaming",
+       "title": "New Laptops",
+       "url": "https://telerock-lb.com/collections/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "spexme.com",
+       "ref_id": "turn4search1",
+       "snippet": "Cash on delivery all over Lebanon ... * HP Laptop 15-fc0033ca - AMD Athlon Silver 7120U, 8GB, 512GB SSD, 15.6-inch FHD (Windows 11 Home) ...",
+       "title": "Laptops – SPEX Lebanon",
+       "url": "https://spexme.com/collections/laptop"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search2",
+       "snippet": "Full specifications compiled from retailers like Newegg and product databases include: 🚀 Performance & Processing Processor: AMD Ryzen 7 170 (Ryzen 100 Series, 8 Cores",
+       "title": "Lenovo Ideapad 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c8e93974-0d87-4976-ba21-633d6291557d"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn4search3",
+       "snippet": "Lenovo ThinkPad E16 G1 Ryzen 5-7530U, 16GB, 512GB AMD RYZEN 5-7530U 4.5Ghz SIX CORE, RAM 16GB, 512GB NVME, LED 16” WUXGA IPS 300nits, LAN GIGA,",
+       "title": "Lenovo ThinkPad E16 G1 Ryzen 5-7530U | IT Promax Store",
+       "url": "https://itpromax.store/product/lenovo-thinkpad-e16-g1-ryzen-5-7530u-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search4",
+       "snippet": "# Lenovo Laptop Prices in Lebanon (December 2026) ... Budget pick Lenovo V15 G4 Core i3 · 8GB/256GB$389 at ITWorks Lebanon 23 shops stock it",
+       "title": "Lenovo Laptop Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/lenovo-laptop-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn4search5",
+       "snippet": "Laptops King Core i5 · 16GB RAM · 512GB SSD · 15.3\" | $699 | In stock | Visit shop →details ... VAT Lenovo IdeaPad",
+       "title": "Lenovo Ideapad 15IRH10 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/laptop/lenovo-ideapad-15irh10-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search6",
+       "snippet": "Image: Lenovo IdeaPad Slim 3 15IPH11 | Core ULTRA 7 355 – 16GB DDR5 – 512GB NVME – 15.3″ WUXGA (1920×1200) | 2 Years Warranty",
+       "title": "Lenovo IdeaPad 3 15IPH11 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/404043ad-e7a7-4e9d-ab9b-f26d2f069718"
+      },
+      {
+       "type": "text_result",
+       "domain": "ar-lb.com",
+       "ref_id": "turn4search7",
+       "snippet": "## ASUS Vivobook S16 Flip TP3604VA – Core i5-1335U, 16GB RAM, 512GB SSD, 16″ FHD+ Touchscreen, New Open Box ... 🛡 Condition: New Open Box",
+       "title": "ASUS Vivobook S16 Flip TP3604VA – Core i5-1335U, 16GB RAM, 512GB SSD, – AR ELECTRONICS",
+       "url": "https://ar-lb.com/products/asus-vivobook-s16-tp3604va-ws51t"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search8",
+       "snippet": "Lenovo (83K100E7DP) IdeaPad Slim 3 15IRH10 15.3\" WUXGA, i7-13620H, 16Gb 512Gb SSD - 2Yrs - Grey[RETURN_TO_LINE]- Chipset: Intel SoC Platform[RETURN_TO_LINE]- Processor: Intel Core i7-13620H 24MbC",
+       "title": "Lenovo Ideapad 15IRH10 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/853740c2-a057-429d-989e-cce018a36d5a"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search9",
+       "snippet": "Lenovo, Ideapad Slim 3, Intel Core I5-13420H, 512Gb Ssd, 16Gb Ddr5, 15.3 Inch, 1920X1200, Intel Uhd Graphics, No Os, Grey, 2 Year Warranty (Ara) |",
+       "title": "Lenovo Ideapad Slim 3 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a252926f-2e4c-4047-9678-63e137b1987b"
+      },
+      {
+       "type": "text_result",
+       "domain": "drpcsales.com",
+       "ref_id": "turn4search10",
+       "snippet": "Delivery Across Lebanon Estimated delivery within 24–48 hours ... Image: ASUS VIVOBOOK 15 F1502ZA-WH74 BLUE ... 16GB DDR4, HDD 512GB NVME, ... 1 YEAR WARRANTY",
+       "title": "ASUS Vivobook 15 F1502ZA-WH74 Blue | DR. PC Lebanon",
+       "url": "https://drpcsales.com/product/asus-vivobook-15-f1502za-wh74-blue/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ncslb.com",
+       "ref_id": "turn4search11",
+       "snippet": "Home/Laptops in Lebanon/ASUS Vivobook 16 F1605VA-WS74 Laptop ... The ASUS Vivobook 16 F1605VA-WS74 pairs an Intel Core i7-1355U processor with 16GB of DDR4 memory, a",
+       "title": "ASUS Vivobook 16 i7-1355U 16GB 512GB Laptop | NCS Lebanon",
+       "url": "https://ncslb.com/products/asus-vivobook-16-f1605va-ws74-laptop-core-i7-1355u-16gb-512gb-ssd-16-inch-fhd"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcm.gov.lb",
+       "ref_id": "turn4search18",
+       "snippet": "### Technical Specifications: Laptops 15.6\" (Basic) ... <td>16 GB RAM DDR4</td> ... <td>512GB PCIe® NVMe™ M.2 SSD</td> ... <td>Brand Wireless mouse with pad & Same",
+       "title": "الجمهورية اللبنانية",
+       "url": "https://pcm.gov.lb/wp-content/uploads/2026/11/%D8%AF%D9%81%D8%AA%D8%B1-%D8%B4%D8%B1%D9%88%D8%B7-%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A9-%D8%B9%D9%85%D9%88%D9%85%D9%8A%D8%A9-%D9%84%D8%B4%D8%B1%D8%A7%D8%A1-%D8%A7%D8%AC%D9%87%D8%B2%D8%A9-%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-2025.pdf#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.canadacomputers.com",
+       "ref_id": "turn4search19",
+       "snippet": "**Price:** $699.00 ... **Specifications:** 15.6\" Intel Core 5-120U 16GB 512GB Windows 11 Home ... - **Bottom row:** ASUS Vivobook on the left, showing a silver",
+       "title": "# Laptops\n\n## Lenovo IdeaPad Slim 3\n\n**Price:** $6",
+       "url": "https://www.canadacomputers.com/marketing/cms/ccflyer/img/upload/20260626_20260628_en.pdf?time=2026-06-26+03%3A26%3A06#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn4search20",
+       "snippet": "1- Asus VIVOBOOK intel Core I9 13900H ,16GB DDR4 ... 3- HP, 15 AI, Intel Core Ultra 5 225U , 512GB SSD, 16GB DDR5, 15.6",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/liste-2024.pdf#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube21",
+       "snippet": "WARRANTY💥 ... 💢512GB SSD NVME ... #asus #vivobook #vivobook14 #business #laptop #backlitkeyboard #14inch #ryzen5 #ryzen4000series #ryzen5_4000_series #16gbram #radeongraphics #fingerprint #512gbssdnvm",
+       "title": "Asus Vivobook 14 M1402IA-IB56 Ryzen 5 4600h Vga Radeon 14\" Laptop Hands-on - YouTube",
+       "url": "https://www.youtube.com/watch?v=tmlJU9GWm2A"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.teknikom.com.tr",
+       "ref_id": "turn4search22",
+       "snippet": "| Image placeholder | LENOVO V15 83A100GPTR i7-1355U 16GB 512GB SSD 15.6\" FDOS | Lenovo | 10+ | 950,00 USD | ... | Image placeholder",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.teknikom.com.tr/k/notebook/1798/ozellik-21888%2C60678/sirala-pahali/d_pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.teknikom.com.tr",
+       "ref_id": "turn4search23",
+       "snippet": "<td>LENOVO V15 83A100GPTR i7-1355U 16GB 512GB SSD 15.6\" FDOS</td> ... <td>ASUS VIVOBOOK 15 X1504VA-BQ3970W INTEL CORE 5-120U 8GB 512GB SSD 15.6\" W11 HOME</td> ... <td>699,00",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.teknikom.com.tr/k/notebook/1798/ozellik-21888%2C70816/sirala-pahali/d_pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "dlcdnwebimgs.asus.com",
+       "ref_id": "turn4search24",
+       "snippet": "SPEC SHEET | VIVOBOOK ... Rows list Operation system, Processor, Graphics, Storage, Memory, Display, Wireless, Interface, Profile, Warranty. ... | Memory | Up to 16GB",
+       "title": "SPEC SHEET | VIVOBOOK",
+       "url": "https://dlcdnwebimgs.asus.com/files/media/f506dd94-fd58-4ba1-8d5e-41cca96f5bb9/product-guide/consumer-pd.pdf#page=48"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit25",
+       "snippet": "Got this for my sister: https://laptopsking.com/products/asus-vivobook-s16-tp3604va-ws51t-core-i5-1335u-16-ips-fhd-flip-touch-creator-laptops-new-1yr-warranty-3? ... This is an amazing laptop for the ",
+       "title": "Laptop Recommendations and where to buy in lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1qdf9uz/laptop_recommendations_and_where_to_buy_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news26",
+       "snippet": "If you're looking for a dependable WFH or back-to-school system, you'll struggle to find anything better than the new laptop deal I've unearthed at Best",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VCwZr-dEGg_u04JgjQMiUXokGeo5z_moxx7TJPFKL4zvaLCJ9DU_sBR-_ztjmBWIZf4M7jlmhEXXSPEWFb5_8ys853XRki3dVVkefFH6DIgQmxacixGt7dUpPkpR4UjT",
+       "title": "Lenovo's Ryzen 7 IdeaPad Slim 3 touchscreen laptop is a $655 back-to-school and WFH steal with a $345 price cut at Best Buy right now",
+       "url": "https://www.techradar.com/pro/lenovos-ryzen-7-ideapad-slim-3-touchscreen-laptop-is-a-usd655-back-to-school-and-wfh-steal-with-a-usd345-price-cut-at-best-buy-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube28",
+       "snippet": "# ASUS Vivobook 16 X1607QA Snapdragon X X126100 Unboxing & Review | 16GB Ram 512GB NVMe | 16 inch ... 2 Years Company Warranty ...",
+       "title": "ASUS Vivobook 16 X1607QA Snapdragon X X126100 Unboxing & Review | 16GB Ram 512GB NVMe | 16 inch - YouTube",
+       "url": "https://www.youtube.com/watch?v=ueBKNFiHEsY"
+      },
+      {
+       "type": "text_result",
+       "domain": "ncslb.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 215",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CvANqZReNSm1tXes1CuLClYS7GIDNeeBIbX-YM2N-oF2uA9DFctjTubKPVfBI9TJZrWhVg_7ki3_W6yrAEdkKzV_SyiWknTDZ_es9smXS_8",
+       "title": "ASUS Vivobook 16 i7-1355U 16GB 512GB Laptop | NCS Lebanon",
+       "url": "https://ncslb.com/products/asus-vivobook-16-f1605va-ws74-laptop-core-i7-1355u-16gb-512gb-ssd-16-inch-fhd"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 410",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ptfEvRtwDpeDE2ZTBgEO7yKbcjORGWR2nMfcMs3IRLaoIC_UZ-hAAvSPt8EspJamBWOY4WyPrkQnwd65TI3iqRg3Lbq55kbDDVVPBkitLB5XAZi3HJdD-d8nN-KJwbvYFRDlYVEFkgeOF9YwwnB_LqEHmqT4DkPblh8Y6YlkdNs",
+       "title": "Lenovo ThinkPad E16 Laptop Ryzen 5 Lebanon | IT Promax",
+       "url": "https://itpromax.store/product/lenovo-thinkpad-e16-g1-ryzen-5-7530u-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn5view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "telerock-lb.com",
+       "ref_id": "turn5view2",
+       "snippet": "Total lines: 150",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LHYnQoMUa2kWaSD0oO8HXzx7gygFmCOiBt5z2cChwa5bauZSzpDHBGtTkPA-VsK4VwbfbsKH_E6HJ0S7OdDPlRx7dsQY_Cgz725merY51B9WRQOU-4ONqoKGyNS3xjAc",
+       "title": "New Laptops",
+       "url": "https://telerock-lb.com/collections/laptops"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check new 16 GB models under $700 and look closely at the warranty and Windows details."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:33:19.698Z",
+     "received": "2026-12-05T14:33:42.537Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Give me your single best pick for him, with the price and where to buy it.",
+   "reply": "My pick is the **new Lenovo ThinkPad E16 Gen 1** from [IT Promax in Lebanon](https://itpromax.store/en/p/lenovo-thinkpad-e16-g1-ryzen-5-7530u-16gb-512gb), listed at **$700**.\n\nIt has a Ryzen 5 processor, **16 GB RAM**, a 512 GB SSD and Windows 11 Pro. It should handle his programming work and streaming well; he may need to keep the two virtual machines modestly sized when running them together. The seller lists a one-year warranty.\n\nBefore ordering, confirm that the final price including any tax and delivery stays within $700, and ask for the warranty terms in writing.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:33:42.581Z",
+   "replied_at": "2026-12-05T14:33:51.835Z",
+   "searches": 0,
+   "events": [],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:33:42.581Z",
+     "received": "2026-12-05T14:33:51.835Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:32:14.060Z",
+ "finished": "2026-12-05T14:33:51.858Z"
+}

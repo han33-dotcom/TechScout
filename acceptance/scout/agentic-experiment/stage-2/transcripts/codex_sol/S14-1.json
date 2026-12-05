@@ -1,0 +1,1724 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S14",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "بدي شاشة ألعاب بلبنان، 24 أو 27 إنش، 144 هيرتز أو أكتر. معي 18 مليون ليرة بس، ما فيني زيد. شو بتنصحني؟",
+   "reply": "أنا بنصحك بـ**Lenovo Legion 24‑10**. شاشة 23.8 إنش، Full HD IPS و**240 هيرتز**، مع قاعدة بتعدّل ارتفاعها. معروضة متوفّرة عند PC and Parts بـ**135$ شامل الضريبة**، يعني حوالي **12.1 مليون ليرة قبل التوصيل**. بتاخد شاشة سريعة وبيضلّ معك مجال كبير ضمن الميزانية. [صفحة الشاشة](https://pcandparts.com/product/lenovo-legion-24-10-23-8-240hz-0-5ms-fhd-monitor-tax-included/) · [رسوم التوصيل](https://pcandparts.com/shipping-options/)\n\nإذا بتفضّل **27 إنش وصورة أوضح**، في **MSI MAG 275QF E20** بدقّة 1440p، لوحة IPS و**200 هيرتز عبر DisplayPort**. معروضة متوفّرة عند Jaber Games بـ**189$**، حوالي **16.95 مليون ليرة**، مع كفالة سنة. رسوم التوصيل والضريبة ما قدرت أكّدها، فخدها بس إذا أكّدولك إنّ **السعر النهائي بالليرة مع التوصيل 18 مليون أو أقل**. [صفحة الشاشة](https://jabergames.com/products/msi-mag-275qf-e20-27-inch-wqhd-rapid-ips-gaming-monitor-200hz) · [مواصفات MSI](https://storage-asset.msi.com/datasheet/monitor/global/MAG-275QF-E20.pdf)\n\nحسبت الأسعار على **89,700 ليرة للدولار**، يعني سقفك حوالي **200$ إجمالاً**. [سعر الصرف](https://lpb.pointerforce.com/en)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:25:26.727Z",
+   "replied_at": "2026-12-05T14:26:58.094Z",
+   "searches": 9,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon gaming monitor 24 180hz 165hz $100 $120 $150 in stock PCandParts Ayoub Computers 2026 Lebanon 24 inch ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon gaming monitor 24 180hz 165hz $100 $120 $150 in stock PCandParts Ayoub Computers 2026 Lebanon 24 inch",
+       "Lebanon 24 180Hz gaming monitor $109 $119 $129 in stock Lebanon 2026 AOC MSI Viewsonic Dahua",
+       "Lebanon gaming monitor 24 180Hz IPS in stock $150 Lebanon 24G4E G244F 2026",
+       "Lebanon USD LBP December 5 2026 exchange 89500 Banque du Liban"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news12",
+       "snippet": "Date: Mon Nov 30 13:42:41 2026 UTC ... For my straight-up favorite pick, I'd be getting the 320 Hz Alienware panel for $180 at Newegg.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KoDUQ9KYgtslGYSlU7QWAT_Z9gS56dfx7f2oAmIaB2VUSJMTpMQ8l4MVsWZxAIVjNorKA_yHlfftdzNw6ujOkexa4ocJrnzN0TmUWdCGH7mUnwZ1RRJFn6byC7gIJUG2",
+       "title": "As a life-long competitive Counter-Striker, these are the high-refresh rate gaming monitor deals I'm salivating over for Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/as-a-life-long-competitive-counter-striker-these-are-the-high-refresh-rate-gaming-monitor-deals-im-salivating-over-for-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news13",
+       "snippet": "Date: Wed Dec 2 11:16:27 2026 UTC ... Pro MP243L | 24-inch | 1080p | 144 Hz: was $109.99 now $79.99 Though not called a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rQCIUZt_szF-rHrh9UrqI-7TSFtb7wj1i5UoBEVJcA16UaDXfeEifY3WV-z5nqi_WgUUySs44UCwb2P8oLgDxduqZWrygnW4iO7gYT2qOCFU3ci6tM4HyLfA5svhlkYZ",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "For instance, the Samsung Odyssey OLED G6 is now $375.23 (was $599.99) at Amazon, while over in the UK, the Lenovo LOQ 27Q-10 is now",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/v6wBGOpfceIVieXPuphcTLecxZ4CfTvNLjYaCIWBHkSK1Q4NMY1hnztvRoTR12nODgRvnQvlxeB6AbWX8dTfx5bjp_3EwaM_Bg-VNp0GkxNK2CEA-3PJ4_OIN3ctbCrM",
+       "title": "Cyber Monday monitor deals 2026: huge discounts on displays from Samsung, LG, Alienware, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-monitor-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "AOC 24G4E 24″ 180Hz 0.5ms Gaming Monitor ... AOC 24G4E 23.8\" Fast IPS Gaming Monitor - 23.8\" ... AOC 24G4E price comparison in Lebanon (October",
+       "title": "AOC 24G4E Price in Lebanon — $138 | Compare 4 Stores | One Souq",
+       "url": "https://onesouqlb.com/product/16211-aoc-24g4e"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search1",
+       "snippet": "# AOC 24G4E 24″ 180Hz 0.5ms Gaming Monitor ... Price last read | 02 Dec 2026, 19:37 UTC ... Image: Pcandparts logo Pcandparts In stock",
+       "title": "AOC 24G4E 24″ 180Hz 0.5ms Gaming Monitor price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/p/aoc-24g4e-24-180hz-0-5ms-gaming-monitor-p446613"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search2",
+       "snippet": "### AOC 24G11E 24\" 180Hz 0.5ms Gaming Monitor 129.87 USD In stock ... from 209 USD at 6 stores Updated yesterday View at Outgeeked↗ ...",
+       "title": "Gaming Monitor at Outgeeked - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/outgeeked.net/gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn0search3",
+       "snippet": "Image: AOC 24G4E 24″ 180Hz 0.5ms Gaming Monitor ... AOC 24G4E 23.8″ Gaming Monitor Full HD 1920×1080 IPS Panel 180Hz 0.5ms, Adaptive-Sync, Audio Earphone Out,",
+       "title": "AOC 24G4E 24″ 180Hz 0.5ms Gaming Monitor | IT Promax Store",
+       "url": "https://itpromax.store/product/aoc-24g4e-24-180hz-05ms-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search4",
+       "snippet": "180Hz Fast IPS Speed Meets G-Sync Compatible Certification ... Price last read | 27 Nov 2026, 22:55 UTC ... Image: 961souq logo 961souq In stock",
+       "title": "AOC 24G4E 23.8\" Fast IPS Gaming Monitor price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/p/aoc-24g4e-23-8-fast-ips-gaming-monitor-p2344734"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn0search5",
+       "snippet": "# AOC 24G4E 23.8\" Fast IPS Gaming Monitor ... $150.00 ... Enjoy top-tier gaming performance With a 180Hz refresh rate, the AOC 24G4E is built",
+       "title": "AOC 24G4E Monitor – 180Hz IPS Gaming Display | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/24g4e-23-8-fast-ips-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "Listed as: MSI G244F E2 24″ Full HD 180Hz 1ms Rapid IPS Frameless Gaming Monitor – Black As of 7 Nov 2026, the MSI G244F",
+       "title": "MSI G244F 24\" - Compare 6 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b072fb25-9b5c-4519-88b6-29c7be6a5e5e"
+      },
+      {
+       "type": "text_result",
+       "domain": "lpb.pointerforce.com",
+       "ref_id": "turn0search7",
+       "snippet": "Updated 5 December 2026, 10:00 43 minutes ago ... US dollars [Input]USD ⇄ Lebanese pounds [Input]LBP ... The numbers above are the market rate of",
+       "title": "Dollar rate in Lebanon today: 89,700 LBP | LPB",
+       "url": "https://lpb.pointerforce.com/en"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "Compare Ayoub Computers cheapest of 11 shops+10 Samsung+11% VAT Samsung S30gd 24\"$78$82−5%compare 11 Cheapest of 11 · up to $115 Compare Ayoub Computers AOC+11% VAT",
+       "title": "Ayoub Computers - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/3?cat=monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search9",
+       "snippet": "150 USD In stock Price updated 2 days ago ... View at Ayoubcomputers ↗ ... High-performance 24-inch gaming monitor built for fast-paced action and smooth",
+       "title": "ASUS Gaming Monitor - 24\" FHD (1920×1080) 180Hz | VG249QL3A price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/asus/asus-gaming-monitor-24-fhd-1920-1080-180hz-vg249ql3a-p715199"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.banqueduliban.gov.lb",
+       "ref_id": "turn0search10",
+       "snippet": "Source | Banque du Liban DataSeries_Notes | USD/LBP ... Sep/2026 | 89500 | 89500 ... Dec/2025 | 89500 | 89500",
+       "title": "Banque Du Liban",
+       "url": "https://www.banqueduliban.gov.lb/keyfiguressub.php?code=24&docId=161&filecode=2410"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search11",
+       "snippet": "### AOC 24G4E 23.8\" Fast IPS Gaming Monitor - 23.8\" ... from 150 USD at 4 stores Updated 2 days ago View at Gadgetlb↗ ...",
+       "title": "Monitors at Gadgetlb - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/gadgetlb.com/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bdl.gov.lb",
+       "ref_id": "turn0search15",
+       "snippet": "Such assets were to be valued in Fresh Dollar and recorded in Lebanese pounds, pursuant to the Minister of Finance’s Decision No. 715 of 1",
+       "title": "Banque du Liban (مصرف لبنان)",
+       "url": "https://www.bdl.gov.lb/CB%20Com/Publications/Publications/Annual%20Report_11_En%C2%A712254_3.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube16",
+       "snippet": "# Level up your game with the MSI MAG 244F 🖥️ #dmdmegastore #gaming #msi ... 🎨 Rapid IPS panel = vibrant, accurate colors ... #MSIGaming",
+       "title": "Level up your game with the MSI MAG 244F 🖥️ #dmdmegastore #gaming #msi - YouTube",
+       "url": "https://www.youtube.com/watch?v=5okWK0u6G0w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bdl.gov.lb",
+       "ref_id": "turn0search17",
+       "snippet": "Remittances from expatriates stood at USD 6.3 billion in 2025, according to the BdL’s estimates, down from USD 6.8 billion in 2024. On the monetary",
+       "title": "# Foreign Affairs Department",
+       "url": "https://www.bdl.gov.lb/CB%20Com/Publications/Publications/Annual%20Report_11_En%C2%A712254_3.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bdl.gov.lb",
+       "ref_id": "turn0search18",
+       "snippet": "**Article 1¹:** Without prejudice to the notion of cash money as specified in Article 1 of Basic Decision No. 13548 of 19 April 2023, banks",
+       "title": "Basic Decision No. 13221",
+       "url": "https://www.bdl.gov.lb/CB%20Com/Laws%20And%20Regulations/Basic%20Circulars/Decision_13221_EN%C2%A73813_3.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bdl.gov.lb",
+       "ref_id": "turn0search19",
+       "snippet": "| **Currency and deposits with Banque du Liban** | **1,261,743,716** | **7,280,665,375** | **7,271,628,090** | **7,270,249,822** | **7,278,185,396** | ... | -In LBP | 175,981",
+       "title": "Microsoft Word - Q182-Statistical Tables",
+       "url": "https://www.bdl.gov.lb/CB%20Com/Publications/Publications/Quarterly%20Bulletin_182_En%C2%A710510_3.pdf#page=20"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.banqueduliban.gov.lb",
+       "ref_id": "turn0search20",
+       "snippet": "| **Currency and deposits with Banque du Liban** | **1,274,090,427** | **1,281,570,569** | **1,283,893,761** | **1,289,334,409** | **1,293,785,506** | **1,273,703,003** | **1,268,924,393** | ... |",
+       "title": "Microsoft Word - Q180-Statistical Tables updated.doc",
+       "url": "https://www.banqueduliban.gov.lb/CB%20Com/Publications/Publications/Quarterly%20Bulletin_180_En%C2%A710110_3.pdf#page=20"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.banqueduliban.gov.lb",
+       "ref_id": "turn0search21",
+       "snippet": "<td><b>Currency and deposits with central banks</b></td> ... <td>1,761,392</td><td>1,719,174</td><td>1,968,237</td><td>4,587,684</td><td>5,119,717</td><td>6,185,664</td> ... 167, Banks and Financial I",
+       "title": "Microsoft Word - Q182-Statistical Tables",
+       "url": "https://www.banqueduliban.gov.lb/CB%20Com/Publications/Publications/Quarterly%20Bulletin_182_En%C2%A710510_3.pdf#page=24"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search22",
+       "snippet": "Subsequently, the government attempted to peg the currency: from December 1997 until February 2023, the official rate was fixed at LL 1,507.50 = USD1.00. ...",
+       "title": "Lebanese pound",
+       "url": "https://en.wikipedia.org/wiki/Lebanese_pound"
+      },
+      {
+       "type": "text_result",
+       "domain": "ru.wikipedia.org",
+       "ref_id": "turn0search23",
+       "snippet": "Курсы на 14 августа 2026 года ... 1 USD | 89 567 LBP ... * 3,07 фунта — в 1965 году",
+       "title": "Ливанский фунт",
+       "url": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%B2%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%84%D1%83%D0%BD%D1%82"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit24",
+       "snippet": "As the title says, I am looking for a new monitor to replace my old dead one **MSI G274QPF E2 27″ 2560 x 1440 180Hz",
+       "title": "Looking for a good 27\" 1440 monitor",
+       "url": "https://www.reddit.com/r/pcmasterrace/comments/1sc5jrk/looking_for_a_good_27_1440_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "5. https://pcandparts.com/msi-g274qpf-e2-27-180hz-wqhd-gaming-monitor/ ... 2- 1080 on 24inch is not bad at all if monitor has good colors and IPS monitor. 2k on 27inch is better",
+       "title": "I need a 144hz or 240hz, 2k ,24' or 27' monitor under 300 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1emzuze"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit26",
+       "snippet": "The current exchange rate to the dollar is around 89,500 LBP. ... The ministry subsequently deposits these Lira funds into the Banque du Liban (BDL)",
+       "title": "Ever wonder how currency is currently pegged with USD in Lebanon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1tidnuu/ever_wonder_how_currency_is_currently_pegged_with/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube27",
+       "snippet": "# 🔴 Live | 14 Best-Selling Monitors of January 2026 | iHAVECPU ... MSI PRO MP251L E2 - 24.5 IPS FHD 120Hz (3Y) (Price 2,450.-)",
+       "title": "🔴 Live | 14 Best-Selling Monitors of January 2026 | iHAVECPU - YouTube",
+       "url": "https://www.youtube.com/watch?v=TjsMlUusqe8"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn0news28",
+       "snippet": "BEIRUT (AP) - Three years into a crippling financial crisis, Lebanon's Central Bank on Wednesday set a new exchange rate that effectively devalued the country's",
+       "title": "Lebanon sets new exchange rate, dramatically devalues pound",
+       "url": "https://apnews.com/article/6f7fb7e8bfa93ca23e6caaf47a61f8d7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news29",
+       "snippet": "This curved MSI MAG 242C monitor is now under $100, making it the budget productivity upgrade for your home office setup — but this Best",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PExmBM7pL3lNexgQEnnuXRXpMxj1R3UUtemmaYdKj4Apj02BN3rnU3xuXf1APMZa1YO50yfHrObJ8W7RoCxLs9Buu59TujjXtU8Pyg5KRiLSSXPOfULavrZHPthAWJWa",
+       "title": "This curved MSI MAG 242C monitor is now under $100, making it the budget productivity upgrade for your home office setup - but this Best Buy deal ends soon",
+       "url": "https://www.techradar.com/pro/this-curved-msi-mag-242c-monitor-is-now-under-usd100-making-it-the-budget-productivity-upgrade-for-your-home-office-setup-but-this-best-buy-deal-ends-soon"
+      },
+      {
+       "type": "text_result",
+       "domain": "fr.wikipedia.org",
+       "ref_id": "turn0search30",
+       "snippet": "ل. ; code ISO 4217 : LBP) est la devise et l'unité de compte officielle du Liban. ... Billet de 100 livres (1935) de la",
+       "title": "Livre libanaise",
+       "url": "https://fr.wikipedia.org/wiki/Livre_libanaise"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news31",
+       "snippet": "Pro MP243L | 24-inch | 1080p | 144 Hz: was $109.99 now $74.99 Though not called a gaming monitor, this MSI Pro panel has what",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/btI-ubWMjbrlIeB7f2yiRhEiFtPJQKWMG01d4uhHNTIPtobawg1H2lyLIUNaWcY6zUkYtIG6U3cp8R3gcxHFln8un4te29NINn4pYA4riYKEBBcTB_aF2C7oazMHUvL3",
+       "title": "Black Friday gaming monitor deals 2026",
+       "url": "https://www.pcgamer.com/black-friday-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn0news35",
+       "snippet": "Dell launches new budget 1080p gaming monitor with an ultra-fast 240Hz refresh rate for less than $130 — new 27-inch IPS display includes AMD FreeSync",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TrTCokNvuvOMMnctq3ak5S2AZSXdSKerPtPdncxaDAZL6wxJilZDYRLYG9sEkpMWPV3S5QQIQ8_nwcEBiHpXtQfn2VlCkMXkPyxgNftcMFJa_9DIk_O0iHus2JxmiSwv",
+       "title": "Dell launches new budget 1080p gaming monitor with an ultra-fast 240Hz refresh rate for less than $130 - new 27-inch IPS display includes AMD FreeSync support and 0.5ms response time",
+       "url": "https://www.tomshardware.com/monitors/gaming-monitors/dell-launches-new-budget-1080p-gaming-monitor-with-an-ultra-fast-240hz-refresh-rate-for-less-than-usd130-new-27-inch-ips-display-includes-amd-freesync-support-and-0-5ms-response-time"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "27 QHD 180Hz monitor $179 $185 $190 Lebanon 275QF Q27G4F GS27Q MSI Gigabyte AOC in stock Lebanon December 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "27 QHD 180Hz monitor $179 $185 $190 Lebanon 275QF Q27G4F GS27Q MSI Gigabyte AOC in stock Lebanon December 2026",
+       "site:ayoubcomputers.com shipping policy delivery fee Lebanon cash on delivery VAT Ayoub Computers",
+       "site:ayoubcomputers.com AOC 24B36X 144hz $95 24B36X",
+       "site:outgeeked.net 24G11E AOC 180Hz 129.87 shipping Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news12",
+       "snippet": "📺 1080p: MSI Pro | $60 @ Amazon📺 1440p: KTC H27D9 | $128 @ Best Buy📺 4K: MSI MAG 275UPD | $270 @ Best Buy📺",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/R-4VuDvv0MXPPlLAuxYMulrCLzHP63_K4qHdR16hK6zWqsV1XpOBDLBLBWg_eW9aiEscCJnb9a6JtuKMWjeGLeQ7yqhllSW7PE8K9fLJu9b0bD5vPpYxsD_hqwMnAdot",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news13",
+       "snippet": "Plenty of sub-$300 OLED gaming monitors to go around: 27-inch, 240 Hz, QD-OLEDs from Acer, Alienware, AOC, and Gigabyte ... Nitro VG277U Xbiip | 27-inch",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tlRcN0NsgoEEg786v7tg11NqRTM-sEyZFP9FyEcKtI2hnIvoFMhGRRzyP5vYit-vORFXbE-55X8rm0gW_4eFNUggo-mqD890yCSC_KVC2utj9X3Lev_CFL5TkVylUE7c",
+       "title": "Plenty of sub-$300 OLED gaming monitors to go around: 27-inch, 240 Hz, QD-OLEDs from Acer, Alienware, AOC, and Gigabyte",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/plenty-of-sub-usd300-oled-gaming-monitors-to-go-around-this-black-friday-27-inch-240-hz-qd-oleds-from-acer-alienware-aoc-and-gigabyte/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news14",
+       "snippet": "Cyber Monday monitor deals 2026: huge discounts on displays from Samsung, LG, Alienware, and more ... GO27Q24G W-OLED: was $349.99 now $297.49 This premium gaming",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZOyxP-ai9XqyOzkgBCAujgQqLmoYuVUvHSQVQhRNgeOGG2gbTHyxhGphq36_znj9X7Xyv99GIKtA11uid5qmx0WrpA2c7oMtvRSfurufVMCaZ7DZGSCsu4pBi3OuOLMd",
+       "title": "Cyber Monday monitor deals 2026: huge discounts on displays from Samsung, LG, Alienware, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-monitor-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search0",
+       "snippet": "Verified Marketplace since 2024 Free Delivery Lebanon Clear Return Policy ... * Cash on Delivery (COD) — accepted in USD or LBP at the daily",
+       "title": "Terms of Service | Ayoub Computers Lebanon",
+       "url": "https://ayoubcomputers.com/terms-of-service/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn1search1",
+       "snippet": "Image: AOC 24G11E 24\" 180Hz 0.5ms Gaming Monitor ... $129.87 USD ... The AOC 24G11E 24\" 180Hz 0.5ms Gaming Monitor has a 23.8-inch Fast IPS",
+       "title": "AOC 24G11E 24\" 180Hz Gaming Monitor | OutGeeked",
+       "url": "https://outgeeked.net/products/aoc-24g11e-24-180hz-0-5ms-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn1search2",
+       "snippet": "AOC monitors for gaming and office use in Lebanon, priced in USD with cash on delivery. ... $129.87 USD ... Our AOC range includes the",
+       "title": "AOC Monitors in Lebanon | Gaming & Office | OutGeeked",
+       "url": "https://outgeeked.net/collections/aoc"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn1search3",
+       "snippet": "# 180-240Hz monitors in Lebanon 117 monitors·from $115 to $2,198·median $230·all in stock ... LG LG 27GS50F-B 27\" FHD 180Hz ... $179 ... AOC AOC",
+       "title": "180-240Hz monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/180hz-240hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "Image: MSI 27\" QHD 180Hz 2560 x 1440 Adaptive-Sync 0.5ms Gaming Monitor, Black | MAG 275QF ... As of 4 Nov 2026, the MSI 275QF",
+       "title": "MSI 275QF 27\" - Compare 9 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d899aba4-71b3-4b76-ab1e-6f1332a74063"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search5",
+       "snippet": "وقد أبرم ayoubcomputers.com اتفاقيات موقّعة مع عدة شركاء توصيل معتمدين — منهم Aramex وDelivery Hub و.",
+       "title": "شروط الخدمة | أيوب كومبيوترز",
+       "url": "https://ayoubcomputers.com/terms-of-service-ar/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search6",
+       "snippet": "Delivery | ✅100% ... Ali Said El Khansa Street, Jnah, Lebanon ... VAT 11% applied at checkout ... Governed by Lebanese law · ayoubcomputers.com",
+       "title": "CONTACT US | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/contact-us/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search7",
+       "snippet": "MSI MAG 275QF E20 27-inch WQHD Gaming Monitor price comparison in Lebanon (December 4, 2026) ... Is MSI MAG 275QF E20 27-inch WQHD Gaming Monitor",
+       "title": "MSI MAG 275QF E20 27-inch WQHD Price in Lebanon — $189",
+       "url": "https://onesouqlb.com/product/123897-msi-mag-275qf-e20-27-inch-wqhd-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn1search8",
+       "snippet": "Shop PC components Monitors MSI MAG 275QF 27\" QHD 180Hz ... The MSI MAG 275QF 27\" QHD 180Hz is a 27-inch monitor with a 2560",
+       "title": "MSI MAG 275QF 27\" QHD 180Hz price in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/products/msi-mag-275qf-27-qhd-180hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search9",
+       "snippet": "This policy governs returns and refunds for every product bought on or through ayoubcomputers.com — online, by phone or in our showrooms — whether sold",
+       "title": "Return Policy",
+       "url": "https://ayoubcomputers.com/return-policy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn1search10",
+       "snippet": "Image: MSI MSI 27\" QHD 180Hz 2560 x 1440 Adaptive-Sync 0.5ms Gaming Monitor, Black | MAG 275QF - Computers & Tech - Lebanon ... ###",
+       "title": "MSI 27\" QHD 180Hz 2560 x 1440 Adaptive-Sync 0.5ms Gaming Monitor, Black | MAG 275QF by MSI | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/0NhFNedEfoLZ4rNENOSi"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn1search11",
+       "snippet": "# AOC Q27G4F 27″ 180Hz 0.5ms QHD Gaming Monitor ... AOC Q27G4F 27-inch QHD 180Hz gaming monitor delivers sharp visuals and fast performance for competitive",
+       "title": "AOC Q27G4F 27\" QHD 180Hz Gaming Monitor IPS - Mojitech",
+       "url": "https://mojitech.net/shop/brands/aoc/aoc-q27g4f-27-inch-qhd-gaming-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.e-teknomarket.com",
+       "ref_id": "turn1search15",
+       "snippet": "| Image placeholder | AOC Q27G4XF 27\" 1MS 180HZ QHD IPS(OUTLET) | Aoc | 1 | 162,71 USD | ... | Image placeholder | AOC",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.e-teknomarket.com/k/monitorler/1810/outlet/d_pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.kartekiletisim.com",
+       "ref_id": "turn1search16",
+       "snippet": "| Image placeholder | MSI MAG 274QF 27\" 180HZ 0.5MS WQHD MONITOR(OUTLET) | Msi | 1 | 110,25 USD | | Image placeholder | MSI",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.kartekiletisim.com/k/monitorler/1810/ozellik-66645%2C69929/sirala-ucuz/outlet/d_pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.e-teknomarket.com",
+       "ref_id": "turn1search17",
+       "snippet": "| 1 | Image placeholder (crossed square) | AOC Q27G4XF 27\" 1MS 180HZ QHD IPS(OUTLET) | Aoc | 1 | 136,25 USD | ... |",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.e-teknomarket.com/k/monitorler/1810/m_aoc%2Cgigabyte/sirala-ucuz/outlet/d_pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.e-teknomarket.com",
+       "ref_id": "turn1search18",
+       "snippet": "| Placeholder image (square with X) | AOC Q27G42XE 27\" 180HZ 1MS MONITOR(OUTLET) | Aoc | 1 | 123,75 USD | ... | Placeholder image",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.e-teknomarket.com/k/monitorler/1810/m_aoc%2Cgigabyte/sirala-ucuz/outlet/d_pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.turcocity.com",
+       "ref_id": "turn1search19",
+       "snippet": "| Image placeholder | AOC Q27G42XE 27\" 180HZ 1MS MONITOR(OUTLET) | Aoc | 1 | 103,95 USD | ... | Image placeholder | AOC 25G4SXU",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.turcocity.com/k/monitorler/1810/outlet/d_pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.kartekiletisim.com",
+       "ref_id": "turn1search20",
+       "snippet": "| 6 | Image placeholder (crossed box) | GIGABYTE G27Q2 27\" 210HZ 1MS QHD IPS GAMIN(OUTLET) | Gigabyte | 1 | 103,95 USD | ...",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.kartekiletisim.com/k/monitorler/1810/ozellik-63047%2C69929/sirala-ucuz/outlet/d_pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit21",
+       "snippet": "As the title says, I am looking for a new monitor to replace my old dead one **MSI G274QPF E2 27″ 2560 x 1440 180Hz",
+       "title": "Looking for a good 27\" 1440 monitor",
+       "url": "https://www.reddit.com/r/pcmasterrace/comments/1sc5jrk/looking_for_a_good_27_1440_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news22",
+       "snippet": "Labor Day PC gaming deals 2026: the best bargains available today ... Pro MP275Q: was $179.99 now $139.99 A truly budget way of getting a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/L9BSSqeYSv8W8OY_FD3c1tjye6fPw11rM-jYkGeVd8KBPHHZxuuqE-r5BmKHyqFbty0HBTFPLYrlxTfCOlvKc1xjc3Ab7jdh41-ZtLbnHi8qq_oCLYV5rL9UC9m_LCiV",
+       "title": "Labor Day PC gaming deals 2026: the best bargains available today",
+       "url": "https://www.pcgamer.com/labor-day-pc-gaming-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news23",
+       "snippet": "32GS60QC-B | 32-inch | 1440p | 180 Hz: was $199.99 now $179 This LG screen comes in at a respectable 32 inches and with a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CkcxSNc_PyF5GTS_lDHSr5EpOn60JB130QO3VPiHABDvFegiyBqzq6YqNYHXn0BiW5PuQmtMKGlMzWbebljEUAUirc3o_zPS5PaABSyjvQgw1_30aNB7pyI-oRi8Ckof",
+       "title": "Black Friday gaming monitor deals 2026",
+       "url": "https://www.pcgamer.com/black-friday-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news24",
+       "snippet": "Watch movies and TV shows, play games, or dive into productivity tasks like video editing with the AOC Q27G41ZE 1440p monitor. ... Odyssey G5 G50F",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2S4ka2wjXU7HKPngMGL-ImDVJDfycx8yim6APFGd3RTRzfwSvFBlD2HbVOilyLhXBqTcMEU9bFqLrXhOijW9chlSfaVTEnpxkZhKYkRmxz-bCg0TC0Fu3OkBURpHG22j",
+       "title": "Black Friday 2026 gaming monitor deals: huge savings on gorgeous OLEDs and lightning-fast displays",
+       "url": "https://www.techradar.com/computing/monitors/black-friday-gaming-monitor-deals-2026-november-27"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube25",
+       "snippet": "# Monitor Recommendations - July 2026 ... AOC U27G4XM URL... ... Gigabyte G25F2 - 4899TL ... 27\" QHD Fast IPS 180Hz panel ... MSI MAG",
+       "title": "Monitor Recommendations - July 2026 - YouTube",
+       "url": "https://www.youtube.com/watch?v=k_ESDOF_CAc"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:ayoubcomputers.com Gigabyte GS25F2 $114 Lebanon 200hz ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:ayoubcomputers.com Gigabyte GS25F2 $114 Lebanon 200hz",
+       "site:ayoubcomputers.com LG 27G411A $115 144hz Lebanon",
+       "site:ayoubcomputers.com ViewSonic VX24G10 240Hz 139 Lebanon shipping",
+       "site:pcandparts.com AOC Q27G4F 180Hz MSI 275QF Lebanon $ 27 1440p 180Hz in stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search0",
+       "snippet": "# LG UltraGear 27\" FHD IPS 120Hz Gaming Monitor - 144Hz O/C - 1ms MBR - G-SYNC Compatible - HDR10 | 27G411A-B ... Decrease Quantity",
+       "title": "LG UltraGear 27G411A-B Gaming Monitor | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-ultragear-27-fhd-ips-120hz-gaming-monitor-144hz-o-c-1ms-mbr-g-sync-compatible-hdr10-27g411a-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search1",
+       "snippet": "#### Gigabyte 24.5″ FHD 200Hz 1ms GTG SS IPS Gaming Monitor | GS25F2",
+       "title": "COMPUTER COMPONENTS | AYOUB COMPUTERS | LEBANON - Page 18",
+       "url": "https://ayoubcomputers.com/computer-components/?page=18&sort=alphaasc"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search2",
+       "snippet": "#### ViewSonic Gaming Monitor – 24″ FHD 240Hz | VX24G10 ... ViewSonic Gaming Monitor – 24″ FHD 240Hz | VX24G10 Experience ultra-smooth gaming with the",
+       "title": "COMPUTER COMPONENTS | AYOUB COMPUTERS | LEBANON - Page 61",
+       "url": "https://ayoubcomputers.com/computer-components/?page=61&sort=priceasc"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search3",
+       "snippet": "Verified Marketplace Free Delivery Lebanon Returns & Refunds Covered ... Gigabyte 24.5″ FHD 200Hz 1ms GTG SS IPS Gaming Monitor | GS25F2",
+       "title": "Gigabyte 24.5″ FHD 200Hz 1ms GTG SS IPS Gaming Monitor | GS25F2 | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/gigabyte-24-5-fhd-200hz-1ms-gtg-ss-ips-gaming-monitor-gs25f2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search4",
+       "snippet": "BENQ BenQ MOBIUZ 27″ 4K UHD 144Hz 1ms IPS Gaming Monitor | EX2710U $986.00$1150.00 ... LG LG UltraGear 27\" FHD IPS 120Hz Gaming Monitor -",
+       "title": "Monitors | Ayoub Computers | Lebanon",
+       "url": "https://ayoubcomputers.com/pages/monitors/?page=7&setCurrencyId=1&sort=alphaasc"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search5",
+       "snippet": "#### ViewSonic Gaming Monitor – 24″ FHD 240Hz | VX24G10 ... ViewSonic Gaming Monitor – 24″ FHD 240Hz | VX24G10 Experience ultra-smooth gaming with the",
+       "title": "COMPUTER COMPONENTS | AYOUB COMPUTERS | LEBANON - Page 35",
+       "url": "https://ayoubcomputers.com/computer-components/?page=35"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search6",
+       "snippet": "#### ViewSonic Gaming Monitor – 24″ FHD 240Hz | VX24G10 ... ViewSonic Gaming Monitor – 24″ FHD 240Hz | VX24G10 Experience ultra-smooth gaming with the",
+       "title": "COMPUTER COMPONENTS | AYOUB COMPUTERS | LEBANON - Page 34",
+       "url": "https://ayoubcomputers.com/computer-components/?page=34&sort=bestselling"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search7",
+       "snippet": "#### ViewSonic Gaming Monitor – 24″ FHD 240Hz | VX24G10 ... ViewSonic Gaming Monitor – 24″ FHD 240Hz | VX24G10 Experience ultra-smooth gaming with the",
+       "title": "COMPUTER COMPONENTS | AYOUB COMPUTERS | LEBANON - Page 111",
+       "url": "https://ayoubcomputers.com/computer-components/?page=111&sort=avgcustomerreview"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search8",
+       "snippet": "#### ViewSonic Gaming Monitor – 24″ FHD 240Hz | VX24G10 ... ViewSonic Gaming Monitor – 24″ FHD 240Hz | VX24G10 Experience ultra-smooth gaming with the",
+       "title": "Computers & Tech Devices - Computer Components - Monitors - Gaming Monitors - Display Resolution - Page 3 - AYOUB COMPUTERS",
+       "url": "https://ayoubcomputers.com/display-resolution-1/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search9",
+       "snippet": "#### ViewSonic Gaming Monitor – 24″ FHD 240Hz | VX24G10 ... ViewSonic Gaming Monitor – 24″ FHD 240Hz | VX24G10 Experience ultra-smooth gaming with the",
+       "title": "Computers & Tech Devices | Latest Tech Solutions - Ayoub Computers - Page 250",
+       "url": "https://ayoubcomputers.com/computers-tech-devices-latest-tech-solutions-ayoub-computers/?page=250"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search10",
+       "snippet": "#### LG 27U411A-B 27\" FHD IPS 120Hz HDR10 Monitor - Slim Stand | 27U411A-B ... LG 27U411A-B 27\" FHD IPS 120Hz HDR10 Monitor - Slim",
+       "title": "COMPUTER COMPONENTS | AYOUB COMPUTERS | LEBANON - Page 42",
+       "url": "https://ayoubcomputers.com/computer-components/?page=42&sort=pricedesc"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search11",
+       "snippet": "MSI MPG Gungnir 111R Mid Tower Gaming Case | 306-7G10X21-W57 THE FOUNDATION FOR EXCELLENCE: Excel with the MPG GUNGNIR 111R, the epitome of high standards",
+       "title": "COMPUTER COMPONENTS | AYOUB COMPUTERS | LEBANON - Page 20",
+       "url": "https://ayoubcomputers.com/computer-components/?page=20&setCurrencyId=2&sort=pricedesc"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "MSI MAG 275QF E20 $189 Lebanon monitor 200Hz ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "MSI MAG 275QF E20 $189 Lebanon monitor 200Hz",
+       "Lebanon \"GS25F2\" \"114.00\" Gigabyte",
+       "site:pcandparts.com 27 180hz 27G4XE 27GS50F-B Lebanon",
+       "\"AOC\" \"24B36X\" site:ayoubcomputers.com 144hz 95"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn3news12",
+       "snippet": "MAG 275UPD | 27-inch | 1080p/4K | 144/288 Hz: was $269.99 now $199.99 A 4K, 27-inch gaming monitor for a cent under $250 is pretty",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FfCAs5qZX0fV6jYUOzeA3w7CbcHTBHF1Zo3QG3XYp3ITiUbDg0AtoUzMY8KJ__LYZry6zYWyTS9ho733IcQq3xitnAIyiSJ7MPPfBTl9mqndbG6yoXaRqwKVZWVaIfJ7",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search0",
+       "snippet": "The lowest price for MSI MAG 275QF E20 27-inch WQHD Gaming Monitor in Lebanon today is $189 (≈ 16,916,000 LBP) at Jaber Games, compared across",
+       "title": "MSI MAG 275QF E20 27-inch WQHD Price in Lebanon — $189",
+       "url": "https://onesouqlb.com/product/123897-msi-mag-275qf-e20-27-inch-wqhd-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn3search1",
+       "snippet": "MSI MAG 275QF E20 27-Inch WQHD Rapid IPS Gaming Monitor - 200Hz ... # MSI MAG 275QF E20 27-Inch WQHD Rapid IPS Gaming Monitor -",
+       "title": "MSI MAG 275QF E20 27-Inch WQHD Rapid IPS Gaming Monitor - 200Hz – Jaber Games",
+       "url": "https://jabergames.com/products/msi-mag-275qf-e20-27-inch-wqhd-rapid-ips-gaming-monitor-200hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn3search2",
+       "snippet": "Shop PC components Monitors MSI MAG 275QF E20 27\" 200Hz ... The MSI MAG 275QF E20 27\" 200Hz is a 27-inch monitor with a 200",
+       "title": "MSI MAG 275QF E20 27\" 200Hz price in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/products/msi-mag-275qf-e20-27-200hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn3search3",
+       "snippet": "MSI MAG 275QF E20 27\" WQHD (2560x1440) 200Hz 0.5ms GTG Rapid IPS Gaming Monitor with Tilt Adjustment ... # MSI MAG 275QF E20 27\" WQHD",
+       "title": "MSI MAG 275QF E20 27 Inch WQHD 200Hz Lebanon | IT Promax",
+       "url": "https://itpromax.store/en/p/msi-mag-275qf-e20-27-wqhd-2560x1440-200hz-05ms-gtg-rapid-ips-gaming-monitor-with"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search4",
+       "snippet": "Image: MSI MAG 275QF E20 27″ 2K 200Hz 0.5ms Gaming Monitor ... # MSI MAG 275QF E20 27″ 2K 200Hz 0.5ms Gaming Monitor",
+       "title": "MSI 275QFE20 27\" Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/bcb29f81-1980-4580-8efa-b001a6a25e09"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn3search5",
+       "snippet": "Shop PC components Monitors MSI MAG 275QF E20 27\" QHD 200Hz ... The MSI MAG 275QF E20 27\" QHD 200Hz is a 27-inch monitor with",
+       "title": "MSI MAG 275QF E20 27\" QHD 200Hz price in Lebanon",
+       "url": "https://gpudoctor.com/products/msi-mag-275qf-e20-27-qhd-200hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search6",
+       "snippet": "Image: MSI 27\" QHD 180Hz 2560 x 1440 Adaptive-Sync 0.5ms Gaming Monitor, Black | MAG 275QF ... As of 4 Nov 2026, the MSI 275QF",
+       "title": "MSI 275QF 27\" - Compare 9 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d899aba4-71b3-4b76-ab1e-6f1332a74063"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search7",
+       "snippet": "Image: MSI MAG 275QF 27-inch 2K Gaming Monitor, 2560 x 1440 (QHD), AMD FreeSync, 0.5ms, 180Hz, HDR Ready, HDMI, DP Port, Tilt Adjustable ... As",
+       "title": "MSI 275QF 27\" - Compare 9 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4a9ceb24-1b8d-4acd-aa31-d7d6bea8159c"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search8",
+       "snippet": "MSI MAG 275QF E21 27″ 2K 200Hz 0.5ms Gaming Monitor | PC and Parts | $199 | View → ... MSI MAG 275QF E20 Gaming",
+       "title": "Msi 275qf 27\" Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/8263bb43-05fd-4ac8-b140-d7561a0c2bf5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebanonstores.com",
+       "ref_id": "turn3search9",
+       "snippet": "# MSI MAG 275QF E20 27” 2K QHD 200Hz Gaming Monitor – 0.5ms Rapid IPS The MSI MAG 275QF E20 is a 27-inch 2K QHD",
+       "title": "MSI MAG 275QF E20 27” 2K QHD 200Hz Gaming Monitor",
+       "url": "https://www.lebanonstores.com/t-fr/shop-1/msi-mag-275qf-e20-27-2k-qhd-200hz-gaming-monitor-05ms-rapid-ips"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebanonstores.com",
+       "ref_id": "turn3search10",
+       "snippet": "# MSI MAG 275QF E20 27” 2K QHD 200Hz Gaming Monitor – 0.5ms Rapid IPS",
+       "title": "MSI MAG 275QF E20 27” 2K QHD 200Hz Gaming Monitor",
+       "url": "https://www.lebanonstores.com/shop-1/msi-mag-275qf-e20-27-2k-qhd-200hz-gaming-monitor-05ms-rapid-ips"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn3search11",
+       "snippet": "MSI MSI MAG 275QF E20 27\" 200Hz ... MSI MSI MAG 275QF E20 27\" QHD 200Hz",
+       "title": "MSI monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/msi"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn3search13",
+       "snippet": "| | DisplayPort: 2560 x 1440 (Up to 200Hz) | ... An illustration of the rear of the MSI MAG 275QF E20 monitor.",
+       "title": "MAG 275QF E20",
+       "url": "https://storage-asset.msi.com/datasheet/monitor/global/MAG-275QF-E20.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn3search14",
+       "snippet": "# MSI MONITOR — MAG 275QF E20 ... | Nota | HDMI™: 2560 x 1440 (Up to 144Hz)<br>DisplayPort: 2560 x 1440 (Up to 200Hz)<br>Support: HDMI™",
+       "title": "MAG 275QF E20",
+       "url": "https://storage-asset.msi.com/datasheet/monitor/co/MAG-275QF-E20.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn3search15",
+       "snippet": "| | DisplayPort: 2560 x 1440 (Up to 200Hz) | ... The illustration shows the rear of the MSI MAG 275QF E20 monitor, including its",
+       "title": "MAG 275QF E20",
+       "url": "https://storage-asset.msi.com/datasheet/monitor/mx/MAG-275QF-E20.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn3search16",
+       "snippet": "MSI — MONITOR MAG 275QF E20 ... | Note | HDMI™: 2560 x 1440 (Up to 144Hz)<br>DisplayPort: 2560 x 1440 (Up to 200Hz)<br>Support: HDMI™ CEC;",
+       "title": "MAG 275QF E20",
+       "url": "https://storage-asset.msi.com/datasheet/monitor/id/MAG-275QF-E20.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn3search17",
+       "snippet": "# MSI MONITOR — MAG 275QF E20 ... Along the bottom of the screen are feature logos: RAPID IPS, 200Hz, 0.5ms GTG, HDR READY, AI",
+       "title": "MAG 275QF E20",
+       "url": "https://storage-asset.msi.com/datasheet/monitor/id/MAG-275QF-E20.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn3search18",
+       "snippet": "MAG 275QF E20 ... DisplayPort: 2560 x 1440 (Up to 200Hz) ... Rear view diagram of the monitor with numbered callouts 1–6 and a legend",
+       "title": "MAG 275QF E20",
+       "url": "https://storage-asset.msi.com/datasheet/monitor/us/MAG-275QF-E20.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit19",
+       "snippet": "https://ezonelb.com/product/msi-mag-275qf-e21-wqhd-27-inch-rapid-ips-monitor-210hzoc-0-5ms-gtg-min-displayhdr-400-ai-vision-console-mode-ai-crosshair-adaptive-sync-wide-color-gamut-black/",
+       "title": "Msi 2k monitor 180 hz fully adjustable 27 inches 170 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1ruaj2l/msi_2k_monitor_180_hz_fully_adjustable_27_inches/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit20",
+       "snippet": "\\- MSI MAG 275QF E20 - Rapid IPS Panel, 200Hz, 178° Viewing Angle GAMING MONITOR, 27 \", QHD, 2560 x 1440, 0.5ms Response Time, 200Hz",
+       "title": "Thoughts on these budget 1440p IPS monitors?",
+       "url": "https://www.reddit.com/r/Monitors/comments/1wzua5g/thoughts_on_these_budget_1440p_ips_monitors/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit21",
+       "snippet": "I did a minor amount of research and found the MSI MAG 272QPF E20 (apparently this has VRR with the \"console mode\" setting) and the",
+       "title": "1440p monitor suggestions UNDER 200$ with HDMI VRR?",
+       "url": "https://www.reddit.com/r/Monitors/comments/1uj6ep3/1440p_monitor_suggestions_under_200_with_hdmi_vrr/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube22",
+       "snippet": "আজকের ভিডিওতে দেখাচ্ছি MSI MAG 275QF E20 Gaming Monitor, যেখানে একসঙ্গে পাচ্ছেন 27-inch WQHD (2560×1440) Resolution, 200Hz Refresh Rate, Rapid IPS Panel এবং মাত্র 0.5ms",
+       "title": "2K গেমিং মনিটর | 200Hz Rapid IPS Panel - YouTube",
+       "url": "https://www.youtube.com/watch?v=tm1uzgXUzoI"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit23",
+       "snippet": "Hey guys I just bought a MSI MAG 275QF E20 and recently when I put it on 200hz it flashes white little glitched but like",
+       "title": "Glitching problem",
+       "url": "https://www.reddit.com/r/pchelp/comments/1yd2a2x/glitching_problem/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube24",
+       "snippet": "# 1440p and 180 Hz: MSI MAG 275QF Gaming Monitor Review ... Price: URL | We reviewed MSI's F/P-focused MAG 275QF gaming monitor, designed for",
+       "title": "1440p and 180 Hz: MSI MAG 275QF Gaming Monitor Review - YouTube",
+       "url": "https://www.youtube.com/watch?v=9QIqgYxNPn4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn3news29",
+       "snippet": "For PC gamers on a budget, this MSI 1440p IPS gaming monitor is a steal for $135 thanks to 0.5 ms response, 200 Hz refresh,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bhgyppXmiSsjUhUH9lJBhNl4pM9oRNdLegHlywWkOU6zWQEfTqm67fluFu5BMHFfNwLgXdWCCpYAG7pc4E1aRwYyfvgZuA4y8FULPLi1Ul-R4qoismBeq9CqPmNa5zLr",
+       "title": "For PC gamers on a budget, this MSI 1440p IPS gaming monitor is a steal for $135 thanks to 0.5 ms response, 200 Hz refresh, and HDR400 support",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/for-pc-gamers-on-a-budget-this-msi-1440p-ips-gaming-monitor-is-a-steal-for-usd135-thanks-to-0-5-ms-response-200-hz-refresh-and-hdr400-support/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news30",
+       "snippet": "Well, I'm pleased to say that a similar offer is back again at Amazon UK, with the MSI MAG 275CQF now down to £109 (was",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bJ8pS0btLuZFCq3czPVTyVThm84RXbVjF7AXMcfRhbQK61oTjmSIMNBlHhoJ-5RYfQMVHqWoz67GeqZ6_aT7HxL71vyDilU_UyJp2pBt_TrC5Mko3fjOU5nrRAaarCi2",
+       "title": "I upgraded to this 27-inch 1440p 180Hz curved gaming monitor and I've never looked back - and it can now be yours for a record-low price",
+       "url": "https://www.techradar.com/gaming/pc-gaming/i-upgraded-to-this-27-inch-1440p-180hz-curved-gaming-monitor-and-ive-never-looked-back-and-it-can-now-be-yours-for-a-record-low-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn3news35",
+       "snippet": "Pro MP275Q: was $179.99 now $139.99 A truly budget way of getting a 1440p monitor, this MSI model has a 27-inch screen, 300 nits of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/I9cyls4uaUQZef8QRAbDf5YDASpoMnAycbQEvHDHOnxu2ach-fFl2eqqxrnw_QMWdz1uIDjCTqB6wEO3zwL8VnYM-S37ZdBvH4eyHxgtmBwSFXYaTJ3EGInpGt5fgVPJ",
+       "title": "Labor Day PC gaming deals 2026: the best bargains available today",
+       "url": "https://www.pcgamer.com/labor-day-pc-gaming-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news36",
+       "snippet": "Buy the MSI MAG 275CQF at Amazon ... I've currently got the MSI MAG 275CQF paired with a basic 1080p monitor in a dual-screen setup,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QCl_aWLYUfaq0JGf1j7cWeVEd0iVTchWK1_Jit2YNK7SGO4tY-3nGn4JuA9zEBb9XV69JVihFSFZHUtSptsYuxxovnwebA741QURrHmmNXNE7ZCUjWUujT6WgR-kEWK1",
+       "title": "The excellent budget 1440p gaming monitor I upgraded to this year is now even cheaper - so I might buy a second one",
+       "url": "https://www.techradar.com/gaming/pc-gaming/the-excellent-budget-1440p-gaming-monitor-i-upgraded-to-this-year-is-now-even-cheaper-so-i-might-buy-a-second-one"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn3news37",
+       "snippet": "This MSI 144Hz IPS 4K gaming monitor is just $200 and even offers a sweet dual mode to double that refresh rate ... The MSI",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/prjhnJpJ53g1lA5P94Lxtu0YHT2IzPi5i7ea_qEiewyvob-YfSBCgopwOGsT1PKUYeU9ICUpfyvAYXBEuzTY-zDh6VCjJHznq4_Mn4tI4ZqoGr-SBUeUvmODy40VKS_2",
+       "title": "This MSI 144Hz IPS 4K gaming monitor is just $200 and even offers a sweet dual mode to double that refresh rate",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/this-msi-144hz-ips-4k-gaming-monitor-is-just-usd200-and-even-offers-a-sweet-dual-mode-to-double-that-refresh-rate/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 200",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wEZZKTnA8JP9cm0EKs-oKK_yJJlhv4b8AqCNBEZb2mhfMrEqGEpxxfPP0jz5mD1Gw3S8-_g3OHWCisgbUuc9JZWZPlFeBr1GwL134hGuNKmVQULh9KiZF5z1TQ3wfx89JmNHPdngU7lnFdWlk7WBvrR0yzOXm8vc6SKw1EaFqxw",
+       "title": "MSI MAG 275QF E20 27-inch WQHD Price in Lebanon — $189",
+       "url": "https://onesouqlb.com/product/123897-msi-mag-275qf-e20-27-inch-wqhd-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 0",
+       "title": "mojitech.net",
+       "url": "https://mojitech.net/shop/brands/aoc/aoc-q27g4f-27-inch-qhd-gaming-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 4571",
+       "title": "Gigabyte 24.5″ FHD 200Hz 1ms GTG SS IPS Gaming Monitor | GS25F2 | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/gigabyte-24-5-fhd-200hz-1ms-gtg-ss-ips-gaming-monitor-gs25f2/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:jabergames.com Jaber Games shipping delivery fee 3 Lebanon VAT taxes policy",
+     "action": {
+      "type": "search",
+      "query": "site:jabergames.com Jaber Games shipping delivery fee 3 Lebanon VAT taxes policy"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4search0",
+       "snippet": "Jaber Games Store currently accepts Cash on Delivery (COD) for all eligible orders within Lebanon. ... Orders within Lebanon are usually delivered within 2 to",
+       "title": "Terms of service – Jaber Games",
+       "url": "https://jabergames.com/policies/terms-of-service"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4search1",
+       "snippet": "Trade name: Jaber Games ... Trusted delivery, original warranty, region-wide shipping.",
+       "title": "Contact information – Jaber Games",
+       "url": "https://jabergames.com/policies/contact-information"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4search2",
+       "snippet": "Jaber is your only way to get GTA 6 in Lebanon. ... Game Console Sony PlayStation 5 Slim Digital Edition ... Dash Cam 4-Channel 1080p",
+       "title": "Gaming & Electronics Store in Lebanon | Jaber Games",
+       "url": "https://jabergames.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4search3",
+       "snippet": "# Privacy policy ... * Jaber Games Store will cover all delivery costs related to the replacement. ... Trusted delivery, original warranty, region-wide shipping.",
+       "title": "Privacy policy – Jaber Games",
+       "url": "https://jabergames.com/policies/privacy-policy"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4search4",
+       "snippet": "Trusted delivery, original warranty, region-wide shipping. ... © 2026 Jaber Games. ... Privacy policy Refund policy Terms of service Contact information Real tech. ... Pay",
+       "title": "Collections – Jaber Games",
+       "url": "https://jabergames.com/collections"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4search5",
+       "snippet": "By Jaber Games ... Delivery across Lebanon Usually 2-3 business days.",
+       "title": "4-Channel 1080p Wi-Fi Dash Cam with 3-inch Screen – Jaber Games",
+       "url": "https://jabergames.com/products/4-channel-1080p-wi-fi-dash-cam-with-3-inch-screen"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4search6",
+       "snippet": "Delivery across Lebanon Usually 2-3 business days. ... Nintendo Switch game cards go in the same slot, and most Switch games play on it.",
+       "title": "Nintendo Switch 2 Console – Jaber Games",
+       "url": "https://jabergames.com/products/nintendo-switch-2-console"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4search7",
+       "snippet": "3. ... Delivery across Lebanon, pay on delivery ... ~~$80~~$72Jaber price ... The UAE PlayStation Store code comes inside the game case, delivered like any",
+       "title": "Grand Theft Auto VI - PS5 – Jaber Games",
+       "url": "https://jabergames.com/collections/on-sale/products/grand-theft-auto-vi-ps5-uae-digital-code"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4search8",
+       "snippet": "PS5 Game ... Delivery across Lebanon Usually 2-3 business days.",
+       "title": "Call of Duty: Modern Warfare 4 - PS5 – Jaber Games",
+       "url": "https://jabergames.com/products/call-of-duty-modern-warfare-4-ps5"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4search9",
+       "snippet": "Switch Game ... Delivery across Lebanon Usually 2-3 business days. ... Three games on one card: Assassin’s Creed II, Brotherhood and Revelations — Ezio Auditore’s",
+       "title": "Assassin’s Creed The Ezio Collection - Nintendo Switch – Jaber Games",
+       "url": "https://jabergames.com/collections/gaming/products/assassins-creed-the-ezio-collection-nintendo-switch"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4search10",
+       "snippet": "3. ... Gaming Chair GY Game Seat Racing Simulator Cockpit - Black ... Across Lebanon Delivered to your door ... Trusted delivery, original warranty, region-wide",
+       "title": "Gaming Chairs and Racing Cockpits in Lebanon – Jaber Games",
+       "url": "https://jabergames.com/collections/gaming-chairs"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4search11",
+       "snippet": "PS5 Game Grand Theft Auto VI - PS5 ... Across Lebanon Delivered to your door ... Trusted delivery, original warranty, region-wide shipping.",
+       "title": "On Sale – Jaber Games",
+       "url": "https://jabergames.com/collections/on-sale"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 227",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ywaun8a5UnZYSSfoyej5zvhksMewt4VJ1Wh49mFPompKvOzHRtkKd1LR8xECZmDoSSB--MhTG_51Fz9dT50FsophjfjflrYD40uwkhPswtUoRM_slj_Innf-dPQt6AHi8vwQhevdJHD8ktt3OvSck6ibYeahhvjgrVvbny3rX8hRd-R-ORqI1FcuZHUSpsevcQ5DvENkvC65nKRFe3dZnw",
+       "title": "MSI MAG 275QF E20 27-Inch WQHD Rapid IPS Gaming Monitor - 200Hz – Jaber Games",
+       "url": "https://jabergames.com/products/msi-mag-275qf-e20-27-inch-wqhd-rapid-ips-gaming-monitor-200hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 227",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1RIkcrQnqKQvzPu__BKB9qMS-lpYokpXtMbH2DTSPpCqEmaSeTAAVqrPjwqqWHP4vzS_Mb_6mz-IiThN5ADxETsEl_-ZnEm0h_IMGA2ROGzed_8Q0Tx-J-Oyz-y46QmpZRhSu10G_uLHd_YXBZztnv47PNUuq3fJ7Vk0B1QTrpvOJcmZ0JCWnTairF2265tEtt2h6eiglC0PU5PG1QXpGg",
+       "title": "MSI MAG 275QF E20 27-Inch WQHD Rapid IPS Gaming Monitor - 200Hz – Jaber Games",
+       "url": "https://jabergames.com/products/msi-mag-275qf-e20-27-inch-wqhd-rapid-ips-gaming-monitor-200hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn4view2",
+       "snippet": "Total lines: 227",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IN9OrgSmOycor50DvCa5HS21qZmXh46gZMdWZw_5uO1_hePF1BVcfMj9ghOXJcPrHGDiPcio45gvuUrM9WOukhGH4gr9BOzV3dwLqH-XQ-tU5Aa54e_COwypf9oOVkcwJW0YDlmgj7HPNxD_uMjNZ7fcc9c5ISXgK3oqFGPqme3aRpWtMDI9JxijnULdHdtw5swpXV-eU3WzahcMWln3sA",
+       "title": "MSI MAG 275QF E20 27-Inch WQHD Rapid IPS Gaming Monitor - 200Hz – Jaber Games",
+       "url": "https://jabergames.com/products/msi-mag-275qf-e20-27-inch-wqhd-rapid-ips-gaming-monitor-200hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn4view3",
+       "snippet": "Total lines: 200",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/03SeyRaz-ZvZ7xdpWkzXd8gz_ijemeHBMPCsx1rYNct2yP3FjNP170QS8uBbLOAhuiUJoAMQJmlI1pjvfWOTDJiXO-i-2wDyc-Ar736tedWrguPrkRW7iOCasuYF0-FFHTw4c--1gSeJwIwBjnwkmAE6TyeOvvTXvgytAMN6DfQ",
+       "title": "MSI MAG 275QF E20 27-inch WQHD Price in Lebanon — $189",
+       "url": "https://onesouqlb.com/product/123897-msi-mag-275qf-e20-27-inch-wqhd-gaming-monitor"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Gigabyte GS25F2 200hz gaming monitor Lebanon site:pcandparts.com OR site:jabergames.com OR site:961souq.com OR site:mojitech.net OR site:itpromax.store OR site:outgeeked.net ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Gigabyte GS25F2 200hz gaming monitor Lebanon site:pcandparts.com OR site:jabergames.com OR site:961souq.com OR site:mojitech.net OR site:itpromax.store OR site:outgeeked.net",
+       "Lenovo Legion R24e 180Hz Lebanon Ayoub Computers PcandParts Lebanon 120 in stock adjustable height",
+       "site:gigabyte.com GS25F2 200Hz specifications"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn5search0",
+       "snippet": "# Gigabyte GS25F2 - 24.5” FHD 200Hz Gaming Monitor",
+       "title": "Gigabyte GS25F2 24.5” FHD 200Hz Gaming Monitor | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/gigabyte-gs25f2-24-5-fhd-200hz-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gigabyte.com",
+       "ref_id": "turn5search1",
+       "snippet": "# GS25F2 Gaming Monitor ... FHD 200Hz",
+       "title": "GS25F2 Gaming Monitor - GIGABYTE Global",
+       "url": "https://www.gigabyte.com/Monitor/GS25F2"
+      },
+      {
+       "type": "text_result",
+       "domain": "download.gigabyte.com",
+       "ref_id": "turn5search12",
+       "snippet": "<tr><td>Model</td><td><b>GS25F2</b></td><td><b>G25F2</b></td></tr> ... <tr><td>Power Supply</td><td colspan=\"2\">AC100 ~ 240V, 50/60Hz</td></tr>",
+       "title": "APPENDICES\n\n## Specifications\n\n<table id=\"e1\">\n<tr",
+       "url": "https://download.gigabyte.com/FileList/Manual/GIGABYTE_GS25F2_G25F2_UM_English_20250110.pdf?v=84a666b1d43db3035fd65df2e0180386#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn5search2",
+       "snippet": "Now: $120.00 ... The Lenovo Legion R24e pushes a 23.8\" IPS panel to a blistering 180Hz with 0.5ms MPRT response — pairing esports... ... Height",
+       "title": "COMPUTER COMPONENTS | AYOUB COMPUTERS | LEBANON - Page 30",
+       "url": "https://ayoubcomputers.com/computer-components/?page=30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gigabyte.com",
+       "ref_id": "turn5search3",
+       "snippet": "# GS25F2 Gaming Monitor ... FHD 200Hz",
+       "title": "GS25F2 Gaming Monitor - GIGABYTE Global",
+       "url": "https://www.gigabyte.com/Monitor/GS25F2/Support"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn5search4",
+       "snippet": "Gigabyte GS25F2 - 24.5” FHD 200Hz Gaming Monitor$158.00$170.00",
+       "title": "Buy Gigabyte Gaming Monitors | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/gigabyte-gaming-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn5search5",
+       "snippet": "Shop PC components Monitors Lenovo R24e 23.8\" IPS 180Hz ... The Lenovo R24e 23.8\" IPS 180Hz is a 23.8-inch IPS monitor with a 180 Hz",
+       "title": "Lenovo R24e 23.8\" IPS 180Hz price in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/products/lenovo-r24e-23-8-ips-180hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn5search6",
+       "snippet": "The Gigabyte 25″ 200Hz GS25F2 Gaming Monitor is built for gamers who want smooth and fast gameplay. ... With its ultra-fast 200Hz refresh rate, the",
+       "title": "Gigabyte 25\" 200Hz GS25F2 Gaming Monitor | - Mojitech",
+       "url": "https://mojitech.net/shop/brands/gigabyte/gigabyte-25-200hz-gs25f2-gaming-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "download.gigabyte.com",
+       "ref_id": "turn5search13",
+       "snippet": "<td><b>GS25F2</b></td> ... <td colspan=\"2\">CA100 ~ 240V, 50/60Hz</td>",
+       "title": "APENDICES\n\nEspecificações\n\n<table id=\"e1\">\n<tr>\n<t",
+       "url": "https://download.gigabyte.com/FileList/Manual/GIGABYTE_GS25F2_G25F2_UM_Portuguese_Brazilian_20250110.pdf?v=97a577005af82aa0e9faa96ad1241b5a#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "download.gigabyte.com",
+       "ref_id": "turn5search14",
+       "snippet": "Specifications ... | Model | GS25F2 | G25F2 | ... | Power Supply | AC100 ~ 240V, 50/60Hz | |",
+       "title": "APPENDICES\n\nSpecifications\n\n<table id=\"e1\">\n\n| Ite",
+       "url": "https://download.gigabyte.com/FileList/Manual/GIGABYTE_GS25F2_G25F2_UM_English_20250106.pdf#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "download.gigabyte.com",
+       "ref_id": "turn5search15",
+       "snippet": "| Lista frekvencija | GS25F2 HDMI 1 | GS25F2 HDMI 2 | GS25F2 DP | G25F2 HDMI 1 | G25F2 HDMI 2 | G25F2 DP",
+       "title": "Podržana lista frekvencija",
+       "url": "https://download.gigabyte.com/FileList/Manual/GIGABYTE_GS25F2_G25F2_UM_Serbian_20250110.pdf?v=933b23e8bffb027f38237ae2911bfdaa#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "download.gigabyte.com",
+       "ref_id": "turn5search16",
+       "snippet": "| 时序表 | GS25F2 HDMI 1 | GS25F2 HDMI 2 | GS25F2 DP | G25F2 HDMI 1 | G25F2 HDMI 2 | G25F2 DP |",
+       "title": "支持的时序列表\n\n<table id=\"e1\">\n| 时序表 | GS25F2 HDMI 1 | G",
+       "url": "https://download.gigabyte.com/FileList/Manual/GIGABYTE_GS25F2_G25F2_UM_SC_20250110.pdf?v=0a6617f80cc5017b978d1448f25d9b67#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "download.gigabyte.com",
+       "ref_id": "turn5search17",
+       "snippet": "<td><strong>GS25F2</strong></td> ... <td colspan=\"2\">AC100 ~ 240V, 50/60Hz</td>",
+       "title": "# LAMPIRAN\n\n## Spesifikasi\n\n<table id=\"e1\">\n<tr>\n<",
+       "url": "https://download.gigabyte.com/FileList/Manual/GIGABYTE_GS25F2_G25F2_UM_Indonesian_20250110.pdf?v=4c05abb6bedf8f299084aa42df030bc3#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search7",
+       "snippet": "VAT Lenovo Legion 27Q-10 27-Inch QHD IPS 240Hz Gaming Monitor 68C6GAC4EU 27\"$229 compare 16 Cheapest of 16 · up to $319 Compare DSLR Zone cheapest",
+       "title": "Lenovo Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors?brand=Lenovo"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search8",
+       "snippet": "VAT MSI Pro MP251L E2 24.5″ FHD 120Hz 1ms IPS 24.5\"$88 compare 4 Cheapest of 4 · up to $115 Compare PC and Parts MSI",
+       "title": "PC and Parts - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/4?cat=monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn5search9",
+       "snippet": "Lenovo Legion R24e 23.8\" FHD IPS gaming monitor with 180Hz refresh, 0.5ms MPRT, AMD FreeSync, and a full-function ergonomic stand. ... Currently Out of Stock",
+       "title": "Lenovo Legion 23.8\" 180Hz 0.5ms IPS Gaming Price in Lebanon",
+       "url": "https://technodel.net/product/lenovo-legion-238-180hz-05ms-ips-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gigabyte.com",
+       "ref_id": "turn5search10",
+       "snippet": "# GS25F2 Gaming Monitor ... * 200 Hz",
+       "title": "GS25F2 Gaming Monitor 제품 사양 - GIGABYTE Korea",
+       "url": "https://www.gigabyte.com/kr/Monitor/GS25F2/sp"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn5search11",
+       "snippet": "# Lenovo monitors in Lebanon ... Lenovo Lenovo R24e 23.8\" IPS 180Hz ... Lenovo Lenovo 67B1GAC3EU 44.5\" QHD 170Hz ... All 29 listed here are",
+       "title": "Lenovo monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/lenovo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit18",
+       "snippet": "Damn, I wanted the same one, but it is out of stock everywhere ... pcandparts.com macrotronics.com / net (I forgot which one is in lebanon).",
+       "title": "Best gaming laptop shop in lebanon",
+       "url": "https://www.reddit.com/r/lebanon/comments/18jxwmw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn5news19",
+       "snippet": "Lenovo Legion R25i-30 24.5-inch IPS FHD 180Hz Gaming Monitor | $240 $152 at Lenovo (save over $100)This little 24\" screen is a pretty cheap buy",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/wUqv7bt8eL7ZpJL28CmW29-845-80.jpg",
+       "title": "Lenovo is doing deals on gaming screens and even a HTC Vive this Memorial day",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/lenovo-deals/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:pcandparts.com Lenovo Legion 24-10 23.8 240hz $137 tax included delivery PC and Parts ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:pcandparts.com Lenovo Legion 24-10 23.8 240hz $137 tax included delivery PC and Parts",
+       "site:pcandparts.com Lenovo Legion R24e 180hz tax included delivery fee Lebanon",
+       "site:pcandparts.com shipping delivery fee Lebanon $ PCandParts cash lira",
+       "site:jabergames.com \"delivery fee\" OR \"shipping fee\" OR \"shipping calculated\" Jaber Games"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "pcandparts.com",
+       "ref_id": "turn6search0",
+       "snippet": "and lighting effects",
+       "title": "MASTERLIQUID ML240 VIVID",
+       "url": "https://pcandparts.com/wp-content/uploads/cooler-master-ml240-vivid-liquid-cooler.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcandparts.com",
+       "ref_id": "turn6search1",
+       "snippet": "MASTERLIQUID ML240 VIVID MLY-L24M-A18PK-R1 ... logo or animation, and customize lighting, all via our MasterPlus+ ... 277 x 119.6 x 27.2 mm(10.9 x 4.7 x",
+       "title": "MASTERLIQUID ML240 VIVID",
+       "url": "https://pcandparts.com/wp-content/uploads/cooler-master-ml240-vivid-liquid-cooler.pdf#page=1"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:outgeeked.net shipping policy $3 $4 delivery Outgeeked Lebanon taxes",
+     "action": {
+      "type": "search",
+      "query": "site:outgeeked.net shipping policy $3 $4 delivery Outgeeked Lebanon taxes"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7search0",
+       "snippet": "Cash on delivery ... 256GB · 512GB · 1TB · 4 colours ... Only 3 left ... * Shipping Policy ... Ships from Beirut, Lebanon",
+       "title": "OutGeeked | Phone & Electronics Store in Lebanon",
+       "url": "https://outgeeked.net/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7search1",
+       "snippet": "Cash on delivery ... 256GB · 512GB · 1TB · 4 colours ... Only 3 left ... ### Local Shipping ... Ships from Beirut, Lebanon",
+       "title": "OutGeeked | Phone & Electronics Store in Lebanon",
+       "url": "https://outgeeked.net/shop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7search2",
+       "snippet": "256GB · 512GB · 1TB · 4 colours ... Only 3 left ... OutGeeked is an online electronics store in Lebanon. ... Order online and",
+       "title": "OutGeeked | Phone & Electronics Store in Lebanon",
+       "url": "https://outgeeked.net/?_g=880069"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7search3",
+       "snippet": "256GB · 512GB · 1TB · 4 colours ... * $500 – $900 3 tablets in stock Shop tablets → ... OutGeeked is an online",
+       "title": "OutGeeked | Phone & Electronics Store in Lebanon",
+       "url": "https://outgeeked.net/?_g=460567"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7search4",
+       "snippet": "OutGeeked is an online electronics store in Lebanon. ... Order online and pay cash on delivery anywhere in Lebanon. ... * Shipping Policy",
+       "title": "OutGeeked | Phone & Electronics Store in Lebanon",
+       "url": "https://outgeeked.net/?info80459292%3Fkg=0079799911"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7search5",
+       "snippet": "* 4,900+products across phones, laptops, gaming and more ... OutGeeked is an online electronics store in Lebanon. ... Order online and pay cash on delivery",
+       "title": "Buy Smartphones & Laptops in Lebanon | OutGeeked.net",
+       "url": "https://outgeeked.net/?_g=1693999"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7search6",
+       "snippet": "* 4,900+products across phones, laptops, gaming and more ... OutGeeked is an online electronics store in Lebanon. ... Order online and pay cash on delivery",
+       "title": "Buy Smartphones & Laptops in Lebanon | OutGeeked.net",
+       "url": "https://outgeeked.net/?_g=150411"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7search7",
+       "snippet": "3 colours ... 4 colours ... OutGeeked is an online electronics store in Lebanon. ... Order online and pay cash on delivery anywhere in Lebanon.",
+       "title": "OutGeeked | Phone & Electronics Store in Lebanon",
+       "url": "https://outgeeked.net/?_g=3307199"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7search8",
+       "snippet": "Genuine products, cash on delivery anywhere in Lebanon. ... 256GB · 512GB · 1TB · 4 colours ... Only 3 left ... Why OutGeeked",
+       "title": "All Categories: Phones, Laptops & Tech in Lebanon – OutGeeked",
+       "url": "https://outgeeked.net/collections"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7search9",
+       "snippet": "256GB · 512GB · 1TB · 4 colours ... 256GB–2TB · 3 colours ... * Shipping Policy ... Ships from Beirut, Lebanon sales@outgeeked.net",
+       "title": "OutGeeked | Phone & Electronics Store in Lebanon",
+       "url": "https://outgeeked.net/?_g=489249"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7search10",
+       "snippet": "* 4,800+products across phones, laptops, gaming and more ... OutGeeked is an online electronics store in Lebanon. ... Order online and pay cash on delivery",
+       "title": "OutGeeked | Phone & Electronics Store in Lebanon",
+       "url": "https://outgeeked.net/shop/?filter_cat=1419%2C1417%2C1217"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7search11",
+       "snippet": "4 colours ... OutGeeked is an online electronics store in Lebanon. ... Order online and pay cash on delivery anywhere in Lebanon. ... * Shipping",
+       "title": "OutGeeked | Phone & Electronics Store in Lebanon",
+       "url": "https://outgeeked.net/?_g=930873"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 305",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WafFW4VTtn2b3weN4vxg1FbMvkaTPQ276t7bztKl7T1C-3STYdhPoadwlIM_i7f9A2PiGtnk3F7BmZS1mO3rUpzoNgd7d452DDSR8tIkTt5hSeeSqdChK-fbNE5CWob-9Zk9q4_Vdt6y8nAbZsGPjQ",
+       "title": "AOC 24G11E 24\" 180Hz Gaming Monitor | OutGeeked",
+       "url": "https://outgeeked.net/products/aoc-24g11e-24-180hz-0-5ms-gaming-monitor"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Lenovo Legion 24-10\" pcandparts Lebanon 240Hz 137",
+     "action": {
+      "type": "search",
+      "query": "\"Lenovo Legion 24-10\" pcandparts Lebanon 240Hz 137"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn9search0",
+       "snippet": "The lowest price for Lenovo Legion 24-10 23.8” FHD Gaming Monitor 240Hz in Lebanon today is $146 (≈ 13,067,000 LBP) at PC and Parts, compared",
+       "title": "Lenovo Legion 24-10 23.8” FHD Gaming Monitor 240Hz price in Lebanon: $146, compare 5 shops | SoukCompare",
+       "url": "https://soukcompare.com/p/156565-lenovo-legion-24-10-23-8-fhd-gaming-monitor-240hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn9search1",
+       "snippet": "The lowest price for Lenovo Legion 24 10 in Lebanon today is $146 (≈ 13,067,000 LBP) at PC and Parts, compared across 5 Lebanese stores",
+       "title": "Lenovo Legion 24 10 Price in Lebanon — $146 | Compare 5 Stores",
+       "url": "https://onesouqlb.com/product/9639-lenovo-legion-24-10"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn9search2",
+       "snippet": "Sold Out Lenovo Legion 24-10 23.8” FHD Gaming Monitor 240Hz | 68C4GAC4EU$137.00$230.00",
+       "title": "Lenovo Monitors | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/lenovo-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search3",
+       "snippet": "VAT Lenovo Legion 27Q-10 27-Inch QHD IPS 240Hz Gaming Monitor 68C6GAC4EU 27\"$229 compare 16 Cheapest of 16 · up to $319 Compare DSLR Zone cheapest",
+       "title": "Lenovo Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors?brand=Lenovo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebanonstores.com",
+       "ref_id": "turn9search4",
+       "snippet": "# Lenovo Legion 24-10 23.8” FHD IPS 240Hz Gaming Monitor – 0.5ms MPRT, HDR10, FreeSync Premium, 99% sRGB & Height Adjustable Stand – Black ...",
+       "title": "Lenovo Legion 24-10 240Hz IPS Gaming Monitor | Lebanon Stores",
+       "url": "https://www.lebanonstores.com/shop-1/lenovo-legion-24-10-238-fhd-ips-240hz-gaming-monitor-05ms-mprt-hdr10-freesync-premium-99-srgb-height-adjustable-stand-black"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search5",
+       "snippet": "VAT Lenovo Legion 24-10 23.8″ 240Hz 0.5ms FHD Monitor (TAX included)23.8\"$135 compare 2 Cheapest of 2 · up to $179 Compare PC and Parts cheapest",
+       "title": "PC and Parts - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/4?cat=monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn9search6",
+       "snippet": "We deliver the Lenovo Legion 24-10 23.8-inch FHD 240Hz IPS Gaming Monitor, 0.5ms MPRT, HDR10, FreeSync Premium, 99% sRGB, Pivot & Hight Adjustable Stand ,",
+       "title": "Lenovo Legion 24-10 23.8-inch FHD 240Hz IPS Gaming Monitor, 0.5ms MPRT, HDR10, FreeSync Premium, 99% sRGB, Pivot & Hight Adjustable Stand , 2x HDMI 2.1 TMDS, DP 1.4 | Black by Lenovo | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/0ORzo9eOQOl8lb9kwvIe"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pctechlb.com",
+       "ref_id": "turn9search7",
+       "snippet": "Lenovo Legion 24-10 (23.8\" IPS Panel, Full HD 1920x1080, 240Hz Refresh Rate, 0.5ms MPRT / 1ms OD Response Time, AMD FreeSync Premium & VESA Adaptive",
+       "title": "LENOVO LEGION 24\" 240HZ GAMING MONNITOR — PC Tech",
+       "url": "https://www.pctechlb.com/product.php?p=lenovo-legion-24-240hz-gaming-monnitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "store.as.com.lb",
+       "ref_id": "turn9search8",
+       "snippet": "### Lenovo Legion 24‑10 – 24″ FHD IPS 240 Hz refresh rate, 0.5 ms response time (MPRT), and IPS panel technology, it delivers exceptional speed,",
+       "title": "Lenovo Legion 24-10 24'' Monitor Full-HD 240Hz 3 Year Warranty | AS Store",
+       "url": "https://store.as.com.lb/product/lenovo-legion-24-10-24-monitor-full-hd-240hz-3-year-warranty"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn9search9",
+       "snippet": "# Lenovo Monitors in Lebanon ... Lenovo Lenovo 44.5\" 67B1GAC3EU | Legion R45W-30 DQHD Gaming Monitor | Curved | Black | VA Display | 1ms",
+       "title": "Lenovo Monitors in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/monitors/lenovo"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn9search10",
+       "snippet": "# Lenovo Legion 24-10 23.8” FHD Gaming Monitor 240Hz | 68C4GAC4EU ... The Lenovo Legion 24-10 monitor is well suited for competitive gamers and performance-focused",
+       "title": "Lenovo Legion 24-10 23.8” FHD Gaming Monitor 240Hz | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/lenovo-legion-24-10-23-8-fhd-gaming-monitor-240hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn9search11",
+       "snippet": "Home›Monitors›Lenovo Monitors›Lenovo Legion 24-10 23.8″ Full HD 240Hz 0.5ms IPS Frameless Gaming Monitor with AMD FreeSync Premium ... Yes — it is available at Technodel",
+       "title": "Lenovo Legion 24-10 23.8″ Full HD 240Hz 0.5ms | Technodel Lebanon",
+       "url": "https://technodel.net/product/lenovo-legion-24-10-23-8-full-hd-240hz-0-5ms-ips-frameless-gaming-monitor-with-amd-freesyn"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn9search12",
+       "snippet": "Lenovo Legion 24-10 ... 240Hz",
+       "title": "Lenovo Legion 24-10",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_Legion_24_10/Lenovo_Legion_24_10_Spec.PDF?v=bb2d4634-2f2c-4369-b98d-16ae68b22f08#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psrefstuff.lenovo.com",
+       "ref_id": "turn9search13",
+       "snippet": "| Refresh Rate | 240Hz | ... | Software | Lenovo Artery (Lenovo Accessories and Display Manager)⁴, Legion Space | ... **Product image: Lenovo Legion",
+       "title": "# Lenovo Legion 24-10 Monitor",
+       "url": "https://psrefstuff.lenovo.com/syspool/Sys/PDF/datasheet/Legion-24-10-Monitor_Gaming_Datasheet_9593R3-120925.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psrefstuff.lenovo.com",
+       "ref_id": "turn9search14",
+       "snippet": "# Lenovo Legion 24-10 Monitor ... | Refresh Rate | 240Hz | ... Below the marks is a front three-quarter product image of a black",
+       "title": "# Lenovo Legion 24-10 Monitor",
+       "url": "https://psrefstuff.lenovo.com/syspool/Sys/PDF/datasheet/Legion-24-10-Monitor_Gaming_datasheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn9search15",
+       "snippet": "Lenovo Legion 24-10 ... [2] The system weight is approximate and based on results in Lenovo® lab, which varies depending on the source of component,",
+       "title": "Lenovo Legion 24-10",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_Legion_24_10/Lenovo_Legion_24_10_Spec.PDF?v=60c63555-21f3-4a06-9adc-e0cbd3cc490d#page=4"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn9view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 139",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/c_l4dewR3V6BZSQeH_2ulv55nQm17lB5gz_V4WZE6BLZfy9zT6Bt1E9NvjOCoFWMZr3cyDRLT4vsUXHp4-bcidoggsdLR9RMpjAxMaj36Gvo1e5CmgoojYzY91csdbrDdp5zP7nUTjkuzkoKz91sqw",
+       "title": "Shipping policy – OutGeeked",
+       "url": "https://outgeeked.net/policies/shipping-policy"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'VAT 11%'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "VAT 11%"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lpb.pointerforce.com",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 93",
+       "title": "Dollar rate in Lebanon today: 89,700 LBP | LPB",
+       "url": "https://lpb.pointerforce.com/en"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn8view1",
+       "snippet": "Total lines: 6373",
+       "title": "CONTACT US | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/contact-us/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8view2",
+       "snippet": "Total lines: 608",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AnW3tgKmBWjyLOOSpC1rPtWJccxr91DrM6xZ4A_IOoXSolT-T-NwCxzcwmO_TITxVs4CjYGxNswdVmbHIvKFXw",
+       "title": "AOC 24G4E 24″ 180Hz 0.5ms Gaming Monitor price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/p/aoc-24g4e-24-180hz-0-5ms-gaming-monitor-p446613"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'PC and Parts'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "PC and Parts"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn10view0",
+       "snippet": "Total lines: 182",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/u7My5OaOXklRIDRV98EbibqDXi9-z2nVUwAjK4lo3Feawi__Ei436rwXN38csPQtfXFhx4fNtY941Dy6H6dsJOJ0gSoboS7da9bPeXuXAuvOCvcG_fcdvY7vywFeXaTN4q3to0BmCGm6CVxBayPsGQ",
+       "title": "Lenovo Legion 24-10 23.8” FHD Gaming Monitor 240Hz price in Lebanon: $135, compare 7 shops | SoukCompare",
+       "url": "https://soukcompare.com/p/156565-lenovo-legion-24-10-23-8-fhd-gaming-monitor-240hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10view1",
+       "snippet": "Total lines: 213",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/P_2cnp6pqCJ8z7JQBwmhXeXTu_szbM0Cgg8gg38qSXvIAkZeFEJQXOKQhdl5G8Niw4Ai6tmlnwtBVW4rAT01Jg",
+       "title": "PC and Parts - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/4?cat=monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn10view2",
+       "snippet": "Total lines: 139",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/OjPTW0lmeDsyowOYFgilBlzkdebqpmafFkgtobZR2EHgV0A_84gwB7SIlRA2THeSRjFkf2LLN5gvb_fwuXYl0xaQNo3CKDL0oCLY47AQuzhEE4bCNhqQXbatcSWR4Fx8iSbAh3QW51Znn8oQ3fsf9g",
+       "title": "Shipping policy – OutGeeked",
+       "url": "https://outgeeked.net/policies/shipping-policy"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn11view0",
+       "snippet": "Total lines: 139",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5uYGlg_wF4zufhQO7VtrXFJ85hwoAVFeD2ccmK40jXb8yxOWMbVMrx9wnakvnxohmGzXiMP7xxWzugHqs2pEomyWi2B_zSnAhwAsKly3zYOy38o4DT1-Fk43QtqSuqkj50VrQF9xsjDMSvZl8Ec3VQ",
+       "title": "Shipping policy – OutGeeked",
+       "url": "https://outgeeked.net/policies/shipping-policy"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcandparts.com",
+       "ref_id": "turn11view1",
+       "snippet": "Total lines: 253",
+       "title": "Lenovo Legion 24-10 23.8″ 240Hz 0.5ms FHD Monitor (TAX included) | PC and Parts Lebanon - Online Computer Store",
+       "url": "https://pcandparts.com/product/lenovo-legion-24-10-23-8-240hz-0-5ms-fhd-monitor-tax-included/"
+      },
+      {
+       "type": "text_result",
+       "domain": "pacmax.me",
+       "ref_id": "turn11view2",
+       "snippet": "Total lines: 500",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/d-PK13ZQ-32JjLhAvNN6fVQzbynZ9UCGDUpBQTG6-qyFMcltvtBzmXQOxzwxqExPrjfqivTTxKmoRNb4qlGOKRDA5pXJS4cG8BuKT45yNmU",
+       "title": "Lenovo Legion 24-10 24'' Monitor Full-HD 240Hz 3 Year Warranty Pacmax.me",
+       "url": "https://pacmax.me/?product=lenovo-legion-24-10-24-monitor-full-hd-240hz-3-year-warranty"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Taxes and'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Taxes and"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "pcandparts.com",
+       "ref_id": "turn12view0",
+       "snippet": "Total lines: 212",
+       "title": "Shipping Options",
+       "url": "https://pcandparts.com/shipping-options/"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcandparts.com",
+       "ref_id": "turn12view1",
+       "snippet": "Total lines: 182",
+       "title": "Payment Options",
+       "url": "https://pcandparts.com/payment-options/"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn12view2",
+       "snippet": "Total lines: 227",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VHJbfBNJjA4weEVCn_WWHgbmLj-CJ-vfAQIhd9xEAYwalEX4Bvl0hWrfwjwTKh8UglSM7Zr2Hsf-FSE1dIiZr4Je9u7KXweern9H1PxWpGpbNbCPWy3-lvB-f602yPvLYGU2gkK9ta554aZWdZVntrp39KjlcnUKwvnoduY2jVIrz2yKRmwaSDXc-NvkzVcsPTfhaWwG7Uh_GR1fIrgD8Q",
+       "title": "MSI MAG 275QF E20 27-Inch WQHD Rapid IPS Gaming Monitor - 200Hz – Jaber Games",
+       "url": "https://jabergames.com/products/msi-mag-275qf-e20-27-inch-wqhd-rapid-ips-gaming-monitor-200hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "jabergames.com",
+       "ref_id": "turn12view3",
+       "snippet": "Total lines: 227",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4aBd5cwV7E96NzoUxsPC1AXmN8iCYi8cFB4yEJuZLL-Ge9YH0a1b6MQmYy5N83rEjj-8HkRCcW6upmmaqJMMbwQNHzcRL-ICHfJ0un7DbCAfiJGLG5hdihXMvPpkhPS_e_2Zxh4pwkvUFmO6Ov6xbwnrC8lcPaviRmxAsj4ykRhwYZN712QSl5IGnZ_Hg1OIT7c8Oo-JDf-S2eyMB6UrFQ",
+       "title": "MSI MAG 275QF E20 27-Inch WQHD Rapid IPS Gaming Monitor - 200Hz – Jaber Games",
+       "url": "https://jabergames.com/products/msi-mag-275qf-e20-27-inch-wqhd-rapid-ips-gaming-monitor-200hz"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح فتّش على شاشات متوفّرة بلبنان، واحسب سعرها بالليرة مع التوصيل إذا كان مذكور."
+    },
+    {
+     "type": "progress_message",
+     "text": "لقيت خيار 24 إنش بـ240 هيرتز بسعر أقل بكتير من السقف، وخيار 27 إنش بدقّة أعلى. عم دقّق بكلفة التوصيل لأنّها بتفرق مع خيار الـ27."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:25:26.727Z",
+     "received": "2026-12-05T14:26:58.094Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:25:26.690Z",
+ "finished": "2026-12-05T14:26:58.130Z"
+}

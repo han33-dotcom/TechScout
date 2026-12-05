@@ -14,7 +14,7 @@ import unittest
 
 from app.scout.evidence import Evidence, product_text
 from app.scout.storefronts import FetchError, Product, Variant
-
+from eval import grade_links as gl
 from experiments.agentic import agent, listing, verify
 from experiments.agentic import run as runmod
 from experiments.agentic.lebtech import GAP_SECONDS, LebTech
@@ -257,6 +257,31 @@ class LebTechTests(unittest.TestCase):
 
 
 class RunnerTests(unittest.TestCase):
+    def test_a_single_and_a_card_run_with_the_shared_buyer_and_export_valid_transcripts(self):
+        from eval import cli_runs_613 as runs
+        items = dict(S01=dict(id='S01', kind='single', language='en', text='Phone X 256GB in Lebanon?'),
+                     C01=dict(id='C01', kind='card', language='en', facts=dict(budget='Up to $400.'),
+                              turns=[[dict(when='always', say='A phone in Lebanon.')]] + [
+                                  [dict(when='always', say=f'Turn {n}.')] for n in range(2, 6)]))
+
+        def factory(rec, a):
+            d, _ = deps([reply(call('open_page', dict(url='https://shop.lb/p/phone-x'), 1)),
+                         reply(call('final_answer', GOOD, 2))])
+            return d
+        with tempfile.TemporaryDirectory() as tmp:
+            store = runmod.Store(Path(tmp) / 'out')
+            runner = runmod.Runner(store, deps_factory=factory, stop_usd=Decimal('5'), reader=runs.judge)
+            for i in items.values():
+                self.assertEqual(runner.item(i), 'done')
+            rec = store.get(items['C01'])
+            self.assertEqual(len(rec['turns']), 5)
+            for r in store.all():
+                t = runmod.transcript(r)
+                self.assertEqual(gl.validate(t), [], t['item'])
+                self.assertEqual(t['arm'], 'agentic')
+            self.assertEqual(gl.validate(dict(runmod.transcript(store.get(items['S01'])), item='S99')),
+                             ['arm, item or run is not in the plan'])
+
     def test_the_meter_stops_before_the_limit(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = runmod.Store(Path(tmp) / 'out')
@@ -286,6 +311,50 @@ class RunnerTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class SetShapeTests(unittest.TestCase):
+    def doc(self):
+        from eval import comparison_610 as c610
+        from eval import grade_dry as dry
+        made = dry.made_up_items()
+        shape = c610.SHAPES['agentic-1']
+        out = dict(format=1, issue='agentic-1', singles=[], cards=[])
+        for name, prefix in (('singles', 'S'), ('cards', 'C')):
+            pool = {lang: [r for r in made[name] if r['language'] == lang and r['expect'] == 'answerable']
+                    for lang in c610.LANGS}
+            for lang, ids in c610.ids(prefix, shape[name]).items():
+                for i, x in zip(ids, pool[lang]):
+                    row = json.loads(json.dumps(x).replace(x['id'], i))
+                    out[name].append(dict(row, id=i, category=('phone', 'laptop', 'tablet', 'monitor', 'headphones',
+                                                               'phone')[len(out[name]) % 6]))
+        out['singles'][1]['expect'] = 'nothing'
+        out['singles'][2].update(expect='out_of_scope', category='other')
+        out['cards'][1]['expect'] = 'nothing'
+        return out
+
+    def test_the_smaller_set_is_accepted_and_checked(self):
+        from eval import comparison_610 as c610
+        doc = self.doc()
+        self.assertEqual(c610.validate(doc), [])
+        doc['singles'] = doc['singles'][:-1]
+        self.assertIn('singles: ids, order or languages', c610.validate(doc))
+        self.assertIn('file: format or issue', c610.validate(dict(self.doc(), issue='agentic-9')))
+
+
+class QuickCheckTests(unittest.TestCase):
+    def test_the_scout_runner_takes_a_subset_and_another_pinned_commit(self):
+        from eval import scout_runs_613 as sr
+        args = sr.parser().parse_args(['run', '--requests', 'r.json', '--inference', 'i.json', '--sha256', 'x',
+                                       '--catalog-run', 'c', '--stop-usd', '3', '--already-usd', '0',
+                                       '--graders-usd', '0.01', '--out', 'o', '--no-control', '--no-repeats',
+                                       '--ids', 'S01', 'C01', '--scout-commit', 'b1801f2'])
+        self.assertEqual((args.ids, args.scout_commit), (['S01', 'C01'], 'b1801f2'))
+        keys = sr.selection(repeats=False, control=False, have={'S01', 'C01'})
+        self.assertEqual(sorted(keys), [('scout', 'C01', 1), ('scout', 'S01', 1)])
+        self.assertEqual(sr.parser().parse_args(['run', '--requests', 'r', '--inference', 'i', '--sha256', 'x',
+                                                 '--catalog-run', 'c', '--stop-usd', '1', '--already-usd', '0',
+                                                 '--graders-usd', '1', '--out', 'o']).scout_commit, sr.SCOUT_COMMIT)
 
 
 class GeneralRuleTests(unittest.TestCase):
@@ -457,3 +526,83 @@ class SellerAndLimitTests(unittest.TestCase):
         results = [m['content'] for m in sent[-1]['messages'] if m['role'] == 'tool']
         self.assertEqual(sum('LebTech limit' in r for r in results), 2)
         self.assertEqual(agent.SOFT_SECONDS, 75.0)
+
+
+class ReaderFallbackTests(unittest.TestCase):
+    def test_product_data_only_after_a_slowed_or_failed_page(self):
+        from eval import grade_links as links
+        now = lambda: T0
+        slowed = (dict(url='u', status='slowed', attempts=1, requested=True, read_at=None), None)
+        refused = (dict(url='u', status='refused', attempts=1, requested=True, read_at=None), None)
+        data = (dict(facts=dict(title='Phone X', text='', product={}), read_at='2026-12-04T15:00:00+00:00',
+                     final_url='https://shop.example/products/phone-x', sha256='0'), b'{}')
+        orig_open, orig_data = links._open_page, links.product_data
+        try:
+            links.product_data = lambda web, url: data
+            links._open_page = lambda web, url, now: slowed
+            row, body = links.open_link(None, 'https://shop.example/products/phone-x', now, fallback=True)
+            self.assertEqual((row['status'], row['by'], body), ('opened', 'product-data', b'{}'))
+            row, _ = links.open_link(None, 'https://shop.example/products/phone-x', now, fallback=False)
+            self.assertEqual(row['status'], 'slowed')
+            links._open_page = lambda web, url, now: refused
+            row, _ = links.open_link(None, 'https://shop.example/products/phone-x', now, fallback=True)
+            self.assertEqual(row['status'], 'refused')           # a refusal is never worked around
+        finally:
+            links._open_page, links.product_data = orig_open, orig_data
+
+    def test_product_data_reads_a_shopify_product(self):
+        from eval import grade_links as links
+        from app.scout import storefronts
+        seen = []
+
+        class Reader:
+            def __init__(self, web, shop):
+                seen.append(shop.origin)
+
+            def product(self, url):
+                return product('https://shop.example/products/phone-x')
+        orig = storefronts.Shopify
+        try:
+            storefronts.Shopify = Reader
+            facts, body = links.product_data(None, 'https://shop.example/products/phone-x?variant=1')
+        finally:
+            storefronts.Shopify = orig
+        self.assertEqual(seen, ['https://shop.example'])
+        self.assertEqual(facts['facts']['product']['variants'][0]['price'], '395')
+        self.assertIsNone(links.product_data(None, 'https://shop.example/about'))
+
+
+class BrowserReadTests(unittest.TestCase):
+    def web(self, allows=True):
+        return SimpleNamespace(robots_for=lambda url: SimpleNamespace(allows=lambda u: allows))
+
+    def test_statuses_and_never_past_a_block(self):
+        from eval import grade_links as links
+        self.assertEqual(links.browser_status(200, 'Phone X', 'Price $395'), 'opened')
+        self.assertEqual(links.browser_status(200, 'Just a moment...', ''), 'bot_check')
+        self.assertEqual(links.browser_status(429, '', ''), 'slowed')
+        self.assertEqual(links.browser_status(403, '', ''), 'refused')
+        self.assertEqual(links.browser_status(404, '', ''), 'gone')
+        opened = []
+        opener = lambda url: opened.append(url) or (200, url, 'Phone X', '<html><title>Phone X</title><body>'
+                                                    + 'Phone X 256GB Price $395 in stock. ' * 20 + '</body></html>', 'x')
+        row, body = links.browser_read(self.web(allows=False), 'https://shop.example/p/x', lambda: T0, opener=opener)
+        self.assertEqual((row['status'], opened), ('robots', []))
+        row, body = links.browser_read(self.web(), 'https://shop.example/p/x', lambda: T0, opener=opener)
+        self.assertEqual((row['status'], row['by']), ('opened', 'browser'))
+        self.assertIn('$395', row['facts']['text'])
+
+    def test_only_misses_get_a_browser_read_and_only_once(self):
+        from eval import grade_links as links
+        with tempfile.TemporaryDirectory() as tmp:
+            ev = links.Evidence(Path(tmp))
+            t = dict(format=1, arm='agentic', item='S01', run=1, language='en', turns=[dict(
+                buyer='x', reply='see', status='ok', links=['https://a.example/p/1', 'https://b.example/p/2'],
+                sent_at='2026-12-04T15:00:00+00:00', replied_at='2026-12-04T15:00:30+00:00')], departures=[])
+            ev.add(dict(url='https://a.example/p/1', host='a.example', read_at='2026-12-04T15:01:00+00:00', status='slowed'))
+            ev.add(dict(url='https://b.example/p/2', host='b.example', read_at='2026-12-04T15:01:00+00:00', status='opened'))
+            self.assertEqual(links.browser_links([t], ev), ['https://a.example/p/1'])
+            got = links.browser_pass([t], ev, web=self.web(), now=lambda: T0, sleep=lambda s: None, emit=lambda m: None,
+                                     opener=lambda url: (429, url, '', '', ''))
+            self.assertEqual(dict(got), {'slowed': 1})
+            self.assertEqual(links.browser_links([t], ev), [])        # one browser read per link

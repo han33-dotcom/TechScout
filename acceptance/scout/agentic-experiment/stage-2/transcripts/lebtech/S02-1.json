@@ -1,0 +1,54 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S02",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "I'm a civil engineering student in Lebanon and need a new laptop that runs AutoCAD and Revit smoothly. My hard limit is $900. 16GB RAM at least, and a dedicated graphics card if possible.",
+   "reply": "Here are the best fits:\n[Any other budget?]\n[Confirm one to check details]\nASUS TUF F15 · RTX 3050 · 16GB · Core i5 $851 GCS Computers Pro https://lebtechlb.com/product/784b1c4e-2e82-4002-8197-24d426781b09\nHP Victus 15 · RTX 3050 · 16GB · Core i5 $865 Gadget LB https://lebtechlb.com/product/5414efec-ac18-43bd-be85-8b276f0b6aec\nLenovo LOQ 15IAX9 · RTX 3050 · 16GB · Core i5 $882 Mojitech https://lebtechlb.com/product/58dc45e7-773f-4829-81ca-f291ae9e8373\nHP Victus 13Gen · RTX 3050 · 16GB · Core i5 $899 Abed Tahan https://lebtechlb.com/product/5768390c-c069-46d5-bec0-2994b222d65c\nLenovo LOQ 15IRX9 · RTX 3050 · 16GB · Core i5 $899 Mojitech https://lebtechlb.com/product/ade9ecd7-f9aa-4698-983f-94f57db9ff7a\nAcer Aspire A715 · RTX 3050 · 16GB · Core i7 $875 961Souq https://lebtechlb.com/product/94b07e88-b1c3-491c-9055-f80f6a033ac5",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T11:47:59.924Z",
+   "replied_at": "2026-12-05T11:48:05.214Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 6,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T11:47:39.281Z",
+     "received": "2026-12-05T11:47:59.917Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T11:47:59.924Z",
+     "received": "2026-12-05T11:48:05.214Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T11:47:39.265Z",
+ "finished": "2026-12-05T11:48:05.236Z"
+}

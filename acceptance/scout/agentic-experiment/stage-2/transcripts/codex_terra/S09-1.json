@@ -1,0 +1,533 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "S09",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Can you find me an ink tank printer for my home office in Lebanon? Something like an Epson EcoTank, under $250, that also scans.",
+   "reply": "I’d choose the **Epson EcoTank L3250** for your home office. It prints, copies and scans in colour, has refillable ink tanks, and connects over Wi-Fi or USB. Its scanner is a flatbed, so you place pages on the glass individually. [Epson specifications](https://mediaserver.goepson.com/ImConvServlet/imconv/2a0d399c184d52be7741ad4262fca6505245375e/original?assetDescr=Epson+L3250+Brochure)\n\n[Zaytoun Solutions lists it for $195.81 and in stock](https://www.zaytounsolutions.com/store/products/6GlX8o8INqTzGtpl14im), with delivery across Lebanon calculated at checkout. The listing says to contact the store to confirm the warranty; it also states that sales are final and asks customers to report defects within 48 hours.\n\nFor a cheaper option, the [Canon PIXMA G2410 at Ayoub Computers](https://ayoubcomputers.com/canon-pixma-g2410-color-ink-tank-printer-g2410/) is listed at **$119**. It also prints, copies and scans with refillable tanks, but connects by USB rather than Wi-Fi. The listing doesn’t clearly show a stock quantity, so confirm availability before ordering.\n\nPrices and availability can change; check the delivery total and warranty before paying.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:20:51.866Z",
+   "replied_at": "2026-12-05T14:21:15.577Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon Epson EcoTank L3250 printer scanner price USD ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon Epson EcoTank L3250 printer scanner price USD",
+       "Lebanon ink tank printer scanner Canon G2410 price",
+       "site:ayoubcomputers.com ink tank printer scanner Epson L3250 Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "This solid multifunction device has all the ingredients for a successful small office printer, and its excellent print quality comes at a competitive price. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UULeG1a9FqEmXzZeN2w9LVjxjO3ATw2U9aM4BBPyT_DYAkd41s0TbbuWfNGvrn7gidxLKT4-Z31FhT4CLQ1aSktE5y_aQkOWjSywNbAxYRl9lw4RZiHGtReweT3xTm7W",
+       "title": "Best small business printers of 2026",
+       "url": "https://www.techradar.com/best/best-small-business-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "Print thousands of pages with this affordable Canon MegaTank printer - now 42% cheaper on Cyber Monday ... Refillable ink-tank printers offer a more affordable",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-3DiSNmjrYFgUS8JahRmWeDyF5tb-GcJFJlNM3aVaK9VkXnwEn1GEcjnOdDT6PnNLXeUYth4bmozeabKJaKvU_PTZ64CL8sVeTbir9pMZrU4wHC87VDq9bNJXzsqWJbr",
+       "title": "Print thousands of pages with this affordable Canon MegaTank printer - now 42% cheaper on Cyber Monday",
+       "url": "https://www.techradar.com/pro/print-thousands-of-pages-with-this-affordable-canon-megatank-printer-now-42-percent-cheaper-on-cyber-monday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search0",
+       "snippet": "## Canon PIXMA G2410 Color Ink Tank Printer | G2410 at 3 stores ... Image: Ayoubcomputers logo Ayoubcomputers In stock Canon PIXMA G2410 Color Ink",
+       "title": "Canon PIXMA G2410 Color Ink Tank Printer | G2410 price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/canon/canon-pixma-g2410-color-ink-tank-printer-g2410-p2525208"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "The lowest price for Epson EcoTank L3250 in Lebanon today is $160 (≈ 14,320,000 LBP) at Ayoub Computers, compared across 3 Lebanese stores with prices",
+       "title": "Epson EcoTank L3250 Price in Lebanon — $160 | One Souq",
+       "url": "https://onesouqlb.com/product/9517-epson-ecotank-l3250"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn0search2",
+       "snippet": "### How much does the Epson EcoTank L3250 – Ink Tank All-in-One Printer, Wi-Fi, Print / Scan / Copy cost in Lebanon? ... We deliver",
+       "title": "Epson EcoTank L3250 – Ink Tank All-in-One Printer, Wi-Fi, Print / Scan / Copy by Epson | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/6GlX8o8INqTzGtpl14im"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn0search3",
+       "snippet": "* Honeywell Orbit Laser Scanner | MK7120$122.54 ... * Canon PIXMA G2410 Color Ink Tank Printer | G2410$151.90 ... * Canon PIXMA G2410 Color Ink",
+       "title": "Printers | Shop Collection | Zaytoun Solutions Store Lebanon",
+       "url": "https://www.zaytounsolutions.com/store/categories/Printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn0search4",
+       "snippet": "Image: EPSON EPSON ECOTANK L3250 COLOR 3 IN 1 PRINTER - Printers & Ink - Lebanon",
+       "title": "EPSON ECOTANK L3250 COLOR 3 IN 1 PRINTER",
+       "url": "https://www.zaytounsolutions.com/store/products/FSCrk1WJPgCoXyW3lFzO"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn0search5",
+       "snippet": "* Image: Epson EcoTank L3250 Printer ... # Epson EcoTank L3250 Printer",
+       "title": "Epson EcoTank L3250 Printer | CyberPlus",
+       "url": "https://cyberpluslb.com/products/epson-ecotank-l3250-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn0search6",
+       "snippet": "Decrease Quantity of Canon PIXMA G2410 Color Ink Tank Printer | G2410 [Input] Increase Quantity of Canon PIXMA G2410 Color Ink Tank Printer | G2410",
+       "title": "Canon PIXMA G2410 Color Ink Tank Printer | G2410 | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/canon-pixma-g2410-color-ink-tank-printer-g2410/"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn0search7",
+       "snippet": "Home Shop Printers Epson EcoTank L3250 ... # Epson EcoTank L3250 ... Delivery all over Lebanon in 1 to 3 working days.",
+       "title": "Epson EcoTank L3250 | Compu Techno",
+       "url": "https://compu-techno.com/p/epson-ecotank-l3250"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn0search8",
+       "snippet": "3,141 products, 2,819 in stock — prices in USD, delivered across Lebanon. ... * EPSON ECOTANK L3250 COLOR 3 IN 1 PRINTER$195.81 ... * Brother",
+       "title": "Printers & Ink | Shop Category | Zaytoun Solutions Store Lebanon",
+       "url": "https://www.zaytounsolutions.com/store/categories/Printers%20%26%20Ink"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search9",
+       "snippet": "12% Epson LQ-350 from $215 ~~$245~~ 5 stores · Ayoub Computers Epson TM T20III Thermal POS Receipt Printer from $189 3 stores · Ayoub Computers",
+       "title": "Epson Prices in Lebanon (Dec 2026) — 205 Compared | One Souq",
+       "url": "https://onesouqlb.com/brand/epson"
+      },
+      {
+       "type": "text_result",
+       "domain": "spexme.com",
+       "ref_id": "turn0search10",
+       "snippet": "Image: Epson EcoTank L3250 Image: Epson EcoTank L3250 ... Decrease quantity for Epson EcoTank L3250 [Input] Increase quantity for Epson EcoTank L3250",
+       "title": "Epson EcoTank L3250 – SPEX Lebanon",
+       "url": "https://spexme.com/products/epson-ecotank-l3250"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search11",
+       "snippet": "### Canon PIXMA G2410 Color Ink Tank Printer | G2410 ... ### Canon Pixma G3410 3in1 INK WIFI Printer – Print, Copy, Scan, Cloud Link",
+       "title": "Printers & Ink > Printers at Zaytounsolutions - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/zaytounsolutions.com/printers-ink-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn0search14",
+       "snippet": "| Scanning | Scanner Type | Flatbed colour image scanner | ... Product image: Epson EcoTank L3250 printer, shown in a three-quarter front-right perspective.",
+       "title": "# SPECIFICATIONS",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/2a0d399c184d52be7741ad4262fca6505245375e/original?assetDescr=Epson+L3250+Brochure#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn0search15",
+       "snippet": "| Epson EcoTank® L3250 Printer, installation guide, CD with drivers, power cable, USB cable | ... Two views of the Epson EcoTank L3250 multifunction printer",
+       "title": "EcoTank L3250_ENG_alta",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/f9c9cad1a95782776ec8553798f70712a74d7ed2/original?assetDescr=EcoTank+L3250_ENG_alta.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn0search16",
+       "snippet": "ECOTANK L3250 ... <tr><td>Scanning</td><td>Scanner Type</td><td>Flatbed colour image scanner</td></tr> ... Product image of a black Epson EcoTank printer shown in three-quarter front view, with dimens",
+       "title": "SPECIFICATIONS",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/e31d692b201366584d051fd38597857e9de1ae3a/original%3FassetDescr%3DEpson%2520L3250%2520Brochure#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn0search17",
+       "snippet": "<tr><td>Scanner Type</td><td>Flatbed colour image scanner</td></tr> ... <tr><td>Epson Connect</td><td>Epson iPrint, Epson Email Print, Remote Print Driver</td></tr> ... Right-side “Dimensions & Weight",
+       "title": "SPECIFICATIONS",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/55d127cb40df0afe17ca1b5d6ebed2d4143a04b8/original%3FassetDescr%3DEpson%2520L3250%2520Brochure%2520new%2520revised%2520February%25202025.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "361.mu",
+       "ref_id": "turn0search18",
+       "snippet": "- Print, Copy, Scan • 3-in-1 refillable ink tank multifunction color printer • 3 yrs Warranty ... - MEGATANK PRINTER G2410: black Canon ink tank",
+       "title": "# Canon – INKJET PRINTER PIXMA",
+       "url": "https://361.mu/public/pdf-publisher/6afae3beed4a8-updated%20brochure%20nov%202026.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.canon.cz",
+       "ref_id": "turn0search19",
+       "snippet": "Refillable ink tank printer ... [1] Ink droplets can be placed with a minimum pitch of 1/4800 inch ... Canon photo paper: up to 275",
+       "title": "TECHNICAL \nSPECIFICATIONS\nGENERAL SPECIFICATIONS\nP",
+       "url": "https://www.canon.cz/media/PIXMA%20G2410_PR_Spec%20Sheet_EM_Final_tcm126-1645304.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube20",
+       "snippet": "# Unboxing & Self test print Epson L3250 ... Scanner Type : Flatbed colour image scanner ... Printer Software : Epson ScanSmart",
+       "title": "Unboxing & Self test print Epson L3250 - YouTube",
+       "url": "https://www.youtube.com/watch?v=N07_d7pmdIw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news21",
+       "snippet": "It's fast to print, the quality is excellent for documents and photos, and I struggle to think of a printer so feature-packed and so generous",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xtp6sFgEyFtkidMoSs4gpiXqRbnLaRB8VXWtRxOxWNGKhyklNAdnj3qferVMRlGQfNXGa6NFIO4SfJnm2F66Rc1t1vURvkI8jdmsliMqgy_InOHBmJ_zijwMxRRK5c_U",
+       "title": "Best ink tank printer of 2026",
+       "url": "https://www.techradar.com/best/ink-tank-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube22",
+       "snippet": "# Epson EcoTank L3250 A4 Wi-Fi Multifunction InkTank Printer Best Price ‪@hazitech1689‬ ... Flatbed color image scanner",
+       "title": "Epson EcoTank L3250 A4 Wi-Fi Multifunction InkTank Printer Best Price ‪@hazitech1689‬ - YouTube",
+       "url": "https://www.youtube.com/watch?v=FJdSHHO8G7Q"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news23",
+       "snippet": "There's no ADF (automatic document feed) either, but these are all non-essential items that Epson has dropped to keep the price competitive. Crucially, the Epson",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bxqg63ooRp7Di0ww65EqlGvb7Pn5arcsvW5qM5wvb-Cse3PuYKzjbClqzxOuUpzlUm-9-vXjewFGIErl257nZ4QDIlSCL67ML8gmNj6L0y8DoVxgLfo8hUuJNomzy6NG",
+       "title": "Epson EcoTank ET-2980 (ET-2950) ink tank printer review: I'd buy Epson's entry-level EcoTank for its crisp low cost pages",
+       "url": "https://www.techradar.com/pro/epson-ecotank-et-2980-et-2950-ink-tank-printer-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news24",
+       "snippet": "The Canon MegaTank Pixma G3290 ($249) is an entry-level ink tank printer that offers basic features and very low ink costs. It is outfitted with",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZrnowKm6fyXw33aGcF9sG9-1280-80.jpg",
+       "title": "Canon MegaTank Pixma G3290 review",
+       "url": "https://www.tomsguide.com/computing/printers/canon-megatank-pixma-g3290-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news25",
+       "snippet": "If you buy a cartridge-free printer this Prime Day, the Epson EcoTank ET-4950 for $370 is our senior printer editor's number one pick ... Our",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hi2GpmFTDvFIaXouwaeHf6woCIHlloFWMO56-Y6eGY69rrgB6ET4GViaCE3L0L5r09Vl7zgpMpxRI0fovyD1Fs8mZyTJ2rjc0h8aqRTI2mIshKIo8Exqk3Xz1Me4E5ES",
+       "title": "If you buy a cartridge-free printer this Prime Day, the Epson EcoTank ET-4950 for $370 is our senior printer editor's number one pick",
+       "url": "https://www.techradar.com/pro/if-you-buy-a-cartridge-free-printer-this-prime-day-the-epson-ecotank-et-4950-for-usd370-is-our-senior-printer-editors-number-one-pick"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:ayoubcomputers.com \"L3250\" \"$160\" Epson ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:ayoubcomputers.com \"L3250\" \"$160\" Epson",
+       "Canon G2410 connectivity USB no wifi specification Canon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.canon.pl",
+       "ref_id": "turn1search12",
+       "snippet": "SPECIFICATIONS ... 46.0dB(A) ... 10-90%RH (no dew condensation) ... Standby (connected to PC via USB): Approx. ... Canon photo paper: up to 275 g/m²",
+       "title": "TECHNICAL \nSPECIFICATIONS\nGENERAL SPECIFICATIONS\nP",
+       "url": "https://www.canon.pl/media/PIXMA%20G2410_PR_Spec%20Sheet_EM_Final_tcm125-1645304.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.manuals.co.uk",
+       "ref_id": "turn1search0",
+       "snippet": "Digital sender | No ... USB connector | USB Type-B ... Weight | 6300 g",
+       "title": "Canon PIXMA G2410 user manual (English - 611 pages)",
+       "url": "https://www.manuals.co.uk/canon/pixma-g2410/manual?p=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.manuals.co.uk",
+       "ref_id": "turn1search1",
+       "snippet": "You will find below the product specifications and the manual specifications for the Canon PIXMA G2410. ... No, the Canon PIXMA G2410 does not support",
+       "title": "Canon PIXMA G2410 user manual (English - 611 pages)",
+       "url": "https://www.manuals.co.uk/canon/pixma-g2410/manual?p=183"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.manuals.co.uk",
+       "ref_id": "turn1search2",
+       "snippet": "You will find below the product specifications and the manual specifications for the Canon PIXMA G2410. ... It is suitable for home or small office",
+       "title": "Canon PIXMA G2410 user manual (English - 611 pages)",
+       "url": "https://www.manuals.co.uk/canon/pixma-g2410/manual?p=189"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.usermanuals.au",
+       "ref_id": "turn1search3",
+       "snippet": "Listed here are the product specifications and the manual specifications for the Canon PIXMA G2410. ... With easy USB connectivity and a user-friendly 1.2-inch mono",
+       "title": "User manual Canon PIXMA G2410 (English - 611 pages)",
+       "url": "https://www.usermanuals.au/canon/pixma-g2410/manual?p=58"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.manuals.ca",
+       "ref_id": "turn1search4",
+       "snippet": "Colour display | No ... USB connector | USB Type-B ... You might find the information you need in the FAQs about the Canon PIXMA",
+       "title": "Canon PIXMA G2410 user manual (English - 611 pages)",
+       "url": "https://www.manuals.ca/canon/pixma-g2410/manual?p=132"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.usermanuals.au",
+       "ref_id": "turn1search5",
+       "snippet": "Listed here are the product specifications and the manual specifications for the Canon PIXMA G2410. ... With easy USB connectivity and a user-friendly 1.2-inch mono",
+       "title": "User manual Canon PIXMA G2410 (English - 611 pages)",
+       "url": "https://www.usermanuals.au/canon/pixma-g2410/manual?p=56"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.manuals.ca",
+       "ref_id": "turn1search6",
+       "snippet": "Listed below are the product specifications and the manual specifications for the Canon PIXMA G2410. ... The printer offers simple USB connectivity to PCs and",
+       "title": "Canon PIXMA G2410 user manual (English - 611 pages)",
+       "url": "https://www.manuals.ca/canon/pixma-g2410/manual?p=167"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.manuals.ca",
+       "ref_id": "turn1search7",
+       "snippet": "Listed below are the product specifications and the manual specifications for the Canon PIXMA G2410. ... No, the Canon PIXMA G2410 does not support Wi-Fi",
+       "title": "Canon PIXMA G2410 user manual (English - 611 pages)",
+       "url": "https://www.manuals.ca/canon/pixma-g2410/manual?p=105"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.trovaprezzi.it",
+       "ref_id": "turn1search13",
+       "snippet": "# Specifications ... | Specification | Details | ... | **Interface** | **USB Port:** <br>Hi-Speed USB <br><br>* A computer that complies with Hi-Speed USB standard",
+       "title": "G2010 series Online Manual",
+       "url": "https://www.trovaprezzi.it/manuali/entry_canon_pixma_g2410.pdf#page=120"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.manuals.ca",
+       "ref_id": "turn1search8",
+       "snippet": "Listed below are the product specifications and the manual specifications for the Canon PIXMA G2410. ... The printer offers simple USB connectivity to PCs and",
+       "title": "Canon PIXMA G2410 user manual (English - 611 pages)",
+       "url": "https://www.manuals.ca/canon/pixma-g2410/manual?p=239"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.takealot.com",
+       "ref_id": "turn1search9",
+       "snippet": "# Canon PIXMA G2410 A4 3-in-1 Multifunction Ink Tank Printer Non-Wifi ... # Canon PIXMA G2410 A4 3-in-1 Multifunction Ink Tank Printer Non-Wifi ... -",
+       "title": "Canon PIXMA G2410 A4 3-in-1 Multifunction Ink Tank Printer Non-Wifi | Shop Today. Get it Tomorrow! | takealot.com",
+       "url": "https://www.takealot.com/canon-pixma-g2410-a4-3-in-1-multifunction-ink-tank-printer-non-wifi/PLID48571196"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.manua.ls",
+       "ref_id": "turn1search10",
+       "snippet": "Digital sender | No ... USB connector | USB Type-B ... #### What is the print speed of the Canon PIXMA G2410?",
+       "title": "User manual Canon PIXMA G2410 (English - 611 pages)",
+       "url": "https://www.manua.ls/canon/pixma-g2410/manual?p=94&page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.manuals.co.uk",
+       "ref_id": "turn1search11",
+       "snippet": "No, the Canon PIXMA G2410 does not support Wi-Fi connectivity.",
+       "title": "Canon PIXMA G2410 user manual (English - 611 pages)",
+       "url": "https://www.manuals.co.uk/canon/pixma-g2410/manual?p=205"
+      },
+      {
+       "type": "text_result",
+       "domain": "gdlp01.c-wss.com",
+       "ref_id": "turn1search14",
+       "snippet": "You need a connection setup for each computer. ... Open a web browser (e.g. etc.) on your computer. ... Input the following URL and access",
+       "title": "G2410/G2510 Getting Started",
+       "url": "https://gdlp01.c-wss.com/gds/8/0300029398/02/G2410_G2510_GS_E7e_V2.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.centrumdruku.com.pl",
+       "ref_id": "turn1search15",
+       "snippet": "Canon PRINT app ... I ZDJĘĆ | G2410 ... USB, Wi-Fi, Wireless LAN, Wireless PictBridge |",
+       "title": "DRUKARKI ATRAMENTOWE",
+       "url": "https://www.centrumdruku.com.pl/manuals/broszura_porownawcza_maxify_mb2750_20230830141407.pdf?srsltid=AfmBOoqsGaoyzCaqtL22mhbd9h08cD3pp8vwIHZnmkmOyUyBe8tTKHrG#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube16",
+       "snippet": "# Обзор Canon PIXMA G2410 | Заправка, подключение и тестирование МФУ ... В этой модели отсутствует WiFI, но по остальным характеристикам это МФУ не уступает",
+       "title": "Обзор Canon PIXMA G2410 | Заправка, подключение и тестирование МФУ - YouTube",
+       "url": "https://www.youtube.com/watch?v=OT5-zmv8xdk"
+      },
+      {
+       "type": "text_result",
+       "domain": "gdlp01.c-wss.com",
+       "ref_id": "turn1search17",
+       "snippet": "You need a connection setup for each computer. ... 2 Input the following URL and access the Canon website. http://ij.start.canon",
+       "title": "G2410/G2510 Getting Started",
+       "url": "https://gdlp01.c-wss.com/gds/8/0300029398/01/G2410_G2510_GS_E7e_V1.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "gdlp01.c-wss.com",
+       "ref_id": "turn1search18",
+       "snippet": "Canon PIXMA G2410 series",
+       "title": "G2410/G2510 Getting Started",
+       "url": "https://gdlp01.c-wss.com/gds/8/0300029398/01/G2410_G2510_GS_E7e_V1.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit19",
+       "snippet": "I have a Canon PIXMA G2410 printer, and I’m trying to connect it to a Windows 11 ARM PC. ... For example, many routers have",
+       "title": "Canon G2410 + Windows 11 on ARM — has anyone tried this?",
+       "url": "https://www.reddit.com/r/printers/comments/1o1gju3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube20",
+       "snippet": "# How to Copy & Scan with Canon PIXMA G2410 ... Ensure your G2410 is connected to your computer via USB or Wi-Fi.",
+       "title": "How to Copy & Scan with Canon PIXMA G2410 - YouTube",
+       "url": "https://www.youtube.com/watch?v=j6DkxpwX3Ag"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news21",
+       "snippet": "[Image 8: Canon Pixma G620 / Canon Pixma G650] ... Ink type: Dye | Cartridges / tanks: 6 tanks | Ink capacity: 60ml bottles |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DY6FskzPT2T5SQ68TxRfbfE0bbDyoQ0iQlCUZpkaKzi7QVtmckt_eq8M2Ri2ua4kS2dcjS3r7t8plhpmEhLDeczmCuPjF1xPtlpKhaQUsbr0rMnU0WP5clfYVV-Udgxg",
+       "title": "The best photo printer in 2026: my top choices for printing photographs in regular, large, and extra-large sizes",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-photo-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news22",
+       "snippet": "Paper type: Plain paper / photo paper | Print size: Up to A4/Letter | No of inks: 4 (2 cartridges) | Connectivity: USB, Wi-Fi, Bluetooth",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PeJV2DxB1Ry1ulOVVPLMwLe4VkN1l78ElOYOK6NltuWir3PTdB-OP1D1ODIFRCsgkDjwAO1JCOroALuywSnu8qCm8SjpCr93NAyR5izfwz7oCaI2g380uw5XyxXW-i_w",
+       "title": "The best compact printers: space-saving printers for the home or taking on the road",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-compact-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news23",
+       "snippet": "There's no touchscreen, no memory card slots, no Ethernet port and no main paper tray. ... Category: Wireless all-in-one printer | Connectivity: USB, Wi-Fi, Bluetooth",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/a4stb52lLNSlUPnmmiVhs8N6Pvv-IUvV2OB57ZaiEddZwy1gHVzV1QYEv-wWnYPwHyZlDy3drzBfZu6b24Lhosi8QEr2_SAnq5DHglOlbJLCFsFnEaWds_sc7m5diJNC",
+       "title": "Best photo printer of 2026",
+       "url": "https://www.techradar.com/news/best-photo-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news24",
+       "snippet": "❌ You print double-sided documents frequently: Unlike some competitors, the G3270 offers a basic mono LCD and no touchscreen, limiting ease of navigation and feature",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LH972MNaksnbXr9Nwj3o3B64b42-olGm-SQEcYkU7ZHvQj3XBYqxlnCBUMgOL2TPco-vztZc8AoEB42HSrqTR_ewuEvLiod6-HQ4SzAgmChbbukucRqCknCcWWERWndM",
+       "title": "Best wireless printer of 2026",
+       "url": "https://www.techradar.com/news/best-wireless-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news25",
+       "snippet": "Printer Type: Inkjet | Features: Print, copy, scan | Ink/Toner: Four tanks (black, cyan, magenta, yellow) | Connectivity: Wi-Fi, Ethernet, USB 2.0 ... The Canon",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tWhEGi0Taqvsai5mAILSqsjD-6b-s4kyvv6GyhdpConpUKy9IUz6IxMNF9UJsOJ-GZjr9pqLyECz3nGU3vqf_uGqi03tFHs-u-i7PpThgxzWB-YSb5OUbTCd3KDNaMu1",
+       "title": "We printed 500+ pages to find the best printers of 2026 - our top picks to save money on ink",
+       "url": "https://www.tomsguide.com/best-picks/best-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news26",
+       "snippet": "The duplexer enables two-sided printing, but otherwise this Canon foregoes additional features such as a second paper tray, a USB thumb drive port or an",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZrnowKm6fyXw33aGcF9sG9-1280-80.jpg",
+       "title": "Canon MegaTank Pixma G3290 review",
+       "url": "https://www.tomsguide.com/computing/printers/canon-megatank-pixma-g3290-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 123",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0WpBfAWPyV9SHovx639oXpwhZ4c_-aEmLUW1HuTRNDWflihbZy7XtHuxo_thkERDB4REpy2qA5ZZAuYf__yKGL-oBQfLTXTHqxNdOUDNH6n-EgRCCi6VoEhhyXHtxrEbQi6mm2OnQ0ofXVHELe_AJO7nolrHuNO-0uMwU0NES8xkuDxV95jEZoBalcoZHE3rEa6m1-0V-Rf0TAzmLoRKPztixb9s5VgnGjpbR884eMDcls2ICGKXs-HYHwfb83cb-Q1BTmRAuVmpeCSnFuZtaQ",
+       "title": "Epson EcoTank L3250 – Ink Tank All-in-One Printer, Wi-Fi, Print / Scan / Copy by Epson | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/6GlX8o8INqTzGtpl14im"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 179",
+       "title": "# SPECIFICATIONS",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/2a0d399c184d52be7741ad4262fca6505245375e/original?assetDescr=Epson+L3250+Brochure#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 6372",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/21MrgvE6ISebiOsX5NJwlDZP9xQ8vwaS_d465ERuP4EHi4MSHgHD3E_W8ygxfHmTK_B0cNau0nzQSXIcZ6ofXwXGwlMLG_pJd0sHat1O3ZB-JGEIQeSq7DjpKGcxFyuTHVgVKXu56UH36kHHHAwGvYbwMicMkD0a7lEWJqfYEHWTa-IDLZe9W5HwM-Ybmg_qlwZZ9mB_IQUyqJ2pPpBenSXsy5Pz-OgknU1v9MDPRCs",
+       "title": "Canon PIXMA G2410 Color Ink Tank Printer | G2410 | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/canon-pixma-g2410-color-ink-tank-printer-g2410/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll look for scan-capable ink tank printers sold in Lebanon under $250, and check current pricing and availability where possible."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:20:51.866Z",
+     "received": "2026-12-05T14:21:15.577Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:20:51.829Z",
+ "finished": "2026-12-05T14:21:15.610Z"
+}

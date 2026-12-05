@@ -1,0 +1,3049 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "C01",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Hi, I'm in Lebanon and want a new Android phone with a really good camera and a battery that lasts all day. Budget is up to $400. What can I get?",
+   "reply": "You have two good new options under $400:\n\n- **Best fit for camera + battery: Xiaomi Redmi Note 15 Pro 5G, 8GB/256GB — about $380–395.** It has a 200MP main camera with optical stabilization and a 6,580mAh battery. A hands-on review found the main camera detailed and the battery good for a full day, including with some heavier use. Its downside is Xiaomi’s software, which comes with extra apps and notifications. [Lebanese price listings](https://lebtechlb.com/product/46268ecc-9c52-4b4f-9888-5e4b78c748a0) · [Camera and battery review](https://www.techradar.com/phones/xiaomi-redmi-note-15-pro-5g-review)\n\n- **Best balanced choice: Samsung Galaxy A56 5G, 8GB/128GB — about $365.** It has a capable 50MP main camera, a 5,000mAh battery, water resistance, and Samsung’s longer software support. The battery is smaller than the Redmi’s, but it should suit typical all-day use. [Lebanese listing](https://lordcell.com/products/samsung-galaxy-a56-5g)\n\n**My pick:** the Redmi if battery life and the main camera matter most; the Samsung if you prefer Samsung’s software and a more established support network. Check that you’re buying the **5G** Redmi model, and confirm stock, warranty, and final price with the shop before ordering.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:30:32.188Z",
+   "replied_at": "2026-12-05T14:31:04.482Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon smartphone Samsung Galaxy A56 price Lebanon 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon smartphone Samsung Galaxy A56 price Lebanon 2026",
+       "Lebanon Google Pixel 8a price USD Lebanon",
+       "Lebanon Xiaomi Redmi Note 14 Pro price Lebanon",
+       "Lebanon phone under $400 camera battery 2026"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news12",
+       "snippet": "Display: 6.9-inch Dynamic AMOLED (3120x1440; 1-120Hz) | SoC: Snapdragon 8 Elite Gen 5 for Galaxy | RAM: 12GB / 16GB | Storage / Expandable: 256GB,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nmvUM2IYaT9CJDYHh7WXs4m4J-R6kL-JgmhzSWWiv6VOBFBwRlo3OLuXZc7rTwdgp7fLnmU1_x8N9i7evpw554mxUu7SQviCHYAhed_rwXCPu6bOny19--Xo53FGPlQN",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "The best camera phone 2026 ... When one takes into account improvement in a display coating to make it less reflective, better AI integration with",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CbJKFRMA7_fe9TgpZsirynZB5QLCmZ_oFJfpNxdwZCPS54FvGlcGazy3BvfpmXizYkCX_NZJJUlrcry-Qry5UBy7iRUSwTUCgKOqk0-EcNhY7MTbUXc2xQqmvdswX1CI",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news14",
+       "snippet": "Samsung Galaxy Z Flip 8: up to $400 off w/ trade-in @ Samsung The Samsung Galaxy Z Flip 8 is up to $400 off when",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pg3WBXZQn4IJqcBeYG9s6na8UI7hlE7NDr_ok7GW_WbN7wUcQE7cOxuktnqFkMahyWs2tHKXIaB4L0GQTBL_6CSthFrUzpI1QDjG3nQEJEvsfoYACcZIpLyMwfnbRDfm",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news15",
+       "snippet": "Galaxy A37 (128GB, Lavender): was $649 now $407 A step down to the Galaxy A57, which I found to be one of my favourite mid-range",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uDG2xOVlXfXTehCf6nsIFiiD6GHkSRfEzG4eKWLd7mOn-ntxz4o-53NjPqcjkNpCXmcxE94cY7GzG1R29tEussRBoxYikfccu7Fv7f_ZKazK4hu9v9xbr_whxoGylb5V",
+       "title": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia - save up to AU$1,100 iPhone, Samsung and Pixel",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-phone-deals-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "With its impressive camera quality, beautiful display, and funky design, the Google Pixel 10a is without question one of the best cheap phones on the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5_LTOqMPKa_fHAlpM4ULrOcZCl6SjeVx7Utt1OO6evtvaiK_eoVsKLUbv6FHn2vz_GSH8Kgdbt5UFVAbiOSYWhHPkl3dh10VaXmvBUKEEKYv6u_XAYtCLMiiBPPSJyin",
+       "title": "Cyber Monday phone deals: 40 top offers on iPhones, Pixels, Galaxy phones, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-phone-deals-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn0news17",
+       "snippet": "Date: Mon Nov 30 04:20:00 2026 UTC ... Motorola has marketed it as the only phone in its category sporting a premium camera setup of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rC4CWiaFvqrUGsdvgYfAV7k5wcU0tEB6HQva8-04CJBBgNuSPwKB5fLIg1_tkZBailYF03soLt6y7m9jo7qO5XqHnQhfOtBYzxAQZgFz7bHArXV1qJaTr9MRoBzzetsQ",
+       "title": "Motorola Edge 70 Pro review: 4x 50MP cameras, a huge battery and barely 7mm thick",
+       "url": "https://www.digitalcameraworld.com/tech/android-phones/motorola-edge-70-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 12GB/256GB costs from $455 at Beytech to $494 across 4 shops in Lebanon. ... Lowest price",
+       "title": "Samsung Galaxy A56 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "Xiaomi Redmi Note 14 Pro 5G | 961Tech | $375 | View → ... Compare laptop prices across Lebanon's top shops.",
+       "title": "Xiaomi Redmi Note 14 Pro 12GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1cc5f553-f2dc-4ca3-ad85-f0fe0978cd26"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn0search2",
+       "snippet": "## Xiaomi Redmi Note 14 Pro",
+       "title": "سعر شاومي ريدمي نوت 14 برو في لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/655025/%D8%B3%D8%B9%D8%B1-%D8%B4%D8%A7%D9%88%D9%85%D9%8A-%D8%B1%D9%8A%D8%AF%D9%85%D9%8A-%D9%86%D9%88%D8%AA-14-%D8%A8%D8%B1%D9%88-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search3",
+       "snippet": "6 Lebanese online stores list Samsung Galaxy A56 right now.",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a56-g13161"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search4",
+       "snippet": "Shop the Samsung Galaxy A56 in Lebanon at OutGeeked. ... Price last read | 02 Dec 2026, 19:43 UTC",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051698"
+      },
+      {
+       "type": "text_result",
+       "domain": "whoismobiles.com",
+       "ref_id": "turn0search5",
+       "snippet": "Samsung Galaxy A56 6GB RAM | 128GB ... ## Samsung price list in Lebanon (December 2026) ... Samsung phone prices in Lebanon start at 16,109,110",
+       "title": "Samsung Mobile Prices in Lebanon (LBP) – December 2026",
+       "url": "https://whoismobiles.com/lb/brand/samsung/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn0search6",
+       "snippet": "* Image: Xiaomi Redmi Note 14 Pro in purple, front and back ... # Xiaomi Redmi Note 14 PRO",
+       "title": "Xiaomi Redmi Note 14 PRO | CyberPlus",
+       "url": "https://cyberpluslb.com/products/xiaomi-redmi-note-14-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search7",
+       "snippet": "26 Samsung Galaxy A56 5G 128GB 128GB · 8GB RAM Sold by 2 stores · cheapest at Gadget LB from$365 ... 30 Samsung Galaxy A57",
+       "title": "Samsung Galaxy A series Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-a-series-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn0search8",
+       "snippet": "The Samsung Galaxy A56 5G brings genuine AI intelligence and flagship-caliber features into an elegant, durable design. ... A 5000mAh battery with 45W fast charging",
+       "title": "Samsung Galaxy A56 5G SM-A566B | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/collections/smartphones/products/sm-a566b"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn0search9",
+       "snippet": "Xiaomi Redmi Note 14 Pro 5G Image: Xiaomi Redmi Note 14 Pro 5G",
+       "title": "Xiaomi Redmi Note 14 Pro 5G Smartphone | Klshi Shop",
+       "url": "https://klshishop.com/en/p/xiaomi-redmi-note-14-pro-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "whoismobiles.com",
+       "ref_id": "turn0search10",
+       "snippet": "# Samsung Galaxy A56 Price in Lebanon – Features & Full Specifications ... Our verdict: Buyers who want a reliable mid-range 5G phone with a",
+       "title": "Samsung Galaxy A56 Price in Lebanon (LBP) – November 2026",
+       "url": "https://whoismobiles.com/lb/phones/samsung-galaxy-a56/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.mobgsm.com",
+       "ref_id": "turn0search11",
+       "snippet": "# Xiaomi Redmi Note 14 Pro Price in Lebanon",
+       "title": "Xiaomi Redmi Note 14 Pro Price in Lebanon & Specifications | MobGsm",
+       "url": "https://lb.mobgsm.com/mobile/xiaomi-redmi-note-14-pro-price-in-Lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "downloads.ctfassets.net",
+       "ref_id": "turn0search18",
+       "snippet": "The rear has multiple circular camera elements; the front has a curved-looking abstract grey wallpaper. ... - Display: 6.78\" ... - Battery: 5000mAh ... Price:",
+       "title": "# Electronics | إلكترونيات",
+       "url": "https://downloads.ctfassets.net/l7jj78cw6vpe/4dYNU3gP3qiMFAiVbKCUJk/9ebd1065e5bfbccc8667c49f5b846cab/001-Cover.pdf#page=79"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn0search19",
+       "snippet": "SAMSUNG ... <th>6 MONTH</th> ... <tr><td>GALAXY S26 5G 12GB+256GB</td><td>4399</td><td>1.25%</td><td>789</td><td>422</td><td>300</td><td>239</td><td>202</td><td>178</td></tr> ... <tr><td>GALAXY A56 5G",
+       "title": "SAMSUNG\n\nAEON\n\n<table id=\"e1\">\n<tr>\n<th>Model</th>",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_a231351482d74915b217f31cd3ca9f7f.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn0search20",
+       "snippet": "Android 15, 5G, GPS, Dual SIM/eSIM, WiFi 6e, Bluetooth 5.3 and NFC ... SAMSUNG GALAXY A56 5G",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP20JUNE2025.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube21",
+       "snippet": "Published: 2026-05-27, 102 views ... #najemstarcall #starcall #beirut #lebanonlatest #lebanon #صباحو_يلي_عندو_صباح #numberonechannel #samsung #ستاركول #samsunggalaxy #samsunggalaxya56",
+       "title": "Samsung Galaxy A56 5G 16GB RAM 256GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=CsirswSnBCQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit22",
+       "snippet": "[Friday July 24 2026] [+6 votes] ... its amazing for the price edit: you can find a used iphone but battery would be a hassle",
+       "title": "Buying a new phone with nice camera",
+       "url": "https://www.reddit.com/r/lebanon/comments/1v5a33l/buying_a_new_phone_with_nice_camera/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn0search23",
+       "snippet": "<tr><td>SM-A566BZKSXME</td><td>Galaxy-A56 5G</td><td>8GB</td><td>128GB</td><td>BLACK</td><td>Mobile</td><td>1,799</td></tr> ... <tr><td>SM-A366BLGQXME</td><td>Galaxy-A36 5G</td><td>6GB</td><td>128GB</",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/my/tnc/apr-2026-appd-voucher-mx-tnc.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.cellularrecycler.com",
+       "ref_id": "turn0search24",
+       "snippet": "| Model | Price | ... ## GOOGLE ... | G1F8F 128GB Pixel 5a | $7.00 |",
+       "title": "NCOA-PG-OCT-2026-updated",
+       "url": "https://www.cellularrecycler.com/ncoa/library/priceGuide.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "dbptsdjta3hv5.cloudfront.net",
+       "ref_id": "turn0search25",
+       "snippet": "Top product row with three Xiaomi Redmi Note 14 series phones shown front/back in different colors, under the Xiaomi logo. ... | Model | Redmi",
+       "title": "smart phone&tablet_en_08_25.indd",
+       "url": "https://dbptsdjta3hv5.cloudfront.net/august/smart%20phone%26tablet_en_08_25_Pricelist_August2025.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube26",
+       "snippet": "# رسميا Xiaomi Redmi Note 14 Pro - يتفوق علي الجميع في هذا السعر",
+       "title": "رسميا Xiaomi Redmi Note 14 Pro - يتفوق علي الجميع في هذا السعر - YouTube",
+       "url": "https://www.youtube.com/watch?v=my3R-JN6Fbg"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "I bought a xiaomi black shark from dubai and received this message as soon as i put my sim card in it. ... The iPhone",
+       "title": "I present you with the biggest scam in history: cell phone customs",
+       "url": "https://www.reddit.com/r/lebanon/comments/1jfjxeo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit28",
+       "snippet": "Dies anyone here know a store that sells Google Pixel phones? ... The Pixel 4a 5G at $499 is just right IMO, but when it",
+       "title": "Google Pixel",
+       "url": "https://www.reddit.com/r/lebanon/comments/jdxu3w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news29",
+       "snippet": "The Google Pixel 8a is sticking around on the Google Store, but is still being sold at its full $499 retail price in the U.S.",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZyhUDHrd8jeN6a53mYhf4h-845-80.jpg",
+       "title": "Here's how Google is shaking up the A-series lineup following Pixel 9a launch",
+       "url": "https://www.androidcentral.com/phones/google-pixel/heres-how-google-is-shaking-up-the-a-series-lineup-following-pixel-9a-launch"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news30",
+       "snippet": "UleFone RugKing 5 Pro review: While this rugged phone built to a price, it does have some virtues to offset the vices Date: Thu Apr",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WePeJxkMekjQRdvBFFFxzueL5qOi9gYQvoi8DeyJZOCsZYBRGxgI3w38uSaUCe4xuZgfxHHyXIKjTOEC2gDmx1Dc2ufzv8Bn8YZr1AcnYNkKAgcGCpEpffnfGPT7ldDG",
+       "title": "UleFone RugKing 5 Pro review: While this rugged phone built to a price, it does have some virtues to offset the vices",
+       "url": "https://www.techradar.com/pro/phone-communications/ulefone-rugking-5-pro-rugged-phone-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit35",
+       "snippet": "I personally use a Xiaomi Redmi Note 10 Pro 128GB/8GB Global version. ... iphone 14 pro max, phone speaks for itself. ... I didn't know",
+       "title": "Asked this three months ago yet I'm bored now, so here I go again: what phone do you fellow Lebs use, and how's the experience?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1464ge1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit36",
+       "snippet": "[Friday September 04 2026] [+2 votes] ... Your budget is in Galaxy A57 territory. ... You mentioned that the worst Samsung phone lasted you two",
+       "title": "[Removed]",
+       "url": "https://www.reddit.com/r/lebanon/comments/1w73ihm/removed/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit37",
+       "snippet": "To be honest, Xiaomi has been the better choice (and sort of an underdog) up until now, as Samsung has caught up in almost all",
+       "title": "What's a good phone with a 330$ max budget?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1blq4fc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit38",
+       "snippet": "[Monday September 21 2026] [+8 votes] ... The Samsung Galaxy A07 started at $90 last year on release; the current starting price is $143. ...",
+       "title": "WHY ARE PHONES SO OVERPRICED",
+       "url": "https://www.reddit.com/r/lebanon/comments/1wmf67t/why_are_phones_so_overpriced/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit39",
+       "snippet": "Google \"fi\" project or whatever, dropped the price of Google pixel to $400, I wanted to get it but some people told me that I'll",
+       "title": "Is shipping phones from USA worth it?",
+       "url": "https://www.reddit.com/r/lebanon/comments/bmpn4s"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit40",
+       "snippet": "[Tuesday April 07 2026] [+5 votes] looking for a phone under $400 for everyday use. ... Excellent premium OLED display with high brightness, stereo speakers",
+       "title": "I'm looking for a phone under $400 for everyday use",
+       "url": "https://www.reddit.com/r/PickAnAndroidForMe/comments/1sf2xc2/im_looking_for_a_phone_under_400_for_everyday_use/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search41",
+       "snippet": "The Samsung Galaxy A56 5G (sold in South Korea as the Galaxy Quantum6) is an upper mid-range Android-based smartphone manufactured and developed by Samsung Electronics,",
+       "title": "Samsung Galaxy A56 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A56_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit42",
+       "snippet": "[Thursday October 26 2023] [+3 votes] ... Wish i had this kind of money, even if i had enough momey for an s23U , which",
+       "title": "Fair phone prices",
+       "url": "https://www.reddit.com/r/lebanon/comments/17gq6ur"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit43",
+       "snippet": "Just have some sort of receipt to confirm the price. ... I'm planning to buy the xiaomi mi 9t pro. ... My next phone if",
+       "title": "Buying phones from aliexpress",
+       "url": "https://www.reddit.com/r/lebanon/comments/dt2w1i"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lebtechlb.com/product Samsung Galaxy A36 Lebanon price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lebtechlb.com/product Samsung Galaxy A36 Lebanon price",
+       "Lebanon Redmi Note 15 Pro 5G price camera battery",
+       "Lebanon Samsung A56 128GB $365 camera battery phone review",
+       "Samsung Galaxy A56 official specs camera 5000mAh"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news12",
+       "snippet": "Galaxy A56 (128GB): was $699 now $594.15 While the Galaxy A57 is already out, the predecessor is still a very good mid-range Samsung phone that",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0BuVCGpHgxvqTsfR1c62SLlEv_-e9f5z7Nlpy5A3oupJRH0fJ-NHGOGEJzTUl0ziobFSBd-Cez8FEXlBr1PJaN8RBx6DB_csPk4xhNMdy0cWjOII_rdAaI6w2887Iprz",
+       "title": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia - save up to AU$1,100 iPhone, Samsung and Pixel",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-phone-deals-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news13",
+       "snippet": "Display: 6.3-inch OLED (1080 x 2424; 60-120Hz ) | SoC: Tensor G5 | RAM: 12GB | Storage / Expandable: 128GB, 256GB / No | Rear",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ntLaFTjhRp2fMf_kDCjTzXBll-cRIe5QrjN9AR94nZWYZOkt49LuBFt4-49FsM68DzdIQhGL0kynMLmeOY36noZX_TBMKlBl6VJ4uJENluEnRgys7OA10NciNPTh-4hx",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news14",
+       "snippet": "In our Galaxy Z Fold 8 Ultra review, we said its greatly reduced crease, upgraded silicon carbon battery, faster charging, and upgraded ultrawide camera make",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kugLXe4A8eF0z4TQqH-Hd6xPRu_8LXJ7xafWWAjhbgr-9_HKvVmgT4FOZLzP1Z81KZ6D8gmz1-NYaiwxKN04QRqYF_4TFfharRHWaknz9lzEPY9mzqrRtK6-B53QNNVV",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "A Redmi Note Pro 5G smartphone with 1.5K AMOLED display, 200MP camera, and 6,580mAh battery. ... Redmi Note 15 Pro 5G price in Lebanon —",
+       "title": "Redmi Note 15 Pro 5G Price in Lebanon | Al Dealer Telecom",
+       "url": "https://aldealerlb.com/smartphones/redmi-note-15-pro-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "lordcell.com",
+       "ref_id": "turn1search1",
+       "snippet": "Image: Samsung Galaxy A56 5G Black ... $365.00 ... SKU: SM-A566-BLK-8-128GB ... The octa-core processor handles multitasking smoothly, backed by a 5,000mAh battery rated for",
+       "title": "Samsung Galaxy A56 5G | LEBANON – Lord Cell",
+       "url": "https://lordcell.com/products/samsung-galaxy-a56-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.samsungmobilepress.com",
+       "ref_id": "turn1search2",
+       "snippet": "# Galaxy A56 5G ... Images Videos Tech Specs Related Articles Galaxy A56 5G ... ^{*}Measured diagonally, the screen size is 6.7-inch in the full",
+       "title": "Galaxy A56 5G",
+       "url": "https://api.samsungmobilepress.com/media-assets/galaxy-a56-5g?tab=specs"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search3",
+       "snippet": "Samsung Galaxy A26 8GB/256GB$209 SuperDeals LB 13 shops 6 for this config At its 90-day low ... Our data consistently shows the A2x-A3x tiers as",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "Image: Xiaomi Redmi Note 15 Pro 5G ... Redmi Note 15 Pro 5G 256GB | Najem Starcall | $380 | View →",
+       "title": "Xiaomi Redmi Note 15 Pro 8GB/256GB 5G in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/46268ecc-9c52-4b4f-9888-5e4b78c748a0"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn1search5",
+       "snippet": "The Xiaomi Redmi Note 15 Pro 5G is designed as a powerful 5G smartphone combining high-resolution photography, a large AMOLED display, long-lasting battery capacity, and",
+       "title": "Xiaomi Redmi Note 15 Pro 5G | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/xiaomi-redmi-note-15-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search6",
+       "snippet": "Compare Mojitech cheapest of 27 shops+26 Apple Apple iPhone 17 | 256GB 256GB 5G+2$949 compare 27 Cheapest of 27 · up to $1,294 Compare MT",
+       "title": "All Phones in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "beyroutycell.com",
+       "ref_id": "turn1search7",
+       "snippet": "Buy Redmi Note 15 Pro 5G in Tripoli Lebanon from Beyrouty Cell. 200MP camera, 1.5K AMOLED display, Dimensity 7400, 6580mAh battery, and 5G connectivity.",
+       "title": "Redmi Note 15 Pro 5G 12GB 256GB – 200MP 1.5K AMOLED — Buy in Lebanon | Beyrouty Cell",
+       "url": "https://beyroutycell.com/en/product/redmi-note-15-pro-5g-51212gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobile57.com",
+       "ref_id": "turn1search8",
+       "snippet": "# Redmi Note 15 Pro 5G Price in Lebanon – Features & Full Specifications ## Redmi Note 15 Pro 5G Price in Lebanon",
+       "title": "Redmi Note 15 Pro 5G Price in Lebanon (LBP) – November 2026",
+       "url": "https://mobile57.com/lb/phones/redmi-note-15-pro-5g-15502"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn1search9",
+       "snippet": "Home/Phones & Tablets/Phones/Xiaomi/Xiaomi Note 15 Pro 5G 16/256 ... * $5 delivery in Beirut. $8 everywhere else in Lebanon. ... * Cameras: 200MP main camera",
+       "title": "Xiaomi Note 15 Pro 5G 16/256 | Buy in Lebanon | MT Store Lebanon",
+       "url": "https://mtstorelb.com/product/xiaomi-note-15-pro-5g-16256"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn1search10",
+       "snippet": "# Xiaomi Redmi Note 15 Pro 5G ... ### Xiaomi Redmi Note 15 Pro 5G ... A 6580mAh silicon-carbon battery carries the phone through up",
+       "title": "Xiaomi Redmi Note 15 Pro 5G | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/xiaomi-redmi-note-15-pro-5g-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search11",
+       "snippet": "6 Xiaomi Redmi Note 15 Pro Plus 5G 512GB 512GB · 12GB RAM Sold by 2 stores · cheapest at Mojitech from$508 ... Xiaomi Redmi",
+       "title": "Xiaomi Redmi Note 15 Price in Lebanon (Nov 2026)",
+       "url": "https://onesouqlb.com/guides/redmi-note-15-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search15",
+       "snippet": "تصویر محصول Samsung Galaxy A56 در نمای جلو و پشت، با پس‌زمینه سفید. ... | باتری (اسمی) | 5000 mAh, 45W Fast charging |",
+       "title": "General Catalog_2025-July",
+       "url": "https://images.samsung.com/is/content/samsung/assets/iran/smartphones/mobile-catalogue/07-2025/general-catalog-july-2025.pdf#page=29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube16",
+       "snippet": "# Galaxy A56 5G: Oficjalny Unboxing | Samsung ... 🔋 5000 mAh - maraton filmów/seriali bez ładowarki [13].",
+       "title": "Galaxy A56 5G: Oficjalny Unboxing | Samsung - YouTube",
+       "url": "https://www.youtube.com/watch?v=qGjBQ21QHbg"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.tatacroma.com",
+       "ref_id": "turn1search17",
+       "snippet": "Samsung Galaxy A56 5G User Manual ... The Galaxy A56 5G features a versatile triple camera system and an advanced front camera.",
+       "title": "Samsung Galaxy A56 5G User Manual",
+       "url": "https://media.tatacroma.com/Croma%20Assets/Communication/Mobiles/User%20Manual/314442_User%20Manual?updatedAt=1787250400013#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search18",
+       "snippet": "- Specs and features<br> ... &nbsp;&nbsp;• Equipped with a 5,000mAh high capacity battery that supports 25W fast charging<br> ... □ Galaxy A56 5G (March 2025)<br>",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_3Q_Interim_Report.pdf#page=178"
+      },
+      {
+       "type": "text_result",
+       "domain": "demo-attentia.theworkspacecompany.com",
+       "ref_id": "turn1search19",
+       "snippet": "Sensor‑Resolution Camera‑Modes | 12‑Megapixel Low‑noise‑mode",
+       "title": "Samsung Galaxy A56(SM-A566BZKAEUB)",
+       "url": "https://demo-attentia.theworkspacecompany.com/en/shop/samsung-galaxy-a56-3269/document/625#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.shoepping.at",
+       "ref_id": "turn1search20",
+       "snippet": "Specs & Features ... | Display⁸ | colspan | 6,7\" FHD+ Super AMOLED Ininity-O Display mit bis zu 120Hz Bildwiederholrate / Always On Display Eye",
+       "title": "samsung_A56A36_S25_datasheet_210x297mm.indd",
+       "url": "https://cdn.shoepping.at/medias/sys_master/cloud-misc-1710-21068400/hca/hbb/16680728723486/266652/266652.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn1search21",
+       "snippet": "| META TAG | | Samsung Galaxy A56 5G, 128GB, 8GB RAM, bateria 5000mAh, Câmera Tripla traseira de até 50MP, Círculo para Pesquisar, Processador Exynos",
+       "title": "Galaxy A56 5G",
+       "url": "https://device.report/m/71ed5f5e6b10e86235e4cf527d692a3a0bc773ac1b05b5bd28a5f16e4830f5b2.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube22",
+       "snippet": "Redmi Note 15 Pro+ 5G (12GB RAM + 512GB)",
+       "title": "Redmi Note 15 Pro 5G مراجعة كاملة شاشة لازم تجربها - YouTube",
+       "url": "https://www.youtube.com/watch?v=70ExNiVe2g0"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search23",
+       "snippet": "The Galaxy A56 5G is equipped with a 5000 mAh battery, like its predecessors. ... The camera system on the Samsung Galaxy A56 has AI",
+       "title": "Samsung Galaxy A56 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A56_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit24",
+       "snippet": "I have the lower tier which is the A26, and it's really good and amazing for it's price I got it for imo, I don't",
+       "title": "Is Samsung A56 good for me?",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1vff86n/is_samsung_a56_good_for_me/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit25",
+       "snippet": "Grew up with Samsung, switched to iPhone because I got bullied by it. ... I liked the camera for my personal use but I am",
+       "title": "A56 owners, you happy with your phone?",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1qzstju/a56_owners_you_happy_with_your_phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit26",
+       "snippet": "I visited an offline store, and the salesman told me that the Samsung Galaxy A56 has been discontinued. ... If u want better display colors",
+       "title": "Is Samsung galaxy A56 worth it?",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1x6jh2h/is_samsung_galaxy_a56_worth_it/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit27",
+       "snippet": "A56 is a great phone, indeed. ... My only gripe would be a better camera, it's not as good as as my old a56.. ...",
+       "title": "is A56 worth buying?",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1nx8spd/is_a56_worth_buying/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit28",
+       "snippet": "Im planning to get this model for my mother who is concerned with camera quality , so iam going to get her samsung which is",
+       "title": "Planning to get A56",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1xhd7v8/planning_to_get_a56/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit29",
+       "snippet": "if u love one ui get it if not look for the Chinese phones one ui is lacking in some departments but very customizable and",
+       "title": "is the samsung galaxy a56 really worth it ?",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1w0b13z/is_the_samsung_galaxy_a56_really_worth_it/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit30",
+       "snippet": "After much deliberating and finger crossing, I finally got the Samsung A56. ... So, if you're using a worse phone and thinking of getting the",
+       "title": "Just Upgraded",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1w0dd70/just_upgraded/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit31",
+       "snippet": "For those who own or have used the Samsung Galaxy A56, how is its camera quality compared to the iPhone 15 Plus? ... A56 is",
+       "title": "Samsung A56 camera quality?",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1x7bixz/samsung_a56_camera_quality/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search32",
+       "snippet": "Redmi Note 15 Pro 5G (China) | | | 6.83\" | 1220 x 2772 px",
+       "title": "List of Redmi products",
+       "url": "https://en.wikipedia.org/wiki/List_of_Redmi_products"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news38",
+       "snippet": "‘Nothing short of nightmarish’: Xiaomi's Redmi Note 15 Pro 5G has some of the worst software I’ve ever used — but its display, cameras, and",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/I1nMfBwfnu353SQfHjHMl8wcVCsnG3br0zmYKEKz55Pdxscr1Rq4QSY3R6MZ5olWzQ6l590e-eOSTZbSZI5WcMyCd0j5O-4liH1yfixZBsNkzWMb1FrwA1eP6_NnTgWX",
+       "title": "'Nothing short of nightmarish': Xiaomi's Redmi Note 15 Pro 5G has some of the worst software I've ever used - but its display, cameras, and battery life are undeniably impressive",
+       "url": "https://www.techradar.com/phones/xiaomi-redmi-note-15-pro-5g-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news39",
+       "snippet": "The Galaxy A56 has a macro camera whereas the Pixel 8a does not, so we're looking at a macro shot from the Samsung against a",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/qk5cMSHz3YibbB863t5Vj8-200-80.jpg",
+       "title": "Samsung Galaxy A56 review: Great value but low-powered",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-a56-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn1news40",
+       "snippet": "The Galaxy A56 launched at $500 and is now available for less. ... The displays of the Samsung Galaxy A57 and Galaxy A56 seem to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/EZPkrbVJYL8RZY0xrt0L1Ul9Lkk0mdjnwHxLWMPqhOcTleexrKlJUxLEKAHQeFuLt-jw9vhSdO-h2ewLrlqwt4zLEd7wdSTB1rJnbRnS9bU5wnjmptVpkjrkrDzBc3a_",
+       "title": "Samsung Galaxy A57 vs. Galaxy A56: Is it a worthy successor?",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a57-vs-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn1news42",
+       "snippet": "Dimensions & Weight: 163.7 x 76.6 x 8mm / 210g | Screen: 6.83-inches, 1260 x 2800 resolution | CPU: Qualcomm Snapdragon 7 Gen 4, 8GB/12GB",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CwxGssgj8BkbmAJkYyBKGgA8HlvVcz24SDl8L0UIa3du3RFhn9wsGDO4VInoFdOfaSylUzQ1CpVc06p2Ofvn5Wy1DHkqMwiJrEuFtII079_EASArptMQdyuNUMscASzm",
+       "title": "Best cheap phones 2026: the best affordable phones right now",
+       "url": "https://www.t3.com/news/best-cheap-smartphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news43",
+       "snippet": "The Redmi Note 15 Pro 5G uses the same 200MP main camera system as the Pro, but adds more advanced imaging features around it. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jXFK28GwaSJmiF39iEfhiEnQvSonuBYXPO_CCSKYFNgk3hcXAp7F4WGnPmYzJ5KOxznWnSOhCS89x7wl7GATKdXfaCSQ_-BBdJALpQtIMDN9JjIj3mzG_QcULyxMhDcJ",
+       "title": "Xiaomi has just launched five new Redmi Note 15 devices, here's how to figure out which camera is right for you",
+       "url": "https://www.digitalcameraworld.com/tech/android-phones/xiaomi-has-just-launched-five-new-redmi-note-15-devices-heres-how-to-figure-out-which-camera-is-right-for-you"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn1news45",
+       "snippet": "And as noted by Android Central's Derrek Lee in his review, the setup is capable of producing some amazing photos, and there are a lot",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kZbs2gtia2hEc8rBTeb6zYk4ABEergB63b9sDmsunUaGDdybYlWyK-PE_wyPLLVAqKzcuOzv323RXF3wNsc6eSKML9WFeiVqlvZhm-KiPiaAo9tmSuJa-EGL_d8O-g_M",
+       "title": "Best T-Mobile phones",
+       "url": "https://www.androidcentral.com/best-t-mobile-phones"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 182",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HYiU1HDJoKVGXI3edRYDYZHf8DvGfngXBWCWq2wGxj7q8tkJ6Yiga2za2aFVfel8mNrexpDC70dCAwUEbhEM1YFIlcnTNhqH1fTLAi7is93hQMZjmNxCf0suN4-PzFQE738XqmMRAZ_S5F6cqgaBvSPg-f9Gf_sVPTrUFWHubhs",
+       "title": "Xiaomi Redmi Note 15 Pro 8GB/256GB 5G in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/46268ecc-9c52-4b4f-9888-5e4b78c748a0"
+      },
+      {
+       "type": "text_result",
+       "domain": "lordcell.com",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 448",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tGuAhbNyCKXvPIYrtIzi2tKOrRu_saaOTA57OplxW6b2pd4tPHTUl8Mnheefsv3C9GKbKeULt-QJ1hvjQFIICgGVBGG58-rW3nqBY9EuzbCKztrh7ujgG39I66IPubus",
+       "title": "Samsung Galaxy A56 5G | LEBANON – Lord Cell",
+       "url": "https://lordcell.com/products/samsung-galaxy-a56-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2view2",
+       "snippet": "Total lines: 1063",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1n-3jY0i6tzeJFt2rpnBlVMS0wRzeWBh_jzexioPsadQuvpdZtL5UGWe9YYTLVCEadbPJH0azmketoI9cfZoOoN4it5cIYtUyaKn9fjwHDXmwJki-QsJJ5Du4YYwSUN7",
+       "title": "Xiaomi Redmi Note 15 Pro 5G review: a solid performer let down by sloppy software | TechRadar",
+       "url": "https://www.techradar.com/phones/xiaomi-redmi-note-15-pro-5g-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.samsungmobilepress.com",
+       "ref_id": "turn2view3",
+       "snippet": "Total lines: 68",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iTEkfewqTBZf6XISdfeX7D3H0n888iaLSmhn8ck-69avfVwVUPalzbAcgopnul2lbjgwR6cLNRkhmhNpRTvewjgVagKlNwlNMPIXOrDkOPtdyRCZwPIp6viZ4nNW-92_azd2aP78Byaihtq5JOkzjd6I4BYBzsXcKi0NCzWyHERy66YIjJHah1XfRM-NevwrBvdgFYgHtbno8IZq-Z-vQ002wf-lZhKJF76c2VCP7x-Y6sLzIrlF5P8qa9FJzFNNHRsrJEIDi-LL6yZhunCAJ2AcR6rjxOFpM9IGE89F5gRgPizKcoHsyWGb6qfLlU75lPnnV4VDQTaJOraJtrUky_fbjwgQO4EnxSZMkAfjw__c1hOjLg2jxaRz1NYY0KukmXapkbT9Ic8CDXJ7QLLQqa4W50YplbU77_HXpkd40tJpihfchIYuOJcAKWnsyqIe0gl6v8BFSvwwFBoN_UjoMA",
+       "title": "Galaxy A56 5G– Samsung Mobile Press",
+       "url": "https://api.samsungmobilepress.com/media-assets/galaxy-a56-5g?tab=specs"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn2view4",
+       "snippet": "Total lines: 134",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-H1U2loy1V9wIqfZ8m2uS3GJ0Qf5NDNMB5GVOhlClQTFXJg6wZvMSyOKYYJ9Hjgwi9bNpZR63i9jd23-3ZW_YCFkqqYAXmOplqiXf4dK0Y-b_K5VRL6swQzqJiBcoaStxNMcvIHk3oBYYAPlsdWX2A",
+       "title": "Xiaomi Note 15 Pro 5G 16/256 | Buy in Lebanon | MT Store Lebanon",
+       "url": "https://mtstorelb.com/product/xiaomi-note-15-pro-5g-16256"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current Lebanon listings and compare camera and battery performance against your $400 ceiling."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:30:32.188Z",
+     "received": "2026-12-05T14:31:04.482Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Thanks. I need at least 256GB of storage. Which of those have that, and which one takes better photos at night?",
+   "reply": "Both have a **256GB option** under your budget:\n\n- **Redmi Note 15 Pro 5G, 8GB/256GB:** around **$380–395** in Lebanon.\n- **Galaxy A56 5G, 8GB/256GB:** listings put it around **$390**; the 128GB version is about $365. Check that the shop’s price is for the 256GB model. [Redmi listings](https://lebtechlb.com/product/46268ecc-9c52-4b4f-9888-5e4b78c748a0) · [A56 listings](https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8)\n\nFor **night photos, I’d lean toward the A56**. Reviews describe its Night mode as producing clear low-light shots, while one Redmi review says night images can lose fine detail and aren’t consistently reliable. I haven’t found a direct test comparing these exact two models side by side, so treat that as a modest edge for Samsung, not a guarantee. [A56 review](https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a56-review?lrh=b0ae09787da172e20a293e0af4a28d1f295a217c1b1eeeb659e42298aa014e8) · [Redmi review](https://www.gadgets360.com/mobiles/reviews/redmi-note-15-pro-5g-review-11071349)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:31:04.543Z",
+   "replied_at": "2026-12-05T14:31:23.896Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Samsung Galaxy A56 vs Redmi Note 15 Pro 5G night camera low light comparison review ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Samsung Galaxy A56 vs Redmi Note 15 Pro 5G night camera low light comparison review",
+       "Redmi Note 15 Pro 5G review low light night photography camera",
+       "Galaxy A56 review low light camera night photos"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news12",
+       "snippet": "In Jacob Krol's review he found there were improvements in detail and low-light performance from both the iPhone 18 Pro Max and 18 Pro (we've",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1-irNev1kN1ftNljqTSKWbniJGwbldQdsrJXznK0FG8GWzWq_Zj7R8reqbeg0rn7zir5Hpc9E1DaY0hKp9Ru_bA7kYdU5djD6k18VULz-ysgdx5mjHySLfj0HMplTEsa",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news13",
+       "snippet": "Display: 6.9-inch Dynamic AMOLED (3120x1440; 1-120Hz) | SoC: Snapdragon 8 Elite Gen 5 for Galaxy | RAM: 12GB / 16GB | Storage / Expandable: 256GB,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jZEEbI9yFt-1ncBy2cEFhzknCwOFPNJYk4-Px8dOizg8y6eVzC29oxBJzbLEnyZXSNLhulBGxkwcZdIMSI60gy3a4_XhqAV0djcJBn8IRrZw6j5xXSX3O9vxT5YwMeDy",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news14",
+       "snippet": "Check out our full Nothing Phone (4a) Pro review.【 ... Galaxy A56 (128GB): was $699 now $594.15 While the Galaxy A57 is already out, the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NA6zkg3zcScN8-aDwDAobsRaMH1CIY2A4zVCm3dcHSXvjytmZq68WNMV4-Uv5uY1b6_LJlozNdEnsoJsApwQRP1Yrwa7NHs75SpAi3PanuNbEc2addf39UOLglN1sfsJ",
+       "title": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia - save up to AU$1,100 iPhone, Samsung and Pixel",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-phone-deals-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gadgets360.com",
+       "ref_id": "turn3search0",
+       "snippet": "It's usable for casual shots, but not something you'd rely on for consistent night photography. ... Image: redmi note 15 pro review ndtv camera Redmi",
+       "title": "Redmi Note 15 Pro 5G Review: Does It Still Lead the Value Race? | Gadgets 360",
+       "url": "https://www.gadgets360.com/mobiles/reviews/redmi-note-15-pro-5g-review-11071349"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.notebookcheck.net",
+       "ref_id": "turn3search1",
+       "snippet": "# Xiaomi Redmi Note 15 Pro 5G Smartphone Review: Near bezel-less mid-range phone with IP68 rating and 30-hour battery life ... XIAOMI Redmi Note 15",
+       "title": "Xiaomi Redmi Note 15 Pro 5G Smartphone Review: Near bezel-less mid-range phone with IP68 rating and 30-hour battery life - Notebookcheck Review",
+       "url": "https://www.notebookcheck.net/Xiaomi-Redmi-Note-15-Pro-5G-Smartphone-Review-Near-bezel-less-mid-range-phone-with-IP68-rating-and-30-hour-battery-life.1212512.0.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3search2",
+       "snippet": "The Xiaomi Redmi Note 15 Pro 5G impresses with its bright, punchy display, surprisingly strong camera quality, and smooth performance, but its bloatware-ridden software and",
+       "title": "Xiaomi Redmi Note 15 Pro 5G review: a solid performer let down by sloppy software | TechRadar",
+       "url": "https://www.techradar.com/phones/xiaomi-redmi-note-15-pro-5g-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sammobile.com",
+       "ref_id": "turn3search3",
+       "snippet": "Image: Galaxy A56 camera review ... Nighttime photos look good as well, at least when the automatic Night mode kicks in. ... The Galaxy A56",
+       "title": "Samsung Galaxy A56 review: Smooth operator - SamMobile",
+       "url": "https://www.sammobile.com/samsung/galaxy-a56/review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3search4",
+       "snippet": "The camera app includes several modes: Fun (which applies Snapchat-like filters), Portrait, Photo, and Video. ... And while taking photos in the middle of the",
+       "title": "Samsung Galaxy A56 review: everything a budget phone should be, and more | TechRadar",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a56-review?lrh=b0ae09787da172e20a293e0af4a28d1f295a2176c1b1eeeb659e42298aa014e8"
+      },
+      {
+       "type": "text_result",
+       "domain": "indianexpress.com",
+       "ref_id": "turn3search5",
+       "snippet": "As for the 5MP macro camera, it is a gimmick at best, and I just hope Samsung ditches it for a telephoto sensor in the",
+       "title": "Samsung Galaxy A56 review: Solid performance in the mid-range segment | Technology News - The Indian Express",
+       "url": "https://indianexpress.com/article/technology/tech-reviews/samsung-galaxy-a56-review-9927045/lite/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hardwarezone.com.sg",
+       "ref_id": "turn3search6",
+       "snippet": "Samsung Galaxy A56's rear cameras include: * 50MP main camera (f/1.8 aperture, 1/1.56-inch sensor, 1.0µm, PDAF, OIS), ... Image: Low light photo (auto night mode).",
+       "title": "Samsung Galaxy A56 5G review: Playing favourites, with and without AI | HardwareZone Singapore",
+       "url": "https://www.hardwarezone.com.sg/mobile/smartphones/samsung-galaxy-a56-5g-review-playing-favourites-and-without-ai"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gadgets360.com",
+       "ref_id": "turn3search7",
+       "snippet": "There's a More option that offers additional modes such as Pro and Night. ... Moving on to video, the Galaxy A56 supports 4K 30fps recording",
+       "title": "Samsung Galaxy A56 and Galaxy A36 Review: Polished Looks, Modest Upgrades | Gadgets 360",
+       "url": "https://www.gadgets360.com/mobiles/reviews/samsung-galaxy-a56-a36-review-9012820/amp"
+      },
+      {
+       "type": "text_result",
+       "domain": "tecnoblog.net",
+       "ref_id": "turn3search8",
+       "snippet": "Image Foto tirada com a câmera de 200 MP do Redmi Note 15 Pro 5G (Imagem: Ana Marques / Tecnoblog)Image Foto tirada com a câmera",
+       "title": "Review do Redmi Note 15 Pro 5G: resistência e bateria que impressionam • Tecnoblog",
+       "url": "https://tecnoblog.net/testamos/review-do-redmi-note-15-pro-5g-resistencia-e-bateria-que-impressionam/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.91mobiles.com",
+       "ref_id": "turn3search9",
+       "snippet": "For day-to-day use, I easily got 7-8 hours of screen-on time with mixed 5G and Wi-Fi usage. ... I compared the Redmi Note 15 Pro’s",
+       "title": "Xiaomi Redmi Note 15 Pro Review - Pros and cons, Verdict | 91Mobiles",
+       "url": "https://www.91mobiles.com/reviews/redmi-note-15-pro-review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "technave.com",
+       "ref_id": "turn3search10",
+       "snippet": "Looking at the camera specifications alone, some people may feel disappointed at the lack of a telephoto camera. ... For photos in low-light situations, Night",
+       "title": "Samsung Galaxy A56 5G review � The first mid-range phone with Awesome AI? | TechNave",
+       "url": "https://technave.com/gadget/Samsung-Galaxy-A56-5G-review--The-first-mid-range-phone-with-Awesome-AI-42101.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.megabites.com.ph",
+       "ref_id": "turn3search11",
+       "snippet": "Image: Screenshot_2026-01-19-11-29-46-507_com.android.camera ... It automatically detects and activates when you’re in low-light conditions, I find this helpful since you don’t need to go through the",
+       "title": "Review: REDMI Note 15 Pro 5G (8GB+256GB) – Midrange Titan Focused on Durability, Battery Life, and Everyday Reliability - MegaBites",
+       "url": "https://www.megabites.com.ph/review-redmi-note-15-pro-5g-8gb256gb-midrange-titan-focused-on-durability-battery-life-and-everyday-reliability/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube15",
+       "snippet": "# REDMI Note 15 Pro 5G Unboxing, Review, Gaming & Camera Test | Zeibiz ... 8:27 Night Mode, Low Light, Wide Angle and Normal Photo",
+       "title": "REDMI Note 15 Pro 5G Unboxing, Review, Gaming & Camera Test | Zeibiz - YouTube",
+       "url": "https://www.youtube.com/watch?v=RddMIUkItRI"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn3search16",
+       "snippet": "- **Night:** Use this to take photos in low-light conditions, without using the flash. ... - **Dual rec:** Access advanced features such as lock onto",
+       "title": "Samsung Galaxy A56 A566 User Guide",
+       "url": "https://cdn.cs.1worldsync.com/e0/1b/e01bfe4e-542e-4148-8b29-097b8ede6b7e.pdf#page=36"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn3search17",
+       "snippet": "Night mode Take a picture in low-light conditions, without using the flash. ... Keep the image within the frame on the camera’s viewfinder.",
+       "title": "SAMSUNG Galaxy A56 5G Smartphone User Guide",
+       "url": "https://manuals.plus/m/be968533014d85f3d514a881339b8215b06ffc1dbb23e51436b09a6b928d80fc_optim.pdf#page=47"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube18",
+       "snippet": "The Redmi Note 15 Pro 5G impressed in our review, primarily with its powerful 200-megapixel main camera, which delivers excellent image quality, especially at night.",
+       "title": "New sensor, same old problems? Redmi Note 15 Pro 5G video review - YouTube",
+       "url": "https://www.youtube.com/watch?v=bW3QU0mi8Wg"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit19",
+       "snippet": "Personally I find that the a56 shines in low light.",
+       "title": "I don't usually care about the camera quality but how good are these photos",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1v6o9d4/i_dont_usually_care_about_the_camera_quality_but/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit20",
+       "snippet": "been using a56 for less than a month na rin pero very impressive talaga tong unit na to. ... Camera and photo quality is napakasharp",
+       "title": "Samsung A56 Review after less than a month :)",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1sm1djy/samsung_a56_review_after_less_than_a_month/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit21",
+       "snippet": "And the quality also seems low in low-light environments . ... The night time AI processing seems to have improved when I took selfies. ...",
+       "title": "Can we all agree that the camera has got worse?",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1tz4iou/can_we_all_agree_that_the_camera_has_got_worse/"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn3search22",
+       "snippet": "Ce mode permet de prendre des photos en conditions de faible éclairage, sans utiliser le flash. ... Pour prendre une photo, appuyez sur le bouton",
+       "title": "Mode d'emploi et notice du Samsung Galaxy A56",
+       "url": "https://manuals.plus/m/b3f4b62b976727d2e2d2c56656c5ad928d2d1af7e6663eb2ad7bff76c8e469c3.pdf#page=52"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.tatacroma.com",
+       "ref_id": "turn3search23",
+       "snippet": "The Galaxy A56 5G features a versatile triple camera system and an advanced front camera. ... - **Enhanced Nightography:** Improve low-light photos and videos.",
+       "title": "Samsung Galaxy A56 5G User Manual",
+       "url": "https://media.tatacroma.com/Croma%20Assets/Communication/Mobiles/User%20Manual/314442_User%20Manual?updatedAt=1787250400013#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn3search24",
+       "snippet": "- Visual: A woman wearing a knitted beanie and dark clothing, photographed at night against a background of colorful, blurred lights. ... The Galaxy A56",
+       "title": "SAMSUNG Galaxy A56 5G User Manual",
+       "url": "https://manuals.plus/asin/B0F1GD6THV.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.theworkspacecompany.com",
+       "ref_id": "turn3search25",
+       "snippet": "Sensor‑Resolution Camera‑Modes | 50‑Megapixel Filters,‑Nightography,‑low‑noise‑mode,‑Motion‑Photos Sensor‑Resolution Light‑Source | 50‑Megapixel LED‑flash",
+       "title": "Samsung Galaxy A56(SM-A566BZKAEUB)",
+       "url": "https://www.theworkspacecompany.com/en/shop/samsung-galaxy-a56-3269/document/625#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit26",
+       "snippet": "First example night mode on vs night mode off, of course reality looks like on photo without night mode, but that photo is also more",
+       "title": "Night camera",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1kvp8k8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit27",
+       "snippet": "In low light it's ok for a midranger but in indoors sometimes it's weird ... I find the camera very good at night; when I",
+       "title": "Camera is way better then i thought",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1tfwacw/camera_is_way_better_then_i_thought/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit28",
+       "snippet": "Camera is really good for the price to be honest using stock cam, kaya niya makipagsabayan sa flagship Huawei p40 Pro ko in other aspects",
+       "title": "Samsung A56 Camera Quality",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1rgv6k2/samsung_a56_camera_quality/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit29",
+       "snippet": "The camera quality is quite good in day time as well as the night mode is very good. ... I can't get a decent picture",
+       "title": "Some pictures i took with the A56.",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1ncmige"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit30",
+       "snippet": "I just got an A56, and I really like the camera. ... So last night, I took this baby out for a photo shoot in",
+       "title": "Which photo is better?",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1p3pdqb/which_photo_is_better/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit31",
+       "snippet": "Pictures in bright light will be fine but low light or night time will be poor. ... On a $500 price point you're honestly better",
+       "title": "Is the Samsung Galaxy A56 any good?",
+       "url": "https://www.reddit.com/r/Smartphones/comments/1llc9v4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit32",
+       "snippet": "Well, if you want good photos, you really will have to buy a real camera! ... But I didn't compare the photos of a56 with",
+       "title": "Issues with camera output of a56.",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1w1un3u/issues_with_camera_output_of_a56/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit33",
+       "snippet": "I just upgraded from the Redmi note 8 pro to the galaxy A56 and can't help but notice that moon/sky pictures look much worse. ...",
+       "title": "Camera App",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1n5tx2p"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit34",
+       "snippet": "Yeah, the last one was I believe the Galaxy A72 from 2021 to have a dedicated telephoto lens ... Also, the main camera low-light performance",
+       "title": "My Personal Review on A56 5G",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1slny1c/my_personal_review_on_a56_5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news35",
+       "snippet": "Samsung Galaxy A56 review: Great value but low-powered ... The new front camera's a lower-res sensor than the 32MP one previous Galaxy A models featured,",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/qk5cMSHz3YibbB863t5Vj8-200-80.jpg",
+       "title": "Samsung Galaxy A56 review: Great value but low-powered",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-a56-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn3news36",
+       "snippet": "Read our full Samsung Galaxy A56 5G review ... Budget phones have smaller sensors that capture less light, resulting in noisy/grainy low-light photos and less",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QWtQD841aAf7omcKBeku31KfymGR1pFnm-pLgttCqxvamZ3mxBGnsqVlUH0PjMn1utxBKTe7uSWQS8UPOYE3IOs4HEuY-V07ASQo7LeGrlgI3mAgM2azKgfRjiUGLyoM",
+       "title": "Best budget camera phone in 2026: take great pictures without spending a fortune",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-budget-camera-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn3search37",
+       "snippet": "* GSMArena - Samsung Galaxy A36 and A56 hands-on review ... The camera system on the Samsung Galaxy A56 has AI capabilities including enhanced subject",
+       "title": "Samsung Galaxy A56 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A56_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn3news38",
+       "snippet": "The Redmi Note 15 manages this while staying light at just 178g and still packing a sizeable battery. ... While it cannot match devices like",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/9NmvaGfu5hreG7x3gDi4-AfR7tEiN6oYsLMXaVh0fR1etTspbFnFq4S7P6zFSTRkGooQT-tBl9Nf0EX3RR3HpbSVUsseZ8EdbDpDkqKS8Q-JCJLOPNCuEY0yCA4PcipH",
+       "title": "I spent a week with the Xiaomi Redmi Note 15, and its battery life is incredible, even if one big flaw keeps showing up",
+       "url": "https://www.androidcentral.com/phones/xiaomi/redmi-note-15-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn3search39",
+       "snippet": "Redmi Note 15 Pro 5G (China) | | | 6.83\" | 1220 x 2772 px",
+       "title": "List of Redmi products",
+       "url": "https://en.wikipedia.org/wiki/List_of_Redmi_products"
+      },
+      {
+       "type": "text_result",
+       "domain": "elpais.com",
+       "ref_id": "turn3news40",
+       "snippet": "Seis años de actualizaciones del sistema operativo y seguridad: Samsung Galaxy A56 5G",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vGMdC5gFij_3wYZ0haFtc8qetfqABV0O13xUE5wPmpZTfA2y-QqKjFImmg1-xv58al19sdH0vewqeeVKARByJCfsi0fXq2rcskyDp1Q2CMWDUyfmWVIZYzeMwqbHhEeNoQq3enaGV8MMRoTRSCUglZ6AdNdKYViescZDtWafDe7n9nPf3SUAGN5-BGHewb9tsdAV12QkRIUA5y7G0AIRd2OdUiu2t8VE-2m89yQy7DU",
+       "title": "Pruebo los móviles más interesantes de gama media en lo que va de año y tengo claro cuál es mi preferido",
+       "url": "https://elpais.com/escaparate/comparativas/2025-05-01/mejor-movil-gama-media-2025.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "ru.wikipedia.org",
+       "ref_id": "turn3search41",
+       "snippet": "* Xiaomi Redmi Note 15 Pro 5G 〈Global〉 - Обзоры, описания, тесты, отзывы - Мобильные телефоны - Helpix. ... * Xiaomi Redmi Note 15 Pro",
+       "title": "Список смартфонов Xiaomi",
+       "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA_%D1%81%D0%BC%D0%B0%D1%80%D1%82%D1%84%D0%BE%D0%BD%D0%BE%D0%B2_Xiaomi"
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:31:04.543Z",
+     "received": "2026-12-05T14:31:23.896Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Actually, I can go up to $500 if the camera is clearly better. What would that get me?",
+   "reply": "The **Galaxy S24 FE, 8GB/256GB** is the clearest camera step up: it adds a **3× optical telephoto camera**, which gives you more useful zoom than the A56 or Redmi Note 15 Pro. It also has a more versatile camera system overall. DXOMARK found it handled exposure, color, and focus well, though it still loses detail and picks up noise in dim light. [Camera test](https://www.dxomark.com/samsung-galaxy-s24-fe-camera-test/)\n\nThe catch is price: current Lebanon listings I found put it around **$535–$599**, so it may be just over your limit. One local listing has it at $535; another lists it at $587 but is out of stock. [MarTechLeb listing](https://martechleb.store/galaxy-s24-fe-8256gb) · [Technodel listing](https://technodel.net/product/samsung-galaxy-s24-fe)\n\nAt a firm $500 ceiling, I’d stick with the **256GB Galaxy A56** or **Redmi Note 15 Pro 5G**. The Redmi Note 15 Pro+ is also around $500, but I wouldn’t pay extra for it expecting clearly better photos—the camera isn’t a clear upgrade over the Note 15 Pro.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:31:23.946Z",
+   "replied_at": "2026-12-05T14:32:05.980Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon phone under $500 best camera Samsung S24 FE price Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon phone under $500 best camera Samsung S24 FE price Lebanon",
+       "site:lebtechlb.com/product Lebanon 256GB camera phone $500 Samsung S24 FE",
+       "Lebanon Honor 400 price 256GB camera phone",
+       "Lebanon Xiaomi Redmi Note 15 Pro Plus price Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news12",
+       "snippet": "There's an Android phone out there for just about everyone, whether you're looking for a gaming powerhouse or a budget hero. ... At the moment,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tGaV71my4QT3IDKmBbecB9-zFxo-igWvl1aAYbSKWrmq5dp9W50wRMwiyfbrxzPgeZEr5-CN_nTp0N4yJNuAavUX9iRyW3aPZhMjcA4-HZk9EtY1Lh9FwW3cxAHthVoP",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news13",
+       "snippet": "Best Samsung deals in December 2026 — here’s the best deals on Samsung TVs, Galaxy phones and more ... And it features a robust 50MP",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YrIj6hMA3zvht_PNfYbdL8P0HiwM80eRoTIW9srtcpI8hKBo08OOMcX4n8FQwrYFkNWBHyKuhcxBB8CvO4rk2HD-x35XuuuC3_IXzNvUH_LkVmexb1ySgzSLHLj6aVjv",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search0",
+       "snippet": "# Redmi Note 15 Pro plus 5G 3 Lebanese online stores list Redmi Note 15 Pro plus 5G right now.",
+       "title": "Redmi Note 15 Pro plus 5G price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/compare/xiaomi/redmi-note-15-pro-plus-5g-g61570"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn4search1",
+       "snippet": "The lowest price for Xiaomi Redmi Note 15 Pro Plus 5G 512GB in Lebanon today is $508 (≈ 45,466,000 LBP) at Mojitech, compared across 4",
+       "title": "Xiaomi Redmi Note 15 Pro Plus 5G Price in Lebanon — $508",
+       "url": "https://onesouqlb.com/product/10685-xiaomi-redmi-note-15-pro-plus-5g-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn4search2",
+       "snippet": "20 Xiaomi Redmi Note 15 Pro Plus 5G 512GB 512GB · 12GB RAM Sold by 2 stores · cheapest at Gadget LB from$510 ... Xiaomi,",
+       "title": "Xiaomi, Redmi & Poco phone Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/xiaomi-phone-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn4search3",
+       "snippet": "# Xiaomi Redmi Note 15 Pro Plus 5G ... The Xiaomi REDMI NOTE 15 PRO Plus 5G delivers flagship performance in a mid-range package.",
+       "title": "Buy Xiaomi Redmi Note 15 Pro Plus 5G | Best Price in Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/products/xiaomi-redmi-note-15-pro-plus-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn4search4",
+       "snippet": "6 Xiaomi Redmi Note 15 Pro Plus 5G 512GB 512GB · 12GB RAM Sold by 2 stores · cheapest at Mojitech from$508 ... Xiaomi Redmi",
+       "title": "Xiaomi Redmi Note 15 Price in Lebanon (Nov 2026)",
+       "url": "https://onesouqlb.com/guides/redmi-note-15-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "beyroutycell.com",
+       "ref_id": "turn4search5",
+       "snippet": "Xiaomi Phones ... Delivery 24–72 hours all Lebanon ... Order your Redmi Note 15 Pro Plus today from Beyrouty Cell and enjoy genuine products, excellent",
+       "title": "Product Name (EN) * Redmi Note 15 Pro Plus 5G Smartphone — Buy in Lebanon | Beyrouty Cell",
+       "url": "https://beyroutycell.com/en/product/product-name-en-redmi-note-15-pro-plus-5g-smartphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn4search6",
+       "snippet": "Xiaomi Redmi Note 15 Pro Plus 5G | Technodel | $499 | View → ... VAT Xiaomi Redmi Note 15 Pro 5G 5G$395Gadget LB Compare",
+       "title": "Xiaomi Redmi Note 15 Pro Plus 512GB in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/c253b2e1-262b-42da-bbab-88dcbffb6d95"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn4search7",
+       "snippet": "* Image: Xiaomi Redmi Note 15 Pro+ 5G in black, blue and brown, front and back ... Available to order from CyberPlus in Dbayeh, with",
+       "title": "Xiaomi Redmi Note 15 Pro+ 12 GB / 512 GB | CyberPlus",
+       "url": "https://cyberpluslb.com/products/xiaomi-redmi-note-15-pro-12-gb-512-gb-2"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn4search8",
+       "snippet": "Cash on delivery · everywhere in Lebanon ... Save $10 Xiaomi Redmi Note 17 PRO Max 5G 8/512GB by Xiaomi$590$580 Choose options ... Xiaomi Note",
+       "title": "Phones & Tablets | MT Store Lebanon",
+       "url": "https://mtstorelb.com/category/mobiles?brand_slug=xiaomi&type=phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn4search9",
+       "snippet": "Xiaomi REDMI 15 16/256 ... Xiaomi Note 15 Pro plus 5G 24/512",
+       "title": "All Xiaomi — Official Authorized Dealer | MT Store Lebanon | MT Store Lebanon",
+       "url": "https://mtstorelb.com/products?brand_slug=xiaomi&category=45&page=1&sort=discount"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn4search10",
+       "snippet": "Xiaomi Redmi Note 15 Pro Plus 5G 12GB 512GB Black",
+       "title": "سعر Xiaomi Redmi Note 15 Pro+ 5G 512GB/12GB Brown في لبنان: $510، قارن متجرين | SoukCompare",
+       "url": "https://soukcompare.com/ar/p/305338-xiaomi-redmi-note-15-pro-plus-5g-12gb-512gb-black"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn4search11",
+       "snippet": "# Xiaomi Redmi Note 15 Pro+ 5G ... We are a trusted electronics retailer in Lebanon, offering the latest xiaomi releases at the best prices.",
+       "title": "Xiaomi Redmi Note 15 Pro+ 5G | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/xiaomi-redmi-note-15-pro-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit14",
+       "snippet": "One thing first: with a $450–500 budget, you'll usually get a better camera from a 2–3-year-old flagship than from a brand-new midrange phone. ... the",
+       "title": "Buying a new phone with nice camera",
+       "url": "https://www.reddit.com/r/lebanon/comments/1v5a33l/buying_a_new_phone_with_nice_camera/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube15",
+       "snippet": "فتح صندوق و مراجعة تفصيلية لهاتف Remi Note 15 Pro & Redmi Note 15 Pro Plus",
+       "title": "Redmi Note 15 Pro & 15 Pro+ مراجعة شاملة  - YouTube",
+       "url": "https://www.youtube.com/watch?v=MkSoIwfz8Mc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube16",
+       "snippet": "# Redmi Note 15 Pro plus 5G ... #lebanonlatest #lebanon #beirut #numberonechannel #najemstarcall #redmi #redminote15proplus",
+       "title": "Redmi Note 15 Pro plus 5G - YouTube",
+       "url": "https://www.youtube.com/watch?v=tlS7J35_8MU"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn4search17",
+       "snippet": "**Figure caption:** Figure 1.1: Front and back view of the Honor 400 smartphone, highlighting its design and key features like the 200MP AI Super Zoom",
+       "title": "Honor 400 Dual-SIM 5G Smartphone User Manual",
+       "url": "https://manuals.plus/asin/B0F3XQPGNJ.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "pe.ppa.gov.lb",
+       "ref_id": "turn4search18",
+       "snippet": "<th>Phone type</th> ... <td>Li-Ion 5000 mAh</td> ... <th>Samsung Galaxy S24 Ultra</th>",
+       "title": "FTML",
+       "url": "https://pe.ppa.gov.lb/storage/annual-plans/files/rfq-ref-0184-24-purchase-of-mobile-handsets_20240228-081658_pxtzm7j74hcrynoo.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.alwafahyper.com",
+       "ref_id": "turn4search19",
+       "snippet": "**Your First AI* Phone*** ... **HONOR 400 5G – Price Offer** ... Two views of a white smartphone: rear view on the left with a",
+       "title": "DIGI FEST @ HYPER AL WAFA KSA",
+       "url": "https://www.alwafahyper.com/uploads/offer_gallery/s3q1j0qAhf_1758709887.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "omdia.tech.informa.com",
+       "ref_id": "turn4search20",
+       "snippet": "- On May 22, at a launch event at the Royal Academy of Arts in London, Honor unveiled its two new 400 series devices, Honor",
+       "title": "Honor launches new mid-range 400 series devices to the international market, aiming to bring AI features to more people",
+       "url": "https://omdia.tech.informa.com/-/media/tech/omdia/assetfamily/2025/05/27/smartphone-need-to-know--may-2025/smartphone-need-to-know--may-2025_edited_pdf.pdf?hash=EB813FD62421AEC3618A5D5F6AC0B5C7&rev=85bc47972ed7440fb17d30f824bf8dec#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn4search21",
+       "snippet": "<tr><td>HONOR 400 LITE 5G 12GB+256GB</td><td>1299</td><td>1.25%</td><td>233</td><td>125</td><td>89</td><td>71</td><td>-</td><td>-</td></tr>",
+       "title": "AEON\n\n<table id=\"e1\">\n<tr>\n  <th>Model</th>\n  <th>",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_a231351482d74915b217f31cd3ca9f7f.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit22",
+       "snippet": "I'm flying to Beirut next month for my honeymoon and I wanted to know what's the cheapest place to buy a phone (S24 FE) without",
+       "title": "Buying a new phone during my honeymoon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1kgulve"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit23",
+       "snippet": "I value a great looking screen and good battery life, I mostly do a lot of multitasking on my phone and rarely game. The camera",
+       "title": "What phone do you recommend with a 600$ budget?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1jdg0j5"
+      },
+      {
+       "type": "text_result",
+       "domain": "sindikatradnikasrbijasume.org",
+       "ref_id": "turn4search24",
+       "snippet": "Honor 400 256GB ... Product image of a smartphone shown front-on with a centered hole-punch camera and pastel pink/blue wallpaper.",
+       "title": "Honor 400 256GB",
+       "url": "https://sindikatradnikasrbijasume.org/wp-content/uploads/2026/03/Mobilni-uredjaji-MART-2026.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit25",
+       "snippet": "A top of the line A56 costs around 420$ here in Lebanon. ... I have also been eying out the S24 FE mainly because of",
+       "title": "400$ Midrange Phone",
+       "url": "https://www.reddit.com/r/PickAnAndroidForMe/comments/1kg1wt4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit26",
+       "snippet": "S24 ultra best phone ever ... Are they available like samsung phones', or do I have to search Lebanon kello la le2e something. ... I",
+       "title": "Fellow Lebs, what phone do you use, and how's the experience?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1n2kl8o"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit27",
+       "snippet": "Ok, after research I found trustable s23 used 128 for around 450 and 500$ ... OneUI made the phone snappier, so for speed, it should",
+       "title": "Would you guys recommend me buying a used 420$ slightly used s22 plus?",
+       "url": "https://www.reddit.com/r/Smartphones/comments/1kpldfr"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit28",
+       "snippet": "The A5 series at the other hand, with their newest A57 is a pretty decent phone from camera to hardware to everything. ... A1s would",
+       "title": "[Removed]",
+       "url": "https://www.reddit.com/r/lebanon/comments/1w73ihm/removed/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit29",
+       "snippet": "The phone I'm planning to buy is the honor 400 pro. ... Ask liban post or call the customs but I don't think it'll differ",
+       "title": "Has there anyone who bought a phone and paid customs? (Specifically honor phones but any work)",
+       "url": "https://www.reddit.com/r/lebanon/comments/1nl5ozk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news30",
+       "snippet": "Release date: May 2025 | Weight: 184g | Dimensions: 156.5 x 74.6 x 7.3mm | OS: MagicOS 9 atop Android 15 | Screen size: 6.55-inch",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tzAHyhHPuS-xIwWihtMd2QjN6VXGyMWjqtGI37cId2vWGueXuGHtsHWCAFSiYX4Xk7yhQEjUEOc3HA-qdKGsdNpcU2d8Fog563Kor2XmmLNvAGxua5ErVHT0tFmnvI66",
+       "title": "Best Honor phones: the top Honor handsets you should consider",
+       "url": "https://www.techradar.com/news/honor-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit31",
+       "snippet": "S22 plus, s24 fe, s23 fe. ... Well, I'd like a phone that has a great camera system, while the a36 has nice-enough specs, I'd",
+       "title": "Good Samsung phones around chouf around ~300USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1k8xvnm"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news32",
+       "snippet": "It's the best value of any Galaxy phone in Samsung's lineup.Read more below Best 5G phone under $2005G phones no longer cost big bucks, as",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/Q5zpifQ9MVEFUNaKbhtuJ6-1280-80.jpg",
+       "title": "The best 5G phones in 2025",
+       "url": "https://www.tomsguide.com/best-picks/best-5g-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn4news33",
+       "snippet": "The champion flagship and widely regarded as the best Android phone money can buy right now, the S25 Ultra upgrades its predecessor's design with curved",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iLT7Lre72HOCZEC63RPhpoV3948kE4Ig63L8b93Sj38IAe4n4HWDODvUagsCOeOBlE56vya9H-GceEKMfOmVIRQtmARkmS5YLBk-TtmUDcs10-OdKNvydtuEnuf4O8iy",
+       "title": "Best Samsung phones 2026: Top Samsung phones to buy now",
+       "url": "https://www.t3.com/features/best-samsung-phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn4news34",
+       "snippet": "Best budget camera phone from Samsung ... It's a rare find at this price and delivers pleasant, natural portrait perspectives, while the 50MP main sensor",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/j9QCHpO31Rdawwp2jBxH0J8KFyFyy-cdmU4WM7ZWaQqhgQ5vShE4dgAzXrisQ5Xm1VrUmg7-uPajzsvAi_CtckTpVOBAgs6knR0z1x5doYsNMS_Fmcpc4od0o5ZZFk6m",
+       "title": "Best budget camera phone in 2026: take great pictures without spending a fortune",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-budget-camera-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn4news35",
+       "snippet": "Samsung has plenty more best Android phones under or around the $500 mark, so check out the the full list below for all our favorites.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hhKqRARPlUB8c6kU_c2viNgEHJ8JtL7sFRM476f-pyyFptGbLAo3LxW9fZ67WmM-mPAVf-KtDv8CWEKjjO5IUx7ZE-hHBJ-_uF6gDRKUXY7U2X0X8KZHmBTbPDoWFzux",
+       "title": "Best cheap Samsung phones 2026",
+       "url": "https://www.androidcentral.com/cheapest-samsung-phones-you-can-buy-today"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn4news36",
+       "snippet": "Display: 6.78in LTPO OLED, 1264 x 2800, 120Hz | Main camera: 50MP f/1.9 24mm wide, 50MP f/2.0 12mm ultrawide | Telephoto camera: 50MP f/2.4 68mm",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_r10YRvDbgC_hoLgKRCzmyAwpevPipIXDHTMcOaxm6OPMvAwUdtAjvB-X0tIPxk4tneftOxEceBtd0jl-iqxv0PO_HdTjykFEkmDORNkXGPraRUF-LYfMEHAph5dadDf",
+       "title": "As a photographer, these are the best camera phones I've tested",
+       "url": "https://www.creativebloq.com/features/best-camera-phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit37",
+       "snippet": "Best advice is to get it new out of the box, so go with the S21 FE, good performance, battery life good but it depends",
+       "title": "Wanna buy a new phone",
+       "url": "https://www.reddit.com/r/lebanon/comments/v3wjp8"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search38",
+       "snippet": "S24 FE Worldwide: Samsung Exynos 2400e (4 nm) ... S24 Ultra: 5000 mAh ... Camera Type | Galaxy S24 FE | Galaxy S24 | Galaxy",
+       "title": "Samsung Galaxy S24",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit39",
+       "snippet": "What are you expecting from the phone? ... I mean it's cheaper and samsung fast charging is a myth at the end of the day",
+       "title": "S24FE or S24 Plus? (both are Exynos)",
+       "url": "https://www.reddit.com/r/PickAnAndroidForMe/comments/1j8qxp6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit40",
+       "snippet": "Is there a better one in that price range or I should just go for it? ... To be honest, Xiaomi has been the better",
+       "title": "What's a good phone with a 330$ max budget?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1blq4fc"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search41",
+       "snippet": "Redmi's line of products ranges from smartphones and power banks to laptops, Smart TVs, and wireless earbuds, typically sold at a price lower than Xiaomi-branded",
+       "title": "List of Redmi products",
+       "url": "https://en.wikipedia.org/wiki/List_of_Redmi_products"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon Samsung Galaxy S24 FE 256GB price December 2026 Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon Samsung Galaxy S24 FE 256GB price December 2026 Lebanon",
+       "Lebanon Honor 400 256GB price Lebanon store",
+       "site:lebtechlb.com/product Honor 400 256GB Lebanon price",
+       "Lebanon Samsung Galaxy S25 FE 256GB price Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search0",
+       "snippet": "# Samsung Galaxy S25 FE 256GB/8R ... * Image BMS Samsung Lebanon In stock+$60 · 10%$680 Go to shop →",
+       "title": "Samsung Galaxy S25 Fe 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b5fdc63e-a2cc-4882-8535-c5170ba4dbf6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search1",
+       "snippet": "3 Lebanese online stores list Samsung Galaxy S25 FE 8GB/256GB right now.",
+       "title": "Samsung Galaxy S25 FE 8GB/256GB price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-s25-fe-8gb-256gb-g102981"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn5search2",
+       "snippet": "The lowest price for Samsung Galaxy S25 FE 256GB in Lebanon today is $675 (≈ 60,413,000 LBP) at Gadget LB, compared across 2 Lebanese stores",
+       "title": "Samsung Galaxy S25 FE 256GB Price in Lebanon — $675 | Compare 2 Stores",
+       "url": "https://onesouqlb.com/product/3518-samsung-galaxy-s25-fe-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search3",
+       "snippet": "Image: Cellandsell logo Cellandsell In stock Samsung Galaxy S25 FE - Light Blue / 256 / 8 ... Image: Phonefinity logo Phonefinity In stock Samsung",
+       "title": "Samsung Galaxy S25 FE price in Lebanon - compare 8 stores",
+       "url": "https://www.bromlebnen.com/p/samsung-galaxy-s25-fe-p661896"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search4",
+       "snippet": "# Samsung Galaxy S25 FE JetBlack 256GB ... Samsung Galaxy S25 FE 5G (SM-S731B) - Free Galaxy SmartTag2, 45W Adapter & Screen Warranty | BMS",
+       "title": "Samsung Galaxy S25 Fe 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/8eccfe79-c221-4456-9dd6-e3c768c0712e"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search5",
+       "snippet": "# Samsung Galaxy Prices in Lebanon (December 2026): A, S and Z Series ... Budget pick Samsung Galaxy A07$110 at Centrino Cell 35 shops stock",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn5search6",
+       "snippet": "Filter Price Sort 20 results ... Honor 400 LITE 8/256GB by HONOR$295[Button: Add to bag]",
+       "title": "HONOR Lebanon | Official Authorized Dealer | MT Store",
+       "url": "https://mtstorelb.com/brand/honor"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search7",
+       "snippet": "The widest ranges were at Mr Phone (31), Carrefour Lebanon (22) and MobileLeb (17). ... Honor X9c 256GB$329 Private Tech 2 shops At its 90-day",
+       "title": "Honor Phone Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/honor-phone-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn5search8",
+       "snippet": "Samsung Galaxy S25 FE price in Lebanon — the listed options are shown above. ... What is the Samsung Galaxy S25 FE price in Lebanon?",
+       "title": "Samsung Galaxy S25 FE Price in Lebanon | Al Dealer Telecom",
+       "url": "https://aldealerlb.com/smartphones/galaxy-s25-fe"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zoodmall.com.lb",
+       "ref_id": "turn5search9",
+       "snippet": "# Honor 400 256GB (SC)",
+       "title": "Honor 400 256GB (SC) - buy Honor 400 256GB (SC): prices, reviews | ZOOD",
+       "url": "https://www.zoodmall.com.lb/product/35484599/honor-400-256gb-sc/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn5search10",
+       "snippet": "* Image: Samsung Galaxy S25 FE Adh 8/256G ... # Samsung Galaxy S25 FE Adh 8/256G",
+       "title": "Samsung Galaxy S25 FE Adh 8/256G | CyberPlus",
+       "url": "https://cyberpluslb.com/products/samsung-galaxy-s25-fe-adh-8-256g"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn5search11",
+       "snippet": "# Samsung Galaxy S25 FE 8GB/256GB ... ### Samsung Galaxy S25 FE 8GB/256GB",
+       "title": "Samsung Galaxy S25 FE 8GB/256GB | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/samsung-galaxy-s25-fe-8gb-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit12",
+       "snippet": "I'm flying to Beirut next month for my honeymoon and I wanted to know what's the cheapest place to buy a phone (S24 FE) without",
+       "title": "Buying a new phone during my honeymoon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1kgulve"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube13",
+       "snippet": "# Samsung Galaxy S25 FE ... #lebanonlatest #lebanese #beirut #numberone #offer #officialvideo",
+       "title": "Samsung Galaxy S25 FE - YouTube",
+       "url": "https://www.youtube.com/watch?v=2HVcOeMhBSE"
+      },
+      {
+       "type": "text_result",
+       "domain": "hypermaxpromo.com",
+       "ref_id": "turn5search14",
+       "snippet": "### Samsung Galaxy S25 FE ... - المواصفات: 8GB RAM، 256GB memory. ... صورة هاتف Samsung Galaxy S25 FE بلون رمادي داكن، مع عرض الواجهة",
+       "title": "# MAX فريدي – Electronics",
+       "url": "https://hypermaxpromo.com/uploads/pdfs/pdf-1764739358648-810022649.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube15",
+       "snippet": "# Samsung Galaxy S25 FE 256GB! For more 03262616 #najemstarcall #starcall #samsung #s25fe #lebanon",
+       "title": "Samsung Galaxy S25 FE 256GB! For more 03262616 #najemstarcall #starcall #samsung #s25fe #lebanon - YouTube",
+       "url": "https://www.youtube.com/watch?v=vC5_vwwGBJ8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn5search16",
+       "snippet": "<tr><td>GALAXY S25 FE 5G 8GB+256GB</td><td>2599</td><td>1.25%</td><td>466</td><td>250</td><td>177</td><td>141</td><td>120</td><td>105</td></tr> ... <tr><td>TAB S10 FE WIFI 12GB+256GB</td><td>2499</td>",
+       "title": "SAMSUNG\n\nAEON\n\n<table id=\"e1\">\n<tr>\n<th>Model</th>",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_11a328cb86064505a8f495dd3ae710b1.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn5search17",
+       "snippet": "| Device Model | Number of Screen Repairs | Coverage Period | Price | ... | S25+,S25 | 1 | 2 Years | 69 USD",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/lb/offer/samsung-care-adh/terms-and-conditions/deals/ADH_TC_LB.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.alwafahyper.com",
+       "ref_id": "turn5search18",
+       "snippet": "**HONOR 400 5G – Price Offer** ... Two separate RAM/storage and price offers are arranged vertically on the right: 6GB/256GB at 449 and 6GB/128GB at",
+       "title": "DIGI FEST @ HYPER AL WAFA KSA",
+       "url": "https://www.alwafahyper.com/uploads/offer_gallery/s3q1j0qAhf_1758709887.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn5search19",
+       "snippet": "<tr><td>SM-S731ULBEXAA</td><td>Samsung</td><td>Galaxy S25 FE 8/256GB (Unlocked) Icy Blue</td><td></td><td>$709.99</td><td>365</td><td>0.77</td><td>198957222603</td></tr> ... <tr><td>SM-S731UZKEXAA</td",
+       "title": "SAMSUNG HHP MSRP Price List - EFFECTIVE December 2025",
+       "url": "https://device.report/m/05e7c7e8bff292edd3ff756b70ef1bca8e009de226275e182fa1d02a51e9fa36.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn5search20",
+       "snippet": "<tr><td>Smartphone</td><td>Honor</td><td>Honor 400</td><td>256GB</td><td>640</td></tr> ... <tr><td>Smartphone</td><td>Honor</td><td>Honor 400 Lite</td><td>256GB</td><td>330</td></tr>",
+       "title": "remobie\n\nApril’26 Trade-In Program Price List  \nMo",
+       "url": "https://device.report/m/6169a1c2d400a96be89a2b150d10613f5ab9fd5d3ebd967beb3bb38211997f9a.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit21",
+       "snippet": "The phone I'm planning to buy is the honor 400 pro. ... Ask liban post or call the customs but I don't think it'll differ",
+       "title": "Has there anyone who bought a phone and paid customs? (Specifically honor phones but any work)",
+       "url": "https://www.reddit.com/r/lebanon/comments/1nl5ozk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit22",
+       "snippet": "Hi guys, im planning to buy a Samsung phone (S25 basic). ... Talaco are a service provider for Samsung in Lebanon, but not retailers, so",
+       "title": "Amhaz Warranty",
+       "url": "https://www.reddit.com/r/lebanon/comments/1lx965q"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news23",
+       "snippet": "The Galaxy S25 FE's 256GB model is now $749, up from $709, with the 128GB model staying at the same $649 price tag as before.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bGW01GPQWhF6Yy1va-3pwdLHLDROD0SF7S1sKr8BScCG0nyTjPc1G6a4psqUG93hHzZi2mFvdO-58_tTJy0J1AWlSlPC8f6ZVrT8QkytLeC5yIrIV3D6Xq35aXMr4WnN",
+       "title": "Samsung just hiked the price of even more phones and tablets - including Galaxy Z Flip 7",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-just-hiked-the-price-of-even-more-phones-and-tablets-including-galaxy-z-flip-7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news24",
+       "snippet": "For instance, the company's latest premium offering, the Honor Magic V5, boasts some of the best display, performance, and battery credentials money can buy, while",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TsJX0ANVsfEa6qmDLbrcY_QLn-p5xglDu6R91-sSLPZB0cFTbLzLVxgO3aqt2mJvig2RN-gcBbzIhHrt-KJV_bkysJS-WqY3T0U2LxAuSSrxjl2bky5lGlyIrtYlGnkJ",
+       "title": "Best Honor phones: the top Honor handsets you should consider",
+       "url": "https://www.techradar.com/news/honor-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news25",
+       "snippet": "Samsung Galaxy S25 FE announced: Specs, price and all the new features ... There's also a model with 256GB of storage; we'll update this report",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/o3v2MFt56j6RPNx8aJJ8N6-1280-80.jpg",
+       "title": "Samsung Galaxy S25 FE announced: Specs, price and all the new features",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s25-fe-specs-price-galaxy-ai-features"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn5news26",
+       "snippet": "Weight: 213g | Dimensions: 162 x 77.3 x 8mm | Screen: 6.7 inches, Dynamic AMOLED, 1080 x 2340 pixels, 120Hz | CPU: Samsung Exynos 2400e",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/txvNz7GXNt9kMvqTS45vutUUFRiKZJFGkeLZ-2z2mMXOv1oikYN3bhrVZ1gEIcU0O-_5RRLoLBj0elWCTJvdjDYNeKRj_XLlcotjlf6DikaLMgAsM3IwUCk5tQZTNBoV",
+       "title": "Best Samsung phones 2026: Top Samsung phones to buy now",
+       "url": "https://www.t3.com/features/best-samsung-phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news27",
+       "snippet": "(As of this writing, a limited-time offer is dropping the price of the 256GB Galaxy S25 FE to $649, essentially allow you to double your",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KscJ8cjcrV7UNJrR2nEKoTdnPq1evNl9ZJCDBAd_QsNAmVpwunYEz4kTUPJMCGwYgaXES-Xus5m6qgfaUj-F7MLCK3X3PfnSI7NsH1B20q2eEQo9w_hnkdGp79Bwgq3A",
+       "title": "Do you really need a flagship phone? I compared the Galaxy S25 FE vs Galaxy S25 to find out",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/do-you-really-need-a-flagship-phone-i-compared-the-galaxy-s25-fe-vs-galaxy-s25-to-find-out"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn5news28",
+       "snippet": "Samsung Galaxy S25 FE arrives in a sleek design, with flagship features for everyone ... Galaxy S25 FE is available starting today at $649.99 and",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/3FxqngQz6QE7yD5KGPNtDT-1280-80.jpg",
+       "title": "Samsung Galaxy S25 FE arrives in a sleek design, with flagship features for everyone",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-launches-galaxy-s25-fe"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search29",
+       "snippet": "Galaxy S25 FE | 8 GB | 128 GB / 256 GB / 512 GB ... \"Samsung Galaxy S25 Ultra release date, price, and features\".",
+       "title": "Samsung Galaxy S25",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Samsung Galaxy S24 FE 256GB Lebanon price 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Samsung Galaxy S24 FE 256GB Lebanon price 2026",
+       "S24 FE Lebanon $500 new 256GB",
+       "Galaxy S24 FE Lebanon site:lebtechlb.com/product",
+       "Galaxy S24 FE camera review night zoom camera specs official"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news12",
+       "snippet": "Release date: September 2026 | Main camera resolution: 48MP | Main sensor size: 1/1.28 inches | Main lens: 24mm, ƒ/1.48, ƒ/1.8, ƒ/2.8, ƒ/4.0 | Telephoto",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2tHGsAo1FOnAzp9QRcCYe8zI6gCMAp5mP0jGX6zu1KmpF9UgM9aJ305EyRhZ25l4OEwLFjeLlJoJ5Xdo4imbkL1FhOEWsIwMQ-mAm09_zsRPVMZ7BZJFX8tnx5HOhJJD",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news13",
+       "snippet": "Now while we've usually named the top Galaxy flagship phone as the best camera phone for influencers in previous versions of this guide, the new",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dSUWrhF3lb1caLPFmkeczaoDzfuXa1aTmvPrkQzkndHJ4vt21t_CA7Hfdbo543Yh1mJHwzP0LvhQDzjPFP7M6dz3aauuKXeggIHcNvG8DTFBWBfTooScQRa0tpOaJNHF",
+       "title": "The best camera phone in Australia for 2026: top handsets for photos and videos, tested by experts",
+       "url": "https://www.techradar.com/best/the-best-camera-phone-in-australia-year-top-snap-happy-handsets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn6news14",
+       "snippet": "At the moment, the best Android phone you can buy is the Samsung Galaxy S26 Ultra. ... Display: 6.9-inch Dynamic AMOLED (3120x1440; 1-120Hz) | SoC:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3PjxXdIartT6M1QZxUYH7WzFhmXHuueAjPYOV6EKptkBAZ195v1pTCFWdzWUB_XqSGCKOo-vicwRezOGbOw26IlNBJZikRCHtpCq1ZDMA5KZ_F89VNegJES6yOpGXaoR",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "martechleb.store",
+       "ref_id": "turn6search0",
+       "snippet": "# Galaxy S24 FE 8/256GB",
+       "title": "Buy Galaxy S24 FE 8/256GB - Best Smartphone Lebanon | MarTechLeb",
+       "url": "https://martechleb.store/galaxy-s24-fe-8256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn6search1",
+       "snippet": "*تم تحديث الأسعار في 10/09/2026 ... يأتي جهاز Samsung Galaxy S24 FE من Samsung بشاشة قياس 6.7 انش وبدقة 1080x2340 بيكسل , زودت Samsung جهازها",
+       "title": "سعر سامسونج جالاكسي اس 24 اف اي في بيروت لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/655019/%D8%B3%D8%B9%D8%B1-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC-%D8%AC%D8%A7%D9%84%D8%A7%D9%83%D8%B3%D9%8A-%D8%A7%D8%B3-24-%D8%A7%D9%81-%D8%A7%D9%8A-%D9%81%D9%8A-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search2",
+       "snippet": "Compare Mojitech cheapest of 27 shops+26 Apple Apple iPhone 17 | 256GB 256GB 5G+2$949 compare 27 Cheapest of 27 · up to $1,294 Compare MT",
+       "title": "All Phones in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search3",
+       "snippet": "# Fe in Lebanon ... * Image: S24 Fe, used like new ... * Image: S24 FE 256gb",
+       "title": "Fe - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-fe/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn6search4",
+       "snippet": "We put the Samsung Galaxy S24 FE through our rigorous DXOMARK Camera test suite to measure its performance in photo, video, and zoom quality from",
+       "title": "Samsung Galaxy S24 FE Camera test - DXOMARK",
+       "url": "https://www.dxomark.com/samsung-galaxy-s24-fe-camera-test/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobolist.net",
+       "ref_id": "turn6search5",
+       "snippet": "Galaxy S26 Ultra Display 6.9\" Dynamic LTPO AMOLED 2X CPU Snapdragon 8 Elite Gen 5 (3 nm) RAM 12 / 16 GB Camera Quad ,",
+       "title": "Prices List in Lebanon - Latest Prices for Mobile Phones, Tablets & Smart Watches",
+       "url": "https://www.mobolist.net/en/prices-list/lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search6",
+       "snippet": "Budget pick Samsung Galaxy A07$110 at Centrino Cell 35 shops stock it · at its 90-day low Why: The cheapest new Galaxy A phone that",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search7",
+       "snippet": "These terms are the rules for using LebTech (lebtechlb.com). ... If you run a shop and a price, a product or your shop details are",
+       "title": "Terms of use | LebTech",
+       "url": "https://lebtechlb.com/terms"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search8",
+       "snippet": "Compare Najem Starcall Samsung Used Used Samsung Galaxy S26 Ultra 5G$1,075$1,475−27% ... LebTech compares the same product across 168 Lebanese electronics shops and lists them",
+       "title": "LebTech | Compare Tech Prices in Lebanon: Laptops, Phones & More",
+       "url": "https://lebtechlb.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search9",
+       "snippet": "* Image: SAMSUNG S24 FE USD 500 ... New Rawda, Metn•1 week ago",
+       "title": "256gb Samsung - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-256gb-samsung/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn6search10",
+       "snippet": "Home›Smartphones›Samsung Phones›Samsung Galaxy S24 FE – 8 RAM – 256GB + 25W Travel Adapter Image: Samsung Galaxy S24 FE – 8 RAM – 256GB +",
+       "title": "Samsung Galaxy S24 FE – 8 RAM – 256GB + 25W Price in Lebanon",
+       "url": "https://technodel.net/product/samsung-galaxy-s24-fe"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search11",
+       "snippet": "* Image: SAMSUNG S24 FE USD 500",
+       "title": "Used Samsung Phones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-samsung-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn6search15",
+       "snippet": "Take stunning pictures with your device’s front and rear cameras. ... • To zoom at a precise level, tap a zoom magnification number at the",
+       "title": "Samsung Galaxy S24 FE S721 User Guide",
+       "url": "https://cdn.cs.1worldsync.com/65/30/653016f8-f8dc-4610-a4ea-79a4568dca4f.pdf#page=37"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn6search16",
+       "snippet": "This determines how much light the camera’s sensor ... 1 On the shooting modes list, tap MORE → NIGHT.",
+       "title": "SAMSUNG SM-S721B-SM-S721B-DS Galaxy S24 FE 8GB-256GB Smart Phone User Guide",
+       "url": "https://device.report/m/72390bf9b7639b33fb4680005c55808a60beb86a5789473c349edb566cf1816b_optim.pdf#page=61"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn6search17",
+       "snippet": "To zoom in or out while using the rear camera, select the desired zoom icon on the",
+       "title": "SAMSUNG SM-S721B-SM-S721B-DS Galaxy S24 FE 8GB-256GB Smart Phone User Guide",
+       "url": "https://device.report/m/72390bf9b7639b33fb4680005c55808a60beb86a5789473c349edb566cf1816b_optim.pdf#page=54"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit18",
+       "snippet": "I'm flying to Beirut next month for my honeymoon and I wanted to know what's the cheapest place to buy a phone (S24 FE) without",
+       "title": "Buying a new phone during my honeymoon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1kgulve"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sahjony.com",
+       "ref_id": "turn6search19",
+       "snippet": "| Samsung Galaxy S24 256GB | A- | 5 | $ 500.85 | ... | Samsung Galaxy S24 FE 256GB | A- | 3 |",
+       "title": "SAHJONY LLC — Lista de precios",
+       "url": "https://www.sahjony.com/listas/SAHJONY-LISTA-DE-PRECIOS.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn6search20",
+       "snippet": "This feature is good for making video of things like star trails in the night sky.. ... - **Swipe Shutter button to:** Select an action",
+       "title": "SAMSUNG Galaxy S24 FE Smart Phone User Guide",
+       "url": "https://device.report/m/c046fc2edb7b66ef37fadd44a37077993222b81b7a8e045a910b6e82a50dfd09_optim.pdf#page=65"
+      },
+      {
+       "type": "text_result",
+       "domain": "ss7.vzw.com",
+       "ref_id": "turn6search21",
+       "snippet": "Camera and Gallery ... - Zoom: zoom selector near the lower part of the viewfinder with .6, 1x, 3.",
+       "title": "Samsung Galaxy S24 FE S721 User Guide",
+       "url": "https://ss7.vzw.com/is/content/VerizonWireless/samsung-galaxy-s24-fe-userguide-english-2024#page=44"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube22",
+       "snippet": "Welcome to the ultimate Samsung Galaxy S24 FE camera review! ... 📷 Night photography (ultra-wide, wide, and zoom)",
+       "title": "Samsung S24 FE Camera Test in Night | Best Camera Phone Under ₹30K in SALE ⚡| Detailed Camera Review - YouTube",
+       "url": "https://www.youtube.com/watch?v=4m9dg_FI00A"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube23",
+       "snippet": "This is the official unboxing video for Galaxy S24 FE 📦 Say hello to Galaxy S24 FE! ... Camera: ProVisual Engine captures sharp detail and",
+       "title": "Unboxing Galaxy S24 FE | Samsung - YouTube",
+       "url": "https://www.youtube.com/watch?v=yDT846UmTOo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit24",
+       "snippet": "I’m considering the Samsung Galaxy S24 FE mainly for its cameras and video capabilities, and I’d really appreciate some real long-term user feedback. From the",
+       "title": "Samsung Galaxy S24 FE users – how is the camera after updates?",
+       "url": "https://www.reddit.com/r/S24FE/comments/1rmcwq4/samsung_galaxy_s24_fe_users_how_is_the_camera/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit25",
+       "snippet": "I've been using the Samsung Galaxy S24 FE for almost two years, and overall, I really like this phone. ... I still use s21fe snapdragon",
+       "title": "Samsung s24fe full experience after 2 years",
+       "url": "https://www.reddit.com/r/S24FE/comments/1y4ubvw/samsung_s24fe_full_experience_after_2_years/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn6news35",
+       "snippet": "Most of the time, you have to pay $700 or more to get that feature on your camera phone, and the S24 FE's camera proved",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/Q5zpifQ9MVEFUNaKbhtuJ6-1280-80.jpg",
+       "title": "The best 5G phones in 2025",
+       "url": "https://www.tomsguide.com/best-picks/best-5g-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn6news36",
+       "snippet": "Samsung Galaxy S24 FE: The specs ... The cameras in these two phones are largely identical, with a 50MP wide-angle main sensor, 12MP ultra-wide, and",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/BHuZTijDCu3hRigV5AUKZF-1280-80.jpg",
+       "title": "Samsung Galaxy S25 FE vs. Galaxy S24 FE: Fan Edition face off",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy-s25-fe-vs-galaxy-s24-fe"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn6news37",
+       "snippet": "Other than the Nothing Phone 3a and 3a Pro, the Galaxy S25 FE is one of the least expensive ways to get your hands on",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/o3v2MFt56j6RPNx8aJJ8N6-1280-80.jpg",
+       "title": "Samsung Galaxy S25 FE announced: Specs, price and all the new features",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s25-fe-specs-price-galaxy-ai-features"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news38",
+       "snippet": "In our Samsung Galaxy S24 FE review, we called it a \"a great phone in its own right\", not just a cheaper S24 - with",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lKb9EIjD4tQDWqRWPyuYeDwicCZQyuxfnRmG6Lm3DjXhBWvyLa4u7dDlhsnKBnhFgVM5LRmvbGUFVp_qDnrhO92H4Fgo_h7kWdGAPmALtmGo00TWAPGsNW7kHL3hWkS5",
+       "title": "The best Samsung Galaxy S24 FE plans in Australia (October 2025)",
+       "url": "https://www.techradar.com/phones/best-samsung-galaxy-s24-fe-plans-in-australia"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn6news39",
+       "snippet": "And as you'd expect, the camera system is stellar with loads of cool features to try out, including a top-end 200-megapixel main shooter to complement",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CkSaGn_MhLnWGdGGWmp4vcz-c5B59WAv3dW_xWPSHwKoHWrF4Xksy-qexphqTi-BJ2pIhxj_Yt9lij9nqMo4jdUpziF6N2kDdxlkte2l6snWAxkpdZCS9jMVVoJFsx6R",
+       "title": "Best Samsung phones 2026: Top Samsung phones to buy now",
+       "url": "https://www.t3.com/features/best-samsung-phone"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "martechleb.store",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 453",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3cB2uL0V5PNBlu04wvubP3hATmFuSiHlp3m74MCXuyZ4B4-Yc4ycRnJfBYfcM9_bPe_v6-eUuhsfQ4_4_Mj8VPCUGODElULp-bKAa_NfA-x9nOvwCHbdRXECYh2PnBgFSm8Sa-JPxl9QF7jCEbzpAf8JpE523sYDCSK53KD63E3YqSdsDBCvBpqRMqLHcoac0jeDKpIXmHAojBoGiwVJAMSvI-LhY1zWwSEGPrKF25fNHOFlIOgGvybBpllK1TuroTpI1GMeAVncX-FZgMA39WvYehfJsOO0JAmS-oApKHI",
+       "title": "Buy Galaxy S24 FE 8/256GB - Best Smartphone Lebanon | MarTechLeb",
+       "url": "https://martechleb.store/galaxy-s24-fe-8256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn7view1",
+       "snippet": "Total lines: 248",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pJu0nYBeMjE08rG4dVZoRJm18R70R_UAL7rNSlQ7_H9whZT4Y8eArNN33dwhCTdWEC6RW2HfaokWGm5Dfpx74nqG8buJqAnSGJHduV_ba-ouRb65pnbsLoPdlXdne5z9MOaSB6-191hP1ppAlvmZ56Onf8AyRy6JuBzUB5ayNvNVvNsiKqWKTS-fxZobx4SRn-P1ND1kBneSjT1R1-2jiDq6-ImSakNOh4R6yQPmDeM",
+       "title": "Samsung Galaxy S24 FE – 8 RAM – 256GB + 25W Price in Lebanon",
+       "url": "https://technodel.net/product/samsung-galaxy-s24-fe"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn7view2",
+       "snippet": "Total lines: 350",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/oIqPi6fVHUuwbfgHimFyCujsbe20NfqRU9LizXFLfGG1nLblgyU64ebU06ViWNPooTqIWntNKPHXn654Tex8XrSl7qvbZJ2IgkJK6Tb-3UR2nQ-JMpgRFO5OB9i354S8Fo4NhG5bl5DneEy7fpz2a2du1W4w_gLGYCPuSD00ezx-ulV_L-pWrM8TwhhZNOHW",
+       "title": "Samsung Galaxy S24 FE Camera test - DXOMARK",
+       "url": "https://www.dxomark.com/samsung-galaxy-s24-fe-camera-test/"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn7view3",
+       "snippet": "Total lines: 129",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bLreHU9jSDEEKdTZynU6hrclTufB6Rc4l71RhD-x-vjJbazXFzMGtPAiTl9UmDQikV-S2pKE2lKfwfJk_EuiHR42VkQLYplAdY5N-XTi_s-VY-ZT89PImKhn5K0n9qPb-b5L_HPEqC_6YFCFSSnPew",
+       "title": "سعر سامسونج جالاكسي اس 24 اف اي في بيروت لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/655019/%D8%B3%D8%B9%D8%B1-%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC-%D8%AC%D8%A7%D9%84%D8%A7%D9%83%D8%B3%D9%8A-%D8%A7%D8%B3-24-%D8%A7%D9%81-%D8%A7%D9%8A-%D9%81%D9%8A-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check what’s currently available in Lebanon under $500, focusing on options that offer a meaningful camera upgrade over the A56 and Redmi Note 15 Pro."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:31:23.946Z",
+     "received": "2026-12-05T14:32:05.980Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Not Xiaomi, Redmi or Poco please, I had one die on me. Drop those and tell me what's left.",
+   "reply": "With Xiaomi, Redmi, and Poco excluded, **the Tecno Camon 50 Ultra 5G is the most interesting camera option I found under $500**. Its 256GB model is listed in Lebanon from about **$470**, with a 50MP main camera with OIS, a 50MP 3× optical telephoto, and an 8MP ultrawide. That telephoto gives you more camera range than the Galaxy A56 or A57. [Lebanese listings](https://lebtechlb.com/product/2d5b6b2f-4bbc-432e-8646-c65e9e6f84a5) · [Tecno’s specs](https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-50-ultra-5g/)\n\nThe **Samsung Galaxy A56 5G, 256GB, around $395–400**, is the safer pick if you’d rather stay with Samsung. The **A57 5G, 256GB, around $474**, is newer, but its camera setup is essentially the same as the A56’s, so I wouldn’t pay extra for it expecting a clear photo upgrade. [A56 listing](https://mawjoudonline.com/en/p/samsung-galaxy-a56) · [A57 listing](https://lebtechlb.com/product/2b1facc1-33f3-4f1e-a397-09e059d4c50a) · [A57 camera review](https://www.hardwarezone.com.sg/mobile/smartphones/samsung-galaxy-a57-5g-review-camera-display-battery-singapore-price-specs)\n\n**My pick:** Camon 50 Ultra for camera versatility; A56 for the Samsung option. The Galaxy S24 FE would also be worth considering for its 3× telephoto, but the listings I found put it above $500. Before buying the Tecno, confirm the warranty and service arrangements with the shop.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:32:06.059Z",
+   "replied_at": "2026-12-05T14:32:43.253Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon Samsung A57 256GB price $474 camera specs ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon Samsung A57 256GB price $474 camera specs",
+       "Lebanon Tecno Camon 50 Pro 256GB price camera review",
+       "Lebanon Samsung Galaxy A56 256GB Lebanon price",
+       "Lebanon Honor 400 256GB available price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news12",
+       "snippet": "The phone features a 6.3-inch 2340 x 1080 AMOLED display w/ 120Hz refresh, Snapdragon 8 Elite Gen 5 CPU, 12GB of RAM, and 256GB of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8GeKdDwealLqQHFd0SJO3_-ZCSapRARYMMCuHLa7iqs3N44iGhf1mf6tQuuYBmbWBcBGzw7vajCSOlXBOuyp_ZuZLdQxVEqpJbMPIKx2_h7xrUQODlUVgDRkX5rjAMC_",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news13",
+       "snippet": "Phone (4a) 256GB: was $849 now $551.31 We named the Nothing Phone (4a) the best overall cheap phone for its mix of good mid-range specs,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/v1fqJIlLVLE-YVjlsyDcMdrRd4cPOqVaF4vt1x3oOi72AHNwrgsLcSt6ETNedne7LVmUz_MXmARWC0x_aFyyK1CCZSzsS-xyoLRgQT9OrhgNNBbWGRJe6e2uXOrlWI3-",
+       "title": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia - save up to AU$1,100 iPhone, Samsung and Pixel",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-phone-deals-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search0",
+       "snippet": "As of 5 Nov 2026, the Samsung Galaxy A56 12GB/256GB costs from $455 at Beytech to $494 across 4 shops in Lebanon. ... ## $455",
+       "title": "Samsung Galaxy A56 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/142578b4-a3e0-4e30-8fb5-bddc9482f6c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search1",
+       "snippet": "As of 18 Nov 2026, the Samsung Galaxy A57 8GB/256GB costs from $474 at Mr Phone to $561 at the shops in Lebanon that have",
+       "title": "Samsung Galaxy A57 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2b1facc1-33f3-4f1e-a397-09e059d4c50a"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search2",
+       "snippet": "As of 17 Nov 2026, the Tecno Camon 50 Pro 8GB/256GB costs from $350 at Najem Starcall to $390 at the shops in Lebanon that",
+       "title": "Tecno Camon 50 Pro 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1310e1ff-fdf4-484f-a4de-c4ede42a7d2a"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search3",
+       "snippet": "# Samsung Galaxy A57 256GB/8R ... * Image Mr Phone In stock+$44 · 10%$474 Go to shop → ... * Image BMS Samsung Lebanon In",
+       "title": "Samsung Galaxy A57 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/393bc9ca-6ec4-40d0-94dd-279ccbee1bbf"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn8search4",
+       "snippet": "The lowest price for Tecno CAMON 50 Pro 256GB in Lebanon today is $369 (≈ 33,026,000 LBP) at Technodel, compared across 2 Lebanese stores with",
+       "title": "Tecno CAMON 50 Pro 256GB Price in Lebanon — $369 | One Souq",
+       "url": "https://onesouqlb.com/product/24656-tecno-camon-50-pro-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tecno.com",
+       "ref_id": "turn8search5",
+       "snippet": "# CAMON 50 Pro ... ### Camera ... * 256GB ROM+16GB RAM*(8GB+8GB Extended)",
+       "title": "TECNO CAMON 50 Pro | Tech Specs | TECNO The Lebanon Republic Official Website",
+       "url": "https://www.tecno.com/lb-en/phones/tech-specs/techspecs/camon-50-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search6",
+       "snippet": "Shop the Samsung Galaxy A56 in Lebanon at OutGeeked. ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p1051698"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search7",
+       "snippet": "Image: Rickycell logo Rickycell In stock Samsung Galaxy A56 - Awesome Graphite / 8GB Ram/256GB ... Image: Rickycell logo Rickycell In stock Samsung Galaxy A56",
+       "title": "Samsung Galaxy A56 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a56-p506740"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn8search8",
+       "snippet": "# Samsung Galaxy A56 - **Brand:** Samsung - **SKU:** samsung-galaxy-a56 - **GTIN:** n/a - **Category:** Phones & Tablets > Smartphones - **Currency:** USD - **Price:**",
+       "title": "Samsung Galaxy A56 – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/samsung-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn8search9",
+       "snippet": "28 Samsung Galaxy A56 5G 256GB 256GB · 8GB RAM Sold by 2 stores · cheapest at Gadget LB · up to $55 difference between",
+       "title": "Samsung Galaxy A series Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-a-series-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search10",
+       "snippet": "Tecno Camon 50 Pro 256GB Package | Najem Starcall | $399 | View → ... Tecno Camon 50 Pro 16GB/256GB (8GB Extended RAM) + Cover",
+       "title": "Tecno Camon 50 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c0b39a0a-9f4b-4efb-a32f-ba9b858cc4f1"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn8search11",
+       "snippet": "Image: Tecno Camon 50 Pro view 1 Image: Tecno Camon 50 Pro view 2 Image: Tecno Camon 50 Pro view 3 Image: Tecno Camon 50",
+       "title": "Tecno Camon 50 Pro Price in Lebanon | Rano Cell",
+       "url": "https://ranocell.com/products/tecno-camon-50-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn8youtube14",
+       "snippet": "# Tecno Camon 50 Pro 256GB ... #najemstarcall #starcall #lebanonlatest #beirut #lebanon #numberonechannel #viral #صباحو_يلي_عندو_صباح #ستاركول #phones #phone #smartphone #tecno #camon50 #camon50pro #c",
+       "title": "Tecno Camon 50 Pro 256GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=S3GpdY34j8k"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn8youtube15",
+       "snippet": "# Samsung Galaxy A57 5G 12GB 256GB ... #najemstarcall #starcall #lebanonlatest #beirut #lebanon #numberonechannel #viral #صباحو_يلي_عندو_صباح #ستاركول ##phone #artphone #smasung #samsunggalaxy #galaxy",
+       "title": "Samsung Galaxy A57 5G 12GB 256GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=jfmXYbcezQ8"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn8search16",
+       "snippet": "12GB DDR5 RAM + 256GB UFS 4.0 and Octa-core CPU (3nm) ... SAMSUNG GALAXY A56 5G",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP20JUNE2025.pdf#page=34"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dtsm.mx",
+       "ref_id": "turn8search17",
+       "snippet": "# TECNO CAMON 50 PRO ... | MEMORIA | 256GB+16GB (8GB+8GB Expandible RAM) |",
+       "title": "untitled",
+       "url": "https://www.dtsm.mx/shop/celular-tecno-camon-50-pro-cn5c-8-256gb-2434/document/320#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "boulanger.scene7.com",
+       "ref_id": "turn8search18",
+       "snippet": "**Samsung x Google** ... | Galaxy A57 5G | 256Go | Bleu | SM-A576BDBDEUB | 8806099028275 |",
+       "title": "Présentation PowerPoint",
+       "url": "https://boulanger.scene7.com/is/content/Boulanger/8806099028305_f_0#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search19",
+       "snippet": "If the device with the card was proven to be untitled for the offer (not an original Samsung product or not from Samsung authorized distributors",
+       "title": "2. This Promotion is provided by Samsung and designed for its customers (“Customer(s)”) purchasing the Device from the Lebanese market.",
+       "url": "https://images.samsung.com/is/content/samsung/assets/lb/offer/samsung-care-adh/terms-and-conditions/deals/ADH_TC_LB_202507.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search20",
+       "snippet": "| Galaxy-A56 5G_8GB_256GB | SM-A566BLICTUR | 5 | 24.499 | 23.274 |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/tr/terms-and-conditions/4302_S_wallet_Temmuz.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.executive-magazine.com",
+       "ref_id": "turn8search21",
+       "snippet": "“The market is always rolling, there’s consistent demand as clients depend on technology the same way everyone depends on a pharmacy,” he says, adding that",
+       "title": "February - April 2022",
+       "url": "https://www.executive-magazine.com/wp-content/uploads/2022/06/EX263_feb-apr22_TELCO.pdf#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn8search22",
+       "snippet": "The Tecno Camon 50 and Camon 50 Pro (4G) are mid-range Android-based smartphones designed, manufactured, and marketed by Tecno Mobile as part of the Tecno",
+       "title": "Tecno Camon 50",
+       "url": "https://en.wikipedia.org/wiki/Tecno_Camon_50"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit23",
+       "snippet": "Overpriced without a telephoto camera but is still well worth considering below MSRP. ... 12gb model is godsend for me and has yet to fail",
+       "title": "Impressed with the A57",
+       "url": "https://www.reddit.com/r/GalaxyA57/comments/1w0fc7s/impressed_with_the_a57/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn8search24",
+       "snippet": "* Official Galaxy A57 5G specifications page on Samsung Mobile Press ... The camera setup (both front and rear) remains unchanged from its predecessor: 50",
+       "title": "Samsung Galaxy A57 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A57_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit25",
+       "snippet": "The A5 series at the other hand, with their newest A57 is a pretty decent phone from camera to hardware to everything. ... Personally I'm",
+       "title": "[Removed]",
+       "url": "https://www.reddit.com/r/lebanon/comments/1w73ihm/removed/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news26",
+       "snippet": "The only model everyone gets costs $609 / £529 / AU$849, and that's for 8GB RAM and 256GB storage. ... [Image 4: The Samsung Galaxy",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LcuDT5TD1EEd9SJYP-hSmToUdCNKpVZ8CiTyQz3mQ37eUT8HNDO3726bJh7oPqWIxx-Vui_budAmmkBShgclISHAVz1PIm1eMj2nPKLHaX1PUapOlZ57AQfna7GiEtrF",
+       "title": "'A phone that just works' - I tested the Samsung Galaxy A57, and it's a competent all-rounder with no wow factor",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a57-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news27",
+       "snippet": "Samsung Galaxy A57 & Galaxy A37 hands-on: Specs ... The Galaxy A57 starts at £529 in the U.K., a £30 price hike, but this nets",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Wf0P7nYV0bAVkvGaXMKN14PHdWm5H4U3O6bn9NVJ5bMbUpw6Is9NXeyPwolcK7bHSbQrlYSUuU4yxrURSXAs-1c6fLld3wRV_4EoAXFKmejuJ2Kq4T-yx6I5q3Q_I_y8",
+       "title": "I just went hands-on with the Galaxy A57 and Galaxy A37 - and I'd be a lot happier if the price hadn't gone up again",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/galaxy-a57-and-galaxy-a37-hands-on-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news28",
+       "snippet": "It's been literal years since I saw an Android phone I'd actually buy, and if Tecno Camon 50 Pro has a price that's under $600",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/b0L_N2CjOH84ywWstfShA7nG6So1mfRR3vKZFJeYDMmjz6BAG3qf236VKzzNV-XYOPl4ClcHNyZu4l_rwOwUmdgSPoRmmmYEqLtz_jk5dNfCRzSiiaLBW3bxymp4ypC8",
+       "title": "Best phones of MWC 2026: I just tested 30 phones in 2 days and these are the 6 you absolutely must see, including one I have to have",
+       "url": "https://www.techradar.com/phones/best-phones-of-mwc-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn8news29",
+       "snippet": "The A57 features Samsung's Exynos 1680 and up to 12GB of RAM. ... Samsung's $50 price increase on its mid-range phones seems more like a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IvNqW1ZcbVd6krMyGbSxvIB8GC0ZjqaIKukRgZSD6-Ijra2e07lyrs99UVjzM3NeIZi1jEKzefUFK17MvDH0sboZEN1lvn1YR5R7VeXqVkcsK2N7NyxX4oFZv99g4VaD",
+       "title": "Samsung's new A-series phones cost $50 more - but there's a way to get them for cheap",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsungs-new-a-series-phones-cost-usd50-more-but-theres-a-way-to-get-them-for-cheap"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn8news30",
+       "snippet": "If you crave a stellar smartphone with a superb price-to-performance ratio, one of these cheap Samsung phones will last you for years to come. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Zhwi379XZVExRIhb_zPLUN51mAoys7TQ3hUVQq7wm0arheuq132xvcnA-vmnO6DMx2n_nFGQH4im1QP2d95fuCZKguEU1HWjXNrT3TfOpMAJRU06tQ3bZtuSnVDlYz09",
+       "title": "Best cheap Samsung phones 2026",
+       "url": "https://www.androidcentral.com/cheapest-samsung-phones-you-can-buy-today"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn8news31",
+       "snippet": "Companies like Nothing and Xiaomi offer greater specs for similar money, and even giants like Google and Apple trash the Samsung Galaxy A57 for raw",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lDo92YzSRpfTATuhKospKrpVG2Pp3gXUs0FrhLsqjVohoyxV_4sfASlxhEJc3oQPGggDOWfmcD0acSB6IkOqU5dUEHuNwRowOxtSt1Hst8ZfXPHZBK1m8sPUe7PF2eRi",
+       "title": "Samsung Galaxy A57 review",
+       "url": "https://www.t3.com/tech/phones/samsung-galaxy-a57-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit32",
+       "snippet": "The thing is, here in Indonesia, A57 (\\~US$486) is cheaper than S25 FE (\\~US$673) for the same 8GB/256GB configuration. ... is samsung a57 for 32k",
+       "title": "Samsung Galaxy A57 review",
+       "url": "https://www.reddit.com/r/Android/comments/1sg7ep8/samsung_galaxy_a57_review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn8search33",
+       "snippet": "Storage | 128 GB / 256 GB; no SD slot ... The Samsung Galaxy A56 5G (sold in South Korea as the Galaxy Quantum6) is",
+       "title": "Samsung Galaxy A56 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A56_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit34",
+       "snippet": "Just got back from La Union and I want to share a quick review of the Samsung Galaxy A57 5G. I took hundreds of photos",
+       "title": "Samsung Galaxy A57 5G honest camera review after my weekend beach trip",
+       "url": "https://www.reddit.com/r/SamsungPH/comments/1vkd3n7/samsung_galaxy_a57_5g_honest_camera_review_after/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Tecno Camon 50 Pro review camera telephoto photos review 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Tecno Camon 50 Pro review camera telephoto photos review 2026",
+       "Lebanon Tecno Camon 50 Ultra 5G 256GB price camera",
+       "Tecno Camon 50 Ultra camera specs official",
+       "Samsung A57 camera compared A56 review camera no upgrade"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn9news12",
+       "snippet": "Display: 6.9-inch Dynamic AMOLED (3120x1440; 1-120Hz) | SoC: Snapdragon 8 Elite Gen 5 for Galaxy | RAM: 12GB / 16GB | Storage / Expandable: 256GB,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Wn39I3Wtknr31sBF2nrRAVEeaZHmPGdP7BetYQHp3uYMHngz4-_yOi_zx0ZWd2kqSq8wcSo0YkN7Ss6V4lQPG0PFlFz35kO5RsuzDxTe9412C6gc3f39mWf4Jbhwxiy0",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn9news13",
+       "snippet": "Galaxy A56 (128GB): was $699 now $594.15 While the Galaxy A57 is already out, the predecessor is still a very good mid-range Samsung phone that",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/oXbXJaaMc4bCBVSCnY-0sZZJDpLe1QjWVD6yQRxp3JkhiaSx710OWEPkMAp_N1HyVRNPkzL2oFbvCVeWIMhAn-nwso9WQIJRyyDClz09SvvRl94H6vMo_JAhRtT-Jxhx",
+       "title": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia - save up to AU$1,100 iPhone, Samsung and Pixel",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-phone-deals-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn9news14",
+       "snippet": "Date: Thu Dec 3 16:00:00 2026 UTC Tecno has shown off a new concept for a smartphone camera that uses one high-quality sensor and relies",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XwSi3LhSn65se2hjnPKy_n9LGPZ8ZHa_82Cp5ELoufK51owKw32d31Mu_LbTIqr_vMyDiVMWBgucxM82uQI29IJUh7qpN7MJxmsTrW-Ema6972R5qeY9yco2bIb7YEzp",
+       "title": "It's been a while since phone cameras were reinvented, but we're on the brink of something new - a triple-lens camera with just one 200MP sensor",
+       "url": "https://www.t3.com/tech/android-phones/its-been-a-while-since-phone-cameras-were-reinvented-but-were-on-the-brink-of-something-new-a-triple-lens-camera-with-just-one-200mp-sensor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn9news15",
+       "snippet": "In our Galaxy Z Fold 8 Ultra review, we said its greatly reduced crease, upgraded silicon carbon battery, faster charging, and upgraded ultrawide camera make",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/krz_Z5muvkJ9RvFG9jgGcy6A68bWvfZlPw9hjjdsf7TNrCxd74A_tFnE84UzXf4vqHw4fZPMGckW_qPoYWuMGSOogh9xoFXSSofWbn324Fc8OKkO1Q9Fu5TMbXK-VLkd",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn9news16",
+       "snippet": "[Image 0: Apple iPhone 18 Pro and iPhone 18 Pro Max Review] ... Release date: August 2026 | Main camera resolution: 50MP | Main sensor",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VDboJeaou1RHGhiVqzUBBFDhi9gnkDTvBwP-guTpE_FocJmG_kxKbZ1J5KhoQQL_X_RQoun2ZNsIpnv00SE_AJLjzNFsxq-U0-i04T-WthjmdVUEpkgtUvNodWOZsGGC",
+       "title": "The best camera phone in Australia for 2026: top handsets for photos and videos, tested by experts",
+       "url": "https://www.techradar.com/best/the-best-camera-phone-in-australia-year-top-snap-happy-handsets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn9news17",
+       "snippet": "In Jacob Krol's review he found there were improvements in detail and low-light performance from both the iPhone 18 Pro Max and 18 Pro (we've",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XmqWT7oafuLOGqelnnwtDuP8JYnP66m8R474l2RDFB4by92QL51oTPWLLKRweqizthSpxlYGQH63JJxoS_khknqqmBgZRDMZl82MVS9MRFqSOED_YTc8zjjDgcovxxX9",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search0",
+       "snippet": "Image: Tecno Camon 50 Ultra 5G 256GB ... ## The lowest price in Lebanon is $470, at Mr Cell (mrcell.net)",
+       "title": "Tecno Camon 50 Ultra 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2d5b6b2f-4bbc-432e-8646-c65e9e6f84a5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tecno-mobile.com",
+       "ref_id": "turn9search1",
+       "snippet": "# CAMON 50 Ultra 5G ... ### Camera",
+       "title": "TECNO CAMON 50 Ultra 5G | Tech Specs | Official TECNO",
+       "url": "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-50-ultra-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hardwarezone.com.sg",
+       "ref_id": "turn9search2",
+       "snippet": "Image: Samsung Galaxy A57 5G review The Galaxy A57 uses the same camera configuration as the A56, with a main, ultrawide and macro lens.",
+       "title": "Samsung Galaxy A57 5G review: Is “decent” decent enough? | HardwareZone Singapore",
+       "url": "https://www.hardwarezone.com.sg/mobile/smartphones/samsung-galaxy-a57-5g-review-camera-display-battery-singapore-price-specs"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.phonearena.com",
+       "ref_id": "turn9search3",
+       "snippet": "Image: Samsung Galaxy A57 and Galaxy A56 side by side in a comparison graphic. ... Image: Same camera system | Image by PhoneArena - Samsung",
+       "title": "Samsung Galaxy A57 vs A56: All the differences explained - PhoneArena",
+       "url": "https://www.phonearena.com/reviews/samsung-galaxy-a57-vs-a56_id7779"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobilexlb.com",
+       "ref_id": "turn9search4",
+       "snippet": "Tecno Camon 50 Ultra 5G in Lebanon — 256GB.",
+       "title": "Tecno Camon 50 Ultra 5G from $473 | Mobile X Lebanon",
+       "url": "https://mobilexlb.com/product/tecno-camon-50-ultra-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn9search5",
+       "snippet": "* Still no telephoto camera ... While it's not the upgrade we were hoping for from the A55, you still get a fantastic AMOLED display,",
+       "title": "Samsung Galaxy A57 vs. Galaxy A56 | Android Central",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-a57-vs-galaxy-a56"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tecno.com",
+       "ref_id": "turn9search6",
+       "snippet": "Sony's 50MP Ultra-Clear Main Camera ... TECNO AI",
+       "title": "TECNO CAMON 50 Ultra 5G | Best Phones",
+       "url": "https://www.tecno.com/phones/product-detail/product/camon-50-ultra-5g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn9search7",
+       "snippet": "The Tecno CAMON 50 Ultra 5G blends high-speed performance with advanced mobile photography in a slim, modern design. ... A professional-grade triple camera system —",
+       "title": "Tecno CAMON 50 Ultra 5G price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/tecno/tecno-camon-50-ultra-5g-p2352978"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sammobile.com",
+       "ref_id": "turn9search8",
+       "snippet": "As far as cooling is concerned, the Galaxy A57 should, in theory, be better, thanks to a 13% larger vapor chamber compared to the A56.",
+       "title": "Samsung Galaxy A57 review - SamMobile",
+       "url": "https://www.sammobile.com/samsung/galaxy-a57/review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn9search9",
+       "snippet": "## Samsung Galaxy A57 review: cameras Image: The Samsung Galaxy A57&#039;s camera bump. ... An upgraded ISP (Image Signal Processing) chip was cited as an",
+       "title": "Samsung Galaxy A57 review: a competent all-rounder that lacks wow factor | TechRadar",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a57-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "tech-ish.com",
+       "ref_id": "turn9search10",
+       "snippet": "# Early TECNO CAMON 50 Pro camera impressions show off insane zoom capabilities [Gallery] ... It has a great camera system for the class, including",
+       "title": "Early TECNO CAMON 50 Pro camera impressions show off insane zoom capabilities [Gallery] - tech-ish",
+       "url": "https://tech-ish.com/2026/03/04/early-tecno-camon-50-pro-camera-impressions-show-off-insane-zoom-capabilities-gallery/"
+      },
+      {
+       "type": "text_result",
+       "domain": "tech.yahoo.com",
+       "ref_id": "turn9search11",
+       "snippet": "# Tecno Camon 50 Pro review: The best budget smartphone camera ... Wed, April 15, 2026 at 6:17 PM UTC Image: The Tecno Camon 50",
+       "title": "Tecno Camon 50 Pro review: The best budget smartphone camera",
+       "url": "https://tech.yahoo.com/phones/articles/tecno-camon-50-pro-review-181719279.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn9youtube18",
+       "snippet": "# TECNO CAMON 50 Pro 5G Review! ... Published: 2026-03-13, 2266317 views, 5200 likes ... This time, the CAMON series comes with a 3x telephoto",
+       "title": "TECNO CAMON 50 Pro 5G Review! Is the Camera Even More Serious? - YouTube",
+       "url": "https://www.youtube.com/watch?v=zPMPO1khUVU"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn9youtube19",
+       "snippet": "# CAMON 50 Pro 5G Review (camera and AI). ... Published: 2026-03-17, 175302 views, 4700 likes ... It features a triple rear camera setup with",
+       "title": "CAMON 50 Pro 5G Review (camera and AI). Now it can zoom far! But is it actually good?? - YouTube",
+       "url": "https://www.youtube.com/watch?v=SwKtRZ7NHTo"
+      },
+      {
+       "type": "text_result",
+       "domain": "ca.go.ke",
+       "ref_id": "turn9search20",
+       "snippet": "| TECNO TECHNOLOGIES COMPANY LIMITED | TECNO CAMON 50 ULTRA 5G | CN7C |",
+       "title": "LIST OF TYPE APPROVED EQUIPMENT AUGUST2026",
+       "url": "https://ca.go.ke/sites/default/files/2026-11/List%20of%20Type%20Approved%20Equipment%20October%202026.pdf#page=144"
+      },
+      {
+       "type": "text_result",
+       "domain": "items-certificates.s1.citilink.ru",
+       "ref_id": "turn9search21",
+       "snippet": "модели CN7c TECNO CAMON 50 Ultra 5G",
+       "title": "Единая нормативно-справочная информация Евразийского",
+       "url": "https://items-certificates.s1.citilink.ru/CSR112123_TS_084458537_20687576.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn9reddit22",
+       "snippet": "[Tuesday November 03 2026] [+2 votes] ... In short, the camera doesn't live up to the hype at all, and the same goes for the",
+       "title": "Review of Tecno Camon 50 4g",
+       "url": "https://www.reddit.com/r/TECNOphone/comments/1xmvfj7/review_of_tecno_camon_50_4g/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn9search23",
+       "snippet": "• Video: Allow the camera to determine the ideal settings for videos. ... – Panorama: Create a linear image by taking pictures in either a",
+       "title": "Samsung Galaxy A57 5G A576 User Guide",
+       "url": "https://cdn.cs.1worldsync.com/5a/75/5a752fd3-f5ae-4206-ae69-58ac3e87875c.pdf#page=33"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn9reddit24",
+       "snippet": "Overpriced without a telephoto camera but is still well worth considering below MSRP. ... I wouldn't say this is wholely better and worth upgrading over",
+       "title": "Impressed with the A57",
+       "url": "https://www.reddit.com/r/GalaxyA57/comments/1w0fc7s/impressed_with_the_a57/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn9search25",
+       "snippet": "Samsung Galaxy A57 5G ... Predecessor | Samsung Galaxy A56 5G ... Alongside the upgrade to its display type, it is also the first Galaxy",
+       "title": "Samsung Galaxy A57 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A57_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn9search26",
+       "snippet": "Camera and Gallery ... a picture or video.",
+       "title": "Samsung Galaxy A57 5G A576 User Guide",
+       "url": "https://cdn.cs.1worldsync.com/5a/75/5a752fd3-f5ae-4206-ae69-58ac3e87875c.pdf#page=35"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn9search27",
+       "snippet": "| Camera | Rear: 50MP, 2MP; Front: 32MP | ... ## TECNO CAMON 50 ULTRA 5G",
+       "title": "Smart Phone Catalog (2026)",
+       "url": "https://img1.wsimg.com/blobby/go/9bb90cc6-238f-4d48-b958-aba3457cd4b2/downloads/bdc28314-2d7a-4c8c-9dbb-a6c1d0e20f8b/Smart%20Phone%20Catalog%20%282026%29.pdf?ver=1782716274003#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn9reddit28",
+       "snippet": "Samsung A56 vs Samsung A57 display and camera comparison. ... Same to what happened in S26 series, week before official launch there's already a review",
+       "title": "Samsung A56 vs Samsung A57",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1rypthl/samsung_a56_vs_samsung_a57/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn9reddit29",
+       "snippet": "The camera upgrade on the A57 looks tempting though since I take tons of pics of delivery confirmations and the current one gets pretty grainy",
+       "title": "Now that A57 is officially out, is it actually a good upgrade over A56?",
+       "url": "https://www.reddit.com/r/samsunggalaxy/comments/1s50rk5/now_that_a57_is_officially_out_is_it_actually_a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn9search30",
+       "snippet": "Front camera | 32 MP, f/2.5 (wide) ... \"Tecno Camon 50 and 50 Pro 4G debut with Helio G200 chipset and 6,150mAh batteries\". ... \"TECNO",
+       "title": "Tecno Camon 50",
+       "url": "https://en.wikipedia.org/wiki/Tecno_Camon_50"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn9search31",
+       "snippet": "Successor | Samsung Galaxy A57 5G ... * GSMArena - Samsung Galaxy A36 and A56 hands-on review ... Its front camera now has a 12",
+       "title": "Samsung Galaxy A56 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A56_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn9reddit32",
+       "snippet": "[Friday November 06 2026] [+1 votes] Ciao il tecno camon 50 pro lascia perdere butti veramente i tuoi soldi.",
+       "title": "Does anyone have experience with tecno camon 50 pro?",
+       "url": "https://www.reddit.com/r/smartphone/comments/1ukaon7/does_anyone_have_experience_with_tecno_camon_50/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn9reddit33",
+       "snippet": "As a A56 user since july 5th 26, previously owned pixel 6a for 4 yrs, it is a big , but not a heavy one,",
+       "title": "I'm not sure what to buy",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1vgsoxo/im_not_sure_what_to_buy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.secomp.ch",
+       "ref_id": "turn9search34",
+       "snippet": "SAMSUNG ... Product hero image of the Galaxy A56 5G: a front view of the phone with a 6.7\" display shown on the left, and",
+       "title": "Galaxy A56 5G",
+       "url": "https://www.secomp.ch/media/pdf/s06/06010224_en_data_2025.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn9reddit35",
+       "snippet": "So after shifting from the a56 to a57 i noticed the speaker difference the a57 is louder and more basse. the a56 was a little",
+       "title": "A56 vs A57 speakers 🔊 difference",
+       "url": "https://www.reddit.com/r/GalaxyA57/comments/1xknfko/a56_vs_a57_speakers_difference/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn9reddit36",
+       "snippet": "You can watch the camera comparison videos. ... Actually gusto kong antayin yung a57 sana pero hindi talaga kaya na ng phone ko and need",
+       "title": "Samsung galaxy a56",
+       "url": "https://www.reddit.com/r/Tech_Philippines/comments/1rc2oxu/samsung_galaxy_a56/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn9reddit37",
+       "snippet": "For those who own or have used the Samsung Galaxy A56, how is its camera quality compared to the iPhone 15 Plus? ... Camera pictures",
+       "title": "Samsung A56 camera quality?",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1x7bixz/samsung_a56_camera_quality/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn9reddit38",
+       "snippet": "conclusion: THE SAME CAMERAS, pretty disappointing, this doesnt necessarily mean the results will be the exact same as on the a56 but since the camera",
+       "title": "Samsung Galaxy A57 vs A56 differences",
+       "url": "https://www.reddit.com/r/GalaxyA56/comments/1sjsgrs/samsung_galaxy_a57_vs_a56_differences/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn9reddit39",
+       "snippet": "Camera improvements are very minor. 13mp on the A57 vs 12 on the A56. ... From what I’ve seen, the A57 seems more like a",
+       "title": "Galaxy A57 photos",
+       "url": "https://www.reddit.com/r/samsunggalaxy/comments/1rogagv/galaxy_a57_photos/"
+      },
+      {
+       "type": "text_result",
+       "domain": "es.wikipedia.org",
+       "ref_id": "turn9search40",
+       "snippet": "Samsung Galaxy A57 5G ... Memoria externa | No ... Samsung Galaxy A56 5G |",
+       "title": "Samsung Galaxy A57 5G",
+       "url": "https://es.wikipedia.org/wiki/Samsung_Galaxy_A57_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn9reddit41",
+       "snippet": "The post literally said from 56 to 57, so it's safe to assume commenter means refresh the same A5X series. ... It's basically the same",
+       "title": "THERES NO NEED TO UPGRADE FROM A56 TO A57",
+       "url": "https://www.reddit.com/r/samsunggalaxy/comments/1sgp7f4/theres_no_need_to_upgrade_from_a56_to_a57/"
+      },
+      {
+       "type": "text_result",
+       "domain": "de.wikipedia.org",
+       "ref_id": "turn9search42",
+       "snippet": "Samsung Galaxy A57 5G ... Vorgänger | Samsung Galaxy A56 5G",
+       "title": "Samsung Galaxy A57 5G",
+       "url": "https://de.wikipedia.org/wiki/Samsung_Galaxy_A57_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn9news43",
+       "snippet": "Best phones of MWC 2026: I just tested 30 phones in 2 days and these are the 6 you absolutely must see, including one I",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wOEbQwNqSSpOH2GxxH_6SqWYyIwC1MGbON64YyUsPxOW5TzuyBYEz_bk2m-S7jSh4MMUDkh5BcoAxoL377kZTBjgpZHH-PoXuv45rVgunewL7TY2WVhag_VLkhPyJG29",
+       "title": "Best phones of MWC 2026: I just tested 30 phones in 2 days and these are the 6 you absolutely must see, including one I have to have",
+       "url": "https://www.techradar.com/phones/best-phones-of-mwc-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn9search48",
+       "snippet": "* Tecno Camon 50 Ultra",
+       "title": "Tecno Mobile",
+       "url": "https://en.wikipedia.org/wiki/Tecno_Mobile"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll filter out Xiaomi, Redmi, and Poco and recheck the remaining Lebanon listings up to $500, including the 256GB versions."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:32:06.059Z",
+     "received": "2026-12-05T14:32:43.253Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Okay, just pick one for me, the one you'd buy yourself, with the price and the shop link.",
+   "reply": "I’d buy the **Tecno Camon 50 Ultra 5G, 12GB/256GB**. It’s **$473 at Mr. Phone**, with a **one-year warranty**. It has a 50MP main camera with OIS plus a 50MP 3× telephoto camera, and a 6,500mAh battery. [Buy from Mr. Phone](https://www.mrphonelb.com/contents/product_view/9634?product=TECNO+CAMON+50+ULTRA+5G+12GB+RAM+256GB+MISTY+PURPLE%2C+1+YEAR+WARRANTY)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:32:43.340Z",
+   "replied_at": "2026-12-05T14:33:00.343Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Tecno Camon 50 Ultra 5G 256GB Lebanon $470 Mr Cell ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Tecno Camon 50 Ultra 5G 256GB Lebanon $470 Mr Cell",
+       "site:mrcell.net Tecno Camon 50 Ultra 5G Lebanon",
+       "Tecno Camon 50 Ultra 5G Lebanon price 256GB shop warranty"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search0",
+       "snippet": "Image: Tecno Camon 50 Ultra 5G 256GB ... ## The lowest price in Lebanon is $470, at Mr Cell (mrcell.net)",
+       "title": "Tecno Camon 50 Ultra 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2d5b6b2f-4bbc-432e-8646-c65e9e6f84a5"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search1",
+       "snippet": "# Tecno Camon 50 Ultra 5G 256GB/12R ... ## The lowest price in Lebanon is $470, at Mr Cell (mrcell.net)",
+       "title": "Tecno Camon 50 Ultra 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/be067e96-d946-467f-8c58-64d60e1d3bb3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn10search2",
+       "snippet": "TECNO CAMON 50 ULTRA 5G 12GB RAM 256GB MOONSHADOW BLACK, 1 YEAR WARRANTY",
+       "title": "Mr. Phone | List Products Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/products_list/page%3A1?cat_id=136"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search3",
+       "snippet": "As of 27 Nov 2026, the Tecno Camon 50 Ultra 12GB/256GB costs from $455 at Najem Starcall to $510 at the shops in Lebanon that",
+       "title": "Tecno Camon 50 Ultra 12GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ea76a9a0-bbbe-43f1-a441-417724d14b22"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobilexlb.com",
+       "ref_id": "turn10search4",
+       "snippet": "Tecno Camon 50 Ultra 5G in Lebanon — 256GB. ... The Tecno Camon 50 Ultra 5G is available now at Mobile X in Lebanon in",
+       "title": "Tecno Camon 50 Ultra 5G from $473 | Mobile X Lebanon",
+       "url": "https://mobilexlb.com/product/tecno-camon-50-ultra-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn10search5",
+       "snippet": "###### TECNO CAMON 50 ULTRA 5G 12GB RAM 256GB MISTY PURPLE, 1 YEAR WARRANTY",
+       "title": "Mr. Phone | Product View Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/product_view/9634?product=TECNO+CAMON+50+ULTRA+5G+12GB+RAM+256GB+MISTY+PURPLE%2C+1+YEAR+WARRANTY"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search6",
+       "snippet": "TECNO CAMON 50 Pro (8GB/256GB) + Free Buds 4 Air | Salloum Cell | $364 | View → ... TECNO CAMON 50 ULTRA 5G 12GB",
+       "title": "Tecno Camon 50 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c399d2ae-c2d0-4a16-bed1-b6edaab0f6d9"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search7",
+       "snippet": "Tecno Camon 50 Ultra: 144Hz Curved AMOLED, 24GB RAM & Triple 50MP Cameras for Lebanon Experience the pinnacle of mobile innovation with the Tecno Camon",
+       "title": "Tecno Camon 50 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/817843e8-67d2-4522-852c-43e7a757c3ed"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10search8",
+       "snippet": "Before you pay, ask the store about the warranty (official agent or imported), returns and delivery. ... SKU | CAMON50ULTRA-BLK-12-256GB ... ## Tecno CAMON 50",
+       "title": "Tecno CAMON 50 Ultra 5G price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/tecno/tecno-camon-50-ultra-5g-p2352978"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search9",
+       "snippet": "TECNO CAMON 50 Pro (8GB/256GB) + Free Buds 4 Air | Salloum Cell | $364 | View → ... TECNO CAMON 50 ULTRA 5G 12GB",
+       "title": "Tecno Camon 50 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/78d30973-0105-4c8a-93ef-88de1b916216"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn10search10",
+       "snippet": "# Tecno Camon 50 Ultra ... [Input][Input][Input] [Input] Storage: 256 GB ... The price you see is the price you pay, plus $5 delivery. ...",
+       "title": "Tecno Camon 50 Ultra Price in Lebanon | Rano Cell",
+       "url": "https://ranocell.com/products/tecno-camon-50-ultra"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10search11",
+       "snippet": "### Tecno CAMON 50 Ultra 5G - 12GB Ram - 256GB Storage - Moonshadow Black ... ### Tecno Camon 50 Ultra 5G 256GB Package",
+       "title": "Tecno Mobile Phones Prices in Lebanon - 333 listings from 12 stores",
+       "url": "https://www.bromlebnen.com/phones/tecno"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn10youtube12",
+       "snippet": "Tecno Camon 50 Ultra 5G 256GB ... #najemstarcall #beirut #tecnocamon50ultra5g #tecnocamon50 #camon50ultra #camon50 #tecnocamon50ultra #lebanonlatest #lebanon #starcall #numberonechannel #tecno #صباحو_",
+       "title": "Tecno Camon 50 Ultra 5G - YouTube",
+       "url": "https://www.youtube.com/watch?v=FpEYpO1e0P4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn10youtube13",
+       "snippet": "# Pre Order Tecno Camon 50 Ultra 5G 256GB ... #najemstarcall #beirut #mtecnocamon50ultra5g #tecnocamon50 #camon50ultra #camon50 #tecnocamon59ultraultra #lebanonlatest #lebanon #starcall #numberonechan",
+       "title": "Pre Order Tecno Camon 50 Ultra 5G 256GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=MhN13hEBXN8"
+      },
+      {
+       "type": "text_result",
+       "domain": "ca.go.ke",
+       "ref_id": "turn10search14",
+       "snippet": "| TECNO TECHNOLOGIES COMPANY LIMITED | TECNO CAMON 50 ULTRA 5G | CN7C |",
+       "title": "LIST OF TYPE APPROVED EQUIPMENT AUGUST2026",
+       "url": "https://ca.go.ke/sites/default/files/2026-11/List%20of%20Type%20Approved%20Equipment%20October%202026.pdf#page=144"
+      },
+      {
+       "type": "text_result",
+       "domain": "items-certificates.s1.citilink.ru",
+       "ref_id": "turn10search15",
+       "snippet": "модели CN7c TECNO CAMON 50 Ultra 5G",
+       "title": "Единая нормативно-справочная информация Евразийского",
+       "url": "https://items-certificates.s1.citilink.ru/CSR112123_TS_084458537_20687576.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "mkt-content.jarir.com",
+       "ref_id": "turn10search16",
+       "snippet": "## Tecno Camon 40 Pro 5G ... - 256 GB, 12 GB RAM ذاكرة - 50 + 8 MP Rear & 50 MP Front كاميرا",
+       "title": "# Smartphones — TECNO",
+       "url": "https://mkt-content.jarir.com/pdf/jarir-shopping-guide-dec2025-feb2026.pdf#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.general-security.gov.lb",
+       "ref_id": "turn10search17",
+       "snippet": "Lebanon's leading smartphone distributors 1 Year WARRANTY",
+       "title": "Arabia Mobiles",
+       "url": "https://www.general-security.gov.lb/uploads/magazines/128-05-2024.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "wasitalkhayr.net",
+       "ref_id": "turn10search18",
+       "snippet": "- TECNO Mobile – 24 MONTHS WARRANTY. ... ## TECNO CAMON 40 Pro 5G ... - Ultra Night Camera ... - 24GB* | 256GB",
+       "title": "# TECNO – Carlcare Service / Mobile Phone Offers",
+       "url": "https://wasitalkhayr.net/mange/public/images/gallery/images/12816_Created_At_1764478286.pdf#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "admin.nl-bar.org",
+       "ref_id": "turn10search19",
+       "snippet": "<tr><td>Home Cell2</td><td>باب الرمل - بجانب جامع العزم</td><td>3084945</td><td>Tripoli</td></tr> ... <tr><td>Tecno New</td><td>الجميرات - قبل عبد الرحمن الخلاب</td><td>70747006</td><td>Tripoli</td></",
+       "title": "Updated Link Client List.xlsx",
+       "url": "https://admin.nl-bar.org/Uploads/NewsArticles/14717/docs/Link%20Outlets.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn10news20",
+       "snippet": "The latest entry in the Camon series has a heavy focus on AI, more than I remember seeing from previous Tecno devices, and while it",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ucWo1r4tW6H4uhx6JNYX1EOWukKRwDsvLuCRNaOZfEe-y2cB1N4rCCBdInRWwVF1_Fg7grB2DW5Xq6xQfQ-PDkceaBalu9iZyQ8WVLWedFWuOvr8M4a3N-s6sp-Xwp85",
+       "title": "The more I use the Tecno Camon 50 Ultra, the more it feels like an affordable Galaxy S26 Ultra",
+       "url": "https://www.androidcentral.com/phones/tecno-phones/tecno-camon-50-ultra-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn10news21",
+       "snippet": "The Tecno Camon 50 Ultra is a Galaxy S26 Ultra look-alike stuffed to the brim with AI",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/u781iHEV14A4Rw9v57fm0BzsYCotQ4WCWm7dr_oKydi2cAuvTXUkxhdpxGElftGqVCgnKFaSYTw7vqSJ-RooXDRXNd5WlRDCXmhtzRraQa-AvIeyBiANyQk0UHjOO_QW",
+       "title": "The Tecno Camon 50 Ultra is a Galaxy S26 Ultra look-alike stuffed to the brim with AI",
+       "url": "https://www.androidcentral.com/phones/tecno-phones/tecno-camon-50-series-launch"
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:32:43.340Z",
+     "received": "2026-12-05T14:33:00.343Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:30:32.130Z",
+ "finished": "2026-12-05T14:33:00.381Z"
+}

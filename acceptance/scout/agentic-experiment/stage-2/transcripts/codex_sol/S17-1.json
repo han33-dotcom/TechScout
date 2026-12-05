@@ -1,0 +1,1397 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S17",
+ "run": 1,
+ "language": "arabizi",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Baddi iPhone 15 128GB b lebnen, ay lon. Mesh mshkle eza mestaamal aw refurbished bas ykun bi halet mniha w el battery fo' el 85%. Max 550$.",
+   "reply": "أوّل خيار بشوفه هو **Najem Starcall**. صفحة المحل اليوم عارضة **iPhone 15 128GB مستعمل بـ$520، وبطاريته 93% مع 317 دورة شحن**. تفاصيل الجهاز تغيّرت على نفس الرابط، فخلّي المحل يأكّدلك إنّه نفس الجهاز، ويبعتلك صور لحالته ويعطيك السعر مع التوصيل. [عرض Najem Starcall](https://najemstarcall.com/product/used-apple-iphone-15-2/)\n\n- **برج البراجنة، OLX — $530 قابل للتفاوض.** البايع كاتب إنّه الـ128GB بحالة متل الجديد وبطاريته **89%**. [عرض OLX](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-iphone-128gb/#:~:text=orginel%20like%20new%20battery%2089%25)\n- **Technodel — $509.** الـ128GB معروض كـOpen Box، مع كفالة 3 أشهر وتوصيل مجاني. نسبة البطارية بدها تأكيد من المحل. [عرض Technodel](https://technodel.net/product/apple-iphone-15-128gb-open-box)\n\nقبل ما تدفع، شوف **Maximum Capacity** عالجهاز نفسه من **Settings → Battery → Battery Health** وتأكّد إنّها **86% أو أكتر**. [دليل Apple](https://support.apple.com/en-gb/106348)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:28:37.941Z",
+   "replied_at": "2026-12-05T14:30:07.200Z",
+   "searches": 7,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "iPhone 15 128GB used Lebanon battery 90% $ 500 December 2026 dubizzle Lebanon iPhone 15 128 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "iPhone 15 128GB used Lebanon battery 90% $ 500 December 2026 dubizzle Lebanon iPhone 15 128",
+       "لبنان iPhone 15 128GB مستعمل 90% 450 500 dubizzle Lebanon iphone 15 battery",
+       "iPhone 15 128GB used Lebanon 90% battery 500 site:dubizzle.com.lb OR site:olx.com.lb",
+       "iPhone 15 128GB pre owned Lebanon 500 battery 90 refurbished phone shop"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search0",
+       "snippet": "Delivery is a flat $4 anywhere in Lebanon, free on orders of $500 or more. ... Apple iPhone 15 128GB (Open Box), Apple iPhone 15,",
+       "title": "Apple iPhone 15 128GB (Open Box) Price in Lebanon",
+       "url": "https://technodel.net/product/apple-iphone-15-128gb-open-box"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search1",
+       "snippet": "# Iphone 15 في لبنان ... Image: Iservice Cell Image: Verified Badge حساب عمل موثوق ... * Image: iphone 15 128gb water proof 💦💦 orginel",
+       "title": "Iphone 15 في لبنان ، إعلانات مبوبة في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/ads/q-iphone-15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search2",
+       "snippet": "* Image: Iphone 15 128gb used with original box USD 450 ## Iphone 15 128gb used with original box",
+       "title": "موبايلات مستعمل in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "As of 3 Nov 2026, the Apple iPhone 15 128GB costs from $555 at MT Store to $955 across 7 shops in Lebanon. ... *",
+       "title": "Apple iPhone 15 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/00e6b275-3a6a-4313-ad23-99626feebdd5"
+      },
+      {
+       "type": "text_result",
+       "domain": "olx.com.lb",
+       "ref_id": "turn0search4",
+       "snippet": "Image: iphone 15 128gb 4 ... الحالة مستعمل ... مدرجة من قبل مستخدم خاص Ali Ayach الصفحة الشخصية",
+       "title": "iphone 15 128gb - موبايلات - 117085880",
+       "url": "https://olx.com.lb/ar/ad/iphone-15-128gb-ID117085880.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search5",
+       "snippet": "# موبايلات مستعمل in Lebanon ... * Image: iphone 15 128gb water proof 💦💦 orginel like new battery 89%✅ ... USD 90 Negotiable",
+       "title": "موبايلات مستعمل in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search6",
+       "snippet": "* Image: IPHONE 15 128GB OPEN BOX ... * Image: IPHONE 17 PROMAX 256GB USED ... USD 500",
+       "title": "Mobile Used - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-mobile-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search7",
+       "snippet": "* Image: Iphone 15 128 gb 78% battery health (personal use) ... ## Iphone 15 128 gb 78% battery health (personal use) ... Image: Wissam's",
+       "title": "مستعمل - موبايلات أبل للبيع في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/mobile-phones-accessories/mobile-phones/apple/q-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search8",
+       "snippet": "# Apple iPhone 15 – Used – Fully Tested - **Brand:** Apple - **SKU:** apple-iphone-15-used-fully-tested - **GTIN:** n/a - **Category:** Phones & Tablets > Smartphones",
+       "title": "Apple iPhone 15 – Used – Fully Tested – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/apple-iphone-15-used-fully-tested"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search9",
+       "snippet": "* Image: Iphone 15 - 128GB super clean ... * Image: iphone 13 pro max 256gb battery health 100",
+       "title": "1,209 Mobile Phones for Sale in Lebanon Page-3 | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search10",
+       "snippet": "* Image: iPhone 15 128gb Sim Open Box super clean ... * Image: Used iphone 13 128 gb battery changed ... Image: Classic Phone Image:",
+       "title": "Used Mobile Phones - موبايلات للبيع في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/mobile-phones-accessories/mobile-phones/q-used-mobile-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search11",
+       "snippet": "# 128gb in Lebanon ... * Image: Iphone 15 128gb used with original box ... * Image: iphone 15 + original apple charger",
+       "title": "128gb - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-128gb/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vivadoo.com",
+       "ref_id": "turn0search12",
+       "snippet": "Asking prices of the ads published on Vivadoo in Lebanon, August – October 2026 ... | Used cars | 2,923 | $6,900 | $4,350 –",
+       "title": "# Vivadoo market report — October 2026",
+       "url": "https://www.vivadoo.com/en/classifieds/api/market-report-pdf?month=2026-10#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.almutalee.com",
+       "ref_id": "turn0search13",
+       "snippet": "فتأكد من أن الرقم التسلسلي على الآيفون يتطابق مع التفاصيل المتوفرة على الموقع الرسمي. ... إذا كنت تشتري جهاز آيفون مستعملاً، فمن الأفضل فحص الجهاز",
+       "title": "خمسة أمور عليك التقيد بها عند شرائك لهاتف آيفون مستعمل",
+       "url": "https://www.almutalee.com/news/pdf/97626#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "boltsandtools.com",
+       "ref_id": "turn0search14",
+       "snippet": "u Tripoli, Lebanon ... • Diagnosed and repaired hardware and software issues for 50+ mobile phones weekly, including screen replacements, battery swaps, and water ...",
+       "title": "Mohamad Alwan",
+       "url": "https://boltsandtools.com/wp-content/uploads/2025/04/Benim_CV-1.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "boltsandtools.com",
+       "ref_id": "turn0search15",
+       "snippet": "Beit Mery, Lebanon ... Store Manager",
+       "title": "SOUMAYA CHAKHTOURA",
+       "url": "https://boltsandtools.com/wp-content/uploads/2024/10/Elias-Abi-Habib-CV-11.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.acted.org",
+       "ref_id": "turn0search16",
+       "snippet": "- Mobile phones: buy price about 90,000; sale price about 110,000; mark up 26%. ... - Consumer goods (TVs, fridge, washing machine): sale price (repair",
+       "title": "Microsoft Word - Acted Lebanon - Towards a Circular Economy_JM-FinalPDF.docx",
+       "url": "https://www.acted.org/wp-content/uploads/2018/01/acted-lebanon-circular-economy-final.pdf#page=54"
+      },
+      {
+       "type": "text_result",
+       "domain": "stapwireless.com",
+       "ref_id": "turn0search17",
+       "snippet": "<td>APPLE IPHONE 15 128GB 6.1”</td> ... <td>APPLE IPHONE 15 PLUS 128GB 6.7”</td>",
+       "title": "<visual_element id=\"e1\">",
+       "url": "https://stapwireless.com/wp-content/uploads/2024/09/StapEquipmentUpdatedWTSep2024.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn0news18",
+       "snippet": "If you're on a budget, a refurbished secondhand phone can be 15 to 50% cheaper than new, and they now come with warranties, flexible financing",
+       "title": "One Tech Tip: Thinking of buying a secondhand phone? Some tips on what to look for",
+       "url": "https://apnews.com/article/6b737ffdb8df39fd6d380be05b8be992"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news19",
+       "snippet": "I've purchased every phone I've owned for the past several years on the used market without a single bad experience, and it's not luck -",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FX7iitld83sCu4AFNb7MqxNowI1uHQLxOX69dVh54g2nsC0vR8kVyoROHSNOfGpkwWg6Xfo81vZi_nfEl8DTNb53ds2NQR4pa21G2Vq9IsEubrXtEkE8Agx-H84FW0d1",
+       "title": "I've bought used phones for years - here's how to never get scammed",
+       "url": "https://www.tomsguide.com/phones/ive-bought-used-phones-for-years-heres-how-to-never-get-scammed"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news20",
+       "snippet": "While Amazon, Gazelle, Swappa, and eBay are all good places to search for the best used smartphones, don't forget to shop around in other places",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZwKVck8JA4bvfi6tddhn75-845-80.jpg",
+       "title": "Best used smartphones in 2025",
+       "url": "https://www.tomsguide.com/round-up/best-used-smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news21",
+       "snippet": "Should you buy a pre-owned phone this Black Friday? ... Online purchases can be returned within 14 days via the original payment method due to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/oEXWx8QhjXDv2WXmibZqYaUtRZOHMxB-43FfAlgj2f7rTCauBoqnfCFDcSR93fxhrCRCI3AqjAZz2Vd8_zgbtPXwlNgrNx91xDw-p9Jb3GLzv6zVsTc6b7XRLSRwQ-tc",
+       "title": "Should you buy a pre-owned phone this Black Friday? It depends on what you're looking for",
+       "url": "https://www.techradar.com/phones/should-you-buy-a-pre-owned-phone-this-black-friday-it-depends-on-what-youre-looking-for"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn0news23",
+       "snippet": "[Image 9: A photo of the Apple iPhone 15 Pro Max] ... Release Date: September 2023 | Rear cameras: 48MP (24mm, f/1.8), 12MP Ultra Wide",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PZOXDmGAd4d9dMzF016RYP6465KeFISvphTn6pMQtEyyf_29QzKS7cRhfODATy4TqHeeNNdZy4mdaqHrdVjbpADUg6xu97wkCvDxOmXYUaq0Wrx3fEhidz2rrXeDrTd5",
+       "title": "iPhone generations: which Apple iPhone model is right for you?",
+       "url": "https://www.digitalcameraworld.com/features/iphone-generations-which-apple-iphone-model-is-the-right-one-for-me"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news24",
+       "snippet": "One of the benefits of phone manufacturers such as Apple, Samsung, and Google releasing phones every year is that there is a booming second-hand refurb",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/Ypwrf95TZf8DELCcB8GFme-845-80.jpg",
+       "title": "What are you waiting for? Get 10% off at Gazelle with our link",
+       "url": "https://www.techradar.com/tech/what-are-you-waiting-for-get-10-percent-off-at-gazelle-with-our-link"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'orginel like new battery 89%'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "orginel like new battery 89%"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 237",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vViSSH9cZNBW0ztMovB3Q12hj3NZ98PFLtaREv7te7m7gkfgt55StaIdqk1g5iGKXq2nRBO-dCqI51c0BNCHwiRuEvnhW-OBfl9tb2knUvk",
+       "title": "Apple iPhone 15 128GB (Open Box) Price in Lebanon",
+       "url": "https://technodel.net/product/apple-iphone-15-128gb-open-box"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn1view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn1view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn1view3",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn1view4",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon used Apple iPhone 15 128 Najem Starcall battery 380 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon used Apple iPhone 15 128 Najem Starcall battery 380",
+       "Apple iPhone 15 128gb $540 Amhaz trading Lebanon 128",
+       "used iPhone 15 128 Lebanon battery '90%' '550' OR '500' OR '450' Facebook vivadoo olx",
+       "iPhone 15 128GB 'battery' Lebanon used '100%' '$500' OR '$550' OR '$450' -pro -max"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search0",
+       "snippet": "# Used Apple Mobiles at Najemstarcall ... ### Used Apple iPhone 15 380 USD In stock Used",
+       "title": "Used Apple Mobiles at Najemstarcall - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/najemstarcall.com/used-apple-mobiles"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search1",
+       "snippet": "As of 3 Nov 2026, the Apple iPhone 15 128GB costs from $555 at MT Store to $955 across 7 shops in Lebanon. ... Apple",
+       "title": "Apple iPhone 15 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/00e6b275-3a6a-4313-ad23-99626feebdd5"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search2",
+       "snippet": "Compare No image Amhaz Trading Samsung Samsung Spak 50C 128GB/4R 128GB 4GB RAM$170 Compare No image Amhaz Trading Tecno Tecno Spark 50 256GB/4R 256GB 4GB",
+       "title": "Amhaz Trading - Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/52?cat=phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search3",
+       "snippet": "## Used iphone 17 pro 512gb orange ... * Image: iPhone 15 128gb Sim Open Box super clean ... USD 550 ... * Image: iphone",
+       "title": "Apple Iphone Used in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-apple-iphone-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search4",
+       "snippet": "# Iphone in Lebanon ... * Image: IPHONE 15 128GB 1 sim+ esim ... * Image: iPhone 15 Pro Max 256gb Esim Open Box ...",
+       "title": "Iphone in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-iphone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn2search5",
+       "snippet": "# Apple iPhone 15 – Used – Fully Tested - **Brand:** Apple - **SKU:** apple-iphone-15-used-fully-tested - **GTIN:** n/a - **Category:** Phones & Tablets > Smartphones",
+       "title": "Apple iPhone 15 – Used – Fully Tested – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/apple-iphone-15-used-fully-tested"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search6",
+       "snippet": "Lebanon has no official Apple store, so the same iPhone can differ by $100 or more between two shops on the same street, and \"new\"",
+       "title": "iPhone Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/iphone-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search7",
+       "snippet": "## Used Iphone 17 pro max 256 sim 475 cycle ... Beirut, Lebanon•3 days ago ... * Image: Used iphone 15 plus 128 gb *battery",
+       "title": "Used Phones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-phones/?page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search8",
+       "snippet": "VAT Apple iPhone Air 5G$1,075 Compare Najem Starcall Apple Used Used Apple iPhone 17 Pro E-sim 5G$1,075 Compare Najem Starcall Apple Used Used Apple iPhone",
+       "title": "Apple Phones over $1000 in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/phones?brand=Apple&min=1000"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search9",
+       "snippet": "* Apple For Sale in Beirut ... Lebanon ... 6 7 8 11 12 13 14 15 16 17 18 18 duo 18 pro 18",
+       "title": "Iphone Battery - Apple Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-iphone-battery/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search10",
+       "snippet": "# Iphone 128gb in Lebanon ... * Image: Open box iphone 14 pro kello original maa 100% battery from appel ... * Image: Iphone 13",
+       "title": "Iphone 128gb - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-iphone-128gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search11",
+       "snippet": "# Iphone Battery in Lebanon ... USD 550 ... * Image: Used iphone 13 mini 128 gb *battery apple genuine changed ... * Image: iPhone",
+       "title": "Iphone Battery in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-iphone-battery/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube12",
+       "snippet": "\"Najem Starcall\" starcall mobile smartphone tablet apple samsung xiaomi mi najem najemstarcall \"iphone 14\" \"z fold 4\" \"iphone 13\" 2022 infinix tecno umidigi doogee \"iphone",
+       "title": "Najem StarCall - YouTube",
+       "url": "https://www.youtube.com/channel/UC9lM5X9X3LOrBZtuvac8xZA"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit13",
+       "snippet": "**1. iPhone 15 (128GB) - Black** ... • **Battery Health:** 100% ... • **Price:** $450 Shipped obo ... **Title:** [USA-OH] [H] iPhone 15 w/AppleCare, 2x",
+       "title": "[USA-OH] [H] iPhone 15 w/AppleCare, 2x iPhone 14 , iPhone 13 Pro (Cracked Screen) [W] PayPal , or local cash",
+       "url": "https://www.reddit.com/r/appleswap/comments/1qsfe2j/usaoh_h_iphone_15_wapplecare_2x_iphone_14_iphone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube14",
+       "snippet": "For more 03262616 # #najemstarcall #starcall #phones #used #lebanon",
+       "title": "Used Phones at Starcall!! For more 03262616 # #najemstarcall #starcall #phones #used #lebanon - YouTube",
+       "url": "https://www.youtube.com/watch?v=drAKrJ2yj9Q"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit15",
+       "snippet": "**1. iPhone 15 (128GB) - Black** ... • **Battery Health:** 100% ... • **Notes:** Active standard AppleCare until July 24, 2026. • **Price:** $450 Shipped",
+       "title": "[USA-OH] [H] iPhone 15 w/AppleCare, 2x iPhone 14 , iPhone 13 Pro (Cracked Screen) [W] PayPal , or local cash",
+       "url": "https://www.reddit.com/r/hardwareswap/comments/1qsanzr/usaoh_h_iphone_15_wapplecare_2x_iphone_14_iphone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit16",
+       "snippet": "* ~~iPhone 15 Pro Max Unlocked 256gb Natural Titanium • 9/10 condition/84% battery health • Excellent condition - only signs of use is the little",
+       "title": "[USA-MI] [H] iPhone 15 Pro Max, iPhone 14 Pro Max, iPhone 15 Pro Unlocked [W] PayPal",
+       "url": "https://www.reddit.com/r/appleswap/comments/1rpejyw/usami_h_iphone_15_pro_max_iphone_14_pro_max/"
+      },
+      {
+       "type": "text_result",
+       "domain": "listas.mundodocelular.com",
+       "ref_id": "turn2search17",
+       "snippet": "<tr><td>150705</td><td></td><td>IPHONE 15 128GB GRADE A AMARELO SWAP</td><td>SMARTPHONES</td><td>APPLE</td><td>U$ 445.00</td></tr>",
+       "title": "Lista de produtos",
+       "url": "https://listas.mundodocelular.com/index.php?export=pdf&order_by=product_name&order_dir=ASC&show_all=1#page=25"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebarmy.gov.lb",
+       "ref_id": "turn2search18",
+       "snippet": "| Iphone 7 | (128 gb) | 40 $ | 24 m | ... ثلاث لوحات أسعار زرقاء، مرتبة من اليسار إلى اليمين تحت عناوين",
+       "title": "# Mobi Zone",
+       "url": "https://www.lebarmy.gov.lb/sites/default/files/army_magazine/issue382.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn2news27",
+       "snippet": "If you're on a budget, a refurbished secondhand phone can be 15 to 50% cheaper than new, and they now come with warranties, flexible financing",
+       "title": "One Tech Tip: Thinking of buying a secondhand phone? Some tips on what to look for",
+       "url": "https://apnews.com/article/6b737ffdb8df39fd6d380be05b8be992"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news30",
+       "snippet": "While Amazon, Gazelle, Swappa, and eBay are all good places to search for the best used smartphones, don't forget to shop around in other places",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZwKVck8JA4bvfi6tddhn75-845-80.jpg",
+       "title": "Best used smartphones in 2025",
+       "url": "https://www.tomsguide.com/round-up/best-used-smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news32",
+       "snippet": "Or do you splurge on the iPhone 17 Pro Max for its ridiculous 18 hours of battery life, making it the longest-lasting iPhone we've ever",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/TjxqCHyUzkecFZqs48bhSe-1280-80.png",
+       "title": "iPhone 17 trade-in guide - what your iPhone is worth now",
+       "url": "https://www.tomsguide.com/phones/iphones/iphone-17-trade-in-guide-what-your-iphone-is-worth-now"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"orginel like new battery 89%\" \"iphone 15\" olx ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"orginel like new battery 89%\" \"iphone 15\" olx",
+       "\"Iphone 15 128gb used with original box\" Zgharta site:olx.com.lb/ad",
+       "\"iphone 15 128gb pink\" \"Ouzai\" site:olx.com.lb/ad OR site:dubizzle.com.lb/ad",
+       "\"iphone 15 128\" \"499\" \"furn el chebbak\" site:olx.com.lb/ad OR site:dubizzle.com.lb/ad"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search0",
+       "snippet": "# Iphone Used in Zgharta ... * Image: Iphone 15 128gb used with original box",
+       "title": "Iphone Used - Apple Mobile Phones for sale in Zgharta | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/zghorta/q-iphone-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search1",
+       "snippet": "# Apple. in Zgharta ... * Image: Iphone 15 128gb used with original box",
+       "title": "Apple. - Mobile Phones & Accessories for sale in Zgharta | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/zghorta/q-apple./"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search2",
+       "snippet": "# Mobile Phones for Sale in Furn El Chebbak ... * Image: iPhone 15 128 USD 499 ... * Image: iphone x",
+       "title": "41 Mobile Phones for Sale in Furn El Chebbak | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/furn-el-chebbak/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search3",
+       "snippet": "# Used in Furn El Chebbak ... * Image: iPhone 15 128 USD 499 ... * Image: iphone x",
+       "title": "Used - Mobile Phones for sale in Furn El Chebbak | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/furn-el-chebbak/q-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search4",
+       "snippet": "* Image: Iphone 15 128gb used with original box ... Zgharta Town, Zgharta•4 hours ago ... * Image: Honor X9D 256GB 12 RAM",
+       "title": "موبايلات مستعمل in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search5",
+       "snippet": "# 128gb in Lebanon ... * Image: iphone 15 128gb pink ... Ouzai, Baabda•1 week ago",
+       "title": "128gb - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-128gb/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search6",
+       "snippet": "* Image: iphone x ... * Image: iphone 15 128gb pink ... Ouzai, Baabda•3 hours ago",
+       "title": "Iphone Apple in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-iphone-apple/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search7",
+       "snippet": "* Image: iphone x ... * Image: iphone 15 128gb pink ... Ouzai, Baabda•3 days ago",
+       "title": "Apple مستعمل - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-apple-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search8",
+       "snippet": "# Iphone in Furn El Chebbak ... * Image: iPhone 15 128 USD 499 ... * Image: iphone x",
+       "title": "Iphone - Mobile Phones for sale in Furn El Chebbak | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/furn-el-chebbak/q-iphone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search9",
+       "snippet": "* Image: Iphone 15 128gb used with original box ... Zgharta Town, Zgharta•3 hours ago",
+       "title": "Iphone + - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-iphone-%2B/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search10",
+       "snippet": "* Image: Iphone 15 128gb used with original box ... Zgharta Town, Zgharta•10 hours ago",
+       "title": "Apple Iphone in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/q-apple-iphone/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3search11",
+       "snippet": "* Image: iphone x ... * Image: iphone 15 128gb pink ... Ouzai, Baabda•1 week ago",
+       "title": "Used Phone - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-phone/?page=8"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn3view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 1069",
+       "title": "128gb - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-128gb/?page=3"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Used Apple iPhone 15\" site:najemstarcall.com 380 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Used Apple iPhone 15\" site:najemstarcall.com 380",
+       "\"iPhone 15 128GB\" site:amhaztrading.com used open box",
+       "site:support.apple.com iPhone 15 check battery health buying preowned iphone"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search0",
+       "snippet": "With iPhone 15 models and later with iOS 17.4 and later, you can see the battery health and the battery’s maximum capacity. iPhone Duo shows",
+       "title": "About the battery and performance of iPhone 11 and later – Apple Support (UK)",
+       "url": "https://support.apple.com/en-gb/106348"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search1",
+       "snippet": "With iPhone 15 models and later with iOS 17.4 and later, you can see the battery health and the battery’s maximum capacity. ... * If",
+       "title": "About the battery and performance of iPhone 11 and later – Apple Support (UK)",
+       "url": "https://support.apple.com/en-gb/106348?cid=iOS_SettingsUI_iphone_article_HT210557"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search2",
+       "snippet": "# If you want to buy a preowned iPhone ... ## If you're buying in person or inspecting after purchase ... If it's 15.2 or",
+       "title": "If you want to buy a preowned iPhone - Apple Support",
+       "url": "https://support.apple.com/en-us/104999?trk=article-ssr-frontend-pulse_little-text-block"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search3",
+       "snippet": "On iPhone 15 or later, you can also see details like battery health, cycle count, manufacture date, and first use date. ... To learn how",
+       "title": "Understand your iPhone battery usage and health - Apple Support (BY)",
+       "url": "https://support.apple.com/en-by/guide/iphone/iphd453d043a/27/ios/27"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search4",
+       "snippet": "With iPhone 15 models and later with iOS 17.4 and later, you can see the battery health and the battery's maximum capacity. iPhone Duo shows",
+       "title": "About the battery and performance of iPhone 11 and later - Apple Support (QA)",
+       "url": "https://support.apple.com/en-qa/106348"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search5",
+       "snippet": "# If you want to buy a pre-owned iPhone ... ## If you’re buying in person or inspecting after purchase ... If it’s iOS 15.2",
+       "title": "If you want to buy a pre-owned iPhone - Apple Support (IE)",
+       "url": "https://support.apple.com/en-ie/104999"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn4search6",
+       "snippet": "# Used Apple iPhone 15 380$",
+       "title": "Used Apple iPhone 15 - Best Price | Fast Delivery",
+       "url": "https://najemstarcall.com/product/used-apple-iphone-15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search7",
+       "snippet": "# If you want to buy a preowned iPhone ... ## If you're buying in person or inspecting after purchase ... If it's 15.2 or",
+       "title": "If you want to buy a preowned iPhone - Apple Support (BW)",
+       "url": "https://support.apple.com/en-bw/104999"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search8",
+       "snippet": "With iPhone 15 models and later with iOS 17.4 and later, you can see the battery health and the battery's maximum capacity. ... * If",
+       "title": "About the battery and performance of iPhone 11 and later - Apple Support (KZ)",
+       "url": "https://support.apple.com/en-kz/106348"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search9",
+       "snippet": "On iPhone 15 models or later, you can also see details like battery health, cycle count, manufacture date, and first use date. ... To learn",
+       "title": "Understand your iPhone battery usage and health - Apple Support (MK)",
+       "url": "https://support.apple.com/en-mk/guide/iphone/iphd453d043a/ios"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search10",
+       "snippet": "With iPhone 6 and later, iOS adds new features to show battery health and recommends if you need to replace the battery. ... ^{1} Batteries",
+       "title": "iPhone battery and performance - Apple Support (IE)",
+       "url": "https://support.apple.com/en-ie/101575"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search11",
+       "snippet": "With iPhone 6 and later, iOS adds new features to show battery health and recommends if you need to replace the battery. ... ^{1} Batteries",
+       "title": "iPhone battery and performance - Apple Support (BY)",
+       "url": "https://support.apple.com/en-by/101575"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 843",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/u2kInqh3GnHYjtMSh4kknD7IlcoCx1j7rNUl4oHTqkW2HGzzLEk_ivdxAbqp8R4hC-pTVxf5mCuIRfGwp9khqQ",
+       "title": "Used Apple Mobiles at Najemstarcall - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/najemstarcall.com/used-apple-mobiles"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 163",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rpEZwSHdjRo17ZFklhRcK3lrBZIqaIJIhFROtjj-SRq3auTMQ8qccgALVBunRlsFlvaFoD1s9AJnzDOwf9sgQg",
+       "title": "Amhaz Trading - Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/52?cat=phone"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:olx.com.lb \"iphone 15\" \"battery 89%\" \"Borj el Barajneh\" ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:olx.com.lb \"iphone 15\" \"battery 89%\" \"Borj el Barajneh\"",
+       "\"iphone 15\" \"Choose & Track\" \"89%\" \"128gb\" Lebanon",
+       "\"iPhone 15\" \"128GB\" \"$550\" \"battery\" Lebanon refurbished in stock -pro -max -plus",
+       "\"iphone 15\" \"128GB\" \"$500\" \"battery health\" Lebanon used -pro -max -plus"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search0",
+       "snippet": "# Mobile Phones & Accessories for Sale in Borj el Barajneh ... * Image: iphone 15 128gb water proof 💦💦 orginel like new battery 89%✅",
+       "title": "41 Mobile Phones & Accessories for Sale in Borj el Barajneh | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/borj-el-barajneh/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search1",
+       "snippet": "* Image: Iphone 15 128 gb 78% battery health (personal use) ... * Image: iphone 15 pro max used like new",
+       "title": "مستعمل - موبايلات أبل للبيع في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/mobile-phones-accessories/mobile-phones/apple/q-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search2",
+       "snippet": "## iphone 15 128gb water proof 💦💦 orginel like new battery 89%✅ Borj el Barajneh, Beirut•4 days ago",
+       "title": "New Iphone in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-new-iphone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search3",
+       "snippet": "* Image: iphone 15 128gb water proof 💦💦 orginel like new battery 89%✅ ... ## iphone 15 128gb water proof 💦💦 orginel like new battery",
+       "title": "موبايلات مستعمل in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search4",
+       "snippet": "* Image: Iphone 15 128 gb 78% battery health (personal use) ... * Image: iphone 15 pro max used like new",
+       "title": "Iphone+ - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone%2B/?page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search5",
+       "snippet": "* Image: Ipad air m2 - 13 inch - 100% Battery Health ... * Image: used iphone 15 pro max 256gb blk ... * Image:",
+       "title": "Apple in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-apple/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search6",
+       "snippet": "* Image: IPHONE 15 128GB OPEN BOX ... * Image: Iphone 16 Pro Max 256GB . ... * Image: SAMSUNG GALAXY S24 Ultra 256GB USED",
+       "title": "Phones Used - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-phones-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search7",
+       "snippet": "Lebanon has no official Apple store, so the same iPhone can differ by $100 or more between two shops on the same street, and \"new\"",
+       "title": "iPhone Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/iphone-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search8",
+       "snippet": "* Image: iphone 15 128gb water proof 💦💦 orginel like new battery 89%✅ ... Borj el Barajneh, Beirut•12 hours ago",
+       "title": "Water in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-water/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search9",
+       "snippet": "Beirut, Lebanon•3 days ago ... 100% Battery Health ... * Image: Used iphone 15 plus 128 gb *battery changed ... * Image: Apple iPod Touch",
+       "title": "Used Phones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-phones/?page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search10",
+       "snippet": "* Image: iphone 15 128gb pink ... ## iphone 13 pro max 128/256 gb like new waterproof",
+       "title": "Iphone Iphone - Mobile Phones for sale in Baabda | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/baabda/q-iphone-iphone/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6search11",
+       "snippet": "* Image: IPHONE 13 PROMAX 256GB USED ... * Image: Iphone 16 128GB ... * Image: iPhone 15 Pro 256 GB ... USD 500",
+       "title": "Phone Used - موبايلات للبيع في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/mobile-phones-accessories/mobile-phones/q-phone-used/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit12",
+       "snippet": "I'm looking to sell this IPhone 15, it's a 128gb base IPhone in white. ... Price adjusted from $520 to $500 ... Battery health?",
+       "title": "[USA-FL] [H] iPhone 15 - 128 GB [W] Paypal",
+       "url": "https://www.reddit.com/r/hardwareswap/comments/1juw1iq"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit13",
+       "snippet": "* ~~iPhone 15 Pro Max Unlocked 256gb Natural Titanium • 9/10 condition/84% battery health • Excellent condition - only signs of use is the little",
+       "title": "[USA-MI] [H] iPhone 15 Pro Max, iPhone 14 Pro Max, iPhone 15 Pro Unlocked [W] PayPal",
+       "url": "https://www.reddit.com/r/appleswap/comments/1rpejyw/usami_h_iphone_15_pro_max_iphone_14_pro_max/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit14",
+       "snippet": "Would anyone know how much i should get if i wanna sell off my iPhone 15 (256GB, perfect condition) and big an iPhone 16 (256GB)?",
+       "title": "I want to exchange my iPhone 15",
+       "url": "https://www.reddit.com/r/iphone/comments/1q77sbt/i_want_to_exchange_my_iphone_15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit15",
+       "snippet": "iPhone 15 Pro 128gb Unlocked Battery Health: 84% $500 OBO",
+       "title": "[USA-CA] [H] iPhone 15 Pro 128gb Unlocked [W] PayPal",
+       "url": "https://www.reddit.com/r/hardwareswap/comments/1qsr796/usaca_h_iphone_15_pro_128gb_unlocked_w_paypal/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit16",
+       "snippet": "* Iphone 15 Pro natural titanium 128GB. Battery health 93%. Dbrand prism case included. $500 shipped (SOLD)",
+       "title": "[USA-IN][H] Iphone 15 pro and Iphone 15 [W] Verified Paypal",
+       "url": "https://www.reddit.com/r/hardwareswap/comments/1tzb7i4/usainh_iphone_15_pro_and_iphone_15_w_verified/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit17",
+       "snippet": "* ~~iPhone 15 Pro Unlocked 128gb Black • 9.5/10 condition/100% battery health • Excellent condition - do not see any signs of use on it",
+       "title": "[USA-MI] [H] iPhone 15 Pro Max, iPhone 14 Pro Max, iPhone 15 Pro Unlocked [W] PayPal",
+       "url": "https://www.reddit.com/r/hardwareswap/comments/1rpel09/usami_h_iphone_15_pro_max_iphone_14_pro_max/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit18",
+       "snippet": "Considering buying a refurbished phone from backmarket or swappa, but not sure if I should get 15 Plus or just 15. if I buy direct",
+       "title": "iphone 13 upgrading to iphone 15?",
+       "url": "https://www.reddit.com/r/AppleWhatShouldIBuy/comments/1x6w67z/iphone_13_upgrading_to_iphone_15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit19",
+       "snippet": "~~Asking: $500 SHIPPED~~(SOLD) ... - ~~iPhone 15 128GB Sim-Unlocked, new screen flawless condition, Face ID issue no Face ID, battery health 95%. ... **Title:** [USA-CA]",
+       "title": "[USA-CA] [H] iPhone 15 Pro 256GB, iPhone 15 Plus 128GB, iPhone 15 128GB [W] G&S",
+       "url": "https://www.reddit.com/r/appleswap/comments/1jqyxye"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.homecorp.co.bw",
+       "ref_id": "turn6search20",
+       "snippet": "P8 550 ... 6GB RAM • 128GB RAM • 5000mAh Battery • Side Fingerprint • Dual SIM ... iPHONE 15 (128GB) • 10311225",
+       "title": "HOME CORP  \nMEGA STORE • MEGA SAVINGS\n\nGET THE BES",
+       "url": "https://www.homecorp.co.bw/catalogues/HomeCorp_Botswana.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 885",
+       "title": "موبايلات مستعمل in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/?page=2"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn6view1",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 528",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_uehF-Mr1npYfxaMmUzucjT7wAMjA9hvXUUyxwR_4UIMH2D1oD29BzJwd-VNRxLvB6cEUHq7B7CNliVGKr7ZXHC_ivLV5JpooYcsuXhP3AU",
+       "title": "Used Apple iPhone 15 - Best Price | Fast Delivery",
+       "url": "https://najemstarcall.com/product/used-apple-iphone-15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 527",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/GjVJpFb2tsg80OeedeNT8tVnWbpPHPTuXM8CpW4I5vsoNymmJVBrgBM3mu0TF6Mt7r3i6S7chk7i6-t7-9VCULIOl5XgVgKVwEnNgAEamzQ",
+       "title": "Used Apple iPhone 15 - Best Price | Fast Delivery",
+       "url": "https://www.bromlebnen.com/go/najemstarcall.com/3305390"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5view2",
+       "snippet": "Total lines: 188",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IdsZrHH4F9ojF1AtpCQlvrQmQYE9pnMOKnkoL2aJHE7QzYYJBqmOt6ydSwvhI75TLXVubHRPStSCMBFBCkwpvw",
+       "title": "Apple iPhone 15 128GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2491c5ac-ecde-4838-8edf-5a91b6eecfb1"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://najemstarcall.com/product/used-apple-iphone-15-2/",
+     "action": {
+      "type": "open_page",
+      "url": "https://najemstarcall.com/product/used-apple-iphone-15-2/"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 531",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AvppdRph3BeSxoPsreyOklRYU3rzdyYvIJff11996q5mgGojbuC6Q23AjEOskJsatay7MPSioWPU-Hhhfn-8zEPWeg4JU-WpRSCPoxVA1bo",
+       "title": "Used Apple iPhone 15 - Best Price | Fast Delivery",
+       "url": "https://najemstarcall.com/product/used-apple-iphone-15-2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7view1",
+       "snippet": "Total lines: 193",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/50pZXSAbF4PPERghgfGkF-YL8wwudiRglyI7CVdfSHZL_pfi58nIzm-6IzNZP-AFnCQrCGPl84aopWNTBNOXCQ",
+       "title": "Apple iPhone 15 128GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2491c5ac-ecde-4838-8edf-5a91b6eecfb1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7view2",
+       "snippet": "Total lines: 924",
+       "title": "56 Mobile Phones & Accessories for Sale in Borj el Barajneh | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/borj-el-barajneh/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 527",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/G0GvO4rYGOPoc3wjzOtJ4mcEmDvpu3K5kzg2KVIYmIuWrFwZMH28ewZdMa2dWfnCWA3ZvpctBe-8T_9F6Eb-6--mH9_ELZM29UzCesVsK0o",
+       "title": "Used Apple iPhone 15 - Best Price | Fast Delivery",
+       "url": "https://www.bromlebnen.com/go/najemstarcall.com/3305390"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view1",
+       "snippet": "Total lines: 175",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ic1Ft1XRY_p1_gT5Lf4HlZ4CuOmFmgo5TnCWaQe37m-7fiXBBWsjc7V2QVqmbpZwt3nX3PgkWJyLHpUgJpHoh3XQ2jczjZB_M-ifJK93w_M",
+       "title": "Apple iPhone 15 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/579afdae-7b95-4cb0-88a8-e2eb40aed3f4"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view2",
+       "snippet": "Total lines: 152",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IV8mEp9ZvTxCeIToIWjEdl9LlWNV1UtcWbiKUIRyM08WgVMXXXqo-e55t_408tgcD0WsEGcx7k-UrehyM-E_fZ8C88b8dshoFEPaFksr3oClsDx7-IQvKdJ6sZY4UEYL",
+       "title": "Apple iPhone 15 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/27712368-0018-4d64-a195-9fd223bfb7d1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view3",
+       "snippet": "Total lines: 183",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Fd5_uo2Bpo2vfDBhio04n9_Gq7f4xopuJU6X2d2mVZyKFum818Fy5GffolgJADD2nNxPqjd5_JTkGGn2dajzwdnrw5QewyHyqcxs8xAVXfqD8V7mK3hpGIsCWx8DxNByt2OCpVHRIgH_fQKZ1b6Dple8i15h2EjDMPp1OHK_LfsYQ7YFu_gSKyqzlfNJQugHRehjLEXsOGhPUDFCdTFFsA",
+       "title": "Apple iPhone 15 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/eeeeb284-b6d2-4edb-8026-ae94cb0f1b0f"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:najemstarcall.com/product/used-apple-iphone-15-2 iPhone 15 128GB battery ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:najemstarcall.com/product/used-apple-iphone-15-2 iPhone 15 128GB battery",
+       "Lebanon \"iPhone 15 Used\" \"Al Dealer Telecom\"",
+       "Lebanon \"Iphone 15 /128\" \"MT Store\"",
+       "Lebanon \"iPhone 15\" \"Salloum Cell\" used 128gb battery"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn9search0",
+       "snippet": "Apple ... Does Al Dealer Telecom deliver iPhone 15 Used in Lebanon?",
+       "title": "iPhone 15 Used Price in Lebanon | Al Dealer Telecom",
+       "url": "https://aldealerlb.com/smartphones/iphone-15-used"
+      },
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn9search1",
+       "snippet": "Smartphones Latest iPhone, Samsung Galaxy, and foldable devices.103 products in catalogue Open Accessories Chargers, earphones, cases, cables, and essential tech.113 products in catalogue Open Recharg",
+       "title": "Al Dealer Telecom | Smartphones & Accessories in Beirut",
+       "url": "https://aldealerlb.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn9search2",
+       "snippet": "# Used Apple iPhone 15 ... * 128GB, Battery Health: 83%, Cycle Count: 1156, Screen Has Been Changed By Original",
+       "title": "Used Apple iPhone 15 - Best Price | Fast Delivery",
+       "url": "https://najemstarcall.com/product/used-apple-iphone-15-2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search3",
+       "snippet": "Lebanon has no official Apple store, so the same iPhone can differ by $100 or more between two shops on the same street, and \"new\"",
+       "title": "iPhone Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/iphone-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search4",
+       "snippet": "iPhone 15 | Salloum Cell | $570 | View → ... Used iPhone 15 128GB Batt: 97% – Black | TechZone Lebanon | $660 |",
+       "title": "Apple iPhone 15 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/00e6b275-3a6a-4313-ad23-99626feebdd5"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn9search5",
+       "snippet": "# Used Apple iPhone 15 ... * 256GB, Battery Health: 90, Cycle Count: 536, Screen Is Scratched and The edge is Broken",
+       "title": "Used Apple iPhone 15 - Best Price | Fast Delivery",
+       "url": "https://najemstarcall.com/product/used-apple-iphone-15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9search6",
+       "snippet": "Iphone 15 /128 | MT Store | $550 | View → ... Apple iPhone 15 – 128GB↓ 128GB | Phonefinity | $685 | View →",
+       "title": "Apple Iphone 15 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d30b4764-d07d-4bdd-8786-c9e7ecb23cf1"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn9search7",
+       "snippet": "### Used Apple iPhone 17 Pro E-sim ... Call US 81 26 26 16",
+       "title": "Best Phone Store in Lebanon | Najem Starcall",
+       "url": "https://najemstarcall.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn9search8",
+       "snippet": "Used Apple iPhone 15 Promax ... Used Apple iPhone 16 Promax",
+       "title": "Najem Starcall Lebanon | Best Mobile Phones with Warranty & Accessories",
+       "url": "https://najemstarcall.com/shop/page/10/"
+      },
+      {
+       "type": "text_result",
+       "domain": "waradana.com",
+       "ref_id": "turn9search9",
+       "snippet": "يعتبر Joecell Store من أبرز المتاجر المتخصصة بأجهزة Apple في بيروت. ... ## Salloum Cell ... -iPhone 15",
+       "title": "محلات هواتف في لبنان وردنا -",
+       "url": "https://waradana.com/article/259750-%D9%85%D8%AD%D9%84%D8%A7%D8%AA-%D9%87%D9%88%D8%A7%D8%AA%D9%81-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn9search10",
+       "snippet": "Used Apple iPhone 15 Promax",
+       "title": "Najem Starcall Lebanon | Best Mobile Phones with Warranty & Accessories",
+       "url": "https://najemstarcall.com/shop/page/81/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn9search11",
+       "snippet": "Used Apple iPhone 15 Promax ... Used Huawei Watch Buds 2",
+       "title": "Used & Open Box Phones in Lebanon | Second-Hand & Pre-Owned | Starcall",
+       "url": "https://najemstarcall.com/product-category/used-and-open-box/page/9/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:najemstarcall.com \"Battery Health: 93%\" \"317\" \"iphone 15\" ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:najemstarcall.com \"Battery Health: 93%\" \"317\" \"iphone 15\"",
+       "site:najemstarcall.com shipping delivery policy fees Lebanon",
+       "site:olx.com.lb/ad iphone 15 128gb battery 89 530 water proof borj el barajneh December 2026"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search0",
+       "snippet": "Lebanon ... Borj el Barajneh, Beirut•1 day ago ... * Image: iphone 15 128gb water proof 💦💦 orginel like new battery 89%✅",
+       "title": "41 Mobile Phones & Accessories for Sale in Borj el Barajneh | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/borj-el-barajneh/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search1",
+       "snippet": "* Image: iphone 15 128gb water proof 💦💦 orginel like new battery 89%✅ ... Borj el Barajneh, Beirut•3 days ago ... * Image: iphone x",
+       "title": "Iphone Mobile - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone-mobile/?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search2",
+       "snippet": "* Image: iphone 15 128gb water proof 💦💦 orginel like new battery 89%✅ ... ## iphone 15 128gb water proof 💦💦 orginel like new battery",
+       "title": "Iphone 128gb - Apple Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-iphone-128gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search3",
+       "snippet": "* Image: iphone 15 128gb water proof 💦💦 orginel like new battery 89%✅ ... ## iphone 15 128gb water proof 💦💦 orginel like new battery",
+       "title": "موبايلات مستعمل in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search4",
+       "snippet": "* Image: iphone 15 128gb water proof 💦💦 orginel like new battery 89%✅ ... ## iphone 15 128gb water proof 💦💦 orginel like new battery",
+       "title": "Iphon in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/q-iphon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search5",
+       "snippet": "* Image: iphone 15 128gb water proof 💦💦 orginel like new battery 89%✅ USD 530 قابل للتفاوض ... * Image: Iphone X look iphone 15",
+       "title": "Iphone 15 في لبنان ، إعلانات مبوبة في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/ads/q-iphone-15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search6",
+       "snippet": "* Image: iphone 15 128gb water proof 💦💦 orginel like new battery 89%✅ USD 530 قابل للتفاوض ... * Image: Iphone X look iphone 15",
+       "title": "15' - موبايلات أبل للبيع في لبنان | أولكس لبنان",
+       "url": "https://www.olx.com.lb/ar/mobile-phones-accessories/mobile-phones/apple/q-15%27/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search7",
+       "snippet": "* Image: Used iphone 15 plus 128 gb *battery changed ... Borj el Barajneh, Beirut•3 days ago ... Beirut, Lebanon•3 days ago ... Adma w",
+       "title": "Iphone Mobile Phone in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/q-iphone-mobile-phone/?page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search8",
+       "snippet": "Borj el Barajneh, Beirut•4 days ago ... Beirut, Lebanon•4 days ago ... * Image: iphone 15 128gb 🔋86% 2 sim",
+       "title": "Phone Mobile in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-phone-mobile/?page=21"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search9",
+       "snippet": "* Image: iphone x ... * Image: iphone 15 128gb new ... * Image: 16 pro max 256gb water proof💦💦🔥 battery 91%🔋warrenty😍🔥🔥76950548 ... Borj el",
+       "title": "Apple. - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-apple./?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search10",
+       "snippet": "* Image: iphone 15 128gb pink USD 530 Negotiable ... Furn El Chebbak, Baabda•1 week ago",
+       "title": "Iphone Iphone - Mobile Phones for sale in Baabda | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/baabda/q-iphone-iphone/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10search11",
+       "snippet": "# Iphone 15 in Lebanon ... * Image: iphone 15 88% BH ... * Image: Iphone 15 128 gb ... USD 530 ... * Image:",
+       "title": "Iphone 15 in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-iphone-15/"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10view1",
+       "snippet": "Total lines: 889",
+       "title": "Iphone Used - Apple Mobile Phones for sale in Zgharta | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/zghorta/q-iphone-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn10view2",
+       "snippet": "Total lines: 1069",
+       "title": "128gb - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-128gb/?page=3"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://najemstarcall.com/product/used-apple-iphone-15-2/?v=20261205",
+     "action": {
+      "type": "open_page",
+      "url": "https://najemstarcall.com/product/used-apple-iphone-15-2/?v=20261205"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn11view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn11view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn11view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn11view3",
+       "snippet": "Total lines: 631",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SG7dEnfV9tWxOyAvQMYEOQ4byXsa5xo_8m3kvfLu9LLDQILb5k_7WCVDyruqHRi_mH0EyHOUsz597QL8jsIHKA",
+       "title": "Used Apple iPhone 15 price in Lebanon - Najemstarcall",
+       "url": "https://www.bromlebnen.com/p/used-apple-iphone-15-p3305390"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "http://najemstarcall.com/product/used-apple-iphone-15-2/",
+     "action": {
+      "type": "open_page",
+      "url": "http://najemstarcall.com/product/used-apple-iphone-15-2/"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn12view0",
+       "snippet": "Total lines: 528",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nHDAd2-JxOz258T14wFpRx-a594y1vZiYyJjDTe7FYXDBKPPjEo7AQY7ii7931TcSKAWnWsxlkUOkAYnBW7_3difPtxE3z1zT0BCqnMxSa4",
+       "title": "Used Apple iPhone 15 - Best Price | Fast Delivery",
+       "url": "https://najemstarcall.com/product/used-apple-iphone-15-2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn12view1",
+       "snippet": "Total lines: 889",
+       "title": "Iphone 128gb - Apple Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-iphone-128gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn12view2",
+       "snippet": "Total lines: 527",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/N6LGHKPhHbmbYkV09hKV-s8s6z_KVPAkqtQRkANx2EQJWy1zA2IkMhtO3tjDfoBtHUO7vSjcolB6j7CWuirhZsEZatOg1Bn5omjRmsJ8jlo",
+       "title": "Used Apple iPhone 15 - Best Price | Fast Delivery",
+       "url": "https://www.bromlebnen.com/go/najemstarcall.com/3305390"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn12view3",
+       "snippet": "Unable to resolve find call due to invalid ref_id argument",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "http://technodel.net/product/apple-iphone-15-128gb-open-box",
+     "action": {
+      "type": "open_page",
+      "url": "http://technodel.net/product/apple-iphone-15-128gb-open-box"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn13view0",
+       "snippet": "Total lines: 238",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CZAG7v4eu_kR1APhkakhnY_qjJPO9xLkEIslS54wvdH9wbpk4wToQ7lxHJqjNBud-WEIWB-yQO_JrSM8E0l09xLbralqE2w2d0K4VA2_Y1w",
+       "title": "Apple iPhone 15 128GB (Open Box) Price in Lebanon",
+       "url": "https://technodel.net/product/apple-iphone-15-128gb-open-box"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn13view1",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح دوّر على iPhone 15 سعة 128GB بلبنان لحدّ $550، وشوف أي عروض بتذكر نسبة البطارية وحالة الجهاز."
+    },
+    {
+     "type": "progress_message",
+     "text": "لقيت عرض من محل بيذكر نسبة البطارية ضمن الميزانية، وعم قارن تفاصيله مع العروض التانية لأنّ السعر ونسبة البطارية تغيّروا على نفس الصفحة."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:28:37.941Z",
+     "received": "2026-12-05T14:30:07.200Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:28:37.898Z",
+ "finished": "2026-12-05T14:30:07.231Z"
+}

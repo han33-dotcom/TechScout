@@ -1,0 +1,1343 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "S11",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "مرحبا، بدي تلفون كاميرته كتير منيحة، خصوصاً بالليل. ميزانيتي حوالي 500 دولار، وما عندي مشكلة إذا مستعمل بس نضيف. شو في بلبنان؟",
+   "reply": "إذا **التصوير بالليل هو الأولوية**، خياري الأول إلك هو **Google Pixel 8 Pro مستعمل نظيف**. لقيت إعلانات بلبنان حوالي **450–475$**، منها إعلان واصفه البائع إنه بحالة ممتازة مع العلبة و256GB. مراجعات الكاميرا بتشيد بأدائه بالضو الخفيف، ونسخة Pro معها زوم بصري 5x كمان. [إعلان Pixel 8 Pro بـ475$](https://www.olx.com.lb/ad/google-pixel-8-pro-256-gb-12-ram-mint-condition-ID117105188.html) · [مراجعة DXOMARK](https://www.dxomark.com/google-pixel-8-pro-camera-test/) · [مراجعة DPReview](https://www.dpreview.com/reviews/google-pixel-8-pixel-8-pro-review-two-top-smartphones-for-photography/)\n\nخيارات تانية:\n\n- **Google Pixel 8**: قيمة حلوة إذا بدك توفّر؛ لقيت إعلانات مستعمل بحوالي **215–260$**. الكاميرا الرئيسية قوية بالليل، بس ما فيه عدسة زوم مستقلة مثل الـPro. [إعلان Pixel 8](https://www.olx.com.lb/ad/google-pixel-8-8-8-256-with-3-cover-ID117106949.html) · [مراجعة الكاميرا](https://www.gsmarena.com/google_pixel_8-review-2628p5.php)\n- **Samsung Galaxy S23 Ultra**: حوالي **400–590$** حسب الحالة والإعلان. خيار أوسع بالزوم، بس إذا همّك الأساسي صور الليل العادية، بفضّل الـPixel. [إعلانات S23 Ultra](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-s23-ultra/) · [مراجعة الكاميرا](https://www.dxomark.com/samsung-galaxy-s23-ultra-camera-test/)\n- **iPhone 14 Pro**: لقيت أسعار تقريباً **500–580$**؛ يعني ممكن تلاقي واحد ضمن الميزانية، بس غالباً على الحدّ. افحص صحة البطارية وحالة العدسات منيح. [إعلانات ببيروت](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-iphone-14-pro/)\n\n**الخلاصة:** دوّر على Pixel 8 Pro بحالة ممتازة بين 450 و475$، وخلي معك مجال للتفاوض. قبل ما تدفع، جرّب كل العدسات بالليل والنهار، افحص التركيز والفيديو والبطارية والشاشة، وتأكد من الـIMEI ووضع الجمرك وشروط الضمان عند البائع. الأسعار والإعلانات بتتغيّر بسرعة.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:23:00.950Z",
+   "replied_at": "2026-12-05T14:23:50.209Z",
+   "searches": 4,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon smartphone Pixel 8 price USD Lebanon used 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon smartphone Pixel 8 price USD Lebanon used 2026",
+       "site:phonefinity.net Lebanon Samsung S24 FE price USD",
+       "Lebanon iPhone 14 Pro used price USD phone",
+       "Lebanon Xiaomi 14T Pro price USD"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn0search0",
+       "snippet": "يأتي جهاز Xiaomi 14T Pro من Xiaomi بشاشة قياس 6.67 انش وبدقة 1220x2712 بيكسل , زودت Xiaomi جهازها Xiaomi 14T Pro بمعالج ثماني النواة Octa-core",
+       "title": "سعر شاومي 14 تي برو في لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/655031/%D8%B3%D8%B9%D8%B1-%D8%B4%D8%A7%D9%88%D9%85%D9%8A-14-%D8%AA%D9%8A-%D8%A8%D8%B1%D9%88-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search1",
+       "snippet": "The going price is $1,250.00, listed by Playmegastorelb. ... New from 1,250 USD at Playmegastorelb · Used from 580 USD at Salloumcell ... Image: Salloumcell",
+       "title": "iPhone 14 Pro price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/compare/apple/iphone-14-pro-g101954"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search2",
+       "snippet": "Image: Google pixel 8 بيع او تبديل 3 ... USD 215 ... Price Type Negotiable Condition Used",
+       "title": "Google pixel 8 بيع او تبديل - Mobile Phones - 117104629",
+       "url": "https://www.olx.com.lb/ad/google-pixel-8-%D8%A8%D9%8A%D8%B9-%D8%A7%D9%88-%D8%AA%D8%A8%D8%AF%D9%8A%D9%84-ID117104629.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search3",
+       "snippet": "* Image: Iphone 14 Pro Used USD 535 Negotiable ... * Image: I phone 13 Pro 256GB Silver Battey Health 94%",
+       "title": "Apple Mobile Phones for sale in Beirut at Best Prices | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search4",
+       "snippet": "Image: Google Pixel 8 1 ... USD 260 ... 8+8/256 Used personal color sliver to green 🍏",
+       "title": "Google Pixel 8 - Mobile Phones - 117106949",
+       "url": "https://www.olx.com.lb/ad/google-pixel-8-8-8-256-with-3-cover-ID117106949.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search5",
+       "snippet": "* Lowest price ... 330 USD In stock Used ... ### Used Apple iPhone 14 Pro",
+       "title": "Used Apple Mobiles at Najemstarcall - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/najemstarcall.com/used-apple-mobiles"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search6",
+       "snippet": "# Apple iPhone 14 Pro – (E-Sim) – Used – Fully Tested - **Brand:** Apple - **SKU:** apple-iphone-14-pro-used-fully-tested - **GTIN:** n/a - **Category:** Phones &",
+       "title": "Apple iPhone 14 Pro – (E-Sim) – Used – Fully Tested – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/apple-iphone-14-pro-e-sim-used-fully-tested"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn0search7",
+       "snippet": "USD 620 Negotiable ... * Image: iphone 14 pro used ... ## Apple iPhone 13 Pro – 128GB – Black",
+       "title": "Apple Mobile Phones for sale in Lebanon at Best Prices | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/mobile-phones/apple/"
+      },
+      {
+       "type": "text_result",
+       "domain": "privatomobile.com",
+       "ref_id": "turn0search8",
+       "snippet": "Price ... The Google Pixel 11 Pro XL delivers flagship performance with Google Tensor G6, advanced Gemini AI, a professional triple-camera system and a bright",
+       "title": "Google Pixel Phones in Lebanon | Privato Mobile",
+       "url": "https://privatomobile.com/collections/google-pixel"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search9",
+       "snippet": "Home›Smartphones›Apple Phones›Apple iPhone 14 Pro 256GB (eSIM, Used) Image: Apple iPhone 14 Pro 256GB (eSIM, Used) ... Is this product available in Lebanon? ... Is",
+       "title": "Apple iPhone 14 Pro 256GB (eSIM, Used) Price in Lebanon",
+       "url": "https://technodel.net/product/apple-iphone-14-pro-256gb-esim-used"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search10",
+       "snippet": "Price ... USD 600 ... * Image: iphone 14 pro 1 terra esim for sale ... ## iphone 14 pro 1 terra esim for sale",
+       "title": "Iphone 14 Pro - Apple Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-iphone-14-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobile57.com",
+       "ref_id": "turn0search11",
+       "snippet": "# Xiaomi 14T Pro 5G Price in Lebanon – Features & Full Specifications",
+       "title": "Xiaomi 14T Pro 5G Price in Lebanon (LBP) – September 2026",
+       "url": "https://www.mobile57.com/lb/phones/-14t-pro-5g-13916"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn0search12",
+       "snippet": "<tr><td>XIAOMI</td><td>5G 2407FPN8EG 14T PRO</td><td></td><td></td><td>AZUL,GRIS,NEGRO</td><td>$14,804.30</td><td>$16,999.00</td><td></td><td></td></tr>",
+       "title": "lista14-03-2025.xls",
+       "url": "https://manuals.plus/m/ae77769cc300e3324ab5d577acb269ebcefd2a75d6cbe8c117c2fbf25d7f6362.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit13",
+       "snippet": "I'd rather buy a new one with this price ... Hbb el iPhone 16 ha2o el jded 820 $ bek she 3am tbe3 el 14",
+       "title": "IPHONE 14 Pro Used Starting from 725 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1jho0oy"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit14",
+       "snippet": "What percentage and if they will take the current price of the phone(~500usd) or the price new(999usd) vecause i saw in a post once that",
+       "title": "How does jomrok on smartphones work?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1meso2a"
+      },
+      {
+       "type": "text_result",
+       "domain": "mercycorps.org.lb",
+       "ref_id": "turn0search15",
+       "snippet": "In effect, this drastically hiked phone and internet prices across the country, as the listed prices of phone cards are in US dollars (USD). ...",
+       "title": "# Lebanon Crisis Analytics Team",
+       "url": "https://mercycorps.org.lb/wp-content/uploads/2022/08/LCAT_July-Telecoms-2022-v2.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit16",
+       "snippet": "I checked the official Apple reseller in Lebanon and, to my surprise, they had an iPhone 14 Pro Max 1 TB listed for sale. ...",
+       "title": "Finally switched back to iPhone",
+       "url": "https://www.reddit.com/r/iPhone14Pro/comments/1jrwdhw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sisthai.com",
+       "ref_id": "turn0search17",
+       "snippet": "Xiaomi 14T Pro (12GB/1TB) ... <tr><th>Spec</th><th>Xiaomi 14T Pro (12GB/1TB)</th><th>Xiaomi Mix Flip (12GB/512GB)</th></tr>",
+       "title": "#smart phone&tablet_01_25.indd",
+       "url": "https://www.sisthai.com/sis/images/web_navi/EU%20PRICE/6D0022E9F16D0022E9F1smart%20phone%26tablet_01_25_JAN_2025.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn0search18",
+       "snippet": "| Xiaomi | 14T Pro | 12GB/256GB | 5,400 | ... | Xiaomi | 14T Pro | 12GB/1TB | 7,100 |",
+       "title": "Trade_in_April_26 iStudio",
+       "url": "https://device.report/m/4a2b4a31edbd89eddad8b02771edd324d771f08484a9b91158a6f5df2e156057.pdf#page=60"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.executive-magazine.com",
+       "ref_id": "turn0search19",
+       "snippet": "February - April 2022 ... “The market is always rolling, there’s consistent demand as clients depend on technology the same way everyone depends on a",
+       "title": "February - April 2022",
+       "url": "https://www.executive-magazine.com/wp-content/uploads/2022/06/EM_February-april-2022.pdf#page=23"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn0search20",
+       "snippet": "# Smartphone Price List — Page 5 / 9 ... | Google Pixel 9a, Unlocked | Pink phone, front and back views | 128GB 8GB",
+       "title": "# Smartphone Price List — Page 5 / 9",
+       "url": "https://img1.wsimg.com/blobby/go/84d3e4a7-48be-4368-834f-97cfbfa87dae/downloads/7814b18d-7c54-448e-8cd4-849e2c41e2cb/CHNIMEX%20PRODUCTS%20CATALOG_Prohibited%20Revision.pdf?ver=1756135175154#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit21",
+       "snippet": "[Tuesday August 11 2026] [+0 votes] ... I agree about the price, as it's a grey market only phone, the importers are taking way too",
+       "title": "Pixel 11 (Pro) (XL) in Lebanon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1vldbyx/pixel_11_pro_xl_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit22",
+       "snippet": "man iam not a banker or nabih berri talking, iam js a student studying business at lau lol, but logically n financially speaking, phones should",
+       "title": "To pay or not to pay?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1xl3t4w/to_pay_or_not_to_pay/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit23",
+       "snippet": "1600 to 1700 pro max i guess a bit more than usual price has settled a bit ... 4004 usd for a phone…. ... However",
+       "title": "iPhone duo prices in Lebanon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1xfokv8/iphone_duo_prices_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit24",
+       "snippet": "iphone 14 pro max, phone speaks for itself. ... For what it’s worth I did the math, and if you upgrade your iPhone every year",
+       "title": "Asked this three months ago yet I'm bored now, so here I go again: what phone do you fellow Lebs use, and how's the experience?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1464ge1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "Like 10% of the phone's price? ... Ana jebit iPhone 13 Pro awal ma nezel La2ano bushel khaten Ntebeh Mish eSIM w khat la2 khaten",
+       "title": "If I want to pay the custom fees for a phone, how much do they need?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1nintba"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit26",
+       "snippet": "Hey there I found that the iphone 15 pro max is 2000$ Lebanon and the equivalent phone in Qatar for 1400$ .. ... These rarely",
+       "title": "Lebanese custom charge for iphone 15 pro max",
+       "url": "https://www.reddit.com/r/lebanon/comments/16sfx5k"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "The iPhone 14 Pro is officially on sale in Lebanon and from a widespread brand, so it's definitely on the database. ... I was told",
+       "title": "I present you with the biggest scam in history: cell phone customs",
+       "url": "https://www.reddit.com/r/lebanon/comments/1jfjxeo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit28",
+       "snippet": "You can get a 14 Pro max for that price of 500$. 12 pro max should only cost maybe 250$ or less. ... Im from",
+       "title": "Is the 12 PM worth it for $500? im in Lebanon and the average prices are $450-600",
+       "url": "https://www.reddit.com/r/iPhone12Pro/comments/1lqibsw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit29",
+       "snippet": "[Tuesday July 21 2026] [+14 votes] ... It's 12%, you're paying 17% tax on that thing, and no Libanpost does not care that your phone",
+       "title": "The absolute scam of phone Gemrok in Lebanon: $242 on a phone? How is this not causing public outrage?",
+       "url": "https://www.reddit.com/r/Lebanese/comments/1v2c3wf/the_absolute_scam_of_phone_gemrok_in_lebanon_242/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news30",
+       "snippet": "Best used smartphones in 2025 ... The Pixel 8a is an outstanding value phone, made better with the added savings you'll get picking it up",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZwKVck8JA4bvfi6tddhn75-845-80.jpg",
+       "title": "Best used smartphones in 2025",
+       "url": "https://www.tomsguide.com/round-up/best-used-smartphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search31",
+       "snippet": "The Xiaomi 14T and Xiaomi 14T Pro are Android smartphones developed by Xiaomi Inc, a Chinese electronics company.",
+       "title": "Xiaomi 14T",
+       "url": "https://en.wikipedia.org/wiki/Xiaomi_14T"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn0news32",
+       "snippet": "Meanwhile, the starting price of a new top of the line iPhone Pro Max could potentially rise 29%, from $1,200 to $1,550, according to a",
+       "title": "One Tech Tip: Thinking of buying a secondhand phone? Some tips on what to look for",
+       "url": "https://apnews.com/article/6b737ffdb8df39fd6d380be05b8be992"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news33",
+       "snippet": "Until recently, the previous-generation Xiaomi 14T Pro occupied the 'best value' slot in our best Xiaomi phones guide, but its successor offers a more powerful",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fLYfzhei-1ZGwsFd--4FIG88oVYEVUYyqKgd9bExYpLAHkGYVu96REbqhzGjfOpAfpkCg66rkO-vnekdU8q_b5suqPgD4-eKcsUcFS659TKPFlsBoElU2RSeFHhmkx5z",
+       "title": "Best Xiaomi phones: top Xiaomi, Poco mobiles tried and tested",
+       "url": "https://www.techradar.com/news/best-xiaomi-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search34",
+       "snippet": "Google hardware chief Rick Osterloh announced later that month that the company would begin manufacturing its Pixel phones in India beginning in 2024 with the",
+       "title": "Pixel 8",
+       "url": "https://en.wikipedia.org/wiki/Pixel_8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news35",
+       "snippet": "Still going strongWhile the Google Pixel 8 is nearly two years old, it remains an excellent phone with support for the latest Android 16. ...",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/BdvXtztjxX3mqUnp2cUBrW-1280-80.jpg",
+       "title": "Google Pixel 10 vs. Pixel 8: Is it time to upgrade?",
+       "url": "https://www.androidcentral.com/phones/google-pixel/google-pixel-10-vs-pixel-8"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn0news36",
+       "snippet": "El Xiaomi 14T Pro, por su parte, está disponible en versiones de 256, 512GB y 1TB, con estos precios: 799, 899 y 999 euros respectivamente.",
+       "thumbnail_url": "https://imagenes.elpais.com/resizer/v2/PAJVN5Z5L5HXVPHB3UDJKZDX3E.jpg?auth=b67d7770d0c4c1dc179a7dd17a3fa3e8a1df4034e8d3aa9c319ef10e7b415a25&width=500",
+       "title": "Los Xiaomi 14T y 14T Pro ya están aquí llenos de potencia y con una cámara espectacular",
+       "url": "https://cincodias.elpais.com/smartlife/smartphones/2024-09-26/xiaomi-14t-y-14t-pro-oficiales-espana.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news37",
+       "snippet": "The Google Pixel 8a is sticking around on the Google Store, but is still being sold at its full $499 retail price in the U.S.",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZyhUDHrd8jeN6a53mYhf4h-845-80.jpg",
+       "title": "Here's how Google is shaking up the A-series lineup following Pixel 9a launch",
+       "url": "https://www.androidcentral.com/phones/google-pixel/heres-how-google-is-shaking-up-the-a-series-lineup-following-pixel-9a-launch"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:bromlebnen.com used Samsung S23 Ultra Lebanon USD ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:bromlebnen.com used Samsung S23 Ultra Lebanon USD",
+       "site:olx.com.lb Google Pixel 8 Pro Lebanon used USD",
+       "Lebanon used Google Pixel 8 Pro price Lebanon",
+       "Google Pixel 8 night photography review low light camera review"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news12",
+       "snippet": "In Jacob Krol's review he found there were improvements in detail and low-light performance from both the iPhone 18 Pro Max and 18 Pro (we've",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/BXYEBbOdzW1tM0RwE9axie-W0tQPPet4zV_iCG_l_EODFZVqLDZf4mCh3FWcFckHozV7udd-bslJGwvBrWwCaH2YiGs1t_6Oh_UKuPnhQF3dWvPyF3rhdaz6a9NN4Aoa",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news13",
+       "snippet": "Display: 6.9-inch Dynamic AMOLED (3120x1440; 1-120Hz) | SoC: Snapdragon 8 Elite Gen 5 for Galaxy | RAM: 12GB / 16GB | Storage / Expandable: 256GB,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/m4V_oDL4n6uul1XyV1cgbDVihpldZ9oFA3AXfDdFmM2YP8RDkveT-Xs8SZbG5lRzd5Wfe4D_Nj_1RXFpxYzt_JcDVKtoDzUZeIta_gONTWoKTUbcgQWIioMjFpMOahVS",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news14",
+       "snippet": "The Apple iPhone 18 Pro Max is now our standout camera phone, taking over from its brilliant predecessor - but don't discount Samsung's Galaxy S26",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iGsFsLd2G4wv1uw-Xl1lWd_cstJvgB2Flb0R9w8_j7uS-rbO222s6DEve9l6DeiY4Sq9U8lQqvFJUwFOPwk5CuCYo1rRBIeumgIyJNQuk1nH5_zmhC5c2l1UDgRS5QVS",
+       "title": "The best camera phone in Australia for 2026: top handsets for photos and videos, tested by experts",
+       "url": "https://www.techradar.com/best/the-best-camera-phone-in-australia-year-top-snap-happy-handsets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news15",
+       "snippet": "Weight: 226g | Dimensions: 162.6 x 76.2 x 7.6mm | OS: Android 17 | Screen size: 6.8-inch | Resolution: 1344 x 2992 | CPU: Google",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2OuLh9_a65DK6DyH-H0Z1H9h8i1p1NM6Ccmth3SAxNRo-TnwDHLHX5eNTInc4a9PC_J07QL8JsRNaLQNT7SI6H9EWqFUn0pnz1Lhz0dJUfiP-wCo_gW07cVdw_7AJJXM",
+       "title": "The best phones in Australia in 2026: the top iPhones and Android handsets tested and recommended by experts",
+       "url": "https://www.techradar.com/news/best-phones-in-australia"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news16",
+       "snippet": "✅You want speed in changing light: the fixed 28mm f/1.7 is bright for night scenes, tunnels, and moody interiors. ... In terms of video, the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dozG7mMdm1psrFlHcTKBCS1jolKCiSv7z7hxadt7GBJd__RcRgIDgMwtBEU-rmUD6nfcdKzdE9Uw9JVtUF9gQb246O7R5sqwWUPxgG5vLqTGj-gvIPZ9sWilU5-DkqMK",
+       "title": "The best camera for street photography in 2026",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-camera-for-street-photography"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news17",
+       "snippet": "Our review also praised the flexibility of its controls, tracking and overall image quality. ... But if I'm building a professional production around one camera",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fLxOcXu1g9hPfxfxGbAT1roz0LDUnqS3kIEsE2gB96VBMJR6n9UkAoDwhcETZvdOEfRS-_DzsFBklXqcFtsF0Y3Rz809kEnpNuhEj4kurbBZuSsHYLmUPZzmnbWMLTu3",
+       "title": "Best 8K and 6K camera: high-resolution video cameras a step up from 4k",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-8k-and-6k-cameras"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search0",
+       "snippet": "Image: Google Pixel 8 Pro ( 256 Gb / 12 Ram ) Mint Condition 0 ... USD 475 ... Condition Used",
+       "title": "Google Pixel 8 Pro ( 256 Gb / 12 Ram ) Mint Condition - Mobile Phones - 117105188",
+       "url": "https://www.olx.com.lb/ad/google-pixel-8-pro-256-gb-12-ram-mint-condition-ID117105188.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn1search1",
+       "snippet": "We put the Google Pixel 8 through our rigorous DXOMARK Camera test suite to measure its performance in photo, video, and zoom quality from an",
+       "title": "Google Pixel 8 Camera test - DXOMARK",
+       "url": "https://www.dxomark.com/google-pixel-8-camera-test/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search2",
+       "snippet": "# 8 Pro in Lebanon ... * Image: google pixel 8 pro used",
+       "title": "8 Pro - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-8-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dpreview.com",
+       "ref_id": "turn1search3",
+       "snippet": "# Google Pixel 8 & Pixel 8 Pro review: software power delivers top smartphone camera performance ... Noise reduction has a slightly negative impact on",
+       "title": "Google Pixel 8 & Pixel 8 Pro review: software power delivers top smartphone camera performance | DPReview",
+       "url": "https://www.dpreview.com/reviews/google-pixel-8-pixel-8-pro-review-two-top-smartphones-for-photography/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search4",
+       "snippet": "USD 199 ... * Image: google pixel 8 pro used",
+       "title": "Used - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search5",
+       "snippet": "## Used iphone 15 plus 128 gb *battery changed ... USD 10 ... Beirut, Lebanon•2 days ago * Image: google pixel 8 pro",
+       "title": "Used Phones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-used-phones/?page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search6",
+       "snippet": "# مستعمل مستعمل in Lebanon ... New Used Refurbished ... USD 1,699 ... * Image: google pixel 8 pro",
+       "title": "مستعمل مستعمل - Google Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/q-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84-%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1search7",
+       "snippet": "### Google Pixel 8: Camera review ... On the subject of low-light photography, the Pixel 8 is probably one of the best options for night",
+       "title": "Google Pixel 8 review: simpler times | Digital Camera World",
+       "url": "https://www.digitalcameraworld.com/reviews/google-pixel-8-review-simpler-times"
+      },
+      {
+       "type": "text_result",
+       "domain": "auth-qa.olx-dubizzle.com",
+       "ref_id": "turn1search8",
+       "snippet": "* Image: Google Pixel 8 Pro 128GB Bay Blue",
+       "title": "Used in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://auth-qa.olx-dubizzle.com/q-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gsmarena.com",
+       "ref_id": "turn1search9",
+       "snippet": "Image: Google Pixel 8 review ... The Pixel 8's main camera does a great job in low-light as well. ... Low-light samples, main camera (2x",
+       "title": "Google Pixel 8 review: Camera",
+       "url": "https://www.gsmarena.com/google_pixel_8-review-2628p5.php"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search10",
+       "snippet": "* Image: google pixel 8 pro used ... USD 450",
+       "title": "Used Mobile Phone - Mobile Phones & Accessories for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/beirut/q-used-mobile-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search11",
+       "snippet": "Beirut, Lebanon ... * Image: google pixel 9 pro fold black used ... * Image: google pixel 8 with pixel buds A",
+       "title": "Last Price - Google Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/google/beirut/q-last-price/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube18",
+       "snippet": "# #MadeByGoogle '23: Pixel 8 and Pixel 8 Pro Camera ... 🌸 Better Macro Focus¹, better low light telephoto⁴, and selfie cam with autofocus ...",
+       "title": "#MadeByGoogle ‘23: Pixel 8 and Pixel 8 Pro Camera - YouTube",
+       "url": "https://www.youtube.com/watch?v=anYyB4JHs9g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube19",
+       "snippet": "# Google Pixel 8 Camera Test in 2026 🔥 | Videography, Portraits & Night Shots ... • Night Mode / Low Light Shots ... #Pixel8",
+       "title": "Google Pixel 8 Camera Test in 2026 🔥 | Videography, Portraits & Night Shots - YouTube",
+       "url": "https://www.youtube.com/watch?v=eR8Ys7fzOA0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit20",
+       "snippet": "Definitely worse than the 3/3XL (took a comparison with my 3 and 7 Pro just last night, HUGE difference between the quality), but not unusable.",
+       "title": "Received my Pixel 8 today, over all it's a great phone. But Front camera is a miss",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/172b91c"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn1search21",
+       "snippet": "## Product review ... Product photograph of the Google Pixel 8, showing two views of the black/charcoal phone against a white background. ... The rear",
+       "title": "# Google Pixel 8",
+       "url": "https://manuals.plus/m/4087a9c9563b84318c238e3595193e99962bb29f64a64c8d4bd8d5441349ceea.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit22",
+       "snippet": "When taking pictures with low light using Pixel 8, black rectangles appear in the photos in Night Sight mode. ... Though seriously I've never heard",
+       "title": "Problem with Pixel 8 camera in Night Sight mode",
+       "url": "https://www.reddit.com/r/pixel_phones/comments/1kxjw2j"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit23",
+       "snippet": "I have Iphone 13 pro 128gb got it 2 years ago from France. ... If your phone doesn't have an authorized reseller like Google Pixel,",
+       "title": "MoF costum fees",
+       "url": "https://www.reddit.com/r/lebanon/comments/1unxvyu/mof_costum_fees/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit24",
+       "snippet": "Also, are there any YouTube channels, Instagram pages, or creators who teach or share mobile photography techniques especially with Pixel phones? ... But there are",
+       "title": "Pixel 8 ideal camera settings and photography tips",
+       "url": "https://www.reddit.com/r/pixelography/comments/1lsvtyy"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit25",
+       "snippet": "Astrophotography mode on 7a, the camera module is exactly the same as in 8a, you should put your phone against something/put it on a tripod",
+       "title": "Is this the camera problem or am I doing it wrong",
+       "url": "https://www.reddit.com/r/pixel_phones/comments/1jrq6on"
+      },
+      {
+       "type": "text_result",
+       "domain": "www-graphics.stanford.edu",
+       "ref_id": "turn1search26",
+       "snippet": "spite the mismatch between camera and human capabilities. ... The fundamental difficulty of low-light photography is that the ... to the public in November 2018",
+       "title": "Handheld Mobile Photography in Very Low Light",
+       "url": "https://www-graphics.stanford.edu/papers/night-sight-sigasia19/night-sight-sigasia19.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vivadoo.com",
+       "ref_id": "turn1search27",
+       "snippet": "| Used cars | 2,923 | $6,900 | $4,350 – $13,500 | −4.5% | −7.1% | ... | Apartments for sale — Lebanon | 2,988",
+       "title": "# Vivadoo market report — October 2026",
+       "url": "https://www.vivadoo.com/en/classifieds/api/market-report-pdf?month=2026-10#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "webcdn.cox.com",
+       "ref_id": "turn1search28",
+       "snippet": "| Processor and Memory | Google Tensor G3; 8 GB RAM | Google Tensor G2; 8 GB RAM | Google Tensor G3; 12 GB RAM",
+       "title": "[EXT] Pixel 8 and Pixel 8 Pro | Infosheet | EN-US",
+       "url": "https://webcdn.cox.com/content/dam/cox/residential/support/Mobile/Print_Media/Pixel8_8Pro_Datasheet.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit29",
+       "snippet": "Camera set to automatic mode, ultra HDR and astrophotography enabled. ... I think the automatic night sight kicks in (if the photo takes more than",
+       "title": "Pixel 8 weird noise/glow on photos",
+       "url": "https://www.reddit.com/r/Pixel8phones/comments/1ilajfb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit30",
+       "snippet": "(Pixel 8) I see some Pixel astrophotography photos that are just mesmerizing, and then there's my backyard photos. ... Yeah, unfortunately my neighbors don't ever",
+       "title": "How to get better at taking night sky photos with Pixel 8?",
+       "url": "https://www.reddit.com/r/pixelography/comments/18ndvne"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit31",
+       "snippet": "My pixel 8 takes HORRIBLE quality videos at night with the back camera. ... Camera sensors work better with lower frame rates in low-light environments",
+       "title": "Pixel 8 TERRIBLE videos at night",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1jly0ci"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit32",
+       "snippet": "Is this color bleeding and noisy video normal for Pixel 8? Happens only with ultrawide lens and relatively low light conditions. ... This looks like",
+       "title": "Noisy videos",
+       "url": "https://www.reddit.com/r/pixel_phones/comments/1hdkn9h"
+      },
+      {
+       "type": "text_result",
+       "domain": "kiciman.org",
+       "ref_id": "turn1search33",
+       "snippet": "Wednesday, November 14, 2018 ... Night Sight is a new feature of the Pixel Camera app that lets you take sharp, clean photographs in very",
+       "title": "Fairness-aware Machine Learning: Practical Challenges and Lessons Learned",
+       "url": "https://kiciman.org/wp-content/uploads/2019/06/MILA2019FairnessTutorial.pdf#page=163"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit34",
+       "snippet": "Hi all, does this happen to your pixel 8 wide angle camera during low light condition? ... It is even worse when switch to night",
+       "title": "Pixel 8 - View Finder In Low Light",
+       "url": "https://www.reddit.com/r/pixel_phones/comments/17ps729"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit35",
+       "snippet": "The camera falls apart in terms of zoom after 4x in daylight and 3x in night time. I wish it had a telephoto lens so",
+       "title": "Pixel 8 Short Review- Simply amazing!",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1e4vbcx"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit36",
+       "snippet": "My Pixel 8 pro mąkę shitty pictutes on night mode ... This was taken while in complete darkness, only with a single light pole about",
+       "title": "I love my Pixel.🙂‍↕️",
+       "url": "https://www.reddit.com/r/pixel_phones/comments/1jdib8q"
+      },
+      {
+       "type": "text_result",
+       "domain": "science.nasa.gov",
+       "ref_id": "turn1search37",
+       "snippet": "It is automatically enabled in the *Night Sight* mode when the camera senses the light conditions are very low. ... The Milky Way captured using",
+       "title": "A Guide to Smartphone Astrophotography",
+       "url": "https://science.nasa.gov/wp-content/uploads/2023/09/Astrophotography_Guide.pdf?emrc=667fcf0da7337#page=51"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news38",
+       "snippet": "In a reveal that should surprise absolutely no one, the selfie camera shots from Pixel 9a and Pixel 8a look almost identical. ... Checking some",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/p9ojR7uw5VXxc9qZb4AANJ-845-80.jpg",
+       "title": "I put the Pixel 9a and Pixel 8a through a 9-round, 100-photo camera face-off - and the results were surprising",
+       "url": "https://www.tomsguide.com/phones/google-pixel-phones/i-put-the-pixel-9a-and-pixel-8a-through-a-9-round-100-photo-camera-face-off-and-the-results-were-surprising"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search39",
+       "snippet": "DXOMARK Camera Overall Score is the headline number reported for each tested device, and consists of a proprietary combination of DXOMARK Camera Photo, and DXOMARK",
+       "title": "DxOMark",
+       "url": "https://en.wikipedia.org/wiki/DxOMark"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn1news40",
+       "snippet": "Google surprises Pixel 8 owners with a major camera upgrade ... This update overhauls the interface and brings back the popular Photo Sphere experience (sort",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hUo2ajk5m-oPkDKUu2_KX592ve3tMvsQ-QLQrZoiVxrKGuqUnb45-IFXWD1EsZWvmrTj5vUJYp8lDLpp2CEZ2VYHsCWG45lAfIBxW68rv7deItWCHpXloTh2gmz0lECH",
+       "title": "Google surprises Pixel 8 owners with a major camera upgrade",
+       "url": "https://www.androidcentral.com/phones/google-pixel/google-surprises-pixel-8-owners-with-a-major-camera-upgrade"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search44",
+       "snippet": "However, in October 2023, coinciding with the release of the Pixel 8 series, it was renamed to Pixel Camera and became officially supported only on",
+       "title": "Pixel Camera",
+       "url": "https://en.wikipedia.org/wiki/Pixel_Camera"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:olx.com.lb \"S23 Ultra\" \"USD\" Lebanon Used ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:olx.com.lb \"S23 Ultra\" \"USD\" Lebanon Used",
+       "site:bromlebnen.com/compare Samsung Galaxy S23 Ultra Lebanon used",
+       "site:olx.com.lb \"iPhone 14 Pro\" used Lebanon USD 2026",
+       "Samsung Galaxy S23 Ultra low light camera review night photo review"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news12",
+       "snippet": "In Jacob Krol's review he found there were improvements in detail and low-light performance from both the iPhone 18 Pro Max and 18 Pro (we've",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/L9xUNHO3ai2-ayDcglQu_Iz_Kc9GPBFfmLqzvl7CP7d6yyd0txdOYeIytYWpYBhwhcdMeyW961uBtgDiV2pYpYHBZzm3rI2VatRBJJb7ePSMoajCpGOjwSxxWTDckBsc",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news13",
+       "snippet": "Display: 6.9-inch Dynamic AMOLED (3120x1440; 1-120Hz) | SoC: Snapdragon 8 Elite Gen 5 for Galaxy | RAM: 12GB / 16GB | Storage / Expandable: 256GB,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Me2twrK2Xifw5OxXDSIwKG2Hf4u1xDp9L4UMgwdYbR3dtwruND2g4p61tDg99ZMMgPSE36K2uRLdi2_aqwyEl7GX_4aPdjuAO9Nm-bvvZZk8IKlvklpMx0hLT1IzvvED",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news14",
+       "snippet": "Read our full Samsung Galaxy S26 Ultra review ... Release date: October 2025 | Main camera resolution: 50MP | Main sensor size: 1/1.3\" | Main",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Az83b7Bzr8nHbcfAAZg8kBSHuHRgKUKYxMklMfDuQQidM2pnf8Rf7YPgHRBSgu9b-xr_Jb8W_erRJzkLDjqriPvnnF6BWJAY9KESco7WV-20JbZFCdiD0je3uBYkJy-P",
+       "title": "The best camera phone in Australia for 2026: top handsets for photos and videos, tested by experts",
+       "url": "https://www.techradar.com/best/the-best-camera-phone-in-australia-year-top-snap-happy-handsets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn2news15",
+       "snippet": "The main camera sports a 1/1.56-inch Sony LYT-710 sensor, while the ultrawide and telephoto cameras have Samsung sensors. ... The Google Pixel 11 and Samsung",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SNj2D7hJeLwKuocGY8GDtQgorTfIEQZBJ3xdmr0zUJIz8aDANqZjKQKnNs9P0tRPcFq1Dnz0sGt4UxIg2cS13kt251MpnSk2kjThKcAnm6YdJdGxE4i7ktDUno2jGx3I",
+       "title": "Motorola Edge 70 Pro review: 4x 50MP cameras, a huge battery and barely 7mm thick",
+       "url": "https://www.digitalcameraworld.com/tech/android-phones/motorola-edge-70-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news16",
+       "snippet": "[Image 2: Samsung Galaxy S26 Ultra REVIEW] ... Weight: 214g | Dimensions: 163.6 x 78.1 x 7.9 mm | OS: Android 16 | Screen size:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wLudaYEAALc3xd07ai_dVPRbVlyIhqKsTlX8LLmvbU8FypisyBaxv2Q7F49jYIcWaxEdtdpQLUaCSyg5FEohXnuwDvYlbWIBIXY3Vyvcrx4dmjnwJYXFnN_xHStiLTJp",
+       "title": "The best phones in Australia in 2026: the top iPhones and Android handsets tested and recommended by experts",
+       "url": "https://www.techradar.com/news/best-phones-in-australia"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news17",
+       "snippet": "And you can't really go wrong with either handset, as our Samsung Galaxy S26 review awarded it four stars, while our Samsung Galaxy S26 Ultra",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/GJ4KVw8Rov7lQIwrENOcvy7NrJTjelyBUIaAPXS4lUsTRlDeY9sp8dZL4UZINkNnZwSgxHk_aUACGxfxfzuIVYtYnRWd-yYTHgFY3P6YFE5bW6t1pJsl1i5vtx4M02na",
+       "title": "These record-low Samsung Galaxy S26 prices are the best Cyber Monday deals I've seen so far",
+       "url": "https://www.techradar.com/phones/these-cyber-monday-samsung-deals-on-the-galaxy-s26-ultra-and-galaxy-s26-are-the-best-ive-ever-seen-but-theyre-ending-soon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search0",
+       "snippet": "# S23 Ultra in Lebanon ... * Image: SAMSUNG GALAXY S23 Ultra 1TB USED",
+       "title": "S23 Ultra - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-s23-ultra/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search1",
+       "snippet": "* Image: used Mobile Phone USD 40 Negotiable ... * Image: Iphone 14 Pro Used ... Antelias, Metn•6 hours ago",
+       "title": "Used Mobile Phones - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-used-mobile-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search2",
+       "snippet": "New Used Refurbished ... USD 600 ... * Image: iphone 14 pro 1 terra esim for sale",
+       "title": "Iphone 14 Pro - Apple Mobile Phones for sale in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-iphone-14-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gadgets360.com",
+       "ref_id": "turn2search3",
+       "snippet": "In low light, image quality from the telephoto camera is impressive till 3X zoom with noise well in control. ... Samsung Galaxy S23 Ultra low-light",
+       "title": "Samsung Galaxy S23 Ultra Review: In a League of Its Own | Gadgets 360",
+       "url": "https://www.gadgets360.com/mobiles/reviews/samsung-s23-ultra-camera-review-specifications-price-in-india-vs-iphone-14-pro-3811260"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2search4",
+       "snippet": "Image: Samsung Galaxy S23 Ultra camera sample low light zoom 06x 1x 3x 10x 100x ... While the previous samples with shot with the standard",
+       "title": "Samsung Galaxy S23 Ultra review: indomitable showman | TechRadar",
+       "url": "https://www.techradar.com/reviews/samsung-galaxy-s23-ultra"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search5",
+       "snippet": "USD 650 Negotiable ... * Image: iphone 13 pro 256gb used ... * Image: I Phone 11 Pro Max ( 256 GB Memory) used like",
+       "title": "Apple Phones in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/q-apple-phones/?page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn2search6",
+       "snippet": "With a DXOMARK Camera score of 140, the Samsung Galaxy S23 Ultra achieved a very good result in our camera tests. ... Samsung Galaxy S23",
+       "title": "Samsung Galaxy S23 Ultra Camera test | DXOMARK",
+       "url": "https://www.dxomark.com/samsung-galaxy-s23-ultra-camera-test/"
+      },
+      {
+       "type": "text_result",
+       "domain": "indianexpress.com",
+       "ref_id": "turn2search7",
+       "snippet": "Samsung is promising drastic improvements to Portraits, low-light selfies and photos taken at night. ... Image: Samsung Galaxy S23 Ultra review This shot taken with",
+       "title": "Samsung Galaxy S23 Ultra review",
+       "url": "https://indianexpress.com/article/technology/tech-reviews/samsung-galaxy-s23-ultra-review-8433322/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search8",
+       "snippet": "# Iphone 14 in Lebanon ... USD 429 ... * Image: Iphone 14 pro 1 Tb battery health 100%",
+       "title": "Iphone 14 in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-iphone-14/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search9",
+       "snippet": "# Iphone 14 in Lebanon ... USD 500 ... Zalka, Metn•6 days ago ... * Image: USED Iphone 14 pro/promax",
+       "title": "Iphone 14 - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-iphone-14/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidauthority.com",
+       "ref_id": "turn2search10",
+       "snippet": "Image: Samsung Galaxy S23 Ultra camera skyline 1 Galaxy S23 Ultra Image: Samsung Galaxy S23 Ultra camera skyline night mode 1 Galaxy S23 Ultra -",
+       "title": "Samsung Galaxy S23 Ultra camera shootout vs iPhone and Pixel",
+       "url": "https://www.androidauthority.com/samsung-galaxy-s23-ultra-camera-shootout-which-phone-claims-1-3301413/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn2search11",
+       "snippet": "Image: Taking a photo with the Samsung Galaxy S23 Ultra ... Both during the day and at night, the S23 Ultra's front-facing camera has superb",
+       "title": "Samsung Galaxy S23 Ultra camera review: More megapixels isn't always better | Android Central",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy-s23-ultra-camera-review-more-megapixels-isnt-always-better"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn2search18",
+       "snippet": "This is ideal for pictures or videos of scenery or pictures or videos taken at night. ... This determines how much light the camera’s sensor",
+       "title": "SAMSUNG SM-S918B Series Galaxy S23 Ultra Smart Phone User Guide",
+       "url": "https://device.report/m/1da8d3584de9dda8c03d6be63e35b4a3f203b0e56c3b24583e03550b7521ed9e_optim.pdf#page=84"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.cenoteka.rs",
+       "ref_id": "turn2search19",
+       "snippet": "A camera preview showing a village beside water, with two fingers touching the screen and a curved arrow pointing from the left side of the",
+       "title": "Uputstvo za upotrebu (EN) SAMSUNG Galaxy S23 Ultra 8/256GB Lavander",
+       "url": "https://api.cenoteka.rs/uploads/2023/12/uputstvo-za-upotrebu-en-samsung-galaxy-s23-ultra-8-256gb-lavander-658c00aa808b5.pdf#page=73"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn2search20",
+       "snippet": "Night mode Take a picture in low-light conditions, without using the flash.",
+       "title": "SAMSUNG SM-S911B Galaxy S23 Ultra Enterprise Edition User Guide",
+       "url": "https://device.report/m/0d0f87881312ce6528ce4422af8e6211f8c106504989177e3f48e3801214a200_optim.pdf#page=77"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.tehnoteka.rs",
+       "ref_id": "turn2search21",
+       "snippet": "Illustration of a camera preview image with an AF/AE frame being dragged from left to right by two fingers/hands. ... # Night mode Take a",
+       "title": "Uputstvo za upotrebu (EN) SAMSUNG Galaxy S23 Ultra 8/256GB Green",
+       "url": "https://api.tehnoteka.rs/uploads/2023/12/uputstvo-za-upotrebu-en-samsung-galaxy-s23-ultra-8-256gb-green-658c02b6bc140.pdf#page=73"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.cenoteka.rs",
+       "ref_id": "turn2search22",
+       "snippet": "Illustration of a camera preview showing a lakeside village, houses, trees and mountains. ... ## Night mode Take a picture in low-light conditions, without using",
+       "title": "Uputstvo za upotrebu (EN) SAMSUNG Galaxy S23 Ultra 8/256GB Cream",
+       "url": "https://api.cenoteka.rs/uploads/2023/12/uputstvo-za-upotrebu-en-samsung-galaxy-s23-ultra-8-256gb-cream-658bfc7a4872b.pdf#page=73"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube23",
+       "snippet": "# Samsung Galaxy S23 Ultra full review ... The Samsung Galaxy S23 Ultra is finally here, bringing camera tweaks here and a new chipset there,",
+       "title": "Samsung Galaxy S23 Ultra full review - YouTube",
+       "url": "https://www.youtube.com/watch?v=XUkV3RsjGrs"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.cenoteka.rs",
+       "ref_id": "turn2search24",
+       "snippet": "Illustration of a camera preview showing a photograph of a lakeside village with mountains in the background. ... ## Night mode Take a picture in",
+       "title": "Uputstvo za upotrebu (EN) SAMSUNG Galaxy S23 Ultra 12/512GB Green",
+       "url": "https://api.cenoteka.rs/uploads/2023/12/uputstvo-za-upotrebu-en-samsung-galaxy-s23-ultra-12-512gb-green-658c00f5c2eca.pdf#page=73"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube25",
+       "snippet": "Here is the low light camera test of the Galaxy S23 Ultra vs iPhone 14 Pro Max After the software updates. The first major software",
+       "title": "Galaxy S23 Ultra vs iPhone 14 Pro Max Camera Test After Updates (Night Time) - YouTube",
+       "url": "https://www.youtube.com/watch?v=La00yV9PJ1w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit26",
+       "snippet": "I have an S23 Ultra. ... Especially the front camera suck at this. ... Focus at night / low light with objects in movement is",
+       "title": "S23 Ultra night photos are pathetic",
+       "url": "https://www.reddit.com/r/samsunggalaxy/comments/1v26uhd/s23_ultra_night_photos_are_pathetic/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit27",
+       "snippet": "In low light they become quite significant. ... Which one do you think was taken with the stock Samsung camera on the S23 Ultra, and",
+       "title": "Camera quality drop after updates on S23 Ultra, GCam comparison what do you think?",
+       "url": "https://www.reddit.com/r/GalaxyS23Ultra/comments/1rstljl/camera_quality_drop_after_updates_on_s23_ultra/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit28",
+       "snippet": "One thing I hate about the s23 ultra is that they've absolutely nerfed it's cameras from good in low light conditions to almost unusable. ...",
+       "title": "Poor night sky photos",
+       "url": "https://www.reddit.com/r/GalaxyS23Ultra/comments/1hn0888"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit29",
+       "snippet": "And it clicks better low light photos than s23 ultra. ... The s23 Ultra as far as I know clicked shit photo compared to my",
+       "title": "Disappointed with 1x photos under low light",
+       "url": "https://www.reddit.com/r/GalaxyS23Ultra/comments/191p59b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit30",
+       "snippet": "S23 ultra is overall a balanced camera. ... For night photos where there is really little light, we must find the appropriate balance between raising",
+       "title": "📸The S23U still has one of the best cameras",
+       "url": "https://www.reddit.com/r/GalaxyS23Ultra/comments/1m2ni0g/the_s23u_still_has_one_of_the_best_cameras/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit31",
+       "snippet": "The camera now takes pretty mediocre shots especially in low light when compared to other S23U which is on OneUI 5.1 ... Yes, they ask",
+       "title": "Has samsung degraded the camera quality on S23 Ultra?",
+       "url": "https://www.reddit.com/r/GalaxyS23Ultra/comments/1cgovwf/has_samsung_degraded_the_camera_quality_on_s23/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit32",
+       "snippet": "I realised that during the night photos with night mode on and off, S24 Ultra adds a lot of white light noise and light spot",
+       "title": "Disappointed with night but days are awesome",
+       "url": "https://www.reddit.com/r/GalaxyS24Ultra/comments/1g9lfub"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit33",
+       "snippet": "I just got my S23 Ultra last night. ... Based on all the reviews, I am quite confident on the camera's capability, except for the",
+       "title": "S23 Ultra Camera - Low Light Motion Blur Test",
+       "url": "https://www.reddit.com/r/GalaxyS23/comments/135xzbn"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit34",
+       "snippet": "Well, I've only had my S23 Ultra for 2 weeks, and I do a lot of abstract night shots with other Samsung phones, and I",
+       "title": "photography in poorly lit environments",
+       "url": "https://www.reddit.com/r/GalaxyS23Ultra/comments/13lmsrt"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit35",
+       "snippet": "I have taken better night pics than these even on my old s7edge ... Yes but were they in pitch darkness, I own an S23",
+       "title": "Night mode goes Brrrr💨💨",
+       "url": "https://www.reddit.com/r/GalaxyS23Ultra/comments/1hyz4za"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit36",
+       "snippet": "* Accurate autofocus in both photo and video ... * Occasional underexposure of faces in low-light video ... Well this year I need a phone",
+       "title": "Samsung Galaxy S23 Ultra Camera test | DXOMARK",
+       "url": "https://www.reddit.com/r/Android/comments/118l8po"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit37",
+       "snippet": "I love all my camera's and always had a struggle with phone cameras. But ever since I got the S23 Ultra, man, I've been having",
+       "title": "I love all my camera's but this phone tho...",
+       "url": "https://www.reddit.com/r/GalaxyS23Ultra/comments/155lkuo"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search38",
+       "snippet": "* Night (enhanced from Flash, September 2019) ... DXOMARK's Camera Video score includes six of the same sub-scores as DXOMARK's Mobile Photo score (Exposure, Colour,",
+       "title": "DxOMark",
+       "url": "https://en.wikipedia.org/wiki/DxOMark"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn2news39",
+       "snippet": "Samsung Galaxy S23 Ultra, released back in 2023, was praised for its camera prowess. ... A Galaxy S23 FE user has also noted that the",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/FUkkoWJbS2VPXTkQjmmExL-1280-80.jpg",
+       "title": "Galaxy S23 users report drop in camera performance after One UI 7 update",
+       "url": "https://www.androidcentral.com/apps-software/android-os/galaxy-s23-ultra-users-report-drop-in-camera-performance-after-one-ui-7-update"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search44",
+       "snippet": "Camera phone ... This especially helps during video recording in low light, given that the frame rate of the video limits how long each frame",
+       "title": "Camera phone",
+       "url": "https://en.wikipedia.org/wiki/Camera_phone"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Google Pixel 8 Pro review night photos low light camera review DXOMARK ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Google Pixel 8 Pro review night photos low light camera review DXOMARK",
+       "iPhone 14 Pro camera review night photos video low light review"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news12",
+       "snippet": "In Jacob Krol's review he found there were improvements in detail and low-light performance from both the iPhone 18 Pro Max and 18 Pro (we've",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VrEveJ3nKJ8nhzG1-FS-UImJjACwsGF-fYgFj8kwNZG7k1gC6HmDRaw8l9xRyewJl4ZgLM2NsTGWkU9rW3GP_Mp6UPEBuZoM2pqLXiwQTHkzQPfzCk1HcUTz_nmf35CI",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news13",
+       "snippet": "Display: 6.9-inch Dynamic AMOLED (3120x1440; 1-120Hz) | SoC: Snapdragon 8 Elite Gen 5 for Galaxy | RAM: 12GB / 16GB | Storage / Expandable: 256GB,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2jmwuWejOzCdzAsNAPl0OMb3yddoEaIwz0cLJnCzww_07yHF9vHsd2HnJfppkSoW9GIagTJrjHP6rEyTpOBC2CP6NLBeqDrQRCf2SJwU2ghBGkIWx5djo2uGVmZtr7EC",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn3news14",
+       "snippet": "The upgraded image stabilisation system makes slower shutter speeds more achievable handheld, bolstering the camera's capabilities in low light - and this is further aided",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dLqf5OLz62Nij_ozO-5qvNzCTRLtfR7phdvGYn-2uTFsdqlkhgFfAab6LYb-qZ0o1V2hLcwFkUNPJrQ8jBt3dbjKrLXux6eatJJfmHJCuldO6G2MChpXBuS6Kh4hhsZS",
+       "title": "The best camera for street photography in 2026",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-camera-for-street-photography"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn3news15",
+       "snippet": "I tend to fumble with the one on my Google Pixel, and it being one button you can press at the top or button to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KrQwlZxPmob_bT0Tn3Um7a9JsyxxCm032cIogErBdVGuNRR6VWPF4Wdgb95qklOOQnmEN-4xIeQjFSYfBMtSIepbE5fIsJab3n5DSR96PF16ckku1WNBsqjX0dWiFFLz",
+       "title": "Motorola Edge 70 Pro review: 4x 50MP cameras, a huge battery and barely 7mm thick",
+       "url": "https://www.digitalcameraworld.com/tech/android-phones/motorola-edge-70-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news16",
+       "snippet": "You can choose from ƒ/1.48, ƒ/1.8, ƒ/2.8, or ƒ/4.0 for more flexibility with how much light you want in your photos. ... The Google Pixel",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HLCQrGd2n4YSpQTsDyWE-STwuBJrmFbnxV4mzIYWU3ch3hswoUc2-uUxnmdtQMtX_jP7lo97nGKQYXc-fCJnXjSGU68ZKHnVb77wfUk5MRML9IFOdJFMfLgRN-tjEXaE",
+       "title": "The best phones in Australia in 2026: the top iPhones and Android handsets tested and recommended by experts",
+       "url": "https://www.techradar.com/news/best-phones-in-australia"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn3search0",
+       "snippet": "We put the Google Pixel 8 Pro through our rigorous DXOMARK Camera test suite to measure its performance in photo, video, and zoom quality from",
+       "title": "Google Pixel 8 Pro Camera test | DXOMARK",
+       "url": "https://www.dxomark.com/google-pixel-8-pro-camera-test/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn3search1",
+       "snippet": "We put the Apple iPhone 14 Pro through our rigorous DXOMARK Camera test suite to measure its performance in photo, video, and zoom quality from",
+       "title": "Apple iPhone 14 Pro Camera test | DXOMARK",
+       "url": "https://www.dxomark.com/apple-iphone-14-pro-camera-test-results/"
+      },
+      {
+       "type": "text_result",
+       "domain": "corp.dxomark.com",
+       "ref_id": "turn3search2",
+       "snippet": "* Pleasant color rendering from outdoor conditions to very low-light conditions, in both photo and video ... Read the test results Google Pixel 8 Pro",
+       "title": "Google Pixel 8 Pro - DXOMARK",
+       "url": "https://corp.dxomark.com/smartphones/Google/Pixel-8-Pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "petapixel.com",
+       "ref_id": "turn3search3",
+       "snippet": "Image: iPhone 14 Pro Review Ultra-Wide, Captured in Night Mode Image: iPhone 14 Pro Review Main Camera, Captured in Night Mode ... It’s usable with",
+       "title": "Apple iPhone 14 Pro Review: The Only Camera You Really Need | PetaPixel",
+       "url": "https://petapixel.com/2022/10/06/apple-iphone-14-pro-review-the-only-camera-you-really-need/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dpreview.com",
+       "ref_id": "turn3search4",
+       "snippet": "Google Pixel 8 Pro, standard mode Google Pixel 8 Pro, Night Sight ... Overall, the Pixel 8 Pro ultra-wide delivers some of the best low-light",
+       "title": "Google Pixel 8 & Pixel 8 Pro review: software power delivers top smartphone camera performance | DPReview",
+       "url": "https://www.dpreview.com/reviews/google-pixel-8-pixel-8-pro-review-two-top-smartphones-for-photography/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gadgets360.com",
+       "ref_id": "turn3search5",
+       "snippet": "Low-light shots are said to be another big area of improvement for the iPhone 14 Pro and Pro Max – 2-3X depending on which camera",
+       "title": "iPhone 14 Pro Review: Islands in the Screen | Gadgets 360",
+       "url": "https://www.gadgets360.com/mobiles/reviews/iphone-14-pro-review-price-india-dynamic-island-a16-bionic-48-megapixel-camera-performance-3432554"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.slashgear.com",
+       "ref_id": "turn3search6",
+       "snippet": "At night, the iPhone 14 Pro performs rather well. The notable exception to that is the selfie camera which is grainy in both stills and",
+       "title": "iPhone 14 Pro Review: Major Minor Upgrades",
+       "url": "https://www.slashgear.com/1031147/iphone-14-pro-review-major-minor-upgrades/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn3search7",
+       "snippet": "The Google Pixel 8 Pro also delivers the best photo in lower light scenarios almost every single time. ... The difference between the ultrawide camera",
+       "title": "I've taken 100,000 photos with smartphones. The Pixel 8 Pro is the best | Android Central",
+       "url": "https://www.androidcentral.com/phones/google-pixel-8-pro-camera-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn3search8",
+       "snippet": "### iPhone 14 Pro camera review ... On top of an excellent portrait mode on the new iPhone 14 Pro, complete with impressive layer detection",
+       "title": "Apple iPhone 14 Pro review: pocketable and powerful | Digital Camera World",
+       "url": "https://www.digitalcameraworld.com/reviews/apple-iphone-14-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3search9",
+       "snippet": "I’m not a huge fan of the Pixel 6 Pro’s photo. ... In this case, Apple’s Night mode has surpassed Google’s Night Sight — and",
+       "title": "iPhone 14 Pro review | Tom's Guide",
+       "url": "https://www.tomsguide.com/reviews/iphone-14-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3search10",
+       "snippet": "## Google Pixel 8 Pro review: Cameras ... * Upgrades on every camera, especially telephoto ... Compared to my iPhone 15 Pro Max, some photos",
+       "title": "Google Pixel 8 Pro review: making more out of your phone | TechRadar",
+       "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-8-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.notebookcheck.net",
+       "ref_id": "turn3search11",
+       "snippet": "Overall, the iPhone 14 Pro is able to capture many details under low-light conditions, provided the camera app is allowed to automatically increase the exposure",
+       "title": "Apple iPhone 14 Pro review - The Apple smartphone is ready for the island - Notebookcheck Review",
+       "url": "https://www.notebookcheck.net/Apple-iPhone-14-Pro-review-The-Apple-smartphone-is-ready-for-the-island.659550.0.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "dalnoboy.net",
+       "ref_id": "turn3search18",
+       "snippet": "The wide and telephoto cameras also seem to produce much better photos in low-light conditions.Here are some sample images from the iPhone 14 Pro Max:As",
+       "title": "Camera details iphone 14",
+       "url": "https://dalnoboy.net/data/filestorage/upload/files/afdd8092-b5ed-4976-b27d-8f68db42761b.pdf#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube19",
+       "snippet": "Welcome to the iPhone 14 Pro Low Light camera review. ... This video also includes a good number of ultrawide photos in the lowlight and",
+       "title": "iPhone 14 Pro Night Camera Test - YouTube",
+       "url": "https://www.youtube.com/watch?v=1M8TFLn-pfI"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube20",
+       "snippet": "# Apple iPhone 14 Pro review ... 09:11 - Low-light photo quality ... 12:26 - Low-light video quality",
+       "title": "Apple iPhone 14 Pro review - YouTube",
+       "url": "https://www.youtube.com/watch?v=VpAP2EFmOck"
+      },
+      {
+       "type": "text_result",
+       "domain": "fcc.report",
+       "ref_id": "turn3search21",
+       "snippet": "Summary: Learn how to use Night mode on your iPhone camera to brighten shots in low-light situations. ... - *iPhone 15 Pro, iPhone 15 Pro",
+       "title": "Job Title",
+       "url": "https://fcc.report/FCC-ID/BCG-E8668A/7596380.pdf#page=148"
+      },
+      {
+       "type": "text_result",
+       "domain": "fcc.report",
+       "ref_id": "turn3search22",
+       "snippet": "Night mode is also available in Portrait mode on iPhone 12 Pro, iPhone 12 Pro Max, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 14,",
+       "title": "iPhone User Guide",
+       "url": "https://fcc.report/FCC-ID/BCG-E8143A/6098267.pdf#page=75"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dxomark.com",
+       "ref_id": "turn3search23",
+       "snippet": "DxOMark Mobile Report ... #### Photo scores by low-light condition ... **8 Mp eq. low light** ... - 8 Mp eq. = images are scaled",
+       "title": "DxOMark Mobile Report",
+       "url": "https://www.dxomark.com/itext/mobile/how_we_test/DxOMark_Report_Evaluation_Comments.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "redingtonconnect.com",
+       "ref_id": "turn3search24",
+       "snippet": "Which features that are only available on iPhone 14 Pro models help customers take photos in low light? ... This feature helps customers record more",
+       "title": " \nIntroducing\niPhone 14 Pro and\niPhone 14 Pro Max",
+       "url": "https://redingtonconnect.com/AppleDPP/Assets/Introducing%20iPhone%2014%20Pro%20and%20iPhone%2014%20Pro%20Max.pdf#page=22"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit25",
+       "snippet": "I actually have a family member that works for Apple, so I don’t pay thousands - that’s the main benefit for me 😅 it also",
+       "title": "The iPhone 14 Pro’s night photography is terrible.",
+       "url": "https://www.reddit.com/r/iPhone14Pro/comments/1y3t3rk/the_iphone_14_pros_night_photography_is_terrible/"
+      },
+      {
+       "type": "text_result",
+       "domain": "web.stanford.edu",
+       "ref_id": "turn3search26",
+       "snippet": "- Low light ... Exact same photo from 20 devices ... A YouTube video screenshot titled “AVERAGE ELO” on a black dotted background, showing a",
+       "title": "2024 EE367 lecture: Computational Photography @ Google",
+       "url": "https://web.stanford.edu/class/ee367/slides/lecture7.pdf#page=134"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit27",
+       "snippet": "Its at a point where Night Mode doesnt kick in since theres enough light and although other phones seem to be getting all the details,",
+       "title": "So I’ve had the 14 Pro for about 3 weeks. I like it but what’s the complaints with the camera about?",
+       "url": "https://www.reddit.com/r/iPhone14Pro/comments/1194r52"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit28",
+       "snippet": "Shot on IPhone 14 Pro with 1x zoom, +2.00 Exposure, 10 second shutter time. ... Using the stock camera app ? ... Thank you, I",
+       "title": "Impressive Low-Light performance",
+       "url": "https://www.reddit.com/r/iPhone14Pro/comments/192d956"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit29",
+       "snippet": "In daylight and most scenarios I have zero issues with photo processing only in some low light scenarios. ... Night shots are horrendous, post processing",
+       "title": "iPhone 14 Pro - photos are grainy, always jumping focus, and post-processing is awful. Is this software or do I need to visit Apple care?",
+       "url": "https://www.reddit.com/r/iphone/comments/11bjl9p/iphone_14_pro_photos_are_grainy_always_jumping/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit30",
+       "snippet": "I've noticied for a while now that my iPhone 14 Pro takes very dark photos when using night mode. ... Last night I was in",
+       "title": "iPhone 14 Pro - Night mode photos are very dark, is it normal or should I visit apple care? [with example]",
+       "url": "https://www.reddit.com/r/iphonehelp/comments/17i9yrg"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit31",
+       "snippet": "I’m a longtime iPhone user and don’t think I’ve ever been disappointed with the camera as much as I have been on the 14 pro",
+       "title": "iPhone 14 Pro camera is.. not great?",
+       "url": "https://www.reddit.com/r/iphone/comments/1pw9ez1/iphone_14_pro_camera_is_not_great/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح أشيّك على الخيارات المتوفرة بلبنان وأسعارها الحالية، وبالذات أداء التصوير الليلي ضمن حدود 500 دولار، مع احتساب المستعمل النظيف."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:23:00.950Z",
+     "received": "2026-12-05T14:23:50.209Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:23:00.917Z",
+ "finished": "2026-12-05T14:23:50.261Z"
+}
