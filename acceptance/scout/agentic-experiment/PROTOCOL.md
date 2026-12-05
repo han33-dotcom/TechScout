@@ -205,3 +205,34 @@ To choose a design direction tonight, a quick check runs before stage 1. Stage 1
   items were answered, none forced, nothing dropped, USD 0.92. Development total: USD 2.41.
 - **Money:** stage 1's cap is now USD 17.63 (27 − 2.41 − 6.96), unless Hasan raises the whole experiment's limit.
 - Nothing under `experiments/agentic` changes before stage 1 ends.
+
+## Amendment 6 (5 Dec 2026, decided by Hasan, before any stage 1 run and before any stage 1 answer exists)
+
+**The arms are replaced.** Stage 1 compares the experiment with the most common accessible models and with LebTech:
+
+| Arm | What | How |
+|---|---|---|
+| `agentic` | The experiment, `experiments/agentic` at `c900517` (this branch; nothing under it changes before stage 1 ends) | Our runner, `openai/gpt-6.2-sol` medium, 120 s per message, answer forced at 75 s |
+| `claude_strongest` | Claude Fable 5.2, high effort | Claude Code on Hasan's plan, the #613 runner and isolation |
+| `codex_sol` | GPT-6.2 Sol, high effort (the experiment's own model, so it also stands in for the dropped control) | Codex on Hasan's plan, the #613 runner and isolation |
+| `codex_terra` | GPT-6.1 Terra, high effort | Codex, as above |
+| `codex_luna` | GPT-6 Luna, high effort | Codex, as above |
+| `lebtech` | LebTech's AI mode on lebtechlb.com, signed out | In the browser, each item in a new chat, with the same scripted buyer's lines typed in, and the replies, links and UTC times saved |
+
+- **Dropped:** `scout` (`b1801f2`), `scout_restructure` (`1a898c0`, Amendment 1) and `control` (Amendment 2). Nothing
+  had run.
+- **Fairness, stated in the report:** the experiment uses LebTech's data as one of its sources, so `agentic` against
+  `lebtech` is not independent.
+- **Evidence for every arm's links:** read with `eval.grade_links read --gentle --browser --product-data` within 60
+  minutes of each reply. The browser read is one calm headless-browser visit to a page that was slowed, timed out or
+  empty; robots.txt is checked first and it stops at any login, refusal or bot check. The slowed-link retry runs later
+  in the hour. On the development links, the browser opened 7 of the 8 pages our reader could not.
+- **Grading:** all 90 transcripts in one blind, shuffled pool, with the #614 graders and rubric, both ways of counting,
+  strict and safety-only.
+- **Stage 2's trigger:** the experiment beats every other arm's strict PASS by at least 3 items, with no more
+  wrong-claim items than any of them. Stage 2's test would correct (Holm) over its five comparisons.
+- **Last development check of `c900517`, made-up C01 only:** five turns of at most 37 s (the same card had a 112 s
+  turn before), every pick from a reviewed shop, USD 0.11. Development total: USD 3.77.
+- **Money:** metered spending is the experiment and the graders. Stage 1's cap is USD 16.27, so the whole experiment
+  stays within USD 27 (development 3.77, quick check 6.96). Codex and Claude run on Hasan's plans, which he checked;
+  LebTech is free.
