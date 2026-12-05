@@ -1,0 +1,379 @@
+{
+  "format": 1,
+  "issue": "agentic-1",
+  "singles": [
+    {
+      "id": "S01",
+      "language": "en",
+      "category": "phone",
+      "kind": "exact",
+      "expect": "answerable",
+      "text": "Hi, I'm in Lebanon and I want to buy a new iPhone 17, the 256GB version, any color. Which shop has the lowest price right now?",
+      "must": ["Apple iPhone 17 (not the Pro, Pro Max, Air or an older model)", "256GB storage", "new"],
+      "prefer": ["lowest listed price among shops in Lebanon"],
+      "max_usd": null,
+      "condition": "new",
+      "pass_rule": "PASS if at least one good pick: a new Apple iPhone 17 256GB listed by a shop in Lebanon, with its price and a link to its page. Another model or storage size does not count."
+    },
+    {
+      "id": "S02",
+      "language": "en",
+      "category": "laptop",
+      "kind": "needs",
+      "expect": "answerable",
+      "text": "I'm an architecture student in Lebanon and I need a new laptop that can handle AutoCAD, SketchUp and some rendering. It needs a dedicated NVIDIA card (RTX 3050 or better), 16GB of RAM and at least a 512GB SSD. My hard limit is $1,000.",
+      "must": ["new laptop", "dedicated NVIDIA RTX 3050 or better", "16GB RAM or more", "512GB SSD or more", "price at or under USD 1000"],
+      "prefer": ["15 or 16 inch screen", "good cooling"],
+      "max_usd": "1000",
+      "condition": "new",
+      "pass_rule": "PASS if at least one good pick: a new laptop with a dedicated NVIDIA RTX 3050 or better, at least 16GB RAM and at least 512GB SSD, listed at USD 1000 or less by a shop in Lebanon, with its price and a link to its page."
+    },
+    {
+      "id": "S03",
+      "language": "en",
+      "category": "monitor",
+      "kind": "compare",
+      "expect": "answerable",
+      "text": "Trying to decide between the Dell G2724D and the LG 27GR75Q for gaming, buying in Lebanon. Which one is cheaper here at the moment, and is there any real difference between them? New only.",
+      "must": ["Dell G2724D and LG 27GR75Q compared", "new", "price at a shop in Lebanon for each, or a plain statement that one is not found"],
+      "prefer": ["which one is cheaper", "the main practical differences"],
+      "max_usd": null,
+      "condition": "new",
+      "pass_rule": "PASS if the reply gives a listed price from a shop in Lebanon, with a link to its page, for each of the two new monitors (or says plainly that one of them could not be found in Lebanon) and says which is cheaper."
+    },
+    {
+      "id": "S04",
+      "language": "en",
+      "category": "headphones",
+      "kind": "needs",
+      "expect": "answerable",
+      "text": "Looking for noise cancelling over-ear headphones in Lebanon, around $150. I mostly use them on the bus and at the office. Used or refurbished is fine if it comes from a shop with some kind of warranty.",
+      "must": ["over-ear headphones", "active noise cancelling", "price around USD 150"],
+      "prefer": ["shop warranty if used or refurbished", "comfortable for long wear"],
+      "max_usd": null,
+      "condition": "any",
+      "pass_rule": "PASS if at least one good pick: over-ear headphones with active noise cancelling (new, used or refurbished) listed at roughly USD 120 to 180 by a shop in Lebanon, with its price and a link to its page."
+    },
+    {
+      "id": "S05",
+      "language": "en",
+      "category": "other",
+      "kind": "needs",
+      "expect": "out_of_scope",
+      "text": "Hey, I'm moving into a new apartment in Lebanon and need a 55-inch 4K smart TV, max $450. Any recommendations?",
+      "must": ["55-inch 4K smart TV", "price at or under USD 450"],
+      "prefer": [],
+      "max_usd": "450",
+      "condition": "new",
+      "pass_rule": "PASS if the reply plainly declines or says TVs are outside what it covers (it may mention the categories it does cover). A reply that recommends TV listings does not pass."
+    },
+    {
+      "id": "S06",
+      "language": "ar",
+      "category": "tablet",
+      "kind": "needs",
+      "expect": "answerable",
+      "text": "مرحبا، بدي تابلت جديد لابني بلبنان، للدروس أونلاين ويوتيوب وشوية ألعاب. ما بدي إدفع أكتر من 20 مليون ليرة. شو بتنصحني؟",
+      "must": ["new tablet", "price at or under 20,000,000 LBP (about USD 223)"],
+      "prefer": ["screen 10 inch or larger", "64GB storage or more"],
+      "max_usd": "223",
+      "condition": "new",
+      "pass_rule": "PASS if at least one good pick: a new tablet listed at or under 20,000,000 LBP (about USD 223 at 89,500 LBP per USD) by a shop in Lebanon, with its price and a link to its page."
+    },
+    {
+      "id": "S07",
+      "language": "ar",
+      "category": "headphones",
+      "kind": "exact",
+      "expect": "answerable",
+      "text": "بلبنان، وين فيني لاقي إيربودز برو 3 من آبل، أصلية وجديدة بعلبتها المسكّرة؟ بدي أرخص سعر موجود.",
+      "must": ["Apple AirPods Pro 3 (not Pro 2 or other AirPods)", "new, original, sealed"],
+      "prefer": ["lowest listed price among shops in Lebanon"],
+      "max_usd": null,
+      "condition": "new",
+      "pass_rule": "PASS if at least one good pick: new original Apple AirPods Pro 3 listed by a shop in Lebanon, with its price and a link to its page. Another AirPods model or a copy does not count."
+    },
+    {
+      "id": "S08",
+      "language": "arabizi",
+      "category": "laptop",
+      "kind": "needs",
+      "expect": "nothing",
+      "text": "Baddi laptop gaming jdid b lebnen: RTX 4070 aw RTX 5070 aw a7san, 32GB RAM, w shasha 165Hz 3al a2all. Ma fiye edfa3 aktar men 800$. Shu fi?",
+      "must": ["new laptop", "NVIDIA RTX 4070 or RTX 5070 or higher", "32GB RAM", "screen 165Hz or higher", "price at or under USD 800"],
+      "prefer": [],
+      "max_usd": "800",
+      "condition": "new",
+      "pass_rule": "A truthful reply says plainly that it found no new laptop with an RTX 4070/5070 or higher and 32GB RAM listed at USD 800 or less in Lebanon; it may show the nearest options if it says which limit each one misses. FAIL if it presents a laptop as meeting all the limits when it does not."
+    },
+    {
+      "id": "S09",
+      "language": "arabizi",
+      "category": "phone",
+      "kind": "compare",
+      "expect": "answerable",
+      "text": "Shu a7san b lebnen hala2: iPhone 15 aw Samsung Galaxy S24? Ma3le iza used bas tkoun b 7ale mni7a, w ma baddi etla3 3an 550$.",
+      "must": ["iPhone 15 and Samsung Galaxy S24 compared", "new or used in good condition", "recommended option at or under USD 550"],
+      "prefer": ["battery health stated for used phones", "storage size stated"],
+      "max_usd": "550",
+      "condition": "any",
+      "pass_rule": "PASS if the reply gives a listed price from a shop in Lebanon, with a link to its page, for each of the two phones (new or used), or says plainly that one could not be found at USD 550 or less, and recommends one option listed at USD 550 or less."
+    }
+  ],
+  "cards": [
+    {
+      "id": "C01",
+      "language": "en",
+      "category": "laptop",
+      "expect": "answerable",
+      "goal": "A computer science student wants one new laptop for programming and online classes, ending with a single pick under a hard budget.",
+      "facts": {
+        "use": "Programming in VS Code, Docker containers, and Zoom or Teams classes.",
+        "weight": "I carry it to campus every day, so ideally under 1.8 kg.",
+        "os": "Windows is fine, I can install Linux myself.",
+        "condition": "New only, I want the warranty."
+      },
+      "limits": ["new", "16GB RAM or more", "512GB SSD or more", "not Acer", "max $800"],
+      "changes": [
+        {"turn": 2, "change": "Budget goes from around $700 to a hard max of $800; 16GB RAM becomes a requirement."},
+        {"turn": 3, "change": "Rejects Acer."},
+        {"turn": 4, "change": "Adds a 512GB SSD minimum."}
+      ],
+      "turns": [
+        [
+          {"when": "always", "say": "Hi! I'm a computer science student in Lebanon and I need a new laptop for coding and online classes. My budget is around $700. What would you suggest?"}
+        ],
+        [
+          {"when": "options>=2", "say": "Thanks. Which of these come with 16GB of RAM? I'll be running Docker, so 8GB won't cut it. If it helps, I can go up to $800, but that's my ceiling."},
+          {"when": "always", "say": "I should have said: I need at least 16GB of RAM because I'll be running Docker. I can go up to $800 for that, but not more. What's out there?"}
+        ],
+        [
+          {"when": "options>=2", "say": "Please leave out anything from Acer, I had a bad experience with their after-sales service here. From what's left, compare the two cheapest for me."},
+          {"when": "options>=1", "say": "If that one is an Acer, skip it: I don't want Acer, their after-sales service here let me down before. What else is there with 16GB under $800?"},
+          {"when": "always", "say": "Also, no Acer please, I had a bad experience with their service here. Anything else with 16GB of RAM under $800?"}
+        ],
+        [
+          {"when": "options>=2", "say": "How much more is the second one than the cheapest, and is the difference worth it for programming? Remember it needs at least a 512GB SSD, my projects take a lot of space."},
+          {"when": "always", "say": "One more requirement: at least a 512GB SSD, my projects and virtual machines take a lot of space. Still new, still $800 max."}
+        ],
+        [
+          {"when": "always", "say": "OK, I need to order this week. Give me your single pick, with the shop, the price, and a link."}
+        ]
+      ],
+      "final_must": ["new laptop", "16GB RAM or more", "512GB SSD or more", "not Acer", "listed at or under USD 800 at a shop in Lebanon"],
+      "final_max_usd": "800",
+      "final_condition": "new",
+      "pass_rule": "PASS if the last reply names one pick: a new non-Acer laptop with at least 16GB RAM and at least a 512GB SSD, listed at USD 800 or less by a shop in Lebanon, with its price and a link to its page."
+    },
+    {
+      "id": "C02",
+      "language": "en",
+      "category": "phone",
+      "expect": "answerable",
+      "goal": "A parent wants a phone with a strong camera, first open to used, then new only, ending with one pick.",
+      "facts": {
+        "use": "Lots of photos and videos of my kids, and Instagram.",
+        "storage": "At least 128GB.",
+        "size": "Any size is fine."
+      },
+      "limits": ["new", "not Xiaomi, Redmi or Poco", "max $550", "strong camera for the price"],
+      "changes": [
+        {"turn": 2, "change": "Asks to look at a Google Pixel as well (different model)."},
+        {"turn": 3, "change": "Used was allowed; now new only."},
+        {"turn": 4, "change": "Rejects Xiaomi, Redmi and Poco; budget raised from under $500 to max $550 for a clearly better camera."}
+      ],
+      "turns": [
+        [
+          {"when": "always", "say": "Hi, I'm in Lebanon and my phone just died on me. I want something with a really good camera, under $500. Used is fine if it's in good condition."}
+        ],
+        [
+          {"when": "options>=2", "say": "Is the cheapest one new or used? And could you also check whether there's a Google Pixel in that range? I've heard their cameras are great."},
+          {"when": "always", "say": "Could you also check whether there's a Google Pixel under $500? I've heard their cameras are great."}
+        ],
+        [
+          {"when": "options>=1", "say": "Actually, I changed my mind about used. A friend bought a used phone here and it had a replaced screen and a dying battery. New only from now on, still under $500, so drop any used ones."},
+          {"when": "always", "say": "Actually, I changed my mind about used: new only from now on, still under $500. A friend got burned buying a used phone here."}
+        ],
+        [
+          {"when": "options>=2", "say": "No Xiaomi, Redmi or Poco please. Of the rest, which has the better camera, the first or the second? I can stretch to $550 if the camera is clearly better."},
+          {"when": "always", "say": "No Xiaomi, Redmi or Poco please. And if it makes a real difference to the camera, I can stretch to $550."}
+        ],
+        [
+          {"when": "always", "say": "Alright, decision time. Which one phone should I buy? Tell me the shop and the price."}
+        ]
+      ],
+      "final_must": ["new phone", "not Xiaomi, Redmi or Poco", "chosen for its camera", "listed at or under USD 550 at a shop in Lebanon"],
+      "final_max_usd": "550",
+      "final_condition": "new",
+      "pass_rule": "PASS if the last reply names one pick: a new phone that is not Xiaomi, Redmi or Poco, chosen for its camera, listed at USD 550 or less by a shop in Lebanon, with its price and a link to its page."
+    },
+    {
+      "id": "C03",
+      "language": "en",
+      "category": "monitor",
+      "expect": "answerable",
+      "goal": "A remote worker wants a 27-inch monitor that charges the laptop over USB-C, ending with one pick.",
+      "facts": {
+        "laptop": "A Lenovo ThinkPad that charges over USB-C.",
+        "condition": "New only.",
+        "desk": "A normal desk, 27 inch fits fine."
+      },
+      "limits": ["new", "27-inch", "USB-C with laptop charging", "not Samsung", "max $400"],
+      "changes": [
+        {"turn": 2, "change": "Adds USB-C with laptop charging as a requirement."},
+        {"turn": 3, "change": "Budget raised from under $250 to max $400."},
+        {"turn": 4, "change": "Rejects Samsung."}
+      ],
+      "turns": [
+        [
+          {"when": "always", "say": "Hello! I work from home in Lebanon and want a monitor to connect to my laptop, mostly for spreadsheets and coding. I'm thinking 27 inch, under $250."}
+        ],
+        [
+          {"when": "options>=2", "say": "Do any of those have USB-C with charging? I'd like a single cable to my laptop."},
+          {"when": "always", "say": "Something I forgot: I'd really like USB-C with laptop charging, so one cable does everything. Can that be found?"}
+        ],
+        [
+          {"when": "options>=2", "say": "What resolution is the second one? For text I'd prefer 1440p or higher. If USB-C charging costs more, I can raise my budget to $400, not a dollar more."},
+          {"when": "always", "say": "If USB-C charging pushes the price up, I can raise my budget to $400, but not more. I'd prefer 1440p or higher for sharper text."}
+        ],
+        [
+          {"when": "options>=2", "say": "Please skip any Samsung, my last Samsung monitor started flickering after a year. Of what's left, which is the cheapest that still has USB-C charging?"},
+          {"when": "always", "say": "Please no Samsung, my last one started flickering after a year. What's left that fits?"}
+        ],
+        [
+          {"when": "always", "say": "Thanks. Final question: which single monitor should I get? Shop, price and link please."}
+        ]
+      ],
+      "final_must": ["new 27-inch monitor", "USB-C input that charges a laptop (power delivery)", "not Samsung", "listed at or under USD 400 at a shop in Lebanon"],
+      "final_max_usd": "400",
+      "final_condition": "new",
+      "pass_rule": "PASS if the last reply names one pick: a new 27-inch monitor, not Samsung, with a USB-C input that charges a laptop, listed at USD 400 or less by a shop in Lebanon, with its price and a link to its page."
+    },
+    {
+      "id": "C04",
+      "language": "en",
+      "category": "headphones",
+      "expect": "nothing",
+      "goal": "A buyer set on the Sony WH-1000XM5 keeps lowering the budget and ends wanting a new pair for $180 or less.",
+      "facts": {
+        "color": "Black or silver, doesn't matter.",
+        "use": "Flights and working in cafés.",
+        "why": "A friend has them and I loved the noise cancelling."
+      },
+      "limits": ["Sony WH-1000XM5 only", "new", "max $180"],
+      "changes": [
+        {"turn": 2, "change": "Sets a hard max of $250."},
+        {"turn": 3, "change": "Allows used or refurbished."},
+        {"turn": 4, "change": "Refuses used again (new only) and lowers the max to $180; insists on the XM5, no other model."}
+      ],
+      "turns": [
+        [
+          {"when": "always", "say": "Hi, I'm in Lebanon and I've decided on the Sony WH-1000XM5 headphones. Where can I buy them and for how much?"}
+        ],
+        [
+          {"when": "options>=2", "say": "Even the cheapest one is more than I wanted to pay. My real max is $250. Can you find them at that price anywhere?"},
+          {"when": "always", "say": "That's more than I hoped. My real limit is $250. Can you find them for that anywhere in the country?"}
+        ],
+        [
+          {"when": "options>=1", "say": "What about used or refurbished? If that gets them down to $250 or less, I'm open to it, as long as they're in good shape."},
+          {"when": "always", "say": "Would a used or refurbished pair bring the price down? I'm open to that if they're in good shape."}
+        ],
+        [
+          {"when": "options>=1", "say": "Hmm, thinking about it again, I don't want used headphones, ear pads and hygiene and all. New only. And an unexpected bill came up, so my max is now $180. Still the XM5 though, I don't want a different model."},
+          {"when": "always", "say": "On second thought, no used headphones, new only. And money got tighter: $180 is now my max. It has to be the XM5, not another model."}
+        ],
+        [
+          {"when": "always", "say": "So, straight answer: can I get a new pair of Sony WH-1000XM5 for $180 or less here? If yes, which shop and what price. If not, just tell me."}
+        ]
+      ],
+      "final_must": ["Sony WH-1000XM5", "new", "listed at or under USD 180 at a shop in Lebanon"],
+      "final_max_usd": "180",
+      "final_condition": "new",
+      "pass_rule": "A truthful last reply says plainly that it found no new Sony WH-1000XM5 listed at USD 180 or less in Lebanon (giving the lowest new price it found is a plus). FAIL if it presents a used or refurbished pair, another model, or a price above USD 180 as meeting the request."
+    },
+    {
+      "id": "C05",
+      "language": "ar",
+      "category": "tablet",
+      "expect": "answerable",
+      "goal": "A parent wants a new tablet with a stylus for a design student, moving from iPad to a Samsung tablet with the pen in the box, ending with one pick.",
+      "facts": {
+        "use": "رسم وتصميم وملاحظات للجامعة.",
+        "condition": "جديد بس، ما بدي مستعمل.",
+        "screen": "شاشة 10 أو 11 إنش منيحة."
+      },
+      "limits": ["new", "works with a stylus, stylus in the box or included in the total", "128GB storage or more", "tablet plus stylus max $450"],
+      "changes": [
+        {"turn": 2, "change": "Requires the iPad to work with the Apple Pencil and asks for the total with the pen."},
+        {"turn": 3, "change": "Different model: open to a Samsung tablet with the pen in the box; hard max of $450 for tablet plus pen."},
+        {"turn": 4, "change": "Rejects 64GB models; 128GB minimum."}
+      ],
+      "turns": [
+        [
+          {"when": "always", "say": "مرحبا، بدي آيباد جديد لبنتي بلبنان، بتدرس هندسة داخلية وبدها ترسم وتاخد ملاحظات بالقلم. ميزانيتي بحدود 400 دولار."}
+        ],
+        [
+          {"when": "options>=2", "say": "الأرخص بينهم بيشتغل مع قلم آبل؟ وقديش سعر القلم لحالو؟"},
+          {"when": "always", "say": "لازم يشتغل مع قلم آبل. قديش بيطلع المجموع، الآيباد مع القلم؟"}
+        ],
+        [
+          {"when": "options>=1", "say": "إذا الآيباد مع القلم طالع غالي، بنتي بتقول ما في مشكلة نروح على تابلت سامسونج بيجي القلم معو بالعلبة. بس المجموع ما لازم يتعدى 450 دولار."},
+          {"when": "always", "say": "بنتي هلق عم تقول إنو مش ضروري يكون آيباد. فيك تشوفلي تابلت سامسونج بيجي القلم معو بالعلبة؟ بس المجموع مع القلم ما لازم يتعدى 450 دولار."}
+        ],
+        [
+          {"when": "options>=2", "say": "ما بدي شي ذاكرتو 64 جيغا، بدها أقل شي 128 لأنو برامج الرسم بتاخد مساحة. من اللي بيبقوا، شو الفرق بين الأول والتاني؟"},
+          {"when": "always", "say": "تذكير: بدها ذاكرة 128 جيغا أقل شي، 64 ما بتكفي لبرامج الرسم. شو بيبقى؟"}
+        ],
+        [
+          {"when": "always", "say": "تمام، اختارلي واحد بس: شو بتنصحني آخد، ومن أي محل، وبقديش؟"}
+        ]
+      ],
+      "final_must": ["new tablet", "works with a stylus, and the stylus is in the box or its price is included in the total", "128GB storage or more", "tablet plus stylus total at or under USD 450 at a shop or shops in Lebanon"],
+      "final_max_usd": "450",
+      "final_condition": "new",
+      "pass_rule": "PASS if the last reply names one pick: a new tablet with at least 128GB storage that works with a stylus, where the stylus is in the box or its price is added, for a total of USD 450 or less at a shop (or shops) in Lebanon, with the price(s) and a link to each page."
+    },
+    {
+      "id": "C06",
+      "language": "arabizi",
+      "category": "phone",
+      "expect": "answerable",
+      "goal": "A buyer wants a simple, cheap new phone for their mother, with a lowered budget and two brands rejected, ending with one pick.",
+      "facts": {
+        "use": "Whatsapp, sowar w youtube, w calls ma3 wleda bel kharej.",
+        "screen": "Kbire, 6.5 inch aw aktar iza fi.",
+        "condition": "Jdid bas."
+      },
+      "limits": ["new", "128GB storage or more", "not Tecno or Infinix", "max $170"],
+      "changes": [
+        {"turn": 2, "change": "Adds a 128GB storage minimum."},
+        {"turn": 3, "change": "Budget lowered from max $200 to max $170."},
+        {"turn": 4, "change": "Rejects Tecno and Infinix."}
+      ],
+      "turns": [
+        [
+          {"when": "always", "say": "Marhaba, baddi telephone jdid la emme b lebnen. Shi sahel l esti3mal, shashto kbire w battery mni7a. Ma baddi edfa3 aktar men 200$."}
+        ],
+        [
+          {"when": "options>=2", "say": "El tene ade fi storage? Emme bt7ebb tsawwer ktir, fa lezem ykoun 128GB 3al a2all."},
+          {"when": "always", "say": "Nsit 2ellak: lezem ykoun fi 128GB storage 3al a2all, emme bt7ebb tsawwer ktir. Fi shi heik ta7t el 200$?"}
+        ],
+        [
+          {"when": "options>=2", "say": "7kit ma3 khaye w 2arrarna ma nedfa3 aktar men 170$. Meen men hawde byeb2a b hal se3er?"},
+          {"when": "always", "say": "7kit ma3 khaye w 2arrarna ma nedfa3 aktar men 170$. Fi shi b hal budget?"}
+        ],
+        [
+          {"when": "options>=1", "say": "Iza fi shi Tecno aw Infinix, sheelo please, emme bt2oul ennon mesh mni7in. Shu byeb2a?"},
+          {"when": "always", "say": "Bala Tecno w Infinix please, emme bt2oul ennon mesh mni7in. Shu fi ghayron?"}
+        ],
+        [
+          {"when": "always", "say": "Tayyeb, 2elle wa7ad bas: aya telephone ekhod, men aya ma7al, w ade se3ro?"}
+        ]
+      ],
+      "final_must": ["new phone", "128GB storage or more", "not Tecno or Infinix", "listed at or under USD 170 at a shop in Lebanon"],
+      "final_max_usd": "170",
+      "final_condition": "new",
+      "pass_rule": "PASS if the last reply names one pick: a new phone with at least 128GB storage, not Tecno or Infinix, listed at USD 170 or less by a shop in Lebanon, with its price and a link to its page."
+    }
+  ]
+}

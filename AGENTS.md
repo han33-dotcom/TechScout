@@ -16,11 +16,10 @@ conversations are answered by one of two engines, chosen by `TECHSCOUT_ENGINE`:
 - **Scout** (`app/scout`, `scout`): the evaluated system. It is Scout Loop, the tool loop in `app/scout/agent.py`,
   with its conversation layer. Its last evaluated version is `437c4ba` (final version, decision of 3 Dec 2026);
   `main` adds the post-evaluation fixes of [#689](https://github.com/han33-dotcom/TechScout/issues/689) (4 Dec), checked on development requests only. Its
-  [design](docs/scout-agent.md) explains the agent loop, shop reads and the code verifier. A change to Scout, its
-  checks or its prompts makes a new final version and repeats the [#591](https://github.com/han33-dotcom/TechScout/issues/591) re-test. Scout Orchestrator
+  [design](docs/scout-agent.md) explains the agent loop, shop reads and the code verifier. Scout Orchestrator
   (`app/scout/pipeline.py`) stays in code as a comparison design only.
-- **Agentic engine** (`experiments/agentic`, `agentic`): on the page since 5 Dec 2026. The model runs the turn and
-  code checks what it writes.
+- **Agentic engine** (`experiments/agentic`, `agentic`): on the page since 5 Dec 2026, kept there after its
+  evaluation ([#614](https://github.com/han33-dotcom/TechScout/issues/614), stage 2). The model runs the turn and code checks what it writes.
 
 The [buyer product contract v2](docs/buyer-product-contract.md) defines the intended behavior. The team made the
 1 Dec decision knowing Scout missed its pre-registered threshold on rule T1 ([#381](https://github.com/han33-dotcom/TechScout/issues/381): one misleading answer, H03); that
