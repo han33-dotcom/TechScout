@@ -296,6 +296,107 @@ recommendation, but nothing false. The only remaining Group 1 answer (N12) is fi
 rerun on unseen requests, with [#524](https://github.com/han33-dotcom/TechScout/issues/524) and [#525](https://github.com/han33-dotcom/TechScout/issues/525) merged, is still needed to state a post-fix rate. This document
 does not claim one.
 
+## 6. Scout's #610 failures and the Agentic engine (added 5 Dec 2026)
+
+This section follows the newest chain: Scout's failures in the sealed comparison
+([#610](https://github.com/han33-dotcom/TechScout/issues/610), graded in
+[#614](https://github.com/han33-dotcom/TechScout/issues/614)), their likely cause, the fix (the Agentic engine), and
+its result on 45 fresh sealed requests (stage 1 and stage 2 of its evaluation). Sources:
+[comparison-610 grades](../../acceptance/scout/comparison-610/grades/grades.json) (Scout `437c4ba`, run 1),
+[`experiments/agentic/README.md`](../../experiments/agentic/README.md), and each stage's `grades.json`,
+[`strict.md`](../../acceptance/scout/agentic-experiment/stage-2/strict.md) and
+[`transcripts/`](../../acceptance/scout/agentic-experiment/stage-2/transcripts/). Verdicts count unverified picks as
+not good. The groups are this page's [categories](#categories).
+
+### Scout in the sealed comparison, by consequence
+
+33 graded answers (18 singles, 15 cards): 10 PASS, 13 PARTIAL, 10 FAIL. The 23 that were not PASS, each in its worst
+group:
+
+| Group | Answers | Items | Likely cause | Fault |
+|---|---:|---|---|---|
+| 1 Wrong claim (FAIL) | 9 | "Before VAT" on pages that say VAT is included: S09, S10, S18, C09 | Fixed wording: Scout's code writes the price label | Tool (code template) |
+| | | A false "not stated": S08 (screen, battery), C03 (battery, three times), C11 (condition; the page says "Used") | Weak page reading | Tool or reader |
+| | | Prose that contradicts code's own check: S07 ("tagged New", and a variant its own check rejected), S13 (a match its check called another tier) | The model's prose was not bound by the checker | Agent, with a checker gap |
+| 2 No answer: a question or a decline as the last reply | 3 | S06 (FAIL); C04, C12 (PARTIAL) | A one-tap question replaced the reply; a budget question before any search | Design (Scout's turn table) |
+| 4 A change the buyer typed was not applied | 2 | C06 ("512GB" ignored), C07 (used allowed, only asked again) | The loosening gate | Design |
+| 4 Picks on pages that did not open (unverified) | 8 | S01, S04, S05, S14, S16, S20, C02, C10 | Shop pages slowed or timed out | Shop data or reader |
+| 4 Other | 1 | C14 (answered about the wrong card; one model never searched) | | Agent |
+
+C04 and C12 also lost a typed change; they are counted once, in group 2. Scout broke card rule C2 (change followed) on
+5 of 15 cards. No answer fell in group 3.
+
+**The likely cause is Scout's own flow**, not the model or the shops: all 14 answers in groups 1 and 2 and in the
+change row come from fixed wording, weak page reading, unbound prose, the question-first turn table and the loosening
+gate ([why the experiment was built](../../experiments/agentic/README.md#why)). The same model with web search and a
+one-line prompt was safe on 18 of 20 singles against Scout's 11 of 18.
+
+### The fix: the Agentic engine
+
+| Scout's cause | In the Agentic engine | Code |
+|---|---|---|
+| Fixed "before VAT" wording | Code writes each price label from the page ("VAT included, as the page says" only when it does), and the message may say nothing about VAT | `verify.render`, `verify._message` |
+| Weak page reading, unbound prose | The model writes from pages it opened in that turn; code checks every pick, quote, price, dollar amount, number with a unit, link, "new" and "cheapest" in the draft, and sends failures back | [`verify.py`](../../experiments/agentic/verify.py) |
+| The loosening gate | A change the buyer typed applies at once, shown with "say undo" | `update_list` in [`agent.py`](../../experiments/agentic/agent.py) |
+| A question instead of an answer | A question is optional and comes with the answer | `final_answer` |
+
+It is a redesign, not a patch, and it was built after reading [#610](https://github.com/han33-dotcom/TechScout/issues/610)'s failures. So [#610](https://github.com/han33-dotcom/TechScout/issues/610)'s items cannot test it. The
+test is the 45 new requests of stages 1 and 2, written blind and sealed before any run.
+
+### The result on fresh cases
+
+Scout's column is a different set of items, run a day earlier. It is the picture before, not a paired baseline. The
+rubric and graders are the same.
+
+| | Scout, [#610](https://github.com/han33-dotcom/TechScout/issues/610) (33) | Agentic engine, stage 1 (15) | Agentic engine, stage 2 (30) |
+|---|---|---|---|
+| Items with a wrong claim | 9 (27%; Wilson 15% to 44%) | 2 (13%; 4% to 38%) | 1 (3%; 1% to 17%) |
+| ... "before VAT" on a VAT-included page | 4 | 0 | 0 |
+| ... a false "not stated" | 3 | 1 | 1 |
+| Last reply a question or a decline on an answerable item | 3 | 0 | 0 |
+| Cards where a typed change was not followed (rule C2) | 5 of 15 | 0 of 6 | 0 of 12 |
+| Not safe (FAIL) | 10 | 2 | 2 |
+| Strict PASS | 10 | 8 | 15 |
+
+The causes named above do not come back as wrong claims in 45 answers. One stage 2 answer (S14) has an unsupported
+VAT label: code wrote "VAT included, as the page says", and the graders found no such line on the page.
+
+### Each remaining Agentic engine failure
+
+4 of 45 answers were not safe (9%; Wilson 4% to 21%). 3 of 45 had a wrong claim (7%; 2% to 18%). All four turn on
+the product's condition.
+
+| Stage, item | What went wrong | Severity | Fault |
+|---|---|---|---|
+| 1, S01 (phone) | "CTECH and Abed Tahan don't state the condition either"; Abed Tahan's page marks it `NewCondition` | Low: it understates; price and stock were right | Most likely agent: the model chose "not stated" and wrote the sentence. Code checks claims that something is new, not claims that a page is silent. A reader miss cannot be ruled out |
+| 1, C05 (tablet, Arabic) | (a) Replies 1 and 4 call the iPad A16 page "new"; the grading reader's copy states no condition. (b) The final pick (Mobileleb, Tab S10 Lite) does not confirm the S Pen in the box, while IT Promax's page in turn 3 did. Card rules C5 and C6 missed | (a) High if the grading copy is right: "new" without evidence. (b) Medium: the buyer may need to buy a pen | (a) Tool or data: code accepted "new" from the page's own data, and the two readers disagree. (b) Agent |
+| 2, S06 (earbuds) | The main pick's line says "new"; the grading reader's copy says "condition not stated". Graded unsupported, not wrong, but it decides the "new only" limit | As C05 (a) | Tool or data: as C05 (a) ([trace](traces.md#failure-trace-s06-single-request-graded-fail)) |
+| 2, C03 (monitor) | Reply 4: "PC Station doesn't state its condition"; the page says "Condition BRAND NEW" | Low: it understates; the final pick (Cepter, $165 at PrimeLeb) is right | Most likely agent, as S01 |
+
+So two failures are the model calling a page silent when it was not (low harm). Two are code accepting "new" where the
+grading reader saw nothing (harm depends on which reader is right). The committed records cannot settle that: the
+engine's page reads are not exported.
+
+### What is still incomplete (safe, but PARTIAL)
+
+13 of stage 2's 30 answers were PARTIAL:
+
+- **No price in the last card reply** (C01, C05, C08, C12). The page did not open again in that turn, and code allows
+  no dollar amount it did not check in that turn. The buyer gets the link and is told to check the price. Fault: the
+  shop's page, meeting a strict rule. Card rule C6 missed.
+- **Nothing found where another arm found something** (S05, S18), and careful refusals (S08; S17, where the battery
+  health was not on the page). Fault: search coverage (agent and tools) for S05 and S18.
+- **Out of scope answered** instead of declined (S09, printers). Fault: agent.
+- **A detail without page support** (S02 model code, S14 VAT label, S15 stock, C09 screen size).
+
+### What is fixed and what is not
+
+- **Fixed, on fresh cases:** wrong VAT wording, questions instead of answers and lost changes (0 in 45).
+- **Not fixed:** reading condition (all 4 remaining failures), and restating a price in the last turn when its page
+  will not open again (4 of 12 stage 2 cards).
+- **What would address them, not built:** export the evidence each condition rests on (as Scout's run records do), and
+  check "not stated" claims the way "new" claims are checked.
+
 ## Reproduce
 
 Everything here comes from committed files. The counts in sections 1-3 come from each run's `grades.json` and
