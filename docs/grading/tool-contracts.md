@@ -422,7 +422,7 @@ shows the summary and one card:
 ```text
 Summary of the checked offers
 Alpha Shop has the black pair at USD 42.00.
-Prices are the listed prices, before VAT and delivery.
+Prices are the shops' listed prices as shown. We don't check VAT or delivery.
 Searched live: no fresh catalogue was available.
 
 Best matches

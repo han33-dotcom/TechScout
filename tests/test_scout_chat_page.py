@@ -249,7 +249,7 @@ class ThreadTests(unittest.TestCase):
         card = dict(offer='o1', number=1, title='Phone X 128GB', shop='Alpha Shop', price='95.00', currency='USD',
                     in_stock=None, condition='unknown', url='https://alpha.example/p/x', read_at=NOW)
         got = draw(state(buyer(1, 'x'), scout(1, text='Good choice', offers=['o1'], card=card), offers=dict(o1=record(1))))['conv']
-        for part in ('Your pick', 'USD 95.00', 'Stock not published', 'Condition not stated', 'As read at'):
+        for part in ('Your pick', 'USD 95.00', 'Stock not published', 'Condition not confirmed', 'As read at'):
             self.assertIn(part, got)
 
     def test_an_answer_about_cards_keeps_its_lines_and_is_not_a_pick(self):

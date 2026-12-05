@@ -1,0 +1,48 @@
+turn mode: hybrid | messages: append
+L01 turn 1: 215.8s plan=first_search kinds=['answer'] cards=[[]] replaced=False shortened=1 connections=5
+L01 turn 2: 53.6s plan=run kinds=['answer'] cards=[[]] replaced=False shortened=0 connections=5
+L01: counters {'messages': 2, 'searches': 2, 'shop_requests': 80, 'spend_settled_usd': '0.1126962', 'spend_uncertain_usd': '0'} | total USD 0.1126962
+L02 turn 1: 72.1s plan=first_search kinds=['options'] cards=[['o1', 'o2']] replaced=False shortened=0 connections=5
+L02 turn 2: 84.4s plan=run kinds=['options'] cards=[['o1', 'o2']] replaced=False shortened=3 connections=5
+L02: counters {'messages': 2, 'searches': 2, 'shop_requests': 70, 'spend_settled_usd': '0.1131155', 'spend_uncertain_usd': '0'} | total USD 0.2258117
+L03 turn 1: 87.5s plan=first_search kinds=['options'] cards=[['o2', 'o1']] replaced=False shortened=0 connections=5
+L03 turn 2: 73.5s plan=run kinds=['answer'] cards=[[]] replaced=False shortened=0 connections=7
+L03: counters {'messages': 2, 'searches': 2, 'shop_requests': 90, 'spend_settled_usd': '0.183221', 'spend_uncertain_usd': '0'} | total USD 0.4090327
+L04 turn 1: 53.8s plan=first_search kinds=['options'] cards=[['o1', 'o2', 'o3', 'o4']] replaced=False shortened=0 connections=7
+L04 turn 2: 48.3s plan=run kinds=['options'] cards=[['o1', 'o2', 'o3', 'o4']] replaced=False shortened=0 connections=7
+L04: counters {'messages': 2, 'searches': 2, 'shop_requests': 26, 'spend_settled_usd': '0.0679397', 'spend_uncertain_usd': '0'} | total USD 0.4769724
+L05 turn 1: 82.1s plan=first_search kinds=['answer'] cards=[[]] replaced=False shortened=0 connections=7
+L05 turn 2: 63.1s plan=run kinds=['options'] cards=[['o4']] replaced=False shortened=0 connections=7
+L05: counters {'messages': 2, 'searches': 2, 'shop_requests': 69, 'spend_settled_usd': '0.1045293', 'spend_uncertain_usd': '0'} | total USD 0.5815017
+L06 turn 1: 86.9s plan=first_search kinds=['options'] cards=[['o1', 'o2', 'o3']] replaced=False shortened=0 connections=7
+L06 turn 2: 10.9s plan=ask kinds=['question'] cards=[[]] replaced=None shortened=None connections=7
+L06: counters {'messages': 2, 'searches': 1, 'shop_requests': 26, 'spend_settled_usd': '0.063983', 'spend_uncertain_usd': '0'} | total USD 0.6454847
+L07 turn 1: 70.7s plan=first_search kinds=['answer'] cards=[[]] replaced=True shortened=0 connections=7
+L07 turn 2: 9.8s plan=ask kinds=['question'] cards=[[]] replaced=None shortened=None connections=7
+L07: counters {'messages': 2, 'searches': 1, 'shop_requests': 52, 'spend_settled_usd': '0.0716765', 'spend_uncertain_usd': '0'} | total USD 0.7171612
+L08 turn 1: 60.3s plan=first_search kinds=['options'] cards=[['o2', 'o1', 'o3']] replaced=False shortened=0 connections=7
+L08 turn 2: 41.5s plan=run kinds=['options'] cards=[['o1', 'o2']] replaced=False shortened=0 connections=7
+L08: counters {'messages': 2, 'searches': 2, 'shop_requests': 27, 'spend_settled_usd': '0.0628487', 'spend_uncertain_usd': '0'} | total USD 0.7800099
+L09 turn 1: 70.6s plan=first_search kinds=['options'] cards=[['o1', 'o2']] replaced=False shortened=2 connections=7
+L09 turn 2: 10.3s plan=refine kinds=['options'] cards=[['o1', 'o2']] replaced=None shortened=None connections=7
+L09: counters {'messages': 2, 'searches': 1, 'shop_requests': 23, 'spend_settled_usd': '0.053635', 'spend_uncertain_usd': '0'} | total USD 0.8336449
+L10 turn 1: 73.0s plan=first_search kinds=['options'] cards=[['o1', 'o2', 'o3']] replaced=False shortened=4 connections=7
+L10 turn 2: 11.3s plan=refine kinds=['options'] cards=[['o1', 'o2']] replaced=None shortened=None connections=7
+L10: counters {'messages': 2, 'searches': 1, 'shop_requests': 30, 'spend_settled_usd': '0.0685301', 'spend_uncertain_usd': '0'} | total USD 0.9021750
+S01 turn 1: 69.7s plan=first_search kinds=['options'] cards=[['o1', 'o2', 'o3']] replaced=False shortened=0 connections=7
+S01: counters {'messages': 1, 'searches': 1, 'shop_requests': 22, 'spend_settled_usd': '0.0658451', 'spend_uncertain_usd': '0'} | total USD 0.9680201
+S02 turn 1: 89.6s plan=first_search kinds=['options'] cards=[['o1', 'o2', 'o3', 'o4']] replaced=False shortened=1 connections=5
+S02: counters {'messages': 1, 'searches': 1, 'shop_requests': 34, 'spend_settled_usd': '0.0702573', 'spend_uncertain_usd': '0'} | total USD 1.0382774
+S03 turn 1: 62.0s plan=first_search kinds=['options'] cards=[['o1', 'o2', 'o3', 'o4']] replaced=False shortened=2 connections=5
+S03: counters {'messages': 1, 'searches': 1, 'shop_requests': 30, 'spend_settled_usd': '0.0648706', 'spend_uncertain_usd': '0'} | total USD 1.1031480
+S04 turn 1: 58.0s plan=first_search kinds=['options'] cards=[['o1', 'o2']] replaced=False shortened=0 connections=5
+S04: counters {'messages': 1, 'searches': 1, 'shop_requests': 33, 'spend_settled_usd': '0.0417724', 'spend_uncertain_usd': '0'} | total USD 1.1449204
+S05 turn 1: 64.4s plan=first_search kinds=['options'] cards=[['o1']] replaced=False shortened=0 connections=5
+S05: counters {'messages': 1, 'searches': 1, 'shop_requests': 34, 'spend_settled_usd': '0.049803', 'spend_uncertain_usd': '0'} | total USD 1.1947234
+S06 turn 1: 60.5s plan=first_search kinds=['answer'] cards=[[]] replaced=False shortened=0 connections=5
+S06: counters {'messages': 1, 'searches': 1, 'shop_requests': 40, 'spend_settled_usd': '0.0563717', 'spend_uncertain_usd': '0'} | total USD 1.2510951
+S07 turn 1: 66.4s plan=first_search kinds=['options'] cards=[['o1', 'o2', 'o3']] replaced=False shortened=0 connections=5
+S07: counters {'messages': 1, 'searches': 1, 'shop_requests': 20, 'spend_settled_usd': '0.043737', 'spend_uncertain_usd': '0'} | total USD 1.2948321
+S08 turn 1: 50.2s plan=first_search kinds=['options'] cards=[['o1', 'o2', 'o3']] replaced=False shortened=0 connections=5
+S08: counters {'messages': 1, 'searches': 1, 'shop_requests': 22, 'spend_settled_usd': '0.0430681', 'spend_uncertain_usd': '0'} | total USD 1.3379002
+{"counted_usd": "1.3379002", "peak_memory_mb": 887, "messages": "append"}

@@ -259,7 +259,7 @@ class AnswerWordingTests(unittest.TestCase):
         p = product_obs(ev, listing())
         offers = check_offers(final([unstated_claim(p.obs_id)]), ev, SHOPS, REQ)
         text = with_contract_notes('Alpha Shop has it for USD 42.00.', offers)
-        self.assertIn("I couldn't verify these are new; the shop doesn't say: Alpha Shop.", text)
+        self.assertIn("I couldn't confirm from the shop pages that these are new: Alpha Shop.", text)
         self.assertIn(SCOPE_NOTE, text)
         self.assertEqual(text.count(SCOPE_NOTE), 1)
         # A message that already says it keeps one statement of the scope.
@@ -277,7 +277,7 @@ class AnswerWordingTests(unittest.TestCase):
         result = agent.run(dict(text='New black Sony WH-CH520'))
         best = result.offers[0]
         self.assertEqual((best.shop_id, best.price, best.total, best.complete), ('alpha', Decimal('42.00'), None, True))
-        self.assertIn('before VAT and delivery', result.message)
+        self.assertIn("We don't check VAT or delivery", result.message)
         # No delivery or VAT page was read for the answer.
         self.assertFalse([c for c in result.tool_calls if c['tool'] in ('read', 'shop_info')])
 

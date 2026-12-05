@@ -4,6 +4,12 @@ An experiment beside Scout, never Scout. Scout (`app/scout`, `437c4ba`) and the 
 Hasan on 4 Dec 2026 after the #614 failure analysis, to test whether the model does better when it runs the
 conversation itself and code checks only what it writes.
 
+**On the scout page (5 Dec 2026):** `app/scout/agentic_turns.py` runs these same turns as the page's conversation
+engine when `TECHSCOUT_ENGINE=agentic`; Scout stays the default and the page is switched back with the same line
+([hosted demo](../../docs/hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)). The only change here for
+it is that a turn also returns its checked answer as data (`Turn.final`, `pages`, `list_line`). Stage 1 runs from its
+own frozen checkout (`c900517`).
+
 ## Why
 
 In the #610 comparison, the same model with web search and a one-line prompt (the control) was safe more often than

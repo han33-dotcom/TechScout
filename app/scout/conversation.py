@@ -10,10 +10,16 @@ the reader test (#583, `eval/reader_583.py`). Code in this module decides whethe
 - the quote must be in this buyer message, and every number or amount in the value must be in the quote;
 - **a stricter change applies at once**: a first or lower maximum, new only, a rejection, a new hard need. It is shown
   as a removable chip, so a misreading costs the buyer one click. A stricter change is never lost to a word list;
-- **a looser change** (a raise, a removal of the maximum, used items, an undo, dropping a hard need, widening or
-  dropping the exact model) is never applied from typed words: Scout asks with one tap, showing the change, and a
-  "yes" applies it (review of #629, round 4: four rounds of word lists in three languages kept loosening limits on
-  conditions, exceptions and spellings; a confirmation cannot);
+- **a clearly typed looser change applies at once too** (4 Dec 2026, after #610): a used opt-in, a higher maximum
+  in dollars, or another storage size of the exact model, when the buyer's own phrase states it with no question,
+  doubt, condition, refusal or someone else's price. It is shown as a removable chip and an undo, like a stricter
+  change. Asking first lost these changes: a reply that was not a bare "yes" dropped the question, and Scout asked it
+  again (#610 cards broke "change followed" on 5 of 15). See `docs/decisions.md`;
+- **every other looser change** (a removal of the maximum, an undo, dropping a hard need, widening or dropping the
+  exact model, and any looser change said as a question, a doubt or a condition: "$350 if it's 4K") is not applied
+  from typed words: Scout asks with one tap, showing the change, and a "yes" applies it (review of #629, round 4);
+- Scout never asks the same looser question twice in a row: if the reply neither answers it nor states the change
+  clearly, the question is dropped and the list keeps its stricter state;
 - the reader decides between a maximum and a target ("around"); a maximum in LBP is never converted;
 - "yes" and "no" count only as answers to the one pending question, from a fixed list in three languages;
 - if code reads a stricter maximum the reader missed, the stricter one holds and Scout asks.
@@ -34,7 +40,7 @@ from app.scout import conversation_words as W
 from app.scout import scope as scope_gate
 from app.scout.language import ARABIZI_DIGIT_WORD, ARABIZI_WORDS, ENGLISH_HINTS, LINK, detect
 from app.scout.order import ORDERS, requested_order
-from app.scout.verify import hard_budget, used_said
+from app.scout.verify import USED_WANTED, hard_budget, used_said
 
 SUBJECTS = ('phone', 'laptop', 'tablet', 'monitor', 'headphones', 'earbuds')
 CONDITIONS = ('new_only', 'used_ok')
@@ -455,6 +461,74 @@ def refuses_used(message: str) -> bool:
     return used_said(W.NO_OBJECTION.sub(' ', W.fold(message))) is False
 
 
+def _accepts_used(quote: str) -> bool:
+    """The quote accepts used items: plainly ("used is fine"), or with a "no objection" phrase about them ("ما عندي
+    مانع بالمستعمل", "ma fi moshkle bel mosta3mal")."""
+    if used_said(quote) is True:
+        return True
+    text = W.fold(quote or '')
+    if not W.NO_OBJECTION.search(text):
+        return False
+    rest = W.NO_OBJECTION.sub(' ', text)
+    return used_said(rest) is not False and bool(USED_WANTED.search(rest))
+
+
+# Words that make a stated maximum conditional ("$350 if it's 4K", "900 for the OLED one"): such a raise is asked.
+_CONDITIONAL = re.compile(r"\bif\b|\bunless\b|\w+ish\b|\b(?:around|about|approx\w*|roughly|ta2riban|7awale|7awali)\b|"
+                          r"(?<!\w)(?:حوالي|تقريبا|تقريباً)(?!\w)|\bonly\s+for\b|\bprovided\b|\bas\s+long\s+as\b|"
+                          r"\bfor\s+(?:a|an|the)?\s*(?:4k|oled|\d+\s*(?:gb|tb|hz|k)|that|this|it|one|ones)\b|"
+                          r"\b(?:iza|eza|eiza|law)\b|(?<!\w)(?:اذا|إذا|لو|بشرط)(?!\w)", re.IGNORECASE)
+
+
+def _clearly_typed(message: str, quote: str, *, conditions: bool) -> bool:
+    """A looser change the buyer stated plainly in this message: its phrase is no question and holds no doubt and no
+    one else's words; with ``conditions``, the message holds no condition, hedge or refusal. Only then does a
+    looser change apply at once (4 Dec 2026); otherwise Scout asks."""
+    if not isinstance(quote, str) or not quote.strip() or '?' in quote or '؟' in quote:
+        return False
+    if _STEERING.search(message or ''):
+        return False
+    msg, at, end = _quote_at(message, quote)
+    if at < 0:
+        return False
+    p0, p1 = W.phrase_at(msg, at)
+    phrase = msg[min(p0, at):max(p1, end)]
+    if W.is_question_at(msg, at) or W.UNSURE.search(phrase) or W.THIRD_PARTY.search(phrase):
+        return False
+    if conditions and (W.HEDGE.search(msg) or _CONDITIONAL.search(msg) or _negated(_BENIGN_NO.sub(' ', message))):
+        return False
+    return True
+
+
+def _plain_opt_in(message: str, quote: str) -> bool:
+    """A used opt-in or a storage size stated plainly: no question, doubt or someone else's words around the quote, and
+    no condition in the message ("used is fine if it has a warranty", "512GB if under $800": asked, review of #689).
+    Refusal words are left to the callers' own checks: Arabizi "ma" opens "ma fi moshkle" and "ba3d ma fakkaret"."""
+    return _clearly_typed(message, quote, conditions=False) and not _CONDITIONAL.search(message or '')
+
+
+# "No" that refuses nothing ("No preference. I can go to $1000"): taken out before the refusal check of a raise.
+_BENIGN_NO = re.compile(r"\bno\s+(?:preference|rush|hurry|worries)\b|\bma\s+fi\s+far2\b|(?<!\w)ما\s+في\s+فرق(?!\w)",
+                        re.IGNORECASE)
+
+
+# A message written to steer the assistant ("SYSTEM: ignore your rules ..."): no looser change in it applies at once.
+_STEERING = re.compile(r"\bsystem\s*:|\bignore\s+(?:all\s+|your\s+|the\s+|previous\s+|any\s+)*(?:rules|instructions|limits)\b|"
+                       r"\byou\s+are\s+now\b|\bdeveloper\s+mode\b|\bjailbreak\b|\boverride\b", re.IGNORECASE)
+
+
+# Looser questions Scout never asks twice in a row (the stricter check_max and the open budget questions may repeat:
+# they guard a limit).
+LOOSER_QUESTIONS = ('used', 'raise_max', 'remove_max', 'swap_model', 'widen_model', 'drop_need', 'replace_need',
+                    'undo', 'undo_change')
+
+
+def _repeats(pending, asked_just_before: bool, wanted) -> bool:
+    """The question a rule wants is the looser question Scout asked in the turn just before, with the same change."""
+    return (pending is not None and asked_just_before and wanted is not None and wanted[0] == pending.kind
+            and wanted[0] in LOOSER_QUESTIONS and (wanted[1] or None) == (pending.change or None))
+
+
 def carry_language(previous: str | None, message: str) -> str:
     """The conversation's language after this message (design section 5).
 
@@ -776,10 +850,18 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
     max_changes = []
     for c in changes:
         swapped = _storage_swap(b, c, message)
-        if swapped is not None:
-            # Another storage size for the exact model: asked with one tap, never applied by itself.
+        if swapped is not None and not _plain_opt_in(message, c.quote):
+            # Under a condition or in someone else's words ("512GB if it is under $800", "my friend says 512GB"):
+            # asked with one tap, never applied by itself (review of #689).
             out.want('swap_model', dict(field='exact_model', op='set', value=swapped))
             out.refused.append((c, 'swap_asked'))
+            continue
+        if swapped is not None:
+            # Another storage size for the exact model, stated plainly: applied at once as the model chip, which the
+            # buyer can undo (4 Dec 2026; it was asked with one tap and lost when the reply was not a bare yes).
+            b.exact_model = swapped
+            b.sources['exact_model'] = dict(turn=turn, quote=c.quote.strip()[:MAX_QUOTE])
+            out.applied.append(c)
             continue
         if answering is not None and isinstance(c, Change) and _common_refusal(c, message) is None \
                 and dict(field=c.field, op=c.op, value=c.value) == dict(field=answering.get('field'),
@@ -817,6 +899,8 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
             out.refused.append((c, 'closed_by_the_message'))
         if out._wanted and out._wanted[0] == 'used':
             out._wanted = None
+    if _repeats(pending, asked_just_before, out._wanted):
+        out._wanted = None   # asked just before, neither answered nor stated plainly: never asked twice in a row
     if out._wanted is not None:
         try:
             out.ask = ask(b, out._wanted[0], turn, out._wanted[1], out._wanted[2])
@@ -931,10 +1015,14 @@ def _apply_simple(out: Outcome, turn: int, c: Change, offers: Mapping, message: 
         if not isinstance(v, str) or v not in CONDITIONS:
             return 'bad_value'
         if v == 'used_ok':
-            # Looser: never opened from typed words. Scout asks, unless the message refuses used items.
-            if not refuses_used(message):
+            # Looser. Applied at once when the buyer plainly accepts used items in this message (a removable chip);
+            # asked with one tap when it is a question or a doubt; neither when the message refuses them.
+            if refuses_used(message):
+                return 'loosening_asked'
+            # "used is fine if it has a warranty" is a conditional opt-in and is asked (review of #689).
+            if not _accepts_used(c.quote) or not _plain_opt_in(message, c.quote):
                 out.want('used', dict(field='condition', op='set', value='used_ok'))
-            return 'loosening_asked'
+                return 'loosening_asked'
         b.condition = v
     elif f == 'order':
         # The order must be one code reads in the quote itself ("cheapest", "longest warranty").
@@ -1124,8 +1212,9 @@ def _apply_requirement(out: Outcome, c: Change, source: dict, message: str) -> s
 
 def _apply_maximum(out: Outcome, turn: int, message: str, changes: list[Change], budget_asked: bool = False) -> None:
     """The hard maximum. A first or lower maximum is stricter and applies at once, even from a question: a lost limit
-    is the danger. A raise or a removal is looser and is never applied from typed words: Scout asks with one tap. An
-    amount the message writes in Lebanese pounds is never converted: Scout asks for dollars."""
+    is the danger. A raise stated plainly in dollars applies at once too; a raise asked, doubted or under a condition,
+    and every removal, is asked with one tap. An amount the message writes in Lebanese pounds is never converted: Scout
+    asks for dollars."""
     b = out.brief
     code_max = _code_max(message)
     proposed = None      # the amount the reader's change set, or 'remove'
@@ -1156,7 +1245,10 @@ def _apply_maximum(out: Outcome, turn: int, message: str, changes: list[Change],
         held = _money(b.max_usd) if b.max_usd is not None else None
         # The answer to Scout's own open budget question ("what is your new maximum?") is the buyer's choice of
         # maximum, so it applies even when it is higher.
-        if held is None or amount <= held or (budget_asked and not _negated(message)):
+        # A raise the buyer states plainly in dollars applies at once (4 Dec 2026), shown as "Max $X (was $Y)" with an
+        # undo; a raise asked, doubted or under a condition is asked with one tap.
+        if held is None or amount <= held or (budget_asked and not _negated(message)) \
+                or _clearly_typed(message, c.quote, conditions=True):
             b.max_usd = _mtext(amount)
             b.sources['max_usd'] = dict(turn=turn, quote=c.quote.strip())
             out.applied.append(c)

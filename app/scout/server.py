@@ -2,7 +2,7 @@
 
 One page: the buyer types a request, picks a design (A, the tool loop, or C, the team), watches the
 agents work live (what they searched, which products they opened) and gets checked offer cards with
-the shop's listed price, before VAT and delivery, and every open question. When the scout asks a
+the shop's listed price as shown (VAT and delivery not checked), and every open question. When the scout asks a
 clarifying question, the buyer answers on the page and a new search starts from the buyer's own words
 in both turns. The question stays out of that text, so an answer must make sense on its own: a bare
 "yes" or "the first one" is refused with a request for a full answer. It binds to 127.0.0.1, runs one
@@ -279,6 +279,12 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
             if refresh_catalog:
                 refresh()   # kept when fresh; a failed fetch is reported and the search asks shops live
             return make_runner('A')
+
+        from app.scout.agentic_turns import AgenticTurns, engine
+        if engine(os.environ) == 'agentic':
+            # TECHSCOUT_ENGINE=agentic: the agentic experiment answers instead of Scout, with the same shop access,
+            # catalogue refresh, conversation limits and shared ledger. Unset or 'scout' keeps Scout's turns below.
+            return AgenticTurns(shop_access=shop_access, refresh=refresh if refresh_catalog else None)
 
         def reader_budget(run_id: str):
             return budget_factory(run_id)[0] if budget_factory is not None else None

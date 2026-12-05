@@ -104,6 +104,71 @@ class OpenBoxOverridesStructuredNewTests(unittest.TestCase):
         self.assertEqual(by, {'Silver / Brand New': 'new', 'Silver / Open Box': 'open_box'})
 
 
+class ConditionOnThePageAndCategoryTests(unittest.TestCase):
+    """#610 C11: the page's spec table said "Condition Used with 0 Scratch" and the shop filed it under "Used
+    Laptops", yet the card said the condition was not stated."""
+
+    def test_a_used_condition_row_in_the_page_text(self):
+        for row, condition in [('<table><tr><td>Condition</td><td>Used with 0 Scratch</td></tr></table>', 'used'),
+                               ('<p>Condition: Refurbished (grade A)</p>', 'refurbished'),
+                               ('<p>Condition - Open Box</p>', 'open_box'),
+                               ('<p>الحالة: مستعمل</p>', 'used')]:
+            with self.subTest(row):
+                ev = Evidence()
+                card = check(ev, read(ev, jsonld_page(condition='', body=row)))
+                self.assertEqual((card.condition, card.tier), (condition, 'rejected'))
+                self.assertTrue(any(d.startswith('the page says') for d in card.downgrades), card.downgrades)
+
+    def test_with_the_buyers_opt_in_it_is_shown_labelled_used(self):
+        ev = Evidence()
+        obs = read(ev, jsonld_page(condition='', body='<p>Condition: Used with 0 Scratch</p>'))
+        card = check(ev, obs, request=dict(LAPTOP, text=LAPTOP['text'] + ', used is fine'))
+        self.assertEqual((card.condition, card.tier), ('used', 'best'))
+
+    def test_menus_and_denials_on_the_page_do_not_count(self):
+        for body in ('<nav><a>Refurbished Phones</a> <a>Used Laptops</a> <a>Open Box deals</a></nav>',
+                     '<p>Condition: not used, brand new in box.</p>',
+                     '<p>This laptop can be used for gaming.</p>'):
+            with self.subTest(body):
+                ev = Evidence()
+                card = check(ev, read(ev, jsonld_page(body=body)))
+                self.assertEqual(card.condition, 'new')
+
+    def test_page_text_of_a_product_with_several_variants_is_not_read(self):
+        ev = Evidence()
+        variants = [Variant('1', 'Silver', {'Color': 'Silver'}, Decimal('799'), currency='USD', available=True),
+                    Variant('2', 'Grey', {'Color': 'Grey'}, Decimal('799'), currency='USD', available=True)]
+        product = Product('gamma', 'Gamma', 'html', '1', 'Lumen Book 14', URL, 'shopify_product_js', URL, 'h' * 64,
+                          NOW, condition='NewCondition', variants=variants)
+        obs = ev.add('P', kind='product', url=URL, shop_id='gamma', observed_at=NOW, sha256='h' * 64,
+                     text=product_text(product), product=product,
+                     meta=dict(page_text='Other colour: Condition: Used'))
+        card = check_offers(final([claim(obs.obs_id, variant_id='1', condition_quote=None)]), ev, SHOPS, LAPTOP)[0]
+        self.assertEqual(card.condition, 'new')
+
+    def _category(self, product_type, condition='NewCondition'):
+        ev = Evidence()
+        v = Variant('1', 'Silver', {'Color': 'Silver'}, Decimal('799'), currency='USD', available=True)
+        product = Product('gamma', 'Gamma', 'woocommerce', '1', 'Lumen Book 14', URL, 'store_api', URL, 'h' * 64,
+                          NOW, product_type=product_type, condition=condition, variants=[v])
+        obs = ev.add('P', kind='product', url=URL, shop_id='gamma', observed_at=NOW, sha256='h' * 64,
+                     text=product_text(product), product=product)
+        return check_offers(final([claim(obs.obs_id, variant_id='1', condition_quote=None)]), ev, SHOPS, LAPTOP)[0]
+
+    def test_a_not_new_category(self):
+        for category, condition in [('Laptops > Used Laptops', 'used'), ('Refurbished Laptops', 'refurbished'),
+                                    ('Phones > Open Box', 'open_box'), ('لابتوبات مستعملة', 'used')]:
+            with self.subTest(category):
+                card = self._category(category)
+                self.assertEqual((card.condition, card.tier), (condition, 'rejected'))
+                self.assertTrue(any('files it under' in d for d in card.downgrades), card.downgrades)
+
+    def test_ordinary_categories_do_not_count(self):
+        for category in ('Laptops > Gaming Laptops', 'Activated Phones', 'Grade A Monitors', 'Non-refurbished'):
+            with self.subTest(category):
+                self.assertEqual(self._category(category).condition, 'new')
+
+
 class StockTextContradictsStructuredDataTests(unittest.TestCase):
     """#474: the JSON-LD says InStock; page text read in the same run says otherwise."""
 

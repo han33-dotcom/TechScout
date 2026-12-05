@@ -71,7 +71,7 @@ class AnswerTests(unittest.TestCase):
     def test_cards_replace_the_summary_and_drop_the_technical_lines(self):
         got = self.text(result(offers=[offer()], warnings=['The model summary mentioned amounts that were not verified: $9']))
         self.assertEqual(got['cards'], 1)
-        for shown in ('Best matches', 'Alpha Shop', 'USD 100.00', 'listed price, before VAT and delivery',
+        for shown in ('Best matches', 'Alpha Shop', 'USD 100.00', 'listed price; VAT and delivery not checked',
                       'In stock|New|Exact match', 'Open at Alpha Shop'):
             self.assertIn(shown, got['text'])
         for gone in ('SUMMARY', 'model', '0.01', 'scout-1', 'Fully checked', 'reviewed', '2026-12-01', 'shopify_catalog'):
@@ -80,7 +80,7 @@ class AnswerTests(unittest.TestCase):
     def test_unstated_condition_keeps_its_badge_and_other_gaps_stay(self):
         got = self.text(result(offers=[offer(condition='unknown', gaps=['new condition is not stated by the shop',
                                                                        'not confirmed: 5G'])]))['text']
-        self.assertIn('Condition not stated', got)
+        self.assertIn('Condition not confirmed', got)
         self.assertNotIn('|New', got)
         self.assertNotIn('new condition is not stated', got)
         self.assertIn('not confirmed: 5G', got)
@@ -90,7 +90,7 @@ class AnswerTests(unittest.TestCase):
         self.assertIn('Open box', self.text(result(offers=[offer(condition='open_box')]))['text'])
         kinds = node("const c=card(%s);console.log(JSON.stringify([c.find('caution').map(k=>k.textContent),"
                      "c.find('stop').map(k=>k.textContent)]))" % json.dumps(offer(condition='unknown', in_stock=False)))
-        self.assertEqual(kinds, [['Condition not stated'], ['Out of stock']])
+        self.assertEqual(kinds, [['Condition not confirmed'], ['Out of stock']])
         self.assertEqual(node("console.log(JSON.stringify(card(%s).find('caution').length))" % json.dumps(offer())), 0)
 
     def test_at_most_three_close_alternatives_in_the_servers_order(self):

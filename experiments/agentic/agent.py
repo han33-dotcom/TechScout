@@ -169,6 +169,12 @@ class Turn:
     usd: Decimal = Decimal(0)
     rounds: int = 0
     forced: str | None = None
+    # The checked answer as data, for a page that draws its own cards (app/scout/agentic_turns.py): the draft after
+    # the last check, whether its message passed, the pages read in this turn and the list line. Not used by run.py.
+    final: dict | None = None
+    message_ok: bool = True
+    pages: dict = field(default_factory=dict)
+    list_line: str = ''
 
 
 def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps) -> Turn:
@@ -270,6 +276,7 @@ def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps) -> Turn:
                 final = verify.strip_failed(draft, failed)
                 line = listing.line(lst, state['language'], turn_no)
                 out.reply, out.links = verify.render(final, box.pages, state['language'], line, message_ok=message_ok)
+                out.final, out.message_ok, out.pages, out.list_line = final, message_ok, box.pages, line
                 out.status = 'ok'
                 offers = [('pick', p) for p in final['picks']] + [('alternative', p) for p in final['alternatives']]
                 cards = [dict(turn=turn_no, n=n, kind=kind, why=p.get('why'), url=p['url'], title=p.get('title'),

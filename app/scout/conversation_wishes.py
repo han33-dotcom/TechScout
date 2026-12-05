@@ -117,7 +117,7 @@ STATED = {'en': '{name} {figure}, as the shop page states', 'ar': '{name} {figur
           'arabizi': '{name} {figure}, metel ma maktub 3a safhet el ma7al'}
 OTHER_KIND = {'en': ' (not comparable with the others)', 'ar': ' (ما بينقارن مع الباقي)',
               'arabizi': ' (ma byen2aren ma3 el ba2i)'}
-NOT_STATED = {'en': '{name} not stated', 'ar': '{name} مش مذكور', 'arabizi': '{name} mesh mazkur'}
+NOT_STATED = {'en': '{name} not confirmed', 'ar': '{name} مش مؤكّد', 'arabizi': '{name} mesh m2akkad'}
 GROUPS = {'en': 'My picks stay ahead of the alternatives; your wishes order each group.',
           'ar': 'اختياراتي بتضل قبل البدائل، ورغباتك بترتّب كل مجموعة.',
           'arabizi': 'Ikhtiyarati btdal 2abel el bada2el, w rghbetak bterattib kell majmu3a.'}
