@@ -1,0 +1,528 @@
+{
+ "format": 1,
+ "arm": "claude_strongest",
+ "item": "C07",
+ "run": 1,
+ "language": "en",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Looking for earbuds in Lebanon that are really good for calls. People keep saying they can't hear me. Around $100. What do you suggest?",
+   "reply": "**Get the Huawei FreeBuds 6 if you can stretch to about $120; otherwise the CMF Buds Pro 2 at about $45–55 is the best choice well under budget.** Both are stocked by Lebanese shops.\n\n| | Huawei FreeBuds 6 | CMF Buds Pro 2 |\n|---|---|---|\n| Price in Lebanon | $120 (Najem Starcall), $125 (Classic Phones), $134 (Ayoub Computers) | $45 (Najem Starcall, Outgeeked), $54 (961souq), $55–59 elsewhere |\n| Call quality | Scarbir (500+ budget earbuds tested) ranks it the clearest under about $100; traffic is essentially removed and your voice stays stable in wind | RTINGS' budget pick for mic quality; SoundGuys found its six mics kept voices clear on busy streets and in wind |\n| Fit | Open-fit, no silicone tips, so it blocks less noise for you | Standard in-ear with silicone tips |\n\n- **FreeBuds 6:** On Android, I believe Huawei's companion app has to be installed from Huawei's site, not Google Play. That's from memory, so check before buying.\n- **CMF Buds 2 Plus:** This sibling model is SoundGuys' budget pick for calls. I only found it at Outgeeked for $48, with two units left.\n- **Soundcore Liberty 5:** Scarbir rates it well for removing background noise, but wind can make your voice dip. It's about $127–130 at Ayoub and Beirutco, so the FreeBuds 6 are the better buy. Phonefinity lists it at $65, which is far enough below the rest that I'd confirm it's the real model and in stock.\n- **If you use an iPhone:** SoundGuys picks the AirPods 4 for calls because the mic processing relies on the iPhone. They're about $95–119 in the US; I didn't check the Lebanese price.\n\nThese are listing prices from shop pages, and some may be out of date, so message the shop to confirm price and warranty before ordering.\n\nSources:\n- [Scarbir: best cheap earbuds for phone calls](https://www.scarbir.com/guide/best-cheap-wireless-earbuds-for-phone-calls)\n- [SoundGuys: best earbuds for phone calls](https://www.soundguys.com/best-earbuds-for-phone-calls-120337/)\n- [RTINGS: best earbuds for phone calls](https://www.rtings.com/headphones/reviews/best/earbuds-phone-calls)\n- [SoundGuys: best wireless earbuds under $100](https://www.soundguys.com/best-wireless-earbuds-under-100-20397/)\n- [Najem Starcall: Huawei earphones](https://najemstarcall.com/product-category/headphones/huawei-headphones/)\n- [Classic Phones: Huawei FreeBuds 6](https://www.classic-phones.com/products/huawei-freebuds-6)\n- [Ayoub Computers: Huawei FreeBuds 6](https://ayoubcomputers.com/huawei-freebuds-6-premium-true-wireless-earbuds-black/)\n- [Najem Starcall: CMF Buds Pro 2](https://najemstarcall.com/product/cmf-buds-pro-2-by-nothing/)\n- [Outgeeked: CMF Buds Pro 2](https://outgeeked.net/products/cmf-buds-pro-2)\n- [Outgeeked: CMF Buds 2 Plus](https://outgeeked.net/products/cmf-buds-2-plus)\n- [961souq: CMF Buds Pro 2](https://961souq.com/products/cmf-by-nothing-buds-pro-2)\n- [Ayoub Computers: Soundcore Liberty 5](https://ayoubcomputers.com/soundcore-liberty-5-wireless-earbuds-white-a3957h21/)\n- [Beirutco: Liberty 5](https://beirutco.com.lb/product/liberty-5/)\n- [Phonefinity: Soundcore Liberty 5](https://phonefinity.net/products/soundcore-by-anker-liberty-5/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:07:35.329Z",
+   "replied_at": "2026-12-05T16:08:43.115Z",
+   "searches": 7,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "best earbuds for phone calls microphone quality under $100 2026",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "best budget wireless earbuds call quality mic test noisy environment 2026 review",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "wireless earbuds price Lebanon buy online Jabra Anker Soundcore Samsung Galaxy Buds USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"wireless earbuds price Lebanon buy online Jabra Anker Soundcore Samsung Galaxy Buds USD\"\n\nLinks: [{\"title\":\"Samsung Galaxy Buds in Lebanon - Buy Wireless Earbuds - Abed Tahan\",\"url\":\"https://abedtahan.com/collections/samsung-galaxy-buds\"},{\"title\":\"Wireless Earbuds in Lebanon\",\"url\":\"https://www.dslr-zone.com/product-category/audio/earbuds/\"},{\"title\":\"Buy Headphones & Earphones Online at the Best Price in Lebanon\",\"url\":\"https://mobileleb.com/collections/headphones-headsets\"},{\"title\":\"Headphones & Earphones in Lebanon\",\"url\":\"https://abedtahan.com/collections/earphone-headphones\"},{\"title\":\"Shop Earphones in Lebanon - Phonefinity\",\"url\":\"https://phonefinity.net/collections/earphones/\"},{\"title\":\"Soundcore by Anker in Lebanon\",\"url\":\"https://najemstarcall.com/product-category/headphones/soundcore/\"},{\"title\":\"Headphones & Earbuds - Wireless & Bluetooth in Lebanon\",\"url\":\"https://lebtech-store.com/collections/headphones-earbuds-lebanon\"},{\"title\":\"Wireless Earbuds in Lebanon\",\"url\":\"https://outgeeked.net/collections/wearables/wireless-earbuds/\"},{\"title\":\"Wireless Earbuds - Best Price in Lebanon\",\"url\":\"https://www.multimedialb.com/en-gb/catalog/earphones-wired-airpods-earbuds-wireless-bluetooth-lebanon/wireless-earbuds-airpods-bluetooth-tws-lebanon\"}]\n\nLebanese online retailers list the earbuds in USD, and Jabra didn't appear in any result. The prices below are listing prices, not dated, so check them before buying.\n\n- **Samsung Galaxy Buds:** Abed Tahan lists the Galaxy Buds 4 Pro at $199, and the Galaxy Buds4 Bluetooth Earbuds at $130. Mobileleb shows the Buds 4 Pro at $180.00 (was $187.00). Phonefinity lists the Buds4 at $120. The older Galaxy Buds Core appears at $39.00 on Abed Tahan.\n- **Anker Soundcore:** Several shops carry the line. Najemstarcall lists the Liberty 4 Pro at 85$, the R50i NC at 25$, and the AeroClip at 85$. LebTech Store lists the R50i NC at $35.00 USD. Outgeeked lists the Liberty 4 Pro at $ 33 and the R50i NC at $ 33.\n- **Other brands:** Abed Tahan lists the Apple AirPods 5 at $170.00. Phonefinity lists the Sony WF-1000XM6 at $280.\n- **Jabra:** No Jabra listings appeared in these results, so I can't give Jabra prices.\n\nRetailers differ on whether prices include VAT or shipping, and the results don't show when each page was last updated.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"best budget wireless earbuds call quality mic test noisy environment 2026 review\"\n\nLinks: [{\"title\":\"The 7 Best Earbuds For Phone Calls of 2026\",\"url\":\"https://www.rtings.com/headphones/reviews/best/earbuds-phone-calls?utm=airanks.net\"},{\"title\":\"The 7 Best Earbuds For Phone Calls of 2026\",\"url\":\"https://www.rtings.com/headphones/reviews/best/earbuds-phone-calls\"},{\"title\":\"CommunityBest daily deals\",\"url\":\"https://www.soundguys.com/best-earbuds-for-phone-calls-120337/?utm=airanks.net\"},{\"title\":\"The 6 Best Earbuds for Phone Calls\",\"url\":\"https://www.rollingstone.com/product-recommendations/electronics/best-earbuds-for-phone-calls-1235268715/\"},{\"title\":\"earbuds mic\",\"url\":\"https://www.rtings.com/headphones/reviews/best/earbuds-mic\"},{\"title\":\"best wireless earbuds for calls\",\"url\":\"https://soundcore.com/uk/blogs/earbuds/best-wireless-earbuds-for-calls\"},{\"title\":\"CommunityBest daily deals\",\"url\":\"https://www.soundguys.com/best-earbuds-for-phone-calls-120337/\"},{\"title\":\"The 7 Best Earbuds for Phone Calls\",\"url\":\"https://www.rollingstone.com/product-recommendations/tech/best-earbuds-for-phone-calls-1235268715/\"},{\"title\":\"best wireless earbuds\",\"url\":\"https://ca.store.anker.com/blogs/earbuds/best-wireless-earbuds-for-calls\"},{\"title\":\"The best cheap wireless earbuds of 2026\",\"url\":\"https://www.tomsguide.com/best-picks/best-cheap-earbuds\"},{\"title\":\"best earbuds with microphone\",\"url\":\"https://headphonesaddict.com/best-earbuds-with-microphone/\"},{\"title\":\"best wireless earbuds for calls 2026\",\"url\":\"https://havitsmart.com/blogs/guide/best-wireless-earbuds-for-calls-2026\"},{\"title\":\"Best earbuds for phone calls: 5 picks to escape the tunnel of terrible audio\",\"url\":\"https://thegadgetflow.com/blog/best-earbuds-for-phone-calls/\"},{\"title\":\"findingdulcinea.com\",\"url\":\"https://findingdulcinea.com/?p=44267\"},{\"title\":\"Best cheap wireless earbuds for phone calls and video conferencing - September 2026\",\"url\":\"https://www.scarbir.com/guide/best-cheap-wireless-earbuds-for-phone-calls?rq=Wind\"},{\"title\":\"Free USA shipping on orders over $49🎉\",\"url\":\"https://treblab.com/blogs/news/best-bluetooth-earbuds-for-phone-calls\"},{\"title\":\"Best Wireless Earbuds for Under �50 Calls in 2026\",\"url\":\"https://brain-buffet.writeas.com/best-wireless-earbuds-for-under-a50-calls-in-2026\"},{\"title\":\"www.loudnwireless.com\",\"url\":\"https://www.loudnwireless.com/blog/category/Best+Call+Quality+Earbuds\"}]\n\nSeveral 2026 reviews point to the same budget picks for calls, though most of the strongest results come from brand-run blogs.\n\n- **CMF Buds 2 Plus / CMF Buds Pro 2:** SoundGuys lists the CMF Buds 2 Plus as its budget pick for calls, at $59.00 at Amazon. RTINGS calls the CMF Buds Pro 2 the best earphones with mic capabilities for a budget shopper. Soundcore's guide also names the CMF Buds Pro 2 as its best budget option, citing six mics with AI call noise reduction (Key features).\n- **Huawei FreeBuds 6:** Scarbir, which says it tested over 500 models, ranks this as the budget winner for clear phone calls under $100.\n- **Soundcore Anker P31i:** RTINGS names this as the best option on a very tight budget and says it makes the Anker a versatile performer in noisy environments like shared offices than most budget pairs, though it trails the CMF.\n- **EarFun Free 2S:** Gadget Flow picks this as its best budget earbuds for phone calls.\n- **Apple EarPods (USB-C):** SoundGuys recommends these wired buds as the best budget option for iPhone.\n\n**Noisy-environment testing:** Rolling Stone's tests found that like all earbuds, these did best in a quiet environment, but the performance was still solid on a noisy, windy street. Scarbir tests calls in a simulated office with and without background noise, both seated and walking. Headphonesaddict scores call quality in quiet and loud settings, but its page is marked as last updated two years ago, so treat it with caution.\n\n**Caveats:** Several results are brand-run blogs (Soundcore, Anker, Havit, Treblab) that favour their own products, so weight them lightly. I did not check the full test methodology or sample recordings for any of these models. RTINGS has audio samples for each pick, which would let you compare mic quality directly.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"best earbuds for phone calls microphone quality under $100 2026\"\n\nLinks: [{\"title\":\"I've tested the best cheap earbuds of 2026, and these are the ones under $100 worth buying\",\"url\":\"https://www.soundguys.com/best-wireless-earbuds-under-100-20397/\"},{\"title\":\"The Best Cheap Earbuds for Phone Calls - December 2026\",\"url\":\"https://www.scarbir.com/guide/best-cheap-wireless-earbuds-for-phone-calls\"},{\"title\":\"TOP-15: Earbuds With The BEST Microphone (2026)\",\"url\":\"https://mychooz.com/en/ratings/best-wireless-earbuds-for-calls-v1-6-145708\"},{\"title\":\"Best Wireless Earbuds Under $100 (2026) - TechNest\",\"url\":\"https://tech.jycsd.com/article-10\"},{\"title\":\"Best Wireless Earbuds Under $100: What You Can Actually Expect in 2026 — WhatNotSell\",\"url\":\"https://www.whatnotsell.com/guides/best-wireless-earbuds-under-100-2026\"},{\"title\":\"Best Budget Earbuds for Calls in 2026 - Earsbud\",\"url\":\"https://earsbud.com/earbuds/budget-earbuds/best-budget-earbuds-for-calls/\"},{\"title\":\"Best Budget Earbuds Under $100 in 2026 (40+ Tested)\",\"url\":\"https://recordingnow.com/blog/best-budget-earbuds/\"},{\"title\":\"10 Best Earbuds Under $100 (August 2026) Tested and Reviewed\",\"url\":\"https://www.sarahleeandjohnny.com/best-earbuds-under-100-dollars/\"},{\"title\":\"Best Earbud Mic 2026: 8 Models Tested for Crystal Clear Calls\",\"url\":\"https://progressiveradionetwork.com/best-earbud-mic/\"},{\"title\":\"Best Earbuds for Phone Calls of 2026\",\"url\":\"https://mobilebuzzbd.com/blog/best-earbuds-for-phone-calls-of-2026/\"}]\n\nSeveral 2026 roundups point to a handful of models, though the sources are mostly affiliate-style listicles and their prices and rankings often conflict.\n\n- **CMF Buds Pro 2 (about $49):** SoundGuys found its six microphones kept voices clear on busy streets and in wind during its testing. CMF Buds Pro 2 ($49): six-microphone earbuds kept voices clear on busy streets and in wind in our testing.\n- **Soundcore Liberty 5:** Recording Now calls it the top mic pick under $100, with a 6-mic array that uses AI filtering to isolate the voice. The Liberty 5 features a 6-microphone array with AI filtering that helps isolate your voice from the background noise and environment. Its list price is $129.99, and the sale price in that article is $75.99.\n- **Huawei FreeBuds 6:** Scarbir names it the best call quality under $100, though it says the price is now around $100. The Huawei Freebuds 6 has the clearest and best phone calls of all budget wireless earbuds on the market.\n- **OnePlus Buds 3 / Buds 4:** TechNest says the Buds 3 have the best call system under $100, and Earsbud names the Buds 4 its top overall budget call pick. If calls dominate your usage, the OnePlus Buds 3 microphone system is the best you will find under $100.\n- **Jabra Elite 4 (about $69–$99):** WhatNotSell says its 4-mic array with wind noise reduction is the strongest call option in the price range.\n- **Beats Studio Buds+:** Sarah Lee and Johnny's list calls these the best under $100 for calls, citing larger voice-targeting mics, though this source is less detailed.\n- **Budget pick:** Soundcore P20i (under $25) gets praise for call quality in a Progressive Radio Network review, and Soundcore P31i (under $50) gets a nod from Mobile Buzz BD.\n\n**Caveats:** None of these sources is an independent lab test, and several have dates or product details that don't line up. Treat the rankings as a shortlist. For more rigorous mic testing, check SoundGuys or RTINGS directly before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.rtings.com/headphones/reviews/best/earbuds-phone-calls",
+      "prompt": "List every recommended pick with its category (best overall, mid-range, budget, cheap, etc.), price, and what is said about microphone recording quality and noise handling (mic performance in noisy environments). Also list notable mentions."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.scarbir.com/guide/best-cheap-wireless-earbuds-for-phone-calls",
+      "prompt": "List all recommended earbuds for phone calls with prices, and what's said about call quality in noisy environments/wind for each. Note the date of last update."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Huawei FreeBuds 6 price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "CMF Buds Pro 2 OR \"CMF Buds 2 Plus\" price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Soundcore Liberty 5 price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page content you provided doesn't include the article's recommendations. It contains only the RTINGS.com navigation menus, a \"Popular\" product list, and breadcrumbs. The page is titled \"The 7 Best Earbuds For Phone Calls of 2026,\" so seven picks presumably exist, but their names, categories, prices, microphone performance, and notable mentions aren't in this text.\n\nThe \"Popular\" list includes earbuds such as the Sony WF-1000XM6, Anker Soundcore Liberty 5 Pro, and Apple AirPods Pro 3, but the page doesn't say these are phone-call picks, so I can't treat them as recommendations.\n\nIf you paste the full article text, I can list each pick with its category, price, and microphone and noise-handling notes."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Huawei FreeBuds 6 price Lebanon\"\n\nLinks: [{\"title\":\"HUAWEI FreeBuds 6\",\"url\":\"https://ayoubcomputers.com/huawei-freebuds-6-premium-true-wireless-earbuds-white/\"},{\"title\":\"HUAWEI FreeBuds 6\",\"url\":\"https://ayoubcomputers.com/huawei-freebuds-6-premium-true-wireless-earbuds-black/\"},{\"title\":\"Huawei Freebuds 6\",\"url\":\"https://www.classic-phones.com/products/huawei-freebuds-6\"},{\"title\":\"Huawei Earphones in Lebanon\",\"url\":\"https://najemstarcall.com/product-category/headphones/huawei-headphones/\"},{\"title\":\"Shop huawei mobile with the best price - Carrefour\",\"url\":\"https://www.carrefourlebanon.com/maflbn/en/c/15253\"},{\"title\":\"Huawei FreeBuds 6 in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/huawei-freebuds-6/\"},{\"title\":\"Huawei FreeBuds 6 Wireless Earbuds - Lebanon\",\"url\":\"https://www.dslr-zone.com/product/huawei-freebuds-6-wireless-earbuds/\"},{\"title\":\"Huawei FreeBuds 6i in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/huawei-freebuds-6i/\"},{\"title\":\"Huawei Products in Lebanon - Phonefinity\",\"url\":\"https://phonefinity.net/brand/huawei/\"}]\n\nRetailers in Lebanon list the Huawei FreeBuds 6 at widely varying prices, from about $117 to $149.\n\n- **Ayoub Computers** lists the white and black models at Now: $117.00, Was: $149.00.\n- **Najemstarcall** shows a current price of $120, down from $140 (index 4-5).\n- **Classic-phones** lists a regular price of $125 and says delivery is available across Lebanon (index 3-2).\n- **Phonefinity** lists $138 in black, purple, and white, and says the price includes genuine warranty (index 6-1, 6-3).\n- **DSLR Zone** lists $149 and offers same-day delivery in Beirut (index 7-2).\n- **Carrefour Lebanon** lists the FreeBuds 6 in LBP, at 11,571,300 LBP per unit in black, white, and purple (index 5-3, 5-4, 5-5).\n\nThe results don't say which are current. Some pages show ages of 165 to 422 days, so confirm with the seller before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Soundcore Liberty 5 price Lebanon\"\n\nLinks: [{\"title\":\"25+ Soundcore Liberty 5 for sale\",\"url\":\"https://www.ebay.com/shop/soundcore-liberty-5?_nkw=soundcore+liberty+5\"},{\"title\":\"Soundcore Liberty 5 Wireless Earbuds, White\",\"url\":\"https://ayoubcomputers.com/soundcore-liberty-5-wireless-earbuds-white-a3957h21/\"},{\"title\":\"soundcore Liberty 5\",\"url\":\"https://www.soundcore.com/products/a3957-liberty-5-tws-earbuds\"},{\"title\":\"Soundcore Liberty 5 Pro Lebanon\",\"url\":\"https://najemstarcall.com/product/soundcore-liberty-5-pro-by-anker-noise-cancelling-earbuds-for-clear-calls/\"},{\"title\":\"Liberty 5 - beirutco\",\"url\":\"https://beirutco.com.lb/product/liberty-5/\"},{\"title\":\"Soundcore By Anker Liberty 5 in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/soundcore-by-anker-liberty-5/\"},{\"title\":\"Soundcore by Anker Liberty 5\",\"url\":\"https://961souq.com/products/soundcore-by-anker-liberty-5\"},{\"title\":\"soundcore Liberty 5: Price, Battery Life, Specs and Noise Cancelling\",\"url\":\"https://idevice.com/earbuds/soundcore-liberty-5/roadmap\"},{\"title\":\"Anker Soundcore Liberty 5 TWS - A3957H31- Blue\",\"url\":\"https://2b.com.eg/en/anker-soundcore-liberty-5-tws-a3957h31-blue.html\"}]\n\nLebanese retailers list the standard Soundcore Liberty 5 at roughly $127 to $130, with one outlier at $65.\n\n- **Ayoub Computers** (a Lebanese store) lists it at Now: $127.00.\n- **Beirutco** shows $129.99 Excl. VAT, with the seller named as Anker Lebanon.\n- **961souq** lists it at $129.00 in its structured data, though the page is not explicitly Lebanon-specific.\n- **Phonefinity** advertises a Lebanon price with warranty, but shows $65. That is far below the others, so treat it with caution.\n\nThe official list price is $129.99, according to soundcore's noise cancelling stem earbuds, listed at $129.99. Don't confuse this with the Liberty 5 Pro. A Lebanese retailer, Najem Starcall, sells that model at $185 (originally $190), but it's a different product.\n\nRetailer prices change often and the search results are from different dates, so confirm the current price with the seller before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"CMF Buds Pro 2 OR \"CMF Buds 2 Plus\" price Lebanon\"\n\nLinks: [{\"title\":\"CMF Buds 2 Plus vs CMF Buds Pro 2: Better sound or smarter controls? - SoundGuys\",\"url\":\"https://www.soundguys.com/cmf-buds-2-plus-vs-cmf-buds-pro-2-138108/\"},{\"title\":\"CMF by Nothing\",\"url\":\"https://en.wikipedia.org/wiki/CMF_by_Nothing\"},{\"title\":\"CMF Buds Pro 2 by Nothing Lebanon\",\"url\":\"https://najemstarcall.com/product/cmf-buds-pro-2-by-nothing/\"},{\"title\":\"CMF By Nothing Buds Pro 2, Lebanon\",\"url\":\"https://961souq.com/products/cmf-by-nothing-buds-pro-2\"},{\"title\":\"CMF Buds Pro 2 Wireless Earbuds in Lebanon\",\"url\":\"https://www.dslr-zone.com/product/cmf-buds-pro-2-wireless-earbuds/\"},{\"title\":\"CMF Buds Pro 2 Wireless Earbuds\",\"url\":\"https://www.ekt1.com/en/item/399852\"},{\"title\":\"CMF Buds Pro 2 Earbuds - Lebanon » Beirut, Lebanon\",\"url\":\"https://clemarkets.com/products/cmf-buds-pro-2-earbuds\"},{\"title\":\"CMF Buds Pro 2 Price in Lebanon\",\"url\":\"https://outgeeked.net/products/cmf-buds-pro-2\"},{\"title\":\"CMF Buds 2 Plus\",\"url\":\"https://outgeeked.net/products/cmf-buds-2-plus\"}]\n\nLebanese retailers list the **CMF Buds Pro 2** at roughly $45 to $59, depending on the seller and whether a sale is running. I found only one Lebanese listing for the **Buds 2 Plus**.\n\n**Buds Pro 2 (Lebanon):**\n- Outgeeked lists a $45 USD price with cash-on-delivery across Lebanon, though the listing's age suggests it may be dated. Regular price $45.00 USD … Delivery all over Lebanon.\n- Najem Star Call shows a sale price of 45$ against an original 55$. 55$ Original price was: 55$.45$Current price is: 45$.\n- EKT lists $50 plus VAT, with delivery in 1 to 3 days. $50.00 +VAT\n- 961souq shows $54. $54.00\n- Cle Market lists $55 USD, with same-day delivery in Beirut. $55 USD\n- DSLR Zone lists $59. $59\n\n**Buds 2 Plus (Lebanon):**\n- Outgeeked lists $48 USD, with only two units in stock. Regular price $48.00 USD\n\n**Context:** The US launch prices were different. One review says the CMF Buds Pro 2 retail for $59, while the Buds 2 Plus come in at $69.\n\nPrices change often and the sources are retailer pages of varying age, so confirm the current price with the seller before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Cheap wireless earbuds for phone calls (Scarbir, updated December 3, 2026)**\n\nThe page lists prices only loosely, so I've noted the price band or \"not stated\" where it gives no figure.\n\n1. **Huawei FreeBuds 6** (price: \"around 100 dollars\")\n   - Noise: Traffic is said to be essentially removed from the call, and the reviewer's voice was the only thing audible next to a busy road, even with some wind.\n   - Wind: \"Your voice output is stable even in rain and wind\"\n\n2. **OnePlus Buds 4** (price: not stated; listed in the under-$100 guide)\n   - Noise: Background noise such as traffic is reduced well, and indoor sounds appear naturally in the background.\n   - Wind: Voice output is described as stable in \"super noisy or windy environments.\"\n\n3. **Soundcore Liberty 5** (price: not stated; listed in the under-$100 guide)\n   - Noise: Surrounding noise is almost fully removed, though the voice can sound thinner.\n   - Wind: \"Some wind noise is audible and can make your voice dip\"\n\n4. **Huawei FreeBuds SE 3** (price: under $50 guide)\n   - Noise: Background noise is strongly reduced, to the point of being inaudible.\n   - Wind: \"Your voice can lose a bit of clarity in the wind\"\n\n5. **Earfun Clip 2** (price: not stated; clip-on pick)\n   - Noise: Surrounding noise isn't strongly reduced on the line, but the voice stays louder and steadier than it.\n   - Wind: The voice stays stable when there is some wind.\n\n6. **Nothing Ear 3a** (price: not stated)\n   - Noise: Background noise is audible, but the voice still comes through louder.\n   - Wind: Wind is noticeable at first, then reduced well.\n\n**Honourable mention**\n\n7. **Baseus Bowie M2s** (price: \"around $40\")\n   - Noise: The voice is said to carry over colleagues and most nearby sounds in office settings.\n   - Wind: Wind is described as the main weakness, and it can drown the voice somewhat.\n\nThe article is inconsistent in naming the FreeBuds SE model: the heading says SE 2, while the body discusses the SE 3."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://phonefinity.net/products/soundcore-by-anker-liberty-5/",
+      "prompt": "What is the exact product name, current price, stock status, and warranty stated on this page?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://ayoubcomputers.com/huawei-freebuds-6-premium-true-wireless-earbuds-black/",
+      "prompt": "What is the current price, stock availability, and warranty for this product?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "OnePlus Buds 4 price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.soundguys.com/best-earbuds-for-phone-calls-120337/",
+      "prompt": "List each recommended pick with its category, price, and what is said about microphone quality, especially in noisy or windy conditions. Include the CMF pick details and any mention of Huawei FreeBuds 6, Soundcore Liberty 5, OnePlus Buds 4."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "- **Product name:** Soundcore By Anker Liberty 5\n- **Current price:** $65\n- **Stock status:** Not explicitly stated. The product shows \"Add to cart\" and \"Buy now\" buttons, and no \"Out of stock\" label appears for this item. (Several related products are marked \"Out of stock.\")\n- **Warranty:** Not mentioned on the page."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Price:** $134.00, down from $149.00 (a $15.00 saving). The structured data also lists it as USD 134.\n\n**Stock:** Listed as in stock. The structured data marks it \"InStock,\" but the page shows no exact quantity.\n\n**Warranty:** The page says every item \"comes with warranty,\" but it doesn't state the warranty length or terms. Returns and refunds follow the site's Return Policy, which the page links to."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"OnePlus Buds 4 price Lebanon\"\n\nLinks: [{\"title\":\"You might not need flagship earbuds after hearing what the OnePlus Buds 4 offer\",\"url\":\"https://www.androidauthority.com/oneplus-buds-4-3574867/\"},{\"title\":\"OnePlus Buds 4 review, price & specs - SoundGuys\",\"url\":\"https://www.soundguys.com/product/oneplus-buds-4/\"},{\"title\":\"OnePlus Buds 4 review: Excellent sound with a few compromises\",\"url\":\"https://www.androidcentral.com/accessories/earbuds/oneplus-buds-4-review\"},{\"title\":\"OnePlus Buds 4 - Price in United States (Nov 2026), Specs, Reviews\",\"url\":\"https://us.smartprix.com/mobile_headphones/oneplus-buds-4-ppd1ecbggt6v\"},{\"title\":\"OnePlus Buds 4 price falls to $79.99 in new discount\",\"url\":\"https://www.technobezz.com/best/oneplus-buds-4-price-falls-to-7999-in-new-discount\"},{\"title\":\"OnePlus Buds 4 price from 43€ 🏷️ Wireless Headset - Ceno.lv\",\"url\":\"https://ceno.lv/en/product/oneplus-buds-4\"},{\"title\":\"OnePlus Buds 4: Price, Battery Life, LHDC 5.0 and What Works on iPhone\",\"url\":\"https://idevice.com/earbuds/oneplus-buds-4/roadmap\"},{\"title\":\"OnePlus Buds 4\",\"url\":\"https://niuxtech.lt/en/discounts/oneplus-buds-4-bluetooth-ausinukai-su-hi-res-audio-ir-anc-funkcija-dabar-uz-e73/\"},{\"title\":\"OnePlus Buds 4 - TWS Ohrhörer - mit bis zu 55dB Echtzeit ANC - GRÜN-\",\"url\":\"https://www.ebay.de/itm/187429258854\"}]\n\nI couldn't find a Lebanon-specific price for the OnePlus Buds 4 in these results. None of the sources mention Lebanon or Lebanese retailers.\n\nWhat the results do show are US and European prices:\n\n- **Launch price:** OnePlus Buds 4 cost $129.99 and went on sale July 8, 2025.\n- **Launch promotion:** Early buyers on OnePlus.com could get an extra $30 off with a code, according to If you buy it from OnePlus.com before July 31, you can get an extra $30 discount.\n- **Current US prices vary by tracker:** One price tracker lists the current Amazon US price at $114.95, while a deal site reported a drop to $79.99. Dates on these pages are unclear, so treat them as snapshots.\n- **Europe:** A Latvian price comparison site lists the product in 26 online stores, with prices ranging from 43 to 189 euros.\n\nFor Lebanon, you could check OnePlus's official Lebanese online store or local retailers such as Ogero-listed electronics stores, or search in Arabic or with \"OnePlus Buds 4 Lebanon LBP\" for local listings. Prices there are usually set by importers, so they may differ from US or European pricing.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Best overall: Sony WF-1000XM6**\n- **Price:** $248.00 at Amazon (MSRP $329.99)\n- **Mic quality:** Eight microphones and AI-powered beamforming. In quiet indoor settings, \"the microphones sound excellent with good articulation and minimal reverberation.\" The page includes windy and street demo recordings but doesn't give a written verdict on them.\n\n**Best for iPhone: Apple AirPods 4**\n- **Price:** $94.99 at Amazon (MSRP $119.00)\n- **Mic quality:** Excellent when paired with an Apple device, since the AirPods rely on the iPhone for mic processing. The page advises against using them with a PC or Android phone. Noisy and windy conditions aren't specifically rated.\n\n**Best budget earbuds: CMF Buds 2 Plus**\n- **Price:** $59.00 at Amazon (MSRP $79.00)\n- **Mic quality:** Six microphones and Nothing's AI noise reduction, giving solid clarity in quiet settings. Indoors, some chatter or HVAC hum can get through. On the street, the reviewer says it cut through traffic noise and kept voices intelligible. Wind handling is also praised, with Wind Noise Reduction 3.0 described as working well.\n- **Owner feedback:** Owners report about 7 hours of real-world battery per charge versus the 10.37 hours claimed. Two of four owners would buy again, and fit complaints come up often.\n\n**Best budget option for iPhone: Apple EarPods (USB-C)**\n- **Price:** $19.00 at Amazon (MSRP $19.00)\n- **Mic quality:** The wired mic sits along the cable near your mouth, which the page says gives clearer voice pickup than many wireless options, including AirPods.\n\n**Best stem earbuds: Nothing Ear**\n- **Price:** $69.00 at Amazon (MSRP $69.00)\n- **Mic quality:** Three microphones with AI noise reduction. Voices can sound slightly muffled, but background suppression is described as among the best in its class, especially in windy conditions.\n\n**Best for the gym: Jabra Elite 8 Active Gen 2**\n- **Price:** $229.99 at Amazon (MSRP $229.99)\n- **Mic quality:** Six onboard microphones that focus on your voice and suppress background noise. The page says they perform well in noisy gyms and outdoor settings.\n\n**Not covered:** The page does not mention the Huawei FreeBuds 6, Soundcore Liberty 5, or OnePlus Buds 4, so I can't report anything about them from this source."
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:07:35.329Z",
+     "received": "2026-12-05T16:08:43.115Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Tell me more about the second one: can it stay connected to my phone and my laptop at the same time (multipoint)? I need that.",
+   "reply": "**Yes, the CMF Buds Pro 2 can stay connected to your phone and laptop at the same time.** Nothing calls the feature \"Dual Connection\", and you switch it on in the Nothing X app on your phone.\n\nGSMArena's review found it worked without issues across a MacBook and phones. SoundGuys says it isn't \"true multipoint\", but that is a naming point: it describes the same two-device connection.\n\nThree behaviours to know about, from Nothing's support pages:\n\n- **Calls take priority:** while one device is on a call, the other can't take over the earbuds.\n- **Reconnecting after walking away:** if you go out of range and come back, the buds may reconnect to only one device, and you have to reconnect the second manually.\n- **LDAC:** Nothing recommends turning Dual Connection off if you use the higher-quality LDAC codec. This doesn't affect calls.\n\nOne thing that matters for your \"people can't hear me\" problem: on laptop calls, any Bluetooth earbuds switch to a lower-quality headset mode for the mic, so you'll usually sound better when the call runs through your phone.\n\nThe Huawei FreeBuds 6 remain the stronger pick for mic quality alone, but I haven't checked their multipoint support.\n\nSources:\n- [Nothing support: dual connection and connection priority](https://support.nothing.tech/hc/en-us/articles/34007045055249-How-do-I-manage-dual-connection-and-connection-priority-on-CMF-Buds-2)\n- [CMF support: reconnecting to only one device after going out of range](https://support.cmf.tech/hc/en-us/articles/26407581594513-Why-does-my-CMF-Buds-Pro-2-reconnect-to-only-one-device-after-moving-out-of-range-and-coming-back)\n- [GSMArena: CMF Buds Pro 2 review](https://www.gsmarena.com/cmf_buds_pro_2_review-news-64065.php)\n- [SoundGuys: CMF Buds Pro 2 review](https://www.soundguys.com/cmf-buds-pro-2-review-big-features-small-price-smart-dial-123206/)\n- [Stuff: CMF Buds Pro 2 review](https://stuff.tv/review/cmf-buds-pro-2-review)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:08:43.193Z",
+   "replied_at": "2026-12-05T16:09:09.345Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "CMF Buds Pro 2 multipoint dual connection two devices simultaneously",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.rtings.com/headphones/reviews/nothing/cmf-buds-pro-2-truly-wireless",
+      "prompt": "Does this product support Bluetooth multipoint (multi-device pairing)? How many devices? What does the review say about Bluetooth connectivity, codecs, PC compatibility, microphone recording quality and noise handling, battery life, and any downsides?"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 404 Not Found.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"CMF Buds Pro 2 multipoint dual connection two devices simultaneously\"\n\nLinks: [{\"title\":\"How do I manage dual connection and connection priority on CMF Buds 2?\",\"url\":\"https://support.nothing.tech/hc/en-us/articles/34007045055249-How-do-I-manage-dual-connection-and-connection-priority-on-CMF-Buds-2\"},{\"title\":\"25978273959825 How To\",\"url\":\"https://support.nothing.tech/hc/en-us/sections/25978273959825-How-To\"},{\"title\":\"CMF Buds Pro 2\",\"url\":\"https://support.nothing.tech/hc/en-us/categories/25890107917585\"},{\"title\":\"CMF Buds Pro 2\",\"url\":\"https://au.nothing.tech/pages/cmf-buds-pro-2\"},{\"title\":\"26184804981905 Can the Buds Pro earbuds be connected to two devices at the same time\",\"url\":\"https://support.nothing.tech/hc/en-us/articles/26184804981905-Can-the-Buds-Pro-earbuds-be-connected-to-two-devices-at-the-same-time\"},{\"title\":\"CMF Buds Pro 2\",\"url\":\"https://at.nothing.tech/pages/cmf-buds-pro-2\"},{\"title\":\"GSMArena.com GSMArena.com\",\"url\":\"https://www.gsmarena.com/cmf_buds_pro_2_review-news-64065.php\"},{\"title\":\"CMF Buds Pro 2 review\",\"url\":\"https://m.gsmarena.com/cmf_buds_pro_2_review-amp-64065.php\"},{\"title\":\"CMF Buds Pro 2 review\",\"url\":\"https://m.gsmarena.com/cmf_buds_pro_2_review-news-64065.php\"},{\"title\":\"CMF Buds Pro 2\",\"url\":\"https://checkout-eu.nothing.tech/pages/cmf-buds-pro-2\"},{\"title\":\"CMF Buds 2\",\"url\":\"https://support.nothing.tech/hc/en-us/categories/33423723499153\"},{\"title\":\"CMF Buds Pro 2 review: budget earphones in name only\",\"url\":\"https://stuff.tv/review/cmf-buds-pro-2-review\"},{\"title\":\"Your Browsing History\",\"url\":\"https://www.newegg.com/p/0G6-043U-00EM8\"},{\"title\":\"49104404666385 Does the Earbuds support the dual connection\",\"url\":\"https://support.nothing.tech/hc/en-us/articles/49104404666385-Does-the-Earbuds-support-the-dual-connection\"},{\"title\":\"CMF Buds 2 Plus\",\"url\":\"https://support.nothing.tech/hc/en-us/categories/33423719494801\"},{\"title\":\"CommunityBest daily deals\",\"url\":\"https://www.soundguys.com/cmf-buds-pro-2-review-big-features-small-price-smart-dial-123206/\"},{\"title\":\"Nothing CMF Buds Pro 2 review: A good but not great pair of earbuds\",\"url\":\"https://www.phonearena.com/reviews/Nothing-CMF-Buds-Pro-2-review-A-good-but-not-great-pair-of-earbuds_id6441\"},{\"title\":\"26468752337297 Does CMF Buds Pro 2 support Microsoft Swift Pair\",\"url\":\"https://support.nothing.tech/hc/en-us/articles/26468752337297-Does-CMF-Buds-Pro-2-support-Microsoft-Swift-Pair\"},{\"title\":\"Why does my CMF Buds Pro 2 reconnect to only one device after moving out of range and coming back?\",\"url\":\"https://support.cmf.tech/hc/en-us/articles/26407581594513-Why-does-my-CMF-Buds-Pro-2-reconnect-to-only-one-device-after-moving-out-of-range-and-coming-back\"}]\n\nShort answer: the CMF Buds Pro 2 supports connecting to two devices at once, but reviewers disagree on whether that counts as true multipoint.\n\n- **Dual connection, per Nothing's support docs:** Its dual connection feature links to two devices over classic Bluetooth. The dual connection feature supports connecting to two devices via classic Bluetooth (as shown in the Bluetooth settings of your devices).\n- **Priority during calls:** If either phone is on a call, the earbuds won't switch away from it. If any phone is in a call state, connection snatch is not allowed.\n- **Reconnection quirk:** After going out of range, the buds may not return to the second device. For user experience considerations, when in dual connection mode, if the earbuds disconnect due to exceeding the connection range and then return within range, they will not automatically reconnect to the second device if the earbuds are currently (the page text is truncated there).\n- **Multipoint disagreement:** SoundGuys says there's no Multipoint, but the Dual Connection feature allows pairing with two devices simultaneously. Stuff's review, by contrast, mentions toggles for multipoint connectivity and the low latency mode in the companion app. Both describe the same two-device capability, so the difference is mostly naming.\n- **Real-world use:** GSMArena reported that the dual device pairing, touch controls, and wear detection all worked without any issues. while switching among a MacBook, an iPhone, and a phone.\n- **LDAC tradeoff:** Nothing's support page advises that if opting for higher quality audio bitrate, it is recommended to disable the dual connection feature to ensure sufficient bandwidth for LDAC high-quality streaming.\n\nNote that Nothing's support pages cover the CMF Buds 2 and Buds Pro 2 by name, so the dual connection behavior is likely similar across the two, but I didn't verify that directly.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:08:43.193Z",
+     "received": "2026-12-05T16:09:09.345Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Which of the ones you showed handles background noise best on calls? There's a generator running near my balcony.",
+   "reply": "**The Huawei FreeBuds 6 handle background noise on calls best of the ones I showed, and they are the ones I'd buy for a generator.** They also connect to two devices at once, so they cover your phone-plus-laptop need.\n\n| | Background noise on calls | Your voice |\n|---|---|---|\n| **Huawei FreeBuds 6** ($120–134) | Scarbir heard only the reviewer's voice next to a busy road; Notebookcheck also found background noise filtered out properly | Stable per Scarbir, but Notebookcheck found it somewhat muffled |\n| **Soundcore Liberty 5** (about $127–130) | Almost fully removed, per Scarbir | Can sound thinner, and wind makes it dip |\n| **CMF Buds Pro 2** ($45–59) | Mixed: SoundGuys found it clear on busy streets, but FoneArena lists outdoor call quality as a drawback | GSMArena's callers reported muffled sound even in quiet rooms |\n\n- **CMF is weaker than I made it sound earlier.** The reviews I found this time are less positive about its calls than the two I cited before. It is fine for the price, but not the one to pick for a generator.\n- **A generator is a favourable case.** A steady drone is the kind of noise call processing removes most reliably, more so than voices or sudden sounds. None of the reviews tested a generator specifically, so this is an inference from the traffic tests.\n- **Dual connection on the FreeBuds 6:** Huawei's product page says it works with two devices at once across iOS, Android and Windows. Its general support page says dual connect is not compatible with MacBooks, so check that first if your laptop is a Mac.\n- **Open fit:** the FreeBuds 6 have no silicone tips, so you will still hear the generator yourself, even though your callers mostly won't.\n\nOn laptop calls, also turn on the noise suppression setting in Zoom, Teams or Meet, which works on top of whatever the earbuds do.\n\nSources:\n- [Scarbir: best cheap earbuds for phone calls](https://www.scarbir.com/guide/best-cheap-wireless-earbuds-for-phone-calls)\n- [Notebookcheck: Huawei FreeBuds 6 review](https://www.notebookcheck.net/Open-fit-headphones-with-lots-of-functions-Huawei-FreeBuds-6-review.1035997.0.html)\n- [Huawei: FreeBuds 6 product page](https://consumer.huawei.com/uk/headphones/freebuds6/)\n- [Huawei support: dual connect on Huawei earphones](https://consumer.huawei.com/uk/support/content/en-gb15761730/)\n- [GSMArena: CMF Buds Pro 2 review](https://www.gsmarena.com/cmf_buds_pro_2_review-news-64065.php)\n- [FoneArena: CMF Buds Pro 2 review](https://www.fonearena.com/blog/428104/cmf-buds-pro-2-review.html)\n- [SoundGuys: best wireless earbuds under $100](https://www.soundguys.com/best-wireless-earbuds-under-100-20397/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:09:09.388Z",
+   "replied_at": "2026-12-05T16:09:41.272Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Huawei FreeBuds 6 dual device connection multipoint two devices simultaneously",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Huawei FreeBuds 6 review microphone call quality background noise test",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "CMF Buds Pro 2 review microphone background noise call test noisy",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Huawei FreeBuds 6 dual device connection multipoint two devices simultaneously\"\n\nLinks: [{\"title\":\"Multi-device connection of HUAWEI earbuds\",\"url\":\"https://consumer.huawei.com/ca/support/content/en-us15907440\"},{\"title\":\"Dual connect or automatic audio switch feature on HUAWEI earphones\",\"url\":\"https://consumer.huawei.com/uk/support/content/en-gb15761730/\"},{\"title\":\"HUAWEI FreeBuds 6\",\"url\":\"https://consumer.huawei.com/om/headphones/freebuds6/\"},{\"title\":\"Dual connect feature on HUAWEI FreeBuds series earphones\",\"url\":\"https://consumer.huawei.com/sg/support/content/en-gb15761730\"},{\"title\":\"Dual connect feature on HUAWEI FreeBuds series earphones\",\"url\":\"https://consumer.huawei.com/mu/support/content/en-gb15761730\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.net/Open-fit-headphones-with-lots-of-functions-Huawei-FreeBuds-6-review.1035997.0.html\"},{\"title\":\"HUAWEI FreeBuds 6\",\"url\":\"https://consumer.huawei.com/eg-en/headphones/freebuds6/\"},{\"title\":\"Dual connect feature on HUAWEI FreeBuds series earphones\",\"url\":\"https://consumer.huawei.com/ie/support/content/en-gb15761730\"},{\"title\":\"Dual connect feature on HUAWEI FreeBuds series earphones\",\"url\":\"https://consumer.huawei.com/my/support/content/en-gb15761730\"},{\"title\":\"Dual connect or automatic audio switch feature on HUAWEI earphones\",\"url\":\"https://consumer.huawei.com/qa/support/content/en-gb15761730\"},{\"title\":\"Dual connect or automatic audio switch feature on HUAWEI earphones\",\"url\":\"https://consumer.huawei.com/ca/support/content/en-us15761730\"},{\"title\":\"Dual connect or automatic audio switch feature on HUAWEI earphones\",\"url\":\"https://consumer.huawei.com/kh/support/content/en-us15761730\"},{\"title\":\"Multi-device connection of HUAWEI earbuds\",\"url\":\"https://consumer.huawei.com/en/support/content/en-us15907440/\"},{\"title\":\"HUAWEI FreeBuds 6\",\"url\":\"https://consumer.huawei.com/za/headphones/freebuds6/\"},{\"title\":\"Dual connect or automatic audio switch feature on HUAWEI earphones\",\"url\":\"https://consumer.huawei.com/lk/support/content/en-us15761730\"},{\"title\":\"HUAWEI FreeBuds 6\",\"url\":\"https://consumer.huawei.com/uk/headphones/freebuds6/\"}]\n\nThe search supports the core answer: the FreeBuds 6 can stay connected to two devices at once, with some conditions.\n\n- **Two devices at once:** Huawei's product page says that, whether you use iOS, Android, or Windows, you can connect to two of these devices at the same time and switch audio between them automatically. A review also describes dual Bluetooth (Multipoint), two devices can remain connected at the same time.\n- **More than two:** Going beyond two is limited to Huawei phones. When the earbuds are connected to EMUI devices, you can switch audio between more than two devices. A footnote adds that multi-device connections are only supported on certain EMUI devices running EMUI 13 or later.\n- **HarmonyOS setup:** Huawei's multi-device support page says that after connecting to phones or tablets that runs HarmonyOS 3.0 or later and has been logged in with the same HUAWEI ID you can use the feature. It also notes that connecting the earbuds to a third device may disconnect one of the two connected devices.\n- **Audio priority:** Calls take precedence. Calls (including cellular and VoIP, incoming calls, and outgoing calls) will preempt non-call services that are running on other devices logged in with the same account.\n- **Compatibility:** Huawei's support pages list PCs, Vision devices, and non-Huawei devices as not supporting this multi-device connection. The support pages are not fully consistent on this point, though. Huawei's general dual-connect page says the earphones support the simultaneous connection of two Bluetooth devices, such as mobile phones, tablets, PCs, and watches (but they are not compatible with MacBook series laptops). That page covers the FreeBuds series generally, so it may not be specific to the FreeBuds 6.\n\nMost sources are Huawei's own support or marketing pages, plus one third-party review. I did not find a dedicated Huawei support article describing how to set up two-device connection on the FreeBuds 6 itself.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Huawei FreeBuds 6 review microphone call quality background noise test\"\n\nLinks: [{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.net/Open-fit-headphones-with-lots-of-functions-Huawei-FreeBuds-6-review.1035997.0.html\"},{\"title\":\"I tried Huawei’s FreeBuds 6 headphones and they sound almost as good as high-end speakers\",\"url\":\"https://www.t3.com/us/tech/headphones/i-tested-huaweis-freebuds-6-headphones-and-they-sound-almost-as-good-as-high-end-speakers\"},{\"title\":\"www.yankodesign.com\",\"url\":\"https://www.yankodesign.com/?p=563252\"},{\"title\":\"Huawei FreeBuds 6 Review: How Open-Ear Earbuds Finally Got ANC Right\",\"url\":\"https://www.yankodesign.com/2025/07/03/huawei-freebuds-6-review-how-open-ear-earbuds-finally-got-anc-right/\"},{\"title\":\"Yanko Design\",\"url\":\"https://www.yankodesign.com/2025/07/03/huawei-freebuds-6-review-how-open-ear-earbuds-finally-got-anc-right/amp/\"},{\"title\":\"I tried Huawei’s FreeBuds 6 headphones and they sound almost as good as high-end speakers\",\"url\":\"https://www.t3.com/tech/headphones/i-tested-huaweis-freebuds-6-headphones-and-they-sound-almost-as-good-as-high-end-speakers\"},{\"title\":\"HuaweiFreeBuds 6\",\"url\":\"https://www.which.co.uk/reviews/headphones/huawei-freebuds-6\"},{\"title\":\"www.androidheadlines.com\",\"url\":\"https://www.androidheadlines.com/?p=1141766\"},{\"title\":\"Testergebnisse für 296 Kopfhörer freischalten\",\"url\":\"https://www.test.de/Bluetooth-Kopfhoerer-Test-4378783-detail/CT-113-2023!IC21776-0381-00/\"},{\"title\":\"HUAWEI FreeBuds 6i\",\"url\":\"https://consumer.huawei.com/lk/audio/freebuds6i/\"},{\"title\":\"Huawei Freebuds 6i review\",\"url\":\"https://m.gsmarena.com/huawei_freebuds_6i_review-news-63938.php\"},{\"title\":\"techyorker.com\",\"url\":\"https://techyorker.com/?p=407766\"},{\"title\":\"Huawei FreeBuds 6 review: hype vs reality\",\"url\":\"https://www.phonearena.com/reviews/Huawei-Freebuds-6-review-hype-vs-reality_id7424\"},{\"title\":\"HUAWEI FreeBuds 6\",\"url\":\"https://consumer.huawei.com/om/headphones/freebuds6/\"},{\"title\":\"Huawei FreeBuds 6 review: hype vs reality\",\"url\":\"https://www.phonearena.com/reviews/Huawei-FreeBuds-6-review-hype-vs-reality_id7424\"},{\"title\":\"dual driver audio and noise free clear calls huawei freebuds 6 are mid range earbuds with premium chops\",\"url\":\"https://www.khaleejtimes.com/business/tech/dual-driver-audio-and-noise-free-clear-calls-huawei-freebuds-6-are-mid-range-earbuds-with-premium-chops?amp=1\"},{\"title\":\"huawei freebuds 6\",\"url\":\"https://www.headphonecheck.com/test/huawei-freebuds-6/\"}]\n\nThe search turned up mixed verdicts on the FreeBuds 6's call quality, and a few results cover the FreeBuds 6i, a different model.\n\n**Critical reviews:** Notebookcheck rates the phone-call microphone as average, and says it sometimes sounds a bit muffled. In its testing, the caller's background noise was filtered out properly, but the FreeBuds 6 user still came across as if speaking through a pillow. The microphone quality for phone calls is average and sometimes sounds a bit muffled.\n\n**Positive reviews:** Headphone Check credits a bone conduction microphone with excellent voice clarity during phone calls in noisy or windy environments. TechYorker describes call clarity as holding up in moderate wind and street noise. Yanko Design also praises call quality, citing the bone conduction microphone. Note that these are less rigorous, and some are based on the manufacturer's claims.\n\n**Manufacturer claims:** Huawei says the earbuds will adjust the volume based on the noise in your environment, and its own materials note that actual call experience may vary depending on usage habits, environmental factors, and app capabilities.\n\n**FreeBuds 6i (different model):** Android Headlines found that the 6i's noise handling in most situations removed background noise without complaints from callers, and it worked even better in quieter spaces.\n\n**Bottom line:** I found no lab-style measured test of the FreeBuds 6's microphone. Reviewers disagree: Notebookcheck calls it average and muffled, while Headphone Check and others call it clear in noise. Reviews that test noisy environments with real callers would be the most useful to check further.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"CMF Buds Pro 2 review microphone background noise call test noisy\"\n\nLinks: [{\"title\":\"CMF Buds Pro 2 review\",\"url\":\"https://m.gsmarena.com/cmf_buds_pro_2_review-amp-64065.php\"},{\"title\":\"CMF Buds Pro 2 review\",\"url\":\"https://m.gsmarena.com/cmf_buds_pro_2_review-news-64065.php\"},{\"title\":\"GSMArena.com GSMArena.com\",\"url\":\"https://www.gsmarena.com/cmf_buds_pro_2_review-news-64065.php\"},{\"title\":\"I tested the CMF Buds 2 and I'm shocked — they're less than $50 but sound like $100 rivals\",\"url\":\"https://www.tomsguide.com/audio/earbuds/cmf-buds-2-review\"},{\"title\":\"CMF Buds 2 Review: Budget ANC, enhanced\",\"url\":\"https://www.fonearena.com/blog/454376/cmf-buds-2-review.html\"},{\"title\":\"CMF Buds Pro 2 review: bang for the buck\",\"url\":\"https://www.91mobiles.com/hub/cmf-buds-pro-2-review/amp/\"},{\"title\":\"CMF Buds 2 and Buds 2 Plus Review: Playful, Talented, and Affordable\",\"url\":\"https://www.yankodesign.com/?p=552171\"},{\"title\":\"Yanko Design\",\"url\":\"https://www.yankodesign.com/2025/05/14/cmf-buds-2-and-buds-2-plus-review-playful-talented-and-affordable/amp/\"},{\"title\":\"CMF Buds Pro 2 review: super-cheap earbuds with a literal twist\",\"url\":\"https://www.techradar.com/audio/earbuds-airpods/cmf-buds-pro-2-review\"},{\"title\":\"CMF Buds Pro 2 Review: Dials Up the Bass, Not the Sound\",\"url\":\"https://beebom.com/cmf-buds-pro-2-review/amp/\"},{\"title\":\"CMF Buds Pro 2 review: budget earphones in name only\",\"url\":\"https://stuff.tv/review/cmf-buds-pro-2-review\"},{\"title\":\"CMF Buds Pro 2 Review: Dials Up the Bass, Not the Sound\",\"url\":\"https://beebom.com/cmf-buds-pro-2-review\"},{\"title\":\"CMF Buds 2 review: the sweet spot of sound and value\",\"url\":\"https://www.91mobiles.com/hub/cmf-buds-2-review/\"},{\"title\":\"CMF Buds Pro 2 Review: Budget ANC earbuds gets better\",\"url\":\"https://www.fonearena.com/blog/428104/cmf-buds-pro-2-review.html\"},{\"title\":\"CMF Buds Pro 2 review: bang for the buck\",\"url\":\"https://www.91mobiles.com/hub/cmf-buds-pro-2-review/\"},{\"title\":\"CommunityBest daily deals\",\"url\":\"https://www.soundguys.com/product/cmf-by-nothing-buds-pro-2/\"},{\"title\":\"CMF Buds 2 Review: Budget ANC, enhanced\",\"url\":\"https://www.fonearena.com/blog/454376/cmf-buds-2-review.html/amp\"},{\"title\":\"Best daily deals\",\"url\":\"https://www.soundguys.com/community/products/cmf-by-nothing-buds-pro-2/290dbb7d-3468-4eb3-a037-2c2d0e1447a5/\"},{\"title\":\"Nothing CMF Buds 2 review\",\"url\":\"https://m.gsmarena.com/nothing_cmf_buds_2_review-amp-68160.php\"}]\n\nThe search turned up mixed reports on the Buds Pro 2's call performance, and no test that specifically measures calls in a noisy setting.\n\n- **Negative:** GSMArena's review found call quality unimpressive, with callers hearing muffled audio from the reviewer even in quiet rooms. Call quality on the Buds Pro 2 was not impressive with people on the other end reporting muffled sound coming from my end even in quieter rooms with minimal background noise.\n- **Mixed on outdoor use:** FoneArena's review lists outdoor call quality as a drawback, while describing the call noise cancellation as using three high-definition microphones to cut external noise. Coming to the call noise cancellation, it uses Clear Voice Technology 2.0 for calls that use three high-definition microphones to cut external noise.\n- **Positive:** 91mobiles calls call quality pretty decent, with the six mics and Nothing's Clear Voice tech doing their job well.\n- **Listening-side noise isolation:** Stuff praises the background noise isolation, but this refers to earbud listening rather than how callers hear you, so it doesn't answer your question directly.\n\nBe careful with the CMF Buds 2 results, which are a different, cheaper model. TechRadar's note that ENC struggles with traffic applies to the Buds 2, not the Pro 2.\n\nOverall, the evidence suggests the Buds Pro 2 is acceptable for calls in fairly quiet places, with weaker results in noisy or outdoor conditions. The one review with a clearly negative call experience is GSMArena's, and it is the most specific about call quality. I did not find a standardized noisy-environment call test for this model.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:09:09.388Z",
+     "received": "2026-12-05T16:09:41.272Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Calls are my job, so I'll go up to $150. Would the Samsung Galaxy Buds3 Pro beat what you showed for calls? What do they cost here?",
+   "reply": "**No, I'd skip the Galaxy Buds3 Pro: the reviews I found don't put them ahead for calls, and they don't do the phone-plus-laptop connection you need.** They cost about $115–149 in Lebanon, the same range as the Huawei FreeBuds 6, which remain my pick.\n\n**Prices in Lebanon**\n- Phonefinity: $115, listed as including genuine warranty\n- 961souq: $119\n- Mr Gadgetz: $144 (white)\n- Macarabia: $149\n- Beytech shows $105, but that page is about a year old, and Talaco lists them as out of stock.\n\n**Why they lose for your use**\n- **Mic quality:** RTINGS rates the Buds3 Pro's microphone as sub-par. Another review and some owner feedback say your voice gets less intelligible with street noise or a steady rumble, which is your generator case. SAMMobile is more positive, so the picture is mixed, not uniformly bad.\n- **No multipoint:** Samsung's Auto Switch works only between Samsung devices. Owners with Windows laptops report having to reconnect manually each time.\n- **Older model:** the Buds4 Pro have replaced them, and Samsung pitches those as better for calls in noise. They are $180–199 here, so over your budget.\n\n**What the extra budget gets you**\nRaising the budget to $150 doesn't change the recommendation. The FreeBuds 6 at $120–134 have the best background-noise results of anything I found in stock here, and they connect to two devices at once.\n\nThe OnePlus Buds 4 are the other strong option: RTINGS' mid-range pick for calls and Scarbir's number two. I couldn't find a Lebanese shop listing them.\n\nSince calls are your job, a headset with a boom mic would beat any earbuds against a generator. I didn't find the usual single-ear call models listed in Lebanon, only larger Poly office headsets from $165 at 961souq.\n\nSources:\n- [RTINGS: Samsung Galaxy Buds3 Pro review](https://rtings.com/headphones/reviews/samsung/galaxy-buds3-pro-truly-wireless)\n- [RTINGS: best earbuds for phone calls](https://www.rtings.com/headphones/reviews/best/earbuds-phone-calls)\n- [Samsung support: compatible devices for Buds3 and Buds3 Pro](https://www.samsung.com/ae/support/mobile-devices/what-devices-can-i-connect-to-the-galaxy-buds3-and-buds3-pro/)\n- [Samsung support: Auto Switch](https://www.samsung.com/us/support/answer/ANS10002627/)\n- [Samsung community: Buds3 Pro multipoint with laptops](https://us.community.samsung.com/t5/Galaxy-Buds/Galaxy-Buds-3Pro-Multipoint-support-with-laptops-and-computers/m-p/3148540)\n- [SAMMobile: Galaxy Buds3 Pro review](https://sammobile.com/samsung/galaxy-buds-3-pro/review)\n- [Androidexperto: Buds3 Pro call quality](https://androidexperto.com/?p=105679)\n- [Phonefinity: Galaxy Buds3 Pro](https://phonefinity.net/products/galaxy-buds3-pro/)\n- [961souq: Samsung Galaxy Buds3 Pro](https://961souq.com/products/samsung-galaxy-buds3-pro)\n- [Mr Gadgetz: Samsung audio](https://www.mrgadgetz.net/collections/samsung-audio)\n- [Macarabia: Samsung Galaxy Buds3 Pro](https://macarabia.me/products/samsung-galaxy-buds3-pro)\n- [Beytech: Samsung Buds 3 Pro](https://beytech.com.lb/product/samsung-buds-3-pro/)\n- [Talaco: Samsung Galaxy Buds3 Pro](https://www.talaco.net/shop/samsung-galaxy-buds3-pro/)\n- [Scarbir: best cheap earbuds for phone calls](https://www.scarbir.com/guide/best-cheap-wireless-earbuds-for-phone-calls)\n- [961souq: on-ear headsets](https://961souq.com/collections/on-ear)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:09:41.307Z",
+   "replied_at": "2026-12-05T16:10:27.936Z",
+   "searches": 5,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Samsung Galaxy Buds3 Pro price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Samsung Galaxy Buds3 Pro microphone call quality review noisy environment test",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Galaxy Buds3 Pro multipoint support two devices non-Samsung laptop auto switch",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Samsung Galaxy Buds3 Pro price Lebanon\"\n\nLinks: [{\"title\":\"Samsung\",\"url\":\"https://beytech.com.lb/product/samsung-buds-3-pro/\"},{\"title\":\"Galaxy Buds in Lebanon, Classifieds in Lebanon\",\"url\":\"https://www.olx.com.lb/ads/q-galaxy-buds/\"},{\"title\":\"Samsung Galaxy Buds3 Pro - True Wireless Earbuds\",\"url\":\"https://961souq.com/products/samsung-galaxy-buds3-pro\"},{\"title\":\"Audio Equipment & Headphones in Lebanon\",\"url\":\"https://www.mrgadgetz.net/collections/samsung-audio\"},{\"title\":\"Galaxy Buds3 Pro in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/galaxy-buds3-pro/\"},{\"title\":\"Samsung Galaxy Buds3 Pro - True Wireless Earbuds\",\"url\":\"https://macarabia.me/products/samsung-galaxy-buds3-pro\"},{\"title\":\"Buy Samsung Buds\",\"url\":\"https://961souq.com/collections/samsung-buds\"},{\"title\":\"Buy Samsung Galaxy Buds3 Pro in Lebanon with Warranty\",\"url\":\"https://www.talaco.net/shop/samsung-galaxy-buds3-pro/\"},{\"title\":\"Buy Samsung Galaxy Buds 3 Pro Online in Lebanon\",\"url\":\"https://outgeeked.net/products/samsung-galaxy-buds-3-pro/\"}]\n\nRetailer prices for the Galaxy Buds3 Pro in Lebanon range from about USD 115 to USD 149 at official-style shops, with cheaper listings from resellers.\n\n- **Lower end:** Phonefinity lists the earbuds at $115, and says its price includes genuine warranty. Beytech sells them at USD 105.00, down from USD 130, though that page is roughly a year old.\n- **Mid to higher end:** 961souq lists them at $119.00 against a $199 reference price. Macarabia lists them at $149.00, and Mr Gadgetz shows $144.00 for the white model.\n- **Used or resold:** OLX classifieds show individual sellers asking about USD 55, negotiable, and others around USD 122 to 124 for listings in Beirut.\n- **Availability:** Talaco's page says this product is currently out of stock and unavailable.\n\nCaveats: several results are close to a year old, and the cached pages don't give exact dates, so prices may have changed. Some listings may also be marked up or discounted differently, so check the seller directly before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Samsung Galaxy Buds3 Pro microphone call quality review noisy environment test\"\n\nLinks: [{\"title\":\"samsung galaxy buds 3 pro\",\"url\":\"https://amp.cnn.com/cnn/cnn-underscored/reviews/samsung-galaxy-buds-3-pro\"},{\"title\":\"Appliances Memorial Day SaleFree delivery. Ends 6/3. Terms apply.Shop now\",\"url\":\"https://www.bestbuy.com/site/reviews/samsung-galaxy-buds3-pro-wireless-earbud-headphones-white/11123170?page=18\"},{\"title\":\"Original topic:\",\"url\":\"https://r2.community.samsung.com/t5/Wearables/Samsung-Galaxy-Buds-3-pro-for-Microsoft-Teams-Call/td-p/18044846\"},{\"title\":\"Samsung Galaxy Buds3 Pro review\",\"url\":\"https://m.gsmarena.com/samsung_galaxy_buds3_pro_review-amp-64005.php\"},{\"title\":\"Customer Ratings & Reviews\",\"url\":\"https://www.bestbuy.com/site/reviews/samsung-galaxy-buds3-pro-wireless-earbud-headphones-white/11123170?page=21\"},{\"title\":\"Samsung Galaxy Buds3 Pro  Headphones Review\",\"url\":\"https://rtings.com/headphones/reviews/samsung/galaxy-buds3-pro-truly-wireless\"},{\"title\":\"JUMP TO SOLUTION Solved\",\"url\":\"https://us.community.samsung.com/t5/Galaxy-Buds/Samsung-Galaxy-Buds-3-pro-noise-suppression-issue/m-p/2992132/highlight/true\"},{\"title\":\"Samsung Galaxy Buds 3 Pro Review: Not Quite AirPods Pro Rivals, And Not Ready For Prime Time\",\"url\":\"https://www.bgr.com/tech/samsung-galaxy-buds-3-pro-review/\"},{\"title\":\"Ultimate Upgrade SaleEnds Sunday. Limited quantities. No rainchecks.Shop now\",\"url\":\"https://www.bestbuy.com/site/reviews/samsung-galaxy-buds3-pro-wireless-earbud-headphones-white/11231779?page=19\"},{\"title\":\"sammobile.com\",\"url\":\"https://sammobile.com/?p=16588248\"},{\"title\":\"sammobile.com\",\"url\":\"https://sammobile.com/samsung/galaxy-buds-3-pro/review\"},{\"title\":\"Samsung Galaxy Buds3  Headphones Review\",\"url\":\"https://rtings.com/headphones/reviews/samsung/galaxy-buds3-truly-wireless\"},{\"title\":\"Customer Ratings & Reviews\",\"url\":\"https://www.bestbuy.com/site/reviews/samsung-galaxy-buds3-pro-wireless-earbud-headphones-white/11991104?page=19\"},{\"title\":\"skip to content\",\"url\":\"https://news.samsung.com/in/finding-your-voice-anywhere-the-tech-behind-galaxy-buds4-pros-crystal-clear-calls\"},{\"title\":\"skip to content\",\"url\":\"https://news.samsung.com/global/finding-your-voice-anywhere-the-tech-behindgalaxy-buds4-pros-crystal-clear-calls\"},{\"title\":\"androidexperto.com\",\"url\":\"https://androidexperto.com/?p=105679\"},{\"title\":\"GSMArena.com GSMArena.com\",\"url\":\"https://www.gsmarena.com/samsung_galaxy_buds3_pro_review-news-64005.php\"}]\n\nThe search turned up mixed reviews, and no source gives a detailed, standardized noisy-environment test of the Buds3 Pro's microphone.\n\n- **Lab-style testing:** RTINGS rates the Buds3 Pro's microphone as sub-par for microphone performance. The page also notes that the Buds3 Pro was replaced by the Buds4 Pro, which Samsung has since pitched as an improvement on calls in noise.\n- **Critical reviews of noisy-environment calls:** Androidexperto says the buds can be \"fine\" indoors and noticeably worse outdoors. Its main complaint is intelligibility rather than volume, especially with street noise, café chatter, or HVAC rumble.\n- **Owner feedback:** One Best Buy reviewer found call quality decent, but not the best, and said their voice sounded a bit muffled to the other person in noisy environments.\n- **Positive takes:** SAMMobile says Samsung improved the microphones considerably to elevate the call quality, and that the stem design does help in voice pickup. Another Best Buy owner reported call quality that stayed clear indoors and outdoors.\n\nOverall, the evidence leans toward the Buds3 Pro being acceptable in quiet settings but weaker when background noise is heavy. The strongest negative evidence is the RTINGS rating and the Androidexperto review. I did not find a dedicated, quantified noisy-environment test for this model, so a direct comparison would need a dedicated lab review.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Galaxy Buds3 Pro multipoint support two devices non-Samsung laptop auto switch\"\n\nLinks: [{\"title\":\"Original topic:\",\"url\":\"https://r1.community.samsung.com/t5/wearables/galaxy-buds3-pro-no-multipoint-connection/m-p/31951641\"},{\"title\":\"- Mark as New\",\"url\":\"https://us.community.samsung.com/t5/Galaxy-Buds/Galaxy-Buds-3Pro-Multipoint-support-with-laptops-and-computers/m-p/3148540\"},{\"title\":\"eu.community.samsung.com\",\"url\":\"https://eu.community.samsung.com/t5/wearables/buds-pro-3-multipoint-connection/m-p/12653815/highlight/true\"},{\"title\":\"Compatible Devices for Buds3 & Buds3 Pro\",\"url\":\"https://www.samsung.com/ae/support/mobile-devices/what-devices-can-i-connect-to-the-galaxy-buds3-and-buds3-pro/\"},{\"title\":\"Original topic:\",\"url\":\"https://r2.community.samsung.com/t5/Wearables/BUDS3PRO-connectivity-issues/td-p/17431843\"},{\"title\":\"r2.community.samsung.com\",\"url\":\"https://r2.community.samsung.com/t5/Wearables/Earbuds-3-pro/td-p/16859966\"},{\"title\":\"eu.community.samsung.com\",\"url\":\"https://eu.community.samsung.com/t5/wearables/buds-pro-3-multipoint-connection/m-p/12653944/highlight/true\"},{\"title\":\"- Mark as New\",\"url\":\"https://us.community.samsung.com/t5/Galaxy-Buds/Buds3-Pro-Audio-Switch-Auto-Switch-not-working-between-One-Plus/m-p/3502500\"},{\"title\":\"How to connect your Samsung Galaxy Buds to other devices\",\"url\":\"https://www.samsung.com/ca/support/mobile-devices/galaxy-buds-connect/\"},{\"title\":\"JUMP TO SOLUTION Solved\",\"url\":\"https://us.community.samsung.com/t5/Galaxy-Buds/Buds-3-Pro-Blue-Tooth-Issues-With-Multiple-Devices/m-p/3084750\"},{\"title\":\"Original topic:\",\"url\":\"https://us.community.samsung.com/t5/Galaxy-Buds/Buds-3-Pro-Blue-Tooth-Issues-With-Multiple-Devices/td-p/3012313\"},{\"title\":\"Use Auto switch with your Galaxy buds and paired devices\",\"url\":\"https://www.samsung.com/us/support/answer/ANS10002627/\"},{\"title\":\"- Mark as New\",\"url\":\"https://us.community.samsung.com/t5/Galaxy-Buds/Auto-switch-buds-3-pro-on-the-Galaxy-book-3-360/m-p/2993393\"},{\"title\":\"3 ways to streamline your workday with galaxy buds 2\",\"url\":\"https://insights.samsung.com/2023/05/05/3-ways-to-streamline-your-workday-with-galaxy-buds-2/\"}]\n\nThe search turned up no official confirmation that the Buds3 Pro offer true multipoint with a non-Samsung laptop. Auto Switch is the closest feature, and it is Samsung-only.\n\n- **Auto Switch is Samsung-only:** Samsung's support page says some advanced functionalities like Auto Switch and 360 Audio are exclusive to Samsung devices. Its auto-switching support page says it is only available on Samsung phones and tablets, and Samsung TVs from 2022 and later.\n- **Windows and Galaxy Book reports:** Samsung community posts describe the same problem on Windows. One says auto-switching does not work with PC. A Galaxy Book owner was told Samsung still has to release the update for compatibility with laptops. A Samsung community manager, by contrast, listed Samsung Galaxy Book series with One UI 6.0 or later as supported for Auto Switch, so that claim conflicts with the other sources.\n- **Manual switching in practice:** Users with Windows laptops report my Buds3Pro do not switch automatically between my phone & windows laptop even with seamless connection enabled. Another user said the lack of multipoint connection is extremely frustrating for a Windows laptop plus Galaxy phone setup.\n\nBottom line: a non-Samsung laptop (Windows or Mac) is not reliably supported for automatic switching. Expect manual reconnection, and check Samsung's current support pages or the Galaxy Wearable app for any newer compatibility. These sources are community posts and partly dated, so treat the Galaxy Book claims as unconfirmed.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "RTINGS best earbuds for phone calls 2026 picks microphone noise handling best mid-range upper mid-range",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Poly Voyager 5200 OR \"Voyager Free 60\" OR \"Jabra Talk\" Bluetooth headset price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://rtings.com/headphones/reviews/samsung/galaxy-buds3-pro-truly-wireless",
+      "prompt": "What does the review say about microphone recording quality and noise handling (scores and description)? Does it support Bluetooth multipoint? What does it say versus the Galaxy Buds4 Pro for calls?"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Poly Voyager 5200 OR \"Voyager Free 60\" OR \"Jabra Talk\" Bluetooth headset price Lebanon\"\n\nLinks: [{\"title\":\"Shop Jabra Headsets\",\"url\":\"https://www.cdw.com/category/phones-video-conferencing/headsets/?w=HB&b=JAB\"},{\"title\":\"Shop Brand Bluetooth Headphones and Wireless Headsets\",\"url\":\"https://www.walmart.com/c/brand/jabra-bluetooth-headsets\"},{\"title\":\"Polycom Headsets\",\"url\":\"https://truvoicetelecom.com/collections/polycom-headsets\"},{\"title\":\"Buy On-Ear Headphones\",\"url\":\"https://961souq.com/collections/on-ear\"},{\"title\":\"Headsets for Polycom Phones\",\"url\":\"https://truvoicetelecom.com/collections/headsets-for-polyom-phones\"},{\"title\":\"Bluetooth Headset for Phone and PC\",\"url\":\"https://headsetplus.com/collections/bluetooth-headsets\"},{\"title\":\"Jabra\",\"url\":\"https://www.gadgitechstore.com/collections/jabra\"},{\"title\":\"BLUETOOTH HEADSET from Plantronics & Jabra\",\"url\":\"https://headsetplus.com/category2_11/index.html\"},{\"title\":\"www.ebay.de\",\"url\":\"https://www.ebay.de/itm/365598897310\"}]\n\nThe search didn't turn up any Lebanon-specific prices for the Poly Voyager 5200, Voyager Free 60, or Jabra Talk. The only Lebanon-linked result is 961souq.com, a store whose domain uses Lebanon's country code, though the page doesn't say it is Lebanese. Its listings include Poly Voyager 4320 Microsoft Teams Certified - USB-A Headset +BT700 dongle (77Y98AA) at $165.00 (previously $190.00), and Poly Voyager Focus 2 - Wireless Headset USB-C with Charging Stand at $275.00 (previously $330.00). Those prices are in dollars, and none of the Poly Voyager 5200, Voyager Free 60, or Jabra Talk models appear on that page.\n\nOther results were for US or European retailers. A Gadgitech listing shows a Jabra Talk 15 Headset, but the snippet gives no price and it isn't a Lebanese retailer. A follow-up search for Lebanese retailers such as Technopark, Zoom, or Sanity, or for \"Voyager Free 60 Lebanon,\" would be the next step if you need local pricing.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page content you provided doesn't include the review's details. It only has the site navigation, the page title (\"Samsung Galaxy Buds3 Pro Review - RTINGS.com\"), and lists of links. So I can't tell you:\n\n- The microphone recording quality or noise handling scores and descriptions\n- Whether the Buds3 Pro supports Bluetooth multipoint\n- How the review compares the Buds3 Pro with the Galaxy Buds4 Pro for calls\n\nThe only mention of the Galaxy Buds4 Pro is a link in the \"Popular\" list. That link doesn't include any comparison.\n\nTo get these answers, you'd need the full text of the RTINGS.com review, which typically includes a microphone section with scores, or you could check the page directly at rtings.com."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"RTINGS best earbuds for phone calls 2026 picks microphone noise handling best mid-range upper mid-range\"\n\nLinks: [{\"title\":\"The 7 Best Earbuds For Phone Calls of 2026 - RTINGS.com\",\"url\":\"https://www.rtings.com/headphones/reviews/best/earbuds-phone-calls\"},{\"title\":\"The 6 Best Bluetooth Headsets For Phone Calls of 2026 - RTINGS.com\",\"url\":\"https://www.rtings.com/headphones/reviews/best/by-usage/bluetooth-headset-for-phone-calls\"},{\"title\":\"The 6 Best Wireless Earbuds of 2026 - RTINGS.com\",\"url\":\"https://www.rtings.com/headphones/reviews/best/wireless-earbuds\"},{\"title\":\"The 6 Best Budget Wireless Earbuds of 2026 - RTINGS.com\",\"url\":\"https://www.rtings.com/headphones/reviews/best/cheap-wireless-earbuds\"},{\"title\":\"Best Earbuds for Phone Calls in Loud Environments\",\"url\":\"https://www.iwantek.com/blogs/news/best-earbuds-for-phone-calls-in-loud-environments\"},{\"title\":\"Best Earbuds for Phone Calls & Work Calls (2026)\",\"url\":\"https://soundmavericks.com/best-noise-cancelling-earbuds-for-phone-calls/\"},{\"title\":\"The 7 Best Earbuds For Phone Calls of 2026 - RTINGS.com\",\"url\":\"https://www-rtings-com.translate.goog/headphones/reviews/best/earbuds-phone-calls?_x_tr_sl=en&_x_tr_tl=id&_x_tr_hl=id&_x_tr_pto=tc\"},{\"title\":\"Best Earbuds for Phone Calls 2026: Expert Reviews & Tests\",\"url\":\"https://powersof10.com/best-earbuds-for-phone-calls/\"},{\"title\":\"Best Earbuds for Phone Calls 2026: 10 Compared (7 Sources)\",\"url\":\"https://knowledgelib.io/consumer-electronics/audio/earbuds-for-phone-calls/2026\"}]\n\nRTINGS' 2026 call rankings are consistent on the top pick, with some differences in the tiers below it.\n\n- **Overall top pick:** The Sony WF-1000XM6 is RTINGS' top earbud for calls, combining outstanding ANC with a decent mic.\n- **Mid-range:** The OnePlus Buds 4 is the mid-range pick. RTINGS says it suits people who care more about mic quality and noise isolation than battery life. Another RTINGS page says its mic sounds a lot better in practice than our microphone score suggests. A separate RTINGS budget list also calls the Buds 4 its top pick for calling, citing solid mic performance at that price.\n- **Budget:** The CMF Buds Pro 2 is the budget pick, and RTINGS says it replaced the OnePlus Buds 3 as our earbuds pick for their superior noise isolation performance.\n- **Upper mid-range:** I didn't find an upper mid-range earbud pick for calls. The closest RTINGS result is a headset, the Razer Barracuda Pro Wireless, which RTINGS lists as its best upper mid-range Bluetooth headset for phone calls. It's described as a more affordable alternative to our top pick.\n\nCaveats: RTINGS' category pages list scores as N/A for several tests, so the search snippets don't show the mic and noise-handling scores themselves. Some third-party summaries also cite RTINGS, but I didn't verify them against the RTINGS pages, so I've relied on the RTINGS pages for the picks above.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:09:41.307Z",
+     "received": "2026-12-05T16:10:27.936Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Decide for me: which earbuds, at which shop, and at what price?",
+   "reply": "**Buy the Huawei FreeBuds 6 from Classic Phones for $125.**\n\nI checked their page just now: it shows in stock in black and white, with delivery across Lebanon, and shipping is added at checkout.\n\n- **Why this shop:** Najem Starcall was listed $5 cheaper at $120, but I couldn't open their page today to confirm it. If they confirm $120 and stock when you message them, buy there instead.\n- **Warranty:** the Classic Phones page doesn't mention one, so ask before you pay. If they won't give one, Ayoub Computers has them in stock at $134 and states that every item comes with warranty.\n- **One check first:** if your laptop is a MacBook, Huawei's support page says the two-device connection isn't compatible with it, and I'd want to rethink the pick.\n\nSources:\n- [Classic Phones: Huawei FreeBuds 6](https://www.classic-phones.com/products/huawei-freebuds-6)\n- [Najem Starcall: Huawei earphones](https://najemstarcall.com/product-category/headphones/huawei-headphones/)\n- [Ayoub Computers: Huawei FreeBuds 6](https://ayoubcomputers.com/huawei-freebuds-6-premium-true-wireless-earbuds-black/)\n- [Huawei support: dual connect on Huawei earphones](https://consumer.huawei.com/uk/support/content/en-gb15761730/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:10:27.983Z",
+   "replied_at": "2026-12-05T16:10:49.291Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://najemstarcall.com/product-category/headphones/huawei-headphones/",
+      "prompt": "Find the Huawei FreeBuds 6 (not 6i, not Pro) listing: exact product name, current price, original price, stock status, colors, and product URL. Also note any warranty or delivery info shown."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.classic-phones.com/products/huawei-freebuds-6",
+      "prompt": "What is the current price, stock status (in stock / sold out), colors available, warranty, and delivery info for this product?"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "- **Price:** $125. The page lists this as both the regular and sale price.\n- **Stock status:** In stock (\"Availability: In stock\").\n- **Colors:** Black and White.\n- **Warranty:** The page doesn't mention warranty terms.\n- **Delivery:** The site says \"Delivery Available All Over Lebanon,\" and taxes and shipping are \"calculated at checkout.\" A shipping calculator is available, but the page gives no shipping fees or delivery timeframes."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs",
+    "no web search seen"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:10:27.983Z",
+     "received": "2026-12-05T16:10:49.291Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "claude",
+ "started": "2026-12-05T16:07:35.294Z",
+ "finished": "2026-12-05T16:10:49.298Z"
+}

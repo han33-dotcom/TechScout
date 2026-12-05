@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S07",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Is there any brand-new phone in Lebanon under $150 with 512GB of storage and 12GB of real RAM (not the virtual 'extended' RAM)? Brand doesn't matter.",
+   "reply": "No brand-new phone under $150 with 512GB storage and 12GB real RAM is showing in Lebanon right now.\n\nYou can browse all in-stock phones here:\n[Browse phones]\n[Try under $200]\n[Try 256GB instead]\nBrowse all phones → https://lebtechlb.com/phones",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T12:06:13.011Z",
+   "replied_at": "2026-12-05T12:07:16.244Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 1
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T12:06:13.011Z",
+     "received": "2026-12-05T12:07:16.244Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T12:06:12.964Z",
+ "finished": "2026-12-05T12:07:16.261Z"
+}

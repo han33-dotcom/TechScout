@@ -1,0 +1,183 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "C07",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Looking for earbuds in Lebanon that are really good for calls. People keep saying they can't hear me. Around $100. What do you suggest?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:07:56.433Z",
+   "replied_at": "2026-12-05T16:08:10.066Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:07:35.339Z",
+     "received": "2026-12-05T16:07:56.418Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:07:56.433Z",
+     "received": "2026-12-05T16:08:10.066Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "I need multipoint (phone and laptop at once), around $100, max $130. Can you find something?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:08:23.779Z",
+   "replied_at": "2026-12-05T16:08:37.270Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:08:10.093Z",
+     "received": "2026-12-05T16:08:23.770Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:08:23.779Z",
+     "received": "2026-12-05T16:08:37.270Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Background noise is the big issue, there's a generator near me. Which multipoint option is best for that, max $130?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:08:50.906Z",
+   "replied_at": "2026-12-05T16:09:04.695Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:08:37.296Z",
+     "received": "2026-12-05T16:08:50.889Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:08:50.906Z",
+     "received": "2026-12-05T16:09:04.695Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "I can stretch to $150. How about the Galaxy Buds3 Pro, what's their price in Lebanon? Still need multipoint.",
+   "reply": "Volt is on a quick maintenance break ☕ Back soon, fully charged!",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:09:18.321Z",
+   "replied_at": "2026-12-05T16:09:21.874Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:09:04.724Z",
+     "received": "2026-12-05T16:09:18.308Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:09:18.321Z",
+     "received": "2026-12-05T16:09:21.874Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Decide for me: which earbuds, at which shop, and at what price?",
+   "reply": "Volt is on a quick maintenance break ☕ Back soon, fully charged!",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:09:21.909Z",
+   "replied_at": "2026-12-05T16:09:25.409Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:09:21.909Z",
+     "received": "2026-12-05T16:09:25.409Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [
+  "turn 2: no earlier message was answered, so this one opens a new conversation",
+  "turn 3: no earlier message was answered, so this one opens a new conversation",
+  "turn 4: no earlier message was answered, so this one opens a new conversation"
+ ],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T16:07:35.299Z",
+ "finished": "2026-12-05T16:09:25.444Z"
+}

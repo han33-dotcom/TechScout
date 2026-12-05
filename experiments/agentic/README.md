@@ -105,7 +105,7 @@ Recorded before any evaluation run, after Hasan's yes to the development run:
 ## General fixes after the quick check (4 Dec 2026, before stage 1)
 
 The quick check showed where the Agentic engine's output rules were too weak
-([failure analysis](https://github.com/han33-dotcom/TechScout/blob/hasan/agentic-experiment/acceptance/scout/agentic-experiment/quick-check/FAILURES.md), on the experiment branch until its results are added). The fixes are general rules
+([failure analysis](../../acceptance/scout/agentic-experiment/quick-check/FAILURES.md)). The fixes are general rules
 of the output contract in AGENTS.md ("bind every claim to page evidence"), never patterns of those items.
 
 **How generality is kept:**

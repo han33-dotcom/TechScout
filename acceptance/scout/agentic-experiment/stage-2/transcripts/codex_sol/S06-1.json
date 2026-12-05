@@ -1,0 +1,1631 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S06",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "I'm on Android (Pixel 8). Here in Lebanon, should I get the Samsung Galaxy Buds3 Pro or the Sony WF-1000XM5? Max $250. Prices for both please.",
+   "reply": "**I’d get the Sony WF-1000XM5 for your Pixel 8 at $185.** The Sony supports LDAC on your Pixel and can stay connected to your phone and laptop at the same time. The Galaxy Buds3 Pro still give you noise cancellation and EQ through Galaxy Wearable, while Samsung’s 24-bit/96 kHz audio and Auto Switch require compatible Galaxy devices. [Sony specs](https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000xm5/specifications) · [Samsung Lebanon](https://www.samsung.com/lb/audio-sound/galaxy-buds/galaxy-buds3-pro-silver-sm-r630nzaamea/)\n\n| Earbuds | Lebanese prices checked Dec 5 |\n|---|---|\n| **Sony WF-1000XM5** | **$185** listed at [Najem Starcall](https://najemstarcall.com/product/sony-wf-1000xm5-noise-canceling-earbuds/). Stock depends on the color you select. |\n| **Samsung Galaxy Buds3 Pro** | **$140** in stock at [Mawjoudonline](https://mawjoudonline.com/en/p/samsung-galaxy-buds3-pro). [Beytech](https://beytech.com.lb/product/samsung-buds-3-pro/) lists them at **$105**, with stock unconfirmed. |\n\nAt **$140 vs. $185**, I’d pay the extra $45 for Sony. If Beytech has the Samsung pair at **$105** and you mostly listen on your phone, I’d take the $80 savings.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T12:04:13.988Z",
+   "replied_at": "2026-12-05T12:05:53.306Z",
+   "searches": 6,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon Samsung Galaxy Buds3 Pro price USD buy in stock Lebanon Buds 3 Pro 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon Samsung Galaxy Buds3 Pro price USD buy in stock Lebanon Buds 3 Pro 2026",
+       "Lebanon Sony WF-1000XM5 price USD buy in stock Lebanon December 2026",
+       "Sony WF-1000XM5 Lebanon 229 249 199 store Lebanon Sony WF1000XM5",
+       "Galaxy Buds3 Pro Sony WF-1000XM5 Pixel 8 LDAC Samsung SSC codec Samsung official Sony official Android multipoint"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "Battery life still isn't a headline feature for the Pro 3s, but 8 hours on a single charge is admirable. ... ❌ You want Lossless",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/S8eNsVJKMoIMvfPoKAcSewOUuFvnrQLgYDxuv0OYG4fjCqylRBqoPI-Zik7Rm97oKYtW7d6vWBBZX4UX-FeldUz8VJFMv0-gUZGxxYN_NWl6zdNT-CL_GLH8uH94dO8e",
+       "title": "Best wireless earbuds in Australia for 2026: I've compared countless pairs of wireless buds and these 9 are the top options for all budgets",
+       "url": "https://www.techradar.com/news/best-bluetooth-earbuds-in-australia-the-top-wireless-earphones-for-2019"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn0news13",
+       "snippet": "WH-1000XM5: was $400 now $170 The XM5 were previously the best wireless noise-cancelling headphones you could buy, but have since been surpassed by the XM6.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IQ0nSZiY1P7eiCN1bcPPnufZ6cs-TbEYa3kkGGvPZYFKFauF1V8IhHLhIj0oEiXIcbV7hLnDgvAXZ3gXZsDcJR_xtmxdmiv16fwOgYXww933Znl9CIMqm4CUbwNsCMkS",
+       "title": "Ignore AI and come straight to the source - the best Cyber Monday 2026 deals on products we've tested and rated",
+       "url": "https://www.whathifi.com/news/cyber-monday-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "And stop the press because the class-leading Sony WH-1000XM6 are still just £249 (was £399) at Amazon - which is £48 cheaper than even their",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Ddi4dljAl_dBfxqof_2QxScC6Ab5uVz9rnP_4YzmdzkFjCeyubXV6kDAIzl2GBVDdgO7niaJ09PWEhBViwv3R_4c3QivnYlmzgyHIIz-TBY4ly31fdj-bn7S5ba2YQOQ",
+       "title": "The best Cyber Monday headphone deals: Sony, AirPods and more",
+       "url": "https://www.techradar.com/audio/wireless-headphones/cyber-monday-headphones-2026-nov-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news15",
+       "snippet": "These January 2025-issue beauties are still among the only buds to offer multipoint to three devices simultaneously, plus there's Technics' excellent sidetone tech for hearing",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jx6Dyk7_cnc8rv2ABSKW4vqTYTqEB-X-0VUhbfnBd3SPZQD4lP2NZwDbMBnZrkcb-2iAJE1KgTMmgtQEXe9Q-ZSRZEVbGJ1FqlkapikvIu1iRIbVZvV_RbnMhbyT5B6M",
+       "title": "The best Cyber Monday earbuds deals: Sony, Bose, AirPods and more",
+       "url": "https://www.techradar.com/audio/wireless-headphones/cyber-monday-earbuds-deal-nov-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news16",
+       "snippet": "Samsung's long-awaited update to its flagship earbud series sound just as good as AirPods Pro 3, Sony WF-1000XM6 and Bose QuietComfort Ultra Earbuds Gen 2.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2nUfvxxljqt3p3YSKgVh1l-rJv3ZkzHtsZ_4P0pzQhLeNcdCI3Y-XPwK9QkMu6asGQrZsv1iepZ0AFp3lLrLRy5LDsjBuU37ulzRKPhOgyJDn9KnJGjOzAGbtEuWdEE7",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "ar-lb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Samsung Galaxy Buds3 Pro ... Across Lebanon, usually 1–3 working days after confirmation. ... The Samsung Galaxy Buds3 Pro are premium wireless earbuds with a",
+       "title": "Samsung Galaxy Buds3 Pro | AR Electronics Lebanon – AR ELECTRONICS",
+       "url": "https://ar-lb.com/products/samsung-galaxy-buds3-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search1",
+       "snippet": "# Samsung Galaxy Buds3 Pro - **Brand:** Samsung - **SKU:** samsung-galaxy-buds3-pro - **GTIN:** n/a - **Category:** TV, Audio & Cameras > Headphones & Earbuds >",
+       "title": "Samsung Galaxy Buds3 Pro – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/samsung-galaxy-buds3-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "beytech.com.lb",
+       "ref_id": "turn0search2",
+       "snippet": "* Delivery all over lebanon ... Image: Samsung Buds 3 Pro - Image 6",
+       "title": "Samsung | Buds 3 Pro | Buy Now Beytech Lebanon",
+       "url": "https://beytech.com.lb/product/samsung-buds-3-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search3",
+       "snippet": "### Samsung Galaxy Buds3 Pro ... In stock, ready to ship · Ships across Lebanon in 3 days",
+       "title": "Earbuds – Shop online in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/c/earbuds?page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "clemarkets.com",
+       "ref_id": "turn0search4",
+       "snippet": "# Samsung Galaxy Buds 3 Pro ... Image: Samsung - Samsung Galaxy Buds 3 Pro - Cle Market",
+       "title": "Samsung Galaxy Buds 3 Pro » Beirut, Lebanon",
+       "url": "https://clemarkets.com/products/samsung-galaxy-buds-3-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn0search5",
+       "snippet": "# Samsung Galaxy Buds3 Pro AI True Wireless Bluetooth Earbuds, Noise Cancelling, Sound Optimization, Real-Time Interpreter, Redesigned Comfort Fit ... * REDESIGNED WITH THE BEST",
+       "title": "Samsung Galaxy Buds3 Pro Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/products/samsung-galaxy-buds3-pro-ai-true-wireless-bluetooth-earbuds-noise-cancelling-sound-optimization-real-time-interpreter-redesigned-comfort-fit"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn0search6",
+       "snippet": "Delivery for all orders in Lebanon ... * Image: Samsung Galaxy Buds3 Pro - My Store",
+       "title": "Samsung Galaxy Buds3 Pro | LYNQED Lebanon",
+       "url": "https://www.lynqed.net/products/galaxy-buds-3-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "hometag.com.lb",
+       "ref_id": "turn0search7",
+       "snippet": "Image: Samsung Galaxy Buds 3 Pro # Samsung Galaxy Buds 3 Pro",
+       "title": "Samsung Galaxy Buds 3 Pro - Hometag",
+       "url": "https://hometag.com.lb/product/samsung-galaxy-buds-3-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search8",
+       "snippet": "229.77 USD In stock Price updated yesterday ... Price last read | 03 Nov 2026, 22:32 UTC ... Image: Ayoubcomputers logo Ayoubcomputers In stock Sony",
+       "title": "Sony Truly Wireless Bluetooth Noise Canceling Earbuds - Silver | WF-1000XM5 price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/sony/sony-truly-wireless-bluetooth-noise-canceling-earbuds-p2525117"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search9",
+       "snippet": "# Sony Earphones prices in Lebanon ... ### Sony WF-1000XM6 Truly Wireless Noise Cancelling Earbuds - Black ... ### Sony WF-1000XM5 Noise-Canceling Wireless Earbuds –",
+       "title": "Sony Earphones Prices in Lebanon - 77 listings from 15 stores",
+       "url": "https://www.bromlebnen.com/portable-audio/earphones/sony"
+      },
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "Samsung’s flagship book-style foldable with an 8-inch main display, 6.5-inch cover display, and advanced three-camera system. ... Contact Al Dealer Telecom to confirm current stock,",
+       "title": "Samsung Phones, Tablets & More | Al Dealer Telecom · Beirut",
+       "url": "https://aldealerlb.com/brands/samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn0search11",
+       "snippet": "Buy the Samsung Galaxy Buds 3 Pro online in Lebanon at OutGeeked. ... ## Where can I buy the Samsung Galaxy Buds 3 Pro in",
+       "title": "Samsung Galaxy Buds 3 Pro Price in Lebanon | OutGeeked",
+       "url": "https://outgeeked.net/products/samsung-galaxy-buds-3-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn0search17",
+       "snippet": "WF-1000XM5 ... When music in one of the SBC, AAC, or LDAC codec is transmitted from a device connected using Classic Audio, the headset switches",
+       "title": "SONY  \nHelp Guide\n\nWireless Noise Canceling Stereo",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/en/print.pdf#page=105"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn0search18",
+       "snippet": "WF-1000XM5 ... - LE Audio supports the “LC3” codec. ... **Install the “Sony | Sound Connect” app on the Android smartphone, and connect the headset",
+       "title": "SONY  \nHelp Guide\n\nWireless Noise Canceling Stereo",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/en/print.pdf#page=44"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn0search19",
+       "snippet": "WF-1000XM5 ... Dette er en forkortelse for Subband Codec. ... LDAC er en lydkodingsteknologi utviklet av Sony som muliggjør overføring av høyoppløselig lydinnhold, selv over",
+       "title": "SONY  \nHjelpeveiledning\n\nTrådløst stereoheadsett m",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/no/print.pdf#page=106"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn0search20",
+       "snippet": "WF-1000XM5 ... Subband Codecの略です。 ... LDACで再生したい場合は、“Sony | Sound Connect”アプリを使用して、音質モードを［音質優先］に設定してください。［ ... 5-048-298-01(7) Copyright 2023 Sony Corporation",
+       "title": "SONY\n\nヘルプガイド（Web取扱説明書）\n\nワイヤレスノイズキャンセリングステレオヘッドセット",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/ja/print.pdf#page=115"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn0search21",
+       "snippet": "WF-1000XM5 ... LDAC ist eine von Sony entwickelte Audiocodiertechnologie zur Übertragung von Hi-Res-Audioinhalten (Hochauflösendes Audio) auch über eine Bluetooth-Verbindung. ... Wenn Sie Musik in ein",
+       "title": "SONY  \nHilfe\n\nFunk-Stereo-Headset mit Rauschunterd",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/de/print.pdf#page=108"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn0search22",
+       "snippet": "WF-1000XM5 ... Jedná se o zkratku výrazu Subband Codec. ... LDAC je technologie kódování zvuku vyvinutá společností Sony, která umožňuje přenášení zvukového obsahu s vysokým",
+       "title": "SONY  \nUživatelská příručka\n\nBezdrátová stereofonn",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/cs/print.pdf#page=105"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit23",
+       "snippet": "So I'm considering the buds 3 pro or the Sony WF 1000MX5 that has LDAC and is more than good enough. ... I have both",
+       "title": "What Bluetooth version does the hifi sound on the buds 3 pro require?",
+       "url": "https://www.reddit.com/r/galaxybuds/comments/1g7ewxa"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search24",
+       "snippet": "By default, LDAC audio bitrate settings are set to Best Effort, which switches between discrete bitrate steps (CBR) 330/660/990 kbps depending on connection strength; however,",
+       "title": "LDAC (codec)",
+       "url": "https://en.wikipedia.org/wiki/LDAC_%28codec%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news25",
+       "snippet": "LDAC is a Bluetooth audio codec that uses \"efficient coding\" and \"optimized packetization\" to transmit roughly three times as much data as other codecs, according",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XyM3WpZtrpQO_ngVHFBEW3M078iUIUzBVksF2l3vDlcSNhJJlxyWWYM04TKodNACx-Nctj-nJWwZvQ5JnUtxCc4TqqOHLcLucY_u9nfRJ2zk7n59KMf1doFpLhA9ULLy",
+       "title": "I get the best sound quality out of my Sony headphones and earbuds by changing this setting",
+       "url": "https://www.androidcentral.com/accessories/audio/enable-ldac-sony-headphones-earbuds-android"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit26",
+       "snippet": "I live in lebanon i don't have other options except for big brands like apple or Samsung ... [Saturday July 19 2025] [+6 votes] ...",
+       "title": "should I get the buds3 pro",
+       "url": "https://www.reddit.com/r/galaxybuds/comments/1m44ts0/should_i_get_the_buds3_pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news27",
+       "snippet": "SSC (Samsung Seamless Codec) HiFi, SSC UHQ (Samsung Proprietary), AAC, SBC, LC3 w/Auracast ... ANC It won't beat the Sony WF-1000XM6's, but the Buds 4",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HNBIcSVgN5QldTLVtoLpLoK0ZQnsyt_mKLD4my4NlGYrEYJghhqlSQsA6T26Q5SkE_eIIOyDQArKvJGjd4uUzXpK3NoZNgzFP5tuqTNU56WYmzvhzwpzof5qV4ATWuIb",
+       "title": "I test wireless earbuds for a living, and the Galaxy Buds 4 Pro are hard to beat, especially if you own a Samsung phone",
+       "url": "https://www.androidcentral.com/accessories/earbuds/samsung-galaxy-buds-4-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn0news28",
+       "snippet": "[Image 3: Sony WF-1000XM6 vs Samsung Galaxy Buds 4 Pro wireless earbuds] ... The Galaxy Buds Pro 4s' big trump card comes via their compatibility",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FUL3gLB2YkNg_DGXrt0RIJxb6SaEXuXaYn2ZPSOD-jnaJIeAZhL-yS9E-9CUx-R4RF-JzgIZv3CSUO-2xz5Hq768OOqFgFTYL75Rc8l2HDOD8UiAnrHtOvBgnqoge65h",
+       "title": "Samsung Galaxy Buds 4 Pro vs Sony WF-1000XM6: how do the two flagship wireless earbuds compare?",
+       "url": "https://www.whathifi.com/headphones/wireless-earbuds/samsung-galaxy-buds-4-pro-vs-sony-wf-1000xm6-how-do-the-two-flagship-wireless-earbuds-compare"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news29",
+       "snippet": "With ANC turned off you're only looking at 6 hours of listening; Samsung's official figure puts ANC-on listening at five hours but in my own",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JzsjmAX2_f8ybuUkb6it2YrIXBsGpTLm-bn4hB_9J4uX9fTrlOJ7m_5fGFEaqCfrZ5bXpg3IaE3kF2gZAnbihixSaYsoKbzumlZlwcgdIQUE5gfuJl24GcLMXl3msbuj",
+       "title": "'Some of my least favorite headphones to test':  I used the Samsung Galaxy Buds 4 for a month, and one issue makes them very hard to recommend",
+       "url": "https://www.techradar.com/audio/wireless-headphones/samsung-galaxy-buds-4-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.wallpaper.com",
+       "ref_id": "turn0news30",
+       "snippet": "Sony WF-1000XM5 ... Great sound and LDAC supportThe WF-1000XM5 earbuds feature an updated driver, which is 8.4mm, compared to the 6.4mm driver in WF-1000XM4, anduse",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/J4PmTKPCStKPHgHxfmLQJC-1280-80.jpg",
+       "title": "The best wireless in-ear headphones, tested by experts",
+       "url": "https://www.wallpaper.com/tech/best-wireless-in-ear-headphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit32",
+       "snippet": "but if you really were looking at the WF line, i have both buds3 pro and sony WF-1000XM4 (not the XM5) and the multipoint is",
+       "title": "Galaxy Buds 3 Pro or Sony MX5's opinions please?",
+       "url": "https://www.reddit.com/r/galaxybuds/comments/1e8nhlw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit33",
+       "snippet": "I don't like Sony earbuds (I've tested the WF-1000XM4 and did not like it). ... I haven't tried the WF-1000XM5 yet, they might have changed",
+       "title": "audio quality with the new buds 3 pro",
+       "url": "https://www.reddit.com/r/TIdaL/comments/1e1dvb8"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search34",
+       "snippet": "Galaxy Buds3 Pro | 2024-07-24 | Silver and White | 2-way (Woofer + Tweeter) | 3 Mics (High SNR) + VPU | 5-6hr (Up to",
+       "title": "Samsung Galaxy Buds series",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Buds_series"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search35",
+       "snippet": "Samsung Galaxy Buds 3 Pro ... It was announced on July 10, 2024, at the Galaxy Unpacked event alongside the Galaxy Z Fold 6, the",
+       "title": "Samsung Galaxy Buds 3",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Buds_3"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"WF-1000XM5\" Lebanon in stock Ayoub Computers 229.77 Mojitech 202.96 Sony earbuds ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"WF-1000XM5\" Lebanon in stock Ayoub Computers 229.77 Mojitech 202.96 Sony earbuds",
+       "\"WF-1000XM5\" Lebanon price Sony wireless earbuds buy USD PC and Parts Abed Tahan Khoury Home Expert Zone",
+       "\"WF-1000XM5\" Lebanon Sony store 199 220 230 240 Sony earbuds"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn1news12",
+       "snippet": "Sony WH-1000XM5 was $400 now $248 at Amazon (save $152)Until they were superseded by the XM6, the Sony WH-1000XM5 over-ear wireless noise-cancelling headphones were best",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rxYHq6K35rlZTvtaRLrjfEJLd5pnjWZ4ayiOAeX_T9-9QE-FUvnUnk6881mpNDx-ancgoNfDhZEGYZOIqNBHyow8y-TJpz3kBQlzbHlE05FHyD_kicB0SvAliUKQvS9F",
+       "title": "Ignore AI and come straight to the source - the best Cyber Monday 2026 deals on products we've tested and rated",
+       "url": "https://www.whathifi.com/news/cyber-monday-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search0",
+       "snippet": "Sony Truly Wireless Bluetooth Noise Canceling Earbuds - Silver | WF-1000XM5 ... Store product code | 4cdfb8d9-4a4e-475b-8e5b-791fe9d03a22 ... ## Sony Truly Wireless Bluetooth Noise Canceling",
+       "title": "Sony Truly Wireless Bluetooth Noise Canceling Earbuds - Silver | WF-1000XM5 price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/sony/sony-truly-wireless-bluetooth-noise-canceling-earbuds-p2525117"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search1",
+       "snippet": "# Sony Earphones prices in Lebanon ... ### Sony Truly Wireless Bluetooth Noise Canceling Earbuds - Black | WF-1000XM5 ... ### Sony WF-1000XM4 Industry Leading",
+       "title": "Sony Earphones Prices in Lebanon - 77 listings from 15 stores",
+       "url": "https://www.bromlebnen.com/portable-audio/earphones/sony"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search2",
+       "snippet": "The Sony WF-1000XM5 (released in 2023) is a pair of premium true wireless earbuds that are approximately 25% smaller and 20% lighter than their predecessor.",
+       "title": "SONY WF-1000XM5 price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/sony/sony-wf-1000xm5-p505901"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search3",
+       "snippet": "Brand | Sony ... SKU | WF1000XM5-SLV-SD23-JAA Store product code | 8112469704956",
+       "title": "Sony WF-1000XM5 - Wireless Noise Cancelling Earbuds - Silver price in Lebanon - 961souq",
+       "url": "https://www.bromlebnen.com/sony/sony-wf-1000xm5-wireless-noise-cancelling-earbuds-silver-p2476"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search4",
+       "snippet": "# Sony Truly Wireless Bluetooth Noise Canceling Earbuds - Silver | WF-1000XM5 ... Verified Marketplace Free Delivery Lebanon Returns & Refunds Covered ... * SOUND",
+       "title": "Sony Truly Wireless Bluetooth Noise Canceling Earbuds - Silver | WF-1000XM5 | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/sony-truly-wireless-bluetooth-noise-canceling-earbuds-silver-wf-1000xm5/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn1search5",
+       "snippet": "Sony WF-1000XM5 Noise Canceling Earbuds ~~230$~~ 185$ ... Sony WH-1000XM5 Wireless Headphones",
+       "title": "Sony Headphones & Earbuds in Lebanon | Noise Cancelling & Premium Sound | Starcall",
+       "url": "https://najemstarcall.com/product-category/headphones/sony/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search6",
+       "snippet": "Image: Sony WF-1000XM5 Noise Canceling Earbuds 1 Image: Sony WF-1000XM5 Noise Canceling Earbuds 0",
+       "title": "Sony WF-1000XM5 Noise Canceling Earbuds - Mobile Accessories - 116744623",
+       "url": "https://www.olx.com.lb/ad/sony-wf-1000xm5-noise-canceling-earbuds-ID116744623.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sony.com",
+       "ref_id": "turn1search7",
+       "snippet": "Sony Noise Cancelling Headphones WF-1000XM5 Product Video (with Audio Description) | Official Video ... ## \"The excellent WF-1000XM5 are Sony's most accomplished and analytical wireless",
+       "title": "WF-1000XM5 | Wireless Noise Cancelling | Headphones | Sony Lebanon",
+       "url": "https://www.sony.com/en-lb/headphones/products/wf-1000xm5"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn1search8",
+       "snippet": "# Sony WF-1000XM5 - Wireless Noise Cancelling Earbuds - Black ... The Sony WF-1000XM5 Wireless Noise Cancelling Earbuds offer a premium audio experience with state-of-the-art",
+       "title": "Sony WF-1000XM5 Black - Wireless Noise Cancelling Earbuds | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/sony-wf-1000xm5-wireless-noise-cancelling-earbuds-black"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobicarelb.com",
+       "ref_id": "turn1search9",
+       "snippet": "# SONY WF-1000XM5 NOISE CANCELLING EARBUDS The Sony WF-1000XM5 at Mobicare Store offers Beirut users the world's best noise cancellation and high-fidelity sound in Lebanon.",
+       "title": "SONY WF-1000XM5 NOISE CANCELLING EARBUDS | Mobicareleb",
+       "url": "https://www.mobicarelb.com/shop/sony-wf-1000xm5-noise-cancelling-earbuds-4668"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn1search10",
+       "snippet": "Sony Truly Wireless Bluetooth Noise Canceling Earbuds - Black | WF-1000XM5 ... Sony WF-1000XM5 Wireless Noise Cancelling Headphones, Black",
+       "title": "سعر Sony WF-1000XM5 في لبنان: $205.35، قارن 4 متاجر | SoukCompare",
+       "url": "https://soukcompare.com/ar/p/184667-sony-wf-1000xm5"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn1search11",
+       "snippet": "# Sony WF-1000XM5 - Wireless Noise Cancelling Earbuds - Silver ... The Sony WF-1000XM5 Wireless Noise Cancelling Earbuds in silver are designed to provide top-tier",
+       "title": "Sony WF-1000XM5 Silver - Wireless Noise Cancelling Earbuds | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/sony-wf-1000xm5-wireless-noise-cancelling-earbuds-silver"
+      },
+      {
+       "type": "text_result",
+       "domain": "linqcdn.avbportal.com",
+       "ref_id": "turn1search13",
+       "snippet": "WF-1000XM5 ... PRICE ... 5.9 g x2 (including earbud tips (M)) ... USB charger | Wireless charger (with case)",
+       "title": "Specifications",
+       "url": "https://linqcdn.avbportal.com/documents/40c6367d-f7d8-4d52-a21a-eb6006df2910.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn1search14",
+       "snippet": "SONY ... WF-1000XM5 ... 5.9 g × 2 (0.21 oz × 2) (Headset (including eartip tips (M)))",
+       "title": "SONY  \nHelp Guide\n\nWireless Noise Canceling Stereo",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/en/print.pdf#page=180"
+      },
+      {
+       "type": "text_result",
+       "domain": "tmng-al.uspto.gov",
+       "ref_id": "turn1search15",
+       "snippet": "<td>WH-1000XM5 Premium Wireless Noise Canceling Headphones | Black</td> ... <td>WF-1000XM5 The Best Truly Wireless Noise Canceling Earbuds | Black</td> ... Product grid of six Sony",
+       "title": "Non-Final Action [99086702]",
+       "url": "https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/99086702/office-action/OfficeAction7777584.pdf#page=43"
+      },
+      {
+       "type": "text_result",
+       "domain": "m.media-amazon.com",
+       "ref_id": "turn1search16",
+       "snippet": "SONY ... WF-1000XM5 ... 5.9 g × 2 (0.21 oz × 2) (Headset (including earbud tips (M)))",
+       "title": "SONY  \nHelp Guide\n\nWireless Noise Canceling Stereo",
+       "url": "https://m.media-amazon.com/images/I/B1iBpRknCEL.pdf#page=177"
+      },
+      {
+       "type": "text_result",
+       "domain": "m.media-amazon.com",
+       "ref_id": "turn1search17",
+       "snippet": "Model: **WF-1000XM5** ... - Product: Wireless Noise Canceling Stereo Headset, model WF-1000XM5. ... - Lower illustration: outline drawing of a wireless earbud and charging case.",
+       "title": "WF-1000XM5",
+       "url": "https://m.media-amazon.com/images/I/71E7eAja3KL.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "tmng-al.uspto.gov",
+       "ref_id": "turn1search18",
+       "snippet": "SONY | TV & Home Theater | Imaging | Audio | Mobile | Gaming Gear | aibo | More | Sale ... Product grid of",
+       "title": "Non-Final Action [98621924]",
+       "url": "https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/98621924/office-action/OfficeAction7065141.pdf#page=79"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn1news19",
+       "snippet": "Bluetooth: 5.3 (AAC, SBC)Battery life: 8hrs (earbuds); 24hrs (with charging case)Finishes: x 1 (white)Weight: 5.55g per earbudThe AirPods Pro 3 are new and shiny, with",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gxPRi5Jc0UbE4fYXfAvunDPLfmejikVUb9EYaUc6CJ-GVkN-uVZIfU_Nx7tKlzJuCUHg2HNcjTBucotLmbFcs1i3asD6Ck0XsPoO73Z0hFM3gbcCsXBfixhuPyFXz-Jn",
+       "title": "Apple AirPods Pro 3 vs Sony WF-1000XM5: which wireless earbuds should you buy?",
+       "url": "https://www.whathifi.com/headphones/wireless-earbuds/apple-airpods-pro-3-vs-sony-wf-1000xm5-which-wireless-earbuds-should-you-buy"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news20",
+       "snippet": "I've been searching for the best Black Friday earbuds deals: You can save up to $140 off Sony, Bose, Beats and more ... So my",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LJg-dEhekAMkA1E8e8gt_tzuHv1l9pdXxH6eOuiCO8M5xtCJgmpPfk1QC46n00DECqXMuJLPsPOiQAsorm89uJvu3BRFNXpnzlD9rC3hPYpoAFh9s2kGqcAzW-63ajUW",
+       "title": "I've been searching for the best Black Friday earbuds deals: You can save up to $140 off Sony, Bose, Beats and more",
+       "url": "https://www.tomsguide.com/audio/earbuds/black-friday-best-earbuds-deals-november-21-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn1news21",
+       "snippet": "Sony WF-1000XM5 was £259 now £179 at Very (save £80)The exemplary Sony WF-1000XM5 wireless earbuds might have been suceeded by the XM6, but they're still",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/i0ywnRUc_huUUTeOO1IyBStEOJRA126G9le0JG37tFuXV8O3QoLTpOyWZa0OL59cJ6A7B5DHzRDxOG1aP3Iv6Sy5WY-1c84pRt9Jpkz6No_HywX8j4j59V7SdUjFC98f",
+       "title": "The best headphone deals 2026: AirPods, Bose, Sony and more",
+       "url": "https://www.whathifi.com/deals/best-cheap-headphone-deals-wireless-noise-cancelling-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news22",
+       "snippet": "I'll get this in early: if the discussion is purely about sound-per-pound audio quality, the newer Sony WF-1000XM6 new flagship earbuds win things, and that's",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/a26BXITlDZ-hRX9HWxp1UxwI9JS86PnWbRBQ7P91A-Cc4TTGZlbWwurmeAJwrXLMHZT3Wz7f0G6ELUVUE6iPXwQ6TJenyK-CgAauXFzGHS-DWKjDwzuvCvNnnKV6pN6m",
+       "title": "I tested Sony's WF-1000XM6 against WF-1000XM5 to see whether the new flagship earbuds are worth it - and yes, I did find a winner",
+       "url": "https://www.techradar.com/audio/wireless-headphones/sony-wf-1000xm6-vs-wf-1000xm5-are-sonys-newest-flagship-earbuds-worth-it"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn1news23",
+       "snippet": "I review headphones and earbuds for a living, and at their Prime Day deal price of just $198 the Sony WF-1000XM5's are a steal. ...",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/72L8XjEA6HJHFV7wSME5dg-845-80.jpg",
+       "title": "Don't overpay for earbuds - Sony's WF-1000XM5 are under $200 on Prime Day for a limited time",
+       "url": "https://www.androidcentral.com/accessories/earbuds/sony-wf-1000xm5-under-usd200-prime-day-limited-time"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube24",
+       "snippet": "# Sony Noise Cancelling Headphones WF-1000XM5 Official Product Video | Official Video",
+       "title": "Sony Noise Cancelling Headphones WF-1000XM5 Official Product Video | Official Video - YouTube",
+       "url": "https://www.youtube.com/watch?v=pLJ6Mos0ki4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube25",
+       "snippet": "# New Sony WF-1000XM5 Noise Canceling Earbuds | First Look on The Lowdown!",
+       "title": "New Sony WF-1000XM5 Noise Canceling Earbuds | First Look on The Lowdown! - YouTube",
+       "url": "https://www.youtube.com/watch?v=wBSYQsrgoSQ"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:samsung.com Galaxy Buds3 Pro 24 bit compatible Galaxy 6 hours ANC Galaxy Wearable non Samsung specs ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:samsung.com Galaxy Buds3 Pro 24 bit compatible Galaxy 6 hours ANC Galaxy Wearable non Samsung specs",
+       "site:sony.com WF-1000XM5 8 hours ANC multipoint LDAC Sony specs",
+       "Pixel 8 LDAC Google official LDAC AOSP advanced audio codecs"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.sony.com",
+       "ref_id": "turn2search0",
+       "snippet": "Sony Support WF-1000XM5 ... 20–20,000 Hz (44.1 kHz sampling) | 20–40,000 Hz (LDAC 96 kHz sampling 990 kbps) ... * ### MULTIPOINT CONNECTION ... Max.",
+       "title": "WF-1000XM5 Specifications | Sony USA",
+       "url": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000xm5/specifications"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sony.com",
+       "ref_id": "turn2search1",
+       "snippet": "Sony Support WF-1000XM5 ... Note: If you're not sure if your headphones support multipoint connection, look for Connect to 2 devices simultaneously under the Systems",
+       "title": "Connect the headphones to two devices simultaneously (multipoint connection) | Sony USA",
+       "url": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000xm5/articles/00249936"
+      },
+      {
+       "type": "text_result",
+       "domain": "electronics.sony.com",
+       "ref_id": "turn2search2",
+       "snippet": "The earbuds offer up to 8 hours of playback with noise canceling on, and the charging case adds roughly 16 hours for up to about",
+       "title": "Sony Premium Truly Wireless Noise Cancelling Earbuds | Black | WF1000XM5/B | Sony Electronics",
+       "url": "https://electronics.sony.com/audio/headphones/truly-wireless-earbuds/p/wf1000xm5-b?locale=en_US&sku=wf1000xm5-b"
+      },
+      {
+       "type": "text_result",
+       "domain": "electronics.sony.com",
+       "ref_id": "turn2search3",
+       "snippet": "The Sony WF-1000XM5 is the strongest premium pick under $300 when it is on sale, combining adaptive noise cancelling, LDAC Hi-Res Audio Wireless, three microphones",
+       "title": "Best Premium Earbuds Under $300 | Sony WF-1000XM5 | Sony Electronics",
+       "url": "https://electronics.sony.com/best-premium-earbuds-under-300-sony-wf-1000xm5"
+      },
+      {
+       "type": "text_result",
+       "domain": "electronics.sony.com",
+       "ref_id": "turn2search4",
+       "snippet": "The earbuds offer up to 8 hours of playback with noise canceling on, and the charging case adds roughly 16 hours for up to about",
+       "title": "Sony Premium Truly Wireless Noise Cancelling Earbuds | Black | WF1000XM5/B | Sony Electronics",
+       "url": "https://electronics.sony.com/audio/headphones/truly-wireless-earbuds/p/wf1000xm5-b?XID=E%3A906986%3AUUPAUDIEHPWF1000XM5"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn2search12",
+       "snippet": "Feature Compatibility by Galaxy Device ... <th>Hi-Res Audio (24bit / 96kHz)</th> ... <td>Fold7, Fold6, Fold 5, Flip7, Flip6, Flip5</td> ... <td rowspan=\"3\">A</td> ... Samsung proprietary",
+       "title": "PowerPoint Presentation",
+       "url": "https://image-us.samsung.com/us/wearables/galaxy-buds4/images/Buds4_Series_Available_Features_by_Device.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "source.android.com",
+       "ref_id": "turn2search5",
+       "snippet": "In Android 8.0, devices that use the Advanced Audio Distribution Profile (A2DP) can support additional audio codecs. ... The Android Open Source Project (AOSP) includes",
+       "title": "Bluetooth services  |  Android OS core topics  |  Android Open Source Project",
+       "url": "https://source.android.com/docs/core/connect/bluetooth/services?pubDate=20260810"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sony.com",
+       "ref_id": "turn2search6",
+       "snippet": "Sony Support WF-1000XM5 ... * If the Image (BLUETOOTH) indicator flashes two times, the speaker is set to Priority on sound quality, and codec is",
+       "title": "Set the speaker playback quality to Priority on stable connection (SBC) | Sony USA",
+       "url": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000xm5/articles/00228383"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search13",
+       "snippet": "&nbsp;&nbsp;&nbsp;&nbsp;Watch Ultra (47mm) 37.3mm Super AMOLED (480 x 480)<br> ... - Size (W x H x D): Earbuds 21.6mm x 19.9mm x 18.7mm<br> ... &nbsp;&nbsp;&nbsp;&nbsp;•",
+       "title": "DX Division",
+       "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2024_4Q_Interim_Report.pdf#page=398"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.google.com",
+       "ref_id": "turn2search7",
+       "snippet": "https://support.google.com/pixelphone/thread/203062535/how-can-i-enable-hd-audio-and-ldac-on-pixel-7-pro? ... Again, whether LDACis supported and/or Developer Options is completely irrelevant with reg",
+       "title": "How do i enable LDAC on the Pixel 8 Pro? - Google Pixel Community",
+       "url": "https://support.google.com/pixelphone/thread/237859647/how-do-i-enable-ldac-on-the-pixel-8-pro?hl=en"
+      },
+      {
+       "type": "text_result",
+       "domain": "electronics.sony.com",
+       "ref_id": "turn2search8",
+       "snippet": "The earbuds offer up to 24-hour total battery life, with roughly 8 hours of playback per charge with noise canceling on plus additional charges from",
+       "title": "Sony Premium Truly Wireless Noise Cancelling Earbuds | Silver | WF1000XM5/S | Sony Electronics",
+       "url": "https://electronics.sony.com/audio/headphones/truly-wireless-earbuds/p/wf1000xm5-s?cjdata=MXxOfDB8WXww&cjevent=c9e69caa5ef811ef8331700f0a82b838"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search9",
+       "snippet": "Blade Lights only available on Samsung Galaxy Buds3 Pro. ... Ultra high quality audio up to 24bit/96kHz’ is available on Galaxy S24 series, S23 series",
+       "title": "Business | Galaxy Buds3 Pro | Samsung Business Australia",
+       "url": "https://www.samsung.com/au/business/audio-sound/galaxy-buds/galaxy-buds3-pro-silver-sm-r630nzaaasa/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search10",
+       "snippet": "Blade Lights only available on Samsung Galaxy Buds3 Pro. ... Ultra high quality audio up to 24bit/96kHz’ is available on Galaxy S24 series, S23 series,",
+       "title": "Buy Samsung Galaxy Buds 3 Pro Earbuds | Samsung UK",
+       "url": "https://www.samsung.com/uk/audio-sound/galaxy-buds/galaxy-buds3-pro-silver-sm-r630nzaaeua/?msockid=029491da1c24692807fe870c1d7e68a1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sony.com",
+       "ref_id": "turn2search11",
+       "snippet": "* For LDAC-supported models: When you play music using the LDAC codec, set the Bluetooth Connection Quality to Priority on Sound Quality. ... * LinkBuds",
+       "title": "Sound cuts out or noise occurs while playing music on my earbud headphones | Sony USA",
+       "url": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000xm5/articles/00232102"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn2search14",
+       "snippet": "As of March 3, 2026 ... <th>Buds4 Pro</th> ... <td>ANC « » Ambient (Touch &amp; Hold Buds Blade)</td> ... <td>24bit/96kHz Hi-Fi Audio [1]</td> ... [1]",
+       "title": "PowerPoint Presentation",
+       "url": "https://image-us.samsung.com/us/mobile-audio/buds4/Buds4F_Available_Features_by_Device_As_of_2026.03.03.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn2search15",
+       "snippet": "Product image showing Samsung Galaxy Buds FE wireless earbuds and charging cases in two color variants. ... <strong>Buds:</strong> 6 hr / 9 hr<br> ... <strong>Android:</strong>",
+       "title": "NCM332941_B2B_Buds FE_SpecSheet.indd",
+       "url": "https://image-us.samsung.com/SamsungUS/home/my-assets/010924/B2B_BudsFE_SpecSheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search16",
+       "snippet": "| NP960XGL-XG1 | Galaxy Book4 Ultra | Laptops | ... | SM-R630NZAA | Buds3 Pro | Wearable | ... | SM-S721BLBB | S24 FE 8",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/in/tnc/terms_and_conditions.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search17",
+       "snippet": "| Galaxy Buds3 Pro | SM-R630NZAAEUE | 8 |",
+       "title": "## Galaxy Watch",
+       "url": "https://images.samsung.com/is/content/samsung/assets/cz/2407/local/rewards/CZ_Rewards_body_JULY.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit18",
+       "snippet": "Supposedly the P8P supports AptX HD but even when i toggle on HD audio it goes to AAC and it doesn't allow me to change",
+       "title": "Anyone Know Why the P8P doesn't support the AptX audio Codec?",
+       "url": "https://www.reddit.com/r/Pixel8phones/comments/1emayfo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit19",
+       "snippet": "Anyone who have received the pixel 8 can confirm if there are some new audio codecs into these new phones? ... I did test with",
+       "title": "Audio codecs - Pixel 8 pro",
+       "url": "https://www.reddit.com/r/Pixel8phones/comments/17as5us"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit20",
+       "snippet": "Sad to hear they probably will run on aptx only...so it's either a ldac codec earbud from soundcore, which drops out during training or the",
+       "title": "Pixel 8 & aptX Adaptive",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/173r1uu"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit21",
+       "snippet": "Google killed LDAC+Battery Saver with Android 16, but as long as Battery Saver is disabled, LDAC works fine with the Pixel 8 Pro + Sony",
+       "title": "LDAC working again after December update",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1pfq9xg/ldac_working_again_after_december_update/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit22",
+       "snippet": "Given that Google is unlikely to ever address audio stuttering with LDAC, does anyone know of an current android phone that can do LDAC at",
+       "title": "LDAC: Optimized for audio quality",
+       "url": "https://www.reddit.com/r/GooglePixel/comments/1bvb7lr"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube28",
+       "snippet": "🧠 Gemini Nano is now available as a developer option on #Pixel8 and #Pixel8a ² ... ⁹Requires a smartwatch that runs Wear OS 3 or",
+       "title": "Shake It Up With Pixel's June '24 Feature Drop - YouTube",
+       "url": "https://www.youtube.com/watch?v=YqndcONEz7M"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn2news29",
+       "snippet": "As spotted by the Reddit user QuantumCatalyzt (via Android Authority), Google appears to have silently added support for the Low Latency High-Definition Audio Codec (LHDC)",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AWnbPYPl7_kM2zT9Bg7X2R8LFM3iYnC_VWzQros-WzE-iU6qxSt6pX-Ce-spt6liMzfor114qJmi4d_wdSH-VpBQT1CZsmsX-AV2tQOsXoT4zrujhxkD2PhlqxvdDjxO",
+       "title": "Android 17 brings a surprisingly big upgrade for wireless earbuds",
+       "url": "https://www.androidcentral.com/apps-software/android-os/android-17-brings-a-surprisingly-big-upgrade-for-wireless-earbuds"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube33",
+       "snippet": "Meet Google #Pixel8 and Pixel 8 Pro with Google AI so you can do more, faster. ... [00:18] 🔇 Reduce distracting sounds in your videos",
+       "title": "Meet Google Pixel 8 and Pixel 8 Pro - YouTube",
+       "url": "https://www.youtube.com/watch?v=otomCbnwsv0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn2news34",
+       "snippet": "LDAC is a Bluetooth audio codec that uses \"efficient coding\" and \"optimized packetization\" to transmit roughly three times as much data as other codecs, according",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PKedghY45K2FMdCnULv35XDXkYgvN9Fin-BMtj_mUZCzInYwaUTn9h7eQU8MGoBehC9ktbXD1S82TW0LCF_fp4DWRuXytyW6bS_L1XQDBArpIhuC7mS_7eSf1FOU8QAi",
+       "title": "I get the best sound quality out of my Sony headphones and earbuds by changing this setting",
+       "url": "https://www.androidcentral.com/accessories/audio/enable-ldac-sony-headphones-earbuds-android"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn2news35",
+       "snippet": "Estas son todas las novedades que llegan a los Pixel de Google en diciembre del 2026 ... Auracast amplía sus posibilidades Otra de las mejoras",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_W39DmHwXlKb-77EitNeV0qigoB7fXbbvFbKjnX14spUpmh3FEGcdrKVJx8Hkgm2snsLi0BNomuDPvNl0oplXxAQmrs9Mx3FPT6V2kD0xeSHWk9mcprU6jDyGVyxf_gXa35sugdKOZj3GyVaYJHfbT-QFYNsUT1wSJLKn4Tt7vlDP17IZADMCqdeS2MYfD-fHkJIu2UpthI7xjKfKjOkwc5iogdl_XS2Wop1L1iyOyE",
+       "title": "Estas son todas las novedades que llegan a los Pixel de Google en diciembre del 2026",
+       "url": "https://cincodias.elpais.com/smartlife/smartphones/2026-12-02/novedades-pixel-drop-diciembre-2026.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "as.com",
+       "ref_id": "turn2news36",
+       "snippet": "Por encima aparecen AAC, muy habitual en el ecosistema de Apple; aptX y sus variantes, asociadas a Qualcomm; LDAC, desarrollado por Sony; y LHDC, menos",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VdhYjjKNvRsOUF-qVctPpcbvPi8pj6wyPa7kjhSSUoM0hbhABV3z77fD-j4jSF4nd4aitoUseJSkclpu9pLTLjrkWOOmCfKjCMimC-t4Fawv6gxx5k0pO1a0zYqgrqeq6GtGTiBdahqmr7sQxTulKKBYtrYOly7nAXUqyZajXTHhx4r0jpWdxwl1SGu1E2gwBrdCFNj1-9xm1DJGVvfvibidVGg-AkDHkrtzFrC9SbyCGnvhq6tWEq4K_IzoOxHZ",
+       "title": "El ajuste oculto para mejorar la calidad del sonido en tu móvil",
+       "url": "https://as.com/meristation/betech/el-ajuste-oculto-para-mejorar-la-calidad-del-sonido-en-tu-movil-f202604-n/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news37",
+       "snippet": "LDAC is an advanced codec for streaming high-resolution audio at higher sampling rates over Bluetooth, and its inclusion gives the Live Beam 4 a leg-up",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2MRoAlHH4Tx8geeZF2b589Da_4A2vaRIKd67hkYy1_cSYYFcbkeOTDZlMGORQf5l_9q9fVhwaLDb37yXgT4slF55Mz78iA3CYf7II91PvtPeSjVQ9jIo08eyz7obhSKP",
+       "title": "The JBL Live Beam 4 just became my go-to earbuds - their dynamic sound and useful touchscreen case are killer",
+       "url": "https://www.tomsguide.com/audio/earbuds/jbl-live-beam-4-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn2news38",
+       "snippet": "You will need a Google Pixel 8 series or newer phone to access this feature, as it requires Auracast. ... Audio sharing, with Bluetooth LE",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6GB1D27KDZHiJFbglPRt9NKAGNwnob8VCOXhCEWO0DcJ9G_GhhaOE17DKHd-llFzZ-0sHrZEsNz64PFm1lVzbPd-HJwhEBSAKSkIvzCosF91BqsX0JqoMAAz9qO6pKF0",
+       "title": "How to use Bluetooth audio sharing on a Google Pixel phone",
+       "url": "https://www.androidcentral.com/apps-software/android-os/how-to-use-bluetooth-audio-sharing-on-google-pixel"
+      },
+      {
+       "type": "text_result",
+       "domain": "beytech.com.lb",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 1125",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KVlzf9zZX9qUAvKMPK_mgrbpjEiKqr0fVmbfPNklx4WyVQebfmkIMlCryiuHqSB692AUOqOVk6l9036Cvtvaz0wZYYlimBuFIERX-gmrGNSvNZTGTYmIuH3J1whF7SUAlKSgwdzqv33Fkld-p60JpQ",
+       "title": "Samsung | Buds 3 Pro | Buy Now Beytech Lebanon",
+       "url": "https://beytech.com.lb/product/samsung-buds-3-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 846",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8EP95FZZZXEb8M7NRzb9BUfRWD7e4dKLP8WnKmS8V7mvrm7SX9_u_KkWgtstyuubwZvlHE772PAe5Gn9Ejz_Cw",
+       "title": "Sony Earphones Prices in Lebanon - 69 listings from 12 stores",
+       "url": "https://www.bromlebnen.com/portable-audio/earphones/sony"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2view2",
+       "snippet": "Total lines: 601",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HLW7lmlQR3oadWrSl0A7COndwHPX88NCeHp9J8TSBlLp159D5cFAEvRCO8JYOmm9IKLTHcV0lVaRtsLknFfTXA",
+       "title": "Sony Truly Wireless Bluetooth Noise Canceling Earbuds - Silver | WF-1000XM5 price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/sony/sony-truly-wireless-bluetooth-noise-canceling-earbuds-p2525117"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:najemstarcall.com/product Sony WF-1000XM5 Noise Canceling Earbuds 185 Starcall ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:najemstarcall.com/product Sony WF-1000XM5 Noise Canceling Earbuds 185 Starcall",
+       "site:samsung.com Galaxy Buds3 Pro 24bit 96kHz eligible Galaxy devices 6 hours ANC Specifications SSC Wearable",
+       "site:sony.com/en-lb WF-1000XM5 specifications 8 hours LDAC multipoint",
+       "site:source.android.com LDAC Bluetooth audio Android AOSP codec"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "source.android.com",
+       "ref_id": "turn3search0",
+       "snippet": "The Android Open Source Project (AOSP) includes an encoder for Sony's LDAC codec, so a separate license or blob from Sony isn't needed for it.",
+       "title": "Bluetooth services  |  Android OS core topics  |  Android Open Source Project",
+       "url": "https://source.android.com/docs/core/connect/bluetooth/services?pubDate=20260810"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sony.com",
+       "ref_id": "turn3search1",
+       "snippet": "Sony Support WF-1000XM5 ... 20–20,000 Hz (44.1 kHz sampling) | 20–40,000 Hz (LDAC 96 kHz sampling 990 kbps) ... * ### MULTIPOINT CONNECTION ... Max.",
+       "title": "WF-1000XM5 Specifications | Sony USA",
+       "url": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000xm5/specifications"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sony.com",
+       "ref_id": "turn3search2",
+       "snippet": "Sony Noise Cancelling Headphones WF-1000XM5 Product Video (with Audio Description) | Official Video",
+       "title": "WF-1000XM5 | Wireless Noise Cancelling | Headphones | Sony Lebanon",
+       "url": "https://www.sony.com/en-lb/headphones/products/wf-1000xm5"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn3search3",
+       "snippet": "Sony WF-1000XM5 Noise Canceling Earbuds ~~230$~~ 185$ ... Sony WH-1000XM5 Wireless Headphones",
+       "title": "sony Archives » Najem Starcall",
+       "url": "https://najemstarcall.com/product-tag/sony/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn3search4",
+       "snippet": "Image: Sony WF-1000XM5 Noise Canceling Earbuds 19 ... Sony Noise Cancelling Headphones WF-1000XM5 Official Product Video | Official Video ... For total convenience, the WF-1000XM5",
+       "title": "Sony WF-1000XM5 Noise Canceling Earbuds - Best Price | Fast Delivery",
+       "url": "https://najemstarcall.com/product/sony-wf-1000xm5-noise-canceling-earbuds/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sony.com",
+       "ref_id": "turn3search5",
+       "snippet": "Sony Support WF-1000XM5 ... Note: If you're not sure if your headphones support multipoint connection, look for Connect to 2 devices simultaneously under the Systems",
+       "title": "Connect the headphones to two devices simultaneously (multipoint connection) | Sony USA",
+       "url": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000xm5/articles/00249936"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn3search12",
+       "snippet": "Feature Compatibility by Galaxy Device ... <th>Hi-Res Audio (24bit / 96kHz)</th> ... <td>Fold7, Fold6, Fold 5, Flip7, Flip6, Flip5</td> ... <td rowspan=\"3\">A</td> ... Samsung proprietary",
+       "title": "PowerPoint Presentation",
+       "url": "https://image-us.samsung.com/us/wearables/galaxy-buds4/images/Buds4_Series_Available_Features_by_Device.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "electronics.sony.com",
+       "ref_id": "turn3search6",
+       "snippet": "The WF-1000XM5 deliver astonishing sound quality with High-Resolution Audio, supporting the LDAC codec for Hi-Res Audio Wireless at up to 990 kbps with compatible devices",
+       "title": "Sony Premium Truly Wireless Noise Cancelling Earbuds | Black | WF1000XM5/B | Sony Electronics",
+       "url": "https://electronics.sony.com/audio/headphones/truly-wireless-earbuds/p/wf1000xm5-b"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn3search7",
+       "snippet": "This product has multiple variants. ... Soundcore AeroFit Pro Secure Open-Ear Sport Earbuds by Anker ~~160$~~ 100$ ... Samsung 3.5mm Earphones ... 185$ ... Soundcore",
+       "title": "Earbuds » Najem Starcall",
+       "url": "https://najemstarcall.com/product-category/headphones/earbuds/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sony.com",
+       "ref_id": "turn3search8",
+       "snippet": "WH-1000XM5 ... 20Hz-20,000Hz (44.1kHz sampling) 20Hz-40,000Hz (LDAC 96kHz sampling 990kbps) ... 8. ... Supported apps and services: https://www.sony.net/supported-servicelink",
+       "title": "WH-1000XM5 Specifications | Headband | Sony Lebanon",
+       "url": "https://www.sony.com/en-lb/electronics/headband-headphones/wh-1000xm5/specifications"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search13",
+       "snippet": "- Size (W x H x D): Earbuds 21.6mm x 19.9mm x 18.7mm<br> ... &nbsp;&nbsp;&nbsp;&nbsp;• First Samsung Buds to apply 24bit/48kHz Hi-Fi technologies to offer",
+       "title": "DX Division",
+       "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2024_4Q_Interim_Report.pdf#page=398"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn3search9",
+       "snippet": "Blade Lights only available on Samsung Galaxy Buds3 Pro. ... Ultra high quality audio up to 24bit/96kHz’ is available on Galaxy S24 series, S23 series,",
+       "title": "Business | Galaxy Buds3 Pro | SM-R630NZWAASA | Samsung Philippines",
+       "url": "https://www.samsung.com/ph/business/audio-sound/galaxy-buds/galaxy-buds3-pro-sm-r630nzwaasa/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn3search10",
+       "snippet": "ANC ... Blade Lights only available on Samsung Galaxy Buds3 Pro. ... Ultra high quality audio up to 24bit/96kHz’ is available on Galaxy S24 series,",
+       "title": "Business | Galaxy Buds3 Pro | SM-R630NZWAXSE | Samsung Indonesia",
+       "url": "https://www.samsung.com/id/business/audio-sound/galaxy-buds/galaxy-buds3-pro-white-sm-r630nzwaxse/"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn3search14",
+       "snippet": "As of March 3, 2026 ... <th colspan=\"2\">Samsung Galaxy Devices</th> ... <th>Buds4 Pro</th> ... <td>ANC « » Ambient (Touch &amp; Hold Buds Blade)</td> ... <td>24bit/96kHz",
+       "title": "PowerPoint Presentation",
+       "url": "https://image-us.samsung.com/us/mobile-audio/buds4/Buds4F_Available_Features_by_Device_As_of_2026.03.03.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn3search11",
+       "snippet": "Used Headphones & Earbuds ... Used Huawei FreeBuds Pro 5 ... Used Sony WF-1000XM6 Wireless Noise Cancelling Earbuds",
+       "title": "Used Headphones & Earbuds » Najem Starcall",
+       "url": "https://najemstarcall.com/product-category/used-and-open-box/used-headphones-earbuds/"
+      },
+      {
+       "type": "text_result",
+       "domain": "source.android.com",
+       "ref_id": "turn3search15",
+       "snippet": "- SHOULD support Advanced Audio Codecs and Bluetooth Audio Codecs (e.g. LDAC). ... Android includes support for [Bluetooth and Bluetooth Low Energy].",
+       "title": "Android 11 Compatibility Definition",
+       "url": "https://source.android.com/docs/compatibility/11/android-11-cdd.pdf#page=102"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search16",
+       "snippet": "| SM-R630NZAA | Buds3 Pro | Wearable | ... | SM-R955FZKA | Watch6 Classic 43mm LTE | Wearable | ... | SM-S721BLBB | S24 FE",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/in/tnc/terms_and_conditions.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search17",
+       "snippet": "| NP960XGK-LG3IN | Galaxy Book4 Pro | Laptops | ... | SM-S928BZYCINS | S24 Ultra (12/256GB) | Smart phones | ... | SM-R630NZAAINU | Buds",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/in/unpacked/unpacked2025/pre-reserve-tnc2025.pdf#page=11"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'105.00'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "105.00"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn4view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 215",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-x5Q9IojNw9BVVXJlS_JgK-vgcWt6OmJpnbKUuyieAmn2fswomcpYRYxQAbTCTrVxAdyEAGfxPKa824VazREcIa8kMIUmbObOtN_yndSo12hnjfCiD8vaeXv1rh2jl5KUd4kLqAgZc3LXIc9a-FST2UlJefl6M_eSdknFP5bLovWx6DF3DQdewQKLlqROWY_JQAVSuciAiuCukGGESVSRBzBvqC8s1ZE8ZxR6rPwbk3nm9dcCgT4m5nkEnU3HR76IpKhs47nKYWrQDDNJq5g5pIMDVdUTAXETm7hGAqxyHOHwxRA59un9qwX664lMZZI",
+       "title": "Sony Truly Wireless Bluetooth Noise Canceling | Technodel Lebanon",
+       "url": "https://www.bromlebnen.com/go/technodel.net/1324507"
+      },
+      {
+       "type": "text_result",
+       "domain": "beytech.com.lb",
+       "ref_id": "turn4view2",
+       "snippet": "Total lines: 1125",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2Jyd8w9fA9LGEC_dxFTCwzKSkjC3_S6SyUfIByafuHjdgwAEKoCd1YwgiNyoCQirNzjUxZQ2R_G7WvkDdBfINZGgur0KrBwHA09YeIy8UtZkDozoDIomDp7yduh6Jy_G1IE9Dm7RcWu5kWq6Uj5izQ",
+       "title": "Samsung | Buds 3 Pro | Buy Now Beytech Lebanon",
+       "url": "https://beytech.com.lb/product/samsung-buds-3-pro/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ar-lb.com",
+       "ref_id": "turn4view3",
+       "snippet": "Total lines: 305",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NmMr-CUqko4RLb-YIzH31Gc_6s2RU56f0UQeQS_8zAsY2w3i4Kir_oOFIFaPafEmhQp594CEkjUlJL9njjKMmWyCv-L4q_i9maiFBNI2-rA-lPQrUgSH4oQTcIQcoPyNmdXQTRc7yYPqw-nUAq-X50z9dAqN_2E4_AkmS9uilzA",
+       "title": "Samsung Galaxy Buds3 Pro | AR Electronics Lebanon – AR ELECTRONICS",
+       "url": "https://ar-lb.com/products/samsung-galaxy-buds3-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn4view4",
+       "snippet": "Total lines: 5140",
+       "title": "Sony Truly Wireless Bluetooth Noise Canceling Earbuds - Silver | WF-1000XM5 | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/sony-truly-wireless-bluetooth-noise-canceling-earbuds-silver-wf-1000xm5/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn4view5",
+       "snippet": "Total lines: 620",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lK3T8DgVi4hRc-o9rdUXuWxKkJ0m9E1KB_2aRhzprzLNynVMSpHouwqpAWOTHe4WjwvSKVwnh5Iq9jwN1pZ-ni90PyHoTMz-4lIvPUIUxh_eOOe0-uxih8_1zWiOny6tn2kxoV462EXdwQ83ma36Eg",
+       "title": "Sony Headphones & Earbuds in Lebanon | Noise Cancelling & Premium Sound | Starcall",
+       "url": "https://najemstarcall.com/product-category/headphones/sony/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Samsung Galaxy Buds3 Pro Samsung 6 hours ANC 24-bit 96kHz available Galaxy devices Galaxy Wearable Android Buds3 Pro Samsung Lebanon",
+     "action": {
+      "type": "search",
+      "query": "Samsung Galaxy Buds3 Pro Samsung 6 hours ANC 24-bit 96kHz available Galaxy devices Galaxy Wearable Android Buds3 Pro Samsung Lebanon"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news12",
+       "snippet": "You can listen to them for a long time, too, thanks to their 10-hour battery life from a single charge. ... Acoustic design: Closed |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uDl-wbwB8yMqdMy-4VxsktbWF10udekCNE-eXhikLCQpRTGoYOz2fdF-jVeSdgf2-7Q361my849FFiHm-z4f656YYrdD53KrCwgT-Oldkww0oqFSk_pnhJ-Ikik1FKiC",
+       "title": "Best wireless earbuds in Australia for 2026: I've compared countless pairs of wireless buds and these 9 are the top options for all budgets",
+       "url": "https://www.techradar.com/news/best-bluetooth-earbuds-in-australia-the-top-wireless-earphones-for-2019"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn5news13",
+       "snippet": "If you're looking for a new pair of in-ear headphones that work great with your Windows PC, look no further than the Samsung Galaxy Buds",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JIjgb4KS-uW0uWH30h8wK-MfVRhy_QuB7mzorQKt8SWpRY_0_9qpnnXucQwUq-gsLTHAJ4Y6PGVe_5kIPneLvkmHYsMlTr3CXQMPX-sCwIo0hflE1pirpjGWylaEClL7",
+       "title": "Upgrade your PC listening experience with the best wireless earbuds for Windows 11 devices this Black Friday",
+       "url": "https://www.windowscentral.com/accessories/upgrade-your-pc-audio-experience-with-usd80-off-the-best-wireless-earbuds-for-windows-11-devices-this-black-friday-weekend"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn5news14",
+       "snippet": "We found the 70+ biggest Cyber Monday 2026 deals for Android users — cheap phones, discounted accessories, Chromebooks, and more to buy before the sales",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sg-ENO06wmcpZY-QPR961M9P8JSr3GOv63deIWd_RYpnvD2D3FyJx7mvb6wmTRT7wckZmw7vZJiInDAisNJZ8xGp0ZYKTpz5k1yLO4eZXDx3artNR28WDKUeXgytppdS",
+       "title": "We found the 70+ biggest Cyber Monday 2026 deals for Android users - cheap phones, discounted accessories, Chromebooks, and more to buy before the sales end today",
+       "url": "https://www.androidcentral.com/phones/black-friday-2026-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news15",
+       "snippet": "It sports a vivid 6.7-inch Super AMOLED display with a smooth 120Hz refresh rate, powered by the Exynos 1480 chipset, and running One UI 8.5",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/OSYr9HelZPRpD7X8pUwWtAncptUYmHxuNPhuVP-ZTgbrWtWlEv1kj-pdezr_y4tKa-_KMPaUcKy8RHQkL68fJblomr-bmw2kGQqt8rIsu3pXhH4tYSsdQOPTd00Ilw7z",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "mkt-content.jarir.com",
+       "ref_id": "turn5search0",
+       "snippet": "From the recording studio to your Galaxy Buds3 Pro, retain 24bit/96 kHz high-fidelity audio to hear the intricate details, just as it was intended. ...",
+       "url": "https://mkt-content.jarir.com/landing-pages/samsung/galaxy-buds3-pro/en/index_main.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search1",
+       "snippet": "Galaxy Buds3 Pro supports Galaxy AI features such as interpreter and Live Translate when paired with compatible Samsung Galaxy devices. ... Ultra High-Quality Audio up",
+       "title": "Galaxy Buds3 Pro Silver | Audio Sound | Samsung Lebanon",
+       "url": "https://www.samsung.com/lb/audio-sound/galaxy-buds/galaxy-buds3-pro-silver-sm-r630nzaamea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "hptotosamsung.com",
+       "ref_id": "turn5search2",
+       "snippet": "Galaxy Z Fold6 is open with a Galaxy Buds3 Pro earbud on the right and Samsung Health powered by Calm application icons on the bottom.",
+       "title": "Galaxy Buds3 Pro Silver | Audio Sound | Samsung Lebanon",
+       "url": "https://hptotosamsung.com/lb/audio-sound/galaxy-buds/galaxy-buds3-pro-silver-sm-r630nzaamea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search3",
+       "snippet": "Galaxy Buds3 Pro supports Galaxy AI features such as interpreter and Live Translate when paired with compatible Samsung Galaxy devices. Availability of Galaxy AI features",
+       "title": "Galaxy Buds3 Pro White | Audio Sound | Samsung Lebanon",
+       "url": "https://www.samsung.com/lb/audio-sound/galaxy-buds/galaxy-buds3-pro-white-sm-r630nzwamea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "videowallsamsung.com",
+       "ref_id": "turn5search4",
+       "snippet": "ANC Off ... Buds3 Pro ... Galaxy Buds2 Pro ... (24bit / 96kHz)",
+       "title": "Galaxy Buds3 Pro Silver | Audio Sound | Samsung Lebanon",
+       "url": "https://videowallsamsung.com/lb/audio-sound/galaxy-buds/galaxy-buds3-pro-silver-sm-r630nzaamea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "boulanger.scene7.com",
+       "ref_id": "turn5search16",
+       "snippet": "Galaxy Buds3 Pro ... 6h / 30h (avec ANC) ... Enhanced SSC codec (24bit/96kHz)",
+       "title": "SM-R630\nDisponible en juillet 2024\nDAS tête : 0,31",
+       "url": "https://boulanger.scene7.com/is/content/Boulanger/8806095651644_f_0#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn5search17",
+       "snippet": "▶ **Galaxy Buds3 Pro:** Open the **Galaxy Wearable** app on your mobile device and tap **Ambient sound, Adaptive,** or **Active noise cancelling**. ... - This",
+       "title": "SAMSUNG Galaxy Buds3 Pro SM-R530 Wireless Bluetooth Earbuds User Guide",
+       "url": "https://device.report/m/a0b122d3892ab4b442066bd429d77ab04c751139b7b076a2ff4afc138ae29bba_optim.pdf#page=28"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube18",
+       "snippet": "#SamsungLaunch #GalaxyZFlip6 #GalaxyBuds3 #GalaxyBuds3Pro #GalaxyAI #GalaxyHowTo #Samsung ... *אודיו באיכות גבוהה עד '24bit/96kHz' זמין ב-Galaxy S24 Series, S23 Series, Z Fold6, Z Flip6, Z Fold5,",
+       "title": "איך לחבר ולהגדיר את אוזניות Galaxy Buds3 Pro החדשות | Samsung - YouTube",
+       "url": "https://www.youtube.com/watch?v=Wsrk9N7_Z-g"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn5search19",
+       "snippet": "DX Division Research project | Details --- | --- DX Division Galaxy buds | □ Galaxy Buds3 Pro / Buds3 (July 2024) DX Division (~March",
+       "title": "SAMSUNG ELECTRONICS Co., Ltd.",
+       "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_1Q_Interim_Report.pdf#page=192"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search5",
+       "snippet": "Image: Galaxy Buds3 Pro Silver White Speaker 1 way speaker Ultra High Quality Sound (24bit/96kHz) O ANC O Adaptive oise Control X Adaptive EQ /",
+       "title": "Galaxy Buds3 Silver | Audio Sound | Samsung Lebanon",
+       "url": "https://www.samsung.com/lb/audio-sound/galaxy-buds/galaxy-buds3-silver-sm-r530nzaamea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search6",
+       "snippet": "Ultra high quality audio up to 24bit/96kHz’ is available on Galaxy S24 series, S23 series, Z Fold6, Z Flip6, Z Fold5, Z Flip5 and Tab",
+       "title": "Galaxy Watch Ultra 2025 Combo with Buds3 Pro | Samsung Gulf",
+       "url": "https://www.samsung.com/ae/watches/galaxy-watch/watch-ultra-2025-buds3-pro-f-fa00combo7/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search7",
+       "snippet": "Ultra high quality audio up to 24bit/96kHz’ is available on Galaxy S24 series, S23 series, Z Fold6, Z Flip6, Z Fold5, Z Flip5 and Tab",
+       "title": "Buy Samsung Galaxy Buds 3 Pro Earbuds | Samsung UK",
+       "url": "https://www.samsung.com/uk/audio-sound/galaxy-buds/galaxy-buds3-pro-silver-sm-r630nzaaeua/?msockid=029491da1c24692807fe870c1d7e68a1"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn5search20",
+       "snippet": "This feature is only available when wearing both earbuds. ... Learn more about your device's sound quality and effects options. ... - From **Wear Galaxy",
+       "title": "Samsung Galaxy Buds3|Buds3 Pro R530|R630 User Guide",
+       "url": "https://cdn.cs.1worldsync.com/b8/60/b860e5fe-fb99-4fc3-b605-485e0c3a8960.pdf#page=25"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube21",
+       "snippet": "By: 삼성전자 Samsung Electronics (853000 followers, Verified) ... Galaxy Buds3 l Buds3 Pro ... ※ 최대 24 bit/96 kHz 초고음질 오디오는 One UI 6.1.1 이상의",
+       "title": "[갤럭시 버즈3] HOW-TO 기본 설정 | 삼성전자 - YouTube",
+       "url": "https://www.youtube.com/watch?v=GEWFTdIhXxQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn5search22",
+       "snippet": "&nbsp;&nbsp;&nbsp;&nbsp;• First Samsung Buds to apply 24bit/48kHz Hi-Fi technologies to offer a high-quality audio experience by minimizing loss of sound quality of the original recording;",
+       "title": "DX Division",
+       "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2024_4Q_Interim_Report.pdf#page=398"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search8",
+       "snippet": "Ultra high quality audio up to 24bit/96kHz’ is available on Galaxy S24 series, S23 series, Z Fold6, Z Flip6, Z Fold5, Z Flip5 and Tab",
+       "title": "Buy Samsung Galaxy Buds 3 Pro Earbuds | Samsung UK",
+       "url": "https://www.samsung.com/uk/audio-sound/galaxy-buds/galaxy-buds3-pro-silver-sm-r630nzaaeua/?msockid=209ce6abd13665262435f0e6d0896496"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn5news28",
+       "snippet": "Battery life is better on the Galaxy Buds 3 Pro, too, as they support six hours of playtime with ANC on for each earbud. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jmc5yIG2p8sc4boaeTiVE7fJ_XY4MnulDouX89PfBJANfZdbStzhy8_AKGUXRNxc6SmvwjlPDNc7NbEt7bmi7CgH-zg6D02euOFg39vJtjcD24bBSei0tUzqyCvpYpZC",
+       "title": "Samsung Galaxy Buds 3 FE vs. Galaxy Buds 3 Pro: Do you really need the best?",
+       "url": "https://www.androidcentral.com/accessories/earbuds/samsung-galaxy-buds-3-fe-vs-galaxy-buds-3-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 717",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4Rbaa8zm3yQq9LMHIB84oA3AAQ0Xah_q5MkUUziL1j9WcZvZ2i4o9c5BdICXY7g-vUc82buF8cmSCdPqYPygzum1KwmUWo4SQB0KhnhC2KK-AoTUObwxnl57_BZZBo20TutjK_MhpaDls_b-nqCMh-sy9y4PGvAVQrfQayIyj-4",
+       "title": "Sony WF-1000XM5 Noise Canceling Earbuds Lebanon – Best Price",
+       "url": "https://najemstarcall.com/product/sony-wf-1000xm5-noise-canceling-earbuds/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 717",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XPmGkBBCeEEkD22wx0ha2I1v_9a1vk4IwYUl6O1PVJwkBtc-2N1VV_9SeGeGKHMIDluLoRRJ-J-H_OL94z-89PQCCTgRXg-XqQD0sJ4t5w7XEAGnSs9gfkpHh0pRK6Mlt-HM8dFZWxY2fEbQGCbbPqQ2hXz1QDBjFpMJUWPJZzI",
+       "title": "Sony WF-1000XM5 Noise Canceling Earbuds Lebanon – Best Price",
+       "url": "https://najemstarcall.com/product/sony-wf-1000xm5-noise-canceling-earbuds/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5view2",
+       "snippet": "Total lines: 215",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hGrHw0WBcPjODLAdxo0m1tocJOZ971FoE9AOopowRVKB8PMhIVrz2b1Vu5qudYT6GTxisHQipedl67rJC_i02WMVInWyE6HornwLg8PA2riB12YvMDHAM9ZmsiQz3WFPUE01wPwsjtv4dUWprMjJae2PFS0jfdEuFBoXtTR-LCMuJHPpcF_kdJdKbKGWqlZabhZlz4u1KWVnuDAqkf4hjzvAic5N3rrCsLq9BSVE7Xezc5kUD6apQhlKi3WUUC7rBOfNLWTcvL1I5kgiKXLWhytyEFSSDx1b0p6tc3RvjI7y9bephCk5wOC1SgzObmzV",
+       "title": "Sony Truly Wireless Bluetooth Noise Canceling | Technodel Lebanon",
+       "url": "https://www.bromlebnen.com/go/technodel.net/1324507"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Sony WF-1000XM5 help guide available operating time LDAC 5 hours noise cancelling ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Sony WF-1000XM5 help guide available operating time LDAC 5 hours noise cancelling",
+       "SoundGuys Samsung Galaxy Buds3 Pro vs Sony WF-1000XM5 noise cancellation original test"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news12",
+       "snippet": "You can listen to them for a long time, too, thanks to their 10-hour battery life from a single charge. ... ❌ You need a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5_Xdt83ujlt_Az3t6JNHKZz1BuzMK8JebZtb9GMMrnegkGsHRTbZqw9qUrSLDwSnAJ7_ifudhcMN7_vjphtQsf8D3_eeGS_mQSe7ZjN3tSdplU7y25mD-0KY4QCs6YZb",
+       "title": "Best wireless earbuds in Australia for 2026: I've compared countless pairs of wireless buds and these 9 are the top options for all budgets",
+       "url": "https://www.techradar.com/news/best-bluetooth-earbuds-in-australia-the-top-wireless-earphones-for-2019"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news13",
+       "snippet": "For a long time Bose always won when it came to noise cancellation. ... In our best noise-cancelling headphones guide, the Sony WH-1000XM6s are our",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/N7x-roZIUBQgbbpcWu6aPdfSrVtjz7W9VEdAUT3QyPK5EywyGZOPeDa4N4tc8QRy5AZA2kGxiQvmEH3XV2y-KvnXIV_0xWBcuR7czorSxjtYQtDpf3oPCaoMz6QlNHov",
+       "title": "The best Bose headphones and earbuds, all tested and rated by our experts",
+       "url": "https://www.techradar.com/news/best-bose-headphones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn6news14",
+       "snippet": "Despite having it installed, I only touched it once - and that was to turn off the spatial audio and initiate the LDAC codec in-app.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fZThnOvfmbPikRvVNkDXVwe_IAT0U5wbYc7LlD8Y_SlfT26HLIaxiQCjcLgOqGnoBIZE1_joOBGzZlnCwXS3GhqbasKZQkREZh-t72o3O7FpmByTpE9Ubnaq2J1zn2D7",
+       "title": "I spent two months testing the best wireless headphones for your commute - these 3 are my final picks",
+       "url": "https://www.tomsguide.com/us/best-wireless-headphones,review-5565.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn6news15",
+       "snippet": "The WF-1000XM5 also pack in some of the most extensive features available for the price. ... Five starsRead our Sony WF-1000XM5 review View Deal",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gJQp-Ye4L5YwcMbfAYxfiFw0mUJ23Wk5x_YaKzWxxYHxaCp9V_ZdmAlXK5dIYsJzeAuCcsPqCj78UBtttptewU-bozOf6idoZ2e3zCCwm_Zzj-t9m1LMvhXlwLWPnfgG",
+       "title": "Ignore AI and come straight to the source - the best Cyber Monday 2026 deals on products we've tested and rated",
+       "url": "https://www.whathifi.com/news/cyber-monday-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news16",
+       "snippet": "You may not be surprised to learn that Bose is king of the coop, taking out two of the four spots available in this guide.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/aXAytKjCHFu0lf8FS2itnDCBD2XM_yK-PeWNG60IIyG1F9MCml5HCUfX61ex5rGWpouIBK2kWy05sBRlBEEG5omKLkTbgq-wZBvBqwDjLL8XxZI33UkEiAQWCkUwiWCb",
+       "title": "I review headphones for a living - these are the 4 best noise cancelling headphones in Australia for all budgets",
+       "url": "https://www.techradar.com/best/the-best-noise-cancelling-headphones-in-australia-for-year"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn6news17",
+       "snippet": "Sony's exemplary WF-1000XM5 wireless earbuds sound more detailed, more refined and more accomplished than ever before. ... The Sony WH-1000XM6 are the company's best wireless",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/e7ivjiXLTTOhFjRSZOQtCVsDpaBVnv6qbj1IJj_ZUoYphGVcYvYLvA7v5rPZDOkRnCdt6QAvJLDDyl4YFGnOX8dMsZ5C8d7PHWoc_Aex9QjwRBn2lBxyQDcDsY7gi55z",
+       "title": "Cyber Monday UK deals 2026: save on Blu-rays, vinyl, TVs, soundbars, headphones and more",
+       "url": "https://www.whathifi.com/news/the-best-cyber-monday-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn6search0",
+       "snippet": "# Wireless Noise Canceling Stereo Headset WF-1000XM5 Help Guide ... LDAC | Ambient Sound Mode: ON | Max. 5 hours ... * If you make",
+       "title": "WF-1000XM5 | Help Guide | Available operating time",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/en/contents/TP1000781965.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn6search18",
+       "snippet": "Help Guide ... WF-1000XM5 ... <td>LDAC</td> ... • About 1 hour of music playback is possible after 3 minutes charging. • If you make the",
+       "title": "SONY  \nHelp Guide\n\nWireless Noise Canceling Stereo",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/en/print.pdf#page=31"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.soundguys.com",
+       "ref_id": "turn6search1",
+       "snippet": "Battery life is better by far with Sony WF-1000XM5 than Samsung Galaxy Buds3 Pro, as the latter is only able to withstand our test for",
+       "title": "Samsung Galaxy Buds3 Pro vs Sony WF-1000XM5: Best earbuds for Android?",
+       "url": "https://www.soundguys.com/samsung-galaxy-buds3-pro-vs-sony-wf-1000xm5-119867/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube19",
+       "snippet": "# Samsung Galaxy Buds 3 Pro vs. ... By: SoundGuys (334000 followers, Verified) ... In this video, Harley is comparing the Samsung Galaxy Buds 3",
+       "title": "Samsung Galaxy Buds 3 Pro vs. Sony WF-1000XM5: There's a CLEAR Winner... - YouTube",
+       "url": "https://www.youtube.com/watch?v=AbqR3WC76EA"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.equipboard.com",
+       "ref_id": "turn6search20",
+       "snippet": "Help Guide ... WF-1000XM5 ... | LDAC™ | Noise canceling function: ON | Max. 5 hours | | LDAC | Ambient Sound Mode: ON |",
+       "title": "SONY  \nHelp Guide\n\nWireless Noise Canceling Stereo",
+       "url": "https://images.equipboard.com/uploads/item/manual/124190/sony-wf-1000xm5-wireless-noise-canceling-earbuds-manual.pdf#page=30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.rtings.com",
+       "ref_id": "turn6search2",
+       "snippet": "# Sony WF-1000XM5 Truly Wireless vs Samsung Galaxy Buds3 Pro ... ### Sony WF-1000XM5 Truly Wireless vs Samsung Galaxy Buds3 Pro: Main Discussion",
+       "title": "Sony WF-1000XM5 Truly Wireless vs Samsung Galaxy Buds3 Pro: Which Headphones Are Better? - RTINGS.com",
+       "url": "https://www.rtings.com/headphones/tools/compare/sony-wf-1000xm5-truly-wireless-vs-samsung-galaxy-buds3-pro-truly-wireless/38974/64306"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn6search21",
+       "snippet": "Help Guide ... WF-1000XM5 The available operating time is short, the battery power does not last long, the battery life of the left and right",
+       "title": "SONY  \nHelp Guide\n\nWireless Noise Canceling Stereo",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/en/print.pdf#page=155"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn6search3",
+       "snippet": "# Samsung Galaxy Buds 3 Pro vs. ... Upgrades to active noise cancellation, design, and sound, along with the inclusion of Sony technologies like 360",
+       "title": "Samsung Galaxy Buds 3 Pro vs. Sony WF-1000XM5: Which wireless earbuds win? | Tom's Guide",
+       "url": "https://www.tomsguide.com/audio/headphones/samsung-galaxy-buds-3-pro-vs-sony-wf-1000xm5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube22",
+       "snippet": "# Galaxy Buds 3 Pro vs. ... Check out the full article for an in-depth analysis of the Galaxy Buds 3 Pro and Sony WF-1000XM5,",
+       "title": "Galaxy Buds 3 Pro vs. Sony WF-1000XM5: Which has the best noise cancelation? #shorts - YouTube",
+       "url": "https://www.youtube.com/watch?v=vMvaA39NO3M"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn6search23",
+       "snippet": "Help Guide ... WF-1000XM5 ... LDAC is an audio coding technology developed by Sony that enables the transmission of High-Resolution (Hi-Res) Audio content, even over",
+       "title": "SONY  \nHelp Guide\n\nWireless Noise Canceling Stereo",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/en/print.pdf#page=105"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.soundguys.com",
+       "ref_id": "turn6search4",
+       "snippet": "## Do the Sony WF-1000XM6 or Samsung Galaxy Buds3 Pro block noise better? ... ## Do the Sony WF-1000XM6 sound better than the Samsung Galaxy",
+       "title": "Sony WF-1000XM6 vs Samsung Galaxy Buds3 Pro: Best earbuds for Android? - SoundGuys",
+       "url": "https://www.soundguys.com/sony-wf-1000xm6-vs-samsung-galaxy-buds3-pro-152895/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.soundguys.com",
+       "ref_id": "turn6search5",
+       "snippet": "## How well do the Samsung Galaxy Buds3 Pro cancel noise? ... Samsung has a lot of institutional knowledge on how to make personal audio",
+       "title": "Samsung Galaxy Buds3 Pro review - SoundGuys",
+       "url": "https://www.soundguys.com/samsung-galaxy-buds3-pro-review-119540/"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn6search24",
+       "snippet": "SONY Help Guide Wireless Noise Canceling Stereo Headset WF-1000XM5 ... **Operating temperature:** ... **Charging time:** ... LDAC",
+       "title": "SONY  \nHelp Guide\n\nWireless Noise Canceling Stereo",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/en/print.pdf#page=180"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn6search6",
+       "snippet": "# ワイヤレスノイズキャンセリングステレオヘッドセットWF-1000XM5ヘルプガイド (Web取扱説明書) ... LDAC | 外音取り込み機能：オン | 最大5時間",
+       "title": "WF-1000XM5 | ヘルプガイド | 使用可能時間",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/ja/contents/TP1000778415.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn6search25",
+       "snippet": "SONY ... WF-1000XM5 ... | LDAC | 外音取り込み機能：オン | 最大5時間 |",
+       "title": "SONY\n\nヘルプガイド（Web取扱説明書）\n\nワイヤレスノイズキャンセリングステレオヘッドセット",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/ja/print.pdf#page=30"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn6search7",
+       "snippet": "Help Guide ... WF-1000XM5 ... Codec Noise canceling function/Ambient Sound Mode Available operating time ... If you make the following settings on the \"Sony |",
+       "title": "SONY WF-1000XM5 Wireless Noise Canceling Stereo Headset User Guide",
+       "url": "https://device.report/m/7fc37953fbf016d6eb08b42b1184eb13c4dd8d0ff784626eed1c6e5bb5214e08"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.soundguys.com",
+       "ref_id": "turn6search8",
+       "snippet": "Original price ... Bluetooth 5.3 ... Building off the success of 2021’s WF-1000XM4, Sony’s third-generation ANC earbuds promise improved noise canceling performance, better sound quality,",
+       "title": "Sony WF-1000XM5 review - SoundGuys",
+       "url": "https://www.soundguys.com/sony-wf-1000xm5-review-95465/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.sony.com",
+       "ref_id": "turn6search9",
+       "snippet": "Sony Support WF-1000XM5 ... 20–20,000 Hz (44.1 kHz sampling) | 20–40,000 Hz (LDAC 96 kHz sampling 990 kbps) ... * * ### BATTERY CHARGE TIME",
+       "title": "WF-1000XM5 Specifications | Sony USA",
+       "url": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000xm5/specifications"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.soundguys.com",
+       "ref_id": "turn6search10",
+       "snippet": "Image: samsung galaxy buds 3 pro and buds 2 pro open case side by side 3 ... When compared to the Sony WF-1000XM5, the Buds3",
+       "title": "Sony WF-1000XM5 vs Samsung Galaxy Buds 2 Pro - SoundGuys",
+       "url": "https://www.soundguys.com/sony-wf-1000xm5-vs-samsung-galaxy-buds-2-pro-95508/"
+      },
+      {
+       "type": "text_result",
+       "domain": "helpguide.sony.net",
+       "ref_id": "turn6search11",
+       "snippet": "5 Stunden LDAC | Modus für Umgebungsgeräusche: EIN | max.",
+       "title": "WF-1000XM5 | Hilfe | Verfügbare Betriebsdauer",
+       "url": "https://helpguide.sony.net/mdr/2963/v1/de/contents/TP1000781635.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit26",
+       "snippet": "Has anyone with the buds3 pro previously used the Sony buds? ... Noise cancelling so far seems evenly matched although I've mainly tested it vs",
+       "title": "Sony WF-1000XM5 vs Buds3 Pro",
+       "url": "https://www.reddit.com/r/galaxybuds/comments/1ezn5lt"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit27",
+       "snippet": "Having tested and not being convinced by the microphone quality of Sony WF-1000XM5 and not superior noise cancelling quality as it is widely advertised, I",
+       "title": "Galaxy Buds 3 Pro Review after two weeks",
+       "url": "https://www.reddit.com/r/galaxybuds/comments/1l0rbv8/galaxy_buds_3_pro_review_after_two_weeks/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit28",
+       "snippet": "Galaxy Buds 3 pro vs Sony WF-1000XM5 ... I can test the Sony, but it's not possible to test the Buds 3 Pro. ... The",
+       "title": "Galaxy Buds 3 Pro vs Sony WF-1000XM5",
+       "url": "https://www.reddit.com/r/galaxybuds/comments/1keemrp"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit29",
+       "snippet": "Did you run a quick test ... I find B3P and B2P as well to have better sound quality than WF1000XM5 ... Anc is not",
+       "title": "Buds 3 pro vs WF-1000XM5",
+       "url": "https://www.reddit.com/r/galaxybuds/comments/1jk5dmi"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn6news38",
+       "snippet": "[Image 5: Samsung Galaxy Buds 3 Pro and Buds 4 Pro wireless earbuds next to each other on wooden desk] ... The costlier Sony WF-1000XM6",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xGMl9lok3SVb7AQfggLYSGNsn2rnrSf2k9V95yGaHHDAYanhRhHJDVm5Wx-pjNVUkaEQnhPNyZUoCFmmrn4gN86I7JeUYjTnHjdtl0d-pZA_z3vaHvf8_fadzYfqxPK6",
+       "title": "Samsung Galaxy Buds 4 Pro",
+       "url": "https://www.whathifi.com/headphones/wireless-earbuds/samsung-galaxy-buds-4-pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 717",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0nBh0XApxTcRFkuiDj2_3_zgqHV0yS46CfnGP_KvXaOtoZZG8QMo4X25QtW9I4nfPl6iZkaidV1pNyKT4_zRKJcdwsIe9DSEDuHicSKAzDNKGKK4SFjodBm_GMVnICThSM5WbpmTeL_gDjyEgRTMWlF6_ndsi754p9YuQmeRIzM",
+       "title": "Sony WF-1000XM5 Noise Canceling Earbuds Lebanon – Best Price",
+       "url": "https://najemstarcall.com/product/sony-wf-1000xm5-noise-canceling-earbuds/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn6view1",
+       "snippet": "Total lines: 1298",
+       "title": "Galaxy Buds3 Pro Silver | Audio Sound | Samsung Lebanon",
+       "url": "https://www.samsung.com/lb/audio-sound/galaxy-buds/galaxy-buds3-pro-silver-sm-r630nzaamea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn6view2",
+       "snippet": "Total lines: 1058",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-KOJeRD0D4QFI-EDNRfuLSKWYSjdcD-PDLdJ_raye9r8mR-xhWgtfHYUfFd7NYIMl8lSoDsGUKB6nHGSlCgtGT1aXlZSz2SHyP63Dw6HZPYi634ELoomovieTMKYrkYea_A3W9We3gqJzy0WKXtNTPaER-Ujqk4A1Gp8gh0OfP0",
+       "title": "Samsung Galaxy Buds3 Pro – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/samsung-galaxy-buds3-pro"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Which earbuds block noise better' in https://www.soundguys.com/samsung-galaxy-buds3-pro-vs-sony-wf-1000xm5-119867/",
+     "action": {
+      "type": "find_in_page",
+      "url": "https://www.soundguys.com/samsung-galaxy-buds3-pro-vs-sony-wf-1000xm5-119867/",
+      "pattern": "Which earbuds block noise better"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.soundguys.com",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 405",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rBToZ9GtAweD9BSRIE7eSUZghT6-4UTZ0Wx4BJkc2q16tdg7T11RtV6RJqXzH6cx6nAQFfRaMaNmgwJ7rOSKZeEP7ObCXzCq6AK2b2N_lgjt0MZqOssIDmMzwEEMv7ZCArX6TXSul4pEdA0ZwPGF0kY36mFaw-ALoJX3IaVSGtg",
+       "title": "Samsung Galaxy Buds3 Pro vs Sony WF-1000XM5: Best earbuds for Android?",
+       "url": "https://www.soundguys.com/samsung-galaxy-buds3-pro-vs-sony-wf-1000xm5-119867/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.rtings.com",
+       "ref_id": "turn7view1",
+       "snippet": "Total lines: 2564",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iImUtpKvHcth2kLkd08M2wXdHyXieSAS-KXdUPGOO30sf2O5NS5-Ntl5nHAOIfSDrc6wcfxHeVIpLj4OVo3Mr6aWOQ8f4tmrDFaSPIhssDa2oCcBpfnV_3zZGpOq2S6T",
+       "title": "Sony WF-1000XM5 Truly Wireless vs Samsung Galaxy Buds3 Pro: Which Headphones Are Better? - RTINGS.com",
+       "url": "https://www.rtings.com/headphones/tools/compare/sony-wf-1000xm5-truly-wireless-vs-samsung-galaxy-buds3-pro-truly-wireless/38974/64306"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn7view2",
+       "snippet": "Total lines: 1058",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/M_NkGYlkkXPT7a76dqwSpwNwlzp5aZGiEasJkUzxQRjokLkntcrLRONlfp46MMeo3-qG8VY5kb9O5LrG_0FATfIYfmVOlpArDupluJ5zCmwOtpLXlDFStAYzn0BOIvr-nLo3ii9X2nhJ6oS3AidnFZyQJbxtRWzprt55pHhFEok",
+       "title": "Samsung Galaxy Buds3 Pro – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/samsung-galaxy-buds3-pro"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check prices and stock at Lebanese retailers, then compare how both earbuds work with your Pixel 8."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T12:04:13.988Z",
+     "received": "2026-12-05T12:05:53.306Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T12:04:13.952Z",
+ "finished": "2026-12-05T12:05:53.341Z"
+}

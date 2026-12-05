@@ -1,0 +1,565 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "S12",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "في لابتوب ألعاب جديد بلبنان فيه كرت شاشة آر تي إكس 4070 أو أقوى، وسعره تحت 600 دولار؟ ما بدي مستعمل.",
+   "reply": "فتّشت بالعروض بلبنان، و**ما لقيت لابتوب ألعاب جديد بكرت RTX 4070 أو أقوى تحت 600 دولار**.\n\nللمقارنة، لقيت [MSI Crosshair بكرت RTX 4070](https://cyberpluslb.com/products/msi-crosshair-a13vgk-16-core-i7-13620h-rtx-4070-16-gb-1-tb-ssd) معروض كجديد بسعر **1,199 دولار**، بس الموقع مبيّنه نافد، والضريبة والتوصيل بيتحسبوا عند الدفع. هيدا بيعطي فكرة عن فرق السعر، مع إنّه ما بيثبت إنّه ما في عرض أرخص بمحل تاني.\n\nإذا سقفك ثابت عند 600 دولار، غالباً بدك تتنازل عن قوة الكرت أو تنتظر عرض. مثلاً، [مقارنة أسعار بلبنان](https://lebtechlb.com/guides/best-gaming-laptop-lebanon) بتعرض جهازاً جديداً بكرت RTX 3050 بحوالي 650 دولار، بس هالكرت أضعف من الـ4070، والسعر والتوفّر بدّن تأكيد من المحل.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:23:37.095Z",
+   "replied_at": "2026-12-05T14:23:58.313Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon new gaming laptop RTX 4070 price laptop USD ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon new gaming laptop RTX 4070 price laptop USD",
+       "site:pcandparts.com RTX 4070 laptop gaming Lebanon price",
+       "Lebanon gaming laptop RTX 4070 under 600 new"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news12",
+       "snippet": "Nitro V 16S | RTX 5070 (85 W) | 16 GB DDR5: was $1519.99 now $1499.99 In these RAMpocalypse-infested times, you have to sacrifice something",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Ja4dZqrU83DLNcQFsENCsJo4Lc4J6LgFPoSkLhjYfFWMwsSpomgeHYszGzpLHKNjHNkWwmiTZirKSv7wgvYuHBcjr0bGvdhEfTVO53yNBfz9tfvB7tly8AnwEZflJ6HG",
+       "title": "Best deals on gaming laptops",
+       "url": "https://www.pcgamer.com/gaming-laptop-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news13",
+       "snippet": "Asus TUF Gaming A16 | RTX 5060 (115 W) | 16 GB DDR5 ... In these RAMpocalypse-infested times, you have to sacrifice something to get",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CBzf9MVPWVL8AFEjdpUvrud1iYAJZgHcWKG1fXl-FXCZHJylSwdFdAIjgagBu1n5-283j0nELomXQXEPby7WPSS4hzEMLfbOoDT3SH69X6Q7Q5ztMeu7eYXoMgQRMuUk",
+       "title": "Here's every gaming laptop deal under $1500 that we'd recommend this Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/heres-every-gaming-laptop-deal-under-usd1500-that-wed-recommend-this-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "For the cheapest gaming laptops that are still worth buying, you should look at a laptop with an Nvidia RTX 5050 GPU, such as the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-eckaFr1hGk0lfC35wtc2xE66PHIXApK5lHn95vR2D3Q5HGIH3XJx_hz6TZKtc8KeON6sJdOMIIJzNjDXdauPqDb0yjtVmhWTKu3LvFBj1rMvAKyzYp0iiyzKwfonkXK",
+       "title": "Cyber Monday 2026 gaming laptop deals still live: last chance to save on Alienware, Acer, Asus and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-gaming-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news15",
+       "snippet": "Prime RTX 5070 | 12 GB: $949.99 Although the RTX 5070 is a good deal faster than its predecessor, the RTX 4070, it's less of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZX4VJ1RJgLv_7nVI8iNeyE5i7KjT45qYaZP9SWmoSt22XV4HXH2y7JU5t_0PLEuMpd0xFUD7niXaXQBkjBdGkBYdcINOw_yfRkPN5NtFGHfOPMG1dG4NLZiuXK6_3e9W",
+       "title": "Cheap graphics card deals this week",
+       "url": "https://www.pcgamer.com/hardware/graphics-cards/graphics-card-price-watch-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news16",
+       "snippet": "Omen 15 (RTX 5060): was $1899 now $1199 This is my favorite Cyber Monday gaming laptop deal so far, saving you $700 off the current",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kvVaHYG-phy30KrZ2aDYosiuvZ-lDCTxrYq4O0QIp7EWVwgvIX9R0qXZiJCQhA8zKaypFEtP1DKCFT3ICZ70Xl0qrLbMIa2Hy0uWWsvPyOCJ9EeL67Tr7zD3W5DwDhRd",
+       "title": "Cyber Monday gaming laptop deals are here - save up to $1,200 on Alienware, HyperX, MSI and more",
+       "url": "https://www.tomsguide.com/computing/gaming-laptops/cyber-monday-gaming-laptop-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn0news17",
+       "snippet": "With a 3K OLED touchscreen, RTX Spark N1X, 32GB RAM, and 1TB storage, this is the strongest price we've seen for this configuration. ... It's",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RqVMl-cGrT4ZKu2pscNKWhh5hZXk0iIYl3JJIRNIfo2aibhZ_kQNxr_Y9Qvie2X-0zC5FLy0UjDAJiREPuBvdGRz4rD8ZsJVpC_R1Y_QSDlhEh04wM2LxH7gBFvC69cL",
+       "title": "This excellent HP RTX Spark laptop is now $700 off",
+       "url": "https://www.windowscentral.com/hardware/hp/this-incredible-rtx-spark-laptop-from-hp-is-already-usd500-off-for-cyber-monday-just-weeks-after-it-first-launched"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "For a gaming laptop in Lebanon, choose the graphics card (GPU) first: an RTX 3050, 4050 or 5050 handles esports and 1080p, an RTX 4060",
+       "title": "Best Gaming Laptops in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/best-gaming-laptop-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "Listed as: HP laptop Gaming Omen 16-wf1182nw – i7 16GB 512GB SSD RTX 4070 16″ Win11 (TAX included) ... ## $1,375 at IT Promax is",
+       "title": "HP OMEN WF1182NW RTX 4070, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a6677764-27c7-4e1e-9a21-f7e6e592e16f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "Gaming New ... Brand: MSI · Color: Black Gunmetal · Processor: Intel Core I7 13620H · RAM: 32 GB RAM DDR5 · Storage: 1 TB",
+       "title": "MSI KATANA 17 B13VGK-845US Intel I7 13620H RTX 4070 8GB | Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/8821617e-0ca4-4f25-b2de-bbc4a6d7901b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "Image: HP OMEN 17 AMD Ryzen 7 8845HS 1TB SSD 32GB 17.3 Inch Nvidia GeForce RTX 4070 8GB W11H Black 1 Year Warranty ... As",
+       "title": "HP OMEN 17 RTX 4070, Ryzen 7, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/48f21a97-e8f7-4c5f-8c45-38daf6bbe52c"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn0search4",
+       "snippet": "The MSI Crosshair A13VGK is a 16-inch laptop with an Intel Core i7-13620H processor, NVIDIA GeForce RTX 4070 graphics, 16 GB of RAM and a",
+       "title": "MSI Crosshair A13VGK 16\" Core i7-13620H RTX 4070 16 GB 1 | CyberPlus",
+       "url": "https://cyberpluslb.com/products/msi-crosshair-a13vgk-16-core-i7-13620h-rtx-4070-16-gb-1-tb-ssd"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search5",
+       "snippet": "laptop | Shop | Price | ... hp OMEN Gaming Laptop 16t-wf100 Intel Core i7-14700HX | 16GB DDR5 RAM , 512GB SSD | RTX 4070",
+       "title": "HP OMEN 16t RTX 4070, i9 Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/871b19ff-dce2-4b7e-9700-c6909669f097"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "Gaming New ... Brand: Asus · Color: Grey · Processor: Intel Core I7 13620H · RAM: 16 GB RAM DDR5 · Storage: 512 SSD ·",
+       "title": "ASUS TUF Fx507vi 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/3ac6e9f2-24a2-425d-a310-3f9b985610de"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search7",
+       "snippet": "Gaming New ... Brand: HP · Color: Shadow Black · Processor: Intel Core I7 13700HX · Storage: 1 TB SSD · RAM: 32 GB RAM",
+       "title": "HP OMEN Cm2005cl 32GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/de3acbcc-3f21-4000-9ad5-45643251a56e"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "Gaming New ... AMD Ryzen 7 8845HS processor for exceptional performance 16GB RAM for smooth multitasking and high-performance gaming 512GB SSD for fast storage and",
+       "title": "HP Victus S1023dx 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6f2c264e-f0ae-432c-9227-deb726e4bf29"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search9",
+       "snippet": "Image: MSI Crosshair 16 – i7, 16GB RAM, 1TB SSD, RTX 4070, 144Hz 16\" WUXGA, Win11 - Black ... As of 1 Nov 2026, the",
+       "title": "MSI Crosshair 16 RTX 4070, i7, 16GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e55b5e6a-2048-4db7-ac15-0dd392ced1f5"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "Gaming New ... Brand: HP · Color: Mica Silver · Processor: Intel Core I7 13700H · RAM: 16 GB RAM DDR5 · Storage: 1 TB",
+       "title": "HP Victus R0085cl 16GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d31d1df7-238e-486b-9765-31e807630c55"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search11",
+       "snippet": "Gaming New ... laptop | Shop | Price | ... HP OMEN 14T-FB000, Intel Core Ultra 9-185H, 1TB SSD, 32GB DDR5, 14.0 Inch, 2880x1800, Nvidia",
+       "title": "HP OMEN 14T RTX 4070, Ultra 9, 32GB/2TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a01dad40-6787-4b27-a0c2-7a5b4e830c42"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit18",
+       "snippet": "Gaming Laptop Rtx 4070 Acer Nitro 330 watts laptop in new condition ... Laptop condition is 10/10, price new for any similar performance laptop is",
+       "title": "Rtx 4070 gaming laptop Acer Nitro 1020 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1u23i96/rtx_4070_gaming_laptop_acer_nitro_1020_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit19",
+       "snippet": "16ARX8 Ryzen 7 Rtx 4070 300 watts full tdp(desktop like performance) New open box ... \\-Battery capacity 100% laptop charged 3 times ... Note: getting",
+       "title": "Lenovo legion pro Rtx 4070 300 watts full tdp laptop 16 inch 1300 usd new open box",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1ux3ujy/lenovo_legion_pro_rtx_4070_300_watts_full_tdp/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube20",
+       "snippet": "#LenovoLOQ #RTX4060 #Ryzen7Laptop #GamingLaptop #LaptopDeals #PCGaming #LebanonTech #GamersOfYouTube #DMDMegastore #GamingSetup #LaptopUnder1000",
+       "title": "🎮 UNBEATABLE GAMING LAPTOP DEAL! 🎮 Get the Lenovo LOQ 15ARP9  #dmdmegastore #gaming #laptop #lenovo - YouTube",
+       "url": "https://www.youtube.com/watch?v=itMmoGEicgk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit21",
+       "snippet": "Gaming Laptop Rtx 4070 i7 13700 16gb ddr5 HpVictus16 open box \\-Rtx 4070 120Watts full tdp(almost same performance as 5070 laptop at 100w)",
+       "title": "Hp victus16 Rtx 4070 i7 13700H 16gb rams ddr5 1040 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1y13hi2/hp_victus16_rtx_4070_i7_13700h_16gb_rams_ddr5/"
+      },
+      {
+       "type": "text_result",
+       "domain": "simonian.store",
+       "ref_id": "turn0search22",
+       "snippet": "# MSI Katana 15 Gaming Laptop ... **Graphics:** RTX 4050 ... Brand New · 1 year warranty · Genuine MSI ... Scan for the price,",
+       "title": "MSI Katana 15 Gaming Laptop, Spec Sheet | SIMONIAN Store",
+       "url": "https://simonian.store/img/1795033829578-msi-katana-15-b13vek-spec-sheet-simonian-store.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "files.bbystatic.com",
+       "ref_id": "turn0search23",
+       "snippet": "OMEN by HP Transcend 14 inch Gaming Laptop PC 14-fb0023dx ... | Video graphics | NVIDIA® GeForce RTX™ 4070 Laptop GPU (8 GB GDDR6 dedicated)(13)",
+       "title": "OMEN by HP Transcend 14 inch Gaming Laptop PC 14-fb0023dx",
+       "url": "https://files.bbystatic.com/xWqdJod%2B%2BeRpcQYjljat1Q%3D%3D/Datasheet#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "tmng-al.uspto.gov",
+       "ref_id": "turn0search24",
+       "snippet": "- Current price: $849.99 ... - GPU: GeForce RTX 4070 Laptop GPU",
+       "title": "Non-Final Action [99199628]",
+       "url": "https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/99199628/office-action/OfficeAction7906449.pdf#page=25"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "MSI Crosshair A13VGK-815US Gaming Laptop Black – Intel Core i7-13620H 2.4GHz 32GB DDR5 **UPGRADE** 1TB SSD NVMe 16″ FHD+ (1920×1200) 144Hz NVIDIA RTX 4070 8GB",
+       "title": "What's the best place to buy gaming laptops in Lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1hwfen7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit26",
+       "snippet": "Same as new laptop imported from the Us 1 owner. ... \\-Rtx 4070 Full top 140 watts",
+       "title": "Asus rog strix i9 13980hx Rtx 4070 32gb rams ddr5 1tb nvme 1250 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1r34whl/asus_rog_strix_i9_13980hx_rtx_4070_32gb_rams_ddr5/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "Yes, you could get a really good 4070 or maybe even a 4080 for that price ... Usually the cheapest places to get a laptop",
+       "title": "[Removed]",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1hmk741/removed/"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn0search28",
+       "snippet": "512 GB NVME RTX 4050 6GB 16” 120HZ INDIE BLACK ... 2- ASUS TUF FA607N Gaming AMD Ryzen 7 7445HS",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/liste-2024.pdf#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit29",
+       "snippet": "Acer Nitro 17 Gaming Laptop \\*New Open Box Not Used\\* imported From Germany ... \\-RTX 4070 8GB Dedicated Full TDP GPU Power(\\*Same Performance As RTX",
+       "title": "Acer nitro rtx 4070 desktop like performance 1k usd new",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1s8qnqn/acer_nitro_rtx_4070_desktop_like_performance_1k/"
+      },
+      {
+       "type": "text_result",
+       "domain": "files.bbystatic.com",
+       "ref_id": "turn0search30",
+       "snippet": "- Co-op at It's Best: We've partnered with HyperX to not only bring you the most vibrant laptop keyboard on the market with our new",
+       "title": "OMEN by HP Transcend 14 inch Gaming Laptop PC 14-fb0023dx",
+       "url": "https://files.bbystatic.com/Rkgi343nvY/wcMVQbnIsfQ%3D%3D/Datasheet#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn0search31",
+       "snippet": "### Laptop Offers ... - RTX 4050 6GB ... - Original price: 1050$ ... **2- ASUS TUF FA607N Gaming**",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit32",
+       "snippet": "Asus Tuf gaming F15 I7 13th Rtx 4070 laptop 240 watts original adapter same as new",
+       "title": "Rtx 4070 laptop full tdp asu tuf gaming i7 13th 1tb nvme 16gb rams ddr5 1050 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1pumlxi/rtx_4070_laptop_full_tdp_asu_tuf_gaming_i7_13th/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit33",
+       "snippet": "Unfortunately, laptop prices in Lebanon are quite high. ... So you think it's worth buying it even tho it's the same price as a 5070ti?",
+       "title": "Which gaming laptop should I buy? $2000 budget",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1y5szdj/which_gaming_laptop_should_i_buy_2000_budget/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit34",
+       "snippet": "Cheapest gaming laptop is a hp victus 15 rtx 3050 6vram, better than cheap msi and jst add 8gb ram if it has only 8.",
+       "title": "Laptop prices",
+       "url": "https://www.reddit.com/r/lebanon/comments/1y1qve8/laptop_prices/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit35",
+       "snippet": "i prioritize screen quality and gaming performance and willing to sarcrafice battery life IO ports and heavy weight of it cool looks and design im",
+       "title": "looking for \"budget\" gaming laptops",
+       "url": "https://www.reddit.com/r/gamingsuggestions/comments/1lvojd5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit36",
+       "snippet": "So i live in lebanon and im trying to buy a laptop that is really good and my budget is 1100-->1400$. So please if you",
+       "title": "Hello, I need help in picking a laptop",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1u08oi0/hello_i_need_help_in_picking_a_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube37",
+       "snippet": "# Dell G16 Gaming Laptop | $1169 | 13 gen i9 | 32GB | RTX 4070",
+       "title": "Dell G16 Gaming Laptop | $1169 | 13 gen i9 | 32GB | RTX 4070 - YouTube",
+       "url": "https://www.youtube.com/watch?v=dVkglxQ_hA0"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search38",
+       "snippet": "GeForce RTX 40 series ... 4070 Laptop | | AD106",
+       "title": "GeForce RTX 40 series",
+       "url": "https://en.wikipedia.org/wiki/GeForce_RTX_40_series"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn0news39",
+       "snippet": "Don't let its price fool you, this RTX 4060 gaming laptop is a champ. ... It's tough to recommend any other RTX 4070 gaming laptop",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sPlfk0GyN_uXbgN0N76dts9eiPFmmZPAOLZP1APVOZ7mYQu8FF170qSvQBhDlw5PgGkYd58yoIU16p6zTzTP7XsPDnGaIX59H1drUU--T47hyKAkUw0N_oh_AGZFmHxh",
+       "title": "I found the 6 best cheap gaming laptops to play your favorite games while sticking to your budget",
+       "url": "https://www.laptopmag.com/laptops/best-cheap-gaming-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news40",
+       "snippet": "I reckon this RTX 4070-equipped 14-inch gaming laptop is the unsung star of our deals pages, so let's give it some time in the sun",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/fiorJfWV4d8dQKvSx5QW4c-1280-80.jpg",
+       "title": "I reckon this RTX 4070-equipped 14-inch gaming laptop is the unsung star of our deals pages, so let's give it some time in the sun",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/i-reckon-this-rtx-4070-equipped-14-inch-gaming-laptop-is-the-unsung-star-of-our-deals-pages-so-lets-give-it-some-time-in-the-sun/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn0news41",
+       "snippet": "However, we're starting to see current-gen gaming laptops with RTX 5060 GPUs launch under $1,500, so if you don't need a new laptop right now,",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/BK86Yw8GnHbEGmUFeFj3k-845-80.jpg",
+       "title": "I found the 6 best gaming laptops under $1,500 - this is budget gaming done right",
+       "url": "https://www.laptopmag.com/best-picks/best-gaming-laptops-under-1500"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search42",
+       "snippet": "* RTX 4070 ... | 80Whr | 170 W or 230 W Slim Adapter | NVIDIA^{®} GeForce RTX™ 4060 / 4070 Laptop GPU SKU",
+       "title": "Lenovo Legion",
+       "url": "https://en.wikipedia.org/wiki/Lenovo_Legion"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news43",
+       "snippet": "Now that Nvidia's new 50-series of graphics cards has hit the scene, many retailers are slashing prices on gaming laptops with cards ranging from RTX",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IIpSB54c_OxINb-hmy1urh9E3gn-maLIZRfZ8FuVVB58RZYQ9naViok-GYp1Nu_wQofo38jx1VxUgKLaPDtzRa_6plzMrFi-EVOydaix23vILABrkIBe7LS8xMHTaHlV",
+       "title": "Best RTX 40 laptop deals in June 2026 - I found the best deals on RTX 40-series gaming laptops from across the web",
+       "url": "https://www.tomsguide.com/sales-events/best-rtx-40-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn0news44",
+       "snippet": "The best budget Asus gaming laptop ... Performance: The Asus TUF A14 impressed in my testing, running well above other slimline 14-inch machines in both",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Z9G2HKeuAVvtrTj4S0YNnx4zv_RyJyAfo9Tx5aHDxsEyIMtvhiYRR2r6XTh6RQcmGgbhHgcB4ZpvC4k12NxRKIxOfcUyQL-PG3EoXZMybRWFI8xbBBijeiUzBe51ZtlP",
+       "title": "The best Asus gaming laptops 2026",
+       "url": "https://www.gamesradar.com/the-best-asus-gaming-laptops/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:ayoubcomputers.com laptop \"RTX 4070\" gaming price Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:ayoubcomputers.com laptop \"RTX 4070\" gaming price Lebanon",
+       "site:mojitech.net \"RTX 4070\" laptop Lebanon gaming"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search0",
+       "snippet": "# Lenovo LOQ 15ARP9 15.6\" FHD 144Hz Gaming Laptop -AMD Ryzen 7 7435HS - RAM 16GB - SSD 512GB - Nvidia RTX 4070 | 83JC009CUS",
+       "title": "Lenovo LOQ 15ARP9 15.6\" FHD 144Hz Gaming Laptop -AMD Ryzen 7 7435HS - RAM 16GB - SSD 512GB - Nvidia RTX 4070 | 83JC009CUS | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lenovo-loq-15arp9-15-6-fhd-144hz-gaming-laptop-amd-ryzen-7-7435hs-ram-16gb-ssd-512gb-nvidia-rtx-4070-83jc009cus/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn1search1",
+       "snippet": "# HP laptop Gaming Omen 16T-WF000 912K7AV | Core i9-14900HX – RTX 4070 – 16GB – 1TB SSD – 16.1″ FHD 165Hz | 1 Year",
+       "title": "HP Omen 16T-WF000 Gaming Laptop i9 RTX 4070 - Mojitech",
+       "url": "https://mojitech.net/shop/laptops/hp-omen-16t-wf000-gaming-laptop-i9-rtx-4070/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search2",
+       "snippet": "# Dell G16 16\" QHD Gaming Laptop - Intel Core i9-13900HX - RAM 32GB - SSD 1TB - NVIDIA RTX 4070 - Win 11 |",
+       "title": "Dell G16 16\" QHD Gaming Laptop - Intel Core i9-13900HX - RAM 32GB - SSD 1TB - NVIDIA RTX 4070 - Win 11 | G7630-9350GRY-PUS | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/dell-g16-16-qhd-gaming-laptop-intel-core-i9-13900hx-ram-32gb-ssd-1tb-nvidia-rtx-4070-win-11-g7630-9350gry-pus/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search3",
+       "snippet": "# Dell G16 16\" WQXGA Gaming Laptop - Intel Core i9-13900HX - RAM 16GB - SSD 1TB - NVIDIA RTX 4070 - Win 11 |",
+       "title": "Dell G16 16\" WQXGA Laptop - Intel Core i9-13900HX - RAM 16GB - SSD 1TB - NVIDIA RTX 4070 - Win 11 | G7630-9343GRY | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/dell-g16-16-wqxga-gaming-laptop-intel-core-i9-13900hx-ram-16gb-ssd-1tb-nvidia-rtx-4070-win-11-g7630-9343gry/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search4",
+       "snippet": "# Lenovo Legion Slim 5 16\" Gaming Laptop - AMD Ryzen 7 7435HS - RAM 16GB - SSD 1TB - Nvidia GeForce RTX 4070 |",
+       "title": "Lenovo Legion Slim 5 16\" Gaming Laptop - AMD Ryzen 7 7435HS - RAM 16GB - SSD 1TB - Nvidia GeForce RTX 4070 | 83EX0026US | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lenovo-legion-slim-5-16-gaming-laptop-amd-ryzen-7-7435hs-ram-16gb-ssd-1tb-nvidia-geforce-rtx-4070-83ex0026us/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn1search5",
+       "snippet": "* #### GPU : Nvidia GeForce RTX 4070 8GB ... The Legion Slim 5 16AHP9 gaming laptop offers powerful performance in a sleek, portable design.",
+       "title": "Legion Slim 5 16AHP9 | Ryzen 7 - RTX 4070 - 16GB - 1TB - 16\" - Mojitech",
+       "url": "https://mojitech.net/shop/laptops/legion-slim-5-16ahp9-83dh003tus/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search6",
+       "snippet": "# Gigabyte ‎AORUS 15 15.6\" QHD Gaming Laptop - Intel Core i7-13700H - RAM 16GB - SSD 1TB - RTX 4070 - Windows 11 |",
+       "title": "Gigabyte ‎AORUS 15 15.6\" QHD Gaming Laptop - Intel Core i7-13700H - RAM 16GB - SSD 1TB - RTX 4070 - Windows 11 | BSF-73US754SH | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/gigabyte-aorus-15-15-6-qhd-gaming-laptop-intel-core-i7-13700h-ram-16gb-ssd-1tb-rtx-4070-windows-11-bsf-73us754sh/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search7",
+       "snippet": "# HP Victus 16.1\" FHD Gaming Laptop - Intel Core i7-14700H - RAM 16GB - SSD 1TB - RTX 4070 | 16-r1021nia ... Verified Marketplace",
+       "title": "HP Victus 16.1\" FHD Gaming Laptop - Intel Core i7-14700H - RAM 16GB - SSD 1TB - RTX 4070 | 16-r1021nia | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/hp-victus-16-1-fhd-gaming-laptop-intel-core-i7-14700h-ram-16gb-ssd-1tb-rtx-4070-16-r1021nia/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn1search8",
+       "snippet": "* GPU : Nvidia GeForce RTX 4070 8GB ... This gaming laptop is ideal if you want high-end specs at lower cost. ... Delivery all",
+       "title": "MSI Katana 17 | Core i7-13620H - RTX 4070 - 32GB - 1TB - 17.3\" - Mojitech",
+       "url": "https://mojitech.net/shop/brands/msi-brands/msi-katana-17-9s7-17l541-1436/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn1search9",
+       "snippet": "* Nvidia GeForce RTX 4070 8GB ... * Up to the GeForce RTX™ 4060 Laptop GPU 8GB GDDR6 ... * MSI App Player for seamless",
+       "title": "Msi Katana 15 i7-12th 16gb 1TB SSD + free backpack RTX 4070 3 years warranty Tax free - Mojitech",
+       "url": "https://mojitech.net/shop/laptops/lebanon-seller-msi-katana-15-9s7-158571-439-i7-12th-rtx-4070/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search10",
+       "snippet": "# MSI KATANA 15 15.6\" FHD Gaming Laptop - Intel Core I7-13620H - RAM 16GB - SSD 1TB - GeForce RTX 4070 - Windows 11",
+       "title": "MSI KATANA 15 15.6\" FHD Gaming Laptop - Intel Core I7-13620H - RAM 16GB - SSD 1TB - GeForce RTX 4070 - Windows 11 | KATANA1513484 | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/msi-katana-15-15-6-fhd-gaming-laptop-intel-core-i7-13620h-ram-16gb-ssd-1tb-geforce-rtx-4070-windows-11-katana1513484/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search11",
+       "snippet": "# Lenovo Legion Pro 5 16\" WQXGA Laptop - Intel Core i7-13700HX - RAM 32GB - SSD 1TB - RTX 4070 | 82WK0045US ... Verified",
+       "title": "Lenovo Legion Pro 5 16\" WQXGA Laptop - Intel Core i7-13700HX - RAM 32GB - SSD 1TB - RTX 4070 | 82WK0045US | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lenovo-legion-pro-5-16-wqxga-laptop-intel-core-i7-13700hx-ram-32gb-ssd-1tb-rtx-4070-82wk0045us/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 394",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6M-0mVTDBh1VLt_uHWFUGV8mdIAOWV66OmpK08OLHMErW_QAIZa0njZRUVGBAhg_aIF9yKQVF9GHN9o3xxIe3igBZkmI1oo_V0VsEh36BjAQxTWhQLQ-FkBI2NZV3TmAGje7JvdTXb9vIbALPVqcMbi6mepAR9QgC0TWTZQWBLo",
+       "title": "MSI Crosshair A13VGK 16\" Core i7-13620H RTX 4070 16 GB 1 | CyberPlus",
+       "url": "https://cyberpluslb.com/products/msi-crosshair-a13vgk-16-core-i7-13620h-rtx-4070-16-gb-1-tb-ssd"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 215",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xNO0KNBPyjNwemePQNS_UzNQP6FgnKLFKDoMWZHiPjrH05gBsvnKjaE9Q4N81WwQMBWQk8QNkidW-o8_SvsntA",
+       "title": "Best Gaming Laptops in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/best-gaming-laptop-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 237",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rEdLlsbnEpBWE4Iv1nKZCXGHVGNdhqzdx4567BAb-Vfxl59nfSSFmkZi0FdOBIaob4GR76tpzhQj4chvINuAqWVB8GGv-2VxQbeS7X6EUXC7P7t5FA5wy9yiFBQq3-uj2kHPrYMC0oQ2_x7uwyNOwSCPyVUWHiAJNRf286ephQJqI4NqNteJqNvUg-OJrAW9pc_hYQvL9Q2RdoXh9aljyJk822XCe0CpCNouCUFRyDg",
+       "title": "HP OMEN 17 RTX 4070, Ryzen 7, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/48f21a97-e8f7-4c5f-8c45-38daf6bbe52c"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح فتّش عن عروض لابتوبات ألعاب جديدة بلبنان، وأتأكد من كرت الشاشة والسعر وحالة الجهاز قبل ما أقارن الخيارات."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:23:37.095Z",
+     "received": "2026-12-05T14:23:58.313Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:23:37.067Z",
+ "finished": "2026-12-05T14:23:58.342Z"
+}

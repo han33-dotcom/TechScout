@@ -1,0 +1,178 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "C06",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Is there any 32 inch 4K OLED monitor in Lebanon for under $450, brand new? I edit photos and watch movies on it.",
+   "reply": "No 32\" 4K OLED monitors under $450 in stock right now. You can browse all monitors here: /monitors.\nBrowse all monitors → https://lebtechlb.com/monitors",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:03:05.321Z",
+   "replied_at": "2026-12-05T16:03:21.718Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 1
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:03:05.321Z",
+     "received": "2026-12-05T16:03:21.718Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Please search properly: 32 inch, 4K, OLED (QD-OLED or WOLED), new, max $450.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:03:36.380Z",
+   "replied_at": "2026-12-05T16:03:50.413Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:03:21.754Z",
+     "received": "2026-12-05T16:03:36.367Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:03:36.380Z",
+     "received": "2026-12-05T16:03:50.413Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Would used or open-box help? Anything under $450 then?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:04:04.762Z",
+   "replied_at": "2026-12-05T16:04:18.362Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:03:50.435Z",
+     "received": "2026-12-05T16:04:04.749Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:04:04.762Z",
+     "received": "2026-12-05T16:04:18.362Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "On second thought, new only, I'm worried about burn-in. Still 32 inch 4K OLED, max $450.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:04:36.983Z",
+   "replied_at": "2026-12-05T16:04:50.586Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:04:18.384Z",
+     "received": "2026-12-05T16:04:36.965Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:04:36.983Z",
+     "received": "2026-12-05T16:04:50.586Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "So what's your honest recommendation: is there one I can buy, or not?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:05:04.275Z",
+   "replied_at": "2026-12-05T16:05:18.192Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:04:50.616Z",
+     "received": "2026-12-05T16:05:04.261Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:05:04.275Z",
+     "received": "2026-12-05T16:05:18.192Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [
+  "turn 2: sent again in the same conversation after error",
+  "turn 3: sent again in the same conversation after error",
+  "turn 4: sent again in the same conversation after error",
+  "turn 5: sent again in the same conversation after error"
+ ],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T16:03:05.290Z",
+ "finished": "2026-12-05T16:05:18.198Z"
+}

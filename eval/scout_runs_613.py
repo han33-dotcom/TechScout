@@ -961,8 +961,13 @@ def api_limits() -> dict:
 def live(args, builder) -> int:
     ceiling = money_of(args)
     items = check_requests(args.requests, args.sha256, trial=args.trial)
+    have = set(items) if args.trial else None
+    if args.ids:                                   # a subset of the items (the agentic experiment's quick check)
+        if not set(args.ids) <= set(items):
+            raise Stop('--ids names an item the file does not hold')
+        have = set(args.ids) & (have if have is not None else set(items))
     keys = selection(conversation=not args.no_conversation, repeats=not args.no_repeats, control=not args.no_control,
-                     have=set(items) if args.trial else None)
+                     have=have)
     store, control = Store(args.out), ControlStore(args.out / 'control')
     if args.requests.resolve().is_relative_to(store.out):
         raise Stop('the request file must not be inside --out')
@@ -973,7 +978,7 @@ def live(args, builder) -> int:
         watch = Watch()
         # Fixed before anything is built or sent: this folder belongs to these items, this code and this order.
         runs.frozen(store, dict(
-            trial=args.trial, requests=args.sha256.lower(), commit=commit, scout_version=SCOUT_COMMIT,
+            trial=args.trial, requests=args.sha256.lower(), commit=commit, scout_version=args.scout_commit,
             selection=[list(k) for k in keys], catalogue_run=args.catalog_run,
             inference_sha256=hashlib.sha256(args.inference.read_bytes()).hexdigest(),
             rules=hashlib.sha256(Path(rules.__file__).read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
@@ -1128,6 +1133,9 @@ def parser() -> argparse.ArgumentParser:
     for f in ('stop-usd', 'already-usd', 'graders-usd'):
         r.add_argument(f'--{f}', type=Decimal, required=True)
     r.add_argument('--trial', action='store_true', help='made-up items of the same shape; never exported')
+    r.add_argument('--ids', nargs='+', help='run only these items (the agentic experiment, Amendment 3)')
+    r.add_argument('--scout-commit', default=SCOUT_COMMIT,
+                   help=f'the commit app/ and config/ must equal (default {SCOUT_COMMIT}, the #613 version)')
     r.add_argument('--live', action='store_true', help="required: this spends money and needs Hasan's yes")
     for c in ('run', 'status', 'wrong', 'export'):
         cmds[c].add_argument('--out', type=Path, required=True)
@@ -1165,7 +1173,8 @@ def main(argv=None, *, builder=build, code=check_code) -> int:
             return 0
         if not args.live:
             raise Stop("nothing sent: a paid run needs --live and Hasan's yes in the session")
-        args.out, args.check_code = store.out, code
+        args.out = store.out
+        args.check_code = (lambda: code(base=args.scout_commit)) if args.scout_commit != SCOUT_COMMIT else code
         return live(args, builder)
     except KeyboardInterrupt:
         print('STOPPED by hand; run the same command again to go on', file=sys.stderr)

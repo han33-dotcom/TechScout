@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "arm": "agentic",
+ "item": "S16",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "Fik tla'ili smart TV 55 inch 4K b lebnen, taht el 500$?",
+   "reply": "Ma bghatte smart TVs, fa ma fine 2akkedlak 3oroud la TV 55 inch 4K ta7t $500. Iza l-monitor 4K byemshe ma3ak badal l-TV, fine dallak 3a options b Lebnen.\n\nYour list: smart TV · max $500 · new only · needs: 55 inch, 4K (changed now: subject, needs, max_usd; say \"undo\" to take a change back)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:28:15.444Z",
+   "replied_at": "2026-12-05T14:28:32.523Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-05T14:28:32.527Z"
+   },
+   "cost_usd": "0.0074017",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:28:15.444Z",
+     "received": "2026-12-05T14:28:32.523Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 1
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "started": "2026-12-05T14:28:15.444Z",
+ "finished": "2026-12-05T14:28:32.527Z"
+}

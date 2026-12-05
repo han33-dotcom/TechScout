@@ -1,0 +1,2568 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "C09",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "مرحبا، بدي اشتري تلفون جديد لإمي بلبنان. بدها شي سهل، شاشته كبيرة وبطاريته بتعيش. شو بتنصحني؟",
+   "reply": "أهلين! **بنصحك بـ Samsung Galaxy A36 5G** إذا ميزانيتك حوالي **300–350$**: شاشته 6.7 إنش، بطاريته 5000mAh، وشحنه سريع 45W. لقيت أسعار بلبنان حوالي **300$ للـ128GB**، و**345$ للـ256GB** حسب المتجر والتوفر. [أسعار لبنان](https://lebtechlb.com/product/46755074-e153-4cf7-b565-a5edcef0695f) · [مواصفات سامسونغ لبنان](https://www.samsung.com/lb/smartphones/galaxy-a/galaxy-a36-5g-awesomelime-256gb-sm-a366blgvmea/)\n\nمناسب لإمك كمان لأن فيه **Easy Mode**: بيكبّر الأيقونات والخط وبيبسّط الشاشة الرئيسية. بتفعّله من **الإعدادات ← الشاشة ← Easy mode**. [شرح سامسونغ](https://www.samsung.com/ae/support/mobile-devices/using-easy-mode-on-my-samsung-phone/)\n\nإذا بدك خيار أوفر، **Galaxy A16** حوالي **170–180$**، وشاشته كمان 6.7 إنش؛ بس إذا بتقدر، الـA36 خيار أريح للاستخدام الطويل. [سعر A16 بلبنان](https://technodel.net/product/samsung-galaxy-a16-128gb-4gb-ram)\n\nقبل الشراء، تأكد من **الضمان، توفر الشاحن، والسعر النهائي**—وخلّيها تجرّب حجم التلفون بإيدها، لأن الشاشة الكبيرة بتعني جهاز أعرض وأثقل شوي.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:13:18.935Z",
+   "replied_at": "2026-12-05T16:13:54.179Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:lb Samsung Galaxy A16 Lebanon price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lb Samsung Galaxy A16 Lebanon price",
+       "Samsung Galaxy A26 Lebanon price Lebanon",
+       "Xiaomi Redmi Note 14 Lebanon price",
+       "Lebanon smartphone Samsung A series price 2026"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "Cyber Monday 2026 phone sales: best outright Android flagship and foldable deals Galaxy S26 FE (256GB): was $1299 now $897 This discount on Samsung's mid-range",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Otu-sP-lIWJzVtRa1jeVxgEmk9w1g3U5EnVwKRA6rXi1PJT4eujBeQcVwtxb0Hk-TGB1Ul_alxDBdjKKOH1lkglD4birzn5J0goD4PdcaFtpVCZQP8K-0nhrueBMDz59",
+       "title": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia - save up to AU$1,100 iPhone, Samsung and Pixel",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-phone-deals-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news13",
+       "snippet": "Date: Fri Dec 4 14:04:39 2026 UTC Another round of price hikes may be on the way for Samsung's Galaxy S27 series, a new leak",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YYAjlYkVw5mW3zKygN43o_xr-WEsfmw96svWeBXpDhZ31Wc6eC0y7u4MGLEHFNvhWjXBMYERHUtyVTUwVQHCuYcmVVhsOKwm_dWBRANE2FlxUa4cnxmfyc1_Y9bcCcWA",
+       "title": "Samsung Galaxy S27 price leak suggests another expensive year for Android phones",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/samsung-galaxy-s27-price-leak-suggests-another-expensive-year-for-android-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "The Google Pixel 11 Pro XL is the same phone as the Pixel 11 Pro, but bigger and longer-lasting. $899 is a new record-low price",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_zeayeNZ8DRSHeibpaf07dgaiFkJC_zcMdIlguY1ys7v3amVcpou3SNbc3KGs3M-kn_mZgByNOVrGNvsD6M3obE0qkyh-57cFAR98DJxv7IeMXJGYLmElPXdZVGpDnrG",
+       "title": "Cyber Monday phone deals: 40 top offers on iPhones, Pixels, Galaxy phones, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-phone-deals-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news15",
+       "snippet": "Best Samsung deals in December 2026 — here’s the best deals on Samsung TVs, Galaxy phones and more ... Samsung Galaxy S26 FE: up to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/arDMaPY7mhSiIHPbVGdjAf8YzlwH4DlVc295gcxjl6-8mEv3r00eSd0xskwaNpKby_FJdkZumucjfQb9igVsRccoDiE7zssFLuasW7LitiOwv9_DUmxfcQA6Slmsv70f",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news16",
+       "snippet": "NXTPAPER 70 Pro: was $329.99 now $259.99 A unique smartphone here with a neat party trick: a special matte display that can simulate the feel",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FE0q5xwS5j3bPuAlW9jIIVvY3TVLqVXE7xt0amJkuSaaHF8CRUybTi32jMD1QRSMvwv2gkgQ3TUlqUWH0cyWnGeP6UOGGkS0zRCp500ygbtYLWlGSOQ-DHB9lZh81bS_",
+       "title": "We found the 70+ biggest Cyber Monday 2026 deals for Android users - cheap phones, discounted accessories, Chromebooks, and more to buy before the sales end today",
+       "url": "https://www.androidcentral.com/phones/black-friday-2026-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "As of 6 Nov 2026, the Samsung Galaxy A26 6GB/128GB costs $294 at 961Souq, the lowest in-stock price we found in Lebanon.",
+       "title": "Samsung Galaxy A26 6GB/128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0d0803a8-91b1-4974-80de-87d4bc6fa25c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search1",
+       "snippet": "• Compatible with all networks in Lebanon ... Price last read | 27 Nov 2026, 23:14 UTC ... Image: Selfanistore logo Selfanistore Out of stock",
+       "title": "Samsung Galaxy A26 price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a26-p1350500"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "The lowest price for Samsung Galaxy A26 5G 256GB in Lebanon today is $310 (≈ 27,745,000 LBP) at AS Store, compared across 4 Lebanese stores",
+       "title": "Samsung Galaxy A26 5G 256GB Price in Lebanon — $310",
+       "url": "https://onesouqlb.com/product/3117-samsung-galaxy-a26-5g-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "30 Samsung Galaxy A57 Sold by 2 stores · cheapest at Phonefinity · up to $5 difference between stores · −16% recently from$495 Samsung Galaxy",
+       "title": "Samsung Galaxy A series Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-a-series-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "Samsung Galaxy A26 5G price in Lebanon — the listed options are shown above.",
+       "title": "Samsung Galaxy A26 5G Price in Lebanon | Al Dealer Telecom",
+       "url": "https://aldealerlb.com/smartphones/galaxy-a26-5g"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search5",
+       "snippet": "# Xiaomi Redmi Note 14 - **Brand:** Xiaomi - **SKU:** xiaomi-redmi-note-14 - **GTIN:** n/a - **Category:** Phones & Tablets > Smartphones - **Currency:** USD -",
+       "title": "Xiaomi Redmi Note 14 – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/xiaomi-redmi-note-14"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "# Samsung Galaxy Prices in Lebanon (December 2026): A, S and Z Series ... Budget pick Samsung Galaxy A07$110 at Centrino Cell 35 shops stock",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn0search7",
+       "snippet": "Image: Samsung Galaxy A26 ... * Drop off at: Mar Mikhael, Hadeshian Building, Beirut 1100, Lebanon",
+       "title": "Buy Samsung Galaxy A26| Best Price in Beirut, Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/collections/samsung/products/samsung-galaxy-a26"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "Price comparison · LebTechdoesn't sell - the shop does Image: Redmi Note 14 Lime Green 256GB+8RAM ... # Redmi Note 14 Lime Green 256GB+8RAM ...",
+       "title": "Xiaomi Redmi Note 14 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/7a146be6-1e9b-498c-8a71-adb84e58972f"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn0search9",
+       "snippet": "## Xiaomi Redmi Note 14",
+       "title": "سعر شاومي ريدمي نوت 14 في لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/656094/%D8%B3%D8%B9%D8%B1-%D8%B4%D8%A7%D9%88%D9%85%D9%8A-%D8%B1%D9%8A%D8%AF%D9%85%D9%8A-%D9%86%D9%88%D8%AA-14-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn0search10",
+       "snippet": "* Image: Samsung Galaxy A26 5G (SM-A266B) ... BMS Samsung is an official partner of Samsung in Lebanon.",
+       "title": "Samsung Galaxy A26 5G SM-A266B | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/products/sm-a266b"
+      },
+      {
+       "type": "text_result",
+       "domain": "privatetech-lb.com",
+       "ref_id": "turn0search11",
+       "snippet": "* ### Samsung Galaxy A26",
+       "title": "Samsung – Privatetech Lebanon",
+       "url": "https://privatetech-lb.com/brand/samsung/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube17",
+       "snippet": "# Samsung Galaxy A26 ... #lebanon #lebanese #beirut #numberone #offer #officialvideo #shortsviral",
+       "title": "Samsung Galaxy A26 - YouTube",
+       "url": "https://www.youtube.com/watch?v=jgPnI2T26mE"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn0search18",
+       "snippet": "If the device with the card was proven to be untitled for the offer (not an original Samsung product or not from Samsung authorized distributors",
+       "title": "2. This Promotion is provided by Samsung and designed for its customers (“Customer(s)”) purchasing the Device from the Lebanese market.",
+       "url": "https://images.samsung.com/is/content/samsung/assets/lb/offer/samsung-care-adh/terms-and-conditions/deals/ADH_TC_LB_202507.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.alwafahyper.com",
+       "ref_id": "turn0search19",
+       "snippet": "**Price: 699** ... Product name: Xiaomi Redmi Note 14 Pro+ 5G",
+       "title": "DIGI FEST @ HYPER AL WAFA KSA",
+       "url": "https://www.alwafahyper.com/uploads/offer_gallery/s3q1j0qAhf_1758709887.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn0search20",
+       "snippet": "XIAOMI NOTE 14 5G ... XIAOMI REDMI 14 C",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP05AGO2025.pdf#page=37"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit21",
+       "snippet": "Although Xiaomis are nicer and generally better than the equivalent Samsung, they are much less supported in Lebanon when it comes to spare parts and",
+       "title": "Cheap phone recommendations?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1p4zso3/cheap_phone_recommendations/"
+      },
+      {
+       "type": "text_result",
+       "domain": "boulanger.scene7.com",
+       "ref_id": "turn0search22",
+       "snippet": "Galaxy A26 5G ... - Galaxy A26 5G",
+       "title": "Présentation PowerPoint",
+       "url": "https://boulanger.scene7.com/is/content/Boulanger/8806097072867_f_0#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn0search23",
+       "snippet": "تصویر گوشی Samsung Galaxy A26 در دو نمای جلو و پشت، با رنگ صورتی مرجانی (Peach/Pink).",
+       "title": "General Catalog_2025-July",
+       "url": "https://images.samsung.com/is/content/samsung/assets/iran/smartphones/mobile-catalogue/07-2025/general-catalog-july-2025.pdf#page=33"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit24",
+       "snippet": "[Monday September 21 2026] [+8 votes] ... The Samsung Galaxy A07 started at $90 last year on release; the current starting price is $143. ...",
+       "title": "WHY ARE PHONES SO OVERPRICED",
+       "url": "https://www.reddit.com/r/lebanon/comments/1wmf67t/why_are_phones_so_overpriced/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube25",
+       "snippet": "# Samsung Galaxy A26 5G 256GB! For more 03262616 #najemstarcall #starcall #lebanon #samsung #a26",
+       "title": "Samsung Galaxy A26 5G 256GB! For more 03262616 #najemstarcall #starcall #lebanon #samsung #a26 - YouTube",
+       "url": "https://www.youtube.com/watch?v=_UfegQ9p300"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.general-security.gov.lb",
+       "ref_id": "turn0search26",
+       "snippet": "Lebanon's leading smartphone distributors ... Promotional brochure cover split into two halves: left side shows Arabia Mobiles branding, smartphone images for Samsung, Nokia, and Infinix,",
+       "title": "Arabia Mobiles",
+       "url": "https://www.general-security.gov.lb/uploads/magazines/128-05-2024.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "[Friday September 04 2026] [+2 votes] ... If you're okay with used phone, get an iphone or s series from Samsung ... For around $600",
+       "title": "[Removed]",
+       "url": "https://www.reddit.com/r/lebanon/comments/1w73ihm/removed/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit28",
+       "snippet": "Samsung Galaxy S26 256 black color. Official Samsung Warranty BMS Lebanon.",
+       "title": "Samsung galaxy 26, with original cover 799 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1uv7f4c/samsung_galaxy_26_with_original_cover_799_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news29",
+       "snippet": "Just like the other new Galaxy Ax6 series that launched, this one too will get six years of Android OS upgrades, which is incredible for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/glaVxdqkEl5-_fHs8ONgjfrMRsYYwEDxqqTblyXzUP3pGZv08x-qWdB7A-GKmy3N5H-ZSSo2qq3TWJs6EDoqroSyaJ4uPlPNfmprfNYvXkTitT4qrmY153FHHmf0AXVz",
+       "title": "Samsung Galaxy A series phones: Your complete buyer's guide",
+       "url": "https://www.androidcentral.com/samsung-galaxy-a-series-buyers-guide"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news30",
+       "snippet": "The update for older hardware will arrive in December and will include the Xiaomi 14 and 13 series, the Xiaomi MIX Flip, Xiaomi 13T lineup,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/T5N7GkOWsMrf-bDx_Igwh85tfz6nTvlctjPtoGXWG8FdhdH18R52yE13OcJOFSkrQYcRtOvoT6Nd9I--oVBzWA1TZXs_D09ZMASHWdJqFQMCvBVtNTb7niGILiHvPKE7",
+       "title": "HyperOS 4 update schedule: Every Xiaomi, Redmi, and POCO phone getting Android 17",
+       "url": "https://www.androidcentral.com/phones/xiaomi/hyperos-4-update-schedule-every-xiaomi-redmi-and-poco-phone-getting-android-17"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news31",
+       "snippet": "Samsung has been using the same camera setup on its A50-series for years now (the A53 was the last model with a different main sensor),",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/U2w0X7Q5iEzNRuEX-GtYo8TkV0vsTyOni_DDJIGZPfnUuMWjAf-74cM0xJwTFE-9f2g22h2z09UXrnTEzkT4D8Vsf-v206fpw0pCbTdT5dYy03kEr-p3KbXzZOU0Tc70",
+       "title": "'A phone that just works' - I tested the Samsung Galaxy A57, and it's a competent all-rounder with no wow factor",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a57-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news32",
+       "snippet": "Date: Wed Mar 25 12:00:00 2026 UTC ... Battery capacity has stayed put for another year, but I'm not one to complain about a 5,000",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UStvTQ3ywUfznVy1R5S4YONd9Zn9kyQ1uH9ARXheZNQZkeA3PeeqCG1AhrvgEWR5UW6AftoQZN5ymZxVjZmrjynM0h1VI3ZAMNTTO9tyYaalGCiXJGdFwbhdI5nGeBhQ",
+       "title": "I just went hands-on with the Galaxy A57 and Galaxy A37 - and I'd be a lot happier if the price hadn't gone up again",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/galaxy-a57-and-galaxy-a37-hands-on-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news33",
+       "snippet": "Best cheap Samsung phones 2026 ... If you crave a stellar smartphone with a superb price-to-performance ratio, one of these cheap Samsung phones will last",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dzTO0S0fixn84SjpZMsK0fosv4gmxVSVOpCK8BJL7XeC4vf--0BfS6onb7Acu_qT68MqHL_HmJcTgEAVBPUA8X0tDoYAMQXgrJkTX2GLIcvRoXw2rGk9b--AX_W7a5LN",
+       "title": "Best cheap Samsung phones 2026",
+       "url": "https://www.androidcentral.com/cheapest-samsung-phones-you-can-buy-today"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search34",
+       "snippet": "Redmi Note 14 5G (China) | beryl | 24094RAD4C | September 2024 | AMOLED, 120 Hz",
+       "title": "List of Redmi products",
+       "url": "https://en.wikipedia.org/wiki/List_of_Redmi_products"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search36",
+       "snippet": "The Galaxy A80 is the only Samsung phone with no hole punch, notch, side cutout, or island that is featured on the Galaxy S10+, Huawei",
+       "title": "Samsung Galaxy A series",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A_series"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search37",
+       "snippet": "2026 Android smartphones manufactured by Samsung Electronics ... Type | Smartphone ... | Galaxy A series",
+       "title": "Samsung Galaxy A08",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A08"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search38",
+       "snippet": "2026 mid-range Android smartphones manufactured by Samsung ... Type | Smartphone Series",
+       "title": "Samsung Galaxy A18",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A18"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit40",
+       "snippet": "the point is i want to buy a phone (Tecno pova 4 pro) for the cheapest price i can find and that website is my",
+       "title": "Mobileleb.com",
+       "url": "https://www.reddit.com/r/lebanon/comments/12z8q15"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search41",
+       "snippet": "2026 mid-range smartphone by Samsung Electronics ... The Samsung Galaxy A27 5G is a mid-range Android-based smartphone manufactured, developed, designed and marketed by Samsung Electronics",
+       "title": "Samsung Galaxy A27 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A27_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit42",
+       "snippet": "I'm thinking about buying a Redmi Note 14. ... I have redmi note 14+ pro 5g or whatever it is. ... If its that price",
+       "title": "Upgrading from Redmi Note 12 to Note 14, how is the camera?",
+       "url": "https://www.reddit.com/r/RedmiNote14/comments/1x1o1uk/upgrading_from_redmi_note_12_to_note_14_how_is/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search43",
+       "snippet": "Samsung Galaxy A26 5G",
+       "title": "Samsung Galaxy A26 5G",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A26_5G"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit44",
+       "snippet": "I was looking for a good phone in this price range for simple tasks and some games (I care more about functionality than graphics), so",
+       "title": "Is the Redmi Note 14 worth it?",
+       "url": "https://www.reddit.com/r/Xiaomi/comments/1qx68mm/is_the_redmi_note_14_worth_it/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit45",
+       "snippet": "So maybe wait for S24 series to release then u can get S23ultra for a cheaper price? ... Wish i had this kind of money,",
+       "title": "Fair phone prices",
+       "url": "https://www.reddit.com/r/lebanon/comments/17gq6ur"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Samsung Galaxy A36 Lebanon price December 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Samsung Galaxy A36 Lebanon price December 2026",
+       "site:samsung.com Galaxy A36 5000 mAh 6.7 display specs",
+       "Samsung Galaxy A16 Lebanon price in stock December 2026",
+       "Samsung easy mode Galaxy phone official"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news12",
+       "snippet": "At the moment, the best Android phone you can buy is the Samsung Galaxy S26 Ultra. ... There is a cool mode that cuts back",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jH4EA3XPcutXmoG-2GL5duIJ0L_sHIZ4aPrERHYRCaeqxL8uoZCdKOMS8WEIHWxgwPOo7G35Grc1I3sKSq1y_xSiuDb3Zwej_5M4ZMgJCp-pYvBrJ6ZEEGxaB7zYGghp",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news13",
+       "snippet": "It uses the fastest chip on any handset today - namely the customised Snapdragon 8 Elite Gen 5 designed specifically for Galaxy phones, and it",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IiPf8cvXk2SyMsBPkgFi3iq251XDbYFFYkVs5hB9Ra_3be1gZV6NGEAIVSZJQWdwcfnTohHAhDVeTiK9SKxWZy6I89CKMtezWaWxAzPOM44YZAhddq1wA-sqd97IM0hJ",
+       "title": "The best phones in Australia in 2026: the top iPhones and Android handsets tested and recommended by experts",
+       "url": "https://www.techradar.com/news/best-phones-in-australia"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news14",
+       "snippet": "This shell also hides a quad-speaker setup, which creates a stereo soundstage while the tablet is in landscape mode, perfect for immersing yourself in a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Dy2IexfErhslwQGwX4Ti1BhSeA_UEjcRdIzNDK6lBRMXOxs1cgpTkIfMCGats_R9gxHKxBS_4bhoiZxHn2WUxsrdgzbqhLrMKRrx8EHW72G-eXoQ3Nlk7fufRUAgQFHR",
+       "title": "Samsung Galaxy Tab S12 Ultra review: impressive display, middling performance",
+       "url": "https://www.techradar.com/tablets/samsung-galaxy-tab-s12-ultra-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news15",
+       "snippet": "We know that the Samsung Galaxy S27 series is on the way, and reports suggest we'll be getting four distinct phones at the next Galaxy",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iXeTJ-aQt48ctFvjcec2W8H2vjGFXYunAZ5_aST_OXX7OZajJNJURoDCbazSibjV9iT77dNzNU9cJEDK-5hqV6Z3KY0QjQ1ORJ6pT7tFTRAIpYErxpEIvYNgf28fsQnf",
+       "title": "Samsung Galaxy S27 launch just tipped for January along with prices for all four models - here's everything we know",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s27-launch-window-and-pricing-tipped-for-january"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news16",
+       "snippet": "There's also the little wrinkle that when comparing the Samsung Galaxy S26 Ultra to the Galaxy S25 Ultra, the cameras are very similar, though the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/EtHQOUbdZFYtc_1YC067QrKaMQWm1cDvl66yccoxg5kKtfm51H9LYRwzYE_Kc9cbTOi69NDuefLYZV1hEgv8e0JyEeOO1K3OBbfDbDPuZySCtmY0B4Ck92J2w7kGbMC9",
+       "title": "The best camera phone 2026",
+       "url": "https://www.techradar.com/news/best-cameraphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news17",
+       "snippet": "Moving on to the phone's photography modes, my favourite part was its Portrait Mode. ... Focusing on the subject and producing nicely blurred bokeh was",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gCh8u1AD4d_xjRrkeTC4iemR2eS3jQQ1Rg5uy6Z8n-GCy7h-z5GK1NOukIoPJ-Tri92_uDUROMGoocVaLiQwu49HCJ9cCh0jnxb6zi3L7J5MgW83EwmYf5Ez0_a1p0Xf",
+       "title": "Motorola Edge 70 Pro review: 4x 50MP cameras, a huge battery and barely 7mm thick",
+       "url": "https://www.digitalcameraworld.com/tech/android-phones/motorola-edge-70-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "As of 4 Dec 2026, the Samsung Galaxy A36 8GB/256GB 5G costs from $345 at C-Tech Store to $355 at the shops in Lebanon that",
+       "title": "Samsung Galaxy A36 8GB/256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/46755074-e153-4cf7-b565-a5edcef0695f"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "# Samsung Galaxy Prices in Lebanon (December 2026): A, S and Z Series ... Budget pick Samsung Galaxy A07$110 at Centrino Cell 35 shops stock",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn1search2",
+       "snippet": "Samsung A16 4/128GB ... In stock ... Samsung Samsung Galaxy Tab A11+ 6RAM / 128GB 5G ... Ships across Lebanon·Need help?",
+       "title": "All Samsung — Official Authorized Dealer | MT Store Lebanon | MT Store Lebanon",
+       "url": "https://mtstorelb.com/products?brand_slug=samsung&category=33&in_stock=1&page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn1search3",
+       "snippet": "## watch 9 Ultra 47mm 2026 $466$429 Current price after a price drop ... ## Galaxy A16",
+       "title": "Samsung Phones, Tablets & More | Al Dealer Telecom · Beirut",
+       "url": "https://aldealerlb.com/brands/samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "Image: Samsung Galaxy A16 6/128 GB ... In stock ... Lowest price across shops that sell this laptop, updated daily by LebTech.",
+       "title": "Samsung Galaxy A16 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6eb63d3a-cb05-462f-bbe5-a54890603e41"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search5",
+       "snippet": "# Samsung Galaxy A series price in Lebanon (December 2026) ... 30 Samsung Galaxy A57 Sold by 2 stores · cheapest at Phonefinity · up",
+       "title": "Samsung Galaxy A series Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-a-series-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.basboustech.com",
+       "ref_id": "turn1search6",
+       "snippet": "# Samsung Galaxy A36 ... * Delivery across Lebanon ... 6.7″ Display",
+       "title": "Samsung Galaxy A36 Price in Lebanon | Basbous Tech",
+       "url": "https://www.basboustech.com/products/samsung-galaxy-a36"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn1search7",
+       "snippet": "Every product sold by 961 Souq is sourced from trusted suppliers and verified before dispatch. ... With its 6.7-inch FHD+ Super AMOLED display, the Galaxy",
+       "title": "Samsung Galaxy A16 | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/samsung-galaxy-a16"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn1search8",
+       "snippet": "Home›Smartphones›Samsung Phones›Samsung Galaxy A16 128GB 4GB RAM ... ●In Stock SKU: HF-2WJ201YD ... Delivery is a flat $4 anywhere in Lebanon, free on orders of",
+       "title": "Samsung Galaxy A16 128GB 4GB RAM Price in Lebanon",
+       "url": "https://technodel.net/product/samsung-galaxy-a16-128gb-4gb-ram"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn1search9",
+       "snippet": "Filter (1)Brand Price Sort 31 results ... Samsung Galaxy A16 4/128GB by Samsung$180 Notify me ... Samsung Galaxy A27 6/128 by Samsung$320 Choose options",
+       "title": "Phones & Tablets | MT Store Lebanon",
+       "url": "https://mtstorelb.com/category/mobiles?brand_slug=samsung&type=phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn1search10",
+       "snippet": "Samsung Galaxy A36 ... * Delivery to every town in Lebanon. You see your exact delivery price at checkout. ... * Chipset: Qualcomm Snapdragon 6",
+       "title": "Samsung Galaxy A36 phone — order online in Lebanon | Klshi Shop",
+       "url": "https://klshishop.com/en/p/samsung-galaxy-a36"
+      },
+      {
+       "type": "text_result",
+       "domain": "callertech-lb.com",
+       "ref_id": "turn1search11",
+       "snippet": "The highest price is $1,210.00 ... * [Input] In stock ... ### Samsung Galaxy Tab A11+ X230 — 128GB / 6GB RAM ... ### Samsung",
+       "title": "Samsung – CallerTech",
+       "url": "https://callertech-lb.com/collections/samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search18",
+       "snippet": "Product image of the Samsung Galaxy A36, showing two views of the smartphone against a white background: ... | نمایشگر | 6.7” FHD+, Super AMOLED,",
+       "title": "General Catalog_2025-July",
+       "url": "https://images.samsung.com/is/content/samsung/assets/iran/smartphones/mobile-catalogue/07-2025/general-catalog-july-2025.pdf#page=31"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search19",
+       "snippet": "| | □ Galaxy A36 5G (March 2025)<br>- Successor to A35 5G with enhanced design and strengthened core experiences for real-world usability<br>- Screen: 6.7\" FHD+",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf#page=173"
+      },
+      {
+       "type": "text_result",
+       "domain": "content.syndigo.com",
+       "ref_id": "turn1search20",
+       "snippet": "Near the bottom are phone, messaging, and apps-list icons; a blue line points to the apps-list icon and the callout reads “Apps list.” ... From",
+       "title": "Samsung Galaxy S23|S23+|S23 Ultra",
+       "url": "https://content.syndigo.com/asset/0ea05adc-fa4f-4a42-b195-8ed5d2108b2c/original.pdf#page=25"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn1search21",
+       "snippet": "Product image: Samsung Galaxy A36 5G, shown from front and rear. ... - Front view (right): black-bezel display with a centered punch-hole front camera. ...",
+       "title": "Life Cycle Assessment for Smartphone",
+       "url": "https://www.samsung.com/global/sustainability/policy-file/AYVhR1k6BicAIx95/LCA_Results_for_Smartphones.pdf%26gsessionid%3DVYrqJNfl0ycd7ng9dUmUyxbENAK5hYvfHnMknQX5YsYYdHn4pK3ETw#page=81"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search22",
+       "snippet": "<th>Galaxy A36 5G</th> ... 17 cm (6,7 palcev) FHD+<br> ... 5000mAh (tipična)<br>",
+       "title": "# TABELA SPECIFIKACIJ",
+       "url": "https://images.samsung.com/is/content/samsung/assets/si/news/local/samsung-s-predstavitvijo-novih-modelov-galaxy-a56-5g-galaxy-a36-5g-in-galaxy-a26-5g-naredil-korak-naprej-v-viziji-ui-za-vse/A_series_TABELA_SPECIFIKACIJ.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube23",
+       "snippet": "# Enable Easy Mode on my Samsung Phone",
+       "title": "Enable Easy Mode on my Samsung Phone - YouTube",
+       "url": "https://www.youtube.com/watch?v=CiH8Ae6dPtE"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search24",
+       "snippet": "· 25W 고속 충전 가능한 5000mAh 대용량 배터리 탑재<br> ... <td>□ Galaxy A36 5G (2025.03.)<br> ... · 7.4t Slim Design, 6.7” FHD+ Super AMOLED Display,",
+       "title": "2025D ˝ 570 ¼1\u0004’ ˘0ôà˝_vf_4339.dsd",
+       "url": "https://images.samsung.com/kdp/ir/business-report/2025_2Q_Interim_Business_Report_vF_kr.pdf#page=460"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube25",
+       "snippet": "# How To Exit Easy Mode On Samsung Galaxy Phone",
+       "title": "How To Exit Easy Mode On Samsung Galaxy Phone - YouTube",
+       "url": "https://www.youtube.com/watch?v=B43CnAVDNQQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit26",
+       "snippet": "But the actual comparable mode is called easy mode on samsung. ... Nothing screams \"minimal\" like a Galaxy Ultra phone...",
+       "title": "Which minimalism mode is better. One UI or iOS?",
+       "url": "https://www.reddit.com/r/samsunggalaxy/comments/1sa3mu8/which_minimalism_mode_is_better_one_ui_or_ios/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit27",
+       "snippet": "Im part of the Easy Mode Club and just collected my phone today! ... But once thats settled, this phone reminded me of my previous",
+       "title": "Easy Mode Club",
+       "url": "https://www.reddit.com/r/SamsungSingapore/comments/1rqoxvq/easy_mode_club/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit28",
+       "snippet": "It says in the official A12 manual there should be an option for this under Display. ... On my phone, with OneUI version 3.1, it's",
+       "title": "Cannot find Easy/Simple mode on Samsung A12.",
+       "url": "https://www.reddit.com/r/AndroidQuestions/comments/ny91if"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit29",
+       "snippet": "* Second review – New vs old phone - try the same thing on both ... Easy Mode Club members, existing Galaxy owners and the",
+       "title": "[Easy Mode Club] Follow 28 days of switching to Galaxy",
+       "url": "https://www.reddit.com/r/SamsungSingapore/comments/1v3hf10/easy_mode_club_follow_28_days_of_switching_to/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit30",
+       "snippet": "I use the Samsung smart switch to port over my data and it was easy and seamless, it took quite a while probably due to",
+       "title": "Samsung easy mode club",
+       "url": "https://www.reddit.com/r/SamsungSingapore/comments/1rpvr06/samsung_easy_mode_club/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit31",
+       "snippet": "It’s been about a week since Easy Mode Club members switched to their new Samsung Galaxy devices. ... I’m still very much impressed by how",
+       "title": "[Easy Mode Club Week 1] Switching from iPhone to Samsung Galaxy: what was easier—or harder—than expected?",
+       "url": "https://www.reddit.com/r/SamsungSingapore/comments/1v7lr5k/easy_mode_club_week_1_switching_from_iphone_to/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news32",
+       "snippet": "Your Samsung Galaxy phone comes with a hidden Easy Mode — here's how to activate it",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/RPRoBtTUH6we8DndctG9WW-1280-80.jpg",
+       "title": "Your Samsung Galaxy phone comes with a hidden Easy Mode - here's how to activate it",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/your-samsung-galaxy-phone-comes-with-a-hidden-easy-mode-heres-how-to-find-it"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit33",
+       "snippet": "My 82 yo father and 76 yo stepmom can handle switching to a new galaxy phone (I think they're on whatever the latest A series",
+       "title": "New Samsung phone too challenging for my mother. What are our options?",
+       "url": "https://www.reddit.com/r/samsung/comments/1iuojwe/new_samsung_phone_too_challenging_for_my_mother/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn1news34",
+       "snippet": "Thankfully, there's an easy way to boost the battery life even more. ... By default, all Samsung phones run the Standard profile out of the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AD6LVVsy12IX20Ymp1GX-_hUZ81HpT1Cpf_TTQLtpQuJtKiQR_Er96gFTWrzdJPlbEC3JtQeeJnUkeWDq4J31VzJejjFTt2j-FFaykFKOqwsMf0ECcwxjQ_0in1bI1Hk",
+       "title": "I changed one setting on the Galaxy Z Fold 8 Ultra and got better battery life",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/i-changed-one-setting-on-the-galaxy-z-fold-8-ultra-and-got-better-battery-life"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news35",
+       "snippet": "Out of the box, the Galaxy A57 runs Android 16, the latest version of Android at the time of its release, with Samsung pledging six",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FIvQ4wSKWtnxG7yE4cgbBCowIILaUZzLM7W5-0Sv5fPlOvmdBQGCgKjxMo3L6bkUeJO_fwEqthKeoduwX0Bh0qPrrfbdUjRbBO46vrLN-Ea2Tp4SUeDRPCtCmTziR-Pd",
+       "title": "'A phone that just works' - I tested the Samsung Galaxy A57, and it's a competent all-rounder with no wow factor",
+       "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a57-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit36",
+       "snippet": "I decided to take on the **28-Day Samsung Easy Mode Club challenge with the Galaxy Z8 Ultra**, and the biggest reason I wanted to give",
+       "title": "[Easy Mode Club] What made you curious enough to try Galaxy in the first place?",
+       "url": "https://www.reddit.com/r/SamsungSingapore/comments/1vvbmq3/easy_mode_club_what_made_you_curious_enough_to/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit37",
+       "snippet": "I'd like to detox from the internet, and I don't want to buy an extra phone. ... Samsung's got a \"Focus mode\" that can block",
+       "title": "Can I turn Samsung into a simple phone?",
+       "url": "https://www.reddit.com/r/samsunggalaxy/comments/1s5dmye/can_i_turn_samsung_into_a_simple_phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn1news38",
+       "snippet": "Frankly, I find that activating split screen mode can be a pain, but with the side panel, you can drag an app to one side",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ODOcAtaLLP6EZJD58yKQjavzaimWLiUlp29DWlQYhdDxupbRKvZB7N6P9Dua5FIpLIX9UEkjjPn2qGojQXgHX9BzuQhcrwPLs76sS8xeSBj1XpI0iyou1z-wm_LF8os_",
+       "title": "This underrated Samsung feature is the first thing I set up on any new Android phone... except Pixels",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy/this-underrated-samsung-feature-is-the-first-thing-i-set-up-on-any-new-android-phone-except-pixels"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit39",
+       "snippet": "• If you want a modern phone with Easy Mode → Samsung Galaxy A13",
+       "title": "Samsung A14 easy mode",
+       "url": "https://www.reddit.com/r/samsung/comments/17t2vit"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit40",
+       "snippet": "Although Xiaomis are nicer and generally better than the equivalent Samsung, they are much less supported in Lebanon when it comes to spare parts and",
+       "title": "Cheap phone recommendations?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1p4zso3/cheap_phone_recommendations/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news41",
+       "snippet": "📱 Samsung's Galaxy S26 Ultra is one of the most feature-packed Android phones around, but while that might be overkill for some people, the flagship",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1NkdYtSS00xz7ur9Wgkgo5ATVQh81f9Yu1lhBUqQL1DAAZgY4ffpMSHGAgDJmopqD--6dp-3FQDxHEtUNvOiRS1lkCLRTsIhW7URDPRI-03CE0lP7kZoURXpoW_ID03P",
+       "title": "The best Samsung phones 2026",
+       "url": "https://www.techradar.com/news/best-samsung-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search43",
+       "snippet": "Calculator | Basic calculator with scientific mode, tips calculator, and unit converters ... Galaxy S8 / S8+ / S8 Active | Samsung Experience 8.1 |",
+       "title": "One UI",
+       "url": "https://en.wikipedia.org/wiki/One_UI"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit44",
+       "snippet": "I have used both Samsung Z Fold 8 Ultra and Galaxy Watch 9 for 1 month now I am lucky to be chosen for the",
+       "title": "Easy Mode Testimonial - Z Fold 8 Ultra",
+       "url": "https://www.reddit.com/r/SamsungSingapore/comments/1w56r88/easy_mode_testimonial_z_fold_8_ultra/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search45",
+       "snippet": "| A16: Mediatek Helio G99 (6nm) ... There are also rebranded versions of the device: the Galaxy M16 5G (announced on February 27, 2025), the",
+       "title": "Samsung Galaxy A16",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A16"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn1search46",
+       "snippet": "Home menu of Good Lock app, most recent version 2026 (screenshot taken on Samsung S26) image ... It is developed by Good Lock Labs in",
+       "title": "Good Lock",
+       "url": "https://en.wikipedia.org/wiki/Good_Lock"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:samsung.com \"Easy mode\" Galaxy settings display ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:samsung.com \"Easy mode\" Galaxy settings display",
+       "site:samsung.com/lb Galaxy A36 5000 mAh 6.7"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search0",
+       "snippet": "Image: Display settings options on Samsung Galaxy S22 ultra ... From Settings, tap Display, and then tap Easy mode. ... Finally, you can try using",
+       "title": "Adjust your Galaxy phone or tablet's display settings",
+       "url": "https://www.samsung.com/us/support/answer/ANS10001572/?msockid=02c866e0cf1867c73fc0701fce62663c"
+      },
+      {
+       "type": "text_result",
+       "domain": "eu.community.samsung.com",
+       "ref_id": "turn2search1",
+       "snippet": "Easy Mode is a set of display changes with aim to enhance usability, here is how it works: ... Within Display settings, find and tap",
+       "title": "[Did you know?] Simplify your device with Easy Mode",
+       "url": "https://eu.community.samsung.com/t5/tips-how-to/did-you-know-simplify-your-device-with-easy-mode/ba-p/14230358"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search2",
+       "snippet": "Discover how to activate and customize Easy Mode on Samsung Galaxy devices for improved accessibility, including steps to use the Magnifier and add contacts to",
+       "title": "Using Easy Mode on my Samsung Phone | Samsung Gulf",
+       "url": "https://www.samsung.com/ae/support/mobile-devices/using-easy-mode-on-my-samsung-phone/?msockid=032b470e166d6fcc22ad516e170d6e0c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search3",
+       "snippet": "Discover how to activate and customize Easy Mode on Samsung Galaxy devices for improved accessibility, including steps to use the Magnifier and add contacts to",
+       "title": "Using Easy Mode on my Samsung Phone | Samsung Gulf",
+       "url": "https://www.samsung.com/ae/support/mobile-devices/using-easy-mode-on-my-samsung-phone/?msockid=1009bf908d3d6fcc2e7fa9598cca6e35"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search4",
+       "snippet": "Need help setting up or using Easy Mode on your Galaxy device? ... 1 Head into your Settings > Display",
+       "title": "Using Easy Mode on my Galaxy Phone | Samsung Australia",
+       "url": "https://www.samsung.com/au/support/mobile-devices/using-easy-mode/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search5",
+       "snippet": "Need help setting up or using Easy Mode on your Galaxy device? ... 1 Head into your Settings > Display",
+       "title": "Using Easy Mode on my Galaxy Phone | Samsung Australia",
+       "url": "https://www.samsung.com/au/support/mobile-devices/using-easy-mode/?msockid=198a9571998269950694831d987268e6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search6",
+       "snippet": "From adjusting brightness and enabling Dark Mode to managing Home screens and setting up Always On Display, explore endless ways to enhance your device's look",
+       "title": "Customize the display on the Galaxy Z TriFold",
+       "url": "https://www.samsung.com/us/support/answer/ANS10010265/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search7",
+       "snippet": "* Battery Capacity (mAh, Typical) 5000 ... Galaxy Ring, Galaxy Buds3 Pro, Galaxy Buds2 Pro, Galaxy Buds Pro, Galaxy Buds Live, Galaxy Buds+, Galaxy Buds3,",
+       "title": "Galaxy A36 5G | Samsung+Subs| Samsung Lebanon",
+       "url": "https://www.samsung.com/lb/smartphones/galaxy-a/galaxy-a36-5g-awesomelime-256gb-sm-a366blgvmea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "eu.community.samsung.com",
+       "ref_id": "turn2search8",
+       "snippet": "# Not appreciating the software update on my galaxy a7 tab ... There is no setting called Easy Mode on the display settings.",
+       "title": "Not appreciating the software update on my galaxy a7 tab - Samsung Community",
+       "url": "https://eu.community.samsung.com/t5/tablets/not-appreciating-the-software-update-on-my-galaxy-a7-tab/td-p/6026112"
+      },
+      {
+       "type": "text_result",
+       "domain": "us.community.samsung.com",
+       "ref_id": "turn2search9",
+       "snippet": "Galaxy S25 ... Settings > Display > Easy mode",
+       "title": "Solved: Increasing the number of apps I can have in my \"Fa... - Samsung Community - 3369825",
+       "url": "https://us.community.samsung.com/t5/Galaxy-S25/Increasing-the-number-of-apps-I-can-have-in-my-quot-Favorites/td-p/3369825"
+      },
+      {
+       "type": "text_result",
+       "domain": "community.samsung.com",
+       "ref_id": "turn2search10",
+       "snippet": "# [Galaxy S26] How to reduce icons size ... Turn off Easy Mode in Settings > Display > Easy Mode to restore grid customization",
+       "title": "[Galaxy S26] How to reduce icons size | Samsung US Community",
+       "url": "https://community.samsung.com/us/conversations/galaxy-s26/Galaxy-S26-How-to-reduce-icons-size/us_3504311?commentId=us_3504320"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn2search11",
+       "snippet": "You will be prompted to go through a series of setup steps, including setting your language preferences, connecting to Wi-Fi, signing into your Samsung and",
+       "title": "Set up Galaxy Z Fold7, Flip7, or Flip7 FE and transfer data",
+       "url": "https://www.samsung.com/us/support/answer/ANS10006883/?msockid=3d64c62b89df6e43153ad0ea88996f13"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search12",
+       "snippet": "Change the display and the Home screen settings. ... - **Font and screen zoom:** Change the screen zoom setting or font size and style. ...",
+       "title": "Settings\n\n# Display\n\n## Options\n\nChange the displa",
+       "url": "https://images.samsung.com/is/content/samsung/p5/ca/support/mobile-devices/galaxy-s9-plus-how-do-i-access-the-user-manual-on-my-samsung-galaxy-s9-plus/pdf/SM-G96X_UG_EN4.pdf#page=206"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search13",
+       "snippet": "- **Easy mode:** Switch to easy mode to display larger icons and apply a simpler layout to the Home screen. ... On the Settings screen,",
+       "title": "Settings\n\n- **Easy mode:** Switch to easy mode to",
+       "url": "https://images.samsung.com/is/content/samsung/assets/fr/support/warranty/refurbished-devices-information-warranty/s23-series-sm-s91x-um-eu-uu-eng-rev-1-1-240417.pdf#page=145"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search14",
+       "snippet": "- **Easy mode:** Switch to easy mode to display larger icons and apply a simpler layout to the Home screen. - **Edge panels:** Change the",
+       "title": "# Settings\n\n- **Eye comfort shield:** Reduce eye s",
+       "url": "https://images.samsung.com/is/content/samsung/assets/fr/support/warranty/refurbished-devices-information-warranty/s23-fe-sm-s711b-um-eu-uu-eng-rev-1-1-240417.pdf#page=117"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search15",
+       "snippet": "Product image of the Samsung Galaxy A36, showing two views of the smartphone against a white background: ... | باتری (اسمی) | 5000 mAh, 45W",
+       "title": "General Catalog_2025-July",
+       "url": "https://images.samsung.com/is/content/samsung/assets/iran/smartphones/mobile-catalogue/07-2025/general-catalog-july-2025.pdf#page=31"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search16",
+       "snippet": "| | □ Galaxy A36 5G (March 2025)<br>- Successor to A35 5G with enhanced design and strengthened core experiences for real-world usability<br>- Screen: 6.7\" FHD+",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf#page=173"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search17",
+       "snippet": "DX Division None |  IP67 rating for water and dust resistance DX Division | □ Galaxy M56 5G (April 2025) DX Division None |",
+       "title": "SAMSUNG ELECTRONICS Co., Ltd.",
+       "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_1Q_Interim_Report.pdf#page=186"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "أهلين! رح أتحقّق من الخيارات المتوفرة وأسعارها بلبنان، وبعطيك ترشيح واضح حسب سهولة الاستخدام والشاشة والبطارية."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:13:18.935Z",
+     "received": "2026-12-05T16:13:54.179Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "حلو. أي واحد منهن أرخص؟ وبطاريته منيحة؟",
+   "reply": "الأرخص هو **Samsung Galaxy A16**: لقيته بلبنان بحوالي **170–175$**، مقابل حوالي **300$** للـA36. [أسعار A16 وA36 بلبنان](https://lebtechlb.com/guides/samsung-galaxy-price-lebanon)\n\nوبطاريته منيحة: **5000mAh**، وبتكفّي عادةً نهار استخدام عادي، بس المدة بتختلف حسب الاستعمال. الشاشة كبيرة كمان، 6.7 إنش. [مواصفات سامسونغ](https://www.samsung.com/lb/smartphones/galaxy-a/galaxy-a16-black-256gb-sm-a165fzkimea/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:13:54.247Z",
+   "replied_at": "2026-12-05T16:14:10.837Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Samsung Galaxy A16 Lebanon price in stock December 2026 5000 mAh ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Samsung Galaxy A16 Lebanon price in stock December 2026 5000 mAh",
+       "site:samsung.com/lb Galaxy A16 battery 5000mAh 6.7"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn3search0",
+       "snippet": "16M ... * Battery Capacity (mAh, Typical) 5000 ... Galaxy Ring, Galaxy Buds3 Pro, Galaxy Buds2 Pro, Galaxy Buds Pro, Galaxy Buds Live, Galaxy Buds+,",
+       "title": "Galaxy A16",
+       "url": "https://www.samsung.com/lb/smartphones/galaxy-a/galaxy-a16-black-256gb-sm-a165fzkimea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search1",
+       "snippet": "# Samsung Galaxy Prices in Lebanon (December 2026): A, S and Z Series ... Samsung Galaxy A27 6GB/128GB$299 Privato Mobile 27 shops 16 for this",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn3search2",
+       "snippet": "Samsung A16 4/128GB ... In stock ... Samsung Samsung Galaxy Tab A11+ 6RAM / 128GB 5G ... Ships across Lebanon·Need help?",
+       "title": "All Samsung — Official Authorized Dealer | MT Store Lebanon | MT Store Lebanon",
+       "url": "https://mtstorelb.com/products?brand_slug=samsung&category=33&in_stock=1&page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn3search3",
+       "snippet": "Image: A Galaxy A16 device stands upright on top of a luminescent chip circuit that continues up the screen, which shows '6X OS upgrades'. ...",
+       "title": "Galaxy A16",
+       "url": "https://www.samsung.com/lb/smartphones/galaxy-a/galaxy-a16-black-128gb-sm-a165fzkgmea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn3search4",
+       "snippet": "16M ... * Battery Capacity (mAh, Typical) 5000 ... Galaxy Ring, Galaxy Buds3 Pro, Galaxy Buds2 Pro, Galaxy Buds Pro, Galaxy Buds Live, Galaxy Buds+,",
+       "title": "Galaxy A16",
+       "url": "https://www.samsung.com/lb/smartphones/galaxy-a/galaxy-a16-light-green-128gb-sm-a165flggmea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search5",
+       "snippet": "# Samsung Galaxy A series price in Lebanon (December 2026) ... 30 Samsung Galaxy A57 Sold by 2 stores · cheapest at Phonefinity · up",
+       "title": "Samsung Galaxy A series Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-a-series-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "martechleb.store",
+       "ref_id": "turn3search6",
+       "snippet": "# Galaxy A16 4/128GB ... Featuring a 6.6\" PLS LCD display at 90Hz refresh rate for immersive viewing, and powered by a Helio G80 processor,",
+       "title": "Buy Samsung Galaxy A16 4/128GB in Lebanon | MarTechLeb",
+       "url": "https://martechleb.store/samsung-galaxy-a16-4128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn3search7",
+       "snippet": "# Samsung Galaxy A16 ... * 5000mAh 25W Battery ... ##### delivery all over lebanon ... Dimensions | 164.4 x 77.9 x 7.9 mm (6.47",
+       "title": "Samsung Galaxy A16 - Lebanon - DSLR Zone",
+       "url": "https://www.dslr-zone.com/product/samsung-galaxy-a16/"
+      },
+      {
+       "type": "text_result",
+       "domain": "zero3-co.com",
+       "ref_id": "turn3search8",
+       "snippet": "## SAMSUNG A16 128GB+4RAM BLUE BLACK ZTC ... 1 In Stock ... 6.7″ 1080×2340 pixels Display 50MP 1080p Main Camera Helio G99 5000mAh 25W Battery",
+       "title": "SAMSUNG A16 128GB+4RAM BLUE BLACK ZTC | Zero 3 Ecommerce",
+       "url": "https://zero3-co.com/product/samsung-a16-128gb4ram-blue-black-ztc"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn3search9",
+       "snippet": "With its 6.7-inch FHD+ Super AMOLED display, the Galaxy A16 brings every detail to life with crisp colors and vivid clarity, allowing users to fully",
+       "title": "Samsung Galaxy A16 | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/samsung-galaxy-a16"
+      },
+      {
+       "type": "text_result",
+       "domain": "igoteck.com",
+       "ref_id": "turn3search10",
+       "snippet": "* 6,000mAh (typical) ... * ## Samsung Galaxy A16 4GB/128GB",
+       "title": "Samsung Products in Lebanon | iGoteck",
+       "url": "https://igoteck.com/brand/samsung/"
+      },
+      {
+       "type": "text_result",
+       "domain": "icall.com.lb",
+       "ref_id": "turn3search11",
+       "snippet": "##### Filter by price ... * In stock ... ### Samsung A16 ... ### Samsung Galaxy A07 ... Product Description Announced 2026, September 15 Dimensions",
+       "title": "Samsung – iCall",
+       "url": "https://icall.com.lb/product-category/samsung/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search12",
+       "snippet": "Product image of Samsung Galaxy A16, showing two views side by side: ... <td>5000 mAh, 25W Fast charging</td>",
+       "title": "General Catalog_2025-July",
+       "url": "https://images.samsung.com/is/content/samsung/assets/iran/smartphones/mobile-catalogue/07-2025/general-catalog-july-2025.pdf#page=36"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search13",
+       "snippet": "Rated battery capacity (Crated [mAh]) | | 4860 ... Product Information Sheet 16. Specified immersion depth in water, in case of IPx8 [m] | |",
+       "title": "Product Information Sheet COMMISSION DELEGATED REGULATION (EU) 2023/1669 |  |",
+       "url": "https://images.samsung.com/is/content/samsung/p6/common/energylabel/common-energylabel-sm-a165fzkbeub-productfiche.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search14",
+       "snippet": "- Adoption of high-capacity 5,000mAh battery that supports 25W fast charging<br> ... - Screen: 6.7”HD+ (1600 x 720)<br> ... - Supports side fingerprint and strengthens",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_3Q_Interim_Report.pdf#page=177"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3search15",
+       "snippet": "- Supports side fingerprint and strengthens data security with Samsung Knox Vault security solution ... Galaxy A16 5G (October 2024) ... - Equipped with a",
+       "title": "DX Division",
+       "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_4Q_Interim_Report.pdf#page=341"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn3search16",
+       "snippet": "Product image: Samsung Galaxy A16 5G smartphone, shown from the front and rear. ... - Gray: Battery ... - Climate change: 77% / 7% /",
+       "title": "Life Cycle Assessment for Smartphone",
+       "url": "https://www.samsung.com/global/sustainability/policy-file/AYVhR1k6BicAIx95/LCA_Results_for_Smartphones.pdf%26gsessionid%3DVYrqJNfl0ycd7ng9dUmUyxbENAK5hYvfHnMknQX5YsYYdHn4pK3ETw#page=101"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn3search17",
+       "snippet": "<td>5G Capable, All-Day Battery, Fast Charging, Rear Quad Camera with Panorama, HDR and 4K Video</td> ... <td>5000mAh, 15W Fast Charging</td> ... <td>Supports 5G Sub-6 (Galaxy",
+       "title": "The A series: Business innovation for all",
+       "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/resources/pdfs/galaxy-smartphone-portfolio/Smartphones_Portfolio_Flyer-SEP22T.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn3search18",
+       "snippet": "Samsung Galaxy A16 ... A16 5G/M16/F16: Exynos 1330 (5 nm), Mediatek Dimensity 6300 (6 nm) ... Battery | 5000 mAh",
+       "title": "Samsung Galaxy A16",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news19",
+       "snippet": "While Mint Mobile offers some of the most generous phone deals around, it's rare to find bundles that come in under $500. ... Normally, the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jRVAyjne1z7OEKzM3mUKjSkGkB0T5oN5p_KWzZQPjbp2wWBQDQf1cT-eqsVkmRCUjw_Fah4Q0hMNRbbe-aso_4eZA3Jvwn3xFTWe-af37lWvZNlAtYcSuHIRAX0AzaPg",
+       "title": "Mint Mobile's practically giving away the new Samsung Galaxy A16 - how to get yours",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/mint-mobiles-practically-giving-away-the-new-samsung-galaxy-a16-how-to-get-yours"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn3news20",
+       "snippet": "So if you're looking to upgrade to a new phone in 2026, these are the best Galaxy A series phones you'll need to consider. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/BEqIYo4sC37vbQlbcy7ulKgrC7v1C4WkDXeF7-LJi_TNlbW707GZx5ztjAYYAsxUqY6yfTmD8M7KtqMVMkTE_-8NGDZRGOh7xgsz3uC12wHr9ivt4S-_yDtEpsMOvd7p",
+       "title": "Samsung Galaxy A series phones: Your complete buyer's guide",
+       "url": "https://www.androidcentral.com/samsung-galaxy-a-series-buyers-guide"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn3search21",
+       "snippet": "Battery | Capacity (mAh) | 3000 | 4000 | 3600 | 4000 | 5000 | 3500 | 4000 | 4500 ... Samsung introduced the 11th",
+       "title": "Samsung Galaxy A series",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A_series"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn3news22",
+       "snippet": "Samsung has added a new budget smartphone to its 2026 lineup called the Galaxy A17 5G. ... Just like the Galaxy A16 5G, this too",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cF4EWguwgtdyFv-gwoMF_lKANHNWMglYC8VaGX8tp-SbRVpOxSTgyjVjKm1D04k_WZyj7PHqbwWITpihNmixXwvJidci9f8KNe8foKCK8S3CF1LkUDE7R1Vg1UuDrGnD",
+       "title": "Samsung Galaxy A17 vs. Galaxy A16: Samsung is making some questionable choices",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy-a17-vs-galaxy-a16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn3news23",
+       "snippet": "Samsung has plenty more best Android phones under or around the $500 mark, so check out the the full list below for all our favorites.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IDF7WTjKa_Hp36UtAbkeHVIg8dp278oR4XqewD5NeZdIvQHdcLraw1ORbIXSAbP8n8z44k_yoz-tCkjpfBZXk-xiASVpBM_OM-wMpIFMGqBUjQobUdu4Rb0cZ0kUBNLa",
+       "title": "Best cheap Samsung phones 2026",
+       "url": "https://www.androidcentral.com/cheapest-samsung-phones-you-can-buy-today"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn3news24",
+       "snippet": "Como ha explicado el fabricante en nota de prensa, hablamos de un dispositivo que presume de unas prestaciones muy completas pese a su bajo precio,",
+       "thumbnail_url": "https://imagenes.elpais.com/resizer/v2/RMVEQDDVEBH6VI26AGTYV36PTM.jpg?auth=ae01b17f2efb803174676601044074e98ecf66bf28b5d5ed9b4d84a4802371b8&width=500",
+       "title": "El Samsung Galaxy A16 LTE llega a España: un teléfono muy completo por menos de 200 euros",
+       "url": "https://cincodias.elpais.com/smartlife/smartphones/2024-11-20/samsung-galaxy-a16-lte-lanzamiento.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn3news25",
+       "snippet": "Samsung Galaxy A16 5G, nuevo teléfono económico y con 6 años de actualizaciones ... Sorpresa con el fabricante coreano, ya que acaba de presentar el",
+       "thumbnail_url": "https://imagenes.elpais.com/resizer/v2/THG3DLL4MJC2TMBROANJJMCJX4.jpg?auth=796b7e2ecdfb72e5682635a001d73834f2fe001c4466d436eb85e19157b7d1a2&width=500",
+       "title": "Samsung Galaxy A16 5G, nuevo teléfono económico y con 6 años de actualizaciones",
+       "url": "https://cincodias.elpais.com/smartlife/smartphones/2024-10-08/samsung-galaxy-a16-5g-lanzamiento.html"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "الأرخص هو الـA16. بتأكد من سعره الحالي ومواصفات بطاريته بلبنان، وبقارنهم بسرعة."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:13:54.247Z",
+     "received": "2026-12-05T16:14:10.837Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "طلعت معي مصاريف، صار سقفي 200 دولار. شو بيضل من الخيارات؟",
+   "reply": "ضمن سقف **200$**، عندك هالخيارات:\n\n- **Samsung Galaxy A17 128GB**: لقيته بحوالي **174$**. إذا لقيت نسخة **6GB RAM** بهالسعر، هيدا اختياري الأول؛ شاشته 6.7 إنش وبطاريته 5000mAh. [عروض A17 بلبنان](https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a17-g13157) · [مواصفات سامسونغ](https://www.samsung.com/lb/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkcmea/)\n- **Samsung Galaxy A16 128GB**: حوالي **170$** عند متجر محلي، وبطاريته كمان 5000mAh وشاشته كبيرة. [السعر والتوفر](https://mtstorelb.com/products?brand_slug=samsung&category=33&in_stock=1&page=1)\n\nيعني الـ**A17** بيضل ضمن الميزانية وبفرق بسيط عن الـA16؛ بس تأكد من الرام والضمان قبل الشراء لأن العروض بتختلف. **A36 صار خارج السقف**.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:14:10.899Z",
+   "replied_at": "2026-12-05T16:14:41.446Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon Samsung Galaxy A17 price 128GB in stock 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon Samsung Galaxy A17 price 128GB in stock 2026",
+       "Samsung Galaxy A17 Lebanon price 2026 $175",
+       "Samsung Galaxy A17 official specs 6.7 5000 battery Samsung Lebanon",
+       "Lebanon phones under $200 large screen 5000mAh Samsung A07 A16 A17 price December 2026"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news12",
+       "snippet": "Best Samsung deals in December 2026 — here’s the best deals on Samsung TVs, Galaxy phones and more ... Samsung Galaxy A17 5G: up to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Ew6-nfkxntzxwXOivsoABWBVEqg-cKU3rr0X9-bltr9WBwngO5VUwlrUQQwv3mIybCRG-QnumOjXngAyWoU9nn74SkP0cW1lKYhza5mFpSulFPmm__78lntDgDBTK2lx",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search0",
+       "snippet": "✅ Available now at iStorePlus Lebanon – Upgrade your everyday mobile experience with the Samsung Galaxy A17 . ... Price last read | 30 Nov",
+       "title": "Samsung Galaxy A17 price in Lebanon - compare 13 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a17-p2346946"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search1",
+       "snippet": "That is the lowest new price across the 43 Lebanese shops we track for Samsung Galaxy phones today, and 2 shops stock that configuration. ...",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search2",
+       "snippet": "Price last read | 30 Nov 2026, 13:41 UTC ... Image: Cellandsell logo Cellandsell In stock Samsung Galaxy A17 - 128 / 6 / Light",
+       "title": "Samsung Galaxy A17 price in Lebanon - compare 13 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a17-p679648"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search3",
+       "snippet": "Price last read | 30 Nov 2026, 13:36 UTC ... Image: Cellandsell logo Cellandsell In stock Samsung Galaxy A17 - 128 / 6 / Light",
+       "title": "Samsung Galaxy A17 price in Lebanon - compare 13 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a17-p1268341"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search4",
+       "snippet": "Price last read | 30 Nov 2026, 14:02 UTC ... Image: Cellandsell logo Cellandsell In stock Samsung Galaxy A17 - 128 / 6 / Light",
+       "title": "Samsung Galaxy A17 price in Lebanon - compare 13 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a17-p2346939"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search5",
+       "snippet": "# Samsung Galaxy A17 - 128 / 4 / Grey ... 174 USD In stock Price updated 2 days ago ... Price last read |",
+       "title": "Samsung Galaxy A17 price in Lebanon - compare 13 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a17-p1465374"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search6",
+       "snippet": "Image: Selfanistore logo Selfanistore In stock Samsung Galaxy A17 - 6/128GB / Black",
+       "title": "Samsung Galaxy A17 price in Lebanon - compare 13 stores",
+       "url": "https://www.bromlebnen.com/compare/samsung/samsung-galaxy-a17-g13157"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn4search7",
+       "snippet": "# Best phones under $200 in Lebanon (December 2026) The most-compared phones under $200 in Lebanon right now (priced $80–$200) are Samsung Galaxy A07 4GB",
+       "title": "Best Phones Under $200 in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/best-phones-under-200"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search8",
+       "snippet": "Price last read | 30 Nov 2026, 13:58 UTC ... Image: Selfanistore logo Selfanistore In stock Samsung Galaxy A17 - 6/128GB / Black",
+       "title": "Samsung Galaxy A17 price in Lebanon - compare 13 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a17-p2345043"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search9",
+       "snippet": "Image: Cellandsell logo Cellandsell In stock Samsung Galaxy A17 - 128 / 6 / Light Blue",
+       "title": "Samsung Galaxy A17 price in Lebanon - compare 13 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a17-p2731139"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search10",
+       "snippet": "Price last read | 30 Nov 2026, 13:54 UTC ... Image: Istoreplus logo Istoreplus In stock Samsung Galaxy A17 - Black / 6/128GB",
+       "title": "Samsung Galaxy A17 price in Lebanon - compare 13 stores",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-a17-p2216654"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn4search11",
+       "snippet": "* Battery Capacity (mAh, Typical) 5000 ... MP3, M4A, 3GA, AAC, OGG, OGA, WAV, AMR, AWB, FLAC, MID, MIDI, XMF, MXMF, IMY, RTTTL, RTX, OTA",
+       "title": "Galaxy A17 Black 128 GB | Samsung Lebanon",
+       "url": "https://www.samsung.com/lb/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzkcmea/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn4search13",
+       "snippet": "## SAMSUNG HHP MSRP Price List - EFFECTIVE November 2026 ... <tr><td>SM-A176UZKAHCE</td><td>Samsung</td><td>Galaxy A17 5G 128GB (Unlocked) Black - Healthcare Edition</td><td>Price Change</td><td>$269.",
+       "title": "# SAMSUNG\n\n## SAMSUNG HHP MSRP Price List - EFFECT",
+       "url": "https://images.samsung.com/is/content/samsung/assets/us/business/solutions/industries/government/msrp-price-sheets/Samsung-HHP-MSRP-Price-File-November-2026.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn4search14",
+       "snippet": "| | □ Galaxy A17 5G (August 2025) | ... | | - Screen: 6.7\" FHD+ (2340 x 1080) | ... | | - Addressed",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf#page=174"
+      },
+      {
+       "type": "text_result",
+       "domain": "eshop.hkcsl.com",
+       "ref_id": "turn4search15",
+       "snippet": "Main content block listing product features for Samsung Galaxy A17: ... - 6.7” Infinity-U FHD+ Super AMOLED Display (1080 x 2340) ... - 5,000 mAh",
+       "title": "Reference:  ____________________",
+       "url": "https://eshop.hkcsl.com/on/demandware.static/-/Library-Sites-HKTSharedLibrary/default/pdf/SAMSUNG/Product%20Information%20Sheet%20-%20Galaxy%20A17%20%288GB%2B256GB%29%20V2.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn4search16",
+       "snippet": "SAMSUNG HHP MSRP Price List - EFFECTIVE March 2026 ... <tr><td>SM-A176UZKAHCE</td><td>Samsung</td><td>Galaxy A17 5G 128GB (Unlocked) Blue Black - Healthcare Edition</td><td>New</td><td>$229.99</td><td",
+       "title": "SAMSUNG HHP MSRP Price List - EFFECTIVE March 2026",
+       "url": "https://image-us.samsung.com/SamsungUS/business/solutions/industries/government/msrp-price-sheets/04072026/Samsung_HHP_MSRP_Price_File_%28March_2026%29.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.webbshop.foretag.tele2.se",
+       "ref_id": "turn4search17",
+       "snippet": "Samsung Galaxy A17 5G 17 cm (6.7\") Hybrid Dual SIM Android 15 USB Type-C 128 GB 5000 mAh Black ... Battery capacity: 5000 mAh.",
+       "title": "Samsung SM-A176BZKAEUB - Samsung Galaxy A17 5G 17 cm (6.7\") Hybrid Dual SIM Android 15 USB Type-C 128 GB 5000 mAh Black",
+       "url": "https://assets.webbshop.foretag.tele2.se/245426-samsung_sm-a176bzkaeub_en_brochure-samsung-sm-a176bzkaeub.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.singersl.com",
+       "ref_id": "turn4search18",
+       "snippet": "Comms:Bluetooth: Bluetooth v5.3, A2DP, LE ... Battery:Battery Info: 5000 mAh, non-removable",
+       "title": "Samsung Galaxy A17 5G (8GB + 2568GB) (Black)",
+       "url": "https://www.singersl.com/brochure/download/SMG-A17-8-256-BLK#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search19",
+       "snippet": "Samsung Galaxy A17 ... All models continue to have the same 6.7-inch Super AMOLED display as before, with a refresh rate of 90 Hz, but",
+       "title": "Samsung Galaxy A17",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A17"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube20",
+       "snippet": "Published: 2026-09-21, 94 views, 0 likes ... #najemstarcall #starcall #lebanonlatest #beirut #lebanon #numberonechannel #viral #صباحو_يلي_عندو_صباح #ستاركول #phone #smartphone #samsung #samsunggalaxy ",
+       "title": "Samsung Galaxy A17 8GB 256GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=yDTp2dPLJtk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube21",
+       "snippet": "# Samsung Galaxy A17 5G Unboxing (Specs) ... Battery Capacity (mAh, Typical) 5000 ... Galaxy Ring, Galaxy Buds Core, Galaxy Buds3 Pro, Galaxy Buds2 Pro,",
+       "title": "Samsung Galaxy A17 5G Unboxing (Specs) - YouTube",
+       "url": "https://www.youtube.com/watch?v=VqjY9-cOdDA"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit22",
+       "snippet": "[Monday September 21 2026] [+8 votes] ... The Samsung Galaxy A07 started at $90 last year on release; the current starting price is $143. A",
+       "title": "WHY ARE PHONES SO OVERPRICED",
+       "url": "https://www.reddit.com/r/lebanon/comments/1wmf67t/why_are_phones_so_overpriced/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search23",
+       "snippet": "Battery | Capacity (mAh) | 5000 ... Android 17 ... Snapdragon 6 Gen 3 | Samsung ... Depth | 7.6 (0.30) | 8.2 (0.32) |",
+       "title": "Samsung Galaxy A series",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A_series"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search24",
+       "snippet": "There were also several rebranded versions of the device: the Galaxy M07 and the Galaxy F07 (both of which were launched on October 6, 2025),",
+       "title": "Samsung Galaxy A07",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A07"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search25",
+       "snippet": "Samsung Galaxy A16 ... All models continue to feature superAMOLED display with 90 Hz refresh rate, with the only upgrade being a larger 6.7-inch display",
+       "title": "Samsung Galaxy A16",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn4news26",
+       "snippet": "That means you can find Samsung Galaxy models at every price point widely available at retailers like Amazon or Best Buy. ... Samsung has plenty",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7zMzQJv38QLnOrenPYsY9CiyZrWl0qdpE_s63unH_n6Xz0u6BEngXc4rWBkwQ2X54PIoSQf_X89AB129d4aYppmiX_2XQrDFOB1xAb7IMt2XeApQgvzu0256yBFPObft",
+       "title": "Best cheap Samsung phones 2026",
+       "url": "https://www.androidcentral.com/cheapest-samsung-phones-you-can-buy-today"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn4news27",
+       "snippet": "You still get the same 6.7-inch 120Hz AMOLED panel, the same cameras, the same 5,000mAh battery, and similar connectivity. The Exynos 1680 uses the same",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1zcVEzriX2ZUnq4NOJYwxPy_DktuRX1EvbX_XMM8kwLkSncELfAa4_oe2EwUA6v4_7pyfgpK9Zkj2g06SbQWatjHOQE98HvAx2hykiO8FACtolHKxT7iNPk6oFpE9dqU",
+       "title": "Samsung Galaxy A series phones: Your complete buyer's guide",
+       "url": "https://www.androidcentral.com/samsung-galaxy-a-series-buyers-guide"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search28",
+       "snippet": "### Galaxy Mx7 (8th generation) ... Dates | Announced | 18 September 2025 | 10 October 2025 | 17 March 2026 | 29 June 2026",
+       "title": "Samsung Galaxy M series",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_M_series"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news29",
+       "snippet": "[Image 1: Samsung Galaxy A17 used for a phone call.] ... However, the images look bland compared to the Moto G Stylus (2026) due to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TGEsjmiVWQENZ8A4iXkWyWtqPPxQkXr1YuHMiDVPBBWM5jbznxYNqXN7ibWe1t8ZITQ5qA5JvJtI1IZILK28evJYuk1DqU5p--vqlumPGMCCHb56tDI3WIumss33HbH1",
+       "title": "I just tested this $200 Samsung phone to see what you actually get for the money",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-a17-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn4news30",
+       "snippet": "Ranking the TOP 6 best Android phones under $200 in 2026 ... This smartphone comes with Android 16 out of the box and features a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5f7SSd8mTUuvEia5baoUMRoVBG7JzjnX_CTcel0K6Mz8PGXzPsANkacFDGX7WGbODtKBhTcsPBEdjpZAbPvRBoBSImvXe2QEyweuNzCFrPkJH8-8ETxuJS4JsloYwBaD",
+       "title": "Ranking the TOP 6 best Android phones under $200 in 2026",
+       "url": "https://www.androidcentral.com/best-android-phones-under-200"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news31",
+       "snippet": "Date: Mon Mar 30 15:47:33 2026 UTC ... Normally, the Galaxy A16 retails for $170, but an instant discount of $169 drops the price to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Qn1VWELQFVqgP1K0n84SxEJWaXTLWGTbk-P6BJHVdwwqTaD-pnXQoeMNNkDei_-03pTekMYZJ-pRKN-B4_k4QKJ2QeHSKn8n7f4gsdQJBxqwPohUzJbrnKV7Z0xYwKGa",
+       "title": "Mint Mobile's practically giving away the new Samsung Galaxy A16 - how to get yours",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/mint-mobiles-practically-giving-away-the-new-samsung-galaxy-a16-how-to-get-yours"
+      },
+      {
+       "type": "text_result",
+       "domain": "fr.wikipedia.org",
+       "ref_id": "turn4search32",
+       "snippet": "Les modèles du millésime 2025, A26, A36 et A56, ont tous un écran identique de 6,7 pouce, et une batterie de 5 000 mAh. ...",
+       "title": "Samsung Galaxy A",
+       "url": "https://fr.wikipedia.org/wiki/Samsung_Galaxy_A"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news33",
+       "snippet": "❌ You want class-leading cameras: While good, Nothing Phone (4a) Pro's cameras don't reach the same photography highs as the Pixel 10a and iPhone 17e.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/aSLJImATUYl-Dzbc6ARsDBn3wy6m96BAeVkPtgMWCMulUBxvMkjpvlui3bpp35UUs4KaPrFxzWgJA-Ovckz6CWB2bide62bk0u5smBTEFDp3uKBv0n2b2fAspul0kPq8",
+       "title": "The best cheap phones 2026: budget smartphones from Apple, Samsung, Google, and more that are actually worth your money",
+       "url": "https://www.techradar.com/best/best-cheap-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit34",
+       "snippet": "[Friday September 04 2026] [+2 votes] ... Your budget is in Galaxy A57 territory. ... You can see the difference between the A17 and A57",
+       "title": "[Removed]",
+       "url": "https://www.reddit.com/r/lebanon/comments/1w73ihm/removed/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit35",
+       "snippet": "# So I’ve been trying out the Samsung Galaxy A17 5G for a bit, and since a lot of people here are usually debating budget",
+       "title": "Samsung Galaxy A17 5G – My Take After Testing",
+       "url": "https://www.reddit.com/r/u_Specialist_Science_1/comments/1ncncvr"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "ضمن 200$ في خيارات، ومن بينها طراز أحدث من الـA16. رح أتحقّق من الأسعار والمواصفات المتاحة بلبنان، وبشوف أيّها أنسب لطلبك."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:14:10.899Z",
+     "received": "2026-12-05T16:14:41.446Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "لا إنفينكس ولا تكنو، جربناهن وما عجبونا. شو في غيرهن؟",
+   "reply": "أكيد. **من غير إنفينكس وتكنو**، في بدائل منيحة تحت 200$:\n\n- **Samsung Galaxy A16، 128GB**: حوالي **170$**. شاشته 6.7 إنش وبطاريته 5000mAh، وفيه Easy Mode لتكبير الأيقونات وتبسيط الشاشة. [السعر والتوفر](https://mtstorelb.com/products?brand_slug=samsung&category=33&in_stock=1&page=1) · [مواصفات البطارية](https://www.samsung.com/lb/smartphones/galaxy-a/galaxy-a16-black-256gb-sm-a165fzkimea/)\n- **HONOR X6c، 6/128GB**: حوالي **135–180$** حسب المتجر. بطاريته أكبر شوي، 5300mAh، لكن شاشته 6.61 إنش. [الأسعار بلبنان](https://onesouqlb.com/product/24437-honor-x6c-128gb) · [مواصفات HONOR](https://www.honor.com/sd/phones/honor-x6c/spec/)\n- **Xiaomi Redmi 17 4G، 128GB**: حوالي **189–200$**. بطاريته الأقوى بفارق واضح، 7500mAh، وشاشته 6.9 إنش؛ بس انتبه إنه كبير وثقيل نسبياً، حوالي 232 غرام. [السعر بلبنان](https://lebtechlb.com/product/24f8ddc7-9e1a-4047-a890-d5d6ee2a432e) · [مواصفات Xiaomi](https://www.mi.com/global/product/redmi-17/specs/)\n\n**لإمك، بختار الـA16** إذا الأهم سهولة الاستخدام؛ وإذا الأولوية القصوى للبطارية والشاشة الكبيرة وما عندها مشكلة بجهاز أضخم، شوف الـRedmi 17. الأسعار والتوفر بيتغيّروا، فتأكد من النسخة والضمان قبل الدفع.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:14:41.529Z",
+   "replied_at": "2026-12-05T16:15:28.066Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon Xiaomi Redmi 14C price Lebanon 128GB 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon Xiaomi Redmi 14C price Lebanon 128GB 2026",
+       "Lebanon Motorola Moto G05 price Lebanon 2026",
+       "Lebanon Honor X6c price Lebanon 2026",
+       "phones under $200 Lebanon Samsung Xiaomi Motorola Honor 2026"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news12",
+       "snippet": "We've tested the best Android phones available right now from Samsung, Google and Motorola Date: Tue Dec 1 16:50:15 2026 UTC ... You get the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/txSve67D1hlQy2aaB7R2IMbwsLlEX6bDj_qFqXPTdwmgiT8J4euAdWdDG1LtDLxJpdvZ4_wuRbna9AULhlO9ShK5bTq8I7NdICMUO6Sh2ApKjZ10qBLGZFLl5bjm1Rcw",
+       "title": "We've tested the best Android phones available right now from Samsung, Google and Motorola",
+       "url": "https://www.tomsguide.com/us/best-android-phones,review-6051.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn5news13",
+       "snippet": "Today's best deals - Android Phones under $200 ... Moto G Power (2025): was $299.99 now $199.99 Motorola is currently crushing the competition in the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/P0AtkxkSTs5PlD8LRuCodwJ2n-dEQdwChEQJCROYDD03rbb8vK-JKm4Z5OSmNRZcu4-BxIuqmhgNzfnP0d_7ewF2BA5AH-JHeWzBwF_jZ35JLlUd3B5qdf1Nm6UtMPok",
+       "title": "We found the 70+ biggest Cyber Monday 2026 deals for Android users - cheap phones, discounted accessories, Chromebooks, and more to buy before the sales end today",
+       "url": "https://www.androidcentral.com/phones/black-friday-2026-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn5news14",
+       "snippet": "This, along with Motorola's signature Pantone partnership, suggests it is for people who want stylish phones with a good photography offering and a long lifespan,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wF0knoQGzTTtO0dmZKpKUyuRkQKE9B2V3V3X7hhmCEdEQqhPoqr277M6sa2hNe7WG2EHqpRRgZ32lUauFU1VOrWmlBCry1beMeEYjUUIkonV7f41Ln1WGmoaDOGLjMPq",
+       "title": "Motorola Edge 70 Pro review: 4x 50MP cameras, a huge battery and barely 7mm thick",
+       "url": "https://www.digitalcameraworld.com/tech/android-phones/motorola-edge-70-pro-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news15",
+       "snippet": "Cyber Monday 2026 phone sales: Best outright budget and mid-range deals ... Galaxy A56 (128GB): was $699 now $594.15 While the Galaxy A57 is already",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tYCueg-ourg6ofGufCklKfC9-wzGN4wOWWmE-SQPmLCBgpZLIRqzdVYfjHs5LakBrGgg5oLud_rd7Dr9jF6fMp9t6DMgJcmGc1Tls-fmFV2M0C-3sTHCsvJ81lkl8vOd",
+       "title": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia - save up to AU$1,100 iPhone, Samsung and Pixel",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-phone-deals-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search0",
+       "snippet": "Compare Mojitech cheapest of 27 shops+26 Apple Apple iPhone 17 | 256GB 256GB 5G+2$949 compare 27 Cheapest of 27 · up to $1,294 Compare MT",
+       "title": "All Phones in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn5search1",
+       "snippet": "Honor X6C 128GB price comparison in Lebanon (December 5, 2026)",
+       "title": "Honor X6C 128GB Price in Lebanon — $180 | One Souq",
+       "url": "https://onesouqlb.com/product/24437-honor-x6c-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn5search2",
+       "snippet": "4 Honor X6e 128GB 128GB · 4GB RAM Sold by 4 stores · cheapest at MT Store (Xiaomi) · up to $10 difference between stores",
+       "title": "Best Phones Under $200 in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/best-phones-under-200"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search3",
+       "snippet": "## Two shops share the lowest price in Lebanon: $150 ... Honor X6c 128GB↓ 128GB | Goldcall | $150 | View →",
+       "title": "Honor X6C 6GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/8012728a-8115-4e79-b110-2da95c4da237"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search4",
+       "snippet": "Honor X6c 256GB you're viewing this | Najem Starcall | $175 | - ... Honor X6c 256GB | Goldcall | $175 | View → ...",
+       "title": "Honor X6c 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/024c17d9-33bb-4b89-ad3e-72a10682c0ac"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search5",
+       "snippet": "Compare HonorUsed Used honor phones$70Classic Phones Compare Honor HONOR CHOICE T10 3GB RAM 32GB SILVER, 1 YEAR WARRANTY 3GB RAMSilver$79Mr Phone Compare Honor HONOR CHOICE",
+       "title": "Honor Phones in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/phones?brand=Honor"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn5search6",
+       "snippet": "# Best Phones Under $300 in Lebanon (December 2026) ... Most phone for under $200: Tecno Spark 50 ... Samsung Galaxy A17 | From $200",
+       "title": "Best Phones Under $300 in Lebanon (December 2026)",
+       "url": "https://ranocell.com/blogs/guides/best-phones-under-300-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn5search7",
+       "snippet": "Image: Honor X6c ... The price you see is the price you pay, plus $5 delivery. ... New, sealed, with the official Honor warranty serviced",
+       "title": "Honor X6c Price in Lebanon | Rano Cell",
+       "url": "https://ranocell.com/products/honor-x6c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search8",
+       "snippet": "Honor X6C SmartPhone ... Price last read | 03 Nov 2026, 23:06 UTC",
+       "title": "Honor X6C SmartPhone price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/honor/honor-x6c-smartphone-p2344403"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn5search9",
+       "snippet": "6 Honor X5c 4GB 64GB 64GB · 4GB RAM At 1 store · cheapest at Classic Phones $109 ... Honor phone Price in Lebanon —",
+       "title": "Honor phone Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/honor-phone-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search10",
+       "snippet": "# Honor X6c ... ✓ Best price for this phone across 6 shops.",
+       "title": "Honor X6c 6GB/128GB - Compare 6 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/fdfb6a59-81c6-4aad-8d1e-c80520892371"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5search11",
+       "snippet": "### Honor X6c",
+       "title": "Mobiles at Classcellulars - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/classcellulars.com/mobiles"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.alwafahyper.com",
+       "ref_id": "turn5search16",
+       "snippet": "## HONOR X6c ... **HONOR X6c – Price Options**",
+       "title": "DIGI FEST @ HYPER AL WAFA KSA",
+       "url": "https://www.alwafahyper.com/uploads/offer_gallery/s3q1j0qAhf_1758709887.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "prodbaf.blob.core.windows.net",
+       "ref_id": "turn5search17",
+       "snippet": "<th rowspan=\"2\">Price</th> ... <td><b>Honor X6c 6GB + 128GB</b></td>",
+       "title": "Honor Mobile SBS Plans 12-FEB-26.xlsx",
+       "url": "https://prodbaf.blob.core.windows.net/data/Honor%20Mobile%20SBS%20Plans%2012-FEB-26.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn5search18",
+       "snippet": "XIAOMI REDMI 14 C ... 6GB RAM DDR4 + 128GB eMMC 5.1 and Octa-core CPU up to 2.0GHz",
+       "title": "XIAOMI SMARTPHONES",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP3oct2025.pdf#page=30"
+      },
+      {
+       "type": "text_result",
+       "domain": "ca.go.ke",
+       "ref_id": "turn5search19",
+       "snippet": "<td>HONOR X6C</td> ... <td>HONOR X7C</td>",
+       "title": "# LIST OF TYPE APPROVED EQUIPMENT OCTOBER 2026",
+       "url": "https://ca.go.ke/sites/default/files/2026-11/List%20of%20Type%20Approved%20Equipment%20October%202026.pdf#page=50"
+      },
+      {
+       "type": "text_result",
+       "domain": "sindikatradnikasrbijasume.org",
+       "ref_id": "turn5search20",
+       "snippet": "## Honor X6c 256 GB",
+       "title": "## Honor X6c 256 GB",
+       "url": "https://sindikatradnikasrbijasume.org/wp-content/uploads/2026/01/Katalog-telefona-za-porucivanje-na-rate-januar-2026.pdf#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "ae-pic-a1.aliexpress-media.com",
+       "ref_id": "turn5search21",
+       "snippet": "The Xiaomi Redmi 14C features a rounded design, an ultra-slim body, and a 6.88-inch cinema-view display with up to 120Hz refresh rate. ... | Internal",
+       "title": "1. INTRODUCTION",
+       "url": "https://ae-pic-a1.aliexpress-media.com/kf/S93098522095f406faca84bee39cd04c5B.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit22",
+       "snippet": "To be honest, Xiaomi has been the better choice (and sort of an underdog) up until now, as Samsung has caught up in almost all",
+       "title": "What's a good phone with a 330$ max budget?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1blq4fc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn5news23",
+       "snippet": "It seems Motorola has mastered the art of making phones that offer incredible value for money, as we have another smartphone from the brand here,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-MGnObNkXY2LgHf_ZXe1dvuv2E1wtoey6agru2vm7Ry1Eoy5p7Htc_Jrjc3zjJkQh4wlLqKBQLYUD6VwA2dtLaT96saWCJvXRh2WpS26PR2rML0Wsyv_z4xrvjD2fVE0",
+       "title": "Ranking the TOP 6 best Android phones under $200 in 2026",
+       "url": "https://www.androidcentral.com/best-android-phones-under-200"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn5news24",
+       "snippet": "Notably, the Motorola Moto G lineup offers smartphones priced under $300 that come with an incredible value proposition. ... Luckily, the upgrade to the Moto",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/yyTdmduc3bKj0iSkCo83yXq73yOD0zl5ZA6uU79JQ7ebtvUcM6GkuGTZ4QHmUI8qgTdA16Ns5VXv5ViTjgHrRG0iUABaBnnJYA2MD8MGZP2oQG1As9KKX0Gc5sreckcO",
+       "title": "Which Motorola Moto G 2026 model should you buy?",
+       "url": "https://www.androidcentral.com/phones/motorola/which-motorola-moto-g-2026-model-should-you-buy"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news25",
+       "snippet": "Samsung's top-of-the-range handset is a marvel of pocket engineering and deserves all the accolades that are thrown at it. ... Best unlocked phone under $200",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xfviE9UvBFGz0pMv7_gVoeVB4MLl-R6MtFtPk9lQOFZNAzk1B7qnabnjEvXCcMRtL5JxEd_cClZJXvvebqcosGMCxs17w9Syebt6NzLYVvEPMs03GwmIdnvStgsDuD7m",
+       "title": "Best unlocked phones",
+       "url": "https://www.tomsguide.com/us/best-unlocked-phones,review-2927.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news26",
+       "snippet": "The best cheap phones 2026: budget smartphones from Apple, Samsung, Google, and more that are actually worth your money ... ✅ You a smart smartphone",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TUrWKDNaoF2nz-EV9A1hyTkrtgVzkqyZ6Br2QPDoCo670nbDp9E1oFC2JD3ds1wgXRWcIawiktgYYxKJTLGGJP3LDjTjeVHwTtIvdZokwPQfv9xMgIfvjG0rdkLjcK3r",
+       "title": "The best cheap phones 2026: budget smartphones from Apple, Samsung, Google, and more that are actually worth your money",
+       "url": "https://www.techradar.com/best/best-cheap-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search27",
+       "snippet": "* Honor 60 Pro, 70 • iQOO Z6 (China), Z6 Vitality • Motorola Edge 30 • Nothing Phone (1) ... * Samsung Galaxy F55 5G",
+       "title": "List of devices using Qualcomm Snapdragon systems on chips",
+       "url": "https://en.wikipedia.org/wiki/List_of_devices_using_Qualcomm_Snapdragon_systems_on_chips"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search28",
+       "snippet": "128 GB 256 GB ... Redmi 14R | flame | 2411DRN47C | September 2024 | Yes | Qualcomm Snapdragon 4 Gen 2 ... Redmi A3x",
+       "title": "List of Redmi products",
+       "url": "https://en.wikipedia.org/wiki/List_of_Redmi_products"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit29",
+       "snippet": "The best mobile phones for under €200 are the Xiaomi Redmi Note 14 4G, the Samsung Galaxy A16 / A17, the Motorola Moto G06 Power,",
+       "title": "Best phone under $200",
+       "url": "https://www.reddit.com/r/PickAnAndroidForMe/comments/1xjjfaj/best_phone_under_200/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube30",
+       "snippet": "# The ONLY 3 CHEAP phones worth buying in 2026 ... Best phone under $200 in 2025 in Latin America. ... Samsung vs Xiaomi vs",
+       "title": "The ONLY 3 CHEAP phones worth buying in 2026 - YouTube",
+       "url": "https://www.youtube.com/watch?v=ziYALc-rXZ4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit31",
+       "snippet": "you can buy good phones at Ubuy Lebanon at reasonable price. ... Tecno spark 6 Go (32gb for 100$ and the 64 Gb for 120$)",
+       "title": "What are some good budget phones (~200$) and where can i buy them",
+       "url": "https://www.reddit.com/r/lebanon/comments/ny2nhe"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn5search32",
+       "snippet": "Honor | X5 | 12 | January 2023 | 164 mm (6.5 in) | 75.6 mm (2.98 in) | 8.9 mm (0.35 in) | 193",
+       "title": "Comparison of Android Go products",
+       "url": "https://en.wikipedia.org/wiki/Comparison_of_Android_Go_products"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lebtechlb.com/product Xiaomi Redmi 14C Lebanon price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lebtechlb.com/product Xiaomi Redmi 14C Lebanon price",
+       "site:onesouqlb.com/product Xiaomi Redmi 14C Lebanon",
+       "HONOR X6c specifications 5300mAh 6.61 official",
+       "Honor X6c Lebanon 6GB 128 price in stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn6search0",
+       "snippet": "Is Honor X6C 128GB in stock in Lebanon?",
+       "title": "Honor X6C 128GB Price in Lebanon — $180 | One Souq",
+       "url": "https://onesouqlb.com/product/24437-honor-x6c-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search1",
+       "snippet": "* Image Pixels & Bytes Cheapest viewing In stock Lowest price$100 Go to shop → ... 128GB ... Honor X6c 6-256GB↑ 256GB | Doughman Unicell",
+       "title": "Honor X6c 6GB/128GB - Compare 6 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/fdfb6a59-81c6-4aad-8d1e-c80520892371"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.honor.com",
+       "ref_id": "turn6search2",
+       "snippet": "6GB+256GB ... Up to 10x digital zoom ... 5300mAh (typical value) ... 35W HONOR SuperCharge",
+       "title": "Specifications of HONOR X6c - HONOR SD",
+       "url": "https://www.honor.com/sd/phones/honor-x6c/spec/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lordcell.com",
+       "ref_id": "turn6search3",
+       "snippet": "128GB/6GB 256GB/6GB ... The HONOR X6c has been designed to deliver reliable everyday performance, long battery life, and essential smartphone features in a practical and",
+       "title": "Honor X6C Smartphone | LEBANON – Lord Cell",
+       "url": "https://lordcell.com/products/honor-x6c-smartphone"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn6search4",
+       "snippet": "6.61\" TFT LCD display with HD+ resolution (720 × 1604) and 120 Hz refresh rate for smooth visuals MediaTek Helio G81 Ultra octa-core processor for",
+       "title": "Honor X6C | Lebanon - OutGeeked",
+       "url": "https://outgeeked.net/products/honor-x6c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn6search5",
+       "snippet": "38 in-stock listings, from $110.00 to $3,150.00. ... ### Honor X6c",
+       "title": "Mobiles at Classcellulars - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/classcellulars.com/mobiles"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn6search6",
+       "snippet": "* Availability: Temporarily Out of stock # Honor X6c 12GB/128GB (6GB Extended RAM) + 365 Days Screen Replacement Warranty ... * Nationwide Coverage: Delivering at",
+       "title": "Buy Honor X6c 12GB/128GB at the Best Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/all-mobile-phones/products/honor-x6c-12gb-128gb-6gb-extended-ram"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search7",
+       "snippet": "## Two shops share the lowest price in Lebanon: $150 Nine shops have the Honor X6C in stock today. ... Honor X6C↓ 128GB | OutGeeked",
+       "title": "Honor X6C 6GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/8012728a-8115-4e79-b110-2da95c4da237"
+      },
+      {
+       "type": "text_result",
+       "domain": "ranocell.com",
+       "ref_id": "turn6search8",
+       "snippet": "Image: Honor X6c ... [Input] 256 GB$150 Sold out ... New, sealed, with the official Honor warranty serviced in Lebanon. ... We stock the matching",
+       "title": "Honor X6c Price in Lebanon | Rano Cell",
+       "url": "https://ranocell.com/products/honor-x6c"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn6search9",
+       "snippet": "Honor phone prices in Lebanon start at $90 for the Honor Choice T10 AI Translator Phone 32GB at Gadget LB. ... 7 Honor Play20C 64GB",
+       "title": "Honor phone Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/honor-phone-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search10",
+       "snippet": "On 5 December 2026, 26 shops in Lebanon listed 292 new Honor phones that we could compare. ... Budget pick Honor Choice T10 3GB/32GB$81 at",
+       "title": "Honor Phone Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/honor-phone-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search11",
+       "snippet": "# Honor Phones in Lebanon ... VAT Honor Play10$120Class Cellulars】Compare Honor Honor, X5C Plus 128Gb/4+4Gbram1 Year Warranty 365 Days Screen Insurance, Available in Different Colors",
+       "title": "Honor Phones in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/phones?brand=Honor"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.store-assets.com",
+       "ref_id": "turn6search12",
+       "snippet": "HONOR X6C 4G ... 5300mAh ... 6.61\" TFT LCD",
+       "title": "HONOR X6C 4G",
+       "url": "https://cdn.store-assets.com/s/1362136/f/15694837.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cyberpuerta.mx",
+       "ref_id": "turn6search13",
+       "snippet": "<tr><td>Capacidad de batería *</td><td>5300 mAh</td></tr> ... <table id=\"e6\"> ... <tr><td>Puerto de carga USB tipo C *</td><td>✓</td></tr>",
+       "title": "Honor 7506227359837 - Honor X6c 16,8 cm (6.61\") Ranura híbrida Dual SIM Android 15 4G USB Tipo C 6 GB 256 GB 5300 mAh Cian",
+       "url": "https://cdn.cyberpuerta.mx/storage/articles/multimedia/695/e94/50c/695e9450c0d949.03448945.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cyberpuerta.mx",
+       "ref_id": "turn6search14",
+       "snippet": "# Honor X6c 16,8 cm (6.61\") Ranura híbrida Dual SIM Android 15 4G USB Tipo C 6 GB 256 GB 5300 mAh Cian",
+       "title": "Honor 7506227359837 - Honor X6c 16,8 cm (6.61\") Ranura híbrida Dual SIM Android 15 4G USB Tipo C 6 GB 256 GB 5300 mAh Cian",
+       "url": "https://cdn.cyberpuerta.mx/storage/articles/multimedia/695/e94/50c/695e9450c0d949.03448945.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "singerwebbackend.azurewebsites.net",
+       "ref_id": "turn6search15",
+       "snippet": "Comms:USB: SB Type-C 2.0, OTG ... Battery:Battery Info: Li-Po 5300 mAh",
+       "title": "Honor X6C (6GB / 128GB) (Cyan)",
+       "url": "https://singerwebbackend.azurewebsites.net/brochure/download/HON-X6C-6-128-CYAN#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "singerwebbackend.azurewebsites.net",
+       "ref_id": "turn6search16",
+       "snippet": "Specifications: ... Body:Dimensions: 164 x 75.6 x 8.4 mm (6.46 x 2.98 x 0.33 in) ... Display:Display Size: 6.61 inches, 105.3 cm2 (~84.9% screen-to-body ratio)",
+       "title": "Honor X6C (6GB / 128GB) (Cyan)",
+       "url": "https://singerwebbackend.azurewebsites.net/brochure/download/HON-X6C-6-128-CYAN#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "mcb.mu",
+       "ref_id": "turn6search17",
+       "snippet": "Large promotional image on the upper left showing a mint-green HONOR X6c smartphone held in a person's hand, viewed from the front at an angle.",
+       "title": "# HONOR X6c",
+       "url": "https://mcb.mu/docs/mcb/offers/honor-line-up.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube18",
+       "snippet": "With AI Button and 5300mAh battery, HONOR X6c delivers durability, power, and a seamless experience.",
+       "title": "HONOR X6c | Built to Handle the Unexpected | Strong, smart, and lasting - YouTube",
+       "url": "https://www.youtube.com/watch?v=r-5H6eJQo9Q"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube19",
+       "snippet": "# HONOR X6c TestGame ROV \"ถึก ทน คุ้ม พร้อมAI\" ... • หน้าจอ 6.61\" HD+ TFTLCD ... • แบตเตอรี่ 5300mAh 35W HONOR Super Charge",
+       "title": "HONOR X6c TestGame ROV \"ถึก ทน คุ้ม พร้อมAI\" - YouTube",
+       "url": "https://www.youtube.com/watch?v=8MCTGxU5XZk"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Xiaomi Redmi 17 4G Lebanon price 185 specs battery screen ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Xiaomi Redmi 17 4G Lebanon price 185 specs battery screen",
+       "Redmi 17 4G specs 2026 6.9 6000 mAh official Xiaomi",
+       "Xiaomi Redmi 14C price Lebanon in stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search0",
+       "snippet": "Image: Xiaomi Redmi 17 4G 8GB/128GB (4GB Extended Ram) 2 Years Warranty + 6 Months Screen Replacement Warranty ... As of 22 Nov 2026, the",
+       "title": "Xiaomi Redmi 17 4GB/128GB 4G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/24f8ddc7-9e1a-4047-a890-d5d6ee2a432e"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn7search1",
+       "snippet": "The lowest price for Xiaomi Redmi 17 4G 128GB in Lebanon today is $200 (≈ 17,900,000 LBP) at MT Store (Xiaomi), compared across 3 Lebanese",
+       "title": "Xiaomi Redmi 17 4G 128GB Price in Lebanon — $200 | One Souq",
+       "url": "https://onesouqlb.com/product/3051-xiaomi-redmi-17-4g-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn7search2",
+       "snippet": "4GB + 128GB | 4GB + 256GB | 6GB + 128GB | 6GB + 256GB LPDDR4X + eMMC 5.1 Up to 12GB RAM with Memory",
+       "title": "REDMI 17 Specs",
+       "url": "https://www.mi.com/global/product/redmi-17/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search3",
+       "snippet": "Image: Gadgetlb logo Gadgetlb In stock Xiaomi Redmi 17 4G - Oak Green / 128GB",
+       "title": "Xiaomi Redmi 17 4G price in Lebanon - compare 6 stores",
+       "url": "https://www.bromlebnen.com/compare/xiaomi/xiaomi-redmi-17-4g-g39190"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn7search4",
+       "snippet": "XIAOMI REDMI 17 (4G) 4GB RAM 128GB OAK GREEN, 2 YEARS WARRANTY Cheapest you're viewing this | Mr Phone | $189 | - ... Redmi",
+       "title": "Xiaomi Redmi 17 4GB/128GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/e464fbb1-80e8-43b5-b7cb-80edb3dda94d"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn7search5",
+       "snippet": "* Image: Xiaomi Redmi 17 4G ... * Delivery across Lebanon",
+       "title": "Xiaomi Redmi 17 4G | CyberPlus",
+       "url": "https://cyberpluslb.com/products/xiaomi-redmi-17-4g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn7search6",
+       "snippet": "XIAOMI REDMI 17 (4G) 4GB RAM 128GB BLACK, 2 YEARS WARRANTY",
+       "title": "Mr. Phone | List Products Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/products_list?cat_id=274&category=xiaomi"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search7",
+       "snippet": "Experience smooth everyday performance and impressive battery life with the REDMI 17 4G . ... Shop REDMI 17 4G with a 6.9-inch 120Hz display, MediaTek",
+       "title": "Redmi 17 4G price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/p/redmi-17-4g-p2390580"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search8",
+       "snippet": "Redmi 17 4G 128GB – 6.9″ 120Hz Display | Helio G91-Ultra | 8GB RAM | 128GB Storage | 50MP Dual Camera | 7500mAh Battery |",
+       "title": "Xiaomi Redmi 17 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d0b69dfa-cb54-4a66-82d6-61180f478288"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mrphonelb.com",
+       "ref_id": "turn7search9",
+       "snippet": "###### XIAOMI REDMI 17 (4G) 4GB RAM 128GB BLACK, 2 YEARS WARRANTY ... - 6.9\" IPS LCD, 120Hz, 825 nits (HBM) - Android 16, HyperOS",
+       "title": "Mr. Phone | Product View Page | MR. PHONE Lebanon",
+       "url": "https://www.mrphonelb.com/contents/product_view/11090?product=XIAOMI+REDMI+17+%284G%29+4GB+RAM+128GB+BLACK%2C+2+YEARS+WARRANTY"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search10",
+       "snippet": "Xiaomi ... 47 in-stock listings, from $125.00 to $1,469.00. ... ### Redmi 15C - Moonlight Blue/256GB/8GB",
+       "title": "Xiaomi at Salloumcell - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/salloumcell.net/xiaomi"
+      },
+      {
+       "type": "text_result",
+       "domain": "beyroutycell.com",
+       "ref_id": "turn7search11",
+       "snippet": "Buy Redmi 14C 256GB 8GB in Tripoli Lebanon from Beyrouty Cell. ... Category Xiaomi Phones ... Equipped with a side fingerprint sensor, AI face unlock,",
+       "title": "Redmi 14C 256GB 8GB RAM Smartphone — Buy in Lebanon | Beyrouty Cell",
+       "url": "https://beyroutycell.com/en/product/redmi-14c-2568"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.epic.com.cy",
+       "ref_id": "turn7search12",
+       "snippet": "COMMISSION DELEGATED REGULATION (EU) 2023/1669 with regard to the energy labelling of smartphones and slate tablets ... Trademark:** REDMI ... Model identifier:** 2606FRN72Y ... <tr><td>4.",
+       "title": "# Product Information Sheet",
+       "url": "https://api.epic.com.cy/cdn/storage/assets/product-information-sheet-xiamo-redmi-17-4g-eng-pdf-cz8uD-Gdu.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube13",
+       "snippet": "# Redmi 17 (In 2 minutes) Specs & Pricing ... Xiaomi Redmi 17 4G Technical Specifications Video. 2-minute summary. ... 6.9-inch HD+ (1600 x 720",
+       "title": "Redmi 17 (In 2 minutes) Specs & Pricing - YouTube",
+       "url": "https://www.youtube.com/watch?v=1bjWdDKPgD8"
+      },
+      {
+       "type": "text_result",
+       "domain": "boulanger.scene7.com",
+       "ref_id": "turn7search14",
+       "snippet": "# REDMI 17 5G ... <tr><td>Réseau 4G LTE FDD</td><td>1/2/3/4/5/7/8/12/13/17/18/19/20/26/28/32/66/71</td></tr> ... <table id=\"e6\"> ... [2] Données issues des laboratoires Xiaomi, testé selon le règlemen",
+       "title": "REDMI_17_5G_Fiche_produit",
+       "url": "https://boulanger.scene7.com/is/content/Boulanger/6939093012505_f_0#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage.googleapis.com",
+       "ref_id": "turn7search15",
+       "snippet": "| Características de la pantalla | Pantalla de 6.9\" IPS LCD a 120 Hz, brillo pico de 825 nits, cristal Corning Gorilla Glass 7i, certificación",
+       "title": "Ficha Técnica - Xiaomi Redmi Note 15 Pro 5G",
+       "url": "https://storage.googleapis.com/media-service-documents/soco/Ficha%20Tecnica%20Xiaomi%20Redmi%2017%20256GB%204GB.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.web.tarr.hu",
+       "ref_id": "turn7search16",
+       "snippet": "A BIZOTTSÁG (EU) 2023/1669 FELHATALMAZÁSON ALAPULÓ RENDELETE az okostelefonok és táblagépek energiacímkézéséről ... Védjegy** | REDMI | ... | **4. ... | **6. ... |",
+       "title": "# Termékinformációs adatlap",
+       "url": "https://cdn.web.tarr.hu/tarr/3340/xiaomi_redmi_note_17_4g_termekadatlap.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube17",
+       "snippet": "In this video, we test PUBG Mobile on the Xiaomi Redmi 17 4G to evaluate its gaming performance. ... 📱 Xiaomi Redmi 17 4G Specs",
+       "title": "Xiaomi Redmi 17 PUBG Gaming Test | Helio G91 Ultra, 120Hz Display - YouTube",
+       "url": "https://www.youtube.com/watch?v=o4R3mbJ7SuU"
+      },
+      {
+       "type": "text_result",
+       "domain": "andigraf.cl",
+       "ref_id": "turn7search18",
+       "snippet": "**Pantalla:** 6.9\", (1600 x 720 px, 254 ppi), 120 Hz, 800 nits. ... **Batería:** 6000 mAh (2,37 días de uso) ... SAMSUNG GALAXY A17 4G",
+       "title": "# ANDIGRAF – Tecnología y respaldo",
+       "url": "https://andigraf.cl/wp-content/uploads/2026/10/Ficha-general-QR-precios-semana-44-27-10-2026.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "lojae-s3-prd-files.radiopopular.pt",
+       "ref_id": "turn7search19",
+       "snippet": "# REDMI 17 5G ... Product appearance: Three REDMI 17 5G smartphones shown from the rear, standing upright and slightly overlapping. ... - **6.9\" flat",
+       "title": "PowerPoint Presentation",
+       "url": "https://lojae-s3-prd-files.radiopopular.pt/files/static/fichas_tecnicas/141843.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit20",
+       "snippet": "* 6.9\" HD+ 120Hz LCD display ... # REDMI 17 4G ... Check new xiaomi 18 specifications and prices. ... The global version of the",
+       "title": "REDMI 17 5G and REDMI 17 4G have launched globally: Specs, Colours and Prices",
+       "url": "https://www.reddit.com/r/XiaomiGlobal/comments/1vir338/redmi_17_5g_and_redmi_17_4g_have_launched/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit21",
+       "snippet": "* 7,500mAh battery ... * **4/128GB:** MYR 769 (\\~ INR 17,879 / NPR 28,622 / USD 185 / EUR 161 / GBP 138) ... #",
+       "title": "REDMI 17 5G and REDMI 17 4G have launched globally: Specs, Colours and Prices",
+       "url": "https://www.reddit.com/r/techolum/comments/1vir3au/redmi_17_5g_and_redmi_17_4g_have_launched/"
+      },
+      {
+       "type": "text_result",
+       "domain": "zh.wikipedia.org",
+       "ref_id": "turn7search22",
+       "snippet": "REDMI 17 | 2026-08-06 | 紫光展锐虎贲T8300 | 6.9英寸20:9比例 ... * 标价 1099 元起：小米亮相 REDMI 15R 5G 手机，天玑 6300 芯片 + 120Hz 屏、6000mAh 电池. www.ithome.com.",
+       "title": "红米产品列表",
+       "url": "https://zh.wikipedia.org/wiki/%E7%BA%A2%E7%B1%B3%E4%BA%A7%E5%93%81%E5%88%97%E8%A1%A8"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn7search23",
+       "snippet": "| 6000 mAh ... The Android and MIUI/Xiaomi HyperOS update support may vary depending on the series model. ... Redmi | 9 (India)/9 Activ, 9C,",
+       "title": "List of Redmi products",
+       "url": "https://en.wikipedia.org/wiki/List_of_Redmi_products"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn7news24",
+       "snippet": "Redmi K50 Ultra / Xiaomi 12T Pro (EEA) - OS3.0.6.0. ... POCO C95 Pro / Redmi 17 4G - OS3.0.303.0.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HcvaUO3u3jgP2nqvT-Ru9SRyzcidnIC3dWdWqPqA9cw6pgDpYOURfFAUJFxWMX5_s-BJa_7R4nhbzwKG_h7vJrQXOPBxh3DchwU8OXOfP5iz81qgzMzhBcRNkuzV3G3Wk8jTDJAzY6nVc6gd7kNdMZPRgrgJeqeGBP0xJbWgSKtJEQ9Q7goJLqrkyNfrpGwMa13lR919OTptzk3sfMhbtpJw7q9fQAXPjKycdcez_uU",
+       "title": "HyperOS se actualiza en más de 30 móviles de Xiaomi, Redmi y POCO",
+       "url": "https://cincodias.elpais.com/smartlife/smartphones/2026-10-14/actualizacion-hyperos-xiaomi-redmi-poco.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn7news25",
+       "snippet": "La idea que tiene Xiaomi con este modelo es la de consolidar su presencia en el segmento de entrada para lo que ha integrado características",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fZm2H36JC7g8vzdJ2pjhc7YynG_dOdBMrCNLj0cw_Gou9ezdund497m-wXKszox2kjG8QLurdbU2uPHYJ4and_dfdsUmdvFDxO-6l6r2jdinfT54T7c7OxJuZFrf0SYGijXZkzeeZeMU3rWgFqKD-eW_SbSWVBu3GPLqx12qktnCWdJ1C52SiAebsH_XDL_MAJ0TJbEUPzw7bfGmD7YqHiKwwDgdR_L2qGbDX5xxJqY",
+       "title": "El Redmi 17 5G ya es oficial: pantalla grande, buena batería y un gran precio",
+       "url": "https://cincodias.elpais.com/smartlife/smartphones/2026-08-06/redmi-17-5g-oficial-caracteristicas.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn7news26",
+       "snippet": "Por encima encontramos el Redmi Note 17 Pro 5G, que estrena una pantalla CrystalRes AMOLED de 6,83 pulgadas con resolución 1,5K, tasa de refresco de",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LtSz1YD-xWkA6fhdq9k6Wq5mVySnTMX_DaZJp_AbNusaRKVr3SK0gktZMFVwL44saQaLPFQ5cIFJDjXnGXfidHZ7DwlVIdYlEpqJt8A46G2HRyrGptwV1On8mLOU23b2EJyZWSA0EyZXMDsNRlZ4jo1RmlyVWH7bDMr8qVpxgdJvGh6AhOywcTqLtGt8enYPQpicMLdlgzFf_fTwTIFfPvIRkOzYlHVn0bkH4HDYcL0",
+       "title": "Los Redmi Note 17 ya son oficiales: cuatro móviles con baterías gigantescas y precios ajustados",
+       "url": "https://cincodias.elpais.com/smartlife/smartphones/2026-08-28/los-redmi-note-17-ya-son-oficiales-cuatro-moviles-con-baterias-gigantescas-y-precios-ajustados.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn7news27",
+       "snippet": "La expansión global de HyperOS 4 sigue avanzando, y diciembre de 2026 es un mes clave para una gran cantidad de dispositivos Xiaomi, REDMI y",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lf3GSLTUddjZxV3UdGPP2rv6l05wynyG_QbW5eid8UJ12SMG2ZpeQbDV0fcW3FgdObGHOYZX3GC_ak_KGBr6q0Zkd80NNAUMk4DmQv6q6MHLdUxZVWNIaWQ-6BB5MdxXBFYCWE-5nOjL7tuOkj51MtO2ndiAJ9-4ff3DP8Qgj4mH9TYQOXr2FvMMaETqTj-9Fs0CPzpdf0o2upyFj2XhG04rStKNUblYzcg9DXY_O8U",
+       "title": "HyperOS 4 llega a más Xiaomi, REDMI y POCO en diciembre: lista completa de móviles y tablets",
+       "url": "https://cincodias.elpais.com/smartlife/lifestyle/2026-11-30/hyperos-4-xiaomi-redmi-y-poco-diciembre.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn7news28",
+       "snippet": "HyperOS 4 update schedule: Every Xiaomi, Redmi, and POCO phone getting Android 17 ... The update for older hardware will arrive in December and will",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Lbb7Lllnk99PpaeKYaT0oVWyVPQclCz-lKe3lHMNP_m5bl4VM5-hNaaAT8fxmnEZmY6hR6I_nj3GtSzAe5v59MHYUg9w0daEocWrWCAH-_3gOE0ZKA04TaOdgt7OmFPp",
+       "title": "HyperOS 4 update schedule: Every Xiaomi, Redmi, and POCO phone getting Android 17",
+       "url": "https://www.androidcentral.com/phones/xiaomi/hyperos-4-update-schedule-every-xiaomi-redmi-and-poco-phone-getting-android-17"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news29",
+       "snippet": "The Xiaomi 17 boasts the speedy Snapdragon 8 Elite Gen 5 processor, a massive 6,330mAh battery, 100W charging and 50W wireless charging, and a triple",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Dv0_H93IlitSUmBj_3gxNlra_A1zpcGwqU275wK8y7HB-fXREtdlWF0fTd9lBccy-nNzip-U0IFSTk60G3QXtSoCIFLSPkXGpt-aXB-Mvw4xjYet6D_PcJJqUFrnuBy8",
+       "title": "I spent a week testing the Xiaomi 17, and it outmuscles the iPhone 17 and Galaxy S26 in several key areas",
+       "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-17-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn7search30",
+       "snippet": "* Honor 200 Smart (Play 60 Plus in China), X7c 5G (X6b 5G), Play 9T ... * Honor 600 Smart (X7e Plus 5G), Play 11,",
+       "title": "List of devices using Qualcomm Snapdragon systems on chips",
+       "url": "https://en.wikipedia.org/wiki/List_of_devices_using_Qualcomm_Snapdragon_systems_on_chips"
+      },
+      {
+       "type": "text_result",
+       "domain": "ru.wikipedia.org",
+       "ref_id": "turn7search32",
+       "snippet": "| 4/6/8 ГБ | 128/256 ГБ | 6000 мАч | 50 Мп | 8 Мп | ... | Xiaomi Redmi 15A 5G | 03.04.2026 |",
+       "title": "Список смартфонов Xiaomi",
+       "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA_%D1%81%D0%BC%D0%B0%D1%80%D1%82%D1%84%D0%BE%D0%BD%D0%BE%D0%B2_Xiaomi"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn7search33",
+       "snippet": "Redmi phones use Xiaomi's MIUI (2014–2023) and Xiaomi HyperOS (2023–present) user interface on top of Android. ... Some devices with identical specification are released in",
+       "title": "Redmi",
+       "url": "https://en.wikipedia.org/wiki/Redmi"
+      },
+      {
+       "type": "text_result",
+       "domain": "zh.wikipedia.org",
+       "ref_id": "turn7search34",
+       "snippet": "POCO M8 Power | REDMI Note 17 | 2026-08-04 | 高通骁龙4 Gen 4 （SM4450-AF） | 6.99英寸20:9比例 ... POCO M8x | REDMI 17 5G",
+       "title": "POCO",
+       "url": "https://zh.wikipedia.org/wiki/POCO"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "أكيد، بشيل إنفينكس وتكنو من الخيارات. رح أدوّر على بدائل من سامسونغ وشاومي وموتورولا أو هونر ضمن 200$ بلبنان، وأقارن الشاشة والبطارية."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:14:41.529Z",
+     "received": "2026-12-05T16:15:28.066Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "طيب، اختارلي واحد بس، مع السعر ورابط المحل.",
+   "reply": "بختارلك **Samsung Galaxy A16 4/128GB** من [Najem Starcall](https://najemstarcall.com/product/samsung-galaxy-a16/) بـ **170$**. شاشته 6.7 إنش وبطاريته 5000mAh، وفيه Easy Mode لتكبير الأيقونات وتسهيل الاستخدام.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:15:28.180Z",
+   "replied_at": "2026-12-05T16:15:58.768Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:mtstorelb.com \"Samsung A16 4/128GB\" ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:mtstorelb.com \"Samsung A16 4/128GB\"",
+       "MT Store Lebanon Samsung A16 4/128GB $170"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn8search0",
+       "snippet": "Samsung A16 4/128GB",
+       "title": "All Samsung — Official Authorized Dealer | MT Store Lebanon | MT Store Lebanon",
+       "url": "https://mtstorelb.com/products?brand_slug=samsung&category=33&in_stock=1&page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search1",
+       "snippet": "Samsung Galaxy A16 128GB Cheapest | Najem Starcall | $170 | View → ... Samsung Galaxy A16 6GB 128GB | C-Tech Store | $145 |",
+       "title": "Samsung Galaxy A16 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6eb63d3a-cb05-462f-bbe5-a54890603e41"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn8search2",
+       "snippet": "Samsung Galaxy A16 4/128GB by Samsung$180 Notify me ... Samsung Galaxy A07 4/128 +FREE COVER by Samsung$170 Choose options",
+       "title": "Phones & Tablets | MT Store Lebanon",
+       "url": "https://mtstorelb.com/category/mobiles?brand_slug=samsung&type=phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search3",
+       "snippet": "Samsung Galaxy A16 4GB/128GB$175 Selfani 7 shops 4 for this config 90-day low $170 ... Samsung Galaxy Z Flip 6 12GB/256GB$790 MT Store 3 shops",
+       "title": "Samsung Galaxy Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/samsung-galaxy-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search4",
+       "snippet": "Samsung Galaxy A16 Specifications Body Dimensions 164.4 x 77.9 x 7.9 mm (6.47 x 3.07 x 0.31 in) Weight 200 g (7.05 oz) Build Glass",
+       "title": "Samsung Galaxy A16 6GB/128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ef3d9330-8934-40ed-aaa0-ada080c125b9"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn8search5",
+       "snippet": "# Samsung Galaxy A16 - 4GB - 128 ... * Expandable Storage and Connectivity: Store more of what you love with 256GB of internal storage,",
+       "title": "Samsung Galaxy A16 | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/samsung-galaxy-a16"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn8search6",
+       "snippet": "Powered by the efficient Mediatek Helio G99 processor and 4GB of RAM, the Samsung Galaxy A16 delivers dependable performance for everyday tasks. ... The Samsung",
+       "title": "Samsung Galaxy A16 128GB - 90Hz AMOLED Display | Lebanon",
+       "url": "https://najemstarcall.com/product/samsung-galaxy-a16/"
+      },
+      {
+       "type": "text_result",
+       "domain": "zero3-co.com",
+       "ref_id": "turn8search7",
+       "snippet": "## SAMSUNG A16 128GB+4RAM BLUE BLACK ZTC ... ##### More from the Store ... South Lebanon , Saida , Sahet Al Chouhadaa",
+       "title": "SAMSUNG A16 128GB+4RAM BLUE BLACK ZTC | Zero 3 Ecommerce",
+       "url": "https://zero3-co.com/product/samsung-a16-128gb4ram-blue-black-ztc"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn8search8",
+       "snippet": "# Samsung Galaxy A16 4GB/128GB ... * Visit the Samsung Store Fast Delivery in Lebanon",
+       "title": "Samsung Galaxy A16 4GB/128GB Best Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/products/samsung-galaxy-a16-4gb-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn8search9",
+       "snippet": "Home›Smartphones›Samsung Phones›Samsung Galaxy A16 128GB 4GB RAM ... Delivery is a flat $4 anywhere in Lebanon, free on orders of $500 or more.",
+       "title": "Samsung Galaxy A16 128GB 4GB RAM Price in Lebanon",
+       "url": "https://technodel.net/product/samsung-galaxy-a16-128gb-4gb-ram"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn8search10",
+       "snippet": "# Samsung Mobile Phones for sale in Lebanon ... USD 170 Negotiable ... * Image: samsung a 16",
+       "title": "Samsung Mobile Phones for sale in Lebanon at Best Prices | olx Lebanon",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/mobile-phones-accessories/mobile-phones/samsung/?filter=seller_type_eq_1"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtstorelb.com",
+       "ref_id": "turn8search11",
+       "snippet": "Order #24817 COD Due today$0.00 Card Not needed Deposit None You pay Cash, at the door Pay on delivery Cash on delivery Pay when your",
+       "title": "MT Store Lebanon | Official Samsung and Xiaomi Dealer",
+       "url": "https://mtstorelb.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search12",
+       "snippet": "Only Devices that purchased from Samsung authorized distributors and retailers within Lebanon are covered. ... 4.",
+       "title": "2. This Promotion is provided by Samsung and designed for its customers (“Customer(s)”) purchasing the Device from the Lebanese market.",
+       "url": "https://images.samsung.com/is/content/samsung/assets/lb/offer/samsung-care-adh/terms-and-conditions/deals/ADH_TC_LB_202507.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn8search13",
+       "snippet": "SAMSUNG GALAXY A16 4G ... 4GB DDR RAM + 128GB UFS and Octa-core CPU up to 2.2GHz",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP20JUNE2025.pdf#page=35"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search14",
+       "snippet": "SAMSUNG ... <tr><td>SM-A165MLGDCHO</td><td>A16 128GB Light Green</td><td>139.990</td><td>30%</td><td>5</td></tr>",
+       "title": "SAMSUNG\n\n<table id=\"e1\">\n<tr><td>RT53DG6220S9ZS</t",
+       "url": "https://images.samsung.com/is/content/samsung/assets/cl/footer/Stock-disponible-Cyber-Week-Samsung-W23-2025-2.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "tehnomax.me",
+       "ref_id": "turn8search15",
+       "snippet": "**MOBILNI TELEFON SAMSUNG GALAXY A16 4/128 GRAY**",
+       "title": "# TEHNOMAX\n\n**SAMSUNG**\n\n**MOBILNI TELEFON SAMSUNG",
+       "url": "https://tehnomax.me/index.php?format=pdf&mod=catalog&op=export_product_data&product_id=40346#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tehnomax.me",
+       "ref_id": "turn8search16",
+       "snippet": "MOBILNI TELEFON SAMSUNG GALAXY A16 4/128 BLACK",
+       "title": "TEHNOMAX\n\nSAMSUNG\n\nMOBILNI TELEFON SAMSUNG GALAXY",
+       "url": "https://www.tehnomax.me/index.php?format=pdf&mod=catalog&op=export_product_data&product_id=40344#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news17",
+       "snippet": "Normally, the Galaxy A16 retails for $170, but an instant discount of $169 drops the price to just $1 for a limited time. ... The",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gwH247hdGM_LG0Si1pVkPnKI9JMSNtQM-lKgaGvOXS7MRDYjQuROmQXvZ16-p5AsR9I_d_YUvNpbDMa0A3mTi07FCNVSXvj_ARZgPRsZiDH6TmPgAiORThDXyAnYgNf-",
+       "title": "Mint Mobile's practically giving away the new Samsung Galaxy A16 - how to get yours",
+       "url": "https://www.tomsguide.com/phones/samsung-phones/mint-mobiles-practically-giving-away-the-new-samsung-galaxy-a16-how-to-get-yours"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.exellent.be",
+       "ref_id": "turn8search18",
+       "snippet": "# Samsung Galaxy a16 4g 128gb black + sim",
+       "title": "Samsung Galaxy a16 4g 128gb black + sim | PDF Download",
+       "url": "https://www.exellent.be/fr/pr/samsung-galaxy-a16-4g-128gb-black--sim/product-sheet#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn8news19",
+       "snippet": "Both phones are powered by the Exynos 1330 chip and come with 128GB of storage. ... Samsung has priced the Galaxy A17 at the same",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/h0FRxwV1io8U387JFXrqJXs0E_nEUywZ-m1U83wL5ZD4ObEFwiWv_-A_wqoWzntvP2H92Ehn1Ik3vyhfLqJg9cakNJhKgVchkrbg14AMEa_OS0U3Fl19qZVWiO4K5UsQ",
+       "title": "Samsung Galaxy A17 vs. Galaxy A16: Samsung is making some questionable choices",
+       "url": "https://www.androidcentral.com/phones/samsung-galaxy-a17-vs-galaxy-a16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn8news20",
+       "snippet": "Samsung Galaxy A16: Little improvements ... The base model has just 4GB of RAM, and that just isn't enough - you'll ideally need to get",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4lPjeQpW1AUzHdSNzjlEAyhmqMfBnBmbX3SyhqE3k8_Atp9vpJReOpb8exOXJ6FKzkDYUG608pSFRfJUKTPyY3o8qa0dErKBFn1gU_o0E1XBPUHQ16CCgdGxqXOUzdDR",
+       "title": "Samsung Galaxy A series phones: Your complete buyer's guide",
+       "url": "https://www.androidcentral.com/samsung-galaxy-a-series-buyers-guide"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn8news21",
+       "snippet": "Respecto al precio y fecha de lanzamiento del Samsung Galaxy A16, ya está disponible en la web del fabricante a un precio de 199 euros",
+       "thumbnail_url": "https://imagenes.elpais.com/resizer/v2/RMVEQDDVEBH6VI26AGTYV36PTM.jpg?auth=ae01b17f2efb803174676601044074e98ecf66bf28b5d5ed9b4d84a4802371b8&width=500",
+       "title": "El Samsung Galaxy A16 LTE llega a España: un teléfono muy completo por menos de 200 euros",
+       "url": "https://cincodias.elpais.com/smartlife/smartphones/2024-11-20/samsung-galaxy-a16-lte-lanzamiento.html"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "بختار الأنسب لإمك حسب سهولة الاستخدام مع شاشة كبيرة وبطارية منيحة، وبجيبلك رابط صفحة المنتج نفسها والسعر المعروض."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:15:28.180Z",
+     "received": "2026-12-05T16:15:58.768Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T16:13:18.892Z",
+ "finished": "2026-12-05T16:15:58.812Z"
+}

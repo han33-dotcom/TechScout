@@ -1,0 +1,445 @@
+{
+ "format": 1,
+ "arm": "claude_strongest",
+ "item": "C04",
+ "run": 1,
+ "language": "en",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Hey, I want wireless noise cancelling headphones, the over-ear kind, in Lebanon, under $150. What's good?",
+   "reply": "I've checked current reviews and Lebanese store listings; here's what came out of it.\n\n**Get the Soundcore Space One Pro if you can find it in stock under $150.** Reviewers consistently rate it above the other headphones in this price range for noise cancelling and sound, and it folds small for travel.\n\n| Model | Lebanon price seen today | Where | Why pick it |\n|---|---|---|---|\n| **Soundcore Space One Pro** | $105 (in stock), $120, $145 | Classic Phones, Starcall, Cle Market | Best noise cancelling and sound of the group |\n| **Soundcore Space One** | $65–74 | Starcall, Phonefinity, DSLR-Zone, Cle Market (in stock, 1-year warranty) | Best value; strong noise cancelling for the price |\n| **Sony WH-CH730N** | $99 (1 left) | OutGeeked | Very light and comfortable, but lets voices through more |\n| **JBL Tune 770NC / 780NC** | $65 / $70 | Lebanon Store | Very long battery (about 70 hours on the 770NC) |\n\n- **Space One Pro pricing:** The $105 listing is far below the Anker distributor Beirutco's price ($169.99–199.99 before VAT). Ask about warranty and whether it's an official unit before paying.\n- **Cheaper option:** If you'd rather spend half, the regular Space One at about $70 is the safe choice and is widely stocked.\n- **Soundcore Space 2:** It's newer and listed at $135 on 961souq, but it showed as sold out. Reviewers rate it more comfortable, with longer battery, but slightly behind the Pro on noise cancelling and sound.\n\nSome listings exclude VAT, and I couldn't confirm stock for most of them, so message the store on WhatsApp before you go. I couldn't open the Starcall or DSLR-Zone pages directly, so those prices come from search results.\n\nSources:\n- [Classic Phones – Space One Pro](https://www.classic-phones.com/products/anker-soundcore-space-one-pro)\n- [Cle Market – Space One Pro](https://clemarkets.com/products/soundcore-space-one-pro)\n- [Cle Market – Space One](https://clemarkets.com/products/soundcore-space-one-headphones-by-anker)\n- [Starcall – Soundcore](https://najemstarcall.com/product-category/headphones/soundcore/)\n- [Beirutco – Space One Pro](https://beirutco.com.lb/product/space-one-pro/)\n- [Beirutco – Space One](https://beirutco.com.lb/product/space-one/)\n- [Phonefinity – Space One](https://phonefinity.net/products/soundcore-by-anker-space-one-active-noise-cancelling-headphones/)\n- [DSLR-Zone – Space One](https://www.dslr-zone.com/product/soundcore/)\n- [OutGeeked – wireless headsets](https://outgeeked.net/collections/wireless-headsets)\n- [Lebanon Store – JBL](https://www.lebanonstores.com/shop-1/.b/jbl)\n- [961souq – over-ear](https://961souq.com/collections/over-ear)\n- [RTINGS – Space One Pro vs Space 2](https://www.rtings.com/headphones/tools/compare/anker-soundcore-space-one-pro-vs-anker-soundcore-space-2/74260/135322)\n- [SoundGuys – Space 2 vs Space One Pro](https://www.soundguys.com/soundcore-space-2-vs-space-one-pro-does-the-budget-model-beat-the-pro-156826/)\n- [SoundGuys – Sony WH-CH730N](https://www.soundguys.com/sony-wh-ch730n-review-162849/)\n- [RTINGS – Sony WH-CH730N](https://www.rtings.com/headphones/reviews/sony/wh-ch730n)\n- [Recording Now – under $100 roundup](https://recordingnow.com/blog/best-noise-cancelling-headphones-under-100/)\n- [Powers of 10 – under $150 roundup](https://powersof10.com/best-noise-cancelling-headphones-under-150)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:38:28.365Z",
+   "replied_at": "2026-12-05T14:39:53.144Z",
+   "searches": 7,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "best noise cancelling over-ear headphones under $150 2026",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "noise cancelling headphones price Lebanon Sony WH-CH720N Soundcore Space One JBL Tune 770NC",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Lebanon online electronics store wireless over-ear ANC headphones Anker Soundcore Sony JBL price USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"best noise cancelling over-ear headphones under $150 2026\"\n\nLinks: [{\"title\":\"Best cheap noise-cancelling headphones 2026: expert-tested recommendations\",\"url\":\"https://www.whathifi.com/best-buys/best-cheap-noise-cancelling-headphones\"},{\"title\":\"Best Noise Cancelling Headphones 2026 for U.S. Professionals\",\"url\":\"https://usatechdeals.com/best-noise-cancelling-headphones/\"},{\"title\":\"Best Noise-Cancelling Headphones Under $150 (2026) - User Reviews\",\"url\":\"https://user-review.com/2026/07/14/noise-cancelling-headphones-under-150/\"},{\"title\":\"10 Best Noise-Cancelling Headphones Under $150 (September 2026)\",\"url\":\"https://powersof10.com/best-noise-cancelling-headphones-under-150\"},{\"title\":\"Best Noise Cancelling Headphones under $200 (50+ Tested!)\",\"url\":\"https://recordingnow.com/blog/best-budget-wireless-headphones/\"},{\"title\":\"9 Best Over Ear Headphones For Under $150 (September 2026)\",\"url\":\"https://progressiveradionetwork.com/best-over-ear-headphones-for-under-150-dollars/\"},{\"title\":\"www.tomsguide.com\",\"url\":\"https://www.tomsguide.com/topics/headphones\"},{\"title\":\"Over-Ear Headphones\",\"url\":\"https://www.tomsguide.com/uk/audio/headphones/over-ear-headphones/page/9\"},{\"title\":\"Best Headphones With Noise Cancelling of 2026\",\"url\":\"https://www.adorama.com/lists/best-headphones-with-noise-cancelling\"}]\n\nSeveral roundups point to the JBL Tune 770NC and the Soundcore Space One as the top under-$150 picks, though they don't fully agree.\n\n- **JBL Tune 770NC:** Multiple guides call it the best pick under $150. One highlights its adaptive ANC, 70-hour battery, and comfortable design. Another credits it with adaptive noise cancelling, foldable over-ear design, Bluetooth 5.3, and very strong endurance.\n- **Soundcore Space One:** One review names it the best noise-cancelling headphone under $150 because it makes the fewest annoying trade-offs. Another says it's the better choice if sound quality matters more than price.\n- **Soundcore Q30 / Q20i:** These are the budget options. One guide calls the Q30 the best overall choice for most people, citing its battery and ANC modes. Another notes the Q20i is for buyers who want real ANC under $50.\n- **Sony WH-CH720N:** This is more of an under-$100 pick. One reviewer calls it the LIGHTEST full-sized, over-ear, noise cancelling headphone we've tested to date.\n\nCaveats: the sources disagree on the top pick, several are affiliate-style roundups with unclear testing methods, and some have inconsistent dates. Prices also shift often, so check current listings before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"noise cancelling headphones price Lebanon Sony WH-CH720N Soundcore Space One JBL Tune 770NC\"\n\nLinks: [{\"title\":\"Compare Sony WH-CH720N vs JBL Tune 770NC vs Soundcore by Anker Space One vs Soundcore by Anker Space Q45\",\"url\":\"https://www.bhphotovideo.com/c/compare/Sony_WH-CH720N_vs_JBL_Tune+770NC_vs_Soundcore+by+Anker_Space+One_vs_Soundcore+by+Anker_Space+Q45/BHitems/1754497-REG_1808947-REG_1794063-REG_1794064-REG\"},{\"title\":\"Sony WH-CH720N Wireless Headphones vs JBL Tune 770NC Wireless Headphones\",\"url\":\"https://us.smartprix.com/mobile_headphones/sony_wh_ch720n_wireless_headph_vs_jbl_tune_770nc_wireless_headph-cpd1v4cnnd66_pd1r0k2v4ob.php\"},{\"title\":\"Sony WH-CH720N Wireless Headphones vs Soundcore Space One Wireless Headphones\",\"url\":\"https://us.smartprix.com/mobile_headphones/sony_wh_ch720n_wireless_headph_vs_soundcore_space_one_wireless_h-cpd1v4cnnd66_pd1ll1i1gad.php\"},{\"title\":\"JBL Tune 770nc\",\"url\":\"https://spexme.com/products/jbl-tune-770nc\"},{\"title\":\"Sony WH-CH720N - Wireless Headphones, Lebanon\",\"url\":\"https://961souq.com/products/sony-wh-ch720n-wireless-headphones\"},{\"title\":\"Sony WH-CH720N\",\"url\":\"https://www.dslr-zone.com/product/sony-wh-ch720n/\"},{\"title\":\"Sony WH-CH720N: Price, Battery Life, Specs and Noise Canceling\",\"url\":\"https://idevice.com/headphones/sony-wh-ch720n/roadmap\"},{\"title\":\"Best Noise Cancelling Over-Ear Headphones under $100 (2026)\",\"url\":\"https://recordingnow.com/blog/best-noise-cancelling-headphones-under-100/\"},{\"title\":\"JBL Tune 770NC Review [Still WORTH IT in 2026?]\",\"url\":\"https://recordingnow.com/blog/jbl-tune-770nc-review/\"}]\n\nI ran one search. It turned up only one Lebanese retailer with a price for these models, and nothing for the JBL or Soundcore in Lebanon.\n\n**Lebanon:**\n- **Sony WH-CH720N:** 961souq lists it at $89.00 excluding VAT, with a second figure of $180.00 that the listing doesn't clearly explain. A Beirut retailer (DSLR-Zone) shows a sale price of $99, marked down from $119, and says it offers same day delivery in Beirut and cash on delivery.\n- **JBL Tune 770NC and Soundcore Space One:** No Lebanese prices appeared in these results.\n\n**US prices, for reference:**\n- **Sony WH-CH720N:** Sony launched them at a suggested $149.99. Current listings are around $178.\n- **JBL Tune 770NC:** One review says it retails at $129.95, but is currently on sale for just $89. Another listing shows $85.00.\n- **Soundcore Space One:** One comparison site lists it at $79.99.\n\n**Performance:** A 2026 roundup of sub-$100 models rates the Soundcore Space One highest for noise cancelling, saying it is the best active noise cancelling performance that I've tested under $100. The same roundup says both Soundcore headphones are equally comfortable, coming second only to the Sony WH-CH720N.\n\nLebanese prices change often and these sources are mixed in date, so confirm current prices with local retailers before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Lebanon online electronics store wireless over-ear ANC headphones Anker Soundcore Sony JBL price USD\"\n\nLinks: [{\"title\":\"Headphones & Earphones in Lebanon\",\"url\":\"https://abedtahan.com/collections/earphone-headphones\"},{\"title\":\"Wireless Earbuds in Lebanon\",\"url\":\"https://www.dslr-zone.com/product-category/audio/earbuds/\"},{\"title\":\"Headphones & Earbuds - Wireless & Bluetooth in Lebanon\",\"url\":\"https://lebtech-store.com/collections/headphones-earbuds-lebanon\"},{\"title\":\"Buy Over-Ear Headphones\",\"url\":\"https://961souq.com/collections/over-ear\"},{\"title\":\"Earphones & Headsets\",\"url\":\"https://www.lebanonstores.com/shop-1/headsets-earbuds\"},{\"title\":\"Buy Headphones & Earbuds Online\",\"url\":\"https://www.ubuy.com.lb/en/category/headphones-earbuds-21997\"},{\"title\":\"Premium Headphones Wireless|Wired at Affordable Prices in Lebanon\",\"url\":\"https://www.multimedialb.com/en-gb/catalog/Headphones-wireless-wired-gaming-dj-best-prices-in-lebanon\"},{\"title\":\"Wireless Headsets Lebanon\",\"url\":\"https://outgeeked.net/collections/wireless-headsets\"},{\"title\":\"JBL - Lebanon Store\",\"url\":\"https://www.lebanonstores.com/shop-1/.b/jbl\"},{\"title\":\"Buy JBL Products\",\"url\":\"https://www.dslr-zone.com/brand/jbl/\"}]\n\nSeveral Lebanese retailers list over-ear ANC headphones from these brands in USD, but the prices are inconsistent and I couldn't confirm when the pages were last updated.\n\n- **Anker Soundcore:** OutGeeked lists the Soundcore Space Q45 at $90.00 and says its over-ear-style ANC sits in a similar band to Sony's WH-CH720N, at $83.00. 961souq lists the Space 2 at $135.00, down from $150.00.\n- **JBL:** Lebanon Store lists the Tune 770NC at $65.00. 961souq lists the Live 780NC at $169.00, and the Tour One M3 at $365.00.\n- **Sony:** OutGeeked puts the WH-1000XM6 at $350.00. Ubuy lists the same model at USD 467, which is probably a US-store listing with different pricing or fees. LebTech lists the WH-1000XM5 at $15.00 USD, which looks like a placeholder or error.\n\nOverall, mid-range ANC over-ear models from Soundcore and JBL appear around $65–$170, and flagship Sony models around $350. Confirm the current price and any delivery or duty charges on the retailer's page before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/collections/over-ear",
+      "prompt": "List every over-ear wireless noise cancelling headphone priced under $160 with exact price, stock status (in stock / sold out), and whether price excludes VAT. Include Sony, Soundcore/Anker, JBL, Sennheiser, Bose, Nothing, CMF, Edifier, 1More, QCY."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/collections/wireless-headsets",
+      "prompt": "List every over-ear wireless noise cancelling headphone priced under $160 with exact price and stock status (in stock / sold out)."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.lebanonstores.com/shop-1/.b/jbl",
+      "prompt": "List JBL over-ear noise cancelling headphones (Tune 770NC, Tune 780NC, Live 770NC, Live 780NC etc.) with exact price and stock status."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.dslr-zone.com/product/sony-wh-ch720n/",
+      "prompt": "What is the current price, stock status, warranty, and delivery terms for this product?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Soundcore Space One Pro OR \"Space 2\" OR \"Sennheiser Accentum\" OR \"CMF Headphone Pro\" price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Soundcore Space One Pro OR \"Space 2\" OR \"Sennheiser Accentum\" OR \"CMF Headphone Pro\" price Lebanon\"\n\nLinks: [{\"title\":\"Anker Soundcore Space One Pro review - SoundGuys\",\"url\":\"https://www.soundguys.com/anker-soundcore-space-one-pro-review-124002/\"},{\"title\":\"Soundcore Space One Pro review\",\"url\":\"https://www.tomsguide.com/audio/headphones/soundcore-space-one-pro\"},{\"title\":\"Anker Soundcore Space One Pro review: affordable, superb-sounding wireless headphones crammed with features\",\"url\":\"https://www.techradar.com/audio/wireless-headphones/anker-soundcore-space-one-pro-review\"},{\"title\":\"Amazon has turned up the volume on Black Friday and these are audio deals worth hearing about\",\"url\":\"https://www.popsci.com/gear/amazon-black-friday-audio-deals-2026/\"},{\"title\":\"Space One Pro - Soundcore\",\"url\":\"https://beirutco.com.lb/product/space-one-pro/\"},{\"title\":\"Soundcore by Anker in Lebanon\",\"url\":\"https://najemstarcall.com/product-category/headphones/soundcore/\"},{\"title\":\"Anker Soundcore Space One Pro\",\"url\":\"https://www.classic-phones.com/products/anker-soundcore-space-one-pro\"},{\"title\":\"Anker Soundcore Space One Pro\",\"url\":\"https://961souq.com/products/anker-soundcore-space-one-pro\"},{\"title\":\"Anker Soundcore Space One Pro Review [WORTH IT in 2026?]\",\"url\":\"https://recordingnow.com/blog/anker-soundcore-space-one-pro-review/\"},{\"title\":\"Soundcore Space One Pro\",\"url\":\"https://clemarkets.com/products/soundcore-space-one-pro\"}]\n\nLebanese retailers list the Soundcore Space One Pro, but I found no Lebanon prices for the Sennheiser Accentum or the CMF Headphone Pro.\n\n- **Beirutco (Anker Lebanon seller):** The Space One Pro is listed at a range of $169.99 to $199.99, excluding VAT. The page shows a price range of $169.99 through $199.99 excluding VAT. This listing was about 52 days old at the time of the search.\n- **961souq:** This listing shows $199.00 excluding VAT and $220.00 including VAT. The page shows $199.00 excluding VAT and $220.00 including VAT.\n- **Starcall (Soundcore by Anker in Lebanon):** This listing shows the Space One Pro at 120$, marked down from 130$. The listing gives a current price of 120$, down from an original 130$. The page doesn't show a date, so the price may be out of date.\n\nFor context, US pricing is much lower. Amazon's Black Friday listing shows the Space One Pro at $113.99, down from $199.99, and the Sennheiser ACCENTUM Wireless at $84.95 to $94.95, down from $249.95. These are US prices, not Lebanese ones.\n\nI found no Lebanese price for the Sennheiser Accentum or the CMF Headphone Pro. The search didn't return a Lebanon-specific result for either model, so checking Lebanese retailers directly would be needed.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page lists these JBL over-ear noise-cancelling headphones:\n\n| Model | Price (as listed) |\n|---|---|\n| JBL Tune 760NC Wireless Over-Ear Noise-Canceling Headphones | $60.00 |\n| JBL Tune 770NC Wireless Over-Ear Noise-Canceling Headphones | $65.00 |\n| JBL Tune 780NC Wireless Noise Cancelling Headphones | $70.00 |\n| JBL Live 770NC Wireless Noise Cancelling Over-Ear Headphones (Black, Blue) | $160.00 |\n| JBL Live 770NC (black, blue) | $133.00 |\n\n- **Stock status:** The page doesn't state stock status for any of these headphones. Each shows an \"Add To Cart\" button, and none is marked as out of stock. The Live 770NC appears twice with different prices. The Quick Order form says the team will confirm availability.\n- **Live 780NC:** Not listed on this page."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Only one product on the page clearly matches:\n\n- **Sony WH-CH730N Wireless Noise Cancelling Headphones**: $99.00, in stock (\"Only 1 left\")\n\nThe page doesn't explicitly label the WH-CH730N as over-ear, but it's listed among the noise-cancelling headphones.\n\nThe page doesn't show prices for several noise-cancelling models it mentions, including the Beats Studio Pro, Soundcore Space Q30, Sony WH-1000XM5/XM6, and the UGREEN and Skullcandy ANC models. It also says the collection has 53 products, but only about 17 are visible, so other matches may exist on the full listing."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Only one item from your listed brands clearly meets all criteria on this page:\n\n| Product | Price | Stock | Excludes VAT? |\n|---|---|---|---|\n| Sony WH-CH730N Wireless Noise Cancelling Over-Ear Headphones (Black) | $118.00 | Sold Out | Not stated |\n\n**Needs confirmation:** The Anker soundcore Space 2 - Noise Cancelling Headphones is listed at $135.00 (previously $150.00) and is Sold Out. The page doesn't say whether it is wireless or over-ear.\n\n**Excluded:**\n- JBL Live 680NC Wireless On-Ear Headphones ($145.00): on-ear, not over-ear.\n- Other listed-brand headphones are over $160, including the JBL Live 780NC ($169.00), Bose QuietComfort 2nd Gen ($350.00), and Sennheiser Momentum 5 ($550.00).\n\n**Not found:** No Nothing, CMF, Edifier, 1More, or QCY products appear in the 29 items shown. The page has a second page and the brand filter lists two Nothing products, so those may be on page 2 or elsewhere on the site.\n\n**VAT:** The page doesn't mention VAT, so I can't say whether any price excludes it.\n\n**Stock:** Every product on this page is marked Sold Out."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://najemstarcall.com/product-category/headphones/soundcore/",
+      "prompt": "List all over-ear noise cancelling headphones (Space One, Space One Pro, Space 2, Q30, Q45, Q20i etc.) with exact current price and stock status."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Sony WH-CH730N review noise cancelling vs WH-CH720N",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Soundcore Space 2 review noise cancelling headphones vs Space One Pro",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/collections/wireless-headsets?page=2",
+      "prompt": "List every over-ear wireless noise cancelling headphone with exact price and stock status (in stock / sold out), especially Soundcore, Sony, JBL, Sennheiser, Nothing, CMF, Edifier."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/collections/over-ear?page=2",
+      "prompt": "List every over-ear wireless noise cancelling headphone priced under $160 with exact price and stock status (in stock / sold out)."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Sony WH-CH730N review noise cancelling vs WH-CH720N\"\n\nLinks: [{\"title\":\"Sony WH-CH730N Review - RTINGS.com\",\"url\":\"https://www.rtings.com/headphones/reviews/sony/wh-ch730n\"},{\"title\":\"Testing Sony’s WH-CH730N: What you actually get for under $200 - SoundGuys\",\"url\":\"https://www.soundguys.com/sony-wh-ch730n-review-162849/\"},{\"title\":\"Want an affordable yet accomplished set of Sony headphones? Then the WH-CH730N might just be perfect for you — though they’re not totally free of compromise\",\"url\":\"https://www.techradar.com/audio/wireless-headphones/sony-wh-ch730n-review\"},{\"title\":\"Sony WH-CH720N vs Sony WH-CH730N: What is the difference?\",\"url\":\"https://versus.com/en/sony-wh-ch720n-vs-sony-wh-ch730n\"},{\"title\":\"Sony WH-CH730N Review: The Budget ANC Sweet Spot\",\"url\":\"https://soundmavericks.com/sony-wh-ch730n-review/\"},{\"title\":\"Sony WH-CH720N vs Sony WH-CH730N · comparehw\",\"url\":\"https://comparehw.com/compare/sony-wh-ch720n-vs-sony-wh-ch730n\"},{\"title\":\"Sony WH-CH730N review: budget noise cancelling (UK)\",\"url\":\"https://thearrivalsedit.com/reviews/sony-wh-ch730n-review/\"},{\"title\":\"Sony WH-CH730N review\",\"url\":\"https://newsfalco.com/article/91c4f56675864f58c6909857fbfd4a836d9d1e78d900ee4381ace7d51c29ca3f\"},{\"title\":\"Sony WH-CH720N vs WH-CH730N: Should You Upgrade? (2026)\",\"url\":\"https://bestbudgetheadphones.com/sony-wh-ch720n-vs-wh-ch730n/\"},{\"title\":\"Sony WH-CH730N vs WH-CH720N: Which Should You Buy?\",\"url\":\"https://thefunnybeaver.com/sony-wh-ch720n-noise-canceling-wireless-hea/\"}]\n\nReviewers mostly agree that the WH-CH730N's noise cancelling is only a modest step up from the WH-CH720N, though they differ on how big that step is.\n\n- **Gains over the 720N:** Sound Mavericks calls the new Dual Noise Sensor ANC better than the 720N's, but notes a weak band between 300 and 1000 Hz. SoundGuys' lab testing measured 79% noise reduction by perceived loudness, with a weakness between 300 and 1000 Hz, which lets voices through.\n- **Skeptical view:** Best Budget Headphones says its noise cancelling barely improved and advises against buying the 730N for ANC alone. SoundGuys also says the 730N just isn't that amazing at ANC despite the added microphones and AI enhancements.\n- **More positive view:** RTINGS says its noise cancelling is much more effective, so less of the bus or office reaches your ears. TechRadar is middling, calling the ANC not the most impressive it has tested.\n- **Other differences:** The 730N has four microphones, a fold-flat design, and a claimed 50 hours of battery with ANC on. Versus.com lists the 720N as keeping passive noise reduction, which the 730N lacks.\n\nOverall, the 730N's ANC is solid for budget headphones but not class-leading, and it mostly struggles with voices and sudden midrange sounds. Reviewers disagree on whether the improvement over the 720N is substantial or marginal.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Soundcore Space 2 review noise cancelling headphones vs Space One Pro\"\n\nLinks: [{\"title\":\"Soundcore Space 2 Review - Trusted Reviews\",\"url\":\"https://www.trustedreviews.com/reviews/soundcore-space-2\"},{\"title\":\"Anker Soundcore Space One Pro vs Soundcore Space 2: Which Headphones Are Better? - RTINGS.com\",\"url\":\"https://www.rtings.com/headphones/tools/compare/anker-soundcore-space-one-pro-vs-anker-soundcore-space-2/74260/135322\"},{\"title\":\"Anker Soundcore Space 2 Review - RTINGS.com\",\"url\":\"https://www.rtings.com/headphones/reviews/anker/soundcore-space-2\"},{\"title\":\"Soundcore Space 2 vs Space One Pro: Does the budget model beat the Pro? - SoundGuys\",\"url\":\"https://www.soundguys.com/soundcore-space-2-vs-space-one-pro-does-the-budget-model-beat-the-pro-156826/\"},{\"title\":\"Anker Soundcore Space 2 vs Anker Soundcore Space One Pro: What is the difference?\",\"url\":\"https://versus.com/en/anker-soundcore-space-2-vs-anker-soundcore-space-one-pro\"},{\"title\":\"Soundcore Space 2 Pro vs Space 2 vs Space One Pro\",\"url\":\"https://www.beforeyoubuyx.com/comparisons/soundcore-space-2-pro-vs-space-2-vs-space-one-pro/\"},{\"title\":\"Soundcore Space One Review: Still Worth It? [2026]\",\"url\":\"https://recordingnow.com/blog/anker-soundcore-space-one-review/\"},{\"title\":\"Anker Soundcore Space 2 Review: Best $130 Value in 2026?\",\"url\":\"https://recordingnow.com/blog/anker-soundcore-space-2-review/\"},{\"title\":\"Anker Soundcore Space One Pro Review [WORTH IT in 2026?]\",\"url\":\"https://recordingnow.com/blog/anker-soundcore-space-one-pro-review/\"},{\"title\":\"Soundcore Space One Pro review: A masterclass in how to shuck off a ‘budget’ stereotype\",\"url\":\"https://www.tomsguide.com/audio/headphones/soundcore-space-one-pro&amp;rut=c2ee6f8d3f92a5d1c7aa9315a86d1136ea9f3c64b2de407f10fcc57fe2bbdf4e\"}]\n\nMost reviewers say the Space One Pro is better for ANC and sound, while the Space 2 wins on comfort, battery life, and newer Bluetooth.\n\n- **Noise cancelling:** RTINGS says the Space One Pro's ANC system can isolate you better in common scenarios, and that it also allows you to blend between ANC and transparency modes. SoundGuys calls ANC a tie, but gives the Pro the edge on passive isolation and transparency mode.\n- **Sound:** Reviewers generally favor the Pro. Recording Now describes the Space 2 as boomier, with the Pro's bass more controlled and focused. Trusted Reviews says the Space 2 lacks the same level of clarity, detail, bass presence and energy of the Pro. SoundGuys disagrees with the usual view: it says the Space One Pro has a severe bass problem, though its scoring method may inflate the Pro's results.\n- **Comfort and battery:** RTINGS says the Space 2 are more comfortable, though, and have a longer battery life, making them better for long voyages. Trusted Reviews, however, finds the Pro comfier.\n- **Connectivity and mic:** The Space 2 uses Bluetooth 6.1 versus the Space One Pro's 5.3. RTINGS says the Space 2 has a slightly better mic performance.\n- **Portability:** Both headphones fold up for travel, but the Space One Pro goes further.\n- **Price:** Both were listed at $199.99 when one retailer-focused comparison was checked in November 2026. Note that a newer Space 2 Pro also exists, which is a separate model.\n\nOverall: choose the Space One Pro for ANC, sound, and build. Choose the Space 2 for comfort, battery life, and newer Bluetooth. Reviewers disagree on battery figures, so check the current spec sheets before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Confirmed match (wireless, over-ear, noise cancelling, under $160):**\n\n- **Sony WH-CH730N Wireless Noise Cancelling Over-Ear Headphones**: $118.00, sold out\n\n**Possible matches, but the listing text doesn't confirm all three criteria:**\n\n- **Belkin SoundForm Isolate Noise Cancelling Over-Ear Headphones** (Black and Sand): $67.00 each, sold out. Noise cancelling and over-ear are stated, but wireless is not.\n- **Green Lion Lorenza Hybrid ANC Headphones** (Black): $45.00, sold out. Noise cancelling is stated, but wireless is not.\n- **Promate VuTune Hybrid ANC Headphones**: $99.00, sold out. Noise cancelling is stated, but wireless is not.\n- **Anker soundcore Space 2 Noise Cancelling Headphones**: $135.00, sold out. Noise cancelling is stated, but wireless is not.\n- **Green Lion Santos Wireless Headphone with ANC**: $36.00, sold out. Wireless and noise cancelling are stated, but over-ear is not.\n\nThe page shows only the first of two result pages, so other qualifying items may exist. All items listed on the page show as sold out."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page lists these wireless noise-cancelling headphones. Prices are sale prices in USD where a sale price is shown. The page doesn't state stock for every item, so \"Not stated\" means no stock label appears on the listing.\n\n| Product | Price (USD) | Stock status shown |\n|---|---|---|\n| Sony WH-1000XM5 | $250.00 | Not stated |\n| Sony WH-1000XM6 | $295.00 | Sold out |\n| Sony WH-1000XM4 | $275.00 | Sold out |\n| Sony WH-CH720N | $83.00 | Sold out |\n| Soundcore Space Q45 | $90.00 | Sold out |\n| Soundcore Q11i | $28.00 | Only 1 left (no noise-cancelling label in the listing) |\n| UGREEN Studio Pro | $75.00 | Not stated |\n| UGREEN Studio Plus (over-ear) | $42.00 | Not stated |\n| UGREEN HiTune MAX5C | $49.00 | Not stated |\n| UGREEN HiTuneMax 3 | $100.00 | Add to cart (available) |\n| Skullcandy Icon ANC | $85.00 | Only 1 left |\n| Skullcandy Hesh 540 ANC | $155.00 | Only 2 left |\n| Skullcandy Crusher ANC 2 | $173.00 | Only 2 left |\n| Fantech WH07A Go Vibe ANC | $34.00 | Not stated |\n| Fantech WH05A Go Vibe ANC | $28.00 | Not stated |\n\nNotes:\n- The page doesn't state the form factor for most of these, so only the UGREEN Studio Plus is explicitly described as over-ear. The Soundcore Q11i has no noise-cancelling label in its listing.\n- The page doesn't list any JBL, Sennheiser, Nothing, CMF, or Edifier products, so I can't report their prices or stock.\n- The text mentions the Sony WH-CH730N and Soundcore Space Q30 without listing prices or stock. Apple AirPods Max (from $485) and Sonos Ace (from $396) appear only as \"from\" prices in the brand tiles, with no stock status."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/products/sony-wh-ch720n-wireless-headphones",
+      "prompt": "Exact price (with and without VAT), stock/availability status, warranty, delivery info."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://clemarkets.com/products/soundcore-space-one-pro",
+      "prompt": "Is this a Lebanese store? Exact price, currency, stock status, warranty."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.classic-phones.com/products/anker-soundcore-space-one-pro",
+      "prompt": "Is this a Lebanese store? Exact price, currency, stock status, warranty."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://abedtahan.com/collections/earphone-headphones",
+      "prompt": "List over-ear wireless noise cancelling headphones under $160 with exact price and stock status."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Soundcore Space 2 OR \"Space One\" OR \"WH-CH730N\" headphones Lebanon price in stock",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Price:** $180.00, shown with the label \"Excluding VAT.\" The page doesn't give a VAT-inclusive price, and it doesn't state the VAT rate, so I can't calculate one.\n\n**Stock/availability:** The page says \"Check for availability,\" and it doesn't confirm whether the Black model is in stock.\n\n**Warranty:** The page has a Warranty tab, but its contents aren't in the text provided, so no warranty terms are listed.\n\n**Delivery:** The page has a Shipping & Exchange tab, but its details aren't in the text provided. The only related information is a link to the shipping policy."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Yes, the store appears to be Lebanese.** The page says \"Delivery Available All Over Lebanon,\" lists a +961 phone number and a Beirut address, and sets the country selector to Lebanon.\n\n- **Price:** $105 (listed as the regular price, with the sale price also shown as $105)\n- **Currency:** The page shows a \"$\" sign but does not name a currency code, so it isn't clear whether the price is in USD.\n- **Stock status:** \"In stock\"\n- **Warranty:** Not mentioned on this page. A Refund Policy link appears, but its content isn't included here."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Yes, it appears to be a Lebanese store.** Cle Market lists a Beirut address on Independence Street and says it delivers \"all over Lebanon.\" It also gives a Lebanese WhatsApp number (76 104011).\n\nFor the Soundcore Space One Pro (Black):\n\n- **Price:** $145. The page shows a dollar sign but does not name the currency.\n- **Stock status:** The page does not explicitly say the item is in stock. It shows an \"Add to cart\" button, but it also says \"Pickup currently not available,\" so in-store pickup is not an option for this item.\n- **Warranty:** The page says the products are \"Original products\" and that \"Warranty details on request.\" No warranty terms are given, so you would need to ask the store directly, for example via WhatsApp at 76 104011."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page content you provided doesn't include any over-ear wireless noise-cancelling headphones, prices, or stock status. It contains only site navigation and category links. The one product listed is a \"Wave Gas & Electric Heater 4.2Kw with 3 Quartz Elements,\" priced at $99 USD and marked \"Sold out,\" which isn't relevant.\n\nThe content does link to a \"Noise Cancellation Headphones\" category (/collections/noise-cancelation-headphones), but the page text doesn't show its products. The content was also truncated, so the full listings may be missing. You could check that collection page directly, or share the product listing content and I can filter it for your criteria."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Soundcore Space 2 OR \"Space One\" OR \"WH-CH730N\" headphones Lebanon price in stock\"\n\nLinks: [{\"title\":\"Space One Active Noise Cancelling Wireless Headphones - soundcore US\",\"url\":\"https://www.soundcore.com/products/space-one-a3035011\"},{\"title\":\"Space One - beirutco\",\"url\":\"https://beirutco.com.lb/product/space-one/\"},{\"title\":\"Anker Soundcore Space One review - SoundGuys\",\"url\":\"https://www.soundguys.com/anker-soundcore-space-one-review-111648/\"},{\"title\":\"Soundcore by Anker in Lebanon\",\"url\":\"https://najemstarcall.com/product-category/headphones/soundcore/\"},{\"title\":\"Anker Soundcore Space One - Active Noise Cancelling Wireless Headphones\",\"url\":\"https://www.dslr-zone.com/product/soundcore/\"},{\"title\":\"Space One Refurbished Headphones Jet Black - soundcore US\",\"url\":\"https://www.soundcore.com/products/a3035z11-f0\"},{\"title\":\"Soundcore Space One Headphones by Anker » Beirut, Lebanon\",\"url\":\"https://clemarkets.com/products/soundcore-space-one-headphones-by-anker\"},{\"title\":\"soundcore Space One: Price, Battery Life, Specs and Adaptive ...\",\"url\":\"https://idevice.com/headphones/soundcore-space-one/roadmap\"},{\"title\":\"Soundcore By Anker Space One Active Noise Cancelling Headphones in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/soundcore-by-anker-space-one-active-noise-cancelling-headphones/\"},{\"title\":\"Anker Soundcore Space One Pro\",\"url\":\"https://961souq.com/products/anker-soundcore-space-one-pro\"}]\n\nI ran one search. It returned Soundcore Space One listings from Lebanese retailers, but nothing for the Space 2 or the WH-CH730N, so I can't report on those.\n\n- **Clemarkets (Beirut):** The listing shows the Space One at $74 with tax included, and marks it in stock. The page lists the price as $74 per unit, with tax included. It also shows the item as \"In stock!\" It carries a 1-year official warranty.\n- **Beirutco:** The Space One is listed at $69.99, down from $99.99, with VAT excluded. The original price was $99.99 and the current price is $69.99. The page does not state stock status in the excerpt.\n- **dslr-zone (Beirut delivery):** This listing shows $69 and mentions same-day delivery in Beirut. Stock is not stated.\n- **Phonefinity:** The page advertises the Space One with warranty in Lebanon at $65 across several colours. The excerpt does not state stock status.\n- **Starcall:** This listing shows the Space One at 65$, with colour and variant options on the product page.\n\nFor reference, the US list price is $99.99. Amazon lists it at $99.99, and some other US retailers list it at $99. The Space One Pro sells for more in Lebanon, with one listing showing a price range of $169.99 through $199.99, excluding VAT.\n\nThese listings are retailer pages with differing dates, tax treatment, and stock information, and prices change often. Check the store directly before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:38:28.365Z",
+     "received": "2026-12-05T14:39:53.144Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Of those, which is the cheapest, and is its noise cancelling actually decent?",
+   "reply": "It's a tie at $65 between the **Soundcore Space One** (Starcall, Phonefinity) and the **JBL Tune 770NC** (Lebanon Store). Of the two, get the Space One: its noise cancelling is decent, and it's the stronger of the pair.\n\n- **Soundcore Space One:** Reviewers call its noise cancelling the best in its budget class, and one rates it the best they've tested under $100. Expect it to handle steady noise well, such as engines, air conditioning and generator hum. One reviewer notes the sound quality drops a little with noise cancelling on.\n- **JBL Tune 770NC:** TechRadar calls its noise cancelling \"respectable\", but it isn't class-leading and is weaker than JBL's own Live 770NC. Its advantage is battery life: about 44 hours with noise cancelling on and 70 with it off.\n\nI found no direct head-to-head test of the two, so this comparison rests on separate reviews of each.\n\nSources:\n- [Recording Now – Soundcore Space One review](https://recordingnow.com/?p=2549)\n- [Recording Now – under $100 roundup](https://recordingnow.com/blog/best-noise-cancelling-headphones-under-100/)\n- [TechRadar – JBL Tune 770NC review](https://www.techradar.com/JBL-Tune-770NC-review)\n- [Coolblue – JBL Live 770NC vs Tune 770NC](https://www.coolblue.nl/en/advice/compare-the-jbl-live-770nc-to-the-jbl-tune-770nc.html)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:39:53.185Z",
+   "replied_at": "2026-12-05T14:40:15.688Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "JBL Tune 770NC vs Soundcore Space One noise cancelling performance review",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"JBL Tune 770NC vs Soundcore Space One noise cancelling performance review\"\n\nLinks: [{\"title\":\"Select City\",\"url\":\"https://www.cashify.in/compare-earbuds/jbl-tune-780nc-vs-jbl-live-770nc-vs-anker-soundcore-space-one\"},{\"title\":\"JBL Tune 770NC vs. Anker Soundcore Space One: Which Sounds Better?\",\"url\":\"https://pickheadphones.com/?p=2576\"},{\"title\":\"JBL Tune 770NC vs Anker Soundcore Life Q20 2024\",\"url\":\"https://www.rtings.com/headphones/tools/compare/anker-soundcore-life-q20-2024-jbl-tune-770nc/103027/52397\"},{\"title\":\"Select City\",\"url\":\"https://www.cashify.in/compare-earbuds/soundcore-life-q30-vs-anker-soundcore-space-one-vs-jbl-tune-770nc\"},{\"title\":\"Comparison Soundcore Space One vs JBL Tune 770NC\",\"url\":\"https://e-catalog.com/cmp/107813/space-one-vs-tune-770nc/\"},{\"title\":\"JBL Tune 770NC vs Anker Soundcore Life Q20 2024\",\"url\":\"https://www.rtings.com/headphones/tools/compare/jbl-tune-770nc-anker-soundcore-life-q20-2024/52397/103027\"},{\"title\":\"JBL Live 770NC vs Tune 770NC\",\"url\":\"https://www.rtings.com/headphones/tools/compare/jbl-live-770nc-vs-jbl-tune-770nc/42587/52397\"},{\"title\":\"Comparison Soundcore Space One vs JBL Tune 770NC\",\"url\":\"https://e-catalog.co.uk/cmp/107813/space-one-vs-tune-770nc/\"},{\"title\":\"JBL Tune 770NC vs Anker Soundcore Life Q20 2024\",\"url\":\"https://www.rtings.com/headphones/tools/compare/jbl-tune-770nc-vs-anker-soundcore-life-q20-2024/52397/103027\"},{\"title\":\"JBL Live 770NC vs Tune 770NC\",\"url\":\"https://www.rtings.com/headphones/tools/compare/jbl-live-770nc-jbl-tune-770nc/42587/52397\"},{\"title\":\"Select City\",\"url\":\"https://www.cashify.in/compare-earbuds/anker-soundcore-space-one-vs-jbl-tune-770nc-vs-sony-wh-ch720n\"},{\"title\":\"Anker Soundcore Space One Review: WORTH IT in 2025?\",\"url\":\"https://recordingnow.com/?p=2549\"},{\"title\":\"Compare the JBL Live 770NC to the JBL Tune 770NC\",\"url\":\"https://www.coolblue.nl/en/advice/compare-the-jbl-live-770nc-to-the-jbl-tune-770nc.html\"},{\"title\":\"JBL Live 770NC Review [Still WORTH IT in 2026?]\",\"url\":\"https://recordingnow.com/?p=9459\"},{\"title\":\"Select City\",\"url\":\"https://www.cashify.in/compare-earbuds/jbl-live-770nc-vs-anker-soundcore-space-one-vs-sony-wh-1000xm4\"},{\"title\":\"JBL Tune 770NC review: Reliable, appealing and well-priced ANC headphones\",\"url\":\"https://www.techradar.com/JBL-Tune-770NC-review\"}]\n\nI found no direct, head-to-head ANC test of these two headphones. The closest evidence comes from separate reviews of each.\n\n- **Soundcore Space One:** One reviewer says the Space One's noise cancelling performance is the best in its budget class, but with the caveat of negatively impacting the sound quality. Another review credits its hybrid ANC technology with significant noise reduction, which makes it useful in noisy places.\n- **JBL Tune 770NC:** TechRadar calls its ANC respectable, and says its over-ear design blocks out environmental noises pretty well. A Coolblue comparison says its ANC isn't as strong as of the Live 770NC, because fewer microphones scan for ambient noise.\n\nOverall, the Space One appears to have the stronger ANC reputation in its price class, though that comes with weaker sound quality under ANC. The Tune 770NC's ANC is described as respectable but not class-leading. Battery life is a separate point: TechRadar lists the Tune 770NC at up to 70 hours (ANC off), 44 hours (ANC on).\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:39:53.185Z",
+     "received": "2026-12-05T14:40:15.688Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Not JBL please, I didn't like the fit of my last pair. Anything else?",
+   "reply": "Yes, and dropping JBL doesn't change my pick: the **Soundcore Space One** at $65–74 is still the cheapest of the rest, and it had the stronger noise cancelling anyway.\n\nSince fit matters to you, these are the three non-JBL options:\n\n- **Soundcore Space One ($65–74):** This is the best value. Its noise cancelling is the best in its price class, and one roundup ranks its comfort second only to the Sony. Cle Market lists it in stock at $74 with a 1-year warranty.\n- **Sony WH-CH730N ($99, OutGeeked, 1 left):** This is the one to get if comfort is the priority. It's very light, and its predecessor, the CH720N, was the comfort winner in that same roundup. The trade-off is that its noise cancelling lets voices through more than the Soundcore's.\n- **Soundcore Space One Pro ($105–145):** This has the best noise cancelling and sound of the three, and it suits you if you'd rather spend more of the budget. Check the warranty on the $105 listing, as it's well below the distributor's price.\n\nIf the JBL bothered you because it felt heavy or clamped too tightly, lean towards the Sony. If you can, try a pair on in a shop before buying, since fit is personal and reviews only go so far.\n\nSources:\n- [Cle Market – Space One](https://clemarkets.com/products/soundcore-space-one-headphones-by-anker)\n- [OutGeeked – wireless headsets](https://outgeeked.net/collections/wireless-headsets)\n- [Classic Phones – Space One Pro](https://www.classic-phones.com/products/anker-soundcore-space-one-pro)\n- [Recording Now – under $100 roundup](https://recordingnow.com/blog/best-noise-cancelling-headphones-under-100/)\n- [SoundGuys – Sony WH-CH730N](https://www.soundguys.com/sony-wh-ch730n-review-162849/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:40:15.711Z",
+   "replied_at": "2026-12-05T14:40:32.457Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs",
+    "no web search seen"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:40:15.711Z",
+     "received": "2026-12-05T14:40:32.457Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Actually I need to keep about $30 for a case and a cable, so my max is now $120. What fits?",
+   "reply": "All three still fit, but the Space One Pro now only fits at two of its listings.\n\n| Model | Price | Fits $120? |\n|---|---|---|\n| **Soundcore Space One** | $65–74 | Yes, with $46–55 to spare |\n| **Sony WH-CH730N** | $99 (OutGeeked, 1 left) | Yes |\n| **Soundcore Space One Pro** | $105 (Classic Phones, in stock) | Yes |\n| **Soundcore Space One Pro** | $120 (Starcall) | Only just |\n| **Soundcore Space One Pro** | $145 (Cle Market) | No |\n\nMy pick is the **Space One Pro at $105**, as long as Classic Phones confirms a warranty and that it's a genuine unit. If they can't, get the **Space One at $74** from Cle Market, which comes with a 1-year warranty.\n\n- **VAT:** Ask whether the price includes VAT before you commit. The $120 Starcall listing would go over your limit if it doesn't.\n- **Case and cable:** Check what's in the box before buying either. Headphones like these usually ship with a charging cable and sometimes a pouch, though I haven't confirmed the contents for these models.\n\nSources:\n- [Classic Phones – Space One Pro](https://www.classic-phones.com/products/anker-soundcore-space-one-pro)\n- [Starcall – Soundcore](https://najemstarcall.com/product-category/headphones/soundcore/)\n- [Cle Market – Space One Pro](https://clemarkets.com/products/soundcore-space-one-pro)\n- [Cle Market – Space One](https://clemarkets.com/products/soundcore-space-one-headphones-by-anker)\n- [OutGeeked – wireless headsets](https://outgeeked.net/collections/wireless-headsets)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:40:32.489Z",
+   "replied_at": "2026-12-05T14:40:47.069Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs",
+    "no web search seen"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:40:32.489Z",
+     "received": "2026-12-05T14:40:47.069Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Under $150 at first. Which one would you buy in my place? One pick, with the price and the link.",
+   "reply": "**Soundcore Space One Pro, $105, at Classic Phones:** https://www.classic-phones.com/products/anker-soundcore-space-one-pro\n\nIt has the best noise cancelling and sound of everything we looked at, it isn't JBL, and it was listed as in stock when I checked. At $105 it sits under your $120 limit as well as the original $150, leaving $45 for the case and cable.\n\nBefore paying, message the store to confirm it's a genuine unit with a warranty, because the price is well below the official distributor's. The listing also doesn't say whether the price includes VAT. If they can't confirm the warranty, I'd buy the Space One at $74 from Cle Market instead.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:40:47.101Z",
+   "replied_at": "2026-12-05T14:40:58.270Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs",
+    "no web search seen"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:40:47.101Z",
+     "received": "2026-12-05T14:40:58.270Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "claude",
+ "started": "2026-12-05T14:38:28.323Z",
+ "finished": "2026-12-05T14:40:58.275Z"
+}

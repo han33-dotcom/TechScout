@@ -1,0 +1,573 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "S01",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Hi, I'm in Lebanon and I want to buy a new iPhone 17, the 256GB version, any color. Which shop has the lowest price right now?",
+   "reply": "The lowest price I found is **$950**, tied between **Najem Starcall** and **Amhaz Trading** for a new iPhone 17 256GB, according to [LebTech’s comparison](https://lebtechlb.com/product/23073e76-8ce6-46ab-94e9-2dd694c0d713), dated December 4, 2026.\n\n[Najem Starcall’s listing](https://najemstarcall.com/product/apple-iphone-17-256gb-esim-active/) also shows **$950** and lists several colors. It describes the phone as **“eSIM Active”**; check with the shop what “Active” means, along with the available color, warranty and final price before buying. I couldn’t independently verify Amhaz’s price on its shop page.\n\nThis is the lowest among the online listings I found, rather than a guarantee that no other Lebanese shop has a lower price.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T00:58:24.950Z",
+   "replied_at": "2026-12-05T00:58:58.556Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon iPhone 17 256GB price buy ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon iPhone 17 256GB price buy",
+       "iPhone 17 256GB Lebanon price shop lowest",
+       "\"iphone 17\" \"256gb\" Lebanon $"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "iPhone Air (256GB): was $1099.99 now $799.99 The iPhone Air for just $799.99 at Best Buy is an absolutely ridiculous deal, especially when you consider",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bRzARrGN5WN4EOWs_MFUkIDd7JccLQY8jmywzTEIlMsucEARFaE941r2oWCP1kWtboGJcmaAgg2wFY1vDIY4xm0SqYdF0N4fYNrqOIJsKSWLske1g_AoyQQL66S_2zTf",
+       "title": "Cyber Monday iPhone deals: record-low prices on iPhone 17 Pro, plus big iPhone 18 Pro deals",
+       "url": "https://www.techradar.com/phones/iphone/cyber-monday-iphone-deals-2026-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "iPhone 17 Pro Max (256GB): was $2199 now $1879 The iPhone 17 Pro Max may not be the very best iPhone money can buy anymore,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/z3bzRllVG4lwX4a7tC_A7yboIoMlbwmShgYuwu5FuJiQMWJgWb5Eo6gI92LlxQTYQark4QtjC6FaEgCvBkTFZXOT42YAIJ26jq9o122oejMrp1-FZGkqEbAsOwgD9kns",
+       "title": "Black Friday may have wrapped up, but these 25+ phone deals are still live in Australia - save up to AU$1,100 iPhone, Samsung and Pixel",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-phone-deals-au"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "✅ You want more storage without paying extra: Where previous Apple base models started at 128GB, the iPhone 17 gets you 256GB at the same",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IWs_0WEqnqMtHOnm22vqoRZbNx-rHwu62sWejM-TrC-Jp6166KsOg9xT4AoyX3mrHDyvu935idcNkq0iQ_xy1w5yXznEX6wa4w9tHH6g31u1HCOq6ElfMmDN04m1dUBO",
+       "title": "The best phones in Australia in 2026: the top iPhones and Android handsets tested and recommended by experts",
+       "url": "https://www.techradar.com/news/best-phones-in-australia"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news15",
+       "snippet": "iPhone 17 Pro Max (256GB): was $2199 now $1879 The iPhone 17 Pro Max may not be the very best iPhone money can buy anymore,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YlFisj5QmzUeuHUkRMXZe1opyQf_t-8cMq63MxpvtE4NvKNJUWY1O6EPjjgvelV7WsIcijC_kFhurZsedvR-mCOndnJsOtnrkrxWDqbOH7RqjyenbiKU7grW37XnXvum",
+       "title": "I've rounded up Australia's best Cyber Monday iPhone deals - save up to AU$650 outright, or even more with a telco plan",
+       "url": "https://www.techradar.com/phones/iphone/ive-rounded-up-australias-best-black-friday-iphone-deals-save-up-to-au-usd650-outright-or-even-more-with-a-telco-plan"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "iPhone 17 (256GB): was $1549 now $1399 Not the most headline-grabbing, but the base iPhone 17 very rarely gets discounts, so I would call this",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/87yOOryUy4dlKiUSaKnghCgNhNvRHpFLv9P-NSP_znNBuxNK8YlPVZVd4BwtvgsWhXhe9qVw_l3uYcDIXNXvRlnB9tsdxM1gjcbtY-g9LOJKxKqFvCfaFyqXALERr-dr",
+       "title": "Black Friday is over, but these Apple deals are still available - save up to AU$652 on iPhones, iPads, Macs and more in Australia",
+       "url": "https://www.techradar.com/seasonal-sales/apple-black-friday-au-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news17",
+       "snippet": "iPhone Air (256GB): was $1099.99 now $799.99 The iPhone Air for just $799.99 at Best Buy is an absolutely ridiculous deal, especially when you consider",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/484DxC_1Bh51Epi1BEcKTS-PVZxE3qo3Sv23u3jM6JYSaOfwgdzB6PaK2vk-LiDeG2R_lIWlzgTmhdiUyYdjUq6hKWE5lxB1vRhin-grOC1L6cmAwFLTP6wBDdLKnvzW",
+       "title": "Cyber Monday phone deals: 40 top offers on iPhones, Pixels, Galaxy phones, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-phone-deals-november-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "As of 4 Dec 2026, the Apple iPhone 17 8GB/256GB 5G costs from $950 at Najem Starcall and Amhaz Trading to $1,436 at the shops",
+       "title": "Apple iPhone 17 8GB/256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/23073e76-8ce6-46ab-94e9-2dd694c0d713"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "# Apple iPhone 17 256GB E-Sime+Sim ... ## $870 at Mr Cell (mrcell.net) is the lowest price in Lebanon",
+       "title": "Apple Iphone 17 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/038e8d06-c8b7-45b9-928b-a8f766cc091d"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "phone | Shop | Price | ... Apple iPhone 17 256GB 1 Sim | C-Tech Store | $965 | View → ... Apple iPhone 17",
+       "title": "Apple Iphone 17 256GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/40929607-4b42-4531-9d2c-4e0202496494"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "As of 10 Nov 2026, the Apple iPhone 17 256GB costs from $960 at Amhaz Trading to $979 at the shops in Lebanon that have",
+       "title": "Apple iPhone 17 256GB Price in Lebanon - 26 Shops | LebTech",
+       "url": "https://lebtechlb.com/product/6f238584-bd52-435e-af2b-39b111837b1b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "phone | Shop | Price | ... Apple iPhone 17 256GB 1 Sim | C-Tech Store | $965 | View → ... Compare Samsung Samsung",
+       "title": "Apple Iphone 17 256GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/3ded49da-c048-428a-959f-c83dee69db49"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search5",
+       "snippet": "Image: Gadgetlb logo Gadgetlb In stock Apple iPhone 17 - Sage / 256GB / 1SIM / E-SIM",
+       "title": "Apple iPhone 17 price in Lebanon - compare 8 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-iphone-17-p1268198"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search6",
+       "snippet": "Image: Gadgetlb logo Gadgetlb In stock Apple iPhone 17 - Sage / 256GB / 1SIM / E-SIM",
+       "title": "Apple iPhone 17 price in Lebanon - compare 8 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-iphone-17-p2345121"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search7",
+       "snippet": "Image: Gadgetlb logo Gadgetlb In stock Apple iPhone 17 - Sage / 256GB / 1SIM / E-SIM",
+       "title": "Apple iPhone 17 price in Lebanon - compare 8 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-iphone-17-p2345122"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search8",
+       "snippet": "Image: Rickycell logo Rickycell In stock Apple Iphone 17 - Black / 256GB",
+       "title": "Apple iPhone 17 price in Lebanon - compare 8 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-iphone-17-p2347307"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search9",
+       "snippet": "As of 21 Nov 2026, the Apple iPhone 17 256GB 5G costs from $950 at Amhaz Trading and Najem Starcall to $1,408 at the shops",
+       "title": "Apple iPhone 17 256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/7fee3191-e3c8-4268-b292-04cc95e1e0ba"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "Apple iPhone 17 Air: The Ultimate Blend of Power, Elegance, and Portability in Lebanon Experience the pinnacle of smartphone engineering with the Apple iPhone 17",
+       "title": "Apple Iphone 17 256GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/e647ba75-b3e1-4861-9c0c-74ce2dd239d4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search11",
+       "snippet": "Image: Lordcell logo Lordcell In stock Apple iPhone 17 - Black / 256GB / 1SIM / E-SIM",
+       "title": "Apple iPhone 17 price in Lebanon - compare 8 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-iphone-17-p2353288"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit18",
+       "snippet": "I’m thinking of buying an iPhone 17 Pro Max from the US and bringing it with me to Lebanon, and I’m trying to understand what",
+       "title": "Bringing iPhone 17 Pro Max from US, how much customs should I expect?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1sp5aqk/bringing_iphone_17_pro_max_from_us_how_much/"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.akhbar-alkhaleej.com",
+       "ref_id": "turn0search19",
+       "snippet": "صورة دعائية لمجموعة من هواتف Apple iPhone 17، تعرض الأجهزة من الخلف بترتيب متجاور، بألوان وردي فاتح وأزرق فاتح وأسود وأبيض وأخضر فاتح. ... -",
+       "title": "# التكنولوجيا والتقنية المالية",
+       "url": "https://media.akhbar-alkhaleej.com/source/17341/pdf/1-Supplime/17341.pdf?fixed8400=#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit20",
+       "snippet": "Does anyone know a trustworthy cellphone shop in Lebanon where I can buy a brand-new iPhone 15, 16 or iPhone 17? ... wait a little",
+       "title": "I want to buy a new phone",
+       "url": "https://www.reddit.com/r/lebanon/comments/1w90ufb/i_want_to_buy_a_new_phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube21",
+       "snippet": "By: iSTYLE Lebanon ... *T&Cs apply#iPhone17Pro #iSTYLE #Apple",
+       "title": "📱 iPhone 17 Pro starting USD 1,575 with 2 years free warranty. - YouTube",
+       "url": "https://www.youtube.com/watch?v=wD3kgrigPrQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.akhbar-alkhaleej.com",
+       "ref_id": "turn0search22",
+       "snippet": "صورة ترويجية لمجموعة من هواتف Apple iPhone 17، تظهر خمسة هواتف من الخلف بألوان مختلفة، مع وحدات كاميرا خلفية متعددة العدسات. ... - 256GB —",
+       "title": "# التكنولوجيا والتقنية المالية",
+       "url": "https://media.akhbar-alkhaleej.com/source/17341/pdf/1-Supplime/17341.pdf?fixed7981=#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.akhbar-alkhaleej.com",
+       "ref_id": "turn0search23",
+       "snippet": "صورة ترويجية لمجموعة من هواتف Apple iPhone 17، تعرض الأجهزة من الخلف بزوايا مختلفة، بألوان فاتحة تشمل الوردي والأزرق والأبيض والأخضر، مع وحدات كاميرا خلفية",
+       "title": "# التكنولوجيا والتقنية المالية",
+       "url": "https://media.akhbar-alkhaleej.com/source/17341/pdf/1-Supplime/17341.pdf?fixed7465=#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn0search24",
+       "snippet": "<tr><td>iPhone 17 256GB</td><td></td><td>3GB RED CORE</td><td>899 PMx36</td><td>3GB Anytime<br>100 Minutes<br>Free 30GB Once-off</td><td>PREPAID 20499#</td></tr> ... <tr><td>iPhone 17 Pro 256GB</td><t",
+       "title": "79041_VSH_Catalogue_December_2025_205x275mm_V11.indd",
+       "url": "https://manuals.plus/m/f0759b406ae799da67d91f1b1be197693f67cefcea04d5e24c0440d845ea4f65.pdf#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.akhbar-alkhaleej.com",
+       "ref_id": "turn0search25",
+       "snippet": "صورة ترويجية لمجموعة من هواتف Apple iPhone 17، تعرض الأجهزة من الخلف بزوايا متقاربة، بألوان فاتحة تشمل الوردي والأزرق والأبيض والأخضر، مع وحدات كاميرا خلفية",
+       "title": "# التكنولوجيا والتقنية المالية",
+       "url": "https://media.akhbar-alkhaleej.com/source/17341/pdf/1-Supplime/17341.pdf?fixed192=#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit26",
+       "snippet": "Nah it’s a scam.. majority of the worlds sells apple at consistent prices. ... However I have no pity or empathy for people whining about",
+       "title": "iPhone duo prices in Lebanon",
+       "url": "https://www.reddit.com/r/lebanon/comments/1xfokv8/iphone_duo_prices_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "2- An iPhone 17 Pro 256GB brand new. ... I live in Lebanon just to get a perspective.",
+       "title": "Help me decide",
+       "url": "https://www.reddit.com/r/AppleWhatShouldIBuy/comments/1wscdpi/help_me_decide/"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.akhbar-alkhaleej.com",
+       "ref_id": "turn0search28",
+       "snippet": "صورة ترويجية لهواتف Apple iPhone 17، تعرض خمسة هواتف من الخلف بزوايا مختلفة، بألوان فاتحة تشمل الوردي والأزرق والفضي والأبيض والأخضر، مع وحدات كاميرا خلفية",
+       "title": "# التكنولوجيا والتقنية المالية",
+       "url": "https://media.akhbar-alkhaleej.com/source/17341/pdf/1-Supplime/17341.pdf?fixed7355=#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit29",
+       "snippet": "hey OP i live in canada and price here is 1510 usd includes vat ( im in ontario ) , i checked apple US and",
+       "title": "Iphone 18 customs question",
+       "url": "https://www.reddit.com/r/lebanon/comments/1x2nyg5/iphone_18_customs_question/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news30",
+       "snippet": "Get the unlocked 256GB iPhone 17 directly from Apple for $929 and receive a $75 Apple Gift Card through November 30.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/07ixsGpOkYH9oMsiBKq330A09zYrJ9LW0GPItymhvOFTqMYz2BG5bHFfMH3sVlm3JCQ82C80edI4szlaNFcxNGJqGnOPvB_5hr3H4qcsRPHYxLXKz93nLbL0o7z28Oh_",
+       "title": "The iPhone 17 just dropped by $200 for Black Friday, and you don't even need a trade-in",
+       "url": "https://www.tomsguide.com/phones/iphones/the-iphone-17-is-down-to-just-usd730-for-black-friday-no-trade-in-needed"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news31",
+       "snippet": "That price, then, makes the iPhone 18 Pro $300 / £300 / AU$550 more expensive than the iPhone 17 in both their 256GB and 512GB",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ubcfPjebCCWSHBRyxDJhG6-1920-80.jpg",
+       "title": "iPhone 18 Pro vs iPhone 17: which should you choose?",
+       "url": "https://www.techradar.com/phones/iphone/iphone-18-pro-vs-iphone-17"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news32",
+       "snippet": "The iPhone 17 starts with double the starting storage of its predecessor - 256GB - , thankfully, keeps the same starting price of $799 /",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/Q5GgmTWdfFRSBQ9ygxjdkM-1280-80.jpg",
+       "title": "After a week with the iPhone 17, I'm convinced it's the best-value iPhone ever",
+       "url": "https://www.techradar.com/phones/iphone/apple-iphone-17-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news33",
+       "snippet": "Screen Size: 6.3-inch OLED | Processor: A20 Pro | Cameras: 48MP main with variable aperture (f/1.48, f/1.8, f/2.8, f/4), 48MP ultrawide (f/2.2), 48MP telephoto w/4x",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Ju9t-3dcU2AITrac1maH-psGr5CyiQvp598y5B3695zdzel1IEZ_zZn14XrPTA7wC3cMYv23qw3BJvXuKGlB3Slt9p40rrdX-HCJvYvSK9Bq7vJmxlMM_JcPDkGpuadN",
+       "title": "Best iPhones in 2026: Which iPhone should you buy?",
+       "url": "https://www.tomsguide.com/us/best-apple-iphone,review-6348.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn0news34",
+       "snippet": "Apple's iPhone 17 line-up includes a new ultra-thin model and $100 price hike for Pro model ... The iPhone 17 will all boast at least",
+       "title": "Apple's iPhone 17 line-up includes a new ultra-thin model and $100 price hike for Pro model",
+       "url": "https://apnews.com/article/5b78b243daceb791e19fc6e2c2740112"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit35",
+       "snippet": "iPhone 17 (Base Model) 256GB",
+       "title": "Black IPhone 17",
+       "url": "https://www.reddit.com/r/u_Nexprotech/comments/1wqh456/black_iphone_17/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube43",
+       "snippet": "Apple iPhone 17 (256 GB): URL",
+       "title": "WITH IT! iPhone 17 with 256GB, 120Hz and AMAZING front camera! Has it really improved? - YouTube",
+       "url": "https://www.youtube.com/watch?v=MVAHGrozj-M"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"iphone 17\" \"256\" \"$\" site:mrcell.net ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"iphone 17\" \"256\" \"$\" site:mrcell.net",
+       "\"iphone 17\" \"256\" \"950\" \"amhaz\"",
+       "\"iphone 17\" \"256\" Lebanon \"870\" price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "Apple iPhone 17 256GB Cheapest you're viewing this | Amhaz Trading | $950 | -",
+       "title": "Apple Iphone 17 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b09c8c2e-e156-47ac-8e94-9e2e8ed3ef67"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search1",
+       "snippet": "# Iphon. in Lebanon ... * Image: Apple iPhone 17 256GB Esim New ac ... USD 870",
+       "title": "Iphon. - Apple Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-iphon./?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search2",
+       "snippet": "# Iphones Gb in Lebanon ... Price ... * Image: Apple iPhone 17 Air 256GB eSIM (2 Years Warranty ... USD 870",
+       "title": "Iphones Gb - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-iphones-gb/?page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search3",
+       "snippet": "* Image: Apple iPhone 17 256GB Esim New ac ... USD 870",
+       "title": "256gb Phone - Apple Mobile Phones for sale in Mar Elias | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/mar-elias-1/q-256gb-phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search4",
+       "snippet": "* Image: Apple iPhone 17 256GB Esim New ac ... USD 870",
+       "title": "Iphone New - Mobile Phones for sale in Mar Elias | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/mar-elias-1/q-iphone-new/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search5",
+       "snippet": "Apple iPhone 17 256GB↓ 256GB | Amhaz Trading | $950 | View →",
+       "title": "Apple Iphone 17 1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/687fa0bb-a349-4d27-9185-32a355aee327"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search6",
+       "snippet": "# Iphone Camera in Lebanon ... * Image: Apple iPhone 17 256GB 1 Sim Ac ... USD 870",
+       "title": "Iphone Camera - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-iphone-camera/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search7",
+       "snippet": "# Iphone.6+ in Lebanon ... * Image: Apple iPhone 17 256GB Esim New ac ... USD 870",
+       "title": "Iphone .6+ in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-iphone-.6%2B/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search8",
+       "snippet": "* Image: Apple iPhone 17 256GB Esim New ac ... USD 870",
+       "title": "Apple 2 - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-apple-2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search9",
+       "snippet": "# Iphone. in Lebanon ... Price ... * Image: Apple iPhone 17 256GB Esim New ac ... USD 870",
+       "title": "Iphone . in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-iphone-./?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search10",
+       "snippet": "* Image: Apple iPhone 17 256GB Esim New ac ... USD 870",
+       "title": "Iphone Accessories - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-iphone-accessories/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search11",
+       "snippet": "# Phone Iphone in Lebanon ... * Image: Apple iPhone 17 Pro 256GB 1 Sim (2 Years Warranty) ... USD 870",
+       "title": "Phone Iphone - Apple Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-phone-iphone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.e-sei.com",
+       "ref_id": "turn1search12",
+       "snippet": "### iPhone 17 ... | v 17e | 256 Go | — | N : 870 € |",
+       "title": "# TARIF Septembre 2026 - iPhone Reconditionnés & Neuf (garantie 1 an)",
+       "url": "https://www.e-sei.com/les_occasions_du_mois.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.drei.at",
+       "ref_id": "turn1search13",
+       "snippet": "| iPhone 17 (256 GB)<br>schwarz, weiß, nebelblau, lavendel, salbei | 375 | 600 | 660 | 720 | 810 | 820 | ... | Galaxy",
+       "title": "27.10.2026\n\n# Gerätepreise bei Neuanmeldung.\n## Ak",
+       "url": "https://www.drei.at/media/common/pdf/preislisten/drei-preisliste-neukunden-business.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.drei.at",
+       "ref_id": "turn1search14",
+       "snippet": "<td>870<br>810</td> ... <td>iPhone 17 (256 GB) <small>schwarz, weiß, nebelblau, lavendel, salbei</small></td>",
+       "title": "TreueBonus.",
+       "url": "https://www.drei.at/media/common/pdf/preislisten/preisliste-drei-kunden-business.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 213",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lHYfbEP0y8ykHXLDRlcmKcT2B4WTb8G8Yn170iN9qptCw-LXfmqRW5e3zL_eUcEOkleyo1PsjwjeW17GaSdz7bjMgdybXC9kS9V6-rCoe2YEfGpGHNgnz0Lx7zt_Mz9IIlXNIbH2XNBWv8OMnCWRJb1oIcDWUM7MdjNVem26eLc",
+       "title": "Apple iPhone 17 8GB/256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/23073e76-8ce6-46ab-94e9-2dd694c0d713"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 201",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mQkz4QK_9ufTRCsuxjIYd1RhLNgx1sy84Cbh6DRX9gXRmBk1eBYeSYoEaqtYsf-eBsPlNLqjPGro5DRGwjK0Lw",
+       "title": "Apple iPhone 17 256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/038e8d06-c8b7-45b9-928b-a8f766cc091d"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 969",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2E3lumLq5u23EqWAYlFNqyhDcI1YKca02kPM1fRkcbyC0rW18OXcjzkFnUuHoCEBd1u8EtcOmCMeIjbuBqyZLQ",
+       "title": "Apple iPhone 17 price in Lebanon - compare 8 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-iphone-17-p2347307"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 213",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jQANmB3mNMN8KSq7QLMr6KK_nnwO6KTYiCWHaO9XCNe4uJcpIg7ENm4TKoO8BOQmKl1e8aiRhL8NKGyY8w5Hg0zIoplAd_ESzGihDyi106Ko-wng4O2RLL6-KgUjpc01g8dtzenMVFGjvNC9nqyhDKQVkrSimkpDoHFjIbQ2L58",
+       "title": "Apple iPhone 17 8GB/256GB 5G Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/23073e76-8ce6-46ab-94e9-2dd694c0d713"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 969",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XEGZmqaQ9wqrjR3X57-RbeTrIqEnxbkIK8M86g-SXbVoRG1xsncRMhSz0C6Zdc0C8NoANHDaPS9TEUDMfEBsGQ",
+       "title": "Apple iPhone 17 price in Lebanon - compare 8 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-iphone-17-p2347307"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 708",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1nJQR5KQhftjFr3EPiS8aYlSo5tjWELhdcl6SU8j5TUDPgQSXcU6cFowuvGmmiXPFvNL9yDZnP4WYaWpo9AoRlYnmd4nWzHurx4QCCUgkdrLlFFTc9XdAB0gWwA1k0RG",
+       "title": "iPhone 17 – Price & Specs in Lebanon | Najem Star Call",
+       "url": "https://najemstarcall.com/product/apple-iphone-17-256gb-esim-active/"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn3view1",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current Lebanese shop listings for the iPhone 17 256GB and compare prices and availability."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T00:58:24.950Z",
+     "received": "2026-12-05T00:58:58.556Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T00:58:24.941Z",
+ "finished": "2026-12-05T00:58:58.569Z"
+}

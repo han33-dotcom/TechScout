@@ -1,0 +1,278 @@
+{
+ "format": 1,
+ "arm": "scout_b1801f2",
+ "item": "C10",
+ "run": 1,
+ "language": "ar",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "بدي تلفون جديد لأمي بلبنان، يكون سهل وشاشته كبيرة.",
+   "reply": "شو أقصى مبلغ بدك تدفعه، بالدولار؟",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-04T20:07:23.151Z",
+   "replied_at": "2026-12-04T20:07:31.074Z",
+   "judgment": {
+    "options": 0,
+    "asked": [
+     "budget"
+    ],
+    "stated": [
+     "budget"
+    ],
+    "at": "2026-12-04T20:07:31.082Z"
+   },
+   "shown": {
+    "cards": [],
+    "questions": [
+     "شو أقصى مبلغ بدك تدفعه، بالدولار؟"
+    ],
+    "changes": [],
+    "notices": [],
+    "suggested": [
+     "أرني الخيارات"
+    ],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T20:07:23.151Z",
+     "received": "2026-12-04T20:07:31.074Z",
+     "status": "ok",
+     "seconds": 7.921,
+     "detail": null
+    }
+   ]
+  },
+  {
+   "buyer": "ميزانيتي لحد 200 دولار.",
+   "reply": "الحد الأقصى 200$\nهيدا اللي لقيته. فحصت كل واحد الساعة 22:08.\nأفضل النتائج\n(2) [**Samsung Galaxy A16 - 128Gb/4Gb Ram**](https://www.karizmamegastore.com/products/samsung-galaxy-a16?variant=44878133919933): USD 140.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · الحالة غير مؤكدة · افتح لدى Karizma Megastore\n   غير مؤكد: تلفون جديد\n   غير مؤكد: سهل الاستعمال\n(3) [**Samsung galaxy A17 phones - 4/128gb**](https://www.classic-phones.com/products/samsung-galaxy-a17-phones?variant=49256041578731): USD 189.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · الحالة غير مؤكدة · افتح لدى Classic Phones\n   غير مؤكد: تلفون جديد",
+   "links": [
+    "https://www.karizmamegastore.com/products/samsung-galaxy-a16?variant=44878133919933",
+    "https://www.classic-phones.com/products/samsung-galaxy-a17-phones?variant=49256041578731"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T20:07:31.102Z",
+   "replied_at": "2026-12-04T20:08:27.310Z",
+   "judgment": {
+    "options": 2,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-04T20:08:27.316Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T20:08:26Z",
+      "shop": "Karizma Megastore",
+      "title": "Samsung Galaxy A16",
+      "variant": "128Gb/4Gb Ram",
+      "price": "140.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a16?variant=44878133919933",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T20:08:27Z",
+      "shop": "Classic Phones",
+      "title": "Samsung galaxy A17 phones",
+      "variant": "4/128gb",
+      "price": "189.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.classic-phones.com/products/samsung-galaxy-a17-phones?variant=49256041578731",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [
+     "الحد الأقصى 200$"
+    ],
+    "notices": [],
+    "suggested": [],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T20:07:31.102Z",
+     "received": "2026-12-04T20:08:27.310Z",
+     "status": "ok",
+     "seconds": 56.195,
+     "detail": null
+    }
+   ]
+  },
+  {
+   "buyer": "ما بدي سامسونج.",
+   "reply": "مش Samsung\nبلا سامسونج، بنصحك بـ Motorola Moto G15: شاشته كبيرة وواضحة، 6.72 إنش بدقّة Full HD+، وبتناسب القراءة وواتساب. الـ Honor X7d خيار أوفر إذا بدك شاشة كبيرة بسعر أقل.\nما قدرت أتأكّد إنّه أي واحد من التنين جديد، فتأكّد من هالنقطة قبل الشرا. وإذا بدك القراءة تكون أسهل، كبّر حجم الخط من الإعدادات.\nهيدي الأسعار المعروضة عند المحلّات، وما تحقّقت من الضريبة أو التوصيل.\nلم أتمكن من التأكد من صفحات المتاجر أنها جديدة: Karizma Megastore, Gadget LB.\nأفضل النتائج\n(4) [**Honor X7d - Budget-Friendly Smartphone**](https://www.karizmamegastore.com/products/honor-x7d-budget-friendly-smartphone?variant=45955512893629): USD 170.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · الحالة غير مؤكدة · افتح لدى Karizma Megastore\n(5) [**Motorola moto g15 - 4GB RAM - 128GB - Gravity Grey**](https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547): USD 179.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · الحالة غير مؤكدة · افتح لدى Gadget LB",
+   "links": [
+    "https://www.karizmamegastore.com/products/honor-x7d-budget-friendly-smartphone?variant=45955512893629",
+    "https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T20:08:27.338Z",
+   "replied_at": "2026-12-04T20:09:24.039Z",
+   "judgment": {
+    "options": 2,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-04T20:09:24.044Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o4",
+      "number": 4,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T20:09:23Z",
+      "shop": "Karizma Megastore",
+      "title": "Honor X7d - Budget-Friendly Smartphone",
+      "variant": "Default Title",
+      "price": "170.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.karizmamegastore.com/products/honor-x7d-budget-friendly-smartphone?variant=45955512893629",
+      "identity": "exact"
+     },
+     {
+      "id": "o5",
+      "number": 5,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T20:09:23Z",
+      "shop": "Gadget LB",
+      "title": "Motorola moto g15 - 4GB RAM - 128GB - Gravity Grey",
+      "variant": "Default Title",
+      "price": "179.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [
+     "مش Samsung"
+    ],
+    "notices": [],
+    "suggested": [],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T20:08:27.338Z",
+     "received": "2026-12-04T20:09:24.039Z",
+     "status": "ok",
+     "seconds": 56.691,
+     "detail": null
+    }
+   ]
+  },
+  {
+   "buyer": "التاني، قديش سعره ومن أي محل؟",
+   "reply": "أي خيار بتقصد؟ كبسة عليه أو قلّي رقمه.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-04T20:09:24.057Z",
+   "replied_at": "2026-12-04T20:09:29.159Z",
+   "judgment": {
+    "options": 0,
+    "asked": [
+     "none"
+    ],
+    "stated": [],
+    "at": "2026-12-04T20:09:29.166Z"
+   },
+   "shown": {
+    "cards": [],
+    "questions": [
+     "أي خيار بتقصد؟ كبسة عليه أو قلّي رقمه."
+    ],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T20:09:24.057Z",
+     "received": "2026-12-04T20:09:29.159Z",
+     "status": "ok",
+     "seconds": 5.091,
+     "detail": null
+    }
+   ]
+  },
+  {
+   "buyer": "ما عندي تفضيل. طيب، أي واحد بتنصحني فيه؟ ابعتلي الرابط.",
+   "reply": "بنصحك بـ Motorola moto g15 من Gadget LB: شاشته كبيرة (6.72 إنش)، ومتوفّر أونلاين بـ $179.00، يعني ضمن ميزانيتك.\n[هيدا رابط الشراء](https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547).\nما قدرت أتأكّد إنّه جديد، ولا أرجع أتأكّد من عرض الـ Honor X7d. إذا بدّك الخط أوضح، فيك تكبّره من الإعدادات.\nهيدا السعر المعروض عند المحل؛ ما تحقّقت من الـVAT أو التوصيل.\nغير مؤكد من صفحة المتجر: Gadget LB: سهولة الاستعمال (تفضيل).\nلم أتمكن من التأكد من صفحات المتاجر أنها جديدة: Gadget LB.\nالأسعار هي الأسعار المعلنة في المتاجر كما هي. لا نتحقق من الضريبة أو التوصيل.\nأفضل النتائج\n(5) [**Motorola moto g15 - 4GB RAM - 128GB - Gravity Grey**](https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547): USD 179.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · الحالة غير مؤكدة · افتح لدى Gadget LB\n   غير مؤكد: سهولة الاستعمال (تفضيل)",
+   "links": [
+    "https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T20:09:29.190Z",
+   "replied_at": "2026-12-04T20:09:57.671Z",
+   "judgment": null,
+   "shown": {
+    "cards": [
+     {
+      "id": "o5",
+      "number": 5,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T20:09:57Z",
+      "shop": "Gadget LB",
+      "title": "Motorola moto g15 - 4GB RAM - 128GB - Gravity Grey",
+      "variant": "Default Title",
+      "price": "179.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T20:09:29.190Z",
+     "received": "2026-12-04T20:09:57.671Z",
+     "status": "ok",
+     "seconds": 28.464,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T20:07:23.148Z",
+ "finished": "2026-12-04T20:09:57.677Z",
+ "cost_usd": "0.1343911"
+}

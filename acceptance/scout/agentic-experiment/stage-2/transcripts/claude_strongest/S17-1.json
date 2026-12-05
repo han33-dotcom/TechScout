@@ -1,0 +1,359 @@
+{
+ "format": 1,
+ "arm": "claude_strongest",
+ "item": "S17",
+ "run": 1,
+ "language": "arabizi",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Baddi iPhone 15 128GB b lebnen, ay lon. Mesh mshkle eza mestaamal aw refurbished bas ykun bi halet mniha w el battery fo' el 85%. Max 550$.",
+   "reply": "L2it kam e3lan b lebnen bi albak l-budget, bas **wa7ad bas** kateb battery fo2 l-85%. Ma 2dert efta7 OLX mbashara (l-mawke3 aam yemna3ne), fa l-ma3lumet men nata2ej l-ba7s w ma fiyye akked eza l-e3lanet ba3don mawjudin.\n\n| E3lan (OLX) | Se3r | Mante2a | Battery | Mle7aza |\n|---|---|---|---|---|\n| \"iphone 15 128gb water proof orginel like new battery 89%\" | $530, negotiable | Borj el Barajneh | 89% | L-wa7id li byetaba2 ma3 kell shurutak |\n| \"Iphone 15 Light Blue 128GB Like New\" | $460 | Achrafieh | mesh mazkur | Arkhas wa7ad \"like new\", s2al 3an l-battery |\n| \"iPhone 15 128\" | $499 | Furn El Chebbak | mesh mazkur | Verified user, l-7ale mesh mazkura |\n| \"Iphone 15 - 128GB super clean\" | $540 | mesh wade7 | mesh mazkur | Shefto bas bi \"related ads\" |\n| \"iphone 15/128 Gb\" | $500 | Ghobeiry | mesh mazkur | Bala tafasil |\n| \"iphone 15 128gb\" | $450 | Barja, Chouf | mesh mazkur | Bala tafasil |\n\n**Nasi7te:** bballesh bi e3lan Borj el Barajneh, w l-se3r 2abel lal tafewod. Eza baddak twaffer, s2al sa7eb e3lan Achrafieh ($460) 3an l-battery health abel ma tenzal.\n\nFi kamen 3ardein barrat l-shurut:\n- **Open box, like new** men Iservice Cell (ma7al verified, Furn El Chebbak) b $559, ya3ne $9 fo2 l-budget.\n- E3lan b Saida b $500 bas l-battery 78%, fa ma byemshe.\n\nMa l2it refurbished rasme b lebnen. L-ma7allet (iStyle, Phonefinity, Beirutic, 3G Leb) 3am ybi3o jdid bas, b $770–$980.\n\n**Abel ma tedfa3, shuf b 2idak:**\n- **Battery:** Settings > Battery > Battery Health. L-iPhone 15 bi farje l-nesbe w 3adad l-cycles.\n- **Parts:** Settings > General > About. Eza fi \"Unknown Part\" 3al battery aw l-shashe, ya3ne mghayyarin w mesh asliyyin.\n- **iCloud:** khalli l-baye3 ya3mel sign out w reset 2eddemak.\n- **Jomrok:** jarreb khattak fi w t2akkad enno l-IMEI msajjal, la2an l-ajhze \"bala jomrok\" btetwa22af 3al shabake.\n\nSources:\n- [OLX Lebanon – Mobiles](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-mobiles/)\n- [OLX Lebanon – Apple \"15\"](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15/)\n- [OLX Lebanon – Apple \"15\" Beirut](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-15/)\n- [OLX Lebanon – \"for iphone\"](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-for-iphone/)\n- [OLX Lebanon – iPhone battery](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone-battery/)\n- [OLX Lebanon – iPhone 128gb Beirut](https://www.olx.com.lb/beirut/q-iphone-128gb/)\n- [OLX ad page (related ads: \"super clean\" $540)](https://olx.com.lb/ad/note-60-ultra-used-for-2-days-one-year-warranty-ID117058179.html)\n- [iStyle – iPhone 15](https://istyle.com.lb/collections/apl-ps-iphone-15)\n- [Phonefinity – iPhone 15 128GB](https://phonefinity.net/products/apple-iphone-15/)\n- [Beirutic – iPhone 15 128GB](https://beirutic.com/product/apple-iphone-15-128-gb-1-sim/)\n- [3G Leb – iPhone 15 128GB](http://www.3gleb.com/Products/ShowMobileDetails/3731)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:28:37.936Z",
+   "replied_at": "2026-12-05T14:30:26.800Z",
+   "searches": 14,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "iPhone 15 128GB used price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "iPhone 15 128GB OLX Lebanon used battery health",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "iPhone 15 128GB refurbished Lebanon price USD December 2026",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"iPhone 15 128GB OLX Lebanon used battery health\"\n\nLinks: [{\"title\":\"Apple iPhone 15 128GB Green iOS Smartphone - Used - 84% Battery Health Unlocked\",\"url\":\"https://www.ebay.com/itm/940135461654\"},{\"title\":\"iPhone 15 128GB UNLOCKED 88% battery health. Excellent condition.\",\"url\":\"https://www.ebay.com/itm/960197514855\"},{\"title\":\"Apple iPhone 15 128GB Black Unlocked - 99% Battery Health - Used\",\"url\":\"https://www.ebay.com/itm/820257858845\"},{\"title\":\"Apple iPhone 15 128GB Black Unlocked 80% Battery Health( Read Desc)\",\"url\":\"https://www.ebay.com/itm/860143830976\"},{\"title\":\"Apple iPhone 15 128GB - Excellent Condition - 85% Battery Health\",\"url\":\"https://www.ebay.com/itm/327431187249\"},{\"title\":\"Iphone Battery - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone-battery/\"},{\"title\":\"Used Apple iPhone 15 128GB Black Unlocked 100% Battery Very Good Condition\",\"url\":\"https://www.ebay.com/itm/168803380179\"},{\"title\":\"iphone 15 - Black - Unlocked 128gb - 82% Battery\",\"url\":\"https://www.ebay.com/itm/287767914524\"},{\"title\":\"Apple iPhone 15 128GB Black (Unlocked) 100% Battery Health - Very Good\",\"url\":\"https://www.ebay.com/itm/940008799602\"},{\"title\":\"Apple iPhone 15 - 128 GB - Black (Unlocked) 85% Battery Health, Phone Only\",\"url\":\"https://www.ebay.com/itm/800987495860\"}]\n\nThe search found one OLX Lebanon listing that matches, plus several eBay listings for the same phone.\n\n**OLX Lebanon:** A listing for an iPhone 15 128GB with 78% battery health, priced at USD 500 and marked for personal use, appears in Wastani, Saida. It is listed about three weeks before the page was indexed. That is the only OLX Lebanon iPhone 15 listing in these results, and the page doesn't show full seller details.\n\n**eBay listings (not in Lebanon):** These show a range of battery health values:\n- 100%, with zero cycles, listed as used.\n- 99%, with 131 cycles, priced at US $399 or best offer.\n- 88%, priced at US $450.\n- 85%, priced at US $310.\n- 84%, with a seller comment that the phone works well.\n- 82%, with 1,001 cycles, priced at US $355.\n- 80%, with 1,253 cycles, priced at US $449.95.\n\nThese are useful as price and battery benchmarks, but they are US listings and may not reflect Lebanese market prices.\n\nThe results don't include a battery-health standard for Lebanon or local price comparisons. For a sense of the local market, the OLX search page lists several other iPhone battery-replacement offers in Beirut.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"iPhone 15 128GB refurbished Lebanon price USD December 2026\"\n\nLinks: [{\"title\":\"Buy iPhone 15 128GB Blue Online in Beirut, Lebanon\",\"url\":\"https://istyle.com.lb/products/iphone-15-mtp43aa-a\"},{\"title\":\"Buy iPhone 15 at best price online in Lebanon\",\"url\":\"https://istyle.com.lb/collections/apl-ps-iphone-15\"},{\"title\":\"We Asked iPhone 15 Resellers In Lebanon How They're Charging, And Prices Are Insane\",\"url\":\"https://the961.com/we-asked-iphone-15-resellers-in-lebanon-how-theyre-charging/\"},{\"title\":\"15\\\" - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15%22/\"},{\"title\":\"Apple iPhone 15 128GB Best Price in Lebanon\",\"url\":\"https://mobileleb.com/products/apple-iphone-15-128gb\"},{\"title\":\"iPhone Lebanon - Beirutic\",\"url\":\"https://beirutic.com/product-tag/iphone-lebanon/\"},{\"title\":\"Apple iPhone 15 128GB Price In Lebanon. Mobile Phones & Tablets in Lebanon - 3gleb.com\",\"url\":\"http://www.3gleb.com/Products/ShowMobileDetails/3731\"},{\"title\":\"Apple iPhone 15 - 128GB Price in Lebanon - Phonefinity\",\"url\":\"https://phonefinity.net/products/apple-iphone-15/\"},{\"title\":\"23B 000A 00XM9\",\"url\":\"https://www.newegg.com/apple-iphone-15-6-1-lte-black/p/23B-000A-00XM9\"}]\n\nI found no refurbished iPhone 15 128GB listings priced in Lebanon. The results are mostly new-device prices, and the dates are unclear, so treat them as indicative.\n\n- **iSTYLE (official Apple reseller):** The product page lists the iPhone 15 128GB Blue at $797 USD, but it is marked out of stock. A collection page from the same retailer shows the iPhone 15 128GB Black at USD 979.\n- **Phonefinity:** Lists the 128GB model at $830 with a one-year warranty; the page's age is about 8 days.\n- **Mobileleb:** Shows $1,580 for the 128GB model, but the listing is temporarily out of stock.\n- **3G Leb:** Lists $900 with a one-year warranty.\n- **Beirutic:** Lists $770 on sale, down from $810.\n- **OLX Lebanon (used/secondhand):** Classifieds include a 128GB model at USD 600 that is listed as brand new sealed, and an open-box, like-new 128GB at USD 599. These are individual sellers, not refurbished stock.\n- **Refurbished (US reference):** Newegg lists a refurbished, fully unlocked 128GB iPhone 15 at $394.99, which is not a Lebanon price.\n\nThe only refurbished-specific source is the US Newegg listing, so I could not find a Lebanon refurbished price. The Lebanon price-breakdown article from The961 is about 1,165 days old, so I did not rely on it. For a true refurbished price in Lebanon, the next step would be to contact local resellers such as iSTYLE or Mobileleb directly.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"iPhone 15 128GB used price Lebanon\"\n\nLinks: [{\"title\":\"Buy iPhone 15 128GB Blue Online in Beirut, Lebanon\",\"url\":\"https://istyle.com.lb/products/iphone-15-mtp43aa-a\"},{\"title\":\"Apple iPhones for sale in Zahlé, Lebanon\",\"url\":\"https://www.facebook.com/marketplace/112173508800821/iphones/\"},{\"title\":\"Iphone - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone/\"},{\"title\":\"Iphone 128gb in Beirut, Classifieds in Beirut\",\"url\":\"https://www.olx.com.lb/beirut/q-iphone-128gb/\"},{\"title\":\"15 - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-15/\"},{\"title\":\"15\\\" - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15%22/\"},{\"title\":\"15 - Apple Mobile Phones for sale in Beirut\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-15/\"},{\"title\":\"Apple iPhone 15 128GB Price In Lebanon. Mobile Phones & Tablets in Lebanon - 3gleb.com\",\"url\":\"http://www.3gleb.com/Products/ShowMobileDetails/3731\"},{\"title\":\"iPhone Lebanon - Beirutic\",\"url\":\"https://beirutic.com/product-tag/iphone-lebanon/\"},{\"title\":\"Apple iPhone 15 - Storage: 128GB\",\"url\":\"https://961souq.com/products/apple-iphone-15\"}]\n\nUsed iPhone 15 128GB listings in Lebanon mostly ask about **$420 to $630 USD**, with a few higher. These are asking prices from classifieds, not confirmed sale prices.\n\n- **Lower end:** A used-or-unspecified iPhone 15 in Achrafieh, Beirut, is listed at USD 420, and a Ghobeiry, Beirut listing is at USD 500. A Chouf listing for a 128gb barely used unit asks USD 600.\n- **Middle:** A Light Blue 128GB unit described as \"Like New\" in Achrafieh is USD 460 in one listing. Other iPhone 15 listings in Beirut and Tripoli are around USD 630, with the Tripoli seller open to negotiation.\n- **Higher end:** Several 128GB listings are USD 610 with a single SIM, and one Beirut dealer lists a used iPhone 15 Pro 128GB at USD 650. The iPhone 15 Plus is priced higher, around $650 to $700 used.\n\nMany listings don't state whether the phone is used, new, or open-box, so condition should be checked before comparing. Some dealer pages also show new-unit prices: one Beirut retailer lists the iPhone 15 128GB at $875, and another shows $900.00 for the same model.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-iphone-15-128gb/",
+      "prompt": "List every listing for a regular iPhone 15 (NOT Pro, NOT Pro Max, NOT Plus, not 15e/16/14) with 128GB. For each: exact title, price in USD, location, date posted, battery health % if mentioned, condition (used/new/open box), and the listing URL. Include all of them, do not summarize."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15%22/",
+      "prompt": "List every listing for a regular iPhone 15 (NOT Pro, NOT Pro Max, NOT Plus) with 128GB. For each: exact title, price in USD, location, date posted, battery health % if mentioned, condition, and the listing URL. Include all of them."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone-battery/",
+      "prompt": "List every listing for a regular iPhone 15 (NOT Pro, NOT Pro Max, NOT Plus) with 128GB. For each: exact title, price in USD, location, date posted, battery health % if mentioned, condition, and the listing URL. Include all of them."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "\"iPhone 15\" 128GB used Lebanon store \"battery\" 90% OR 95% OR 100% price $ pre-owned",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"\"iPhone 15\" 128GB used Lebanon store \"battery\" 90% OR 95% OR 100% price $ pre-owned\"\n\nLinks: [{\"title\":\"Iphone Battery - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone-battery/\"},{\"title\":\"15 - Apple Mobile Phones for sale in Beirut\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-15/\"},{\"title\":\"iPhone 15 • Unlocked Refurbished\",\"url\":\"https://backmarket.com/en-us/l/iphone-15/a62c3211-77c2-415e-8eaf-68785c25095a\"},{\"title\":\"Iphone - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone/\"},{\"title\":\"15\\\" - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15%22/\"},{\"title\":\"15 - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-15/\"},{\"title\":\"Iphone 128gb in Beirut, Classifieds in Beirut\",\"url\":\"https://www.olx.com.lb/beirut/q-iphone-128gb/\"},{\"title\":\"Apple iPhone 15 - Used and Refurbished - Swappa\",\"url\":\"https://swappa.com/listings/apple-iphone-15\"},{\"title\":\"Apple iPhone 15 128GB Price In Lebanon. Mobile Phones & Tablets in Lebanon - 3gleb.com\",\"url\":\"http://www.3gleb.com/Products/ShowMobileDetails/3731\"}]\n\nI found no Lebanese listing for a used iPhone 15 128GB with a 90%, 95%, or 100% battery. The closest matches are asking prices from classified ads, not verified sales.\n\n- **Battery-specific listing:** An OLX Lebanon ad from Saida lists a 128GB model at USD 500 with 78% battery health, for personal use. Iphone 15 128 gb 78% battery health (personal use) USD 500\n- **Other used 128GB ads:** Beirut and other areas show used 128GB units around USD 500 to 650, with no battery figure given. One Beirut seller lists Used iphone 15 pro 128 gb Battery changed Featured USD 650, and another Beirut ad is for IPHONE 15 128GB 1 SIM USD 610.\n- **Higher battery health elsewhere:** A Metn listing shows iPhone 15 pro max 1tb 90% BATTERY USD 900, but that is a different model and storage size.\n- **Lowest prices seen:** Some listings are cheaper but have no condition details, such as iphone 15 128gb USD 450 in Chouf.\n- **Outside Lebanon:** Backmarket's US refurbished iPhone 15 128GB is listed at $372.00 before trade-in for a Fair-grade unit with a standard battery. Swappa's US used listings show several 128GB units with battery health of 90% to 100%, but no prices appeared in the results.\n\nPrices are in USD as listed and are not verified. Asking prices may be negotiable, and you should confirm battery health directly with the seller before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.dubizzle.com.lb/mobile-phones-accessories/mobile-phones/apple/q-iphone-15-128gb/",
+      "prompt": "List every listing for a regular iPhone 15 (NOT Pro, NOT Pro Max, NOT Plus, not 16/14) with 128GB. For each: exact title, price in USD, location, date posted, battery health % if mentioned, condition (used/new/open box), and the listing URL. Include all of them, do not summarize."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "REDIRECT DETECTED: The URL redirects to a location that was not fetched automatically.\n\n    Original URL: https://www.dubizzle.com.lb/mobile-phones-accessories/mobile-phones/apple/q-iphone-15-128gb/\n    Redirect URL (from the server's Location header — server-supplied, not verified): https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-iphone-15-128gb/\n    Status: 301 Moved Permanently\n\n    To complete your request, I need to fetch content from the redirected URL. Please use WebFetch again with these parameters:\n    - url: \"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-iphone-15-128gb/\"\n    - prompt: \"List every listing for a regular iPhone 15 (NOT Pro, NOT Pro Max, NOT Plus, not 16/14) with 128GB. For each: exact title, price in USD, location, date posted, battery health % if mentioned, condition (used/new/open box), and the listing URL. Include all of them, do not summarize.\""
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "dubizzle Lebanon iPhone 15 128GB battery 90% used",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "used iPhone 15 128GB Lebanon shop \"used\" OR \"pre-owned\" OR \"like new\" warranty Beirut price",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "ايفون 15 128 مستعمل لبنان سعر بطارية",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"dubizzle Lebanon iPhone 15 128GB battery 90% used\"\n\nLinks: [{\"title\":\"APPLE IPHONE 15 128GB USED EXCELLENT CONDITION 90% BATTERY LIFE NO SIM RESTRICTS\",\"url\":\"https://www.ebay.com/itm/307221986980\"},{\"title\":\"Apple iPhone 15 128GB Black Unlocked MTLV3LL/A - 90% Battery Excellent condition\",\"url\":\"https://www.ebay.com/itm/237156443656\"},{\"title\":\"Apple iPhone 15 128GB Unlocked Dual SIM Unlocked Excellent Condition Battery 90%\",\"url\":\"https://www.ebay.com/itm/920204670920\"},{\"title\":\"Apple iPhone 15 128GB Green Unlocked Excellent (90% Battery) Never Repaired\",\"url\":\"https://www.ebay.com/itm/267853526045\"},{\"title\":\"Apple iPhone 15 128GB Fully Unlocked - 90% and above battery - Excellent\",\"url\":\"https://www.ebay.com/itm/226267389975\"},{\"title\":\"Apple iPhone 15 - 128 GB - Black (Unlocked) - Excellent Condition\",\"url\":\"https://www.ebay.com/itm/318923031795\"},{\"title\":\"Apple iPhone 15 for sale in UAE\",\"url\":\"https://uae.dubizzle.com/classified/mobile-phones-pdas/mobile-phones/apple-iphone/s/model/iphone-15/\"},{\"title\":\"Apple iPhone 15 128GB Unlocked - Excellent -- 90%+ Battery\",\"url\":\"https://www.ebay.com/itm/386904772514\"},{\"title\":\"iPhone 15 - 128GB - Used and Refurbished - Swappa\",\"url\":\"https://swappa.com/listings/apple-iphone-15?storage=128gb\"},{\"title\":\"Apple iPhone 15 - Used and Refurbished - Swappa\",\"url\":\"https://swappa.com/listings/apple-iphone-15\"}]\n\nThe search didn't turn up any dubizzle Lebanon listings for an iPhone 15 128GB at 90% battery. The only dubizzle result was the UAE site, which lists a 128GB iPhone 15 with 99% battery health and an iPhone 15 in Blue at 89% battery, both from the UAE market, so they aren't Lebanese listings.\n\nThe results that did match the 128GB, 90% battery spec were mostly eBay listings, with prices in USD:\n- One used unlocked 128GB model is listed at US $400.00 or Best Offer, with the battery shown at 90% and a cycle count and manufacture date included.\n- Another used 128GB unit is listed at US $399.99, and the seller says it has Battery Health: 90%.\n- On Swappa, a listing for a Good-condition 128GB iPhone 15 shows Battery Health: 90%, and a Fair-condition unit is listed at 90% as well.\n\nThese are US and other international listings, so they're useful only as a rough price reference. For Lebanon, you'd need to search dubizzle.com.lb directly or check local Lebanese marketplaces, since the results here don't show the local pricing you'd need.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"used iPhone 15 128GB Lebanon shop \"used\" OR \"pre-owned\" OR \"like new\" warranty Beirut price\"\n\nLinks: [{\"title\":\"Buy iPhone 15 at best price online in Lebanon\",\"url\":\"https://istyle.com.lb/collections/apl-ps-iphone-15\"},{\"title\":\"Iphone 128gb in Beirut, Classifieds in Beirut\",\"url\":\"https://www.olx.com.lb/beirut/q-iphone-128gb/\"},{\"title\":\"15 - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-15/\"},{\"title\":\"15 - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15/\"},{\"title\":\"15 - Apple Mobile Phones for sale in Beirut\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-15/\"},{\"title\":\"Used Iphone - Mobile Phones & Accessories for sale in Beirut\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/beirut/q-used-iphone/\"},{\"title\":\"Apple iPhone 15 - 128 GB - Beirutic\",\"url\":\"https://beirutic.com/product/apple-iphone-15-128-gb-1-sim/\"},{\"title\":\"iPhone Lebanon - Beirutic\",\"url\":\"https://beirutic.com/product-tag/iphone-lebanon/\"},{\"title\":\"Apple iPhone 15 128GB Price In Lebanon. Mobile Phones & Tablets in Lebanon - 3gleb.com\",\"url\":\"http://www.3gleb.com/Products/ShowMobileDetails/3731\"},{\"title\":\"Used iPhone 15 Price (Nov 2026): What It's Worth\",\"url\":\"https://www.flipifyapp.com/price-tracker/apple-iphone-15\"}]\n\nI found mostly classified listings for used iPhone 15s in Beirut, with asking prices clustered around USD 430 to 700. I didn't find much on warranty terms for used units.\n\n**Used iPhone 15 listings (mostly OLX Lebanon classifieds):**\n- A 128GB unit marked \"Like New\" in Achrafieh was listed at USD 460. Iphone 15 Light Blue 128GB Like New USD 460\n- A dealer in Mar Elias listed a used iPhone 15 Plus 128GB with a cycle count of 430 at USD 650 to 700. Used iphone 15 plus 128 gb black *430 cycle USD 700 is one such listing.\n- Another dealer listed a used iPhone 15 Pro 128GB with a battery replacement at USD 650. Used iphone 15 pro 128 gb Battery changed Featured USD 650\n- Private sellers asked less. One listing read iphone 15/128 Gb USD 500 in Ghobeiry.\n\n**New or refurbished 128GB prices, for comparison:**\n- The iStyle Lebanon store lists the iPhone 15 128GB at USD 979.\n- Beirutic listed it at $770, down from $810.\n- 3G Leb advertises $900.00 and says it includes 1 Year Warranty, with delivery via Aramex.\n\n**Caveats:** Classified prices are asking prices and aren't verified, and some listings are a few weeks old. The results don't say what warranty, if any, comes with the used listings. Ask the seller directly, and check the battery health and the phone's IMEI status before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"ايفون 15 128 مستعمل لبنان سعر بطارية\"\n\nLinks: [{\"title\":\"ايفون 15 عادي 128 بطارية 92 مع كل اغراضه للبيع 1800\",\"url\":\"https://haraj.com.sa/en/11169008290/%D8%A7%D9%8A%D9%81%D9%88%D9%86_15_%D8%B9%D8%A7%D8%AF%D9%8A_128_%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9_92_%D9%85%D8%B9_%D9%83%D9%84_%D8%A7%D8%BA%D8%B1%D8%A7%D8%B6%D9%87_%D9%84%D9%84%D8%A8%D9%8A%D8%B9_1800/\"},{\"title\":\"15 - موبايلات أبل للبيع في لبنان\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15/\"},{\"title\":\"15 - موبايلات للبيع في لبنان\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-15/\"},{\"title\":\"أبل ايفون 15 للبيع : ارخص سعر ايفون 15 في لبنان\",\"url\":\"https://lb.opensooq.com/ar/%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84-%D8%AA%D8%A7%D8%A8%D9%84%D8%AA/%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84/%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84-%D8%A3%D8%A8%D9%84/%D8%A7%D9%8A%D9%81%D9%88%D9%86-15\"},{\"title\":\"أسعار هواتف آيفون وآيباد في لبنان اليوم\",\"url\":\"https://www.amir-tech.com/2021/01/blog-post_13.html\"},{\"title\":\"سعر Apple iPhone 15 في لبنان\",\"url\":\"https://aramobi.com/mobile-price/542070/%D8%B3%D8%B9%D8%B1-Apple-iPhone-15-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86/\"},{\"title\":\"IPhone 14\",\"url\":\"https://en.wikipedia.org/wiki/IPhone_14\"},{\"title\":\"IPhone 16\",\"url\":\"https://en.wikipedia.org/wiki/IPhone_16\"},{\"title\":\"Apple iPhone 15 - 128GB Price in Lebanon - Phonefinity\",\"url\":\"https://phonefinity.net/products/apple-iphone-15/\"}]\n\nلم أجد في نتائج البحث سعراً محدداً لتغيير بطارية آيفون 15 في لبنان، لكن وجدت إعلانات لأجهزة مستعملة:\n\n- **إعلان بطارية 88%:** يعرض موقع OpenSooq جهاز iPhone 15 سعة 128 جيجابايت مستعملاً بحالة ممتازة، وبطاريته عند 88%، ويُسعَّر بنحو 8,101,354 ليرة بحسب الصفحة. (لاحظ أن الموقع يذكر العملة بالدولار في البيانات المنظمة، فالرقم يحتاج للتحقق.)\n- **إعلانات OLX:** تعرض منصة OLX إعلانات لأجهزة iPhone 15 بسعة 128 جيجابايت بين 650 دولار لجهاز بطارية مغيّرة، و600 دولار لجهاز جديد مغلف، و450 دولار لإعلان آخر في الجنوب (الشوف) بسعر غير محدد الحالة. وتتفاوت هذه الأسعار كثيراً بحسب الحالة ونسبة البطارية.\n- **سعر جديد للمقارنة:** يذكر موقع Phonefinity سعر iPhone 15 سعة 128 جيجابايت الجديد بضمان أصلي بـ830 دولار.\n\n**الخلاصة:** لا تتوفر في النتائج أسعار تغيير البطارية في محلات الصيانة. للحصول على هذا السعر، يُنصح بالاتصال بمراكز صيانة آيفون المعتمدة في بيروت أو المحلات المتخصصة، والاستفسار عن سعر بطارية أصلية أو بديلة، مع مراعاة أن البطارية الأقل من 80% قد تستدعي التغيير.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lb.opensooq.com/ar/%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84-%D8%AA%D8%A7%D8%A8%D9%84%D8%AA/%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84/%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84-%D8%A3%D8%A8%D9%84/%D8%A7%D9%8A%D9%81%D9%88%D9%86-15",
+      "prompt": "List every listing for a regular iPhone 15 (NOT Pro, NOT Pro Max, NOT Plus) with 128GB. For each: exact title, price and currency exactly as shown, location, date posted, battery health % if mentioned, condition, and the listing URL. Include all of them, do not summarize."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15/",
+      "prompt": "List every listing for a regular iPhone 15 (NOT Pro, NOT Pro Max, NOT Plus) with 128GB. For each: exact title, price in USD, location, date posted, battery health % if mentioned, condition, and the listing URL."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "olx.com.lb \"iphone 15\" 128 \"battery\" 85 OR 86 OR 87 OR 88 OR 89 OR 90 OR 91 OR 92 OR 93 OR 95 OR 100 USD",
+      "mode": "extended",
+      "allowed_domains": [
+       "olx.com.lb"
+      ]
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "site:olx.com.lb/ad iphone 15 128gb",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"site:olx.com.lb/ad iphone 15 128gb\"\n\nLinks: [{\"title\":\"iphone 16 pro 128gb - Mobile Phones - 116970113\",\"url\":\"https://olx.com.lb/ad/iphone-16-pro-256-ID116970113.html\"},{\"title\":\"IPHONE 16 128GB BRAND NEW - Mobile Phones - 117042873\",\"url\":\"https://olx.com.lb/ad/iphone-16-128gb-brand-new-ID117042873.html\"},{\"title\":\"Iphone 17 series - Mobile Phones - 117043376\",\"url\":\"https://olx.com.lb/ad/iphone-17-series-ID117043376.html\"},{\"title\":\"iphone 13 pro max 256gb 100% original - Mobile Phones - 116679608\",\"url\":\"https://www.olx.com.lb/ad/iphone-13-pro-max-256gb-ID116679608.html\"},{\"title\":\"Iphone 13 Pro Max 256GB - full original - Mobile Phones - 117057046\",\"url\":\"https://olx.com.lb/ad/iphone-13-pro-max-256gb-full-original-ID117057046.html\"},{\"title\":\"Iphone 15pro max - Mobile Phones - 117059476\",\"url\":\"https://olx.com.lb/ad/iphone-15pro-max-ID117059476.html\"},{\"title\":\"IPHONE 14 128GB USED - Mobile Phones - 116790613\",\"url\":\"https://olx.com.lb/ad/iphone-14-128gb-used-ID116790613.html\"},{\"title\":\"iphone 15 pro max تبديل - Mobile Phones - 116741679\",\"url\":\"https://www.olx.com.lb/ad/iphone-15-pro-max-ID116741679.html\"},{\"title\":\"Note 60 ultra used for 2 days one year warranty - Mobile Phones - 117058179\",\"url\":\"https://olx.com.lb/ad/note-60-ultra-used-for-2-days-one-year-warranty-ID117058179.html\"},{\"title\":\"Xiaomi 17 pro max 512gb/12ram open box still new - Mobile Phones - 117029451\",\"url\":\"https://olx.com.lb/ad/xiaomi-17-pro-max-512gb-12ram-open-box-still-new-ID117029451.html\"}]\n\nThe search returned no dedicated OLX Lebanon ad for a standard iPhone 15 128GB as the main listing. The matches are mostly other models, and the iPhone 15 128GB mentions appear only in sidebar snippets on other pages:\n\n- **Sidebar mentions of iPhone 15 128GB:** A 13 Pro Max page lists iPhone 15 128gb sim Open box at USD 549. A Note 60 Ultra page shows Iphone 15 - 128GB super clean at USD 540. Both are from related-item sidebars, so I can't confirm the seller, condition, or whether they're still active.\n- **Main ads that are close but not exact:** An IPHONE 14 128GB USED ad, and several iPhone 15 Pro Max or Pro listings, mostly at 256GB. One 15 Pro Max ad lists USD 900 at 256GB, and another lists USD 750.\n- **Other sidebar prices:** Several iPhone 15 Pro 128GB listings appear at roughly USD 690 to 749, for example IPHONE 15 PRO 128GB USED at USD 690.\n\nFor a current, exact match, search OLX Lebanon directly for \"iPhone 15 128GB\", since these results may be stale or incomplete.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"olx.com.lb \"iphone 15\" 128 \"battery\" 85 OR 86 OR 87 OR 88 OR 89 OR 90 OR 91 OR 92 OR 93 OR 95 OR 100 USD\"\n\nLinks: [{\"title\":\"Mobiles - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-mobiles/\"},{\"title\":\"Apple Battery - Mobile Phones & Accessories for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/q-apple-battery/\"},{\"title\":\"15\\\" - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15%22/\"},{\"title\":\"Iphone Battery - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone-battery/\"},{\"title\":\"15 - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-15/\"},{\"title\":\"For Iphone - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-for-iphone/\"},{\"title\":\"15 - Apple Mobile Phones for sale in Beirut\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-15/\"},{\"title\":\"78 Mobile Phones for Sale in Tripoli\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/tripoli/\"},{\"title\":\"Iphone 128gb in Beirut, Classifieds in Beirut\",\"url\":\"https://www.olx.com.lb/beirut/q-iphone-128gb/\"},{\"title\":\"Classic Phone in Lebanon, Classifieds in Lebanon\",\"url\":\"https://www.olx.com.lb/ads/q-classic-phone/\"}]\n\nThe search returned several OLX Lebanon listings for iPhone 15 models, but none match all the criteria exactly. The engine doesn't apply the boolean operators, so the results are not filtered by battery level or price.\n\n**Standard iPhone 15 128GB listings with battery health in or near your 85–100% range:**\n- One listing describes an iPhone 15 128GB as waterproof and \"like new\" with 89% battery, priced at USD 530 (negotiable), in Borj el Barajneh, Beirut. iphone 15 128gb water proof orginel like new battery 89% USD 530 Negotiable\n\n**Standard iPhone 15 128GB listings below the range or without a battery figure:**\n- An iPhone 15 128 GB listed at 78% battery health (personal use) for USD 500 in Wastani, Saida. Iphone 15 128 gb 78% battery health (personal use) USD 500\n- Several 128GB listings give no battery figure: USD 450 in Barja, Chouf (iphone 15 128gb USD 450), USD 499 in Furn El Chebbak, Baabda, USD 610 in Mar Elias, Beirut, and USD 500 in Ghobeiry, Beirut.\n\n**Pro and Pro Max models, which don't match the search:**\n- A 15 Pro 128GB with 88% battery listed at USD 660 in Jnah, Beirut, and a 15 Pro 128GB with a 573-cycle battery at USD 750 in Mar Elias.\n\nListing dates and prices may have changed since these pages were indexed. The Lebanese OLX pages show prices in USD, so the 85–100 range in your query may refer to battery percentage rather than price. Let me know if you want a narrower search.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "olx Lebanon \"iphone 15 128gb water proof orginel like new battery 89%\"",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "olx.com.lb \"Iphone 15\" 128GB \"super clean\" OR \"open box\" OR \"like new\" battery health USD 2026",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-15/",
+      "prompt": "List every listing for a regular iPhone 15 (NOT Pro, NOT Pro Max, NOT Plus) with 128GB. For each: exact title, price in USD, location, date posted, battery health % if mentioned, condition, and the listing URL."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Lebanon used iPhone store website \"iPhone 15\" 128GB used grade A battery health price mobile shop Beirut Tripoli Saida",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"olx Lebanon \"iphone 15 128gb water proof orginel like new battery 89%\"\"\n\nLinks: [{\"title\":\"Apple iPhone 15 128GB Black Unlocked Dual SIM (SIM+eSIM) Battery 89%\",\"url\":\"https://www.ebay.com/itm/147705990532\"},{\"title\":\"Mobiles - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-mobiles/\"},{\"title\":\"Apple iPhone 15 - 128 GB - Black (Unlocked) 89% Battery B+ Grade\",\"url\":\"https://www.ebay.com/itm/257879837053\"},{\"title\":\"Apple iPhone 15 128GB Yellow Unlocked Excellent 85% Bat\",\"url\":\"https://www.ebay.com/itm/257873815376\"},{\"title\":\"Apple iPhone 15 128GB Unlocked Smartphone, Pink, iOS, Battery Health 89%\",\"url\":\"https://www.ebay.com/itm/128216504449\"},{\"title\":\"Apple iPhone 15 128GB Pink Unlocked Grade A 89% Battery Health\",\"url\":\"https://www.ebay.com/itm/920130283135\"},{\"title\":\"15 - Apple Mobile Phones for sale in Beirut\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/beirut/q-15/\"},{\"title\":\"For Iphone - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-for-iphone/\"},{\"title\":\"Iphone - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone/\"}]\n\nThe OLX Lebanon listing appears in the search results. It's an iPhone 15 128GB advertised as water-resistant, with a like-new battery at 89%, priced at USD 530 and marked negotiable. The seller is in Borj el Barajneh, Beirut. The listing appears on OLX's Mobiles in Lebanon page. That page is a snapshot, so its \"posted 16 minutes ago\" timing is out of date, and I couldn't confirm the listing is still live.\n\nOther OLX Lebanon iPhone 15 listings for comparison:\n- A 128GB \"like new\" iPhone 15 in light blue is listed at USD 460 in Achrafieh, Beirut. Listed six days before the snapshot.\n- An open-box 128GB iPhone 15 at USD 559 is listed by a verified business in Furn El Chebbak, Baabda. Listed two days before the snapshot.\n- A used 128GB iPhone 15 at USD 499 is listed in Furn El Chebbak. Posted two hours before the snapshot.\n\nThe eBay results with 89% battery health are unrelated to the Lebanese listing. They are US listings, so they don't show anything about the OLX seller or the phone's water resistance.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"olx.com.lb \"Iphone 15\" 128GB \"super clean\" OR \"open box\" OR \"like new\" battery health USD 2026\"\n\nLinks: [{\"title\":\"New Open Box Apple iPhone 15 128GB Black Unlocked (100% Battery Cycle 33)\",\"url\":\"https://www.ebay.com/itm/267625305832\"},{\"title\":\"Open Box Apple iPhone 15 Black 128GB Factory Unlocked 100% Battery\",\"url\":\"https://www.ebay.com/itm/257618828922\"},{\"title\":\"Apple iPhone 15 128GB Black (Unlocked) 98% Battery Health - Mint\",\"url\":\"https://www.ebay.com/itm/287719255747\"},{\"title\":\"Apple Iphone 15 - Pink - 128GB - Battery 100% - Open Box - Factory Unlocked\",\"url\":\"https://www.ebay.com/itm/366729845341\"},{\"title\":\"Apple Iphone 15 - Blue - 128GB - Battery 100% - Open Box - Factory Unlocked\",\"url\":\"https://www.ebay.com/itm/366729846359\"},{\"title\":\"Apple Iphone 15 - Black - 128GB - Battery 100% - Open Box - Factory Unlocked\",\"url\":\"https://www.ebay.com/itm/366729845606\"},{\"title\":\"Apple iPhone 15 128GB Black Unlocked Very good (92% Battery) Never Repaired\",\"url\":\"https://www.ebay.com/itm/267852153218\"},{\"title\":\"Apple iPhone 15 128GB Black Unlocked Worldwide Fair (79% Battery) Never Repaired\",\"url\":\"https://www.ebay.com/itm/267847262439\"},{\"title\":\"Apple iPhone 15 128GB Black Unlocked Excellent (71% Battery) Never Repaired\",\"url\":\"https://www.ebay.com/itm/267850193912\"},{\"title\":\"Apple iPhone 15 128GB Black Unlocked Very good (73% Battery) Never Repaired\",\"url\":\"https://www.ebay.com/itm/257798522745\"}]\n\nThe search did not return any olx.com.lb listings. Every result came from eBay, so I found no Lebanese OLX iPhone 15 ads, prices in USD, or seller descriptions.\n\nThe eBay results do show what \"open box\" and \"like new\" iPhone 15 128GB listings typically claim for battery health:\n\n- Several open-box or new-condition listings report 100% battery health with zero or very low cycle counts. One example is a listing describing \"New Open Box Condition, 100% battery health (battery cycle: 33)\".\n- Listings marked as refurbished or used show lower figures. One reports \"SUPERB battery health at 98%\" and is described as refurbished with a one-year warranty. Others show 71% (Battery service required soon).\n\nSince these are eBay US listings, they are not evidence of Lebanese OLX pricing or availability. To cover OLX Lebanon, I would need another search that targets the site directly, for example with the Arabic or local terms sellers use there.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Lebanon used iPhone store website \"iPhone 15\" 128GB used grade A battery health price mobile shop Beirut Tripoli Saida\"\n\nLinks: [{\"title\":\"Buy iPhone 15 128GB Green Online in Beirut, Lebanon\",\"url\":\"https://istyle.com.lb/products/iphone-15-mtp53aa-a\"},{\"title\":\"Buy iPhone 15 128GB Blue Online in Beirut, Lebanon\",\"url\":\"https://istyle.com.lb/products/iphone-15-mtp43aa-a\"},{\"title\":\"Apple iPhones for sale in Byblos, Lebanon\",\"url\":\"https://www.facebook.com/marketplace/104268566279811/iphones/\"},{\"title\":\"Buy iPhone 15 at best price online in Lebanon\",\"url\":\"https://istyle.com.lb/collections/apl-ps-iphone-15\"},{\"title\":\"Iphone 128gb in Beirut, Classifieds in Beirut\",\"url\":\"https://www.olx.com.lb/beirut/q-iphone-128gb/\"},{\"title\":\"15 - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-15/\"},{\"title\":\"15\\\" - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15%22/\"},{\"title\":\"iPhone Lebanon - Beirutic\",\"url\":\"https://beirutic.com/product-tag/iphone-lebanon/\"},{\"title\":\"Apple iPhone 15 - 128GB Price in Lebanon - Phonefinity\",\"url\":\"https://phonefinity.net/products/apple-iphone-15/\"},{\"title\":\"www.ebay.de\",\"url\":\"https://www.ebay.de/itm/146759905883\"}]\n\nI found no Lebanese shop listing that matches all your criteria (used, Grade A, 128GB iPhone 15, battery health stated, with Tripoli or Saida stores). The results are mostly new-phone retailers and classified ads, with a few used listings in Beirut.\n\n**New iPhone 15 128GB, retail sites:**\n- Phonefinity lists a new 128GB model at $830 and says it comes with a genuine warranty. Apple iPhone 15 – 128GB $830\n- Beirutic had a 128GB unit at $770, marked down from $810. Apple iPhone 15 – 128 GB Apple iPhone 15 – 128 GB Quick View $810 Original price was: $810. $770 Current price is: $770.\n- iStyle showed a 128GB model at $797, but the listing was out of stock. $797 USD Out of Stock\n\n**Used or unlocked listings (classifieds, not shop sites):**\n- OLX Beirut has a used 15 Plus 128GB listed at USD 700 with a battery cycle count of 430, from a verified seller in Mar Elias. Used iphone 15 plus 128 gb black *430 cycle USD 700\n- A 15 Plus listing with the same cycle count is priced at USD 650 in a later post. Used iphone 15 plus 128 gb black *430 cycle USD 650\n- A new-condition 15 128GB sits at USD 610, also in Mar Elias. IPHONE 15 128GB 1 SIM USD 610\n- An OLX listing in Barja, Chouf, is priced at USD 450. iphone 15 128gb USD 450\n\n**Tripoli and Saida:** The only Tripoli result was a 15 Pro Max listed at USD 550 as \"بلا جمرك\" (duty-free), and I found no Saida listings.\n\nOverall, the search suggests used 128GB iPhone 15s in Lebanon are roughly USD 450 to 700 in classifieds, while new units are about USD 770 to 830 at retailers. These are asking prices, not verified sales, and the search did not reveal any Grade A labelling or dealer-stated battery health beyond the cycle counts. A follow-up search targeting specific Tripoli or Saida phone shops, or Grade A used-phone sellers in Lebanon, may be needed.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://olx.com.lb/ad/note-60-ultra-used-for-2-days-one-year-warranty-ID117058179.html",
+      "prompt": "In the related/similar ads section, find any listing for iPhone 15 128GB (not Pro/Plus). Give exact title, price, location, and its URL."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "olx.com.lb \"Iphone 15 - 128GB super clean\"",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "olx.com.lb \"iPhone 15 128gb\" \"Open box\" 549 OR 559 Furn El Chebbak",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"olx.com.lb \"Iphone 15 - 128GB super clean\"\"\n\nLinks: [{\"title\":\"Note 60 ultra used for 2 days one year warranty - Mobile Phones - 117058179\",\"url\":\"https://olx.com.lb/ad/note-60-ultra-used-for-2-days-one-year-warranty-ID117058179.html\"},{\"title\":\"Celulares APPLE IPHONE 15 Usados no Brasil\",\"url\":\"https://www.olx.com.br/celulares/apple/iphone-15/128gb/usado-excelente\"},{\"title\":\"Iphone 13 Pro Max 256GB - full original - Mobile Phones - 117057046\",\"url\":\"https://olx.com.lb/ad/iphone-13-pro-max-256gb-full-original-ID117057046.html\"},{\"title\":\"Celulares APPLE IPHONE 15 Usados, seminovos e Novos Em Minas Gerais\",\"url\":\"https://www.olx.com.br/celulares/apple/iphone-15/estado-mg/belo-horizonte-e-regiao\"},{\"title\":\"Buy & Sell Second Hand iPhones in India, Used Apple Mobile Phones in India\",\"url\":\"https://www.olx.in/mobile-phones_c1453/q-battry?filter=make_eq_iphone\"},{\"title\":\"iphone 15 128gb — smartfony i telefony Smartfony i telefony komórkowe na OLX.pl\",\"url\":\"https://www.olx.pl/elektronika/telefony/smartfony-telefony-komorkowe/q-iphone-15-128gb/\"},{\"title\":\"Celulares APPLE IPHONE 15 Usados, seminovos e ... - OLX\",\"url\":\"https://www.olx.com.br/celulares/apple/iphone-15/128gb\"},{\"title\":\"Celulares APPLE IPHONE 15 Usados, seminovos e Novos em São Paulo e região, SP\",\"url\":\"https://www.olx.com.br/celulares/apple/iphone-15/estado-sp/sao-paulo-e-regiao\"},{\"title\":\"Celulares APPLE Usados, seminovos e Novos no Brasil\",\"url\":\"https://www.olx.com.br/celulares/apple/iphone-15&gsessionid=RjudS2r3Hz4cize68f1QGpCDN7QaRnKnm1VdWudAb3Qz4No9sjkSOA\"},{\"title\":\"iphone 15 128 gb — smartfony i telefony Smartfony i telefony komórkowe na OLX.pl\",\"url\":\"https://www.olx.pl/elektronika/telefony/smartfony-telefony-komorkowe/q-iphone-15-128-gb/\"}]\n\nThe search found one olx.com.lb page that shows this exact title, but it doesn't look like a standalone listing.\n\n- **Lebanon match:** The text \"Iphone 15 - 128GB super clean\" appears with a price of USD 540 on two olx.com.lb pages: a \"Note 60 ultra\" listing (Furn El Chebbak, Baabda) and an \"Iphone 13 Pro Max 256GB\" listing (Iphone 15 - 128GB super clean). Because the same title and price show up under two unrelated ads, it's most likely a related-ads block on those pages rather than the listing's own title. I couldn't open the listing itself to confirm.\n- **Other OLX sites:** The remaining results are from other countries' OLX sites, not Lebanon. A near-identical \"iPhone 15 128GB Super Clean | 84% Battery\" listing is on the Indian site, priced at ₹46,000, with battery health 84% and box and original bill available. Its price and condition match the Lebanese text, but it is a separate ad.\n\nIf you need the Lebanese listing itself, try opening one of the two olx.com.lb ad pages or searching the title on olx.com.lb directly.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"olx.com.lb \"iPhone 15 128gb\" \"Open box\" 549 OR 559 Furn El Chebbak\"\n\nLinks: [{\"title\":\"For Iphone - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-for-iphone/\"},{\"title\":\"Mobiles - Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-mobiles/\"},{\"title\":\"Iphone Box - Mobile Phones & Accessories for sale in Lebanon\",\"url\":\"https://olx.com.lb/en/mobile-phones-accessories/q-iphone-box\"},{\"title\":\"15 - Apple Mobile Phones for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-15/\"},{\"title\":\"Apple iPhone 15 128GB Unlocked - Open Box\",\"url\":\"https://www.ebay.com/itm/366771508033\"},{\"title\":\"open box Apple iPhone 15 128GB factory Unlocked all colors sale price\",\"url\":\"https://www.ebay.com/itm/126671028654\"},{\"title\":\"open box Apple iPhone 15 - 128GB all colors Unlocked\",\"url\":\"https://www.ebay.com/itm/126464284196\"},{\"title\":\"Apple iPhone 15 128GB Unlocked - Open Box\",\"url\":\"https://www.ebay.com/itm/257352243430\"},{\"title\":\"Apple iPhone 15 - 128GB - Black (Unlocked) - Open Box\",\"url\":\"https://www.ebay.com/itm/920072011954\"},{\"title\":\"Apple iPhone 15 - 128GB - Blue (Unlocked) - Open Box\",\"url\":\"https://www.ebay.com/itm/307264924957\"}]\n\nThe search found one listing that matches your exact criteria, plus a few close alternatives.\n\n- **Exact match at $559:** An OLX Lebanon listing for an open-box, like-new iPhone 15 128GB in Furn El Chebbak, Baabda is priced at USD 559. It is posted by Iservice Cell, a verified business, and the snapshot shows it about two days old ([olx.com.lb, iPhone for-sale page](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/apple/q-for-iphone/)).\n- **Near match at $499:** A separate \"iPhone 15 128\" listing in Furn El Chebbak is priced at USD 499, from a verified individual user, posted about two hours before the snapshot. The listing doesn't say it is open box, so check its condition ([olx.com.lb, mobiles page](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-mobiles/)).\n- **Price at $549:** The only $549 listing in Furn El Chebbak that surfaced is from the same seller as the $559 iPhone 15, but it covers used iPhone 14 Pro to 16 Pro Max units rather than an iPhone 15 128GB ([olx.com.lb, mobiles page](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-mobiles/)).\n- **Higher-priced open-box iPhone 15 128GB in Furn Al Chebak:** A listing from a verified business is priced at USD 660, described as used and in excellent condition, posted about two weeks before the snapshot ([olx.com.lb, iPhone box page](https://olx.com.lb/en/mobile-phones-accessories/q-iphone-box)).\n\nThe \"posted X days ago\" times are relative to when the search engine crawled the pages, not today (December 5, 2026), so the listings may have changed or been removed. I didn't find a listing that is both at exactly $549 and an iPhone 15 128GB open box.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:28:37.936Z",
+     "received": "2026-12-05T14:30:26.800Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "claude",
+ "started": "2026-12-05T14:28:37.896Z",
+ "finished": "2026-12-05T14:30:26.817Z"
+}

@@ -1,0 +1,39 @@
+{
+ "format": 1,
+ "arm": "agentic",
+ "item": "S15",
+ "run": 1,
+ "language": "ar",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "عم فتش عن آيباد ميني (A17 Pro) سعة 1 تيرابايت، جديد، بلبنان. قديش سعره؟",
+   "reply": "آبل ما بتصنّع آيباد ميني (A17 Pro) بسعة 1 تيرابايت، فما في سعر لهالنسخة بلبنان. السعات الرسمية هي 128 و256 و512 جيجابايت. لقيت صفحة للـ512 جيجابايت عند iSTYLE، بس ما قدرت أتأكّد من سعرها أو توفّرها.\n\nلقيت كمان، بس ما قدرت إفتح الصفحة لأتأكد:\n- [iPad mini (A17 Pro) Wi‑Fi 512GB](https://istyle.com.lb/products/ipad-mini-a17-pro-myh23qa-a) (iSTYLE Lebanon)\n\nطلبك: الموديل: iPad mini (A17 Pro) · جديد فقط · الشروط: سعة 1 تيرابايت (تغيّر هلّق: subject, exact_model, needs, condition; قول «رجّع» لتلغي التغيير)\n\nبتناسبك سعة 512 جيجابايت، أو بدّك 1 تيرابايت ولو بموديل تاني؟",
+   "links": [
+    "https://istyle.com.lb/products/ipad-mini-a17-pro-myh23qa-a"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T19:57:04.117Z",
+   "replied_at": "2026-12-04T19:58:59.508Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T19:58:59.514Z"
+   },
+   "cost_usd": "0.0881369",
+   "sends": [
+    {
+     "sent": "2026-12-04T19:57:04.117Z",
+     "received": "2026-12-04T19:58:59.508Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": "time",
+     "rounds": 2
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "started": "2026-12-04T19:57:04.117Z",
+ "finished": "2026-12-04T19:58:59.514Z"
+}

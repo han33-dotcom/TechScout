@@ -1,0 +1,1455 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "S03",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Trying to decide between the Dell G2724D and the LG 27GR75Q for gaming, buying in Lebanon. Which one is cheaper here at the moment, and is there any real difference between them? New only.",
+   "reply": "**The LG 27GR75Q is the one I can confirm buying new locally:** Lebanon’s price tracker shows it **in stock from $350 at Mojitech**, with another listing at $359. I couldn’t find a new, in-stock Lebanese listing for the Dell G2724D; the Dell listings I found on Ubuy are marked out of stock. So I can’t give you a fair current local price for the Dell. ([LebTech price comparison](https://lebtechlb.com/product/ae44d9d2-5187-4721-a768-80a83e8cfe6e), [Ubuy listing](https://www.ubuy.com.lb/en/product/IKJFQBQXK-dell-g2724d-gaming-monitor-27-inch-qhd-2560x1440-165hz-1ms-display-amd-freesync-nvidia-g-sync-compatible-dp-hdmi-connectivity))\n\nFor gaming, they share the main specs: **27-inch, 1440p, IPS, 165 Hz**. The Dell does have a real performance edge in independent testing: it gets brighter, handles glare better, and has better motion handling. It also supports VRR with PS5; the LG doesn’t. Both have adaptive sync for PC gaming, and neither is impressive for HDR. ([RTINGS head-to-head](https://www.rtings.com/monitor/tools/compare/dell-g2724d-vs-lg-27gr75q-b/41041/44761?threshold=0.10&usage=3623))\n\nThe stand is another small difference: both adjust for height and pivot, but the Dell also swivels; the LG doesn’t. ([Dell specs](https://www.dell.com/en-gb/shop/dell-27-gaming-monitor-g2724d/apd/210-bhtk/monitors-monitor-accessories?SA360CID=71700000114611802&gacd=9685798-5484-5761040-270826046-0), [LG specs](https://media.us.lg.com/m/303e4d6b8cfc721/original/27GR75QB-B-Spec-Sheet.pdf))\n\n**My take:** buy the LG if you want a confirmed local new unit at $350. The Dell is the stronger monitor on measured gaming performance, especially for a bright room or PS5, but I couldn’t verify a local new price or stock for it.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:09:56.253Z",
+   "replied_at": "2026-12-05T01:11:13.827Z",
+   "searches": 6,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon Dell G2724D price Lebanon new ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon Dell G2724D price Lebanon new",
+       "Lebanon LG 27GR75Q price Lebanon new",
+       "\"G2724D\" Lebanon",
+       "\"27GR75Q\" Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn0search0",
+       "snippet": "Shop PC components Monitors LG 27GR75Q-B 27\" 165Hz ... It costs $388.50 in Lebanon.",
+       "title": "LG 27GR75Q-B 27\" 165Hz price in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/products/lg-27gr75q-b-27-165hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "Compare LG monitor prices across Lebanon's top shops, all in USD and updated daily. ... VAT LG 34U530A-W 34″ Ultrawide IPS Monitor - 100Hz, HDR400,",
+       "title": "LG Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors?brand=LG"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search2",
+       "snippet": "Home›Monitors›LG Monitors›LG 27” UltraGear™ QHD Gaming Monitor with 165Hz Refresh Rate – 27GR75Q-B ... Yes — it is available at Technodel with delivery across all",
+       "title": "LG 27” UltraGear™ QHD Gaming Monitor with 165Hz | Technodel Lebanon",
+       "url": "https://technodel.net/product/lg-27"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn0search3",
+       "snippet": "# LG monitors in Lebanon ... LG LG 27GR75Q-B 27\" 165Hz",
+       "title": "LG monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/lg"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search4",
+       "snippet": "# LG Monitors in Lebanon ... OUT OF STOCK LG LG 27” UltraGear™ QHD Gaming Monitor with 165Hz Refresh Rate – 27GR75Q-B Monitors Market price:",
+       "title": "LG Monitors in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/monitors/lg"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn0search5",
+       "snippet": "* SKU: 27GR75Q-B ... * Nationwide Coverage: Delivering at your doorstep all over Lebanon within 1 to 2 business days",
+       "title": "LG 27GR75Q-B Ultragear Gaming Monitor 27 WQHD Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/products/lg-27gr75q-b-ultragear-gaming-monitor-68-5-cm-27-2560-x-1-440-16-9-wqhd-1440p-99-srgb-hdr10-165-hz-1ms-gtg"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "Image: LG 27'' UltraGear QHD 180Hz 1ms Curved Gaming Monitor | 27GS60QC-B ... ## The lowest price in Lebanon is $207, at Mojitech",
+       "title": "LG 27\" Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/058bb775-1845-41b6-9665-b3a5c9f89761"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hicart.com",
+       "ref_id": "turn0search7",
+       "snippet": "* ## LG, Monitor UltraGear 27-Inch QHD Gaming Monitor with 165Hz Refresh Rate, 27GR75Q-B",
+       "title": "Computers | Online Shopping for Computers in Lebanon | HiCart.com",
+       "url": "https://www.hicart.com/electronics/computers/filter/brand/630%2C1161%2C1890%2C10853%2C31881/cat/52%2C138%2C145%2C527%2C588%2C4060%2C4188/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "VAT Dell SE2425HM 24-Inch FHD IPS Monitor 100Hz HDMI VGA 24\"$140 compare 3 Cheapest of 3 · up to $175 Compare 961Souq cheapest of 3",
+       "title": "Dell Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors?brand=Dell"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search9",
+       "snippet": "As of 25 Nov 2026, the LG 27GP750 27\" costs from $228 at PC and Parts to $300 at the shops in Lebanon that have",
+       "title": "LG 27GP750 27\" - Compare 6 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/60456832-1238-4d0b-96e0-6a5573e38baa"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn0search10",
+       "snippet": "LG 27” UltraGear™ QHD Gaming Monitor with 165Hz Refresh Rate – 27GR75Q-B",
+       "title": "Buy Desktop & Laptop Computers in Lebanon | DSLR Zone",
+       "url": "https://www.dslr-zone.com/product-category/computers/page/20/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search11",
+       "snippet": "LG Dual Inverter Heat Pump Dryer 9KG from $889 4 stores · Ahmad Taleb LG UltraGear 27GS60QC 27\" Gaming Monitor from $319 3 stores ·",
+       "title": "LG Prices in Lebanon (Dec 2026) — 766 Compared | One Souq",
+       "url": "https://onesouqlb.com/brand/lg"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn0search12",
+       "snippet": "| 2 | Model identifier | 27GR75Q | |",
+       "title": "# Product Information Sheet",
+       "url": "https://device.report/m/3750de15e1d707e6c5c9a309cbe16d0579b7e78a6ded6e6cfc0e637ee1410257.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn0search13",
+       "snippet": "Models: 27GR75Q / 27GR75QB",
+       "title": "LG — Life’s Good",
+       "url": "https://device.report/m/95de109eefee8a0952d685c3347cef3825210c6553da35f3804defe797ddef94.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.scan.co.uk",
+       "ref_id": "turn0search14",
+       "snippet": "<td>27GR75Q</td>",
+       "title": "EU_2019_2013 Düzenlemesine göre Ürün Bilgi Sayfası",
+       "url": "https://www.scan.co.uk/images/infopages/lg_monitor/27GR75Q-B/productfiche.pdf#page=48"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.monitorsfaq.com",
+       "ref_id": "turn0search15",
+       "snippet": "27GR75Q",
+       "title": "<visual_element id=\"e1\">",
+       "url": "https://www.monitorsfaq.com/pdf/lg/mmo_111632854_1684760300_439_23015.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "gzhls.at",
+       "ref_id": "turn0search16",
+       "snippet": "LG UltraGear™ 27GR75Q",
+       "title": "LG UltraGear™ 27GR75Q",
+       "url": "https://gzhls.at/blob/ldb/b/7/6/5/65ae7ead5a2af18350cfe2fda6f5bdb99c1b.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn0search17",
+       "snippet": "27GR75Q",
+       "title": "27GR75Q\n2560 px\n68 cm\n27″\n1440 px",
+       "url": "https://www.lg.com/uk/lgecs.downloadFile.ldwf?DOC_ID=20230412190665&FILE_NAME=27GR75Q_UK+new+Erp+label.pdf&GSRI_DOC=GSRI&ORIGINAL_NAME_b1_a1=27GR75Q_UK+new+Erp+label%5B20230412050725182%5D.pdf&SPEC_DOWNLOAD=N&TC=DwnCmd#page=1"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Dell G2724D\" Lebanon price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Dell G2724D\" Lebanon price",
+       "site:lebtechlb.com/product G2724D",
+       "\"Dell G2724D\" Lebanon monitor",
+       "Dell G2724D vs LG 27GR75Q review RTINGS"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news12",
+       "snippet": "The Alienware AW2725D is a mid-range powerhouse, and the little sibling of the Alienware AW2752Q - one of our favorite 4K monitors. ... Delta-E (lower",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/p0vp3-hMYPpG8XtNXP1LUi6lRUlpKXa8MzPVnpTGK4mKvpuKzkZSICExQgYsLRNrhB1mm74n13_BPmy2IQq1wtUduiugMfnm3v8ksxhbMwPDw5ivDC-LmbDQaql3KqKl",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news13",
+       "snippet": "UltraGear G6 | 27-inch | 1440p | 300 Hz: was $299.99 now $219.99 If you're looking for a 1440p gaming monitor capable of competitive-level frame",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PPAXyWWpoodPBH7lsg0uB3IHJMKupPZjXaS-520wXn2MG6UL9LD1jGU6oTAYlMOLKbYR6I8NiHb-aIHcxYjFwl_MWfl5e5UzpSFoZLfDUNzMLbMopqBru5fJ463U0jLj",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn1news14",
+       "snippet": "Odyssey G75F | 37-inch | 4K | 165 Hz: was $899.99 now $469.99 A great big curved monitor from Samsung, this almost looks closer to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ie5pnNwmBIisxUXdzZ_V9hUv214bPFpZX0g9KB3-F40UkO8_DSEVvwYlZRmosfDbPX8TKZkUvjO2etuqFGf9XDx_G_8HhMDw6qJ9i8XQl88uw2YBeRpENaWJc22sXc3-",
+       "title": "Black Friday gaming monitor deals 2026",
+       "url": "https://www.pcgamer.com/black-friday-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news15",
+       "snippet": "SE2726HG: was £119 now £89.25 For less than £90, this 27-inch monitor from Dell ticks all the boxes for workaday use. ... The AOC U27G4R",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sRKIGqA2KyjP-KoySQubY8bcDf3qBt2uYYJOGCkIhl81M1iICTNl9F7vOIiVMaGXmKnEW5knDkg5snuIaI9h9iy4iZ53bIslMV_ubw2VY8lSXwGV4vE-bBNQ2RXVnZ7P",
+       "title": "Cyber Monday monitor deals 2026: huge discounts on displays from Samsung, LG, Alienware, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-monitor-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.rtings.com",
+       "ref_id": "turn1search0",
+       "snippet": "Image: Dell G2724D Pursuit Photo VRR Sample ... Image: LG 27GR75Q-B Pursuit Photo VRR Sample",
+       "title": "LG 27GR75Q-B vs Dell G2724D: Which Monitor Is Better? - RTINGS.com",
+       "url": "https://www.rtings.com/monitor/tools/compare/lg-27gr75q-b-dell-g2724d/44761/41041"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.rtings.com",
+       "ref_id": "turn1search1",
+       "snippet": "# Dell G2724D vs LG 27GR75Q-B ... See LG 27GR75Q-B Review",
+       "title": "Dell G2724D vs LG 27GR75Q-B: Which Monitor Is Better? - RTINGS.com",
+       "url": "https://www.rtings.com/monitor/tools/compare/dell-g2724d-vs-lg-27gr75q-b/41041/44761?threshold=0.10&usage=3623"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.rtings.com",
+       "ref_id": "turn1search2",
+       "snippet": "# Dell G2724D Monitor Review",
+       "title": "Dell G2724D Review - RTINGS.com",
+       "url": "https://www.rtings.com/monitor/reviews/dell/g2724d/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.delltechnologies.com",
+       "ref_id": "turn1search16",
+       "snippet": "Model Number | G2724D ... 200,301.75 mm2 (310.54 inches2) ... QHD 2560 x 1440 144 Hz TMDS, HDR, ... 11Dell 27 Gaming Monitor",
+       "title": "Versatility in high-definition.",
+       "url": "https://www.delltechnologies.com/asset/en-in/products/electronics-and-accessories/briefs-summaries/dell-27-gaming-monitor-g2724d-reviewers-guide.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn1search3",
+       "snippet": "# Supported Operating Systems for Dell 27 Gaming Monitor G2724D",
+       "title": "Supported Operating Systems for Dell 27 Gaming Monitor G2724D | Dell Lebanon",
+       "url": "https://www.dell.com/support/home/en-lb/drivers/supportedos/g2724d-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn1search4",
+       "snippet": "Image: Dell 27 Gaming Monitor G2724D",
+       "title": "Support for Dell 27 Gaming Monitor G2724D | Drivers & Downloads | Dell Lebanon",
+       "url": "https://www.dell.com/support/product-details/en-lb/product/g2724d-monitor/drivers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn1search5",
+       "snippet": "Dell 27 Gaming Monitor G2724D",
+       "title": "Dell G2724D Monitor FreeSync Premium Support | Dell Lebanon",
+       "url": "https://www.dell.com/support/kbdoc/en-lb/000228439/dell-g2724d-monitor-freesync-premium-support"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcworld.com",
+       "ref_id": "turn1search6",
+       "snippet": "The inexpensive Dell G2724D provides good image quality, strong motion clarity, and broad Adaptive Sync support at an obtainable price.",
+       "title": "Dell G2724D review: The new standard bearer for budget gaming monitors | PCWorld",
+       "url": "https://www.pcworld.com/article/1965138/dell-g2724d-review.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "palenza.co",
+       "ref_id": "turn1search7",
+       "snippet": "Image: Dell G2724D ... VixoByteMaili Reviews EN YouTube channel LG UltraGear 27GR75Q Gaming Monitor Review (2026) | Is This the Ultimate 1440p 165Hz Monitor? ...",
+       "title": "LG 27GR75Q-B: what one tester says · Palenza",
+       "url": "https://palenza.co/en/verdict/lg-ultragear-27gr75q-b"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.dustin.eu",
+       "ref_id": "turn1search17",
+       "snippet": "200301.75 mm2 (310.54 in.2) Description Maximum resolution and refresh rate | Value 2560 x 1440 at 144 Hz (HDMI 2.1) 2560 x 1440 at 165",
+       "title": "Dell G2724D Monitor User's Guide",
+       "url": "https://media.dustin.eu/media/d2000010011085566/27-gaming-monitor-g2724d-usermanual.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube18",
+       "snippet": "# Dell G2724D Review - An Excellent Entry Level Gaming Monitor",
+       "title": "Dell G2724D Review - An Excellent Entry Level Gaming Monitor - YouTube",
+       "url": "https://www.youtube.com/watch?v=uJ-AaPvhwW0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itechguides.com",
+       "ref_id": "turn1search8",
+       "snippet": "Buy the Dell G2724D when you want the strongest all-round evidence for work plus PC gaming, including the brightness, glare, motion and PS5 VRR advantages",
+       "title": "Best Budget 27-Inch QHD Monitors for Work and Gaming (2026)",
+       "url": "https://www.itechguides.com/best-budget-27-inch-qhd-monitors-for-work-and-gaming/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn1search9",
+       "snippet": "Shop Dell 27 QHD AMD FreeSync Gaming Monitor, Black, G2724D online at a best price in Lebanon.",
+       "title": "Dell 27 QHD AMD FreeSync Gaming Monitor, Black, Lebanon | Ubuy",
+       "url": "https://www.ubuy.com.lb/en/product/IKJFQBQXK-dell-g2724d-gaming-monitor-27-inch-qhd-2560x1440-165hz-1ms-display-amd-freesync-nvidia-g-sync-compatible-dp-hdmi-connectivity"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn1search10",
+       "snippet": "This article provides information about limited hardware warranty for TCO certified Dell monitors. ... How to Physically Secure Your Dell Computer, Monitor or Docking Station",
+       "title": "Support for Dell 27 Gaming Monitor G2724D | Articles | Dell Lebanon",
+       "url": "https://www.dell.com/support/product-details/en-lb/product/g2724d-monitor/resources/articles"
+      },
+      {
+       "type": "text_result",
+       "domain": "techyorker.com",
+       "ref_id": "turn1search11",
+       "snippet": "Dell G2724D | 27-inch Fast IPS, 2560 × 1440 | 165 Hz over DisplayPort; 144 Hz over HDMI | VESA Adaptive-Sync, G-SYNC Compatible, and FreeSync",
+       "title": "Best Budget 27-Inch QHD Monitors for Work and Gaming (2026)",
+       "url": "https://techyorker.com/best-budget-27-inch-qhd-monitors-for-work-and-gaming-2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "gzhls.at",
+       "ref_id": "turn1search19",
+       "snippet": "Monitor specifications",
+       "title": "Dell G2724D Monitor User's Guide",
+       "url": "https://gzhls.at/blob/ldb/9/3/3/a/8a67359a8f3d12e1a58cd51a4886f38fe6a8.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.foxway.com",
+       "ref_id": "turn1search20",
+       "snippet": "Monitor specifications ... Dell",
+       "title": "Dell G2724D Monitor User's Guide",
+       "url": "https://shop.foxway.com/pdf/605C1C7A-0507-4342-A29D-1E05D91073C5.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube21",
+       "snippet": "# Dell G2725D vs Dell G2724D: What Happened? ... Monitor Review: URL...",
+       "title": "Dell G2725D vs Dell G2724D: What Happened? - YouTube",
+       "url": "https://www.youtube.com/watch?v=9i0Pwm6bhi8"
+      },
+      {
+       "type": "text_result",
+       "domain": "tecomtrade.hr",
+       "ref_id": "turn1search22",
+       "snippet": "Dell 27 Gaming Monitor ... <tr><td>Model Number</td><td>G2724D</td><td>Flicker-free</td><td>Yes</td></tr> ... <tr><td>Preset Display Area (H x V)</td><td>596.74 mm x 335.66 mm<br>23.49\" x 13.22\"<br>20",
+       "title": "Dell 27 Gaming Monitor",
+       "url": "https://tecomtrade.hr/media/product/2023/12/28/dell-27-gaming-monitor-g2724d-reviewers-guide.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.dustin.eu",
+       "ref_id": "turn1search23",
+       "snippet": "The Dell G2724D monitor has an active matrix, Thin-Film Transistor (TFT), Liquid",
+       "title": "Dell G2724D Monitor User's Guide",
+       "url": "https://media.dustin.eu/media/d2000010011085566/27-gaming-monitor-g2724d-usermanual.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit24",
+       "snippet": "I'm looking to get 1440p 165hz IPS monitor and initially was keen on LG 27GR75Q-B but Dell G2724D is now available £166 after sale, cashback",
+       "title": "LG 27GR75Q-B vs Dell G2724D",
+       "url": "https://www.reddit.com/r/buildapc/comments/17twf3m"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit25",
+       "snippet": "or LG 27GR75Q?? ... If I had to decide between these two, I'd go with the Dell G2724D because it has a IPS panel and",
+       "title": "What monitor for PS5",
+       "url": "https://www.reddit.com/r/consoles/comments/1gefpbi"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit26",
+       "snippet": "Bonjour j'hésite entre le dell G2724D et le LG UltraGear™ 27GR75Q Le dell a de bon retours mais apparement certains on un filtre jaune et",
+       "title": "Écran 1440p",
+       "url": "https://www.reddit.com/r/pcmasterraceFR/comments/1go6xl2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit27",
+       "snippet": "To go with my new GPU (6700XT) I've ordered and received a LG 27GR75Q. ... Now, I have seen the Dell G2724D on promotion, for",
+       "title": "Dell G2724D or LG 27GR75Q",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/16cv46k"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit28",
+       "snippet": "The DELL also has a very good review on Rtings... ... » Acer Nitro for budget, LG27GP850-B or Dell G2724D for mid range - IPS,",
+       "title": "LG 27GR75Q-B or Dell G2724D",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/192b0kz"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit29",
+       "snippet": "According to Dell's website it can be raised or lowered. https://www.dell.com/en-us/shop/dell-27-gaming-monitor-g2724d/apd/210-bhxc/monitors-monitor-accessories#tabs\\_section ... Dell G2724D or MSI MA",
+       "title": "[Monitor] Dell G2724D 27\" 1440P 165Hz Fast IPS - $149.99 (Dell)",
+       "url": "https://www.reddit.com/r/buildapcsales/comments/1gu41m7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit30",
+       "snippet": "https://www.rtings.com/monitor/reviews/lg/27gr75q-b ... I am trying to find a good alternative to the Dell G2724D since I changed it twice because of dead pixels and I",
+       "title": "LG 27GR75Q-B RTINGS Review",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1c0twdo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit31",
+       "snippet": "Mainly for LG UltraGear 27GP850P-B and LG UltraGear 27GR75Q-B Are those two better than Dell G2724D and Gigabyte GS27QC? ... You can take a look",
+       "title": "What's the  difference between IPS and Nano IPS",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1cja9a7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit32",
+       "snippet": "I went for the Dell G2724D instead which has a brightness of 400 nits. ... Their review is about the LG 27GR75Q-B. ... AOC Q27G3XMN",
+       "title": "Which monitor is better?",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1et5goa"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit33",
+       "snippet": "LG 27GR75Q-B - $200 ... Dell G2724D - $200 ... Check out RTings.com to compare them, but the Dell has some amazing contrast and good",
+       "title": "Help Choosing Monitor",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1awhi8w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit34",
+       "snippet": "https://pcpartpicker.com/product/vyqrxr/dell-g2724d-270-2560-x-1440-165-hz-monitor-g2724d From what I saw in Rtings it's a good bang for buck ... LG UltraGear 27\" IPS 27GR75Q-B",
+       "title": "Choosing a 1440p monitor.",
+       "url": "https://www.reddit.com/r/buildapc/comments/1cnbcq3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit35",
+       "snippet": "Dell G2724D - HP OMEN 27q - TUF Gaming VG27AQ3A - LG UltraGear 27GR75Q-B",
+       "title": "Looking for a monitor with a 200/250€ budget",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1dxfqpp"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news36",
+       "snippet": "Read our full LG UltraGear 27GX790B-B review View Deal ... Read our full Alienware AW2752Q review View Deal",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fAAH8orS7PMeY4Jn4nduD5XJ10fW0O1cCvasyi7WwJ0JaI6LCFt_o5UQsd9fdjYBzE82oSOAa6v-VLJ93DjJbZG06uhbZe-7e4Foebsilu357X3Hir5e3jHsdIWei7b1",
+       "title": "These are the 10 best gaming monitors for 2026 we've tested to upgrade your PC and console setup",
+       "url": "https://www.tomsguide.com/us/best-gaming-monitors,review-3114.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn1news37",
+       "snippet": "[Image 0: Samsung Odyssey OLED G85SB S34BG85 burn-in displaying plain grey screen after two years] [Image 1: LG 27GR95QE-B burn-in displaying plain grey screen after",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/uZkMKYUerddMyhhoWQeYU4-1280-80.jpg",
+       "title": "Large-scale simulated 10-year OLED monitor torture tests confirm burn-in haunts all models - Testing also reveals edge-lit TVs are insanely failure-prone",
+       "url": "https://www.tomshardware.com/monitors/large-scale-simulated-10-year-torture-test-confirms-burn-in-haunts-all-oled-monitors-testing-also-reveals-edge-lit-tvs-are-insanely-failure-prone"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"G2724D\" \"$\" monitor store ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"G2724D\" \"$\" monitor store",
+       "\"G2724D\" \"Lebanon\" \"In stock\"",
+       "\"Dell G2724D\" \"Lebanon\" buy",
+       "\"27GR75Q-B\" \"$350\" Lebanon store"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search0",
+       "snippet": "Monitors · Lebanon Beta ... Find the cheapest deal and jump straight to the store. ... VAT LG 34U530A-W 34″ Ultrawide IPS Monitor - 100Hz,",
+       "title": "LG Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors?brand=LG"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn2search1",
+       "snippet": "Shop Dell G2724D 27 QHD IPS LED Monitor online at a best price in Lebanon. ... We don't know when or if this item will",
+       "title": "Buy Dell G2724D 27 QHD IPS LED Monitor Online Lebanon | Ubuy",
+       "url": "https://www.ubuy.com.lb/en/product/IPRHLDSV2-dell-g2724d-27-qhd-ips-led-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn2search2",
+       "snippet": "[Button: Filter]All products All Computers Business Laptops 350 Gaming Laptops 191 Desktops & All-in-Ones 47 Open Box Laptops 16 Business Monitors 123 Gaming Monitors 148",
+       "title": "Buy Desktop & Laptop Computers in Lebanon | DSLR Zone",
+       "url": "https://www.dslr-zone.com/product-category/computers/page/20/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn2search3",
+       "snippet": "Shop Dell 27 QHD AMD FreeSync Gaming Monitor, Black, G2724D online at a best price in Lebanon. ... We don't know when or if this",
+       "title": "Dell 27 QHD AMD FreeSync Gaming Monitor, Black, Lebanon | Ubuy",
+       "url": "https://www.ubuy.com.lb/en/product/IKJFQBQXK-dell-g2724d-gaming-monitor-27-inch-qhd-2560x1440-165hz-1ms-display-amd-freesync-nvidia-g-sync-compatible-dp-hdmi-connectivity"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn2search4",
+       "snippet": "Image: Dell 27 Gaming Monitor G2724D",
+       "title": "Support for Dell 27 Gaming Monitor G2724D | Overview | Dell Lebanon",
+       "url": "https://www.dell.com/support/product-details/en-lb/product/g2724d-monitor/overview"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn2search5",
+       "snippet": "Availability : Out of stock ... Shop the best Dell G2724D Gaming Monitor with QHD 2560x1440 resolution, 165Hz refresh rate, and 1ms response time on",
+       "title": "Dell G2724D Gaming Monitor 27-Inch QHD (2560x1440) Lebanon | Ubuy",
+       "url": "https://www.ubuy.com.lb/en/product/IKV31IHB0-dell-g2724d-27-qhd-ips-led-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn2search6",
+       "snippet": "* سؤال: هل Dell G2724D 27\" QHD IPS LED Monitor متوفر للتسوق عبر الإنترنت في Lebanon؟ ... ### ضمان Ubuy",
+       "title": "Buy Dell G2724D 27 QHD IPS LED Monitor Online لبنان | Ubuy",
+       "url": "https://www.ubuy.com.lb/ar/product/J2F7GN4VE-new-listing-dell-g2724d-gaming-monitor-27-inch-qhd-2560x1440-165hz-1ms-fast-ips-display"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn2search7",
+       "snippet": "* Question: Is Dell G2724D 27\" Class Gaming LED Monitor, 16:9 Available to Shop Online in Lebanon? ... We don't know when or if this",
+       "title": "Dell G2724D 27 Class Gaming LED Monitor, 16:9 Lebanon | Ubuy",
+       "url": "https://www.ubuy.com.lb/en/product/J4Q394BT2-dell-g2724d-27-class-gaming-led-monitor-16-9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn2search8",
+       "snippet": "Image: Dell 27 Gaming Monitor G2724D",
+       "title": "Support for Dell 27 Gaming Monitor G2724D | Manuals & Documents | Dell Lebanon",
+       "url": "https://www.dell.com/support/product-details/en-lb/product/g2724d-monitor/resources/manuals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn2search9",
+       "snippet": "# Supported Operating Systems for Dell 27 Gaming Monitor G2724D",
+       "title": "Supported Operating Systems for Dell 27 Gaming Monitor G2724D | Dell Lebanon",
+       "url": "https://www.dell.com/support/home/en-lb/drivers/supportedos/g2724d-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn2search10",
+       "snippet": "Alienware 25 320Hz Gaming Monitor AW2525HM, Alienware 27 Gaming Monitor AW2723DF, Alienware 27 Gaming Monitor AW2724DM, Alienware 27 280Hz QD-OLED Gaming Monitor AW2725D, Alienware 27",
+       "title": "Dell AMD FreeSync Monitors that are NVIDIA G-Sync Compatible | Dell Lebanon",
+       "url": "https://www.dell.com/support/kbdoc/en-lb/000131820/dell-amd-freesync-monitors-that-are-nvidia-g-sync-compatible?lang=en"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn2search11",
+       "snippet": "Image: Dell 27 Gaming Monitor G2724D",
+       "title": "Support for Dell 27 Gaming Monitor G2724D | Drivers & Downloads | Dell Lebanon",
+       "url": "https://www.dell.com/support/product-details/en-lb/product/g2724d-monitor/drivers"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.zyrosite.com",
+       "ref_id": "turn2search12",
+       "snippet": "<tr><td>GIGABYTE M27Q2-EK</td><td>350</td></tr> ... <tr><td>LG 27GR75Q-B 27 QHD 2560 x 1440</td><td>531</td></tr>",
+       "title": "#05-56 — PRIME PC PTE LTD",
+       "url": "https://assets.zyrosite.com/x3eMroX9WH3Dl06Q/updated-price-list-as-of-23.09.2026-lSyFLCxvfnyLVR9s.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bizgram.com",
+       "ref_id": "turn2search13",
+       "snippet": "LG 27GR75Q-B 27” QHD 2560 x 1440..........521 ... All Price is Cash Price , Bank Transfer PAYNOW OR Paylah.",
+       "title": "BIZGRAM ASIA PTE LTD #05-50 SIMLIM SQUARE , WHATSAPP 87776955 EMAIL SALES@BIZGRAM.COM , TELEPHONE 63341373  |  |  |",
+       "url": "https://www.bizgram.com/pricelist/002%20Bizgram%20Asia%20DIY%20Desktop%20Asus%20Asrock%20Gigabyte%20MSI.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "infoservice.co.il",
+       "ref_id": "turn2search14",
+       "snippet": "27GR75Q-B ... 350",
+       "title": "20.04.2025",
+       "url": "https://infoservice.co.il/BGU/Monitors/LGMonitors-200425BGU.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bizgram.com",
+       "ref_id": "turn2search15",
+       "snippet": "LG 27GR75Q-B 27 QHD 2560 x 1440........... ... All Price is Cash Price , Bank Transfer PAYNOW OR Paylah.",
+       "title": "ROC / GST NO / ACRA : 200903547Z",
+       "url": "https://www.bizgram.com/?eflws_download=001+Bizgram+Asia+Pricelist+Daily+Dec+28-12-2025W.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bizgram.com",
+       "ref_id": "turn2search16",
+       "snippet": "LG 27GR75Q-B 27” QHD 2560 x 1440......... ... All Price is Cash Price , Bank Transfer PAYNOW OR Paylah.",
+       "title": "ROC / GST NO / ACRA : 200903547Z",
+       "url": "https://www.bizgram.com/?eflws_download=001+Bizgram+Asia+Pricelist+Daily+Dec+5-12-2025p.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "simlimsquare.com.sg",
+       "ref_id": "turn2search17",
+       "snippet": "LG 27GR75Q-B 27” QHD 2560 x 1440.........",
+       "title": "ROC / GST NO / ACRA : 200903547Z",
+       "url": "https://simlimsquare.com.sg/images/pricelist/1743734024.pdf#page=6"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 139",
+       "title": "LG Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors?brand=LG"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.rtings.com",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 4309",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/j0Lk8V3wVVFoyV_UFvAx1QlFA6_iVaWneQl5edonItRzix72OozLudYY53gAgeWnlC3t0dUwjlB_86O-NuXJX7kcyW9jcFNALs3H5axMayM4Y9xPX93Dgm-tDLMNzTlV",
+       "title": "Dell G2724D vs LG 27GR75Q-B: Which Monitor Is Better? - RTINGS.com",
+       "url": "https://www.rtings.com/monitor/tools/compare/dell-g2724d-vs-lg-27gr75q-b/41041/44761?threshold=0.10&usage=3623"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.rtings.com",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 2066",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/h3RjJyddxxuR3TWsfN7nq4AZ8fbUzYfpSmIW-nHFCcy6GCbqn4JGH2BG2kG0UF17sjr2FdWTKu3_fUWQZ7VJYGYlAkIfsNz3u4c-Oa50UWVAAsXKTYs5rDo6qzeiwl1na-pIocnmED3E3eDdAbSEkQ",
+       "title": "Dell G2724D Review - RTINGS.com",
+       "url": "https://www.rtings.com/monitor/reviews/dell/g2724d/"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn3view3",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn3view4",
+       "snippet": "Total lines: 1770",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7uQ8kaVtAy6mSZ2sHdh2Q6mRwqCT48SX7FVpFz4eslFlm7qIfG6t82mkf81HoOM6iAXUcBTJwGBQjML9Ctrrdwy4u85idmzUMDxkTiK5O8_c2FIj2vP_Y4hZy74t6UDm",
+       "title": "Buy Desktop & Laptop Computers in Lebanon | DSLR Zone",
+       "url": "https://www.dslr-zone.com/product-category/computers/page/20/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3view5",
+       "snippet": "Total lines: 118",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/EFNi2xBDllv4Eib7rZaEnlQHvaekJcR5DW7yX9yfdJOTgo03rvvMmwxigDpPcJBq6Y7F_cGfyQsKenn1BVV2FQ",
+       "title": "Dell Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors?brand=Dell"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'LG 27” UltraGear™ QHD Gaming Monitor'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "LG 27” UltraGear™ QHD Gaming Monitor"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 184",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/yaQzs4pAHJhBhTZQl_v2QEAx6hO8PhBWVH1NvpQD1wPV-znphRm83CG688D2ToG7xXijY7HwOYgGwfPsyj4ik8e79Uw-1Wob0coiE6gh0vVQCJqkuZ2ov8mWsYJ9hpzS",
+       "title": "LG 27GR75Q 27\" - Compare 2 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ae44d9d2-5187-4721-a768-80a83e8cfe6e"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 1770",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/O-yGQfI0_0B01vlP7DibCCEm3BSRpLowbEZEDuxtYQEm2l0PrZifSMzQ8HxDIKqEvyWtNQEOS5QjzEtKvezhYjhy8DOXW8zKr37jZ7xiI1fZfHsK8P--alxoyyikzMIm",
+       "title": "Buy Desktop & Laptop Computers in Lebanon | DSLR Zone",
+       "url": "https://www.dslr-zone.com/product-category/computers/page/20/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn4view2",
+       "snippet": "Total lines: 1770",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/EGHnPB6c_6v5eoHEvvNZY11mX-lJlCAUZv-d6yKwvnkz9wktxmI0BzAKHDtcf8By6f_50J7SfYPOUdXCgPISalD840FXXpCLHMCPnaOxM1G5UOg9-nYe_qv-N8BM7ryS",
+       "title": "Buy Desktop & Laptop Computers in Lebanon | DSLR Zone",
+       "url": "https://www.dslr-zone.com/product-category/computers/page/20/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn4view3",
+       "snippet": "Total lines: 1770",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/q1sgAivFaYVRnr1iTzTnoAQ_knhsXiPyQYkzwKYBFxKAYYMedzBb6cV61UhMO5o8_Ev5aQuOvLbxh7JUQO2n5zXjxS0ximSotS3CDiu_IPVeV2L-zVp9KB1pOKmc29VT",
+       "title": "Buy Desktop & Laptop Computers in Lebanon | DSLR Zone",
+       "url": "https://www.dslr-zone.com/product-category/computers/page/20/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:gpudoctor.com/products/dell G2724D ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:gpudoctor.com/products/dell G2724D",
+       "site:gpudoctor.com \"Dell G2724D\""
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn5search0",
+       "snippet": "At GPU Doctor, we run full diagnostics including resistance measurements and voltage probing to identify the exact fault. ... GPU DOCTOR",
+       "title": "GPU Repair in Lebanon | GPU Doctor, Ain Saadeh",
+       "url": "https://gpudoctor.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn5search1",
+       "snippet": "The seller is GPU Doctor, Tilal Ain Saadeh, Metn, Lebanon. ... By post: GPU Doctor, Al Mada 1 St, Bloc I Bldg, Right GF, Tilal",
+       "title": "Terms of Sale | GPU Doctor",
+       "url": "https://gpudoctor.com/shop-terms"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn5search2",
+       "snippet": "By post: GPU Doctor, Al Mada 1 St, Bloc I Bldg, Right GF, Tilal Ain Saadeh, Metn 1202, Lebanon.",
+       "title": "Boardview Terms | GPU Doctor",
+       "url": "https://gpudoctor.com/boardview-terms"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn5search3",
+       "snippet": "GPU DOCTOR",
+       "title": "Request a GPU Repair in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/repair-requests"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn5search4",
+       "snippet": "* No-Fix, No-Fee: If we can't fix your GPU, you pay nothing * 7-Day Test Period: Test your repaired GPU for 7 days. ... Check",
+       "title": "Returns Policy | GPU Repair Experts",
+       "url": "https://gpudoctor.com/returns"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn5search5",
+       "snippet": "Samsung Samsung S27D300 27\" 100Hz ... AOC AOC 27G4XE 27\" FHD 180Hz",
+       "title": "27-inch monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/27-inch"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn5search6",
+       "snippet": "Samsung Samsung LS24D300GAMXUE 24\" IPS FHD 100Hz ... AOC AOC 25G4S 24.5\" IPS",
+       "title": "IPS monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/ips"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn5search7",
+       "snippet": "MSI MSI MPG 272URX 27\" QD-OLED 4K UHD 240Hz ... Lenovo Lenovo 69D0GACBEU 31.5\" QD-OLED 4K UHD 240Hz ... Samsung Samsung G81SF 32\" OLED 4K",
+       "title": "OLED monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/oled"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn5search8",
+       "snippet": "Lenovo Lenovo G23245FR1 24.5\" 280Hz ... Lenovo Lenovo 67D3GAC1EU 27\" QHD 300Hz ... Alienware Alienware AW2724HF 27\" 360Hz",
+       "title": "Monitors over 240Hz in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/over-240hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn5search9",
+       "snippet": "GPU Doctor, Al Mada 1 St, Bloc I Bldg, Right GF, Tilal Ain Saadeh, Metn 1202, Lebanon, decides how your data is used.",
+       "title": "Privacy Policy | GPU Doctor",
+       "url": "https://gpudoctor.com/privacy"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn5search10",
+       "snippet": "Lenovo Lenovo 67D1GAC1EU 27\" 4K UHD 60Hz ... LG LG 27G810A-B.AMA 27\" IPS 4K UHD 180Hz ... MSI MSI MPG 272URX 27\" QD-OLED 4K UHD",
+       "title": "4K monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/4k"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn5search11",
+       "snippet": "CPU coolers 229 Graphics cards 9 CPUs 54 RAM 20 SSD 39 HDD 13 Motherboards 197 Monitors 395 PSUs 208 Cases 175 Fans Accessories 2824",
+       "title": "CPU Coolers and Liquid Cooling | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/coolers"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 184",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/OjCNEM3I9OM2xFqYT1cFQSeCEAksrP9UhwUN21Cfi2EK2cr9puoSwekTK3roGxurjAu4r4DVHYNX88BmdoQJLxY4of4x-T_4AASx-PfCcV9uPGoka4lWexTfvyFDsrah",
+       "title": "LG 27GR75Q 27\" - Compare 2 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ae44d9d2-5187-4721-a768-80a83e8cfe6e"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 184",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sI4xwebiSyq4CsvfFRTJ9z16PyDeqJZ7579vrTl6dTkszXSibOiXjZpaT-Ahfowmzv82zMpfHITAGrakRspPMwpVWKQjRHSaUZQZvw9uV_y6M1xZdqItwura7XkFI-H_",
+       "title": "LG 27GR75Q 27\" - Compare 2 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ae44d9d2-5187-4721-a768-80a83e8cfe6e"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5view2",
+       "snippet": "Total lines: 184",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/j472pOftERrPRq75Mgl7pZrKP2QF-v9MbORReLoHjC2X4RIemM7m29xqV-cU5d5KKRQQdbKWNR9jtrnjSr2c6imkOxA_wxVU-kMA1mlwQ4khQIALMGi2wrcd4H1EcdDQ",
+       "title": "LG 27GR75Q 27\" - Compare 2 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ae44d9d2-5187-4721-a768-80a83e8cfe6e"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"G2724D\" \"Lebanon\" monitor -Ubuy ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"G2724D\" \"Lebanon\" monitor -Ubuy",
+       "\"Dell G2724D\" Beirut OR Lebanon shop",
+       "\"G2724D\" لبنان",
+       "\"G2724D\" \"USD\" Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn6search0",
+       "snippet": "Shop Dell 27 QHD AMD FreeSync Gaming Monitor, Black, G2724D online at a best price in Lebanon.",
+       "title": "Dell 27 QHD AMD FreeSync Gaming Monitor, Black, Lebanon | Ubuy",
+       "url": "https://www.ubuy.com.lb/en/product/IKJFQBQXK-dell-g2724d-gaming-monitor-27-inch-qhd-2560x1440-165hz-1ms-display-amd-freesync-nvidia-g-sync-compatible-dp-hdmi-connectivity"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn6search1",
+       "snippet": "Alienware 25 320Hz Gaming Monitor AW2525HM, Alienware 27 Gaming Monitor AW2723DF, Alienware 27 Gaming Monitor AW2724DM, Alienware 27 280Hz QD-OLED Gaming Monitor AW2725D, Alienware 27",
+       "title": "Dell AMD FreeSync Monitors that are NVIDIA G-Sync Compatible | Dell Lebanon",
+       "url": "https://www.dell.com/support/kbdoc/en-lb/000131820/dell-amd-freesync-monitors-that-are-nvidia-g-sync-compatible?lang=en"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn6search2",
+       "snippet": "# Supported Operating Systems for Dell 27 Gaming Monitor G2724D",
+       "title": "Supported Operating Systems for Dell 27 Gaming Monitor G2724D | Dell Lebanon",
+       "url": "https://www.dell.com/support/home/en-lb/drivers/supportedos/g2724d-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn6search3",
+       "snippet": "# Dell G2724D Monitor FreeSync Premium Support",
+       "title": "Dell G2724D Monitor FreeSync Premium Support | Dell Lebanon",
+       "url": "https://www.dell.com/support/kbdoc/en-lb/000228439/dell-g2724d-monitor-freesync-premium-support"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn6search4",
+       "snippet": "Image: Dell 27 Gaming Monitor G2724D",
+       "title": "Support for Dell 27 Gaming Monitor G2724D | Manuals & Documents | Dell Lebanon",
+       "url": "https://www.dell.com/support/product-details/en-lb/product/g2724d-monitor/resources/manuals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn6search5",
+       "snippet": "Image: Dell 27 Gaming Monitor G2724D",
+       "title": "Support for Dell 27 Gaming Monitor G2724D | Drivers & Downloads | Dell Lebanon",
+       "url": "https://www.dell.com/support/product-details/en-lb/product/g2724d-monitor/drivers"
+      },
+      {
+       "type": "text_result",
+       "domain": "pangoly.com",
+       "ref_id": "turn6search6",
+       "snippet": "# Dell G2724D Price History and Trend Analysis ... #### Average price in USD for Monitors with Screen Size 27.00\", Panel Type IPS, Refresh Rate",
+       "title": "Price history for Dell G2724D | Pangoly",
+       "url": "https://pangoly.com/en/price-history/dell-g2724d"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn6search7",
+       "snippet": "Shop Dell G2724D 27 QHD IPS LED Monitor online at a best price in لبنان. ... * سؤال: هل Dell G2724D 27\" QHD IPS LED",
+       "title": "Buy Dell G2724D 27 QHD IPS LED Monitor Online لبنان | Ubuy",
+       "url": "https://www.ubuy.com.lb/ar/product/J2F7GN4VE-new-listing-dell-g2724d-gaming-monitor-27-inch-qhd-2560x1440-165hz-1ms-fast-ips-display"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.walmart.com",
+       "ref_id": "turn6search8",
+       "snippet": "Image: thumbnail image 1 of Dell G2724D 27\" Class Gaming LED Monitor, 16:9, 1 of 3 ... Current price is USD$249.99",
+       "title": "Dell G2724D 27\" Class Gaming LED Monitor, 16:9 - Walmart.com",
+       "url": "https://www.walmart.com/ip/5240389282"
+      },
+      {
+       "type": "text_result",
+       "domain": "business.walmart.com",
+       "ref_id": "turn6search9",
+       "snippet": "Image: thumbnail image 1 of Dell G2724D 27\" Class Gaming LED Monitor, 16:9, 1 of 3 ... Current price is USD$249.99",
+       "title": "Dell G2724D 27\" Monitor - Walmart Business Supplies",
+       "url": "https://business.walmart.com/ip/Dell-G2724D-27-Class-Gaming-LED-Monitor-16-9/5240389282"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn6search10",
+       "snippet": "Dell 27 Gaming Monitor G2724D",
+       "title": "Dell Display Manager Application | Driver Details | Dell Lebanon",
+       "url": "https://www.dell.com/support/home/en-lb/drivers/driversdetails?driverid=98wwm"
+      },
+      {
+       "type": "text_result",
+       "domain": "tftcentral.co.uk",
+       "ref_id": "turn6search11",
+       "snippet": "The G2724D should be available shortly from 22 June in North America at a RRP of $299.00 USD.",
+       "title": "Dell Release 4 New Alienware Gaming Monitors Including the 27\" 1080p 360Hz AW2724HF - TFTCentral",
+       "url": "https://tftcentral.co.uk/news/dell-release-4-new-alienware-gaming-monitors-including-the-27-1080p-360hz-aw2724hf"
+      },
+      {
+       "type": "text_result",
+       "domain": "tecomtrade.hr",
+       "ref_id": "turn6search12",
+       "snippet": "<tr><td>Model Number</td><td>G2724D</td></tr>",
+       "title": "# Dell 27 Gaming Monitor",
+       "url": "https://tecomtrade.hr/media/product/2023/12/28/dell-27-gaming-monitor-g2724d-spec-sheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "resource.ewe.rs",
+       "ref_id": "turn6search13",
+       "snippet": "G2724D",
+       "title": "Dell G2724D Monitor Quick Start Guide",
+       "url": "https://resource.ewe.rs/media/documents/2023/08/2023-08-29686769.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "8ad48833d1ade579b77fe49652b73f00.r2.cloudflarestorage.com",
+       "ref_id": "turn6search14",
+       "snippet": "DELL G2724D",
+       "title": "DELL DELL G Series G2724D computer monitor 68.6 cm (27\") 2560 x 1440 pixels Quad HD LCD Black",
+       "url": "https://8ad48833d1ade579b77fe49652b73f00.r2.cloudflarestorage.com/qxlstore-manuals/manuals/d/dell-g-series-g2724d-computer-monitor-68-6-210-bhtk-user-manual.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=563a487b4bba244c5956338a5de5fcde%2F20260613%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20260613T180941Z&X-Amz-Expires=3600&X-Amz-Signature=790ae702d0c721460b943e8c6981c059e018ea6dc5b5f8ff3c554b9ab3af6228&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B+filename%3D%22dell-g-series-g2724d-computer-monitor-68-6-210-bhtk-user-manual.pdf%22#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "dellowo.pl",
+       "ref_id": "turn6search15",
+       "snippet": "# Dell G2724D – Setup Guide",
+       "title": "Dell G2724D Monitor Quick Start Guide",
+       "url": "https://dellowo.pl/files/docs/ebAqNn0iZ7/monitor-quick-start-guide.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "4k-monitor.ru",
+       "ref_id": "turn6search16",
+       "snippet": "DELL G2724D",
+       "title": "Монитор Dell G2724D",
+       "url": "https://4k-monitor.ru/upload/iblock/e42/5sccjkmbzeuwmzwlb5phh38o0ugbjus2.pdf?srsltid=AfmBOoroLFNN8NivtYR5Pv9nLfwq3AIzN-RBvac2G0oTiXmJXJL7sbvR#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 185",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TSpJJhvXXQ5_lXLRcbzZ4MN91ndnqtnf9w8_o7IGawsyxuM1nJL3TB8lNIQiHJVQF-Oi3Tj2AEHZC06cdao_hJ4zgD3cJARd6zPMm4uZPeGKKEcOxECYJgweEU3Tvmd3",
+       "title": "LG 27GR75Q 27\" - Compare 2 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ae44d9d2-5187-4721-a768-80a83e8cfe6e"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn6view1",
+       "snippet": "Total lines: 1092",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fN6uHfpbsuJjz8V-VfuIeYLSokfeQceo-D-RSVNpfn-cybXnYwu0WqDWMVSjh7OsdZCVX9a9pC5oMSa13wkQcWHiE7F-Mb4LEfwzdCQHTqc",
+       "title": "LG 27” UltraGear™ QHD Gaming Monitor with 165Hz Refresh Rate - 27GR75Q-B - Lebanon - DSLR Zone",
+       "url": "https://www.dslr-zone.com/product/lg-27/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 1091",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/L9XWzEAZV6s1uQBOA3lzgv4CAy1YtoL4ThRMse8cdYgtOp-1jxSzr35Rv16hU-5RIsDpUY8SWmHH01DLOS7pcU6VISe_L2rvXb2BRbDZLfE",
+       "title": "LG 27” UltraGear™ QHD Gaming Monitor with 165Hz Refresh Rate - 27GR75Q-B - Lebanon - DSLR Zone",
+       "url": "https://www.dslr-zone.com/product/lg-27/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn7view1",
+       "snippet": "Total lines: 1091",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Sl_umQE41zXVRobquz1fYR51Sf1XqMJOFVv_iqI8RL_z52hekqxyAo99e86Acm-3iDZeiT1R9Xkl-_9GBkr448v6oC2nwcSuVHWbDjxCseQ",
+       "title": "LG 27” UltraGear™ QHD Gaming Monitor with 165Hz Refresh Rate - 27GR75Q-B - Lebanon - DSLR Zone",
+       "url": "https://www.dslr-zone.com/product/lg-27/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn7view2",
+       "snippet": "Total lines: 1091",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZuKK05BCyZXp-ZbqAt5xat39HTOfi66qdSCQ1dRaacIOaETAhnAq-9wzGqR8rYO2ZFdXT2OcYzsQLoykxWZ-KTXGQgzSZWrQGpvS3_Ch71M",
+       "title": "LG 27” UltraGear™ QHD Gaming Monitor with 165Hz Refresh Rate - 27GR75Q-B - Lebanon - DSLR Zone",
+       "url": "https://www.dslr-zone.com/product/lg-27/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lg.com 27GR75Q-B specs height pivot swivel ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lg.com 27GR75Q-B specs height pivot swivel",
+       "site:dell.com G2724D specifications stand swivel HDMI 144Hz",
+       "site:rtings.com/monitor/reviews/lg/27gr75q-b LG 27GR75Q-B review response glare",
+       "LG 27GR75Q-B official specifications 165Hz 300 nits"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.rtings.com",
+       "ref_id": "turn8search0",
+       "snippet": "# LG 27GR75Q-B Monitor Review ... The LG 27GR75Q-B has a good response time.",
+       "title": "LG 27GR75Q-B Review - RTINGS.com",
+       "url": "https://www.rtings.com/monitor/reviews/lg/27gr75q-b"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.us.lg.com",
+       "ref_id": "turn8search12",
+       "snippet": "The 27GR75QB-B is easy to put together with a simple press-and-click display-to-base attachment and provides comfortable viewing with versatile screen tilt/height and pivot adjustments.",
+       "title": "# 27GR75QB-B UltraWide UltraGear Gaming Monitor",
+       "url": "https://media.us.lg.com/m/303e4d6b8cfc721/original/27GR75QB-B-Spec-Sheet.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn8search13",
+       "snippet": "| モデル名(型番) | | **27GR75Q-B** |",
+       "title": "■主な仕様\n\n<table id=\"e1\">\n\n| 項目 | 詳細項目 | 仕様 |\n|---|--",
+       "url": "https://www.lg.com/content/dam/channel/wcms/jp/press-release/pdf/20230531-lg-ultragear-ips-1ms-27gr75q.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.us.lg.com",
+       "ref_id": "turn8search14",
+       "snippet": "| CATEGORY | SPEC ITEMS | 27GR75QB-B | ... | MECHANICAL | Display Position Adjustments | Tilt/Height/Pivot |",
+       "title": "# 27GR75QB-B UltraWide UltraGear Gaming Monitor",
+       "url": "https://media.us.lg.com/m/303e4d6b8cfc721/original/27GR75QB-B-Spec-Sheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn8search15",
+       "snippet": "<tr><th>CATEGORY</th><th>SPEC ITEMS</th><th>27GR75QB-B</th></tr> ... <tr><td></td><td>Display Position Adjustments</td><td>Tilt/Height/Pivot</td></tr>",
+       "title": "27GR75QB-B UltraWide UltraGear Gaming Monitor",
+       "url": "https://www.lg.com/us/business/download/resources/CT40000311/SPEC-27GR75QB-B%5B20240404_055525%5D.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn8search1",
+       "snippet": "27GR75Q-B",
+       "title": "〖公式〗 LG 165Hz対応 27インチ ゲーミングモニター - 27GR75Q-B | LG Japan",
+       "url": "https://www.lg.com/jp/monitors/gaming-monitors/27gr75q-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn8search2",
+       "snippet": "# Dell 27 Gaming Monitor - G2724D ... QHD 2560 x 1440 (DisplayPort: 165 Hz, HDMI: 144 Hz) ... 61.19 cm x 20.02 cm x",
+       "title": "Dell 27 inch Gaming Monitor (G2724D) - Computer Monitors | Dell UK",
+       "url": "https://www.dell.com/en-gb/shop/dell-27-gaming-monitor-g2724d/apd/210-bhtk/monitors-monitor-accessories?SA360CID=71700000114611802&gacd=9685798-5484-5761040-270826046-0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.rtings.com",
+       "ref_id": "turn8search3",
+       "snippet": "In response, we renamed the LG 27GX700A-B to the 'Best Mid-Range LG Monitor' to better represent its position in the market. ... We replaced the",
+       "title": "The 5 Best LG Monitors of 2026: Reviews - RTINGS.com",
+       "url": "https://www.rtings.com/monitor/reviews/lg/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn8search4",
+       "snippet": "27GR75Q-B",
+       "title": "Monitor Gaming LG UltraGear™ de 27 pulgadas 165Hz QHD - 27GR75Q-B | LG España",
+       "url": "https://www.lg.com/es/monitores/monitores-ultragear-gaming/27gr75q-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn8search5",
+       "snippet": "27GR75Q-B ... Image: Front view of 27\" UltraGear™ QHD 1ms 165Hz Monitor with NVIDIA® G-SYNC® Compatible 27GR75Q-B ... Tilt/Height/Pivot",
+       "title": "27\" UltraGear™ QHD 1ms 165Hz Monitor with NVIDIA® G-SYNC® Compatible - 27GR75Q-B | LG Malaysia",
+       "url": "https://www.lg.com/my/monitors/ultragear-gaming/27gr75q-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn8search16",
+       "snippet": "<th>27GR75Q-B<br>27inch</th>",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.lg.com/content/dam/channel/wcms/jp/catalog/pdf/monitor_catalog_2023.pdf#page=31"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn8search6",
+       "snippet": "27GR75Q-B Copiar nombre del modelo ... Image: LG Monitor Gamer QHD UltraGear™ 27'' con frecuencia de actualización de 165 Hz Resolución 2560 x 1440, front",
+       "title": "Monitor Gamer QHD UltraGear™ 27'' con frecuencia de actualización de 165 Hz Resolución 2560 x 1440 | LG Centroamérica y el Caribe",
+       "url": "https://www.lg.com/cac/monitors/lg-27gr75q-b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn8search17",
+       "snippet": "27GR75Q-B",
+       "title": "DECLARATION OF CONFORMITY",
+       "url": "https://www.lg.com/uk/lgecs.downloadFile.ldwf?DOC_ID=20230412190656&FILE_NAME=27GR75Q-B_UK+DOC%5B20230412110258895%5D.pdf&GSRI_DOC=GSRI&ORIGINAL_NAME_b1_a1=27GR75Q-B_UK+DOC.pdf&SPEC_DOWNLOAD=Y%5C&TC=DwnCmd#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn8search7",
+       "snippet": "27GR75Q-B Αντιγραφή ονόματος μοντέλου",
+       "title": "Οθόνη 27'' UltraGear™ QHD Gaming: 27GR75Q-B | LG Ελλάς",
+       "url": "https://www.lg.com/gr/othones/lg-27gr75q-b"
+      },
+      {
+       "type": "text_result",
+       "domain": "solutions.lg.com",
+       "ref_id": "turn8search8",
+       "snippet": "Height, Pivot, Tilt ... 27.2 x 20.2 x 7.3 in / 691 x 513 x 185 mm",
+       "title": "27'' QHD UltraGear Gaming Monitor | 27GR75QB-B | LG Business Solutions",
+       "url": "https://solutions.lg.com/us/it-products/computer-monitors/ultragear-gaming-monitors/lg-27gr75qb-b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.monitor.supply",
+       "ref_id": "turn8search9",
+       "snippet": "Image: LG 27GR75Q-B - 27\" QHD (2560 x 1440) IPS Monitor ... 27 Inch UltraGear™ QHD 1440P 1ms 165Hz Monitor with NVIDIA® G-SYNC® Compatible ...",
+       "title": "LG 27GR75Q-B | Monitor Supply",
+       "url": "https://www.monitor.supply/monitor/lg-27gr75q-b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.rtings.com",
+       "ref_id": "turn8search10",
+       "snippet": "## Which Monitor Is Better? ... Image: LG 27GR75Q-B 120Hz First Response Heatmap Sample ... Image: LG 27GR75Q-B 120Hz Total Response Heatmap Sample",
+       "title": "LG 27GR75Q-B vs HP OMEN 27q: Which Monitor Is Better? - RTINGS.com",
+       "url": "https://www.rtings.com/monitor/tools/compare/lg-27gr75q-b-hp-omen-27q/44761/41321"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn8search11",
+       "snippet": "Product Environmental Report(27GR75Q-B) ... PRODUCT FICHE(27GR75Q-B)",
+       "title": "Monitor UltraGear QHD a 165Hz LG | 27GR75Q-B | LG Italia",
+       "url": "https://www.lg.com/it/monitor/gaming/27gr75q-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn8youtube18",
+       "snippet": "# [TechCorner] #43 - LG 27GR75Q-B UltraGear - Màn 27\" 2K 165Hz 1ms này rất NGON - rất BỔ - rất RẺ !!! ... Bắt",
+       "title": "[TechCorner] #43 - LG 27GR75Q-B UltraGear - Màn 27\" 2K 165Hz 1ms này rất NGON - rất BỔ - rất RẺ !!! - YouTube",
+       "url": "https://www.youtube.com/watch?v=gyZNPDm6j4o"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn8youtube19",
+       "snippet": "LG 울트라기어 게이밍모니터 27GR75Q 언박싱 (+간단한 조립방법) ... ▪165Hz 높은 주사율",
+       "title": "신제품 출시!LG 울트라기어 게이밍모니터 27GR75Q 언박싱 (+간단한 조립방법) - YouTube",
+       "url": "https://www.youtube.com/watch?v=i2BNmbMFes8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit20",
+       "snippet": "Here is the link for the monitor https://www.lg.com/hk\\_en/monitor/lg-27gr75q-b ... I thought the same but it's not the case, the luminance of this display is 300nits",
+       "title": "Any reviews on the new LG 27GR75Q-B?",
+       "url": "https://www.reddit.com/r/Monitors/comments/13jl3jx"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit21",
+       "snippet": "im looking to buy a 1440p screen and was wondering if there's any difference between those two (aside from higher refresh rate) specially panel wise",
+       "title": "Lg 27GR75Q-B  vs Lg 27GS75Q-B",
+       "url": "https://www.reddit.com/r/pcmasterrace/comments/1gkfy0c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit22",
+       "snippet": "As for the LG, I found quite positive reviews on a slightly different model (LG 27GR75Q-B) I honestly don't know what the difference is between",
+       "title": "Best monitor for €250-300 (1440p 27\") - December 2023",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/18uj35y"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit23",
+       "snippet": "LG ULTRAGEAR -27gr75q , 165hz ,8 bit ... Just the brightness in GR series is 300 nits whereas in GN800 is 350 nits, I don't",
+       "title": "Gaming Monitor - Sale",
+       "url": "https://www.reddit.com/r/buildapc/comments/1e860yk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit24",
+       "snippet": "QHD 165hz, 1ms, Gsync Compatible, AMD Freesync Premium ... Would you pick the the 27GR75Q for 300€ over the 27GP850P at 450€ (I cannot select",
+       "title": "Thoughts on the new LG 27GR75Q UltraGear?",
+       "url": "https://www.reddit.com/r/Monitors/comments/14zko2i"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit25",
+       "snippet": "This one have better refresh rate, stand, and use LG's panel where as 800 use BOE panels, and have only tilt adjustment. What i like",
+       "title": "Finally LG Ultragear 27GR75Q arrived, didnt got time to check much but if u guys have questions let me know in comments.",
+       "url": "https://www.reddit.com/r/IndianGaming/comments/17gos4f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit26",
+       "snippet": "I have it its a good monitor a d pretty vibrant with pretty good contrast your other option is the lg 27GP850-b wich is also",
+       "title": "Lg 27Gr75Q",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1ak86pp"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit27",
+       "snippet": "Can anyone confirm that this is essentially a 27GLA83A/27GL850-B but better? ... MSI 170Hz, 400 nits, USB C 15W vs LG 165Hz 300 nits",
+       "title": "[Monitor] LG 27GR75Q - 27\" 1440p 165hz IPS - $179.99 ($249.99-$70.00)",
+       "url": "https://www.reddit.com/r/buildapcsales/comments/1ghdhnc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit28",
+       "snippet": "i rechecked the reviews of each one of them and LG 27GR75Q is the best option, msi is the worst, and second lg is in",
+       "title": "Best budget(ish) monitor?",
+       "url": "https://www.reddit.com/r/pcmasterrace/comments/1cgpjhk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn8news29",
+       "snippet": "✅ You want the latest OLED tech: The Gigabyte MO27Q28GR sports LG's latest WOLED panle tech, so it's brighter and punchier than previous generations. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PfOXa1b9Wdc42Nkm7SWdezTlsPDqEAsXEzFgC8JyN7FefH5nrMXcK0-sFdWUmz0EuOByA4YM4RoCq1D2tOt-UJmwjLEZz_BT2uK_l1RyGZN-vu8TDrF8ts3qJDIEfaV4",
+       "title": "Gigabyte MO27Q28GR review",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/gigabyte-mo27q28gr-review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn8news30",
+       "snippet": "With an $899 MSRP compared to the $1,100 to $1,300 you'd pay for others, you're getting one of the best displays I've ever had the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/MgBP869RkTR6kKl-pDZy28xMZCu9Hgzz5p0lEm6kHN463UeZ6hyxPd9vke6fA-Od-CAcXINyj_YDMU1_V3n-wERp50Ci44FhyhWKK4uB4UqOMMbMix5Nsh4Qn9uqwH_E",
+       "title": "Best 4K gaming monitors in 2026: the ultra hi-res panels I highly recommend",
+       "url": "https://www.pcgamer.com/best-4k-monitors-for-gaming/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news31",
+       "snippet": "The Alienware AW3426DW is the 1440p gaming monitor I'd open my wallet for, thanks to its ultra-sharp 3440 x 1440 resolution and a brighter-than-usual OLED",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jqHr6vIEX0ChfYrcc4ZuB7tDvJCpO-FycVVtooQNPp7Ho0MhsPIh1EWz4PdZibhbI7K-nkXqKcMe46mwzd08lfXuP3BNR6_s_KoCINlQGMW3uLfUd8bqxKJeZ_-raVF0",
+       "title": "These are the 10 best gaming monitors for 2026 we've tested to upgrade your PC and console setup",
+       "url": "https://www.tomsguide.com/us/best-gaming-monitors,review-3114.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit32",
+       "snippet": "LG has 300 cd/m2 brightness and DELL has 400 cd/m2. ... » LG 24GN650-B - IPS, fast response time, 144hz, HDR10. ... See the Samsung",
+       "title": "LG 27GR75Q-B or Dell G2724D",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/192b0kz"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news33",
+       "snippet": "LG UltraGear 27GX790B-B review: Specs ... That's a shame, considering how the LG UltraGear 32GS95UE-B has a default setting of 240Hz and 4K resolution.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LKRN0tp03UULTUzmudv9CMqC5bnjRcIO6bqu2WbzGsSzh1hbp-khwgZh4AJeExhbhz8N7hxRFp_of2SWwfeWPqe9RAxMr6MKw25uZ0Q75APm16qW88j2M3S1XR2Sqs4G",
+       "title": "I just tested the world's fastest OLED gaming monitor - and its refresh rates are insane",
+       "url": "https://www.tomsguide.com/computing/monitors/lg-ultragear-27gx790b-b-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn8news34",
+       "snippet": "Key specs: 27-inch | 2560 x 1440 | OLED | 540 / 720 Hz | 335 nits full screen | 0.03 ms View Deal ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mogk6aTUXuRHTrQ45xtE-IrW6mIuUbfZLkZdKUiTqwD-jboMx2KrPV39PyXElyBW_NGiXnI_sd0aHoYnXi6X6HU2y7oz3rAAnqzzrbsvBVUTeSSaFMSWzZB-xSv15nSj",
+       "title": "If you like high-refresh 1440p gaming monitors, how about the latest 540 Hz LG OLED with a 200 Hz IPS model thrown in for free?",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/if-you-like-high-refresh-1440p-gaming-monitors-how-about-the-latest-540-hz-lg-oled-with-a-200-hz-ips-model-thrown-in-for-free/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit35",
+       "snippet": "» LG ‎27GR95QE-B - OLED, 240hz, .3ms, Just a beast of a monitor ... See the Samsung NEO G7 for OLED, 165hz option",
+       "title": "Trying to get a new monitor between LG 27GR75Q-B or MSI G274QPF-QD.",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/18d6bey"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn8reddit36",
+       "snippet": "Both the Lg 27gr75q-b and Gigabyte g27q are on sale for the same price 240€. ... I would definitely go for the M27q, but unfortunately",
+       "title": "Lg 27gr75q-b vs Gigabyte g27q",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1858ic6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news37",
+       "snippet": "Available sizes: 48, 55, 65, 77 & 83-inches | Measured input lag : 9.1ms | Refresh rate: 165Hz | VRR: HDMI forum, FreeSync Premium, G-Sync",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HuDvIOMbRFKbiuSVVjrsa-byn2RakuOJspW8qBiQBdJNY5sCvDfndRSiCLj-TKwlTfpr-2d7Ak8X3Q-D5Odl36FiMUmhJIJiS83nabxoTQP-vrW3miv1ximtjR5GsPti",
+       "title": "The best gaming TV for all budgets, all real-world tested by our experts.",
+       "url": "https://www.techradar.com/televisions/the-best-gaming-tv-for-all-budgets-all-real-world-tested-by-our-experts"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current Lebanese listings for new units, then compare the monitors’ gaming-relevant specs and any measured differences."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T01:09:56.253Z",
+     "received": "2026-12-05T01:11:13.827Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T01:09:56.207Z",
+ "finished": "2026-12-05T01:11:13.852Z"
+}

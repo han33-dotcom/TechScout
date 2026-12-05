@@ -1,0 +1,2387 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S02",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "I'm a civil engineering student in Lebanon and need a new laptop that runs AutoCAD and Revit smoothly. My hard limit is $900. 16GB RAM at least, and a dedicated graphics card if possible.",
+   "reply": "I’d buy the **HP Victus 15-fa2082wm**. Database.leb lists it **in stock at $781**, factory-sealed, with a one-year warranty and pickup in Sabtieh. It has a Core i5-13420H, **16 GB RAM**, a **dedicated RTX 4050 with 6 GB of VRAM**, a 512 GB SSD, and Windows 11. [Database.leb listing](https://databaseleb.com/products/hp-victus-15-fa2082wm)\n\nIt should handle **AutoCAD drafting and typical Revit coursework** comfortably. Autodesk lists 16 GB as entry-level for Revit 2027 and 32 GB for its balanced configuration. I’d start with 16 GB and upgrade if you regularly work with larger models or several linked files. [Autodesk Revit requirements](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-Revit-2027-products.html)\n\n**Check the final total before paying.** If the store adds 11% VAT, the laptop comes to **$866.91**. The listing advertises free delivery above $150, so it should fit your $900 cap. [Store listing](https://databaseleb.com/products/hp-victus-15-fa2082wm) · [Lebanon VAT rate](https://taxsummaries.pwc.com/lebanon/corporate/other-taxes)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T11:47:39.285Z",
+   "replied_at": "2026-12-05T11:49:31.700Z",
+   "searches": 11,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon laptop RTX 4050 16GB $899 new LOQ Victus Nitro V Lebanon 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon laptop RTX 4050 16GB $899 new LOQ Victus Nitro V Lebanon 2026",
+       "Lebanon RTX 3050 RTX 4050 laptop 16GB $850 900 site:pcandparts.com OR site:ayoubcomputers.com OR site:961souq.com OR site:expertzone.com.lb OR site:mojitech.net",
+       "Autodesk Revit 2026 2027 system requirements 16 GB 32 GB graphics 6GB AutoCAD 2026 Autodesk requirements"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news12",
+       "snippet": "Acer Nitro V | RTX 5060 (85 W) | 16 GB DDR5 ... Lenovo LOQ | RTX 5060 (115 W) | 16 GB DDR5 ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sLPpXwTZ_Hg-w8wyDFaSz48pI10XTczDEy7ZOcMZn1GoqMtdkY49cCNyLeUlu1H2BY-FbH30e4jCaGe4qUxvGcSo-0XhwAvC8qST8CMhoh9RUedaAAuhuOQJrBQ5O_O9",
+       "title": "Here's every gaming laptop deal under $1500 that we'd recommend this Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/heres-every-gaming-laptop-deal-under-usd1500-that-wed-recommend-this-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news13",
+       "snippet": "Nitro V 16S | RTX 5070 (85 W) | 16 GB DDR5: was $1519.99 now $1499.99 In these RAMpocalypse-infested times, you have to sacrifice something",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hgpbkmIrIxN4MQLZU0yHsgVxX_om8seP23SBej8li5OzW2i5Jk-UnpPxYaUeejpklsqTl7VpFHQ94LC2PZ3d74CfD9b9RzC673f6CoicKA-QYIUkyRLzCvCiA_WSA39N",
+       "title": "Best deals on gaming laptops",
+       "url": "https://www.pcgamer.com/gaming-laptop-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "Date: Mon Nov 30 13:50:00 2026 UTC ... The HP Victus 15 with the same GPU currently sells for a little less than $900, while",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Xlqb6ftV3tw5A8IGMYBnJyTIlFmOhFC9HbfZUJ36YWw9_J6e-CTc_eZCtsnFfB1nK-VyIsATRocu6DPfTjKA7SrdEeK2qyqLMRW9AsChnsNf4Ab7z0k6RK96yB-fRb5n",
+       "title": "Is this the cheapest laptop with an RTX 5060? Acer's Nitro V 17 puts the card behind a 17.3-inch 180Hz screen for $1,049.99",
+       "url": "https://www.techradar.com/pro/cheapest-laptop-with-an-rtx-5060-in-the-us-acers-nitro-v-17-puts-the-card-behind-a-17-3-inch-180hz-screen-for-usd1-049-99"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news15",
+       "snippet": "Date: Mon Nov 30 20:01:39 2026 UTC ... Lenovo LOQ | RTX 5060 (115 W) | 16 GB DDR5 ... Nitro V | RTX 5060",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WVHF8L66i5vkfETFcHsM6jQ2xQLz50AwZbAGZtN16_dzfOVC3_Mue8Aj0-M4_j2Vd5ArGSWm7g5vXO_DwzUCZL0VLgnbfc5u_muLfFPIOZx07_UIAOFXguIxXA8SR-HP",
+       "title": "I'm chasing down all the best Cyber Monday gaming laptop deals live!",
+       "url": "https://www.pcgamer.com/hardware/live/news/cyber-monday-gaming-laptops-live-2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "With a huge $1,000+ price cut, Black Friday has made this gaming laptop much more affordable (though it's far from a budget gaming laptop, even",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hPSIdoviw0s9LTb0O09JylwUQsdCA_KXpDv8GW5StCHD2-tWsiZXsvE36do81qiTLWFrj1siYWcVMOp34akOOaGZK_M4p2e8Y-y4k9yIMkIMaAG7OGqeM7z3lw9rU3Kw",
+       "title": "Cyber Monday 2026 gaming laptop deals still live: last chance to save on Alienware, Acer, Asus and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-gaming-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news17",
+       "snippet": "OmniBook 3 17-dg0027TU | Core 5 315 / 16GB RAM / 512GB SSD: was $1699 now $899 The HP OmniBook 3 is an affordable big-screen",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6_v0z_Tuwrw1nEzKWjs87ktFb6eSgGHn7L88aWJF4fxs8CylWReXqBQk_V4OnjBUA_S0ZM9Xa9Bu0SPYELCjDFV5OYTMVT_rmQInss2B1J-8tKpES036CYMg3pcS9QE8",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn0search0",
+       "snippet": "Autodesk® Revit® 2026 Product Line System Requirements and Recommendations ... Accelerated Graphics Tech Preview: Graphics card with 6 GB or higher of video memory recommended",
+       "title": "System requirements for Revit 2026 products",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-Revit-2026-products.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "Compare Ayoub Computers cheapest of 19 shops+18 HP+11% VAT HP Victus 15 Ryzen 7 RTX 4050 16GB RAM$999 compare 19 Cheapest of 19 · up",
+       "title": "RTX 4050 Laptop Prices in Lebanon | Compare Shops | LebTech",
+       "url": "https://lebtechlb.com/laptops/rtx-4050"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn0search2",
+       "snippet": "* System requirements for Autodesk Revit 2027 products * System requirements for Autodesk Revit 2026 products",
+       "title": "System requirements for Autodesk Revit products",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-Autodesk-Revit-products.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "On 5 December 2026, 54 shops in Lebanon listed 1,881 new gaming laptops that we could compare. ... Entry pick HP Victus 15 Core i5",
+       "title": "Best Gaming Laptops in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/best-gaming-laptop-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "### ACER NITRO 15 CORE 7 240H 16GB RAM 512GB SSD 15.6″ FHD 165HZ NVIDIA RTX 4050 6GB SOLD ... ### HP Victus Gaming Laptop",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/best-selection-of-laptops-in-lebanon-msi-asus-acer-hp-lenovo/gaming-laptops/?max_price=1150&min_price=820&orderby=price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search5",
+       "snippet": "HP Victus Gaming 15-fa2082wm – New OB • Intel Core i5-13420H – 13th Gen • NVIDIA GeForce RTX 4050 6GB GDDR6 • 16GB / 32GB",
+       "title": "New Laptops - Laptops, Tablets, Computers for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/q-new-laptops/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "Image: Lenovo LOQ 15ARP9 83JC00LYUS Gaming Laptop AMD Ryzen 5 7235HS 16GB DDR5 512GB SSD 15.6-inch FHD RTX 4050 6GB 144Hz (New) ... Lenovo LOQ",
+       "title": "Lenovo LOQ 15ARP9 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/ce9b402a-fe88-45e3-899c-9f4281007cbc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search7",
+       "snippet": "# Hp Victus in Lebanon ... USD 899 ... * Image: HP Victus 15-fa2082wm i5-13420H RTX 4050 6GB 15.6\" 144Hz (NEW OB) ... * Image:",
+       "title": "Hp Victus in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-hp-victus/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "›What is the cheapest price for the Lenovo LOQ 15ARP9 16GB / 512GB in Lebanon? ... VAT Lenovo LOQ 15ARP9 83JC00LYUS Ryzen 5 7235HS with",
+       "title": "Lenovo LOQ 15ARP9 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-loq-15arp9-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn0search9",
+       "snippet": "Lenovo Legion 5 15IRX10 - 83LYX003US - 15.1\" - Core i9-14900HX - 16GB Ram - 1TB SSD - RTX 5070 8GB$1,667.00$1,900.00 ... Lenovo LOQ 83LK00CVUS",
+       "title": "Buy Lenovo Gaming Laptops | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/lenovo-gaming-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search10",
+       "snippet": "# H I in Lebanon ... HP Victus Gaming 15-fa2082wm – New OB • Intel Core i5-13420H – 13th Gen • NVIDIA GeForce RTX 4050",
+       "title": "H I - Laptops, Tablets, Computers for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/q-h-i/"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn0search11",
+       "snippet": "2026-09-29 ... Autodesk AutoCAD and Autodesk Revit do not perform as expected on an existing workstation. ... Compare the processor, memory, graphics card, storage, and",
+       "title": "Help | Recommended computer specifications for AutoCAD and Revit | Autodesk",
+       "url": "https://help.autodesk.com/view/RVT/2025/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FRecommended-computer-specifications-for-AutoCAD-and-Revit.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "icn.nl",
+       "ref_id": "turn0search18",
+       "snippet": "<td>Display adapter capable of 24-bit color and DirectX® 11 capable graphics card with Shader Model 5.<br>Graphics card with 6GB of video memory.<br>Accelerated Graphics Tech Preview:",
+       "title": "# Revit® 2026",
+       "url": "https://icn.nl/hubfs/pdf/2026-System-requirements-Revit.pdf?hsLang=nl-nl#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "icn.nl",
+       "ref_id": "turn0search19",
+       "snippet": "<td>When using Desktop connector for Collaboration workflows - Revit 2026 requires Desktop Connector version 16.x or later. ... <td><strong>Accelerated Graphics Tech Preview</strong></td> ... <td><str",
+       "title": "# Revit 2026",
+       "url": "https://icn.nl/hubfs/pdf/2026-System-requirements-Revit.pdf?hsLang=nl-nl#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "icn.nl",
+       "ref_id": "turn0search20",
+       "snippet": "Autodesk® Revit® software products will use multiple cores for many tasks. ... | **Video Adapter** | Display adapter capable of 24-bit color and DirectX® 11",
+       "title": "# Revit® 2026",
+       "url": "https://icn.nl/hubfs/pdf/2026-System-requirements-Revit.pdf?hsLang=nl-nl#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mum.ch",
+       "ref_id": "turn0search21",
+       "snippet": "Systemanforderungen Revit 2026 & Revit LT 2026 Hardware- und Softwarevoraussetzungen ... <td>Autodesk Revit-Softwareprodukte verwenden für viele Aufgaben mehrere Kerne.</td> ... <td>16GB (mindestens)<",
+       "title": "Systemanforderungen",
+       "url": "https://www.mum.ch/-/media/mum/downloads/produkte/hp-hardware/systemanforderungen_2026.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gdms-1.com",
+       "ref_id": "turn0search22",
+       "snippet": "| Memory | **Basic:** 8 GB <br> **Recommended:** 32 GB | ... Please be sure to use the latest drivers from the video card manufacturer's",
+       "title": "# System requirements for AutoCAD 2026 including Specialized Toolsets",
+       "url": "https://www.gdms-1.com/assets/System%20requirements%20for%20AutoCAD%202026.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vcc.ca",
+       "ref_id": "turn0search23",
+       "snippet": "Based on Autodesk minimum requirements for BIM software Revit combined with Tekla Structures best performance system requirements. ... | Desktop connector version | When using",
+       "title": "# CAD & BIM Technology Program",
+       "url": "https://www.vcc.ca/media/vancouver-community-college/content-assets/documents/programs/cad-bim-computer-minimum-requirements.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit24",
+       "snippet": "So i live in lebanon and im trying to buy a laptop that is really good and my budget is 1100-->1400$. ... For that budget,",
+       "title": "Hello, I need help in picking a laptop",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1u08oi0/hello_i_need_help_in_picking_a_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "* $919: Acer Nitro V Gaming Laptop | Intel Core i5-13420H Processor | NVIDIA GeForce RTX 4050 Laptop GPU | 15.6\" FHD IPS 165Hz Display",
+       "title": "[Removed]",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1ve2kk3/removed/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit26",
+       "snippet": "Msi Cyborg 15 A13VE | Core i7-13620H – 16GB – 1000GB NVMe – RTX4050 – 15.6″ for 899$ ... Lenovo LOQ 15ARP9 15.6\" FHD Gaming",
+       "title": "What should I buy?",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1jr7hz1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "[Tuesday March 31 2026] [+1 votes] ... System requirements from Autodesk.com are: ... DirectX® 11 capable graphics card with Shader Model 5 and a minimum",
+       "title": "Need help finding a laptop",
+       "url": "https://www.reddit.com/r/Revit/comments/1s91vjq/need_help_finding_a_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit28",
+       "snippet": "you got 3 laptops to look for Lenovo LOQ, Asus Tuf and HP Victus but I am not sure how the laptop market is there",
+       "title": "Buying a new laptop .",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1vzn721/buying_a_new_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit29",
+       "snippet": "im mostly gonna be using it for on the go gaming i already have a pretty good desktop i just need a laptop under the",
+       "title": "help me choose please",
+       "url": "https://www.reddit.com/r/BudgetGamingLaptop/comments/1v6jmth/help_me_choose_please/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "im mostly gonna be using it for on the go gaming i already have a pretty good desktop i just need a laptop under the",
+       "title": "help me choose please",
+       "url": "https://www.reddit.com/r/laptops/comments/1v6jof1/help_me_choose_please/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit31",
+       "snippet": "He’s an architect and frequently uses AutoCAD and is planning to use Revit in the near future. ... | **CPU** | AMD Ryzen 5 7600X",
+       "title": "AutoCAD PC",
+       "url": "https://www.reddit.com/r/PcBuildHelp/comments/1shvuwu/autocad_pc/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit32",
+       "snippet": "I need help on finding or picking a gaming laptop. ... HP Victus core I5-13420H RTX 4050 6-16GB DDR4 for $679 ... The Acer nitro",
+       "title": "Buying a budget laptop",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1qssygy/buying_a_budget_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn0news35",
+       "snippet": "The Acer Nitro V has long been held at a budget pinnacle, and newer models trim the waistline for a far more portable experience overall.Read",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HAE9B3AfWSx0cuo8u9zxRuKtSQ481OC7rP-ItQy-b1IMRiMfKcYgoUTa7MXoug00zIl3aZwPr3hVmgNeDeCQ1SlcApMZVdN3PHdN1XlYAj-jUmmaq-uX8cQdHsIyvDN8",
+       "title": "Upgrading to a gaming laptop for college? I've tested over 60 rigs to find the best options",
+       "url": "https://www.gamesradar.com/hardware/laptops/upgrading-to-a-gaming-laptop-for-college-ive-tested-over-60-rigs-to-find-the-best-options/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news36",
+       "snippet": "With that said, the 2025 ProArt P16 manages to deliver solid battery life for its class, managing about 6 hours of continuous video playback in",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5xjXgsZcW6CKasFHJ6v8brIQ0MToBnfOXsj6N-dbNMTFXddVsA81kzwz7TcZyPn7pHLhXpnws6_QtkFAsiNE8Luq3mi5dOPUjoloGpQ5R4quZQ1VBEY4D_U4EAqL2ixN",
+       "title": "Work with CAD and AutoCAD? These are the best laptop options out there",
+       "url": "https://www.creativebloq.com/buying-guides/best-laptop-for-cad"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lebtechlb.com/laptops/rtx-3050 16GB laptop Lebanon $800 $850 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lebtechlb.com/laptops/rtx-3050 16GB laptop Lebanon $800 $850",
+       "Lebanon $899 RTX 4050 16GB Acer Nitro 16 HP Victus 15 fa2082 in stock taxes included 2026"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news12",
+       "snippet": "Date: Fri Dec 4 02:02:57 2026 UTC ... I have also included some links straight to the top retailers' laptop sales pages, in case you",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZSrNJiQHqBQFQZaKGDatNtzUbOYKrVutvPcu_S_0bjHGmGk1WAX1MIBq31PpznOMIwmgio7K0WnCvFjjVEDLfdXhnreLQbvzmKe-fGTTrqp_77uDJiYyoh_AYuJWx8t5",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news13",
+       "snippet": "Cyber Monday 2026 gaming laptop deals still live: last chance to save on Alienware, Acer, Asus and more ... Victus: was £999.97 now £869.99 Graphics",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4mh_g-lRfnwM7os3OOw3eYCF-4fuKBzOavYYjQJ8Hn1XBs6qgh_kYPbjWgRJOpYvkI3I3DjjMdLUZd7e0b00pe7dTsjMtzkj9eFDlZwfRkbNzhf3Rn2uL7IJmKOTnMCO",
+       "title": "Cyber Monday 2026 gaming laptop deals still live: last chance to save on Alienware, Acer, Asus and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-gaming-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "Compare Ayoub Computers cheapest of 19 shops+18 HP+11% VAT HP Victus 15 Ryzen 7 RTX 4050 16GB RAM$999 compare 19 Cheapest of 19 · up",
+       "title": "RTX 4050 Laptop Prices in Lebanon | Compare Shops | LebTech",
+       "url": "https://lebtechlb.com/laptops/rtx-4050"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "MSI CYBORG 15 Core™ i7-13620H 16GB DDR5 512GB NVME 15.6″ FHD 144HZ RTX 3050 6GB Cheapest you're viewing this | Mediatech LB | $850 |",
+       "title": "MSI Cyborg 15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4b568055-3863-4a2f-be9b-9fd4d48e5618"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search2",
+       "snippet": "Laptops King Core i5 · RTX 4050 · 16GB RAM · 512GB | $899 | In stock | Visit shop →details ... ›How many shops",
+       "title": "HP Victus Fa2082wm 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/hp-victus-fa2082wm-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search3",
+       "snippet": "VAT Lenovo LOQ 15IRX10 Core i7 RTX 5060 16GB RAM$1,463 compare 20 Cheapest of 20 · up to $1,750 Compare Laptops King cheapest of 20",
+       "title": "All Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "Lenovo LOQ 15IAX9E 83LK00CVUS Laptop Luna Grey – Intel Core i5-12450HX, 512GB NVMe SSD, 16GB DDR5, 15.6″ FHD (1920×1080) IPS 300nits Anti-glare, 100% sRGB, 144Hz,",
+       "title": "Lenovo LOQ 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/fd52d517-10b0-4eaa-908c-edc8d18000b0"
+      },
+      {
+       "type": "text_result",
+       "domain": "laptopsking.com",
+       "ref_id": "turn1search5",
+       "snippet": "* Image: HP Victus Gaming 15-fa2082wm Laptop Intel Core i5-13420H NVIDIA GeForce RTX 4050 6GB GDDR6 15.6\" FHD IPS 144Hz (New OB) ... ~~ $1,099.00",
+       "title": "HP Victus 15-fa2082wm i5-13420H RTX 4050 6GB 144Hz Gaming Laptop | LaptopsKing Lebanon – Laptops King | Lebanon",
+       "url": "https://laptopsking.com/products/hp-victus-gaming-15-fa2082wm-laptop-intel-core-i5-13420h-nvidia-geforce-rtx-4050-6gb-gddr6-15-6-fhd-ips-144hz-new-ob"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search6",
+       "snippet": "As of 18 Nov 2026, the HP Victus 15 16GB/512GB costs from $914 at GCS Computers Pro to $1,039 at the shops in Lebanon that",
+       "title": "HP Victus 15 RTX 4050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/afe62c0a-c61e-4257-aa31-86b0fbd05812"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search7",
+       "snippet": "Image: HP Victus 15-fa2082wm i5-13420H RTX 4050 6GB 15.6\" 144Hz 0 ... USD 899 ... HP Victus Gaming 15-fa2082wm – New OB • Intel Core",
+       "title": "HP Victus 15-fa2082wm i5-13420H RTX 4050 6GB 15.6\" 144Hz - Laptops, Tablets, Computers - 117094911",
+       "url": "https://www.olx.com.lb/ad/hp-victus-15-fa2082wm-i5-13420h-rtx-4050-6gb-15-6-144hz-ID117094911.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search8",
+       "snippet": "HP Victus Gaming 15-fa2082wm Laptop Intel Core i5-13420H NVIDIA GeForce RTX 4050 6GB GDDR6 15.6\" FHD IPS 144Hz (New OB) | Laptops King | $899$1,099",
+       "title": "HP Victus Fa2082wm 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/3902f835-9f35-4284-92b8-73815f9e4833"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn1search9",
+       "snippet": "# HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe - **Brand:** n/a - **SKU:** KS-023987 - **GTIN:** n/a - **Category:** Computers & Office Tech",
+       "title": "HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe – Price in | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search10",
+       "snippet": "RTX 3050 Ti laptops Lenovo IdeaPad 82K200S3ED · Ryzen 7 · 8GB/512GB · RTX 3050 Ti Used from $800$928 PC and Parts 4 shops 1",
+       "title": "Best Gaming Laptops in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/best-gaming-laptop-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "wfrna.com",
+       "ref_id": "turn1search11",
+       "snippet": "Image: HP Victus Gaming 15-fa2082wm Laptop Intel Core i5-13420H NVIDIA GeForce RTX 4050 6GB GDDR6 15.6\" FHD IPS 144Hz (New OB) ... 899.00 LBP |",
+       "title": "HP Victus Gaming 15-fa2082wm Laptop Intel Core i5-13420H NVIDIA GeForce RTX 4050 6GB GDDR6 15.6\" FHD IPS 144Hz (New OB) | wfrna · وفرنا",
+       "url": "https://wfrna.com/offer/hp-victus-gaming-15-fa2082wm-laptop-intel-core-i5-13420h-nvidia-geforce-rtx-4050-6gb-gddr6-15-6-fhd-ips-144hz-new-ob-0dbc7200"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn1search14",
+       "snippet": "# Victus by HP 15.6 inch Gaming Laptop PC 15-fb2082wm ... | Processor cache | 16 MB L3 cache | ... | Video graphics |",
+       "title": "# Victus by HP 15.6 inch Gaming Laptop PC 15-fb2082wm",
+       "url": "https://cdn.cs.1worldsync.com/syndication/mediaserverredirect/76ad314fc86858f048c0090b9cd5b5e7/original.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "m.media-amazon.com",
+       "ref_id": "turn1search15",
+       "snippet": "Victus by HP 15.6 inch Gaming Laptop PC 15-fa1040nr ... | Memory | 16 GB DDR4-3200 MHz RAM (2 x 8 GB) | ... |",
+       "title": "Victus by HP 15.6 inch Gaming Laptop PC 15-fa1040nr",
+       "url": "https://m.media-amazon.com/images/I/91JOFnnHQVL.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn1news20",
+       "snippet": "Asus TUF A16 (RTX 5070): was $2224.99 now $1599.99 This is a fantastic price for an RTX 5070 gaming laptop in 2026, but it's not",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YUhnMpPlwflao0lCvhIsmNT_bMG_s_C6o3NR5322Nq1uwYA3wKs5DszNRhjkhsxx6BJkas3wuFxKdp5FO-XHba8LhsygmrwchfljLBuMGneXtfU98T-hPcj4aBm-TqVI",
+       "title": "Best early Black Friday gaming laptop deals 2026, the biggest discounts ahead of the holiday sales",
+       "url": "https://www.gamesradar.com/best-black-friday-gaming-laptop-deals-sales-prices/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn1news21",
+       "snippet": "The Acer Nitro V has long been held at a budget pinnacle, and newer models trim the waistline for a far more portable experience overall.Read",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KKOMtJ9WO7yUG8O-hgLqE7GkRn2GY5UFb8KS6lPKUiWEAFw5sg07VFkmtEZ6BSrDeVIexRlJiNaFw2mcmEKEjGkoMTUGBO_A6yooTx6xVzqneGlP5FQ-RhQcphRJJDFF",
+       "title": "Upgrading to a gaming laptop for college? I've tested over 60 rigs to find the best options",
+       "url": "https://www.gamesradar.com/hardware/laptops/upgrading-to-a-gaming-laptop-for-college-ive-tested-over-60-rigs-to-find-the-best-options/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn1news22",
+       "snippet": "However, some aren't willing to wait for Black Friday, as Walmart has already launched a 13% discount on the HP Victus RTX 4050 gaming laptop,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3GuagpnhqQka8j84BHFqM-K37978ScXnz0oZD-zkNczw8MyISP70x4rs7o5tF70GrTEOAWzpftTIgrCnEZr2D3B89Nk5dG9bzZ0-IePKGNaowbDItfAgoJW5J6r_FlEJ",
+       "title": "This HP Victus RTX 4050 laptop proves you don't need to overspend on PC gaming",
+       "url": "https://www.windowscentral.com/hardware/laptops/hp-victus-rtx-4050-144hz-deal-november-2025"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 215",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/84Vs-Rj1PHJEwZGfEWPOQ981G82QZGHDKT9Zswl0VxOjQGhQYIht8r1CrCQ9R0CJs0fgDNOiRlbC8P86GKLjSQ",
+       "title": "Best Gaming Laptops in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/best-gaming-laptop-lebanon"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"15-fa2082wm\" Lebanon 850 899 16GB Gamma HP Victus ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"15-fa2082wm\" Lebanon 850 899 16GB Gamma HP Victus",
+       "\"83LK00CVUS\" Lebanon 16GB 850 RTX 3050 laptop",
+       "Lebanon 16GB RTX 3050 laptop $799 $850 $899 in stock MSI Thin ASUS TUF Lenovo Acer December 2026",
+       "site:autodesk.com system requirements AutoCAD 2027 Revit 2027 16 GB"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn2news12",
+       "snippet": "💻 RTX 5050 - MSI Cyborg | $943 at Walmart (save $356)💻 RTX 5060 - Lenovo LOQ | $1,150 @ Best Buy (save $475)💻 RTX",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/X_AV2_bds-gjEuU9d6586wR__mo2Cy0CaK1GO0Ur_UhjUDjbQVomZzpp5YO6gJmg4m8G03lFO1Nhs-ZMxr81Q6VaiF-oHhzmTg3AS_Mtow-M30iucU2zM23rYTDPurIi",
+       "title": "Best deals on gaming laptops",
+       "url": "https://www.pcgamer.com/gaming-laptop-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn2news13",
+       "snippet": "Date: Mon Nov 30 16:13:17 2026 UTC There was a time when we'd recommend the Lenovo IdeaPad Slim 3x any day of the week for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IowonS-gHVINvEAblLXg2ni9kUzimDch63XAGLX3yItR5oML1ys1EjRGUzpoCGbQ61OJcv83WSc0woR1i60jo6Ke88SibArFfGuuPBsYf7fCvpnsKK4W_S2SnYf6u6aJ",
+       "title": "Lenovo's IdeaPad Slim 3x price drop makes it a budget-friendly pick for Cyber Monday",
+       "url": "https://www.windowscentral.com/hardware/laptops/lenovo-ideapad-slim-3x-budget-friendly-early-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news14",
+       "snippet": "Cyber Monday 2026 gaming laptop deals still live: last chance to save on Alienware, Acer, Asus and more ... TUF Gaming F16: was £1299.99 now",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7Zxhi4cfCU6PXp9Kpvsx3GwRGX4HPoAmSUpnxUUdDFWCuPvWb6eyY0TIMWA-eS46Vxp8o9Ra9vIIGJhqUHqs2TPpRFhl_bgPcNkFI5YmHDyNS7bXlCJptmvLcTiOjeB8",
+       "title": "Cyber Monday 2026 gaming laptop deals still live: last chance to save on Alienware, Acer, Asus and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-gaming-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news15",
+       "snippet": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more! ... Enjoy the speed and reliability of ChromeOS, with",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0KiX1VPwxS2hzx7HhdzeYIZ7eCNBGyQYBh4bqiqdkvcYNLTB9YOb3hNsPvuEWjDyxxe86q1pCJj9SZliIiwu7eD-TQEAlKJgWPPZB7szIkoJ7jMvI7gPLRPm5twrEDHO",
+       "title": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more!",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-laptop-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn2news16",
+       "snippet": "Key specs: RTX 5050 (70 W) | Core i5 13420H | 15.6-inch | 1080p | 144 Hz | 16 GB DDR5 | 512 GB SSD",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/P8ENamBCHgpYHYNk5cDwfbfum6Cvh798kxtkFm-vdaxGJbtRhgjM0XYTydA3ziLwhW9qOoviW5vztUl7CmFkJxo2gsMYhEpPIt_cVtbB2jRyKr9AhowBtGc5QTS9JUU-",
+       "title": "Here's every gaming laptop deal under $1500 that we'd recommend this Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/heres-every-gaming-laptop-deal-under-usd1500-that-wed-recommend-this-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn2news17",
+       "snippet": "Acer Nitro V 16S | RTX 5070 (85 W) | 16 GB DDR5 ... Asus TUF Gaming A16 | RTX 5060 (115 W) | 16",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7-5AWBb0FGJSGl1qhe3xRGfSrKER1L45uh30myGw6c_iJQlm0oJN2OpYQ4DS1O2DpOnzG5GhnOVeDqTIGej56znnFQJCppriNiJnaV6SUpL2KIynsuGu4LB6eJVifEp5",
+       "title": "I'm chasing down all the best Cyber Monday gaming laptop deals live!",
+       "url": "https://www.pcgamer.com/hardware/live/news/cyber-monday-gaming-laptops-live-2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn2search0",
+       "snippet": "Autodesk® Revit® 2027 Product Line System Requirements and Recommendations ... Memory | 16 GB RAM",
+       "title": "System requirements for Revit 2027 products",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-Revit-2027-products.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "gammalb.com",
+       "ref_id": "turn2search1",
+       "snippet": "Image: HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe ... [Input] HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe quantity [Input: ] [Input]",
+       "title": "HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe , Gamma Computers",
+       "url": "https://gammalb.com/product/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme/"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn2search2",
+       "snippet": "# Lenovo LOQ 83LK00CVUS - 15.6\" - Core i5-12450HX - 16GB Ram - 512GB SSD - RTX 3050 6GB ... $850.00",
+       "title": "Lenovo LOQ 83LK00CVUS - 15.6\" | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/lenovo-loq-83lk00cvus"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn2search3",
+       "snippet": "Lenovo LOQ 15IAX9E 83LK00CVUS Laptop Luna Grey – Intel Core i5-12450HX, 512GB NVMe SSD, 16GB DDR5, 15.6″ FHD (1920×1080) IPS 300nits Anti-glare, 100% sRGB, 144Hz,",
+       "title": "Lenovo LOQ 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/fd52d517-10b0-4eaa-908c-edc8d18000b0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn2search4",
+       "snippet": "* System requirements for Autodesk Revit 2027 products",
+       "title": "System requirements for Autodesk Revit products",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-Autodesk-Revit-products.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search5",
+       "snippet": "USD 899 ... HP Victus Gaming 15-fa2082wm – New OB • Intel Core i5-13420H – 13th Gen • NVIDIA GeForce RTX 4050 6GB GDDR6 •",
+       "title": "HP Victus 15-fa2082wm i5-13420H RTX 4050 6GB 15.6\" 144Hz (NEW OB) - Laptops, Tablets, Computers - 117090036",
+       "url": "https://www.olx.com.lb/ad/hp-victus-15-fa2082wm-i5-13420h-rtx-4050-6gb-15-6-144hz-new-ob-ID117090036.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn2search6",
+       "snippet": "HP Victus 15-FA2082WM Intel Core i5-13420H 16GB RAM, 512GB SSD NVME NVIDIA GEFORCE RTX4050 6GB 15.6\"FHD 144HZ, WIN 11 Original Image: HP Victus 15-FA2082WM Intel",
+       "title": "HP Victus 15-FA2082WM Intel Core i5-13420H 16GB RAM, 512GB SSD NVME NVIDIA GEFORCE RTX4050 6GB 15.6\"FHD 144HZ, WIN 11 Original | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/hp-victus-15-fa2082wm-intel-core-i5-13420h-16gb-ram-512gb-ssd-nvme-nvidia-geforce-rtx4050-6gb-156fhd-144hz-win-11-original-777908"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn2search7",
+       "snippet": "### ASUS TUF F15 Core i5-12500H 12CORE 8GB 512GB NVME 15.6 FHD 144HZ RTX 3050 4GB WIN 11 ... ### ACER NITRO LITE I7-13620H 16GB",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/best-selection-of-laptops-in-lebanon-msi-asus-acer-hp-lenovo/gaming-laptops/?max_price=1150&min_price=820&orderby=price"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search8",
+       "snippet": "# Lenovo LOQ 15.6\" FHD Gaming Laptop - Intel Core i5-12450HX - RAM 16GB - SSD 512GB - NVIDIA GeForce RTX 3050 | 83LK00CVUS",
+       "title": "Lenovo LOQ 15.6\" FHD Gaming Laptop - Intel Core i5-12450HX - RAM 16GB - SSD 512GB - NVIDIA GeForce RTX 3050 | 83LK00CVUS | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lenovo-Loq-15-6-fhd-gaming-laptop-intel-core-i5-12450hx-ram-16gb-ssd-512gb-nvidia-geforce-rtx-3050-83lk00cvus/"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn2search9",
+       "snippet": "# HP VICTUS 15- FA2082WM ... 16GB RAM, 512GB SSD NVME ... We offer cash on delivery all over Lebanon with a flat fee of",
+       "title": "HP VICTUS 15- FA2082WM – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/hp-victus-15-fa2082wm"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn2search10",
+       "snippet": "# LENOVO LOQ 15IAX9E 83LK00CVUS ... * RAM: 16GB DDR5 ... * Graphics: NVIDIA RTX 3050 6GB ... Shop Lenovo laptops in Lebanon at CompuWorld,",
+       "title": "LENOVO LOQ 15IAX9E 83LK00CVUS - Buy in Lebanon - CompuWorld",
+       "url": "https://www.compuworld.me/product/lenovo-loq-15iax9-83lk0062dp/"
+      },
+      {
+       "type": "text_result",
+       "domain": "abedtahan.com",
+       "ref_id": "turn2search11",
+       "snippet": "* Image: Lenovo LOQ- Core i5-12Gen- 16GB DDR5- 512 SSD- RTX-3050 - Abed Tahan ... NTB-LENO-83LK00CVUS ... The Lenovo LOQ is a performance-focused laptop designed",
+       "title": "Lenovo Loq Core I5 12gen 16gb Ddr5 512 Ssd Rtx 3050",
+       "url": "https://abedtahan.com/collections/bazar-deals/products/lenovo-loq-core-i5-12gen-16gb-ddr5-512-ssd-rtx-3050"
+      },
+      {
+       "type": "text_result",
+       "domain": "eauction.armeps.am",
+       "ref_id": "turn2search19",
+       "snippet": "| 8 | Victus | Victus | 15-fa2082wm | HP | Պրոցեսոր (CPU)` Intel Core i5 13420H Up to 4.6GHz | | | | |",
+       "title": "# ՆԿԱՐԱԳԻՐ\n\n## Առաջարկվող ապրանքի ամբողջական նկարա",
+       "url": "https://eauction.armeps.am/ru/dms/specification/bid_id/920414#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn2search20",
+       "snippet": "LENOVO, ASUS, MSI ... <td>ASUS TUF gaming laptop, front view</td> ... <td>ASUS TUF GAMING A15<br>FA506NFR-HN008<br>15.6\" Full HD 144Hz / AMD Ryzen 7 7435HS<br>16GB RAM- 512GB",
+       "title": "LENOVO, ASUS, MSI",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP3oct2025.pdf#page=37"
+      },
+      {
+       "type": "text_result",
+       "domain": "dtkme.com",
+       "ref_id": "turn2search21",
+       "snippet": "<td>HP Victus 15 FA2082wm Gaming Intel Core i5-13420H ,16GB RAM, 512GB SSD, NVidia RTX4050/6GB,15.6” Full HD 144Hz , CAM, BT, Wifi 6,Win11 , English KB(Backlit),",
+       "title": "DTK  Laptop list June 24.xlsx",
+       "url": "https://dtkme.com/wp-content/uploads/2026/06/DTK-Laptop-Price-List-24-June-2026.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "static.au-uw2-prd.autodesk.com",
+       "ref_id": "turn2search22",
+       "snippet": "Microsoft® Windows® 7 SP1 64-bit: Windows 7 Enterprise, Ultimate, Professional, or Home Premium ... Autodesk® Revit® software products will use multiple cores for many tasks,",
+       "title": "AUTODESK UNIVERSITY",
+       "url": "https://static.au-uw2-prd.autodesk.com/handout_21064_IT21064.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "eauction.armeps.am",
+       "ref_id": "turn2search23",
+       "snippet": "| 8 | HP Victus 15-fa2082wm (B5EQ3UA) core i5 /16 GB/Core i5 13420H (հզորությունը՝ 12, 4.6 ԳՀց)/1920x1080 FullHD/512 GB/Nvidia GeForce | HP Victus 15-fa2082wm (B5EQ3UA)",
+       "title": "# ՆԿԱՐԱԳԻՐ\n\n**Առաջարկվող ապրանքի ամբողջական նկարագ",
+       "url": "https://eauction.armeps.am/en/dms/specification/bid_id/922609#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "mkt-content.jarir.com",
+       "ref_id": "turn2search24",
+       "snippet": "Lenovo LOQ Gaming Laptop SKU# 669067 Windows 11 Home 3.3GHz AMD Ryzen 5 7535HS جلاعم 16GB RAM ةركاذ 512GB SSD بلص صرق 6GB NVIDIA GeForce",
+       "title": "20th May - 03th Jun, 2026 ، يونيو3  -   مايو20",
+       "url": "https://mkt-content.jarir.com/pdf/jarir-Eid-offers-IT-flyer-ksa-may20-june03-2026.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit25",
+       "snippet": "So i live in lebanon and im trying to buy a laptop that is really good and my budget is 1100-->1400$. ... Weird, most market",
+       "title": "Hello, I need help in picking a laptop",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1u08oi0/hello_i_need_help_in_picking_a_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube26",
+       "snippet": "# Lenovo Legion 5 Pro 82JF / 16ITH6 i7-11800H RTX 3050 165HZ 16\" GAMING LAPTOP PREVIEW ... #lenovo #legion #legion5pro #legion5 #pro #laptop #16inch #165hz",
+       "title": "Lenovo Legion 5 Pro 82JF / 16ITH6 i7-11800H RTX 3050 165HZ 16\" GAMING LAPTOP PREVIEW - YouTube",
+       "url": "https://www.youtube.com/watch?v=2Z_GIiN5AR8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube27",
+       "snippet": "# Lenovo Legion 5 82JW / 15ACH6 Ryzen 7 5800h RTX 3050 165Hz Gaming Laptop ASMR Unboxing ... 💢16GB RAM ... #lenovo #legion #legion5 #laptop",
+       "title": "Lenovo Legion 5 82JW / 15ACH6 Ryzen 7 5800h RTX 3050 165Hz Gaming Laptop ASMR Unboxing - YouTube",
+       "url": "https://www.youtube.com/watch?v=_SoK9qblJEo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit29",
+       "snippet": "ASUS TUF A15 FA506NCR $749 ($839 | 32GB RAM 1TB SSD) ... * Graphic: NVIDIA RTX 3050 4GB GDDR6 MSI Thin 15 B12UC-1447KH $799 ($825",
+       "title": "Need help with picking laptops!",
+       "url": "https://www.reddit.com/r/laptops/comments/1h2u8w6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit30",
+       "snippet": "ASUS TUF A15 FA506NCR $749 ($839 | 32GB RAM 1TB SSD) ... * Graphic: NVIDIA RTX 3050 4GB GDDR6 MSI Thin 15 B12UC-1447KH $799 ($825",
+       "title": "Help me pick a laptop",
+       "url": "https://www.reddit.com/r/GamingLaptop/comments/1h2u8c8"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "gammalb.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 268",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DsDP-IuwPJ52rYG7M8M2FKRGx96iX0ykILwjPfnV3FgmB8eegCs1iEBwkmcxXFGJUL_W4LmrhslfBnosfZMpz3OYFQFMcVPfmCdvrruZxAU",
+       "title": "HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe , Gamma Computers",
+       "url": "https://gammalb.com/product/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme/"
+      },
+      {
+       "type": "text_result",
+       "domain": "laptopsking.com",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 661",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WvaY1jhQa9YYw2khyAjOJl2bxvqEpHrshTboRHL5AZ-cZfWZkcHB1gcq4860lo9BrFDS-JYIVlwhktXzOZkOviZmKF8Sk9mMmqyTLewGfqby_gKdmtIJmiZoNtzeHH0QDTa9iPlnDzDi-0zGyLUpYznyRZTSxhZV7W-RoOqiyqJRA6QqQLeNcT5pd-peZYyVjAk-X-9rz-V_6sRTLDVRrbJ02HnLga3S26AOmdBV_NrRgPlEU_mYCDSTcjbnsLF1",
+       "title": "HP Victus 15-fa2082wm i5-13420H RTX 4050 6GB 144Hz Gaming Laptop | LaptopsKing Lebanon – Laptops King | Lebanon",
+       "url": "https://laptopsking.com/products/hp-victus-gaming-15-fa2082wm-laptop-intel-core-i5-13420h-nvidia-geforce-rtx-4050-6gb-gddr6-15-6-fhd-ips-144hz-new-ob"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 168",
+       "title": "Lenovo LOQ 83LK00CVUS - 15.6\" | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/lenovo-loq-83lk00cvus"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn3view3",
+       "snippet": "Total lines: 126",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6c1MViXnJbBtN41PpBnLHgRS7QjnE0nygecgBGYOJDFx-6fjSPcoIECtUhoWvtbKWg_xLIZRUiCaKFCB8pSwqZWfrg0CY91U44-WU1Zn1wo392jwAQW0ArfZX0_GaKPqLMI0xfqyj3659NNMejnJ9H1HK-yrPPSOHCqrzwZCOsL7-q6aPOA09lxVsBkI4u_mX6P-U0JmDShp73uU1Rb3ud2aNhP8XyctqJEk_oCELk4",
+       "title": "HP Victus 15-FA2082WM Intel Core i5-13420H 16GB RAM, 512GB SSD NVME NVIDIA GEFORCE RTX4050 6GB 15.6\"FHD 144HZ, WIN 11 Original | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/hp-victus-15-fa2082wm-intel-core-i5-13420h-16gb-ram-512gb-ssd-nvme-nvidia-geforce-rtx4050-6gb-156fhd-144hz-win-11-original-777908"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn3view4",
+       "snippet": "Total lines: 229",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/24KSk8u8Ck2YRdF-0aspGNnzEk5Sh-ru9faDHP3mpAfyIzAodVDKoRlb8y6WHQuSja0ZMYvKgcfkfg0bOHjAUrzzdHYkBpXaND7VJumk-tI",
+       "title": "HP VICTUS 15- FA2082WM – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/hp-victus-15-fa2082wm"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"83LK0070DP\" multitech lb RTX 3050 6GB 16GB ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"83LK0070DP\" multitech lb RTX 3050 6GB 16GB",
+       "\"MSI CYBORG 15\" \"RTX 3050 6GB\" site:mediatechlb.com 16GB 850",
+       "\"RTX 3050 6GB\" \"16GB\" Acer Nitro Lite Lebanon under 900 2026",
+       "site:autodesk.com System requirements for AutoCAD 2027 including specialized toolsets 32 GB 8 GB"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn4search0",
+       "snippet": "# System requirements for AutoCAD 2027 including Specialized Toolsets ... System requirements for AutoCAD 2027 including Specialized Toolsets (Windows) ... Disk Space | 8 GB",
+       "title": "System requirements for AutoCAD 2027 including Specialized Toolsets",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-AutoCAD-2027-including-Specialized-Toolsets.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "multitech-lb.com",
+       "ref_id": "turn4search1",
+       "snippet": "Image: LENOVO LOQ 15IAX9E 83LK0070DP Intel I5 12450HX RTX 3050 6GB # LENOVO LOQ 15IAX9E 83LK0070DP Intel I5 12450HX RTX 3050 6GB",
+       "title": "LENOVO LOQ 15IAX9E 83LK0070DP Intel I5 12450HX RTX 3050 6GB - Multitech Computers Lebanon",
+       "url": "https://multitech-lb.com/product/lenovo-loq-15iax9e-83lk0070dp-intel-i5-12450hx-rtx-3050-6gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn4search2",
+       "snippet": "* System requirements for AutoCAD 2027 including Specialized Toolsets ... * System requirements for AutoCAD 2018",
+       "title": "System requirements for AutoCAD",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-AutoCAD.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn4search3",
+       "snippet": "* AutoCAD 2027 including Specialized Toolsets must be installed on a 64-bit version of Windows that is currently supported by Microsoft. ... * If you",
+       "title": "Installation Requirements",
+       "url": "https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-ReleaseNotes/files/installation/INSTALLATION_REQUIREMENTS_AUTOCAD_2027.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search4",
+       "snippet": "LENOVO LOQ 15IAX9E 83LK0070DP Intel I5 12450HX RTX 3050 6GB Cheapest you're viewing this | Multitech LB | $660 | - ... 83LK00CVUS LOQ LENOVO",
+       "title": "Lenovo LOQ 15iax9e 16GB Price in Lebanon - 4 Shops | LebTech",
+       "url": "https://lebtechlb.com/product/43ddd9f6-9b4a-4782-90f4-ebdc48799b07"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn4search5",
+       "snippet": "## System requirements for AutoCAD 2027 for Mac ... Disk Space | 8 GB free disk space for download and installation ... ## Specialized Toolsets",
+       "title": "AutoCAD Features | What’s New In AutoCAD 2027",
+       "url": "https://www.autodesk.com/products/autocad/product-details?msockid=1c60b93b313a67651784afc1302366a4"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn4search6",
+       "snippet": "This topic contains important information for Autodesk AutoCAD 2027 including Specialized Toolsets. ... * System requirements for AutoCAD 2027 including Specialized Toolsets",
+       "title": "AutoCAD 2027 Help | Autodesk® AutoCAD® 2027 Release Notes including Specialized Toolsets | Autodesk",
+       "url": "https://help.autodesk.com/view/acd/2027/enu/?guid=AUTOCAD_2027_RELEASE_NOTES"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn4search7",
+       "snippet": "# Systemanforderungen für AutoCAD 2027 including Specialized Toolsets ... Systemanforderungen für AutoCAD 2027 for Mac ... Festplattenspeicher | 8 GB freier Festplattenspeicher für Download und",
+       "title": "Systemanforderungen für AutoCAD 2027 including Specialized Toolsets",
+       "url": "https://www.autodesk.com/de/support/technical/article/caas/sfdcarticles/sfdcarticles/DEU/System-requirements-for-AutoCAD-2027-including-Specialized-Toolsets.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn4search8",
+       "snippet": "When trying to decide hardware components to run AutoCAD and AutoCAD specialized toolsets, it's best to refer to the System requirements for AutoCAD. ... *",
+       "title": "AutoCAD 2026 Help | Which hardware components are important for the use of AutoCAD and AutoCAD specialized toolsets? | Autodesk",
+       "url": "https://help.autodesk.com/view/ACD/2026/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FWhich-hardware-components-are-significant-for-the-use-of-AutoCAD.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn4search9",
+       "snippet": "Recomendado: 32 GB ... Recomendado: 8GB de GPU con un ancho de banda de 106GB/s y compatible con DirectX 12 ... Requisitos del sistema de",
+       "title": "Requisitos del sistema de AutoCAD 2027 con conjuntos de herramientas especializadas",
+       "url": "https://www.autodesk.com/es/support/technical/article/caas/sfdcarticles/sfdcarticles/ESP/System-requirements-for-AutoCAD-2027-including-Specialized-Toolsets.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn4search10",
+       "snippet": "# Configuration requise pour AutoCAD 2027, y compris les jeux d’outils spécialisés ... L’installation d’Access Runtime sur des systèmes dotés d’applications Microsoft Office/365 32 bits",
+       "title": "Configuration requise pour AutoCAD 2027, y compris les jeux d’outils spécialisés",
+       "url": "https://www.autodesk.com/fr/support/technical/article/caas/sfdcarticles/sfdcarticles/FRA/System-requirements-for-AutoCAD-2027-including-Specialized-Toolsets.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search11",
+       "snippet": "83LK003TPS LOQ LENOVO LOQ CPU: CORE I7-12650HX, RAM: 16GB DDR5 SLOT, STORAGE: NVME 512GB (2242), VGA: NVIDIA GeForce RTX 4050 6GB GDDR6, Boost Clock 2145MHz,",
+       "title": "Lenovo LOQ 15iax9e 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/241a0418-cb08-4683-a1e0-b3b71887b024"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit12",
+       "snippet": "[Saturday August 08 2026] [+3 votes] ... Acer Nitro V15 Core Ultra 5 Rtx 3050 6gb 16gb rams ddr5",
+       "title": "Acer Nitro V15 core ultra 5 Rtx 3050 6gb 16gb rams ddr5 650 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1vivtns/acer_nitro_v15_core_ultra_5_rtx_3050_6gb_16gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn4search13",
+       "snippet": "| 表示名 | AUTODESK AUTOCAD LT | NEW — AUTODESK AUTOCAD | AutoCAD Plus — AUTODESK AUTOCAD INCLUDING SPECIALIZED TOOLSETS | ... Mechanical、Architecture、Electrical、Map 3D、MEP、Plant 3D、Raster",
+       "title": "specialized toolsets)は、AutoCAD に加えて各業種に特化した専門的な機能をお求めのお客様に最適です。AutoCAD 製品の違いの一例は下図をご覧ください。詳細な資料は<a>こちらから入手いただけます</a>。",
+       "url": "https://help.autodesk.com/sfdcarticles/attachments/Customer_FAQ_-_New_AutoCAD_Offering_Launch_in_Japan.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "forums.autodesk.com",
+       "ref_id": "turn4search14",
+       "snippet": "## 1.1 System Requirements ... **Processor:** Intel® Xeon®, Core i7 or similar processor with 3.0 GHz or higher ... **RAM:** 16 GB RAM (recommended: 32",
+       "title": "Manual Part 1 - Prodecure in PERI CAD",
+       "url": "https://forums.autodesk.com/autodesk/attachments/autodesk/autocad-architecture-forum-en/2561/2/inst.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "static.au-uw2-stg.autodesk.com",
+       "ref_id": "turn4search15",
+       "snippet": "For **AutoCAD Architecture (ACA)** and **AutoCAD MEP (AMEP)**, however, your hardware requirements go up because of the complexity of these vertical applications as well as",
+       "title": "CM2720 A Hardware Wonk’s Guide to Specifying the Best 3D and BIM Workstations, 2013 Edition",
+       "url": "https://static.au-uw2-stg.autodesk.com/handout_2720_CM2720_20A_20Hardware_20Wonk_27s_20Guide_20to_20Specifying_20the_20Best_203D_20and_20BIM_20Workstations_2C_202013_20Edition.pdf#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.autodesk.com",
+       "ref_id": "turn4search16",
+       "snippet": "NET Framework バージョン 4.8 以降大規模データ、点群データ、3D モデリング使用時の追加要件 | ... AutoCAD および AutoCAD Plus（AutoCAD including specialized toolsets） の動作環境 ... AutoCAD LT with CALS Tools | 新規 |",
+       "title": "2022 年 6 月 16 日更新",
+       "url": "https://help.autodesk.com/sfdcarticles/attachments/Customer_FAQ_-_New_AutoCAD_Offering_Launch_in_Japan_June_2022.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dig.bg",
+       "ref_id": "turn4search17",
+       "snippet": "Acer Nitro Lite 16, NL16-71G-54B1, Intel Core i5-13420H ... DDR5(2x8),512GB PCIe NVMe SSD, GeForce RTX 3050 6GB GDDR6, Wi-Fi ... February 11, 2026, 1:00 am",
+       "title": "ЛАПТОПИ и ТАБЛЕТИ > ЛАПТОПИ",
+       "url": "https://www.dig.bg/pdf_datasheet.php?products_id=242823#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "static.au-uw2-prd.autodesk.com",
+       "ref_id": "turn4search18",
+       "snippet": "# AutoCAD Specialized Toolsets and AutoCAD Web ... **Architecture toolset:** Speed up architectural drawing and documentation with over 8,500 intelligent architectural objects. ... Supports AS,",
+       "title": "AUTODESK UNIVERSITY",
+       "url": "https://static.au-uw2-prd.autodesk.com/Class_Handout_CS500621_ClassHandout-CS500621-Cocco-AU2022.pdf#page=45"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube19",
+       "snippet": "So in today's video we have done the gaming benchmark test of New Acer Nitro Lite 16 RTX 3050 Gaming Laptop. ... GPU: NVIDIA GeForce",
+       "title": "NEW ACER NITRO Lite 16- Intel i5 13420H + RTX 3050 Gaming Benchmark Test | Tested in 20 Games | - YouTube",
+       "url": "https://www.youtube.com/watch?v=gZeCIvF4ziI"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube20",
+       "snippet": "# Acer Nitro Lite 16 - RTX 3050 6GB + i5 13th Gen 13420H - 18 Games Tested ... In this video, I tested the",
+       "title": "Acer Nitro Lite 16 - RTX 3050 6GB + i5 13th Gen 13420H - 18 Games Tested - YouTube",
+       "url": "https://www.youtube.com/watch?v=S9bouPIlu2Y"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news23",
+       "snippet": "Date: Thu Oct 30 19:20:04 2025 UTC ... If you're able to spend a little more, there's also the Acer Nitro V 15, which-while more",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/teEHBF5UwhNm3kZvbBr2ZFbaADmkkiwD2W7w4eg9p7lr9rdBHmZmQqcMs-zRwT0XIYFAYUSPdRpz4KYajRm0a_M0yDiFX7c35unh2y1_krJp-w6jiEQsuFca7Ay7NAj-",
+       "title": "I've tested several of the latest budget gaming laptops recently, and the Lenovo LOQ Essential 15 is the best value of them all",
+       "url": "https://www.techradar.com/computing/gaming-laptops/lenovo-loq-essential-15-gen-9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn4news24",
+       "snippet": "The most affordable features an Intel Core i5-13420H CPU, NVIDIA RTX 3050, 16GB of RAM, and a 512GB SSD. ... Walmart has also dropped the",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/hJujWJVTCMH9P2aPudrcmi-1280-80.jpg",
+       "title": "Want Battlefield 6 for free? Buy one of these RTX gaming laptops - starting at only $499 for a limited time.",
+       "url": "https://www.windowscentral.com/hardware/laptops/intel-gamer-days-rtx-laptops-free-battlefield-6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn4news25",
+       "snippet": "Features: 15.6-inch FHD (1920 x 1080) 120Hz display, Intel Core i5-13450HX 10-core CPU, 8GB RAM, Nvidia GeForce RTX 3050 GPU with 8GB VRAM, 512GB SSD,",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/QLtuJYXNATXjgeAYx8hFvQ-845-80.jpg",
+       "title": "I found the best gaming laptop deals in June 2025 from as low as $599",
+       "url": "https://www.laptopmag.com/deals/best-gaming-laptop-deals-sales"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 157",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wnp03tQ8exxxh-ZAMi0wRqKucTfcul5X7hk3MNteQgdpmW3QdWlXOHxI85Lm7XSGPYa9bxfoh2vRDA2Iw5XcelZA3eN-j2eYYicZsCBr2vejoCakDbaRNKWiFh0Ydcv9hQl3UrCXCblwkOxmTuA6mwQk8lh_e4oW2BkDn_Hgh_aKyf7Q7ieh_20_rrCx5E-4",
+       "title": "LENOVO LOQ 15IAX9E 83LK00CVUS - Buy in Lebanon - CompuWorld",
+       "url": "https://www.compuworld.me/product/lenovo-loq-15iax9-83lk0062dp/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 6370",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YAQn5IH6_TcTDPbJxkCi3qCSjd1fmvJ8A3G4C1yNVy_BkKdXZQbWExlISKLJOjDKkAJ2eszocskuoYvxJ6vJHGEwZucRWpIAZQ3OkswXVdAUq5WUQZfMLpBKxqJwnIBWgrtOERWzWn1QyAXTrj3eSkinbeDqy1fSBM_tl2v5OlkiLX_EtyCzuFU7peSwaEvlMs0KYo9h7xwH4-gQNDolZQ",
+       "title": "Lenovo LOQ 15.6\" FHD Gaming Laptop - Intel Core i5-12450HX - RAM 16GB - SSD 512GB - NVIDIA GeForce RTX 3050 | 83LK00CVUS | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lenovo-Loq-15-6-fhd-gaming-laptop-intel-core-i5-12450hx-ram-16gb-ssd-512gb-nvidia-geforce-rtx-3050-83lk00cvus/"
+      },
+      {
+       "type": "text_result",
+       "domain": "abedtahan.com",
+       "ref_id": "turn4view2",
+       "snippet": "Total lines: 1640",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KSp6OAqUukMmQ9ygsH8eppp3VWo4vlcr9meCvl4mAfWAbK7D-V7N0KKMDaEnloKfz1H0Wth5tOOV_Qgp1d0g4iytwe0azvavr2n5sOEVdft376G0lpR5EQTv_p4sSJhV",
+       "title": "Lenovo Loq Core I5 12gen 16gb Ddr5 512 Ssd Rtx 3050",
+       "url": "https://abedtahan.com/collections/bazar-deals/products/lenovo-loq-core-i5-12gen-16gb-ddr5-512-ssd-rtx-3050"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:databaseleb.com/products laptop 16GB RTX 3050 4050 5050 LOQ Victus Nitro Database Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:databaseleb.com/products laptop 16GB RTX 3050 4050 5050 LOQ Victus Nitro Database Lebanon",
+       "site:databaseleb.com VAT included Database.leb sabtieh taxes",
+       "\"HP Victus\" \"15-fa2082wm\" site:hp.com 16 GB B5EQ3UA DDR4",
+       "\"83LK0070DP\" site:multitech-lb.com OR site:multitechlb.com OR site:multitech.com.lb"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn5search0",
+       "snippet": "# Victus Gaming Laptop 15-fa2082wm (B5EQ3UA)",
+       "title": "Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) Software and Driver Downloads | HP® Support",
+       "url": "https://support.hp.com/emea_middle_east-en/drivers/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2102671382?sku=B5EQ3UA"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn5search1",
+       "snippet": "HP Laptop Victus 15-fa1096ne Intel Core I7 13700H 16gb Memory 512gb Nvme Nvidia 6gb RTX4050 Graphics 15.6\" 144Hz 86J64EA ... Hp Laptop Victus 15-FA2318TX Intel",
+       "title": "Laptops – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn5search2",
+       "snippet": "Image: Msi Laptop Thin 15 B13uc-1000us Intel Core i5 13420H 16Gb Memory 512GB Nvme Geforce RTX3050 4Gb 15.6 144hz WIN 11 9S716R8313238 Image: Msi Laptop",
+       "title": "Msi Laptop Thin 15 B13uc-1000us Intel Core i5 13420H 16Gb Memory 512GB – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/msi-laptop-thin-15-b13uc-1000us-intel-core-i5-13420h-16gb-memory-512gb-nvme-geforce-rtx3050-4gb-15-6-144hz-win-11-9s716r8313238"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn5search3",
+       "snippet": "# Hp Laptop Victus 15-fb3093DX Ryzen 7 7445H 16Gb Memory 512Gb Nvme Geforce RTX 4050 6Gb Graphics 15.6 144hz BM4X8UA ... We offer cash on",
+       "title": "Hp Laptop Victus 15-fb3093DX Ryzen 7 7445H 16Gb Memory 512Gb Nvme Gefo – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/hp-laptop-victus-15-fb3093dx-ryzen-7-7445h-16gb-memory-512gb-nvme-geforce-rtx-4050-6gb-graphics-15-6-144hz-bm4x8ua"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn5search4",
+       "snippet": "# Lenovo Laptop LOQ 15IAX9E Intel Core i7 12650HX 16Gb Memory 512Gb Nvme GeForce RTX 4050 6G Graphics 15.6 144HZ 83LK003TPS ... We offer cash",
+       "title": "Lenovo Laptop LOQ 15IAX9E Intel Core i7 12650HX 16Gb Memory 512Gb Nvme – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/lenovo-laptop-loq-15iax9e-intel-core-i7-12650hx-16gb-memory-512gb-nvme-geforce-rtx-4050-6g-graphics-15-6-144hz-83lk003tps"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn5search5",
+       "snippet": "# Hp Laptop Victus 15-FA2318TX Intel Core i7 13620H 16gb Memory 512Gb NVME Geforce RTX3050 6GB Graphics 15.6 C34KHPA ... We offer cash on delivery",
+       "title": "Hp Laptop Victus 15-FA2318TX Intel Core i7 13620H 16gb Memory 512Gb NV – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/hp-laptop-victus-15-fa2318tx-intel-core-i7-13620h-16gb-memory-512gb-nvme-geforce-rtx3050-6gb-graphics-15-6-c34khpa"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn5search6",
+       "snippet": "# HP Laptop Victus 15-fa1096ne Intel Core I7 13700H 16gb Memory 512gb Nvme Nvidia 6gb RTX4050 Graphics 15.6\" 144Hz 86J64EA ... We offer cash on",
+       "title": "HP Laptop Victus 15-fa1096ne Intel Core I7 13700H 16gb Memory 512gb Nv – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/hp-laptop-victus-15-fa1096ne-intel-core-i7-13700h-16gb-memory-512gb-nvme-nvidia-6gb-rtx4050-graphics-15-6-144hz-86j64ea"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn5search7",
+       "snippet": "Image: Msi Laptop CYBORG 15 A13UDX-1497XAE Intel Core i7-13620H 16Gb Memory 512GB Nvme Geforce RTX3050 6Gb 15.6\" 144HZ 9S7-15K111-1497 Image: Msi Laptop CYBORG 15 A13UDX-1497XAE",
+       "title": "Msi Laptop CYBORG 15 A13UDX-1497XAE Intel Core i7-13620H 16Gb Memory 5 – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/msi-laptop-cyborg-15-a13udx-1497xae-intel-core-i7-13620h-16gb-memory-512gb-nvme-geforce-rtx3050-6gb-15-6-144hz-9s7-15k111-1497"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn5search8",
+       "snippet": "# Msi Laptop Cyborg 15 A2RUDX 2031AE Intel Core 7 240H 16Gb Memory 512GB Nvme Geforce Rtx3050 6Gb 15.6\" 144Hz WIN 11 9S7-15K111 ... We",
+       "title": "Msi Laptop Cyborg 15 A2RUDX 2031AE Intel Core 7 240H 16Gb Memory 512GB – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/msi-laptop-cyborg-15-a2rudx-2031ae-intel-core-7-240h-16gb-memory-512gb-nvme-geforce-rtx3050-6gb-15-6-144hz-win-11-9s7-15k111"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn5search9",
+       "snippet": "# Hp Laptop Victus 15-fa2013dx Intel i5 13420H 8Gb Memory 512Gb Nvme geforce RTX3050 6gb Graphics 15.6\" 144HZ Win 11 B95WHUA ... We offer cash",
+       "title": "Hp Laptop Victus 15-fa2013dx Intel i5 13420H 8Gb Memory 512Gb Nvme gef – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/hp-laptop-victus-15-fa2013dx-intel-i5-13420h-8gb-memory-512gb-nvme-geforce-rtx3050-6gb-graphics-15-6-144hz-win-11-b95whua"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn5search10",
+       "snippet": "# Database.leb Database.leb ... Gaming Stand16 ... > Database recommended the best laptop for my budget and it exceeded expectations. ... We offer cash on",
+       "title": "Database.leb",
+       "url": "https://databaseleb.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn5search11",
+       "snippet": "Bulletins and Alerts for Victus Gaming Laptop 15-fa2082wm (B5EQ3UA)",
+       "title": "Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) - Troubleshooting | HP® Support",
+       "url": "https://support.hp.com/us-en/product/troubleshooting/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2103397467?sku=B5EQ3UA"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 229",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wa8focPMCp__GZabJ-DOT1eL7-m0XYioWljiYdmeDjv_e3kBifX8ff-MQF6mttoOeYXMdzkMsyUOQJe8zpnper9tuG490lYun2RNIbTPuFc",
+       "title": "HP VICTUS 15- FA2082WM – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/hp-victus-15-fa2082wm"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn6view1",
+       "snippet": "Total lines: 229",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/y82wMR1W2t4QDsOH01443PEqpibY3uBtqJDSpaMi5yMPXta1kwyfjiypYTJtdbe9E4XM30s2t8_uNnqvxsDqiMgX6b58n6X_T6YVjy1srkU",
+       "title": "HP VICTUS 15- FA2082WM – Database.leb",
+       "url": "https://databaseleb.com/products/hp-victus-15-fa2082wm"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn6view2",
+       "snippet": "Total lines: 0",
+       "title": "System requirements for Revit 2027 products",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-Revit-2027-products.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn6view3",
+       "snippet": "Total lines: 0",
+       "title": "System requirements for AutoCAD 2027 including Specialized Toolsets",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-AutoCAD-2027-including-Specialized-Toolsets.html"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon Ministry of Finance standard VAT 11% December 2026 laptop VAT 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon Ministry of Finance standard VAT 11% December 2026 laptop VAT 2026",
+       "site:autodesk.com Revit 2027 \"32 GB RAM\" \"16 GB RAM\" minimum balanced"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn8search0",
+       "snippet": "Desktop Connector Version | When using Desktop connector for Collaboration workflows - Revit 2027 requires Desktop Connector version 16.x or later. ... Memory | 8",
+       "title": "System requirements for Revit 2027 products",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-Revit-2027-products.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ey.com",
+       "ref_id": "turn8search12",
+       "snippet": "** A taxable person that ceases to carry on business in Lebanon must cancel its VAT registration within two months from the cessation of taxable",
+       "title": "Lebanon 1135",
+       "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/tax-guides/documents/ey-gl-vat-guide-03-2026.pdf#page=1143"
+      },
+      {
+       "type": "text_result",
+       "domain": "taxsummaries.pwc.com",
+       "ref_id": "turn8search1",
+       "snippet": "The standard VAT rate in Lebanon is 11%. ... As per the 2022 Budget Law, solar power equipment used to generate electricity is exempt from",
+       "title": "Lebanon - Corporate - Other taxes",
+       "url": "https://taxsummaries.pwc.com/lebanon/corporate/other-taxes"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebanonlocal.com",
+       "ref_id": "turn8search2",
+       "snippet": "On 2026-09-26 we checked the standard VAT rate in Lebanon: it is 11%, according to PwC Worldwide Tax Summaries (page last reviewed 2026-07-01). ... Check",
+       "title": "VAT calculator for Lebanon | Lebanon Local",
+       "url": "https://lebanonlocal.com/en/tools/vat-calculator-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.aldic.net",
+       "ref_id": "turn8search3",
+       "snippet": "The Ministry of Finance (MoF) decision #1024/1 dated 1st December 2026 (attached a scanned copy) has further extended the reduction of penalties on Value Added",
+       "title": "Notifications & Regulations – Aldic – Lebanon",
+       "url": "https://www.aldic.net/notifications-regulations/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ey.com",
+       "ref_id": "turn8search13",
+       "snippet": "<tr><td>Name of the tax</td><td>Value-added tax (VAT)</td></tr> ... <tr><td>Administered by</td><td>Ministry of Finance (http://www.finance.gov.lb)</td></tr> ... <tr><td>&nbsp;&nbsp;Standard</td><td>1",
+       "title": "1132\n\n# Lebanon\n\ney.com/GlobalTaxGuides\n\nBeirut —",
+       "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/tax-guides/documents/ey-gl-vat-guide-03-2026.pdf#page=1140"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn8search4",
+       "snippet": "* Minimum: Einstiegskonfiguration ... Desktop Connector-Version | Für die Verwendung von Desktop Connector für Collaboration-Arbeitsabläufe mit Revit 2027 ist Desktop Connector Version 16.x oder höher",
+       "title": "Systemanforderungen für Revit 2027-Produkte",
+       "url": "https://www.autodesk.com/de/support/technical/article/caas/sfdcarticles/sfdcarticles/DEU/System-requirements-for-Revit-2027-products.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "jbconsulting-lb.com",
+       "ref_id": "turn8search14",
+       "snippet": "VAT IN LEBANON / 2026 ... | Principal law | Law No. 379 of 14 December 2001, as amended | | Standard rate | 11%",
+       "title": "VAT in Lebanon - Legal and Practical Handbook 2026 | JB Consulting",
+       "url": "https://jbconsulting-lb.com/wp-content/uploads/2026/11/JB_Consulting_VAT_in_Lebanon_Handbook_2026.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.aldic.net",
+       "ref_id": "turn8search5",
+       "snippet": "The Ministry of Finance (MoF) decision #1024/1 dated 1^{st} December 2026 (attached a scanned copy) has further extended the reduction of penalties on Value Added",
+       "title": "Notifications & Regulations – Aldic – Lebanon",
+       "url": "https://www.aldic.net/category/notifications-regulations/"
+      },
+      {
+       "type": "text_result",
+       "domain": "jbconsulting-lb.com",
+       "ref_id": "turn8search15",
+       "snippet": "VAT IN LEBANON / 2026 ... The standard rate is 11%.",
+       "title": "VAT in Lebanon - Legal and Practical Handbook 2026 | JB Consulting",
+       "url": "https://jbconsulting-lb.com/wp-content/uploads/2026/11/JB_Consulting_VAT_in_Lebanon_Handbook_2026.pdf#page=23"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search6",
+       "snippet": "In the first week of November 2026 our records held 236 shops in Lebanon, counting shops we have stopped listing (the site lists only the",
+       "title": "The Cheapest Sticker Isn't Always the Cheapest Price",
+       "url": "https://lebtechlb.com/guides/vat-cheapest-shop-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "cboxtax.com",
+       "ref_id": "turn8search7",
+       "snippet": "# Lebanon consumption tax rate 2026: 11% standard ... Source: Official Gazette No. 50 of 26 October 2017 — Law No. 64 of 20 October",
+       "title": "Lebanon consumption tax rate 2026: 11% standard | Cbox Tax",
+       "url": "https://cboxtax.com/tax-rates/lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ey.com",
+       "ref_id": "turn8search16",
+       "snippet": "- Standard rate: 11% ... The standard rate of VAT applies to all supplies of goods and services, unless a specific measure provides for a",
+       "title": "Lebanon 1091",
+       "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/tax-guides/documents/en-gl-vat-guide-april-2025.pdf#page=1099"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ey.com",
+       "ref_id": "turn8search17",
+       "snippet": "| Administered by | Ministry of Finance (http://www.finance.gov.lb) | | VAT rates — Standard | 11% | ... • The supply of goods or services",
+       "title": "Lebanon\n\n1075\n\ney.com/GlobalTaxGuides\n\nBeirut",
+       "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-am/documents/ey-vat-gst-and-sales-tax-guide-07-mar-2023.pdf#page=1083"
+      },
+      {
+       "type": "text_result",
+       "domain": "askmetax.ai",
+       "ref_id": "turn8search8",
+       "snippet": "Checked against its source 2026-11-27 · Authority: Ministry of Finance (MoF) · General information, not advice. ... Lebanon's standard VAT rate is 11%, under article",
+       "title": "What is the VAT rate in Lebanon? | Ask Me Tax",
+       "url": "https://askmetax.ai/guides/lebanon/q/vat-rate"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.aldic.net",
+       "ref_id": "turn8search9",
+       "snippet": "2026-Extension of VAT penalties reduction till 30 Dec. ... The Ministry of Finance (MoF) decision #1024/1 dated 1^{st} December 2026 (attached a scanned copy) has",
+       "title": "MoF decision #1024 dated 1st Dec. 2026-Extension of VAT penalties reduction till 30 Dec. 2026 – Aldic – Lebanon",
+       "url": "https://www.aldic.net/mof-decision-1024-dated-1st-dec-2026-extension-of-vat-penalties-reduction-till-30-dec-2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "taxsummaries.pwc.com",
+       "ref_id": "turn8search10",
+       "snippet": "Lebanon (Last reviewed 01 July 2026) | 11 Liberia, Republic of (Last reviewed 24 September 2026) | Goods and services tax (GST): 13 (replaced by",
+       "title": "Value-added tax (VAT) rates",
+       "url": "https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates"
+      },
+      {
+       "type": "text_result",
+       "domain": "taxsummaries.pwc.com",
+       "ref_id": "turn8search11",
+       "snippet": "Lebanon (Last reviewed 01 July 2026) | 11 Liberia, Republic of (Last reviewed 24 September 2026) | Goods and services tax (GST): 13 (replaced by",
+       "title": "Value-added tax (VAT) rates",
+       "url": "https://taxsummaries.pwc.com/quick%20charts/value-added-tax-vat-rates"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn8news18",
+       "snippet": "Date: Tue Feb 17 11:37:10 2026 UTC ... Diesel fuel was exempted from the new tax, as most in Lebanon depend on it to run",
+       "title": "Protesters block Beirut roads after Cabinet approves new taxes that raise fuel prices",
+       "url": "https://apnews.com/article/5971edfb501c3aee4f508709ee702d15"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn8news19",
+       "snippet": "Date: Fri May 15 04:06:45 2026 UTC ... \"This continues to be a major economic shock, one of honestly an existential nature,\" said Economy Minister",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/faU6G5P7nqiVoUgjNHC9CNM6wX2t3vVgIKN-5MX1T0ILgtigNDPfsDt1PZfHm_0-08JBXkbt9amM33zC1iRBrOo8pOF-CxaF49eTRNWOwpPTZIaCNCHLr-mwMiS1JOGTI_ADu_lkvCHuchmbp4rVXGyq667LDjU0F9UJCSOX_vJAoZlRZ74x25emE2xPgWU905RtN179V_XMWo2IYXHS2ZEoM7fNYYm9zLZMLBE-NLghO7Twid5GnmLhBHdL_uaT4S_rh9QagifojRRwcht5DQqwOvqRjNPRM7ueClA6KdFfnzZhW8FRnVunAhmJD7_wtN3_N4bwpCA9vj7yZSOhBA",
+       "title": "War worsens Lebanon's economic crisis with job losses, price gouging and slow business",
+       "url": "https://apnews.com/article/66cab202c080e0a5fba683dcbe32775d"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 215",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mLWXBK913U579CFkP3lF5dba81I3mabBwl5c3EwMG8JaSaMxF_oN91odD6IMxjUUKJ5cissCUVIMZijI18gt_HxNMV96d-v3klmd95Bt5DXrNc2jvi2A9xzXthW9DS_v2kWgwFhTnFUmShmJXa19uQ",
+       "title": "Hp Laptop Victus 15-fb3093DX Ryzen 7 7445H 16Gb Memory 512Gb Nvme Gefo – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/hp-laptop-victus-15-fb3093dx-ryzen-7-7445h-16gb-memory-512gb-nvme-geforce-rtx-4050-6gb-graphics-15-6-144hz-bm4x8ua"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn8view1",
+       "snippet": "Total lines: 216",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Ce5RIaxupnXx8RsRmgxOoaGTDQSFR8Pn8nGuaKd7dvdCG9Dhv4zkz6LdKKKhDOPzrWhfHqirossIp_xVUKHQOtSkxW92D25v9mRUwYCBJjjhpJMBUhgFtIoMVNlWkggDDA52_iTQBHTpOgIXExk0Dw",
+       "title": "Msi Laptop Thin 15 B13uc-1000us Intel Core i5 13420H 16Gb Memory 512GB – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/msi-laptop-thin-15-b13uc-1000us-intel-core-i5-13420h-16gb-memory-512gb-nvme-geforce-rtx3050-4gb-15-6-144hz-win-11-9s716r8313238"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn8view2",
+       "snippet": "Total lines: 157",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/g4qn7NduwWI_b7rWxDDWcudp7fvojIHMp5Vh7rLaLIYmmSOa3IUxjBHpfbw4fMOwV23HD4rIm93cVEK-kI5TUAiToIU8dtByxPV-OfU7i4OpLdduZKIhvTlm30pEbFADrqhPoiYBxk87z9ONJWvc8yqJPfUBmKiWhvaYXqXDA5ZWoUxkKu7PNetA9BS6E1DC",
+       "title": "LENOVO LOQ 15IAX9E 83LK00CVUS - Buy in Lebanon - CompuWorld",
+       "url": "https://www.compuworld.me/product/lenovo-loq-15iax9-83lk0062dp/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.autodesk.com",
+       "ref_id": "turn8view3",
+       "snippet": "Total lines: 0",
+       "title": "System requirements for Revit 2026 products",
+       "url": "https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-Revit-2026-products.html"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"16GB\" \"RTX 3050 6GB\" \"In stock\" Lebanon $750 780 800 16GB laptop new MSI Lenovo ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"16GB\" \"RTX 3050 6GB\" \"In stock\" Lebanon $750 780 800 16GB laptop new MSI Lenovo",
+       "\"16GB\" \"RTX 3050\" laptop Lebanon in stock $700 $750 MSRP MSI Acer ASUS buy",
+       "\"15-fa2082wm\" \"B5EQ3UA\" 16gb hp product datasheet 2 x 8"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news12",
+       "snippet": "Deals change from week to week, but below you'll usually find offers on Apple, Dell, Lenovo, HP, Acer, Microsoft, and Asus devices. ... Prefer to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Z5ebzA30qHUY7iCyb-fTaFRxMd9B11iUiY8WZdqN_VaAz60M47YoZQVsv5txn06oxsYUEU6kVlBo36merdNCGZBBvRWHQM4LVPrEFB6Idk216Skb9fCzxBzJEm3xFjzw",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn7search0",
+       "snippet": "Image: Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) # Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) ... 16 GB DDR4-3200 MT/s (1 x 16 GB) Transfer rates up to",
+       "title": "Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) - Specifications & Accessories | HP® Support",
+       "url": "https://support.hp.com/in-en/product/product-specs/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2102671382?sku=B5EQ3UA"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn7search1",
+       "snippet": "# Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) ... If your operating system is not listed then HP may not provide driver support for your product with",
+       "title": "Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) Software and Driver Downloads | HP® Support",
+       "url": "https://support.hp.com/us-en/drivers/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2102671382?sku=B5EQ3UA"
+      },
+      {
+       "type": "text_result",
+       "domain": "loyabi.com",
+       "ref_id": "turn7search2",
+       "snippet": "Image: MSI Gaming Laptop – Intel Core i5-13420H, NVIDIA RTX 3050 6GB, 16GB RAM, 512GB SSD, 15.6” FHD – Brand New # MSI Gaming Laptop",
+       "title": "MSI Gaming Laptop – Intel Core i5-13420H, NVIDIA RTX 3050 6GB, 16GB RA – Loyabi",
+       "url": "https://loyabi.com/products/msi-gaming-laptop-intel-core-i5-13420h-nvidia-rtx-3050-6gb-16gb-ram-512gb-ssd-15-6-fhd-brand-new"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpromax.store",
+       "ref_id": "turn7search3",
+       "snippet": "Live offer · Price/stock updated 15 hours ago ... Cash on delivery available across Lebanon ... Asus TUF Gaming A15 FA506NCG-HN199W 90NR0JF7-M00FX0 Gaming Laptop –",
+       "title": "Asus TUF Gaming A15 — $845 | IT Promax Store",
+       "url": "https://www.itpromax.store/product/asus-tuf-gaming-a15-ryzen-7-16gb-512gb-ssd-156-rtx-3050-win11-tax-included"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.advantec.com.lb",
+       "ref_id": "turn7search4",
+       "snippet": "# ASUS ROG – AMD Ryzen 7, 16GB RAM, 256GB NVMe SSD, 15.6″, NVIDIA GeForce RTX 3050 4GB ... ASUS ROG laptop, used, checked and",
+       "title": "ASUS ROG – AMD Ryzen 7, 16GB RAM, 256GB NVMe SSD, 15.6″, NVIDIA GeForce RTX 3050 4GB – Advantec",
+       "url": "https://www.advantec.com.lb/product/asus-rog-amd-ryzen-7-16gb-ram-256gb-nvme-ssd-15-6-nvidia-geforce-rtx-3050-4gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.basselcomputers.com",
+       "ref_id": "turn7search5",
+       "snippet": "3 TO 5 DAYS DELIVERY AVAILABLE ACROSS ALL LEBANON ... * * * * * * * # MSI Thin15 Intel Core i5-13450H, NVIDIA RTX",
+       "title": "MSI Thin15 Intel Core i5-13450H, NVIDIA RTX 3050, 16GB DDR5, 512GB SSD NVMe, 15.6\" IPS FHD 144HZ",
+       "url": "https://www.basselcomputers.com/msi-thin-15-B13UC-core-i5-13th-gen-rtx-3050-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search6",
+       "snippet": "HP Victus 15 Gaming Laptop Intel Core i5-13420H NVIDIA RTX 3050 6GB - 16GB RAM, 512GB SSD | B96JBUA#ABL ... Image: Gadgetlb logo Gadgetlb In",
+       "title": "HP Victus 15 Gaming Laptop Intel Core i5-13420H NVIDIA RTX 3050 6GB - 16GB RAM, 512GB SSD | B96JBUA#ABL price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/hp/hp-victus-15-gaming-laptop-intel-core-i5-13420h-nvidia-rtx-p2351413"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cyberpuerta.mx",
+       "ref_id": "turn7search13",
+       "snippet": "HP Victus Gaming Victus 15-fa2082wm Intel® Core™ i5 i5-13420H ... Código del producto: B5EQ3UA-24 ... HP Victus Gaming Victus 15-fa2082wm.",
+       "title": "HP B5EQ3UA-24 - HP Victus Gaming Victus 15-fa2082wm Intel® Core™ i5 i5-13420H Portátil 39,6 cm (15.6\") Full HD 24 GB DDR4-SDRAM 512 GB SSD NVIDIA GeForce RTX 4050 Wi-Fi 6 (802.11ax) Windows 11 Home Negro",
+       "url": "https://cdn.cyberpuerta.mx/storage/articles/multimedia/694/af0/9c2/694af09c2e40d6.71435494.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "nbc.com.lb",
+       "ref_id": "turn7search7",
+       "snippet": "Lenovo ... In stock Ask for availability ... 16 GB ... RTX 3050 6 GB",
+       "title": "LENOVO LOQ 15 | NBC Computers",
+       "url": "https://nbc.com.lb/product/lenovo-loq-15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search8",
+       "snippet": "Full Specifications Model / MTM: 83LK00CVUS (Lenovo LOQ 15IAX9E) Operating System: Windows 11 Home Processor: Intel® Core™ i5-12450HX (8 Cores / 12 Threads, P-core up",
+       "title": "Lenovo LOQ 15IAX9E RTX 3050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ced76a0b-72b7-496c-b1e7-63ed0207f6de"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search9",
+       "snippet": "* Image Compuline Technology Cheapest In stock · checked yesterday Lowest price$850 Go to shop → ... ASUS TUF Gaming A15 FA506NCR-HN129 | 15.6\"Ryzen |",
+       "title": "ASUS TUF A15 RTX 3050, 8GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/28c431da-fab5-4f0e-990b-8c4ae6cb5c4f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.basselcomputers.com",
+       "ref_id": "turn7search10",
+       "snippet": "* * * * * * # Lenovo LOQ Gaming Laptop – Ryzen 7 7445HS, RTX 3050 6GB, 16GB RAM, 512GB NVMe SSD, 15.6\" FHD",
+       "title": "Lenovo LOQ Gaming Laptop – Ryzen 7 7445HS, RTX 3050 6GB, 16GB RAM, 512GB NVMe SSD, 15.6\" FHD",
+       "url": "https://www.basselcomputers.com/lenovo-loq-gaming-laptop-ryzen7-7445hs-gpu-rtx-3050-6gb-16gb-ram-512gb-ssd-nvme-15.6-inch-fhd-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search11",
+       "snippet": "* Image Lebanon Stores In stock · checked today+$21 · 2%$930 Go to shop → ... New Lenovo LOQ 15.6\" Gaming Laptop | Core i7-13650HX",
+       "title": "Lenovo LOQ 15 RTX 3050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4df76ffe-d584-48d7-a4d5-90c3f83e0a09"
+      },
+      {
+       "type": "text_result",
+       "domain": "eauction.armeps.am",
+       "ref_id": "turn7search14",
+       "snippet": "| 8 | HP Victus 15-fa2082wm (B5EQ3UA) core i5 /16 GB/Core i5 13420H (հզորությունը՝ 12, 4.6 ԳՀց)/1920x1080 FullHD/512 GB/Nvidia GeForce | HP Victus 15-fa2082wm (B5EQ3UA)",
+       "title": "# ՆԿԱՐԱԳԻՐ\n\n**Առաջարկվող ապրանքի ամբողջական նկարագ",
+       "url": "https://eauction.armeps.am/en/dms/specification/bid_id/922609#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cyberpuerta.mx",
+       "ref_id": "turn7search15",
+       "snippet": "<tr><td>Capacidad memoria de adaptador gráfico</td><td>6 GB</td><td>Segmento HP</td><td>Hogar</td></tr> ... <tr><td>Protección con contraseña</td><td>BIOS, Encendido</td><td>Altura</td><td>23,5 mm</td",
+       "title": "HP B5EQ3UA-24 - HP Victus Gaming Victus 15-fa2082wm Intel® Core™ i5 i5-13420H Portátil 39,6 cm (15.6\") Full HD 24 GB DDR4-SDRAM 512 GB SSD NVIDIA GeForce RTX 4050 Wi-Fi 6 (802.11ax) Windows 11 Home Negro",
+       "url": "https://cdn.cyberpuerta.mx/storage/articles/multimedia/694/af0/9c2/694af09c2e40d6.71435494.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "cuadrado.pe",
+       "ref_id": "turn7search16",
+       "snippet": "<td>Intel Core i5-13420H(8N/12SUB)caché de 12 MB, hasta 4,60 GHz/16GB DDR4/512GB SSD/15.6\"FHD -144HZ/TECLADO AMERICANO RETROILUMINADO/NVIDIA GEFORCE 4050-6GB/WINDOWS 11 HOME/COLOR:IRON_GREY/HP VICTUS ",
+       "title": "/CUADRADO ELECTRONICS. / - Hojas de cálculo de Google",
+       "url": "https://cuadrado.pe/img/cms/Lista%20cuadrado%20electronics%2010-03-26_compressed.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube22",
+       "snippet": "💢16GB RAM ... #lenovo #legion #legion5 #laptop #15inch #165hz #refreshrate #laptops #ryzen #r7 #ram #ssd #rtx3050 #gaming #engineering #design #video_editing #programming #asmr #windows #win11 #msoffi",
+       "title": "Lenovo Legion 5 82JW / 15ACH6 Ryzen 7 5800h RTX 3050 165Hz Gaming Laptop ASMR Unboxing - YouTube",
+       "url": "https://www.youtube.com/watch?v=_SoK9qblJEo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube23",
+       "snippet": "#lenovo #legion #legion5pro #legion5 #pro #laptop #16inch #165hz #refreshrate #laptops #corei7 #i7 #ram #ssd #rtx3050 #gaming #engineering #design #video_editing #programming #vram #windows #win10 #ms",
+       "title": "Lenovo Legion 5 Pro 82JF / 16ITH6 i7-11800H RTX 3050 165HZ 16\" GAMING LAPTOP PREVIEW - YouTube",
+       "url": "https://www.youtube.com/watch?v=2Z_GIiN5AR8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news26",
+       "snippet": "If you're able to spend a little more, there's also the Acer Nitro V 15, which-while more expensive than the LOQ Essential 15 Gen 9",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1b-6z9evXQlifuBjEPDqfooHExWtU-MK81H2ntM75WwZ_2LWUPA_2SSBZwNKR-Ou3QKi09UnewyZ4qt9V0iv2nA5g0m4w_bwvU1YAEhSL-SPGKKGviIWvijo3jLc8lcl",
+       "title": "I've tested several of the latest budget gaming laptops recently, and the Lenovo LOQ Essential 15 is the best value of them all",
+       "url": "https://www.techradar.com/computing/gaming-laptops/lenovo-loq-essential-15-gen-9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news28",
+       "snippet": "The base models in each region differ: the US gets an Intel Core 7 and an RTX 3050, the UK a Core 5 and an",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Mpo9sNt_CiZbsPIMGCMJUGAlCJInerGpz8Pgh2l6vfc37hFBaPPIKYp1FHV7JS1vUhU4s9dVdkx-qAJXvYi9jR-TEKXHXzHNx9DozqSa2TjN_KJ2Yfy9HT56Hsyqb5ro",
+       "title": "I tested the Asus V16 and it's as portable as large gaming laptops get - but this isn't the only aspect that impressed me",
+       "url": "https://www.techradar.com/computing/gaming-laptops/asus-v16-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news29",
+       "snippet": "The Asus V16 stands out as the best overall budget gaming laptop by delivering a lab-tested 105fps in Civilization VII at 1080p, outpacing most competitors",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vZ8VnMVrQQ1r_z3dHpE6ykrYJ0MWkDWBU_6sc0q3DH_HD12ow7c62y5G2w8LPeGi5ItEp7U2BVOJfY0WdDJcANywp6ZljM8DfgvOcbRMAGsNouRSUrLDgpNRa8spk7O3",
+       "title": "The best budget gaming laptop in 2026: TechRadar's top tested picks for affordable gaming on the go",
+       "url": "https://www.techradar.com/best/best-cheap-gaming-laptops-2020-the-5-top-affordable-gaming-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news30",
+       "snippet": "Save 48% on this 16in Asus gaming laptop this Black Friday ... Gaming laptops with dedicated Nvidia graphics chips can be eye-wateringly expensive, but that's",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vxycAGokFJzr1o0Y7xGlKcvr7ZaH-F7dsrd-FN8DVUn4l7EfID8aY1NPUf1EfF-xbL8n8e6ub6sgk8ae5NZ6y1ItBvunDLScRoxVwHoFsJiabBi5YuFWRxEgEOybEytM",
+       "title": "Save 48% on this 16in Asus gaming laptop this Black Friday",
+       "url": "https://www.techradar.com/pro/an-eye-catching-black-friday-deal-has-dropped-this-asus-gaming-laptop-to-almost-half-price-at-best-buy-and-its-now-just-usd649-99"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn7news31",
+       "snippet": "MSI Vector 16 HX AI | Core Ultra 9 275HX | RTX 5080 | 16 GB DDR5-5600 | 1 TB SSD The price/performance ratio of",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/bNdPQYTtAtVvhR5fomr56o-1280-80.jpg",
+       "title": "Best gaming laptop in 2025: I've tested a ton of notebooks this generation and these are the best in every category",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/best-gaming-laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 70",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4cq6DZNhSinoFL9xb9BwgaZa6mCgYmAamyyGPlPt7llU3YIuzXbXLmfYaOisXbjhbMIMgM2Y2Mx9M5v1oz_Gw9HJJHURtZdwW7yAh_gLZdxmSiPBUTIdLyyY7uEWC37FwdJj7eYjZGcPrNHC-HjvzFOGAjPOKYsSICQQMjCHXvaOwNAn7SWDD2V4YtFffAWM",
+       "title": "Lenovo LOQ 15IAX9E RTX 3050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/43ddd9f6-9b4a-4782-90f4-ebdc48799b07"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'$845'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "$845"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.itpromax.store",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 233",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RxELwzlqu5PmI4riWYo8lJ47jlFn5b3QA3A7eYjGvbllvVMOCO8rLuyOdL-jsNzphlS9hEUQc4_tXvIyQQ4qcLr0uIgJZvr2PARkkEK13OTr25MIm_uhpKYU5fQoIx0W",
+       "title": "Asus TUF Gaming A15 — $845 | IT Promax Store",
+       "url": "https://www.itpromax.store/product/asus-tuf-gaming-a15-ryzen-7-16gb-512gb-ssd-156-rtx-3050-win11-tax-included"
+      },
+      {
+       "type": "text_result",
+       "domain": "loyabi.com",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 231",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5or92XtXE5REaiH8WnAN7UHC7b9ldFj-pgBVEJLvmcgrQlnxMB-Qqvm-NrD0sY-fOe-0gK8B3TqnM8kNxsEtuiMPsWQDARByy_00wxvUu3EQ3GWVfA4bqX9zUSZXx2X2vXkflJbr7aVWH9_dhaOtuQ",
+       "title": "MSI Gaming Laptop – Intel Core i5-13420H, NVIDIA RTX 3050 6GB, 16GB RA – Loyabi",
+       "url": "https://loyabi.com/products/msi-gaming-laptop-intel-core-i5-13420h-nvidia-rtx-3050-6gb-16gb-ram-512gb-ssd-15-6-fhd-brand-new"
+      },
+      {
+       "type": "text_result",
+       "domain": "nbc.com.lb",
+       "ref_id": "turn9view2",
+       "snippet": "Total lines: 275",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lmof1ziR3stwJ-4szm01oeKjof-kCpCjSIn5TJheoZTpdcLoYdlNYhKQFPfE3gIWr_jeRpLvZu66IUwq1Y9lTcTnVPrAtiG-WLZ7GvqQXko",
+       "title": "LENOVO LOQ 15 | NBC Computers",
+       "url": "https://nbc.com.lb/product/lenovo-loq-15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpromax.store",
+       "ref_id": "turn9view3",
+       "snippet": "Total lines: 233",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1iRhrq8Y2NO35-c5MLRVQ8fmoUiqpT34PyeMHuFUhtzDZHj7fTs2is43Q0o4Bzin7kBG1hff2vOuGxmhW7D3WXXXJph37p897n74yMFoQhZF3m6xbytUGsi4h9_gtehq",
+       "title": "Asus TUF Gaming A15 — $845 | IT Promax Store",
+       "url": "https://www.itpromax.store/product/asus-tuf-gaming-a15-ryzen-7-16gb-512gb-ssd-156-rtx-3050-win11-tax-included"
+      },
+      {
+       "type": "text_result",
+       "domain": "nbc.com.lb",
+       "ref_id": "turn9view4",
+       "snippet": "Total lines: 275",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fP1VpDbN_BRHpFsnPvq2o7AQUayLcTzT92gm3mgQ0POujIlzLociqN5LqKThjjpiIhcK2VnSalRYa5-YTF_rDCVDQw68cit_MNy7kQHSdl4",
+       "title": "LENOVO LOQ 15 | NBC Computers",
+       "url": "https://nbc.com.lb/product/lenovo-loq-15/"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn9view5",
+       "snippet": "Total lines: 216",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5uPHHkjf7RuBDQocajjYJO6zhP8mXyPbIQX_D6IhRP0yMdlfqFNuih6KVUD-ZPBPO_MonPMB_WOQ-gv0yxWcZkaOlpBG-27tGkw1WvZbkpGod5bZjq4JZV8zOxxtTgK4doMVzmAFkgtxgdutoPiYyg",
+       "title": "Msi Laptop Thin 15 B13uc-1000us Intel Core i5 13420H 16Gb Memory 512GB – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/msi-laptop-thin-15-b13uc-1000us-intel-core-i5-13420h-16gb-memory-512gb-nvme-geforce-rtx3050-4gb-15-6-144hz-win-11-9s716r8313238"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn9view6",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:pcandparts.com FA506NCG-HN199W Asus TUF 845 tax included ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:pcandparts.com FA506NCG-HN199W Asus TUF 845 tax included",
+       "site:finance.gov.lb \"11%\" VAT Lebanon law 64 2017",
+       "15-fa2082wm B5EQ3UA 2 memory slots max 32 HP support crucial Kingston"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn10search0",
+       "snippet": "# Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) ... If your operating system is not listed then HP may not provide driver support for your product with",
+       "title": "Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) Software and Driver Downloads | HP® Support",
+       "url": "https://support.hp.com/us-en/drivers/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2102671382?sku=B5EQ3UA"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn10search1",
+       "snippet": "Image: Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) # Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) ... 1 USB Type-A 5Gbps signaling rate (HP Sleep and Charge); 1 USB",
+       "title": "Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) - Specifications & Accessories | HP® Support",
+       "url": "https://support.hp.com/in-en/product/product-specs/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2102671382?sku=B5EQ3UA"
+      },
+      {
+       "type": "text_result",
+       "domain": "h30434.www3.hp.com",
+       "ref_id": "turn10search2",
+       "snippet": "Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) | HP® Support ... Solved: Max RAM and SSD Capacity for my Laptop - HP Support Community - 9557863",
+       "title": "Solved: My laptop is: Victus Gaming Laptop 15-fa2082wm..i was wonder... - HP Support Community - 9617803",
+       "url": "https://h30434.www3.hp.com/t5/Notebook-Hardware-and-Upgrade-Questions/My-laptop-is-Victus-Gaming-Laptop-15-fa2082wm-i-was/td-p/9617803"
+      },
+      {
+       "type": "text_result",
+       "domain": "h30434.www3.hp.com",
+       "ref_id": "turn10search3",
+       "snippet": "Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) - Specifications & Accessories | HP® Support See this thread where the author, whose 15-fa2xxx model has the exact same",
+       "title": "Solved: Does my laptop have second ssd slot? - HP Support Community - 9680174",
+       "url": "https://h30434.www3.hp.com/t5/Notebook-Hardware-and-Upgrade-Questions/Does-my-laptop-have-second-ssd-slot/m-p/9680174/highlight/true"
+      },
+      {
+       "type": "text_result",
+       "domain": "finance.gov.lb",
+       "ref_id": "turn10search12",
+       "snippet": "the provisions of Article 25 of Law 379 issued on 14/12/2001 (VAT) and amended by Law 64 of 20/10/2017 stipulating the following: “The Value Added",
+       "title": "الوزير \n \nDate: 29/12/2017   \n \nThe Ministry of Fi",
+       "url": "https://finance.gov.lb/en-us/Minister_News/Minister%20News/English/2017/VAT%2011percent.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn10search4",
+       "snippet": "Bulletins and Alerts for Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) ... HP Notebook PCs - Purchased notebook without an AC adapter HP Notebook PCs - Using",
+       "title": "Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) - Troubleshooting | HP® Support",
+       "url": "https://support.hp.com/us-en/product/troubleshooting/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2102671382?sku=B5EQ3UA"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn10search5",
+       "snippet": "Bulletins and Alerts for Victus Gaming Laptop 15-fa2082wm (B5EQ3UA)",
+       "title": "Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) - Troubleshooting | HP® Support",
+       "url": "https://support.hp.com/us-en/product/troubleshooting/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2103397467?sku=B5EQ3UA"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn10search6",
+       "snippet": "Bulletins and Alerts for Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) ... HP Support Assistant - Potential Escalation of Privilege",
+       "title": "Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) - Security Alerts | HP® Support",
+       "url": "https://support.hp.com/us-en/product/security-alerts/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2102671382?sku=B5EQ3UA"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cyberpuerta.mx",
+       "ref_id": "turn10search13",
+       "snippet": "<tr><td>RAM slots available</td><td>2</td><td>Teclado de tamaño completo</td><td>✓</td></tr> ... <tr><td>Fabricante de GPU (unidad de procesamiento gráfico) externa</td><td>NVIDIA</td><td>Tipo de alta",
+       "title": "HP B5EQ3UA-24 - HP Victus Gaming Victus 15-fa2082wm Intel® Core™ i5 i5-13420H Portátil 39,6 cm (15.6\") Full HD 24 GB DDR4-SDRAM 512 GB SSD NVIDIA GeForce RTX 4050 Wi-Fi 6 (802.11ax) Windows 11 Home Negro",
+       "url": "https://cdn.cyberpuerta.mx/storage/articles/multimedia/694/af0/9c2/694af09c2e40d6.71435494.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "qualitycomputer.com.np",
+       "ref_id": "turn10search7",
+       "snippet": "Memory | 16GB DDR4-3200; 2 slots ... HP’s own page for 15-fa2082wm (product number B5EQ3UA) wasn’t available, so specifications come from HP’s service guide and",
+       "title": "HP Victus 15-fa2082wm i5 RTX 4050 Price in Nepal",
+       "url": "https://qualitycomputer.com.np/shop/hp-victus-15-15-fa2082wm-i5-13420h-16gb-ram-512gb-ssd-nvidia-geforce-rtx-4050-6gb-gddr4-graphics-15-6-fhd-ips-144hz-display-windows-11-gaming-laptop-mica-silver-1-year-warranty-53232"
+      },
+      {
+       "type": "text_result",
+       "domain": "finance.gov.lb",
+       "ref_id": "turn10search8",
+       "snippet": "* Tax amendments issued under Law No. 64 dated 26/10/2017 * Tax amendments issued under Law No. 66 dated 07/11/2017",
+       "title": "Home",
+       "url": "https://finance.gov.lb/en-us/Taxation/LRT/VAT/Pages/default.aspx"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.finance.gov.lb",
+       "ref_id": "turn10search9",
+       "snippet": "* التعديلات الضريبية​ الصادرة بموجب القانون رقم 64 تاريخ 26/10/2017 * التعديلات الضريبية​ الصادرة بموجب القانون رقم 66 تاريخ 07/11/2017",
+       "title": "قوانين ونصوص تنطيمية",
+       "url": "https://www.finance.gov.lb/ar-lb/Taxation/LRT/Pages/default.aspx"
+      },
+      {
+       "type": "text_result",
+       "domain": "hpecas.com",
+       "ref_id": "turn10search10",
+       "snippet": "Image: Victus Gaming Laptop 15-fa2082wm ... Product number: B5EQ3UA ... Security management | Trusted Platform Module (Firmware TPM) support ... Todas (34) AC Adapter (1)",
+       "title": "Peças para Victus Gaming Laptop 15-fa2082wm | HPecas.com",
+       "url": "https://hpecas.com/module/hpsearch/results?hp_product=B5EQ3UA"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn10search11",
+       "snippet": "Bulletins and Alerts for Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) ... ### HP support assistant",
+       "title": "Victus Gaming Laptop 15-fa2082wm (B5EQ3UA) - Troubleshooting | HP® Support",
+       "url": "https://support.hp.com/us-en/product/troubleshooting/hp-color-laserjet-pro-mfp-3301-3304-3388-printer-series/model/2101589557?sku=B5EQ3UA"
+      },
+      {
+       "type": "text_result",
+       "domain": "master.abasteo.mx",
+       "ref_id": "turn10search14",
+       "snippet": "Cantidad de puertos tipo C USB 3.0 (3.1 Gen 1) ... RAM slots available ... 15.6\" ... PÁGINA 2 DE 5",
+       "title": "product details 15-FA2082WM.pdf",
+       "url": "https://master.abasteo.mx/getpdf.php?anid=6b1270c710b65ef2ca27d71a6115037a&cl=cptopdf_details&pt=15-FA2082WM#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "finance.gov.lb",
+       "ref_id": "turn10search15",
+       "snippet": "من القانون رقم2017/64 ... تاريخ1991/11/7",
+       "title": "الفهرس العام",
+       "url": "https://finance.gov.lb/en-us/Finance/BI/ABDP/Annual%20Budget%20Documents%20and%20Process/Index%20of%20Budget%20Law%202020.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "finance.gov.lb",
+       "ref_id": "turn10search16",
+       "snippet": "11",
+       "title": "مشروع قانون",
+       "url": "https://finance.gov.lb/en-us/Taxation/Companies/VAT/Documents/%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.finance.gov.lb",
+       "ref_id": "turn10search17",
+       "snippet": "**REPUBLIC OF LEBANON** ... In fact, **Taxes on Income, Profits and Capital gains** were up only by LL 22 billion in Jan-Sep 2018 compared to",
+       "title": "# Public Finance Monitor",
+       "url": "https://www.finance.gov.lb/en-us/Finance/Rep-Pub/DRI-MOF/PFR/Public%20Finance%20Monitor/Monthly%20PFM%20-%20September%202018%20-%20Final.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn10view0",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:technodel.com Lenovo LOQ i7-13650HX 16GB RTX 3050 800 lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:technodel.com Lenovo LOQ i7-13650HX 16GB RTX 3050 800 lebanon",
+       "site:pcandparts.com \"Asus TUF Gaming A15\" \"FA506NCG-HN199W\" 16GB RTX 3050 Lebanon",
+       "site:lebtechlb.com database.leb hp victus fa2082wm 781 price stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn11search0",
+       "snippet": "Lowest price across shops that sell this laptop, updated daily by LebTech. ... ›What is the cheapest price for the HP Victus Fa2082wm 16GB /",
+       "title": "HP Victus Fa2082wm 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/laptop/hp-victus-fa2082wm-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search1",
+       "snippet": "Lowest price across shops that sell this laptop, updated daily by LebTech. ... ›What is the cheapest price for the HP Victus Fa2082wm 16GB /",
+       "title": "HP Victus Fa2082wm 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/hp-victus-fa2082wm-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn11search2",
+       "snippet": "Image: HP VICTUS 15-FA2082WM Intel I5 13420H RTX4050 6GB ... In stock ... Lowest price across shops that sell this laptop, updated daily by LebTech.",
+       "title": "HP Victus Fa2082wm 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/80834539-1aa1-4346-9e95-75ba2c982be9"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search3",
+       "snippet": "Compare Gamma LB cheapest of 8 shops+7 Lenovo+11% VAT Lenovo IdeaPad 5 14AKP10 2in1 Ryzen7 AI 350, 16GB, 1TB Ryzen 7 16GB RAM 1TB SSD$900",
+       "title": "Gamma LB - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/8"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search4",
+       "snippet": "As of 18 Nov 2026, the HP Victus 15 16GB/512GB costs from $914 at GCS Computers Pro to $1,039 at the shops in Lebanon that",
+       "title": "HP Victus 15 RTX 4050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/afe62c0a-c61e-4257-aa31-86b0fbd05812"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search5",
+       "snippet": "To buy, contact Gamma LB or open a listing on their site - LebTech does not sell. ... Compare Gamma LB cheapest of 8 shops+7",
+       "title": "Gamma LB - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/8?cat=creator"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search6",
+       "snippet": "671 products in stock across 11 categories · prices in USD · updated daily Gamma LB's prices, tracked and compared by LebTech. ... Gamma LB",
+       "title": "Gamma LB - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/8?cat=monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search7",
+       "snippet": "671 products in stock across 11 categories · prices in USD · updated daily Gamma LB's prices, tracked and compared by LebTech. ... Gamma LB",
+       "title": "Gamma LB - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/8?page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search8",
+       "snippet": "Image: HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe ... In stock ... Lowest price across shops that sell this laptop, updated daily by",
+       "title": "HP Victus Fa2082wm 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/3902f835-9f35-4284-92b8-73815f9e4833"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search9",
+       "snippet": "Compare Ayoub Computers cheapest of 19 shops+18 HP+11% VAT HP Victus 15 Ryzen 7 RTX 4050 16GB RAM$999 compare 19 Cheapest of 19 · up",
+       "title": "RTX 4050 Laptop Prices in Lebanon | Compare Shops | LebTech",
+       "url": "https://lebtechlb.com/laptops/rtx-4050"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search10",
+       "snippet": "As of 20 Nov 2026, the HP Victus 15 16GB/512GB costs $865 at Lord Cell, the only shop in Lebanon we found with it in",
+       "title": "HP Victus 15 RTX 3050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2ed5796f-6b4a-41d1-ad70-0c0a4c24d5b6"
+      },
+      {
+       "type": "text_result",
+       "domain": "loyabi.com",
+       "ref_id": "turn11view0",
+       "snippet": "Total lines: 231",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/F5vuJXggy6Jmp7Z0XAwqgUtGZnFEhwXj7RDgwjRBhIoOnEblfEyAUIJiwsiuZHfxaWlJSS6pX-H2RQ8rMrXtGDPiqR7amHFxrc-2mq6Cjo00-OwOiIOaZ4pOXfQzED-usIWvSOt4CnWz2zTjgmmJcw",
+       "title": "MSI Gaming Laptop – Intel Core i5-13420H, NVIDIA RTX 3050 6GB, 16GB RA – Loyabi",
+       "url": "https://loyabi.com/products/msi-gaming-laptop-intel-core-i5-13420h-nvidia-rtx-3050-6gb-16gb-ram-512gb-ssd-15-6-fhd-brand-new"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "BitStop Lebanon HP Victus 15-FA2082WM Core i5 Laptop 1 Year Warranty $750 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "BitStop Lebanon HP Victus 15-FA2082WM Core i5 Laptop 1 Year Warranty $750",
+       "AR Electronics HP Victus Gaming 15-fa2082wm $894 16GB 1TB Lebanon",
+       "Technodel Lenovo LOQ i7-13650HX 16GB RTX 3050 800"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn12news12",
+       "snippet": "HP Victus 15 is the cheapest RTX 5060 laptop I've seen for Cyber Monday — our favourite budget creator machine is down to £870 and",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WsZxHpxITnFEvZQyWFQvNsyCv4M-jLxdBOJzBIJOSgQABlpAMHhEhC98Mo9ziP78YUIQ5wY8UmEcqGlZWzVEVrTQAjhkR17eoLywzx0ch4EteIMA4pHr_u_zTirEsLLj",
+       "title": "HP Victus 15 is the cheapest RTX 5060 laptop I've seen for Cyber Monday - our favourite budget creator machine is down to £870 and comes fully loaded with the Intel Core 5 210H, 16GB RAM, and 1TB, plus gaming goodies",
+       "url": "https://www.techradar.com/pro/i-just-spotted-the-cheapest-laptop-with-an-rtx-5060-hps-victus-15-gaming-laptop-is-13-off-at-gbp869-99"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn12news13",
+       "snippet": "LOQ Essential 15 | Core i5-13450HX / RTX 5060 / 16GB RAM / 512GB SSD: was $2299 now $1597 The Lenovo LOQ Essential 15 is",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SivO0jvC2PEiZlOVBDdUs6Gid-0ErW-oV-HHIi5vrPqAFlwCFDr81aC4aqNymnSIwA0YOYH1jfi0zGDncdPeM4s-FWMqKcbetZ5Swfkv6pPbi8fFNEn4NoEF7ik3QUxG",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "bitstoplb.com",
+       "ref_id": "turn12search0",
+       "snippet": "* Image: HP Victus 15-FA2082WM Core i5 Laptop *1 Year Warranty ### HP Victus 15-FA2082WM Core i5 Laptop *1 Year Warranty",
+       "title": "Laptops – BitStop",
+       "url": "https://bitstoplb.com/collections/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn12search1",
+       "snippet": "As of 18 Nov 2026, the HP Victus 15 16GB/512GB costs from $914 at GCS Computers Pro to $1,039 at the shops in Lebanon that",
+       "title": "HP Victus 15 RTX 4050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/afe62c0a-c61e-4257-aa31-86b0fbd05812"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn12search2",
+       "snippet": "Image: HP Victus 15-fa2082wm i5-13420H RTX 4050 6GB 15.6\" 144Hz (NEW OB) 0 ... HP Victus Gaming 15-fa2082wm – New OB • Intel Core i5-13420H",
+       "title": "HP Victus 15-fa2082wm i5-13420H RTX 4050 6GB 15.6\" 144Hz (NEW OB) - Laptops, Tablets, Computers - 117090036",
+       "url": "https://www.olx.com.lb/ad/hp-victus-15-fa2082wm-i5-13420h-rtx-4050-6gb-15-6-144hz-new-ob-ID117090036.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "wfrna.com",
+       "ref_id": "turn12search3",
+       "snippet": "Image: HP Victus Gaming 15-fa2082wm Laptop Intel Core i5-13420H NVIDIA GeForce RTX 4050 6GB GDDR6 15.6\" FHD IPS 144Hz (New OB) ... # HP Victus",
+       "title": "HP Victus Gaming 15-fa2082wm Laptop Intel Core i5-13420H NVIDIA GeForce RTX 4050 6GB GDDR6 15.6\" FHD IPS 144Hz (New OB) | wfrna · وفرنا",
+       "url": "https://wfrna.com/offer/hp-victus-gaming-15-fa2082wm-laptop-intel-core-i5-13420h-nvidia-geforce-rtx-4050-6gb-gddr6-15-6-fhd-ips-144hz-new-ob-0dbc7200"
+      },
+      {
+       "type": "text_result",
+       "domain": "ar-lb.com",
+       "ref_id": "turn12search4",
+       "snippet": "💻 Model: HP Victus Gaming 15-fa2082wm ⚡ CPU: Intel® Core™ i5-13420H – 13th Gen 🎮 Graphics: NVIDIA® GeForce RTX™ 4050 🧠 Graphics Memory: 6GB GDDR6",
+       "title": "Gaming Laptop – AR ELECTRONICS",
+       "url": "https://ar-lb.com/collections/gaming-laptop"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn12search5",
+       "snippet": "HP Victus 15.6″ FHD Gaming Laptop – AMD Ryzen 5 7535HS – RAM 8GB – SSD 512GB – RTX 2050 | 15-FB1013DX RTX 2050 Ryzen",
+       "title": "HP Victus 15 RTX 3050, i5, 8GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/34cf3254-5445-4092-9e51-0139e8d0b7c3"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn12search6",
+       "snippet": "* Image BitStop Cheapest In stock · checked today Lowest price$750 Go to shop → ... HP Victus 15.6″ FHD Gaming Laptop – AMD Ryzen",
+       "title": "HP Victus 15 RTX 4050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a683f6b3-ca26-48b7-a778-60ea11520711"
+      },
+      {
+       "type": "text_result",
+       "domain": "laptopsking.com",
+       "ref_id": "turn12search7",
+       "snippet": "Options [Input] 16GB RAM / 512GB NVMe SSD [Input] 32GB RAM / 1TB NVMe SSD ... Decrease quantity for HP Victus Gaming 15-fa2082wm Laptop Intel",
+       "title": "HP Victus 15-fa2082wm i5-13420H RTX 4050 6GB 144Hz Gaming Laptop | LaptopsKing Lebanon – Laptops King | Lebanon",
+       "url": "https://laptopsking.com/products/hp-victus-gaming-15-fa2082wm-laptop-intel-core-i5-13420h-nvidia-geforce-rtx-4050-6gb-gddr6-15-6-fhd-ips-144hz-new-ob"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn12search8",
+       "snippet": "* Image: HP Victus 15-fa2082wm Gaming Laptop | i5-13420H | 16GB | لابتوب ... ## HP Victus 15-fa2082wm Gaming Laptop | i5-13420H | 16GB |",
+       "title": "Gaming Laptop Hp - Electronics & Home Appliances for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/q-gaming-laptop-hp/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn12search9",
+       "snippet": "HP Victus Gaming 15-fa2082wm Laptop Intel Core i5-13420H NVIDIA GeForce RTX 4050 6GB GDDR6 15.6\" FHD IPS 144Hz (New OB) | Laptops King | $899$1,099",
+       "title": "HP Victus Fa2082wm 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/80834539-1aa1-4346-9e95-75ba2c982be9"
+      },
+      {
+       "type": "text_result",
+       "domain": "beytech.com.lb",
+       "ref_id": "turn12search10",
+       "snippet": "SKU: 15-FA2082WM Categories: Back to School Offers!, Computer & Accessories, Electronics, Laptops, Offers IT, Sale! ... HP Victus 15 (15-FA2082WM) – Gaming Laptop ... *",
+       "title": "HP Victus 15 15 6\" FHD IPS Gaming Laptop -Intel Core I5 | OS : Windows 11 Home | Beytech",
+       "url": "https://beytech.com.lb/product/hp-victus-15-15-6-fhd-ips-gaming-laptop-intel-core-i5/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn12search11",
+       "snippet": "* Electronics & Home Appliances ... * Image: HP Victus 15-fa2082wm Gaming Laptop | i5-13420H | 16GB | لابتوب ... ## HP Victus 15-fa2082wm Gaming",
+       "title": "Gaming Laptop - Laptops, Tablets, Computers for sale in Keserouan | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/keserouan/q-gaming-laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "document.moglix.com",
+       "ref_id": "turn12search14",
+       "snippet": "LOQ 15IRX9 83DV008YIN Lenovo PSREF Product Specifications Reference ... Intel® Core™ i7-13650HX, 14C (6P + 8E) / 20T, P-core 2.6 / 4.9GHz, E-core 1.9 /",
+       "title": "LOQ 15IRX9 83DV008YIN",
+       "url": "https://document.moglix.com/catalog/product/documents/83DV008YIN_1720792184891.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn12youtube20",
+       "snippet": "# Lenovo LOQ | i7 13650HX | 16GB- 512GB | Integrated with AI | Unboxing and Review⚡| Incredible! ... #lenovo #lenovolaptop #lenovoexclusive #lenovoloq #lenovogaming #lenovobest",
+       "title": "Lenovo LOQ | i7 13650HX | 16GB- 512GB | Integrated with AI | Unboxing and Review⚡| Incredible! - YouTube",
+       "url": "https://www.youtube.com/watch?v=NX9Bcbh8mBY"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn12youtube21",
+       "snippet": "# | ⚡ | 🔥 | Specs | Review | ⚡ Laptop 🔥 | LENOVO LOQ 15IRX9() | ⚡i7-13650HX ⚡ | 🔥RTX 3050 6GB",
+       "title": "| ⚡ | 🔥 | Specs | Review | ⚡ Laptop 🔥 | LENOVO LOQ 15IRX9() | ⚡i7-13650HX ⚡ | 🔥RTX 3050 6GB - YouTube",
+       "url": "https://www.youtube.com/watch?v=P3HPeOL83Iw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn12news33",
+       "snippet": "CPU: Up to AMD Ryzen 7 8845HS / Intel Core i7-13650HX | Graphics: Up to Nvidia GeForce RTX 5070 / AMD Radeon RX 8700M |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rkwaw1w0ocNtkmk8ELszEPtmU9rI2uaEv0vkdQozBCNEzc1dWd42EeUp6IWSzJL_4-TsQ0aObABzSSR7WRSnR58p5MMzaxhn0ypAyqoJeJ8nY7q-ubYKcXpdpaMUYpet",
+       "title": "Best laptop for engineering students of 2026",
+       "url": "https://www.techradar.com/news/the-best-laptops-for-engineering-students"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'HP Victus 15-FA2082WM'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "HP Victus 15-FA2082WM"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn13view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "bitstoplb.com",
+       "ref_id": "turn13view1",
+       "snippet": "Total lines: 310",
+       "title": "Laptops – BitStop",
+       "url": "https://bitstoplb.com/collections/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "ar-lb.com",
+       "ref_id": "turn13view2",
+       "snippet": "Total lines: 744",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/h38g35lNG4YqQO6UVG1OaFwmobx9-Y12PWs_Q843OgFBkf6AVenG4uUb11zFSaQANVFKWCHqk9Xih7kUYrUCtOCjJHUjN9g6jvaFBCb6NCxzv8d-tibu1u7q6KoRwiRQCWYjEBlCy1YcfdNZi3pxkuaA5-ih-qe1uTQ8gzSS8GqjAAXyxdCYJaimW834zeWzFgbR4-2-bGOsHuD3og2BYm1cFnqQ6B51CM9ylzEZY_4",
+       "title": "Gaming Laptops in Lebanon | AR Electronics – AR ELECTRONICS",
+       "url": "https://ar-lb.com/collections/gaming-laptop"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "bitstoplb.com",
+       "ref_id": "turn14view0",
+       "snippet": "Total lines: 153",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ShdswsdOTxhEQLmrk895gum4UwFlOenFX_SHicC2EuUc6Zy_oHYtiReed3WbPwQXsxc-6lLb3dyeDIM6oyIi4Ic56TlJGrQHyqniXvCxYKoKYyBacu1zPQJWzMAHE69T",
+       "title": "HP Victus 15-FA2082WM Core i5 Laptop *1 Year Warranty – BitStop",
+       "url": "https://bitstoplb.com/products/hp-victus-15-fa2013dx-core-i5-laptop-1-year-warranty-copy"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "HP 15-fa2000 maintenance service guide DDR4 two SODIMM 32GB HP 15-fa2082wm",
+     "action": {
+      "type": "search",
+      "query": "HP 15-fa2000 maintenance service guide DDR4 two SODIMM 32GB HP 15-fa2082wm"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn15search0",
+       "snippet": "Bulletins and Alerts for Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (D07GJAV) ... Maintenance and Service Guide Victus by HP 15.6 inch Gaming Laptop",
+       "title": "Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (D07GJAV) - Setup and User Guides | HP® Support",
+       "url": "https://support.hp.com/us-en/product/setup-user-guides/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2103600970"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn15search1",
+       "snippet": "Bulletins and Alerts for Victus by HP 15.6 inch Gaming Laptop 15-fa2000 ... Maintenance and Service Guide Victus by HP 15.6 inch Gaming Laptop PC",
+       "title": "Victus by HP 15.6 inch Gaming Laptop 15-fa2000 - Setup and User Guides | HP® Support",
+       "url": "https://support.hp.com/gb-en/product/setup-user-guides/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/2102671320"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn15search2",
+       "snippet": "# Victus by HP 15.6 inch Gaming Laptop 15-fa2000 ... Maintenance and Service Guide Victus by HP 15.6 inch Gaming Laptop PC Model number: 15-fa2xxx,",
+       "title": "Victus by HP 15.6 inch Gaming Laptop 15-fa2000 - Setup and User Guides | HP® Support",
+       "url": "https://support.hp.com/emea_middle_east-en/product/setup-user-guides/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/2102671320"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn15search3",
+       "snippet": "Bulletins and Alerts for Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (A8VX8AV) ... Maintenance and Service Guide Victus by HP 15.6 inch Gaming Laptop",
+       "title": "Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (A8VX8AV) - Setup and User Guides | HP® Support",
+       "url": "https://support.hp.com/us-en/product/setup-user-guides/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2102671380"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn15search4",
+       "snippet": "Bulletins and Alerts for Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (C8TF8AV) ... Maintenance and Service Guide Victus by HP 15.6 inch Gaming Laptop",
+       "title": "Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (C8TF8AV) - Setup and User Guides | HP® Support",
+       "url": "https://support.hp.com/us-en/product/setup-user-guides/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2103397465"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn15search5",
+       "snippet": "Bulletins and Alerts for Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (B88T7AV) ... Maintenance and Service Guide Victus by HP 15.6 inch Gaming Laptop",
+       "title": "Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (B88T7AV) - Setup and User Guides | HP® Support",
+       "url": "https://support.hp.com/emea_middle_east-en/product/setup-user-guides/model/2102945990"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn15search6",
+       "snippet": "Bulletins and Alerts for Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (D07GJAV) ... Maintenance and Service Guide Victus by HP 15.6 inch Gaming Laptop",
+       "title": "Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (D07GJAV) - Setup and User Guides | HP® Support",
+       "url": "https://support.hp.com/us-en/product/setup-user-guides/model/2103600970"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn15search12",
+       "snippet": "Two SODIMM memory module slots, non-customer-accessible/non-upgradable (Core processors) ... DDR4-2400 dual channel support (8th generation Core processors) ... 256 GB, PCIe, value, solid-state drive ",
+       "title": "Maintenance and Service Guide HP 15 Laptop PC",
+       "url": "https://device.report/m/bd6356e302df7776b4eaa7938680cb2562c2254c1f61a87e3391c0aff0ada8cc.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn15search7",
+       "snippet": "Bulletins and Alerts for Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (B88TCAV) ... Maintenance and Service Guide Victus by HP 15.6 inch Gaming Laptop",
+       "title": "Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (B88TCAV) - Setup and User Guides | HP® Support",
+       "url": "https://support.hp.com/us-en/product/setup-user-guides/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2102945994"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn15search8",
+       "snippet": "Bulletins and Alerts for Victus by HP 15.6 inch Gaming Laptop 15-fa2000 ... Maintenance and Service Guide Victus by HP 15.6 inch Gaming Laptop PC",
+       "title": "Victus by HP 15.6 inch Gaming Laptop 15-fa2000 - Setup and User Guides | HP® Support",
+       "url": "https://support.hp.com/emea_africa-en/product/setup-user-guides/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/2102671320"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn15search9",
+       "snippet": "Bulletins and Alerts for Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (C8TF7AV) ... Maintenance and Service Guide Victus by HP 15.6 inch Gaming Laptop",
+       "title": "Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (C8TF7AV) - Setup and User Guides | HP® Support",
+       "url": "https://support.hp.com/us-en/product/setup-user-guides/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2103397464"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn15search10",
+       "snippet": "Bulletins and Alerts for Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (BM3S5AV) ... Maintenance and Service Guide Victus by HP 15.6 inch Gaming Laptop",
+       "title": "Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (BM3S5AV) - Setup and User Guides | HP® Support",
+       "url": "https://support.hp.com/emea_middle_east-en/product/setup-user-guides/model/2103063201"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn15search11",
+       "snippet": "Bulletins and Alerts for Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (B88T6AV) ... Maintenance and Service Guide Victus by HP 15.6 inch Gaming Laptop",
+       "title": "Victus by HP 15.6 inch Gaming Laptop 15-fa2000 (B88T6AV) - Setup and User Guides | HP® Support",
+       "url": "https://support.hp.com/us-en/product/setup-user-guides/victus-by-hp-15.6-inch-gaming-laptop-15-fa2000/model/2102945989"
+      },
+      {
+       "type": "text_result",
+       "domain": "kaas.hpcloud.hp.com",
+       "ref_id": "turn15search13",
+       "snippet": "<tr><td>32 GB, DDR4-3200</td><td>M09713-002</td></tr> ... - Spread the two retention clips outward (1) until the memory module tilts up at a 45° angle, and then remove",
+       "title": "Maintenance and Service Guide",
+       "url": "https://kaas.hpcloud.hp.com/pdf-public/pdf_5972179_en-US-1.pdf#page=37"
+      },
+      {
+       "type": "text_result",
+       "domain": "kaas.hpcloud.hp.com",
+       "ref_id": "turn15search14",
+       "snippet": "| 8 GB memory module (SODIMM, DDR4-3200, 1.2v) | L46598-005 | | 4 GB memory module (SODIMM, DDR4-3200, 1.2v) | L83673-005 | ... Spread the",
+       "title": "Maintenance and Service Guide",
+       "url": "https://kaas.hpcloud.hp.com/pdf-public/pdf_5826253_en-US-1.pdf#page=46"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn15search15",
+       "snippet": "8 GB, DDR4-2400 ... Remove the battery (see Battery on page 32).",
+       "title": "Maintenance and Service Guide HP 15 Laptop PC",
+       "url": "https://device.report/m/bd6356e302df7776b4eaa7938680cb2562c2254c1f61a87e3391c0aff0ada8cc.pdf#page=47"
+      },
+      {
+       "type": "text_result",
+       "domain": "kaas.hpcloud.hp.com",
+       "ref_id": "turn15search16",
+       "snippet": "6 Removal and replacement procedures for authorized service provider parts ... See Labels on page 15 for details. NOTE: HP continually improves and changes product",
+       "title": "Maintenance and Service Guide HP 15 Laptop PC",
+       "url": "https://kaas.hpcloud.hp.com/pdf-public/pdf_12632864_en-US-1.pdf#page=47"
+      },
+      {
+       "type": "text_result",
+       "domain": "kaas.hpcloud.hp.com",
+       "ref_id": "turn15search17",
+       "snippet": "<tr><td>Memory module, 4 GB</td><td>862397-855</td></tr> ... Illustration of a memory module (RAM stick) angled in a slot, with two black arrows labeled 1 pointing outward at",
+       "title": "Maintenance and Service Guide HP 15 Laptop PC",
+       "url": "https://kaas.hpcloud.hp.com/pdf-public/pdf_12632864_en-US-1.pdf#page=53"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn15youtube18",
+       "snippet": "# Removing & Replacing Parts | Victus by HP 15-fa0000/fa2000/fa3000 Gaming Laptop | HP Support ... Watch an expert remove and replace various product parts",
+       "title": "Removing & Replacing Parts | Victus by HP 15-fa0000/fa2000/fa3000 Gaming Laptop | HP Support - YouTube",
+       "url": "https://www.youtube.com/watch?v=XYzobq2Hb_A"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn15view0",
+       "snippet": "Total lines: 215",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wUrYkqaTACp_MrtNS7uEAHb0OGbcTfOvnaVEW1yKIbbeCOihxHiY64kIFQyZ5PYxRH_VceJZLIQ0kN5diYPWTBOfyD8Gtcw3j0_bPnSTDANo5S9BTaLMgymG5eJREoYI5f-Tv_Adr1pWk1kiXjYO5g",
+       "title": "Hp Laptop Victus 15-fb3093DX Ryzen 7 7445H 16Gb Memory 512Gb Nvme Gefo – Database.leb",
+       "url": "https://databaseleb.com/collections/laptops/products/hp-laptop-victus-15-fb3093dx-ryzen-7-7445h-16gb-memory-512gb-nvme-geforce-rtx-4050-6gb-graphics-15-6-144hz-bm4x8ua"
+      },
+      {
+       "type": "text_result",
+       "domain": "databaseleb.com",
+       "ref_id": "turn15view1",
+       "snippet": "Total lines: 215",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wsFENkAwtoMp98IeCcbz3INQfxFlRguekEBUwtP7tYTejVySzWT0GVRyzLFHvTd7_IbpZV2SY17YjZNBWGRKnAOwls-4Crt6rt_XcvKlzw8PYu3NAs7O1kb-SJ8-Wg1hnLySUfdTqC2WVovCPBSw-w",
+       "title": "Hp Laptop Victus 15-fb3093DX Ryzen 7 7445H 16Gb Memory 512Gb Nvme Gefo – Database.leb",
+       "url": "https://databaseleb.com/products/hp-laptop-victus-15-fb3093dx-ryzen-7-7445h-16gb-memory-512gb-nvme-geforce-rtx-4050-6gb-graphics-15-6-144hz-bm4x8ua"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check Autodesk’s requirements and Lebanese listings for laptops with at least 16 GB of RAM that fit your $900 limit."
+    },
+    {
+     "type": "progress_message",
+     "text": "I found a sealed HP Victus with an RTX 4050 listed at $781. I’m checking checkout costs and a backup option because several local listings show prices before VAT."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T11:47:39.285Z",
+     "received": "2026-12-05T11:49:31.700Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T11:47:39.263Z",
+ "finished": "2026-12-05T11:49:31.750Z"
+}

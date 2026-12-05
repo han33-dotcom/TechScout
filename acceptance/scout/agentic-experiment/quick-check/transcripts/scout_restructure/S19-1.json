@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "arm": "scout_restructure",
+ "item": "S19",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "baddi Galaxy S26 Ultra 512GB jdid b lebnen, ma edfa3 aktar men 350$",
+   "reply": "Mla7aza men Scout, mesh m2akkade:\nMa le2et Galaxy S26 Ultra 512GB jdid b Lebnen bi $350 aw a2all: a2all se3er la noskha mawjoude online men yalle shefton ken $1355.00 3and Classic Phones, bas el listings ma bi2oulo iza jdid, w hayde as3ar l ma7allet bala ma et2akkad men l VAT aw l delivery.\nNfa7aso, bas mesh options:\n(1) [**Samsung Galaxy S26 ULTRA 12/512 | Buy in Lebanon | MT Store Lebanon**](https://mtstorelb.com/product/samsung-galaxy-s26-ultra-12512): USD 1210.00 · fo2 el max taba3ak · Efta7 3and MT Store (Xiaomi)\n(2) [**Samsung Galaxy S26 ultra phones**](https://www.classic-phones.com/products/samsung-galaxy-s26-ultra?variant=48160773144811): USD 1355.00 · fo2 el max taba3ak · Efta7 3and Classic Phones\n(3) [**Samsung Galaxy S26 Ultra 12GB - 512GB Titanium Violet**](https://abedtahan.com/products/samsung-galaxy-s26-ultra-12gb-512gb-titanium-violet?variant=45468377219251): USD 1389.00 · fo2 el max taba3ak · Efta7 3and Abed Tahan",
+   "links": [
+    "https://mtstorelb.com/product/samsung-galaxy-s26-ultra-12512",
+    "https://www.classic-phones.com/products/samsung-galaxy-s26-ultra?variant=48160773144811",
+    "https://abedtahan.com/products/samsung-galaxy-s26-ultra-12gb-512gb-titanium-violet?variant=45468377219251"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T19:58:03.732Z",
+   "replied_at": "2026-12-04T19:58:46.927Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T19:58:46.935Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "excluded",
+      "state": "unavailable",
+      "status": "fo2 el max taba3ak",
+      "read_at": "2026-12-04T19:58:46Z",
+      "shop": "MT Store (Xiaomi)",
+      "title": "Samsung Galaxy S26 ULTRA 12/512 | Buy in Lebanon | MT Store Lebanon",
+      "variant": "Samsung Galaxy S26 ULTRA 12/512",
+      "price": "1210.00",
+      "currency": "USD",
+      "in_stock": false,
+      "condition": "unknown",
+      "url": "https://mtstorelb.com/product/samsung-galaxy-s26-ultra-12512",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "excluded",
+      "state": "unchecked",
+      "status": "fo2 el max taba3ak",
+      "read_at": "2026-12-04T19:58:46Z",
+      "shop": "Classic Phones",
+      "title": "Samsung Galaxy S26 ultra phones",
+      "variant": "12/512gb",
+      "price": "1355.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.classic-phones.com/products/samsung-galaxy-s26-ultra?variant=48160773144811",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "excluded",
+      "state": "unchecked",
+      "status": "fo2 el max taba3ak",
+      "read_at": "2026-12-04T19:58:46Z",
+      "shop": "Abed Tahan",
+      "title": "Samsung Galaxy S26 Ultra 12GB - 512GB Titanium Violet",
+      "variant": "Default Title",
+      "price": "1389.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://abedtahan.com/products/samsung-galaxy-s26-ultra-12gb-512gb-titanium-violet?variant=45468377219251",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "arabizi"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T19:58:03.732Z",
+     "received": "2026-12-04T19:58:46.927Z",
+     "status": "ok",
+     "seconds": 43.192,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T19:58:03.729Z",
+ "finished": "2026-12-04T19:58:46.935Z",
+ "cost_usd": "0.0382170"
+}

@@ -1,0 +1,41 @@
+{
+ "format": 1,
+ "arm": "agentic",
+ "item": "S15",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "Baddi earbuds lal gym b lebnen, water resistant w thebtin bi dayne lamma erkod. Max 80$. Shu fi?",
+   "reply": "Lal rakd, ana brou7 ma3 l’Soundcore Sport X10: l-hooks byet3addalo la yethabbato 3a dayntak, w IPX7 ma3 7imeye men l-3ara2. Bas 961Souq bi oul tet2akkad men l-stock, w ma 7added iza jded. Iza baddak tousaffir, l’HAVIT G1 in-ear w IPX5 lal 3ara2. W iza btefdal tesma3 li 7awalayk w enta 3am terkod barra, l’V20i open-ear ma3 hooks byet3addalo w IP55.\n\nChecked 3al safa7at el ma7allet (14:28 UTC):\n(1) [Anker Soundcore Sport X10](https://961souq.com/products/anker-soundcore-sport-x10-true-wireless-workout-earbuds): USD 79.00 (el se3er el ma3roud) · el stock mesh mazkour · el 7ale mesh mazkoura · 961Souq\n(2) [HAVIT G1 True Wireless Sports Earbuds](https://www.lebanonstores.com/shop-1/havit-g1-true-wireless-sports-earbuds-secure-fit-ipx5-water-resistance-bluetooth-50-low-latency-touch-control-charging-case): USD 42.00 (el se3er el ma3roud) · mawjoud · jdid · Lebanon Stores\n(3) [Anker Soundcore V20i Open-Ear Earbuds](https://mobileleb.com/products/soundcore-v20i-by-anker-open-ear-headphones-adjustable-ear-hooks): USD 28.00 (el se3er el ma3roud) · mawjoud · jdid · Mobileleb\n\nTalabak: earbuds · la: gym and running · max $80 · jdid bass · shorout: water resistant, secure fit when running (t8ayyar halla2: subject, use, needs, max_usd; 2oul \"undo\" la telghe)",
+   "links": [
+    "https://961souq.com/products/anker-soundcore-sport-x10-true-wireless-workout-earbuds",
+    "https://www.lebanonstores.com/shop-1/havit-g1-true-wireless-sports-earbuds-secure-fit-ipx5-water-resistance-bluetooth-50-low-latency-touch-control-charging-case",
+    "https://mobileleb.com/products/soundcore-v20i-by-anker-open-ear-headphones-adjustable-ear-hooks"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:27:42.773Z",
+   "replied_at": "2026-12-05T14:28:39.434Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-05T14:28:39.443Z"
+   },
+   "cost_usd": "0.0491469",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:27:42.773Z",
+     "received": "2026-12-05T14:28:39.434Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 1
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "started": "2026-12-05T14:27:42.773Z",
+ "finished": "2026-12-05T14:28:39.443Z"
+}

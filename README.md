@@ -25,7 +25,7 @@ turn, and handles the money as exact decimals. *The model proposes; code decides
 ([`experiments/agentic`](experiments/agentic/README.md)): the model runs the whole turn and code checks what it writes.
 The evaluated system is **Scout** ([`app/scout`](app/scout/)): its last evaluated version is `437c4ba`, and `main` adds the fixes made after the sealed comparison's grades ([#689](https://github.com/han33-dotcom/TechScout/pull/689)), checked on development requests only. One setting, `TECHSCOUT_ENGINE`,
 switches between them ([decision](docs/decisions.md), [hosted demo](docs/hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
-The Agentic engine's own evaluation is running; its results will be added here whatever they show.
+Scout's results below were measured on Scout; the Agentic engine's on the Agentic engine (last row).
 
 ## What we found
 
@@ -38,6 +38,7 @@ and its status.
 | **Pass bar fixed in advance** ([#381](https://github.com/han33-dotcom/TechScout/issues/381)) | **Not met.** Rule T1 allowed no misleading answer; Scout Loop gave one (H03, an unsupported "Windows 11 Pro" claim) and Scout Orchestrator two. Both met the PASS-rate rules T2 and T3 ([verdict](docs/grading/acceptance-threshold.md#part-2-applied-to-holdout-20-after-308)) |
 | **Live check** ([#384](https://github.com/han33-dotcom/TechScout/issues/384)) | 39 sampled offers re-opened about 24 hours later: 38 matched the answer (97%, interval 87-100%); the one error was USD 0.01 ([results](acceptance/scout/eval-289/live-check/results.md)) |
 | **Sealed comparison** ([#610](https://github.com/han33-dotcom/TechScout/issues/610)), Scout against ChatGPT (strongest), Claude (strongest) and Same model alone | **No paired test supports "better than" in either direction**, so "Scout adds value beyond its model" is not supported. Scout made the most wrong claims on single requests (6 of 18). This result led to the Agentic engine ([results](acceptance/scout/comparison-610/grades/README.md)) |
+| **Agentic engine evaluation** ([#614](https://github.com/han33-dotcom/TechScout/issues/614), stage 2), 30 new sealed requests, six arms, graded blind | Safe answers (PASS or PARTIAL): Agentic engine 28 of 30 (79-98%); GPT-6.2 Sol in Codex at high effort 20, GPT-6.1 Terra 17, GPT-6 Luna 17, Claude Fable 5.2 9, LebTech Volt 5. **Better than each of the five by the test fixed before the run**; the closest is GPT-6.2 Sol (Holm p 0.02, difference +10% to +47%). "Safe" became the claim measure after stage 1's results, before any stage 2 request existed ([results](acceptance/scout/agentic-experiment/stage-2/RESULTS.md), [protocol](acceptance/scout/agentic-experiment/PROTOCOL.md)) |
 
 How the design got here, from a rules controller to the Agentic engine, and why each step was taken:
 [design history](docs/design-history.md).

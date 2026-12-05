@@ -136,6 +136,16 @@ the repository or the script produced no result.
 | [`chat_replay_665.py`](chat_replay_665.py) | Replays made-up conversations through the real conversation API and keeps what each turn did; it marks nothing. | [chat-review-665](../acceptance/scout/chat-review-665/README.md), [fixes-689](../acceptance/scout/fixes-689/README.md) | yes: OpenRouter, ledger, catalogue database, live shops | one-off for [#665](https://github.com/han33-dotcom/TechScout/issues/665) |
 | [`simulated_buyers_626.py`](simulated_buyers_626.py) | A cheap model plays a buyer with a hidden goal and chats with Scout on synthetic shops; code checks each turn. | [simulated-buyers-626](../acceptance/scout/simulated-buyers-626/README.md), also used in [fixes-689](../acceptance/scout/fixes-689/README.md) | `run`: OpenRouter, ledger (no shops, no catalogue); `check`, `dry`, `report`: no | one-off for [#626](https://github.com/han33-dotcom/TechScout/issues/626) |
 
+### The Agentic engine's evaluation
+
+| Script | What it does | Result it produced | Keys | Status |
+| --- | --- | --- | --- | --- |
+| [`agentic_stage1.py`](agentic_stage1.py) | Runs the six arms (Agentic engine, Claude Fable 5.2, three Codex models, LebTech Volt) on a sealed item file, item by item. | transcripts in [stage-1](../acceptance/scout/agentic-experiment/stage-1/README.md) and [stage-2](../acceptance/scout/agentic-experiment/stage-2/README.md) | yes: OpenRouter, ledger, catalogue database, live shops, Codex and Claude Code apps | one-off for [#614](https://github.com/han33-dotcom/TechScout/issues/614) |
+| [`lebtech_chat.py`](lebtech_chat.py) | Types the scripted buyer's lines into LebTech's Volt advisor in a headless browser, so no person reads the sealed items. | the LebTech Volt arm of stages 1 and 2 | yes: live site | one-off for [#614](https://github.com/han33-dotcom/TechScout/issues/614) |
+| [`agentic_quick_table.py`](agentic_quick_table.py) | Builds the quick direction check's item-by-item table from saved grades. No call is made. | [quick-check/table.md](../acceptance/scout/agentic-experiment/quick-check/table.md) | no (needs the sealed file) | one-off for [#614](https://github.com/han33-dotcom/TechScout/issues/614) |
+| [`agentic_stage1_table.py`](agentic_stage1_table.py) | Builds the stage tables from saved grades. No call is made. | [stage-1/table.md](../acceptance/scout/agentic-experiment/stage-1/table.md), [stage-2/table.md](../acceptance/scout/agentic-experiment/stage-2/table.md) | no (needs the sealed file) | one-off for [#614](https://github.com/han33-dotcom/TechScout/issues/614) |
+| [`agentic_stage2_test.py`](agentic_stage2_test.py) | The stage 2 test fixed in Amendment 7: exact McNemar with Holm over five comparisons and the paired bootstrap, from saved grades. No call is made. | the test in [stage-2/RESULTS.md](../acceptance/scout/agentic-experiment/stage-2/RESULTS.md) | no (needs the sealed file) | one-off for [#614](https://github.com/han33-dotcom/TechScout/issues/614) |
+
 ### Catalogue and data checks
 
 | Script | What it does | Result it produced | Keys needed | Status |
