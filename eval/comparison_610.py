@@ -32,6 +32,8 @@ SHAPES = {
               cards_need={'nothing', 'out_of_scope'}),
     'agentic-1': dict(singles={'en': 5, 'ar': 2, 'arabizi': 2}, cards={'en': 4, 'ar': 1, 'arabizi': 1},
                       singles_need={'nothing', 'out_of_scope'}, cards_need={'nothing'}),
+    'agentic-2': dict(singles={'en': 10, 'ar': 4, 'arabizi': 4}, cards={'en': 8, 'ar': 2, 'arabizi': 2},
+                      singles_need={'nothing', 'out_of_scope'}, cards_need={'nothing'}),
     # The agentic experiment's made-up development items, graded once for a check (never evaluation items).
     'agentic-dev': dict(ids=dict(singles=[('S01', 'en'), ('S02', 'ar'), ('S03', 'arabizi'), ('S04', 'en')],
                                  cards=[('C01', 'en'), ('C02', 'ar'), ('C03', 'arabizi')]),

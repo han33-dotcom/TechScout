@@ -236,3 +236,39 @@ To choose a design direction tonight, a quick check runs before stage 1. Stage 1
 - **Money:** metered spending is the experiment and the graders. Stage 1's cap is USD 16.27, so the whole experiment
   stays within USD 27 (development 3.77, quick check 6.96). Codex and Claude run on Hasan's plans, which he checked;
   LebTech is free.
+
+## Amendment 7 (5 Dec 2026, decided by Hasan after stage 1's results, before any stage 2 item exists)
+
+**Stage 1's departures, recorded:**
+- **Card format.** The writer brief asked for each card's changes "with the turn each happens in", and the writer wrote
+  them as `{turn, change}`. The item validator accepted only plain text, so grading first refused the cards. The
+  validator now accepts both. The sealed file and its SHA-256 are unchanged.
+- **LebTech.** A fault in our own browser driver, not LebTech, caused 39 of LebTech's 62 failed sends: after a failed
+  first message, the resend opened a second browser in the same thread. 31 of LebTech's 40 turns got no answer, so its
+  stage 1 numbers measure our harness. The driver is fixed (`bf6da22`).
+- **Grading limits.** Claude Fable's cards C01, C02 and C05 were too long for the graders at 60 s. They were graded with
+  a 75 s limit (the longest the ledger allows a grading call) and up to 12,000 output tokens for the tie-break. C02
+  could not get a tie-break after five tries. Both main graders failed it, so FAIL stands.
+- **Links.** 4 links stayed unread because their sites' robots.txt could not be read. Their picks count as unverified.
+
+**Stage 2, decided now:**
+- **Size: 30 new items**, 18 singles (10 English, 4 Arabic, 4 Arabizi) and 12 five-turn cards (8, 2, 2), written blind
+  by a new writer session under [the stage 2 brief](writer-brief-2.md) and reviewed by Hasan. The set is sealed in
+  `Documents/techscout-sealed/agentic-2/`, and its SHA-256 is recorded here before any run.
+  - The size is chosen for time, not for power. From stage 1's pattern, the chance that each comparison confirms a
+    difference is about 70% against Claude, 14% against GPT-6.2 Sol, 28% against GPT-6.1 Terra, 47% against GPT-6 Luna
+    and near 100% against LebTech.
+  - A comparison that does not confirm a difference is not evidence that there is none.
+- **Arms:** the same six, at the same settings. The experiment's code is unchanged since `c900517`. LebTech runs with
+  the fixed driver.
+- **Measure: safe, PASS or PARTIAL** (#610, Amendment 9), with unverified picks counted both ways. It replaces strict
+  PASS as stage 2's claim measure. Hasan chose this after seeing stage 1's results, and before any stage 2 item
+  exists.
+- **The test:** for each of the five comparisons (the experiment against each other arm), the exact two-sided McNemar
+  test, with Holm over the five. The paired bootstrap uses 10,000 resamples and seed 384.
+  - "Better than" a given arm needs Holm's p below 0.05 and the bootstrap's lower bound above 0, both ways of counting.
+- **Running:** as stage 1. Each item's six arms start together. Two items may run at the same time.
+- **Grading:** the #614 graders and rubric, as stage 1, one blind pool.
+  - A dossier that times out at 60 s is retried with a 75 s limit and up to 12,000 output tokens.
+  - If the tie-break still fails and the two main graders agree on the verdict, that verdict stands.
+- **Money:** at most USD 30 of metered spending for stage 2, the experiment and the graders.
