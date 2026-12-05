@@ -1,0 +1,1569 @@
+{
+ "id": "C10",
+ "kind": "card",
+ "language": "ar",
+ "arm": "agentic",
+ "settings": {
+  "model": "openai/gpt-6.2-sol",
+  "provider": "openai",
+  "effort": "medium",
+  "turn_seconds": 120.0,
+  "soft_seconds": 75.0,
+  "max_tool_calls": 20,
+  "max_web_searches": 2,
+  "max_lebtech": 6,
+  "rounds": 3,
+  "turn_usd": "0.80",
+  "prompt_sha256": "e3d405aa273c972e40f3f6d196653130ac0bfe5cf7ad7b74350c7aca0258e94e"
+ },
+ "started": "2026-12-05T16:14:41.436Z",
+ "finished": "2026-12-05T16:18:32.760Z",
+ "turns": [
+  {
+   "say": "بدي آيباد برو 13 إنش جديد بلبنان، بس ميزانيتي ما بتزيد عن 700 دولار. وين بلاقيه؟",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T16:14:41.436Z",
+     "received": "2026-12-05T16:15:43.431Z",
+     "seconds": 61.991,
+     "status": "ok",
+     "booked_usd": "0.0303082",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t1:1",
+       "usd": "0.0020587",
+       "state": "settled",
+       "at": "2026-12-05T16:14:41.922Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t1:2",
+       "usd": "0.0076464",
+       "state": "settled",
+       "at": "2026-12-05T16:15:01.928Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t1:3",
+       "usd": "0.0047741",
+       "state": "settled",
+       "at": "2026-12-05T16:15:16.743Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t1:4",
+       "usd": "0.0103032",
+       "state": "settled",
+       "at": "2026-12-05T16:15:25.203Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t1:5",
+       "usd": "0.0055258",
+       "state": "settled",
+       "at": "2026-12-05T16:15:34.093Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "get_product_prices",
+       "ok": true
+      },
+      {
+       "tool": "get_product_prices",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 1
+      },
+      {
+       "tool": "final_answer",
+       "round": 2,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 2,
+     "forced": null,
+     "turn_usd": "0.0303082"
+    }
+   ],
+   "reply": {
+    "text": "ما لقيت آيباد برو 13 إنش جديد بلبنان ضمن سقف الـ700 دولار. العرضين اللي تحقّقت منهن فوق الميزانية: 961Souq بيذكر صراحةً إنّه جديد، أما Beirutic فما بيذكر حالة الجهاز.\n\nتمّ التحقق منها بس مش مطابقة:\n(1) [Apple iPad Pro 13 M5 Wi-Fi — 961Souq](https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi): فوق ميزانيتك · USD 1265.00 (السعر المعروض) · متوفر · جديد · 961Souq\n(2) [Apple iPad Pro M4 13″- 256GB — Beirutic](https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/): فوق ميزانيتك · USD 1225.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Beirutic\n\nطلبك: الموديل: iPad Pro 13-inch · حد أقصى $700 · جديد فقط (تغيّر هلّق: exact_model, condition, max_usd; قول «رجّع» لتلغي التغيير)\n\nبتقبل موديل غير الـPro إذا كان جديد وضمن الـ700 دولار؟",
+    "links": [
+     "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+     "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/"
+    ],
+    "sources": [
+     {
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi"
+     },
+     {
+      "url": "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 3,
+    "asked": [
+     "condition"
+    ],
+    "stated": [],
+    "at": "2026-12-05T16:15:43.440Z"
+   },
+   "state_before": {},
+   "read": {
+    "options": 3,
+    "names": [
+     "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+     "Apple iPad Pro M4 13″- 256GB — Beirutic",
+     "iPad Pro 13-inch · حد أقصى"
+    ],
+    "asked": [
+     "condition"
+    ],
+    "questions": [
+     "بتقبل موديل غير الـPro إذا كان جديد وضمن الـ700 دولار؟"
+    ]
+   }
+  },
+  {
+   "say": "جديد بس، مع كفالة. متأكد إنه هيدا برو 13 إنش وجديد؟ مش آير ولا مستعمل؟ تأكدلي من السعر.",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T16:15:43.444Z",
+     "received": "2026-12-05T16:16:16.970Z",
+     "seconds": 33.52,
+     "status": "ok",
+     "booked_usd": "0.0328770",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t2:6",
+       "usd": "0.0041712",
+       "state": "settled",
+       "at": "2026-12-05T16:15:43.452Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t2:7",
+       "usd": "0.0156594",
+       "state": "settled",
+       "at": "2026-12-05T16:15:59.472Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t2:8",
+       "usd": "0.0130464",
+       "state": "settled",
+       "at": "2026-12-05T16:16:07.466Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "get_product_prices",
+       "ok": true
+      },
+      {
+       "tool": "get_product_prices",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 1,
+     "forced": null,
+     "turn_usd": "0.0328770"
+    }
+   ],
+   "reply": {
+    "text": "إيه، رجعت فتحت صفحة 961Souq: هيدا **iPad Pro M5 قياس 13 إنش**، مش Air. صفحة الجهاز بتقول صراحةً إنّه **جديد، مش مستعمل، ومعه كفالة سنة**. السعر المعروض بعده **1,265 دولار**.\n\nعرض Beirutic كمان **Pro 13 إنش** وسعره المعروض **1,225 دولار**، بس ما قدرت أكّد من صفحته إنّه جديد أو معه كفالة. ما لقيت عرض مطابق لشروطك ضمن سقف الـ700 دولار.\n\nتمّ التحقق منها بس مش مطابقة:\n(1) [Apple iPad Pro 13 M5 Wi-Fi — 961Souq](https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi): فوق ميزانيتك · USD 1265.00 (السعر المعروض) · متوفر · جديد · 961Souq\n(2) [Apple iPad Pro M4 13″- 256GB — Beirutic](https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/): فوق ميزانيتك · USD 1225.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Beirutic\n\nطلبك: الموديل: iPad Pro 13-inch · حد أقصى $700 · جديد فقط · الشروط: كفالة (تغيّر هلّق: needs; قول «رجّع» لتلغي التغيير)",
+    "links": [
+     "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+     "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/"
+    ],
+    "sources": [
+     {
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi"
+     },
+     {
+      "url": "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 4,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T16:16:16.978Z"
+   },
+   "state_before": {
+    "turn": 1,
+    "list": {
+     "subject": null,
+     "exact_model": "iPad Pro 13-inch",
+     "use": null,
+     "max_usd": "700",
+     "target_usd": null,
+     "condition": "new_only",
+     "needs": [],
+     "rejected": [],
+     "sources": {
+      "exact_model": {
+       "turn": 1,
+       "quote": "آيباد برو 13 إنش"
+      },
+      "condition": {
+       "turn": 1,
+       "quote": "جديد"
+      },
+      "max_usd": {
+       "turn": 1,
+       "quote": "ميزانيتي ما بتزيد عن 700 دولار"
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "exact_model",
+       "op": "set",
+       "value": "iPad Pro 13-inch",
+       "quote": "آيباد برو 13 إنش"
+      },
+      {
+       "turn": 1,
+       "field": "condition",
+       "op": "set",
+       "value": "new_only",
+       "quote": "جديد"
+      },
+      {
+       "turn": 1,
+       "field": "max_usd",
+       "op": "set",
+       "value": 700,
+       "quote": "ميزانيتي ما بتزيد عن 700 دولار"
+      }
+     ]
+    },
+    "language": "ar",
+    "cards": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+      "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+      "price": "1265.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T16:15:01Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/",
+      "title": "Apple iPad Pro M4 13″- 256GB — Beirutic",
+      "price": "1225.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Beirutic",
+      "read_at": "2026-12-05T16:15:23Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+      "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+      "price": "1265.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T16:15:01Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/",
+      "title": "Apple iPad Pro M4 13″- 256GB — Beirutic",
+      "price": "1225.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Beirutic",
+      "read_at": "2026-12-05T16:15:23Z"
+     }
+    ]
+   },
+   "read": {
+    "options": 4,
+    "names": [
+     "iPad Pro M5 قياس 13 إنش",
+     "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+     "Apple iPad Pro M4 13″- 256GB — Beirutic",
+     "iPad Pro 13-inch · حد أقصى"
+    ],
+    "asked": [],
+    "questions": []
+   }
+  },
+  {
+   "say": "طيب شو رأيك بآيباد آير 13 إنش بدالو؟ قديش سعره هون؟",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T16:16:16.982Z",
+     "received": "2026-12-05T16:16:59.844Z",
+     "seconds": 42.857,
+     "status": "ok",
+     "booked_usd": "0.0374567",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t3:9",
+       "usd": "0.0052587",
+       "state": "settled",
+       "at": "2026-12-05T16:16:16.989Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t3:10",
+       "usd": "0.0102951",
+       "state": "settled",
+       "at": "2026-12-05T16:16:28.924Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t3:11",
+       "usd": "0.0103127",
+       "state": "settled",
+       "at": "2026-12-05T16:16:42.690Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t3:12",
+       "usd": "0.0115902",
+       "state": "settled",
+       "at": "2026-12-05T16:16:50.573Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "get_product_prices",
+       "ok": true
+      },
+      {
+       "tool": "get_product_prices",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 1,
+     "forced": null,
+     "turn_usd": "0.0374567"
+    }
+   ],
+   "reply": {
+    "text": "إيه، برأيي الآير خيار أنسب لميزانيتك إذا أهم شي عندك شاشة كبيرة. الـM2 بيكفّي للدراسة، التصفّح ومشاهدة الفيديو. تأكّدت من عرض GCS Computers Pro: سعره المعروض 599 دولار، والجهاز جديد ومتوفر مع كفالة سنة. اللونين تحت نفس السعر.\n\nتمّ التحقق على صفحات المتاجر (16:16 UTC):\n(1) [Apple iPad Air 13″ M2 Wi‑Fi 128GB – Purple](https://gcscomputerpro.com/shop/products/apple-mv2c3ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-purple): USD 599.00 (السعر المعروض) · متوفر · جديد · gcscomputerpro.com · بائع خارج قائمتنا\n(2) [Apple iPad Air 13″ M2 Wi‑Fi 128GB – Starlight](https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight): USD 599.00 (السعر المعروض) · متوفر · جديد · gcscomputerpro.com · بائع خارج قائمتنا\n\nطلبك: الموديل: iPad Air 13-inch · حد أقصى $700 · جديد فقط · الشروط: كفالة (تغيّر هلّق: exact_model; قول «رجّع» لتلغي التغيير)",
+    "links": [
+     "https://gcscomputerpro.com/shop/products/apple-mv2c3ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-purple",
+     "https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight"
+    ],
+    "sources": [
+     {
+      "url": "https://gcscomputerpro.com/shop/products/apple-mv2c3ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-purple"
+     },
+     {
+      "url": "https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 2,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T16:16:59.848Z"
+   },
+   "state_before": {
+    "turn": 2,
+    "list": {
+     "subject": null,
+     "exact_model": "iPad Pro 13-inch",
+     "use": null,
+     "max_usd": "700",
+     "target_usd": null,
+     "condition": "new_only",
+     "needs": [
+      "كفالة"
+     ],
+     "rejected": [],
+     "sources": {
+      "exact_model": {
+       "turn": 1,
+       "quote": "آيباد برو 13 إنش"
+      },
+      "condition": {
+       "turn": 1,
+       "quote": "جديد"
+      },
+      "max_usd": {
+       "turn": 1,
+       "quote": "ميزانيتي ما بتزيد عن 700 دولار"
+      },
+      "needs": {
+       "turn": 2,
+       "quote": "مع كفالة"
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "exact_model",
+       "op": "set",
+       "value": "iPad Pro 13-inch",
+       "quote": "آيباد برو 13 إنش"
+      },
+      {
+       "turn": 1,
+       "field": "condition",
+       "op": "set",
+       "value": "new_only",
+       "quote": "جديد"
+      },
+      {
+       "turn": 1,
+       "field": "max_usd",
+       "op": "set",
+       "value": 700,
+       "quote": "ميزانيتي ما بتزيد عن 700 دولار"
+      },
+      {
+       "turn": 2,
+       "field": "needs",
+       "op": "add",
+       "value": "كفالة",
+       "quote": "مع كفالة"
+      }
+     ]
+    },
+    "language": "ar",
+    "cards": [
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+      "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+      "price": "1265.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T16:15:51Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/",
+      "title": "Apple iPad Pro M4 13″- 256GB — Beirutic",
+      "price": "1225.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Beirutic",
+      "read_at": "2026-12-05T16:15:52Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+      "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+      "price": "1265.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T16:15:01Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/",
+      "title": "Apple iPad Pro M4 13″- 256GB — Beirutic",
+      "price": "1225.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Beirutic",
+      "read_at": "2026-12-05T16:15:23Z"
+     },
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+      "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+      "price": "1265.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T16:15:51Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/",
+      "title": "Apple iPad Pro M4 13″- 256GB — Beirutic",
+      "price": "1225.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Beirutic",
+      "read_at": "2026-12-05T16:15:52Z"
+     }
+    ]
+   },
+   "read": {
+    "options": 2,
+    "names": [
+     "Apple iPad Air 13″ M2 Wi‑Fi 128GB – Purple",
+     "iPad Air 13-inch · حد أقصى"
+    ],
+    "asked": [],
+    "questions": []
+   }
+  },
+  {
+   "say": "لا، الآير شاشته مش 120 هيرتز وأنا بحتاجها للرسم. رجعنا عالبرو، جديد، لحد 700 دولار. في شي؟",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T16:16:59.852Z",
+     "received": "2026-12-05T16:17:57.755Z",
+     "seconds": 57.9,
+     "status": "ok",
+     "booked_usd": "0.1183392",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t4:13",
+       "usd": "0.0081187",
+       "state": "settled",
+       "at": "2026-12-05T16:16:59.857Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t4:14",
+       "usd": "0.0106694",
+       "state": "settled",
+       "at": "2026-12-05T16:17:12.365Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t4:15",
+       "usd": "0.0118933",
+       "state": "settled",
+       "at": "2026-12-05T16:17:19.539Z"
+      },
+      {
+       "kind": "web_search",
+       "job": "agentic:474063e7:C10:t4:16",
+       "usd": "0.0713838",
+       "state": "settled",
+       "at": "2026-12-05T16:17:25.599Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t4:17",
+       "usd": "0.0061005",
+       "state": "settled",
+       "at": "2026-12-05T16:17:42.382Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t4:18",
+       "usd": "0.0101735",
+       "state": "settled",
+       "at": "2026-12-05T16:17:47.888Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "get_product_prices",
+       "ok": true
+      },
+      {
+       "tool": "get_product_prices",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "web_search",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 1,
+     "forced": null,
+     "turn_usd": "0.1183392"
+    }
+   ],
+   "reply": {
+    "text": "ما لقيت بلبنان iPad Pro ‏13 إنش جديد مع كفالة ضمن سقف الـ700 دولار. عرض الـ13 إنش من 961Souq مؤكّد جديد ومعه كفالة سنة، بس فوق الميزانية.\n\nأقرب خيار للرسم ضمن السقف هو iPad Pro ‏12.9 إنش M1 من Technodel: المتجر عارضه كجديد، بس صفحته ما بتأكّد الكفالة لهالجهاز ولا بتذكر صراحةً الـ120 هيرتز.\n\nتمّ التحقق منها بس مش مطابقة:\n(1) [Apple iPad Pro 12.9″ M1 — Technodel](https://technodel.net/product/apple-ipad-pro-129-5th-gen-2021-128gb-wi-fi-space-gray-mwl5sa6f): موديل تاني · USD 650.00 (شامل الضريبة كما تقول الصفحة) · متوفر · جديد · Technodel\n(2) [Apple iPad Pro 13 M5 Wi-Fi — 961Souq](https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi): فوق ميزانيتك · USD 1265.00 (السعر المعروض) · متوفر · جديد · 961Souq\n\nطلبك: الموديل: iPad Pro 13-inch · لـ: الرسم · حد أقصى $700 · جديد فقط · الشروط: كفالة, شاشة 120 هيرتز · مش: iPad Air 13-inch (تغيّر هلّق: exact_model, rejected, use, needs, max_usd, condition; قول «رجّع» لتلغي التغيير)",
+    "links": [
+     "https://technodel.net/product/apple-ipad-pro-129-5th-gen-2021-128gb-wi-fi-space-gray-mwl5sa6f",
+     "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi"
+    ],
+    "sources": [
+     {
+      "url": "https://technodel.net/product/apple-ipad-pro-129-5th-gen-2021-128gb-wi-fi-space-gray-mwl5sa6f"
+     },
+     {
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 2,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T16:17:57.760Z"
+   },
+   "state_before": {
+    "turn": 3,
+    "list": {
+     "subject": null,
+     "exact_model": "iPad Air 13-inch",
+     "use": null,
+     "max_usd": "700",
+     "target_usd": null,
+     "condition": "new_only",
+     "needs": [
+      "كفالة"
+     ],
+     "rejected": [],
+     "sources": {
+      "exact_model": {
+       "turn": 3,
+       "quote": "بآيباد آير 13 إنش بدالو"
+      },
+      "condition": {
+       "turn": 1,
+       "quote": "جديد"
+      },
+      "max_usd": {
+       "turn": 1,
+       "quote": "ميزانيتي ما بتزيد عن 700 دولار"
+      },
+      "needs": {
+       "turn": 2,
+       "quote": "مع كفالة"
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "exact_model",
+       "op": "set",
+       "value": "iPad Pro 13-inch",
+       "quote": "آيباد برو 13 إنش"
+      },
+      {
+       "turn": 1,
+       "field": "condition",
+       "op": "set",
+       "value": "new_only",
+       "quote": "جديد"
+      },
+      {
+       "turn": 1,
+       "field": "max_usd",
+       "op": "set",
+       "value": 700,
+       "quote": "ميزانيتي ما بتزيد عن 700 دولار"
+      },
+      {
+       "turn": 2,
+       "field": "needs",
+       "op": "add",
+       "value": "كفالة",
+       "quote": "مع كفالة"
+      },
+      {
+       "turn": 3,
+       "field": "exact_model",
+       "op": "set",
+       "value": "iPad Air 13-inch",
+       "quote": "بآيباد آير 13 إنش بدالو"
+      }
+     ]
+    },
+    "language": "ar",
+    "cards": [
+     {
+      "turn": 3,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://gcscomputerpro.com/shop/products/apple-mv2c3ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-purple",
+      "title": "Apple iPad Air 13″ M2 Wi‑Fi 128GB – Purple",
+      "price": "599.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "gcscomputerpro.com",
+      "read_at": "2026-12-05T16:16:49Z"
+     },
+     {
+      "turn": 3,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight",
+      "title": "Apple iPad Air 13″ M2 Wi‑Fi 128GB – Starlight",
+      "price": "599.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "gcscomputerpro.com",
+      "read_at": "2026-12-05T16:16:50Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+      "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+      "price": "1265.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T16:15:01Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/",
+      "title": "Apple iPad Pro M4 13″- 256GB — Beirutic",
+      "price": "1225.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Beirutic",
+      "read_at": "2026-12-05T16:15:23Z"
+     },
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+      "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+      "price": "1265.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T16:15:51Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/",
+      "title": "Apple iPad Pro M4 13″- 256GB — Beirutic",
+      "price": "1225.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Beirutic",
+      "read_at": "2026-12-05T16:15:52Z"
+     },
+     {
+      "turn": 3,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://gcscomputerpro.com/shop/products/apple-mv2c3ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-purple",
+      "title": "Apple iPad Air 13″ M2 Wi‑Fi 128GB – Purple",
+      "price": "599.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "gcscomputerpro.com",
+      "read_at": "2026-12-05T16:16:49Z"
+     },
+     {
+      "turn": 3,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight",
+      "title": "Apple iPad Air 13″ M2 Wi‑Fi 128GB – Starlight",
+      "price": "599.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "gcscomputerpro.com",
+      "read_at": "2026-12-05T16:16:50Z"
+     }
+    ]
+   },
+   "read": {
+    "options": 2,
+    "names": [
+     "Apple iPad Pro 12.9″ M1 — Technodel",
+     "Apple iPad Pro 13 M5 Wi-Fi — 961Souq"
+    ],
+    "asked": [],
+    "questions": []
+   }
+  },
+  {
+   "say": "خلاصة الحكي: في آيباد برو 13 إنش جديد بهالسعر ولا لأ؟ إذا في، أعطيني السعر والرابط.",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T16:17:57.764Z",
+     "received": "2026-12-05T16:18:32.757Z",
+     "seconds": 34.99,
+     "status": "ok",
+     "booked_usd": "0.0516235",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t5:19",
+       "usd": "0.0084287",
+       "state": "settled",
+       "at": "2026-12-05T16:17:57.769Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t5:20",
+       "usd": "0.0133438",
+       "state": "settled",
+       "at": "2026-12-05T16:18:06.731Z"
+      },
+      {
+       "kind": "web_search",
+       "job": "agentic:474063e7:C10:t5:21",
+       "usd": "0.0204513",
+       "state": "settled",
+       "at": "2026-12-05T16:18:12.816Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t5:22",
+       "usd": "0.0058615",
+       "state": "settled",
+       "at": "2026-12-05T16:18:20.745Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:474063e7:C10:t5:23",
+       "usd": "0.0035382",
+       "state": "settled",
+       "at": "2026-12-05T16:18:25.911Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "get_product_prices",
+       "ok": true
+      },
+      {
+       "tool": "get_product_prices",
+       "ok": true
+      },
+      {
+       "tool": "web_search",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 1,
+     "forced": null,
+     "turn_usd": "0.0516235"
+    }
+   ],
+   "reply": {
+    "text": "لأ، ما لقيت بلبنان آيباد برو 13 إنش جديد مع كفالة بـ700 دولار أو أقل. العرض اللي تأكّدت إنّه جديد ومعه كفالة فوق الميزانية.\n\nتمّ التحقق منها بس مش مطابقة:\n(1) [Apple iPad Pro 13 M5 Wi-Fi — 961Souq](https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi): فوق ميزانيتك · USD 1265.00 (السعر المعروض) · التوفر غير مذكور · جديد · 961Souq\n\nطلبك: الموديل: iPad Pro 13-inch · لـ: الرسم · حد أقصى $700 · جديد فقط · الشروط: كفالة, شاشة 120 هيرتز · مش: iPad Air 13-inch",
+    "links": [
+     "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi"
+    ],
+    "sources": [
+     {
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi"
+     }
+    ]
+   },
+   "judgment": null,
+   "state_before": {
+    "turn": 4,
+    "list": {
+     "subject": null,
+     "exact_model": "iPad Pro 13-inch",
+     "use": "الرسم",
+     "max_usd": "700",
+     "target_usd": null,
+     "condition": "new_only",
+     "needs": [
+      "كفالة",
+      "شاشة 120 هيرتز"
+     ],
+     "rejected": [
+      "iPad Air 13-inch"
+     ],
+     "sources": {
+      "exact_model": {
+       "turn": 4,
+       "quote": "رجعنا عالبرو"
+      },
+      "condition": {
+       "turn": 4,
+       "quote": "جديد"
+      },
+      "max_usd": {
+       "turn": 4,
+       "quote": "لحد 700 دولار"
+      },
+      "needs": {
+       "turn": 4,
+       "quote": "120 هيرتز وأنا بحتاجها للرسم"
+      },
+      "rejected": {
+       "turn": 4,
+       "quote": "لا، الآير شاشته مش 120 هيرتز"
+      },
+      "use": {
+       "turn": 4,
+       "quote": "للرسم"
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "exact_model",
+       "op": "set",
+       "value": "iPad Pro 13-inch",
+       "quote": "آيباد برو 13 إنش"
+      },
+      {
+       "turn": 1,
+       "field": "condition",
+       "op": "set",
+       "value": "new_only",
+       "quote": "جديد"
+      },
+      {
+       "turn": 1,
+       "field": "max_usd",
+       "op": "set",
+       "value": 700,
+       "quote": "ميزانيتي ما بتزيد عن 700 دولار"
+      },
+      {
+       "turn": 2,
+       "field": "needs",
+       "op": "add",
+       "value": "كفالة",
+       "quote": "مع كفالة"
+      },
+      {
+       "turn": 3,
+       "field": "exact_model",
+       "op": "set",
+       "value": "iPad Air 13-inch",
+       "quote": "بآيباد آير 13 إنش بدالو"
+      },
+      {
+       "turn": 4,
+       "field": "exact_model",
+       "op": "set",
+       "value": "iPad Pro 13-inch",
+       "quote": "رجعنا عالبرو"
+      },
+      {
+       "turn": 4,
+       "field": "rejected",
+       "op": "add",
+       "value": "iPad Air 13-inch",
+       "quote": "لا، الآير شاشته مش 120 هيرتز"
+      },
+      {
+       "turn": 4,
+       "field": "use",
+       "op": "set",
+       "value": "الرسم",
+       "quote": "للرسم"
+      },
+      {
+       "turn": 4,
+       "field": "needs",
+       "op": "add",
+       "value": "شاشة 120 هيرتز",
+       "quote": "120 هيرتز وأنا بحتاجها للرسم"
+      },
+      {
+       "turn": 4,
+       "field": "max_usd",
+       "op": "set",
+       "value": 700,
+       "quote": "لحد 700 دولار"
+      },
+      {
+       "turn": 4,
+       "field": "condition",
+       "op": "set",
+       "value": "new_only",
+       "quote": "جديد"
+      }
+     ]
+    },
+    "language": "ar",
+    "cards": [
+     {
+      "turn": 4,
+      "n": 1,
+      "kind": "alternative",
+      "why": "other_model",
+      "url": "https://technodel.net/product/apple-ipad-pro-129-5th-gen-2021-128gb-wi-fi-space-gray-mwl5sa6f",
+      "title": "Apple iPad Pro 12.9″ M1 — Technodel",
+      "price": "650.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "Technodel",
+      "read_at": "2026-12-05T16:17:47Z"
+     },
+     {
+      "turn": 4,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+      "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+      "price": "1265.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T16:17:19Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+      "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+      "price": "1265.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T16:15:01Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/",
+      "title": "Apple iPad Pro M4 13″- 256GB — Beirutic",
+      "price": "1225.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Beirutic",
+      "read_at": "2026-12-05T16:15:23Z"
+     },
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+      "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+      "price": "1265.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T16:15:51Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/",
+      "title": "Apple iPad Pro M4 13″- 256GB — Beirutic",
+      "price": "1225.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Beirutic",
+      "read_at": "2026-12-05T16:15:52Z"
+     },
+     {
+      "turn": 3,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://gcscomputerpro.com/shop/products/apple-mv2c3ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-purple",
+      "title": "Apple iPad Air 13″ M2 Wi‑Fi 128GB – Purple",
+      "price": "599.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "gcscomputerpro.com",
+      "read_at": "2026-12-05T16:16:49Z"
+     },
+     {
+      "turn": 3,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight",
+      "title": "Apple iPad Air 13″ M2 Wi‑Fi 128GB – Starlight",
+      "price": "599.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "gcscomputerpro.com",
+      "read_at": "2026-12-05T16:16:50Z"
+     },
+     {
+      "turn": 4,
+      "n": 1,
+      "kind": "alternative",
+      "why": "other_model",
+      "url": "https://technodel.net/product/apple-ipad-pro-129-5th-gen-2021-128gb-wi-fi-space-gray-mwl5sa6f",
+      "title": "Apple iPad Pro 12.9″ M1 — Technodel",
+      "price": "650.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "Technodel",
+      "read_at": "2026-12-05T16:17:47Z"
+     },
+     {
+      "turn": 4,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+      "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+      "price": "1265.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T16:17:19Z"
+     }
+    ]
+   }
+  }
+ ],
+ "done": true,
+ "stopped": null,
+ "state": {
+  "turn": 5,
+  "list": {
+   "subject": null,
+   "exact_model": "iPad Pro 13-inch",
+   "use": "الرسم",
+   "max_usd": "700",
+   "target_usd": null,
+   "condition": "new_only",
+   "needs": [
+    "كفالة",
+    "شاشة 120 هيرتز"
+   ],
+   "rejected": [
+    "iPad Air 13-inch"
+   ],
+   "sources": {
+    "exact_model": {
+     "turn": 4,
+     "quote": "رجعنا عالبرو"
+    },
+    "condition": {
+     "turn": 4,
+     "quote": "جديد"
+    },
+    "max_usd": {
+     "turn": 4,
+     "quote": "لحد 700 دولار"
+    },
+    "needs": {
+     "turn": 4,
+     "quote": "120 هيرتز وأنا بحتاجها للرسم"
+    },
+    "rejected": {
+     "turn": 4,
+     "quote": "لا، الآير شاشته مش 120 هيرتز"
+    },
+    "use": {
+     "turn": 4,
+     "quote": "للرسم"
+    }
+   },
+   "changes": [
+    {
+     "turn": 1,
+     "field": "exact_model",
+     "op": "set",
+     "value": "iPad Pro 13-inch",
+     "quote": "آيباد برو 13 إنش"
+    },
+    {
+     "turn": 1,
+     "field": "condition",
+     "op": "set",
+     "value": "new_only",
+     "quote": "جديد"
+    },
+    {
+     "turn": 1,
+     "field": "max_usd",
+     "op": "set",
+     "value": 700,
+     "quote": "ميزانيتي ما بتزيد عن 700 دولار"
+    },
+    {
+     "turn": 2,
+     "field": "needs",
+     "op": "add",
+     "value": "كفالة",
+     "quote": "مع كفالة"
+    },
+    {
+     "turn": 3,
+     "field": "exact_model",
+     "op": "set",
+     "value": "iPad Air 13-inch",
+     "quote": "بآيباد آير 13 إنش بدالو"
+    },
+    {
+     "turn": 4,
+     "field": "exact_model",
+     "op": "set",
+     "value": "iPad Pro 13-inch",
+     "quote": "رجعنا عالبرو"
+    },
+    {
+     "turn": 4,
+     "field": "rejected",
+     "op": "add",
+     "value": "iPad Air 13-inch",
+     "quote": "لا، الآير شاشته مش 120 هيرتز"
+    },
+    {
+     "turn": 4,
+     "field": "use",
+     "op": "set",
+     "value": "الرسم",
+     "quote": "للرسم"
+    },
+    {
+     "turn": 4,
+     "field": "needs",
+     "op": "add",
+     "value": "شاشة 120 هيرتز",
+     "quote": "120 هيرتز وأنا بحتاجها للرسم"
+    },
+    {
+     "turn": 4,
+     "field": "max_usd",
+     "op": "set",
+     "value": 700,
+     "quote": "لحد 700 دولار"
+    },
+    {
+     "turn": 4,
+     "field": "condition",
+     "op": "set",
+     "value": "new_only",
+     "quote": "جديد"
+    }
+   ]
+  },
+  "language": "ar",
+  "cards": [
+   {
+    "turn": 5,
+    "n": 1,
+    "kind": "alternative",
+    "why": "over_budget",
+    "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+    "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+    "price": "1265.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "961Souq",
+    "read_at": "2026-12-05T16:18:04Z"
+   }
+  ],
+  "shown": [
+   {
+    "turn": 1,
+    "n": 1,
+    "kind": "alternative",
+    "why": "over_budget",
+    "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+    "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+    "price": "1265.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "961Souq",
+    "read_at": "2026-12-05T16:15:01Z"
+   },
+   {
+    "turn": 1,
+    "n": 2,
+    "kind": "alternative",
+    "why": "over_budget",
+    "url": "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/",
+    "title": "Apple iPad Pro M4 13″- 256GB — Beirutic",
+    "price": "1225.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "Beirutic",
+    "read_at": "2026-12-05T16:15:23Z"
+   },
+   {
+    "turn": 2,
+    "n": 1,
+    "kind": "alternative",
+    "why": "over_budget",
+    "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+    "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+    "price": "1265.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "961Souq",
+    "read_at": "2026-12-05T16:15:51Z"
+   },
+   {
+    "turn": 2,
+    "n": 2,
+    "kind": "alternative",
+    "why": "over_budget",
+    "url": "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/",
+    "title": "Apple iPad Pro M4 13″- 256GB — Beirutic",
+    "price": "1225.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "Beirutic",
+    "read_at": "2026-12-05T16:15:52Z"
+   },
+   {
+    "turn": 3,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://gcscomputerpro.com/shop/products/apple-mv2c3ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-purple",
+    "title": "Apple iPad Air 13″ M2 Wi‑Fi 128GB – Purple",
+    "price": "599.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "gcscomputerpro.com",
+    "read_at": "2026-12-05T16:16:49Z"
+   },
+   {
+    "turn": 3,
+    "n": 2,
+    "kind": "pick",
+    "why": null,
+    "url": "https://gcscomputerpro.com/shop/products/apple-mv293ll-a-a2898-ipad-air-13-wifi-m2-chip-128gb-starlight",
+    "title": "Apple iPad Air 13″ M2 Wi‑Fi 128GB – Starlight",
+    "price": "599.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "gcscomputerpro.com",
+    "read_at": "2026-12-05T16:16:50Z"
+   },
+   {
+    "turn": 4,
+    "n": 1,
+    "kind": "alternative",
+    "why": "other_model",
+    "url": "https://technodel.net/product/apple-ipad-pro-129-5th-gen-2021-128gb-wi-fi-space-gray-mwl5sa6f",
+    "title": "Apple iPad Pro 12.9″ M1 — Technodel",
+    "price": "650.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "Technodel",
+    "read_at": "2026-12-05T16:17:47Z"
+   },
+   {
+    "turn": 4,
+    "n": 2,
+    "kind": "alternative",
+    "why": "over_budget",
+    "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+    "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+    "price": "1265.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "961Souq",
+    "read_at": "2026-12-05T16:17:19Z"
+   },
+   {
+    "turn": 5,
+    "n": 1,
+    "kind": "alternative",
+    "why": "over_budget",
+    "url": "https://961souq.com/products/apple-ipad-pro-13-2025-m5-chip-wifi",
+    "title": "Apple iPad Pro 13 M5 Wi-Fi — 961Souq",
+    "price": "1265.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "961Souq",
+    "read_at": "2026-12-05T16:18:04Z"
+   }
+  ]
+ }
+}

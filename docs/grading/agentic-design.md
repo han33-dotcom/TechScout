@@ -492,8 +492,7 @@ marked the sentence unsupported, not wrong.
 
 **Where code sent drafts back.** In stage 2, 16 of 78 answered turns needed more than one check (15 needed two, C11's
 third turn needed three, on 11 items; [cost page](../../acceptance/scout/agentic-experiment/cost.md)). The exported
-transcripts keep only the count. The tool calls and the checker's messages are in the runner's own records, which were
-not committed, so none of those corrections can be traced line by line.
+transcripts keep only the count. The tool calls are in the runner's own records, now committed in [`stage-1/records/agentic/`](../../acceptance/scout/agentic-experiment/stage-1/records/agentic/) and [`stage-2/records/agentic/`](../../acceptance/scout/agentic-experiment/stage-2/records/agentic/): for every send, the order of tool calls (each tool's name and whether it succeeded) and every model call with its time and cost. They do not keep the tools' arguments or the checker's messages, so the corrections themselves cannot be traced line by line.
 
 ### Why the boundary sits here
 

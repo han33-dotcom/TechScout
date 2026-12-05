@@ -54,3 +54,5 @@ No call is made:
 python -m eval.agentic_stage2_test acceptance/scout/agentic-experiment/stage-2/grades.json \
     --items Documents/techscout-sealed/agentic-2/items.json --out table.md
 ```
+
+Run records: [`records/agentic/`](records/agentic/) holds the Agentic engine's runner records for each item (tool-call order, model calls with time and cost, check rounds), added 5 Dec 2026 from the run folder.

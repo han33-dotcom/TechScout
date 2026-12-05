@@ -118,7 +118,7 @@ How the design got here, generation by generation: [design history](docs/design-
 | Level | Rubric | Evidence |
 | --- | --- | --- |
 | 1 | Shows a trace from one run | [Run records](acceptance/scout/eval-20/runs/README.md), [`eval/trace_view.py`](eval/trace_view.py) |
-| 3 | Connects the request, model decisions, tool calls, and final state in success and failure traces | [Success and failure traces](docs/grading/traces.md) for Scout (E09) and the Agentic engine (stage 2) |
+| 3 | Connects the request, model decisions, tool calls, and final state in success and failure traces | [Success and failure traces](docs/grading/traces.md) for Scout (E09) and the Agentic engine (stage 2 C02 and S06), with the Agentic engine's run records (tool-call order, model calls with time and cost) in [`stage-2/records/agentic/`](acceptance/scout/agentic-experiment/stage-2/records/agentic/) |
 | 5 | Uses trace evidence to locate a specific fault. Replays or retests it and shows what changed | The USD 5.19 placeholder price located from the trace lines and replayed before and after the fix ([locating the fault](docs/grading/traces.md#locating-the-fault-from-the-trace), [replay results](docs/grading/traces.md#results-committed-in-replay-387), `tests/test_trace_view.py`) |
 
 ### 8. Operating constraint and cost

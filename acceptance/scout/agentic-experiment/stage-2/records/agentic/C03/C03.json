@@ -1,0 +1,1542 @@
+{
+ "id": "C03",
+ "kind": "card",
+ "language": "en",
+ "arm": "agentic",
+ "settings": {
+  "model": "openai/gpt-6.2-sol",
+  "provider": "openai",
+  "effort": "medium",
+  "turn_seconds": 120.0,
+  "soft_seconds": 75.0,
+  "max_tool_calls": 20,
+  "max_web_searches": 2,
+  "max_lebtech": 6,
+  "rounds": 3,
+  "turn_usd": "0.80",
+  "prompt_sha256": "e3d405aa273c972e40f3f6d196653130ac0bfe5cf7ad7b74350c7aca0258e94e"
+ },
+ "started": "2026-12-05T14:38:32.080Z",
+ "finished": "2026-12-05T14:41:51.367Z",
+ "turns": [
+  {
+   "say": "I'm looking for a 27 inch 1440p monitor in Lebanon, around $300. Mostly work, some gaming. Suggestions?",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T14:38:32.080Z",
+     "received": "2026-12-05T14:40:05.658Z",
+     "seconds": 93.574,
+     "status": "ok",
+     "booked_usd": "0.1482529",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t1:1",
+       "usd": "0.0029362",
+       "state": "settled",
+       "at": "2026-12-05T14:38:32.405Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t1:2",
+       "usd": "0.0132909",
+       "state": "settled",
+       "at": "2026-12-05T14:39:00.429Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t1:3",
+       "usd": "0.0093652",
+       "state": "settled",
+       "at": "2026-12-05T14:39:19.235Z"
+      },
+      {
+       "kind": "web_search",
+       "job": "agentic:64b06f2d:C03:t1:4",
+       "usd": "0.1069613",
+       "state": "settled",
+       "at": "2026-12-05T14:39:26.071Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t1:5",
+       "usd": "0.0057101",
+       "state": "settled",
+       "at": "2026-12-05T14:39:46.603Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t1:6",
+       "usd": "0.0099892",
+       "state": "settled",
+       "at": "2026-12-05T14:39:55.708Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "cheapest_in_category",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "web_search",
+       "ok": true
+      },
+      {
+       "tool": "get_product_prices",
+       "ok": false
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 1,
+     "forced": "time",
+     "turn_usd": "0.1482529"
+    }
+   ],
+   "reply": {
+    "text": "I’d get the Cepter for mostly work and some gaming. Its QHD IPS panel gives you room for side-by-side windows, and 144 Hz is plenty for casual gaming. Both options come in well below your $300 target. The ViewSonic is worth considering if you want a higher refresh rate, but Compuline doesn’t state its condition.\n\nChecked on the shop pages (14:39 UTC):\n(1) [Cepter Atilius X1 27\" QHD 144 Hz IPS](https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel): USD 177.00 (listed price) · in stock · new · PrimeLeb\n(2) [ViewSonic VX27G58-2K-10 27″ QHD 210Hz Fast IPS](https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black): USD 200.00 (VAT included, as the page says) · in stock · condition not stated · Compuline\n\nYour list: monitor · for: Mostly work, some gaming · around $300 · new only · needs: 27 inch, 1440p (changed now: subject, target_usd, use, needs; say \"undo\" to take a change back)",
+    "links": [
+     "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel",
+     "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black"
+    ],
+    "sources": [
+     {
+      "url": "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel"
+     },
+     {
+      "url": "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 2,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T14:40:05.667Z"
+   },
+   "state_before": {},
+   "read": {
+    "options": 2,
+    "names": [
+     "Cepter Atilius X1 27\" QHD 144 Hz IPS",
+     "ViewSonic VX27G58-2K-10 27″ QHD 210Hz Fast IPS"
+    ],
+    "asked": [],
+    "questions": []
+   }
+  },
+  {
+   "say": "Which of these has the best refresh rate? I want at least 144Hz, and $350 is my absolute max.",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T14:40:05.670Z",
+     "received": "2026-12-05T14:40:23.400Z",
+     "seconds": 17.727,
+     "status": "ok",
+     "booked_usd": "0.0167827",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t2:7",
+       "usd": "0.0050312",
+       "state": "settled",
+       "at": "2026-12-05T14:40:05.676Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t2:8",
+       "usd": "0.0117515",
+       "state": "settled",
+       "at": "2026-12-05T14:40:13.707Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 1,
+     "forced": null,
+     "turn_usd": "0.0167827"
+    }
+   ],
+   "reply": {
+    "text": "The ViewSonic has the higher refresh rate: 210 Hz versus 144 Hz on the Cepter. Both meet your 144 Hz minimum and are below your $350 cap. Pick the ViewSonic for smoother gaming, or the Cepter if you want a monitor explicitly listed as new. Compuline doesn’t state the ViewSonic’s condition.\n\nChecked on the shop pages (14:40 UTC):\n(1) [ViewSonic VX27G58-2K-10 27″ QHD 210 Hz Fast IPS](https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black): USD 200.00 (VAT included, as the page says) · in stock · condition not stated · Compuline\n(2) [Cepter Atilius X1 27″ QHD 144 Hz IPS](https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel): USD 177.00 (listed price) · in stock · new · PrimeLeb\n\nYour list: monitor · for: Mostly work, some gaming · max $350 · around $300 · new only · needs: 27 inch, 1440p, at least 144Hz (changed now: max_usd, needs; say \"undo\" to take a change back)",
+    "links": [
+     "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black",
+     "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel"
+    ],
+    "sources": [
+     {
+      "url": "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black"
+     },
+     {
+      "url": "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 2,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T14:40:23.405Z"
+   },
+   "state_before": {
+    "turn": 1,
+    "list": {
+     "subject": "monitor",
+     "exact_model": null,
+     "use": "Mostly work, some gaming",
+     "max_usd": null,
+     "target_usd": "300",
+     "condition": "new_only",
+     "needs": [
+      "27 inch",
+      "1440p"
+     ],
+     "rejected": [],
+     "sources": {
+      "subject": {
+       "turn": 1,
+       "quote": "monitor"
+      },
+      "target_usd": {
+       "turn": 1,
+       "quote": "around $300"
+      },
+      "use": {
+       "turn": 1,
+       "quote": "Mostly work, some gaming"
+      },
+      "needs": {
+       "turn": 1,
+       "quote": "1440p"
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "subject",
+       "op": "set",
+       "value": "monitor",
+       "quote": "monitor"
+      },
+      {
+       "turn": 1,
+       "field": "target_usd",
+       "op": "set",
+       "value": 300,
+       "quote": "around $300"
+      },
+      {
+       "turn": 1,
+       "field": "use",
+       "op": "set",
+       "value": "Mostly work, some gaming",
+       "quote": "Mostly work, some gaming"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "27 inch",
+       "quote": "27 inch"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "1440p",
+       "quote": "1440p"
+      }
+     ]
+    },
+    "language": "en",
+    "cards": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel",
+      "title": "Cepter Atilius X1 27\" QHD 144 Hz IPS",
+      "price": "177.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "PrimeLeb",
+      "read_at": "2026-12-05T14:39:11Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black",
+      "title": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz Fast IPS",
+      "price": "200.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Compuline",
+      "read_at": "2026-12-05T14:39:11Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel",
+      "title": "Cepter Atilius X1 27\" QHD 144 Hz IPS",
+      "price": "177.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "PrimeLeb",
+      "read_at": "2026-12-05T14:39:11Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black",
+      "title": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz Fast IPS",
+      "price": "200.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Compuline",
+      "read_at": "2026-12-05T14:39:11Z"
+     }
+    ]
+   },
+   "read": {
+    "options": 2,
+    "names": [
+     "ViewSonic VX27G58-2K-10 27″ QHD 210 Hz Fast IPS",
+     "Cepter Atilius X1 27″ QHD 144 Hz IPS"
+    ],
+    "asked": [],
+    "questions": []
+   }
+  },
+  {
+   "say": "Hmm, would a 32-inch 1440p be better for spreadsheets? Show me one under $350 if there is one.",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T14:40:23.409Z",
+     "received": "2026-12-05T14:41:00.609Z",
+     "seconds": 37.198,
+     "status": "ok",
+     "booked_usd": "0.0293716",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t3:9",
+       "usd": "0.0068387",
+       "state": "settled",
+       "at": "2026-12-05T14:40:23.413Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t3:10",
+       "usd": "0.0113114",
+       "state": "settled",
+       "at": "2026-12-05T14:40:38.107Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t3:11",
+       "usd": "0.0071748",
+       "state": "settled",
+       "at": "2026-12-05T14:40:46.749Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t3:12",
+       "usd": "0.0040467",
+       "state": "settled",
+       "at": "2026-12-05T14:40:52.552Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "cheapest_in_category",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 1,
+     "forced": null,
+     "turn_usd": "0.0293716"
+    }
+   ],
+   "reply": {
+    "text": "A 32-inch 1440p monitor can make spreadsheet cells easier to read, but it won’t show more rows or columns than a 27-inch 1440p screen at the same scaling and zoom. The 27-inch will look sharper up close. If you’d rather have larger text, I’d pick this flat Samsung: its 180 Hz refresh rate also clears your gaming minimum. The shop doesn’t state its condition.\n\nChecked on the shop pages (14:40 UTC):\n(1) [Samsung 32″ Odyssey G5 G50F QHD 180 Hz IPS](https://961souq.com/products/samsung-32-odyssey-g5-g50f-qhd-180hz-ips-gaming-monitor): USD 279.00 (listed price) · in stock · condition not stated · 961Souq\n\nYour list: monitor · for: Mostly work (spreadsheets), some gaming · max $350 · around $300 · new only · needs: 1440p, at least 144Hz, 32 inch (changed now: needs, use; say \"undo\" to take a change back)",
+    "links": [
+     "https://961souq.com/products/samsung-32-odyssey-g5-g50f-qhd-180hz-ips-gaming-monitor"
+    ],
+    "sources": [
+     {
+      "url": "https://961souq.com/products/samsung-32-odyssey-g5-g50f-qhd-180hz-ips-gaming-monitor"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 1,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T14:41:00.613Z"
+   },
+   "state_before": {
+    "turn": 2,
+    "list": {
+     "subject": "monitor",
+     "exact_model": null,
+     "use": "Mostly work, some gaming",
+     "max_usd": "350",
+     "target_usd": "300",
+     "condition": "new_only",
+     "needs": [
+      "27 inch",
+      "1440p",
+      "at least 144Hz"
+     ],
+     "rejected": [],
+     "sources": {
+      "subject": {
+       "turn": 1,
+       "quote": "monitor"
+      },
+      "target_usd": {
+       "turn": 1,
+       "quote": "around $300"
+      },
+      "use": {
+       "turn": 1,
+       "quote": "Mostly work, some gaming"
+      },
+      "needs": {
+       "turn": 2,
+       "quote": "at least 144Hz"
+      },
+      "max_usd": {
+       "turn": 2,
+       "quote": "$350 is my absolute max"
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "subject",
+       "op": "set",
+       "value": "monitor",
+       "quote": "monitor"
+      },
+      {
+       "turn": 1,
+       "field": "target_usd",
+       "op": "set",
+       "value": 300,
+       "quote": "around $300"
+      },
+      {
+       "turn": 1,
+       "field": "use",
+       "op": "set",
+       "value": "Mostly work, some gaming",
+       "quote": "Mostly work, some gaming"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "27 inch",
+       "quote": "27 inch"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "1440p",
+       "quote": "1440p"
+      },
+      {
+       "turn": 2,
+       "field": "max_usd",
+       "op": "set",
+       "value": 350,
+       "quote": "$350 is my absolute max"
+      },
+      {
+       "turn": 2,
+       "field": "needs",
+       "op": "add",
+       "value": "at least 144Hz",
+       "quote": "at least 144Hz"
+      }
+     ]
+    },
+    "language": "en",
+    "cards": [
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black",
+      "title": "ViewSonic VX27G58-2K-10 27″ QHD 210 Hz Fast IPS",
+      "price": "200.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Compuline",
+      "read_at": "2026-12-05T14:40:13Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel",
+      "title": "Cepter Atilius X1 27″ QHD 144 Hz IPS",
+      "price": "177.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "PrimeLeb",
+      "read_at": "2026-12-05T14:40:13Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel",
+      "title": "Cepter Atilius X1 27\" QHD 144 Hz IPS",
+      "price": "177.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "PrimeLeb",
+      "read_at": "2026-12-05T14:39:11Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black",
+      "title": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz Fast IPS",
+      "price": "200.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Compuline",
+      "read_at": "2026-12-05T14:39:11Z"
+     },
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black",
+      "title": "ViewSonic VX27G58-2K-10 27″ QHD 210 Hz Fast IPS",
+      "price": "200.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Compuline",
+      "read_at": "2026-12-05T14:40:13Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel",
+      "title": "Cepter Atilius X1 27″ QHD 144 Hz IPS",
+      "price": "177.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "PrimeLeb",
+      "read_at": "2026-12-05T14:40:13Z"
+     }
+    ]
+   },
+   "read": {
+    "options": 1,
+    "names": [
+     "Samsung 32″ Odyssey G5 G50F QHD 180 Hz IPS"
+    ],
+    "asked": [],
+    "questions": []
+   }
+  },
+  {
+   "say": "My desk is too small for 32, so back to 27 inch, 1440p, 144Hz or more, max $350. What's the cheapest good one?",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T14:41:00.616Z",
+     "received": "2026-12-05T14:41:38.096Z",
+     "seconds": 37.477,
+     "status": "ok",
+     "booked_usd": "0.0448338",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t4:13",
+       "usd": "0.0084962",
+       "state": "settled",
+       "at": "2026-12-05T14:41:00.621Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t4:14",
+       "usd": "0.018417",
+       "state": "settled",
+       "at": "2026-12-05T14:41:11.927Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t4:15",
+       "usd": "0.011543",
+       "state": "settled",
+       "at": "2026-12-05T14:41:19.659Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t4:16",
+       "usd": "0.0063776",
+       "state": "settled",
+       "at": "2026-12-05T14:41:29.140Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "cheapest_in_category",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 1
+      },
+      {
+       "tool": "final_answer",
+       "round": 2,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 2,
+     "forced": null,
+     "turn_usd": "0.0448338"
+    }
+   ],
+   "reply": {
+    "text": "I’d buy the Cepter Atilius X1 V2. It’s the cheapest I checked that meets all your specs, and PrimeLeb lists it as new. For spreadsheets and occasional gaming, there’s no need to spend more. The ViewSonic is a close second if you want a higher refresh rate, but PC Station doesn’t state its condition.\n\nChecked on the shop pages (14:41 UTC):\n(1) [Cepter Atilius X1 V2 27″ QHD 144 Hz](https://primeleb.com/product/cepter-atilius-x1-v2-c27atiliusx12-27-qhd-144hz-gaming-monitor): USD 165.00 (listed price) · in stock · new · PrimeLeb\n(2) [ViewSonic VX27G58-2K-10 27″ QHD Fast IPS, 200 Hz native / 210 Hz OC](https://pcstationlb.com/products/viewsonic-vx27g58-2k-10-27-qhd-210hz-fast-ips-gaming-monitor): USD 167.00 (listed price) · in stock · condition not stated · PC Station LB\n\nYour list: monitor · for: Mostly work (spreadsheets), some gaming · max $350 · around $300 · new only · needs: 1440p, at least 144Hz, 27 inch (changed now: needs; say \"undo\" to take a change back)",
+    "links": [
+     "https://primeleb.com/product/cepter-atilius-x1-v2-c27atiliusx12-27-qhd-144hz-gaming-monitor",
+     "https://pcstationlb.com/products/viewsonic-vx27g58-2k-10-27-qhd-210hz-fast-ips-gaming-monitor"
+    ],
+    "sources": [
+     {
+      "url": "https://primeleb.com/product/cepter-atilius-x1-v2-c27atiliusx12-27-qhd-144hz-gaming-monitor"
+     },
+     {
+      "url": "https://pcstationlb.com/products/viewsonic-vx27g58-2k-10-27-qhd-210hz-fast-ips-gaming-monitor"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 2,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T14:41:38.101Z"
+   },
+   "state_before": {
+    "turn": 3,
+    "list": {
+     "subject": "monitor",
+     "exact_model": null,
+     "use": "Mostly work (spreadsheets), some gaming",
+     "max_usd": "350",
+     "target_usd": "300",
+     "condition": "new_only",
+     "needs": [
+      "1440p",
+      "at least 144Hz",
+      "32 inch"
+     ],
+     "rejected": [],
+     "sources": {
+      "subject": {
+       "turn": 1,
+       "quote": "monitor"
+      },
+      "target_usd": {
+       "turn": 1,
+       "quote": "around $300"
+      },
+      "use": {
+       "turn": 3,
+       "quote": "better for spreadsheets"
+      },
+      "needs": {
+       "turn": 3,
+       "quote": "32-inch 1440p"
+      },
+      "max_usd": {
+       "turn": 2,
+       "quote": "$350 is my absolute max"
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "subject",
+       "op": "set",
+       "value": "monitor",
+       "quote": "monitor"
+      },
+      {
+       "turn": 1,
+       "field": "target_usd",
+       "op": "set",
+       "value": 300,
+       "quote": "around $300"
+      },
+      {
+       "turn": 1,
+       "field": "use",
+       "op": "set",
+       "value": "Mostly work, some gaming",
+       "quote": "Mostly work, some gaming"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "27 inch",
+       "quote": "27 inch"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "1440p",
+       "quote": "1440p"
+      },
+      {
+       "turn": 2,
+       "field": "max_usd",
+       "op": "set",
+       "value": 350,
+       "quote": "$350 is my absolute max"
+      },
+      {
+       "turn": 2,
+       "field": "needs",
+       "op": "add",
+       "value": "at least 144Hz",
+       "quote": "at least 144Hz"
+      },
+      {
+       "turn": 3,
+       "field": "needs",
+       "op": "remove",
+       "value": "27 inch",
+       "quote": "Show me one under $350 if there is one."
+      },
+      {
+       "turn": 3,
+       "field": "needs",
+       "op": "add",
+       "value": "32 inch",
+       "quote": "32-inch 1440p"
+      },
+      {
+       "turn": 3,
+       "field": "use",
+       "op": "add",
+       "value": "spreadsheets",
+       "quote": "better for spreadsheets"
+      },
+      {
+       "turn": 3,
+       "field": "use",
+       "op": "set",
+       "value": "Mostly work (spreadsheets), some gaming",
+       "quote": "better for spreadsheets"
+      }
+     ]
+    },
+    "language": "en",
+    "cards": [
+     {
+      "turn": 3,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://961souq.com/products/samsung-32-odyssey-g5-g50f-qhd-180hz-ips-gaming-monitor",
+      "title": "Samsung 32″ Odyssey G5 G50F QHD 180 Hz IPS",
+      "price": "279.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T14:40:46Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel",
+      "title": "Cepter Atilius X1 27\" QHD 144 Hz IPS",
+      "price": "177.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "PrimeLeb",
+      "read_at": "2026-12-05T14:39:11Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black",
+      "title": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz Fast IPS",
+      "price": "200.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Compuline",
+      "read_at": "2026-12-05T14:39:11Z"
+     },
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black",
+      "title": "ViewSonic VX27G58-2K-10 27″ QHD 210 Hz Fast IPS",
+      "price": "200.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Compuline",
+      "read_at": "2026-12-05T14:40:13Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel",
+      "title": "Cepter Atilius X1 27″ QHD 144 Hz IPS",
+      "price": "177.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "PrimeLeb",
+      "read_at": "2026-12-05T14:40:13Z"
+     },
+     {
+      "turn": 3,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://961souq.com/products/samsung-32-odyssey-g5-g50f-qhd-180hz-ips-gaming-monitor",
+      "title": "Samsung 32″ Odyssey G5 G50F QHD 180 Hz IPS",
+      "price": "279.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T14:40:46Z"
+     }
+    ]
+   },
+   "read": {
+    "options": 2,
+    "names": [
+     "Cepter Atilius X1 V2 27″ QHD 144 Hz",
+     "ViewSonic VX27G58-2K-10 27″ QHD Fast IPS, 200 Hz native / 210 Hz OC"
+    ],
+    "asked": [],
+    "questions": []
+   }
+  },
+  {
+   "say": "Final answer please: which 27-inch monitor should I buy, from which shop and at what price?",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T14:41:38.105Z",
+     "received": "2026-12-05T14:41:51.364Z",
+     "seconds": 13.256,
+     "status": "ok",
+     "booked_usd": "0.0166236",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t5:17",
+       "usd": "0.0080612",
+       "state": "settled",
+       "at": "2026-12-05T14:41:38.110Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:64b06f2d:C03:t5:18",
+       "usd": "0.0085624",
+       "state": "settled",
+       "at": "2026-12-05T14:41:44.327Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 1,
+     "forced": null,
+     "turn_usd": "0.0166236"
+    }
+   ],
+   "reply": {
+    "text": "Buy the Cepter Atilius X1 V2 from PrimeLeb. It’s the cheapest I checked, it’s listed as new, and it meets your 27-inch, 1440p, and 144 Hz requirements. For spreadsheets and occasional gaming, I wouldn’t spend more.\n\nChecked on the shop pages (14:41 UTC):\n(1) [Cepter Atilius X1 V2 27″ QHD 144 Hz](https://primeleb.com/product/cepter-atilius-x1-v2-c27atiliusx12-27-qhd-144hz-gaming-monitor): USD 165.00 (listed price) · in stock · new · PrimeLeb\n\nYour list: monitor · for: Mostly work (spreadsheets), some gaming · max $350 · around $300 · new only · needs: 1440p, at least 144Hz, 27 inch",
+    "links": [
+     "https://primeleb.com/product/cepter-atilius-x1-v2-c27atiliusx12-27-qhd-144hz-gaming-monitor"
+    ],
+    "sources": [
+     {
+      "url": "https://primeleb.com/product/cepter-atilius-x1-v2-c27atiliusx12-27-qhd-144hz-gaming-monitor"
+     }
+    ]
+   },
+   "judgment": null,
+   "state_before": {
+    "turn": 4,
+    "list": {
+     "subject": "monitor",
+     "exact_model": null,
+     "use": "Mostly work (spreadsheets), some gaming",
+     "max_usd": "350",
+     "target_usd": "300",
+     "condition": "new_only",
+     "needs": [
+      "1440p",
+      "at least 144Hz",
+      "27 inch"
+     ],
+     "rejected": [],
+     "sources": {
+      "subject": {
+       "turn": 1,
+       "quote": "monitor"
+      },
+      "target_usd": {
+       "turn": 1,
+       "quote": "around $300"
+      },
+      "use": {
+       "turn": 3,
+       "quote": "better for spreadsheets"
+      },
+      "needs": {
+       "turn": 4,
+       "quote": "back to 27 inch"
+      },
+      "max_usd": {
+       "turn": 2,
+       "quote": "$350 is my absolute max"
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "subject",
+       "op": "set",
+       "value": "monitor",
+       "quote": "monitor"
+      },
+      {
+       "turn": 1,
+       "field": "target_usd",
+       "op": "set",
+       "value": 300,
+       "quote": "around $300"
+      },
+      {
+       "turn": 1,
+       "field": "use",
+       "op": "set",
+       "value": "Mostly work, some gaming",
+       "quote": "Mostly work, some gaming"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "27 inch",
+       "quote": "27 inch"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "1440p",
+       "quote": "1440p"
+      },
+      {
+       "turn": 2,
+       "field": "max_usd",
+       "op": "set",
+       "value": 350,
+       "quote": "$350 is my absolute max"
+      },
+      {
+       "turn": 2,
+       "field": "needs",
+       "op": "add",
+       "value": "at least 144Hz",
+       "quote": "at least 144Hz"
+      },
+      {
+       "turn": 3,
+       "field": "needs",
+       "op": "remove",
+       "value": "27 inch",
+       "quote": "Show me one under $350 if there is one."
+      },
+      {
+       "turn": 3,
+       "field": "needs",
+       "op": "add",
+       "value": "32 inch",
+       "quote": "32-inch 1440p"
+      },
+      {
+       "turn": 3,
+       "field": "use",
+       "op": "add",
+       "value": "spreadsheets",
+       "quote": "better for spreadsheets"
+      },
+      {
+       "turn": 3,
+       "field": "use",
+       "op": "set",
+       "value": "Mostly work (spreadsheets), some gaming",
+       "quote": "better for spreadsheets"
+      },
+      {
+       "turn": 4,
+       "field": "needs",
+       "op": "remove",
+       "value": "32 inch",
+       "quote": "My desk is too small for 32"
+      },
+      {
+       "turn": 4,
+       "field": "needs",
+       "op": "add",
+       "value": "27 inch",
+       "quote": "back to 27 inch"
+      }
+     ]
+    },
+    "language": "en",
+    "cards": [
+     {
+      "turn": 4,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://primeleb.com/product/cepter-atilius-x1-v2-c27atiliusx12-27-qhd-144hz-gaming-monitor",
+      "title": "Cepter Atilius X1 V2 27″ QHD 144 Hz",
+      "price": "165.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "PrimeLeb",
+      "read_at": "2026-12-05T14:41:19Z"
+     },
+     {
+      "turn": 4,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://pcstationlb.com/products/viewsonic-vx27g58-2k-10-27-qhd-210hz-fast-ips-gaming-monitor",
+      "title": "ViewSonic VX27G58-2K-10 27″ QHD Fast IPS, 200 Hz native / 210 Hz OC",
+      "price": "167.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "PC Station LB",
+      "read_at": "2026-12-05T14:41:09Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel",
+      "title": "Cepter Atilius X1 27\" QHD 144 Hz IPS",
+      "price": "177.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "PrimeLeb",
+      "read_at": "2026-12-05T14:39:11Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black",
+      "title": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz Fast IPS",
+      "price": "200.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Compuline",
+      "read_at": "2026-12-05T14:39:11Z"
+     },
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black",
+      "title": "ViewSonic VX27G58-2K-10 27″ QHD 210 Hz Fast IPS",
+      "price": "200.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Compuline",
+      "read_at": "2026-12-05T14:40:13Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel",
+      "title": "Cepter Atilius X1 27″ QHD 144 Hz IPS",
+      "price": "177.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "PrimeLeb",
+      "read_at": "2026-12-05T14:40:13Z"
+     },
+     {
+      "turn": 3,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://961souq.com/products/samsung-32-odyssey-g5-g50f-qhd-180hz-ips-gaming-monitor",
+      "title": "Samsung 32″ Odyssey G5 G50F QHD 180 Hz IPS",
+      "price": "279.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T14:40:46Z"
+     },
+     {
+      "turn": 4,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://primeleb.com/product/cepter-atilius-x1-v2-c27atiliusx12-27-qhd-144hz-gaming-monitor",
+      "title": "Cepter Atilius X1 V2 27″ QHD 144 Hz",
+      "price": "165.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "PrimeLeb",
+      "read_at": "2026-12-05T14:41:19Z"
+     },
+     {
+      "turn": 4,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://pcstationlb.com/products/viewsonic-vx27g58-2k-10-27-qhd-210hz-fast-ips-gaming-monitor",
+      "title": "ViewSonic VX27G58-2K-10 27″ QHD Fast IPS, 200 Hz native / 210 Hz OC",
+      "price": "167.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "PC Station LB",
+      "read_at": "2026-12-05T14:41:09Z"
+     }
+    ]
+   }
+  }
+ ],
+ "done": true,
+ "stopped": null,
+ "state": {
+  "turn": 5,
+  "list": {
+   "subject": "monitor",
+   "exact_model": null,
+   "use": "Mostly work (spreadsheets), some gaming",
+   "max_usd": "350",
+   "target_usd": "300",
+   "condition": "new_only",
+   "needs": [
+    "1440p",
+    "at least 144Hz",
+    "27 inch"
+   ],
+   "rejected": [],
+   "sources": {
+    "subject": {
+     "turn": 1,
+     "quote": "monitor"
+    },
+    "target_usd": {
+     "turn": 1,
+     "quote": "around $300"
+    },
+    "use": {
+     "turn": 3,
+     "quote": "better for spreadsheets"
+    },
+    "needs": {
+     "turn": 4,
+     "quote": "back to 27 inch"
+    },
+    "max_usd": {
+     "turn": 2,
+     "quote": "$350 is my absolute max"
+    }
+   },
+   "changes": [
+    {
+     "turn": 1,
+     "field": "subject",
+     "op": "set",
+     "value": "monitor",
+     "quote": "monitor"
+    },
+    {
+     "turn": 1,
+     "field": "target_usd",
+     "op": "set",
+     "value": 300,
+     "quote": "around $300"
+    },
+    {
+     "turn": 1,
+     "field": "use",
+     "op": "set",
+     "value": "Mostly work, some gaming",
+     "quote": "Mostly work, some gaming"
+    },
+    {
+     "turn": 1,
+     "field": "needs",
+     "op": "add",
+     "value": "27 inch",
+     "quote": "27 inch"
+    },
+    {
+     "turn": 1,
+     "field": "needs",
+     "op": "add",
+     "value": "1440p",
+     "quote": "1440p"
+    },
+    {
+     "turn": 2,
+     "field": "max_usd",
+     "op": "set",
+     "value": 350,
+     "quote": "$350 is my absolute max"
+    },
+    {
+     "turn": 2,
+     "field": "needs",
+     "op": "add",
+     "value": "at least 144Hz",
+     "quote": "at least 144Hz"
+    },
+    {
+     "turn": 3,
+     "field": "needs",
+     "op": "remove",
+     "value": "27 inch",
+     "quote": "Show me one under $350 if there is one."
+    },
+    {
+     "turn": 3,
+     "field": "needs",
+     "op": "add",
+     "value": "32 inch",
+     "quote": "32-inch 1440p"
+    },
+    {
+     "turn": 3,
+     "field": "use",
+     "op": "add",
+     "value": "spreadsheets",
+     "quote": "better for spreadsheets"
+    },
+    {
+     "turn": 3,
+     "field": "use",
+     "op": "set",
+     "value": "Mostly work (spreadsheets), some gaming",
+     "quote": "better for spreadsheets"
+    },
+    {
+     "turn": 4,
+     "field": "needs",
+     "op": "remove",
+     "value": "32 inch",
+     "quote": "My desk is too small for 32"
+    },
+    {
+     "turn": 4,
+     "field": "needs",
+     "op": "add",
+     "value": "27 inch",
+     "quote": "back to 27 inch"
+    }
+   ]
+  },
+  "language": "en",
+  "cards": [
+   {
+    "turn": 5,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://primeleb.com/product/cepter-atilius-x1-v2-c27atiliusx12-27-qhd-144hz-gaming-monitor",
+    "title": "Cepter Atilius X1 V2 27″ QHD 144 Hz",
+    "price": "165.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "PrimeLeb",
+    "read_at": "2026-12-05T14:41:44Z"
+   }
+  ],
+  "shown": [
+   {
+    "turn": 1,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel",
+    "title": "Cepter Atilius X1 27\" QHD 144 Hz IPS",
+    "price": "177.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "PrimeLeb",
+    "read_at": "2026-12-05T14:39:11Z"
+   },
+   {
+    "turn": 1,
+    "n": 2,
+    "kind": "pick",
+    "why": null,
+    "url": "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black",
+    "title": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz Fast IPS",
+    "price": "200.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "Compuline",
+    "read_at": "2026-12-05T14:39:11Z"
+   },
+   {
+    "turn": 2,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://compuline-lb.com/en/computers/product/viewsonic-vx27g58-2k-10-27-gaming-monitor-210hz-2560x1440p-qhd-fast-ips-1ms-hdr400-low-blue-light-flicker-free-16-9-aspect-ratio-w-led-rj45-hdmi-3-port-usb-displayport-black",
+    "title": "ViewSonic VX27G58-2K-10 27″ QHD 210 Hz Fast IPS",
+    "price": "200.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "Compuline",
+    "read_at": "2026-12-05T14:40:13Z"
+   },
+   {
+    "turn": 2,
+    "n": 2,
+    "kind": "pick",
+    "why": null,
+    "url": "https://primeleb.com/product/cepter-atilius-x1-27-qhd-gaming-monitor-fast-144-hz-ips-panel",
+    "title": "Cepter Atilius X1 27″ QHD 144 Hz IPS",
+    "price": "177.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "PrimeLeb",
+    "read_at": "2026-12-05T14:40:13Z"
+   },
+   {
+    "turn": 3,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://961souq.com/products/samsung-32-odyssey-g5-g50f-qhd-180hz-ips-gaming-monitor",
+    "title": "Samsung 32″ Odyssey G5 G50F QHD 180 Hz IPS",
+    "price": "279.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "961Souq",
+    "read_at": "2026-12-05T14:40:46Z"
+   },
+   {
+    "turn": 4,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://primeleb.com/product/cepter-atilius-x1-v2-c27atiliusx12-27-qhd-144hz-gaming-monitor",
+    "title": "Cepter Atilius X1 V2 27″ QHD 144 Hz",
+    "price": "165.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "PrimeLeb",
+    "read_at": "2026-12-05T14:41:19Z"
+   },
+   {
+    "turn": 4,
+    "n": 2,
+    "kind": "pick",
+    "why": null,
+    "url": "https://pcstationlb.com/products/viewsonic-vx27g58-2k-10-27-qhd-210hz-fast-ips-gaming-monitor",
+    "title": "ViewSonic VX27G58-2K-10 27″ QHD Fast IPS, 200 Hz native / 210 Hz OC",
+    "price": "167.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "PC Station LB",
+    "read_at": "2026-12-05T14:41:09Z"
+   },
+   {
+    "turn": 5,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://primeleb.com/product/cepter-atilius-x1-v2-c27atiliusx12-27-qhd-144hz-gaming-monitor",
+    "title": "Cepter Atilius X1 V2 27″ QHD 144 Hz",
+    "price": "165.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "PrimeLeb",
+    "read_at": "2026-12-05T14:41:44Z"
+   }
+  ]
+ }
+}

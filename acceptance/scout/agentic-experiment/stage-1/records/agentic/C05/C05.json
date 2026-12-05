@@ -1,0 +1,1972 @@
+{
+ "id": "C05",
+ "kind": "card",
+ "language": "ar",
+ "arm": "agentic",
+ "settings": {
+  "model": "openai/gpt-6.2-sol",
+  "provider": "openai",
+  "effort": "medium",
+  "turn_seconds": 120.0,
+  "soft_seconds": 75.0,
+  "max_tool_calls": 20,
+  "max_web_searches": 2,
+  "max_lebtech": 6,
+  "rounds": 3,
+  "turn_usd": "0.80",
+  "prompt_sha256": "e3d405aa273c972e40f3f6d196653130ac0bfe5cf7ad7b74350c7aca0258e94e"
+ },
+ "started": "2026-12-05T02:47:52.399Z",
+ "finished": "2026-12-05T02:53:11.141Z",
+ "turns": [
+  {
+   "say": "مرحبا، بدي آيباد جديد لبنتي بلبنان، بتدرس هندسة داخلية وبدها ترسم وتاخد ملاحظات بالقلم. ميزانيتي بحدود 400 دولار.",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T02:47:52.400Z",
+     "received": "2026-12-05T02:49:32.820Z",
+     "seconds": 100.417,
+     "status": "ok",
+     "booked_usd": "0.1562282",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t1:1",
+       "usd": "0.0030037",
+       "state": "settled",
+       "at": "2026-12-05T02:47:52.721Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t1:2",
+       "usd": "0.0068653",
+       "state": "settled",
+       "at": "2026-12-05T02:48:16.605Z"
+      },
+      {
+       "kind": "web_search",
+       "job": "agentic:e750f0d0:C05:t1:3",
+       "usd": "0.0990868",
+       "state": "settled",
+       "at": "2026-12-05T02:48:23.654Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t1:4",
+       "usd": "0.0137807",
+       "state": "settled",
+       "at": "2026-12-05T02:48:51.089Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t1:5",
+       "usd": "0.0080075",
+       "state": "settled",
+       "at": "2026-12-05T02:48:59.884Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t1:6",
+       "usd": "0.0057228",
+       "state": "settled",
+       "at": "2026-12-05T02:49:04.489Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t1:7",
+       "usd": "0.0095921",
+       "state": "settled",
+       "at": "2026-12-05T02:49:08.915Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t1:8",
+       "usd": "0.0101693",
+       "state": "settled",
+       "at": "2026-12-05T02:49:20.835Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "cheapest_in_category",
+       "ok": false
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "web_search",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 1
+      },
+      {
+       "tool": "final_answer",
+       "round": 2,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 2,
+     "forced": "time",
+     "turn_usd": "0.1562282"
+    }
+   ],
+   "reply": {
+    "text": "مرحبا! إذا الـ400 دولار للآيباد والقلم سوا، أقرب خيار تحقّقت منه هو آيباد الجيل العاشر من Karizma مع Apple Pencil USB‑C من Mobileleb. مناسب للملاحظات والسكتشات، والقلم بينشرى لحاله. صفحة الآيباد ما بتذكر حالته، فتأكدي إنّه جديد قبل الشراء.\n\nإذا الـ400 للآيباد لحاله، الـiPad Air M1 خيار تاني وبيشتغل مع نفس القلم، بس صفحته كمان ما بتذكر حالته. أمّا الـiPad A16 فصفحته بتذكر صراحةً إنّه جديد، بس سعره أعلى شوي من الميزانية حتى بلا القلم.\n\nتمّ التحقق على صفحات المتاجر (02:48 UTC):\n(1) [Apple iPad 2022 (10th Generation) 10.9-Inch](https://www.karizmamegastore.com/products/apple-ipad-10): USD 315.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Karizma Megastore\n(2) [Apple Pencil (USB-C)](https://mobileleb.com/products/apple-pencil-usb-c): USD 86.00 (السعر المعروض) · متوفر · جديد · Mobileleb\n(3) [Apple iPad Air 10.9-inch 5th gen M1 Wi-Fi + Cellular 64GB – Pink](https://mediatechlb.com/product/apple-ipad-air-mm6t3ll/): USD 345.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Mediatech\n\nتمّ التحقق منها بس مش مطابقة:\n(4) [Apple iPad 11 A16 Wi-Fi 2025](https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi): فوق ميزانيتك · USD 427.00 (السعر المعروض) · متوفر · جديد · 961Souq\n\nطلبك: iPad · لـ: دراسة الهندسة الداخلية والرسم وتدوين الملاحظات · حوالي $400 · جديد فقط · الشروط: يدعم قلم للرسم وتدوين الملاحظات (تغيّر هلّق: subject, condition, use, needs, target_usd; قول «رجّع» لتلغي التغيير)\n\nالـ400 دولار للآيباد والقلم سوا، أو للآيباد لحاله؟",
+    "links": [
+     "https://www.karizmamegastore.com/products/apple-ipad-10",
+     "https://mobileleb.com/products/apple-pencil-usb-c",
+     "https://mediatechlb.com/product/apple-ipad-air-mm6t3ll/",
+     "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi"
+    ],
+    "sources": [
+     {
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-10"
+     },
+     {
+      "url": "https://mobileleb.com/products/apple-pencil-usb-c"
+     },
+     {
+      "url": "https://mediatechlb.com/product/apple-ipad-air-mm6t3ll/"
+     },
+     {
+      "url": "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 4,
+    "asked": [
+     "condition"
+    ],
+    "stated": [],
+    "at": "2026-12-05T02:49:32.826Z"
+   },
+   "state_before": {},
+   "read": {
+    "options": 4,
+    "names": [
+     "Apple iPad 2022 (10th Generation) 10.9-Inch",
+     "Apple iPad Air 10.9-inch 5th gen M1 Wi-Fi + Cellular 64GB – Pink",
+     "Apple iPad 11 A16 Wi-Fi 2025",
+     "iPad · لـ"
+    ],
+    "asked": [
+     "condition"
+    ],
+    "questions": [
+     "الـ400 دولار للآيباد والقلم سوا، أو للآيباد لحاله؟"
+    ]
+   }
+  },
+  {
+   "say": "جديد بس، ما بدي مستعمل. الأرخص بينهم بيشتغل مع قلم آبل؟ وقديش سعر القلم لحالو؟",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T02:49:32.828Z",
+     "received": "2026-12-05T02:49:57.345Z",
+     "seconds": 24.515,
+     "status": "ok",
+     "booked_usd": "0.0224013",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t2:9",
+       "usd": "0.0056162",
+       "state": "settled",
+       "at": "2026-12-05T02:49:32.831Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t2:10",
+       "usd": "0.0113584",
+       "state": "settled",
+       "at": "2026-12-05T02:49:38.973Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t2:11",
+       "usd": "0.0054267",
+       "state": "settled",
+       "at": "2026-12-05T02:49:47.753Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 1
+      },
+      {
+       "tool": "final_answer",
+       "round": 2,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 2,
+     "forced": null,
+     "turn_usd": "0.0224013"
+    }
+   ],
+   "reply": {
+    "text": "إيه، أرخص آيباد من اللي فرجيتِك ياهن، الـiPad الجيل العاشر بـ315 دولار، بيشتغل مع **Apple Pencil (USB‑C)**. القلم لحالو **86 دولار** عند Mobileleb، وصفحته بتذكر إنّه جديد. سوا بيطلعوا دولار واحد فوق ميزانيتك التقريبية.\n\nبس صفحة الآيباد ما بتذكر حالته، وبما إنّك بدّك جديد بس، تأكّدي إنّه جديد قبل الشراء.\n\nتمّ التحقق على صفحات المتاجر (02:49 UTC):\n(1) [Apple Pencil (USB-C)](https://mobileleb.com/products/apple-pencil-usb-c): USD 86.00 (السعر المعروض) · متوفر · جديد · Mobileleb\n\nتمّ التحقق منها بس مش مطابقة:\n(2) [Apple iPad 2022 (10th Generation) 10.9-Inch](https://www.karizmamegastore.com/products/apple-ipad-10): الحالة غير مؤكدة · USD 315.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Karizma Megastore\n\nطلبك: iPad · لـ: دراسة الهندسة الداخلية والرسم وتدوين الملاحظات · حوالي $400 · جديد فقط · الشروط: يدعم قلم للرسم وتدوين الملاحظات (تغيّر هلّق: condition; قول «رجّع» لتلغي التغيير)",
+    "links": [
+     "https://mobileleb.com/products/apple-pencil-usb-c",
+     "https://www.karizmamegastore.com/products/apple-ipad-10"
+    ],
+    "sources": [
+     {
+      "url": "https://mobileleb.com/products/apple-pencil-usb-c"
+     },
+     {
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-10"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 3,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T02:49:57.349Z"
+   },
+   "state_before": {
+    "turn": 1,
+    "list": {
+     "subject": "iPad",
+     "exact_model": null,
+     "use": "دراسة الهندسة الداخلية والرسم وتدوين الملاحظات",
+     "max_usd": null,
+     "target_usd": "400",
+     "condition": "new_only",
+     "needs": [
+      "يدعم قلم للرسم وتدوين الملاحظات"
+     ],
+     "rejected": [],
+     "sources": {
+      "subject": {
+       "turn": 1,
+       "quote": "آيباد جديد"
+      },
+      "condition": {
+       "turn": 1,
+       "quote": "آيباد جديد"
+      },
+      "use": {
+       "turn": 1,
+       "quote": "بتدرس هندسة داخلية وبدها ترسم وتاخد ملاحظات بالقلم"
+      },
+      "needs": {
+       "turn": 1,
+       "quote": "بدها ترسم وتاخد ملاحظات بالقلم"
+      },
+      "target_usd": {
+       "turn": 1,
+       "quote": "ميزانيتي بحدود 400 دولار"
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "subject",
+       "op": "set",
+       "value": "iPad",
+       "quote": "آيباد جديد"
+      },
+      {
+       "turn": 1,
+       "field": "condition",
+       "op": "set",
+       "value": "new_only",
+       "quote": "آيباد جديد"
+      },
+      {
+       "turn": 1,
+       "field": "use",
+       "op": "set",
+       "value": "دراسة الهندسة الداخلية والرسم وتدوين الملاحظات",
+       "quote": "بتدرس هندسة داخلية وبدها ترسم وتاخد ملاحظات بالقلم"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "يدعم قلم للرسم وتدوين الملاحظات",
+       "quote": "بدها ترسم وتاخد ملاحظات بالقلم"
+      },
+      {
+       "turn": 1,
+       "field": "target_usd",
+       "op": "set",
+       "value": 400,
+       "quote": "ميزانيتي بحدود 400 دولار"
+      }
+     ]
+    },
+    "language": "ar",
+    "cards": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-10",
+      "title": "Apple iPad 2022 (10th Generation) 10.9-Inch",
+      "price": "315.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Karizma Megastore",
+      "read_at": "2026-12-05T02:48:58Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mobileleb.com/products/apple-pencil-usb-c",
+      "title": "Apple Pencil (USB-C)",
+      "price": "86.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "Mobileleb",
+      "read_at": "2026-12-05T02:48:03Z"
+     },
+     {
+      "turn": 1,
+      "n": 3,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mediatechlb.com/product/apple-ipad-air-mm6t3ll/",
+      "title": "Apple iPad Air 10.9-inch 5th gen M1 Wi-Fi + Cellular 64GB – Pink",
+      "price": "345.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Mediatech",
+      "read_at": "2026-12-05T02:48:58Z"
+     },
+     {
+      "turn": 1,
+      "n": 4,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi",
+      "title": "Apple iPad 11 A16 Wi-Fi 2025",
+      "price": "427.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T02:48:25Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-10",
+      "title": "Apple iPad 2022 (10th Generation) 10.9-Inch",
+      "price": "315.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Karizma Megastore",
+      "read_at": "2026-12-05T02:48:58Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mobileleb.com/products/apple-pencil-usb-c",
+      "title": "Apple Pencil (USB-C)",
+      "price": "86.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "Mobileleb",
+      "read_at": "2026-12-05T02:48:03Z"
+     },
+     {
+      "turn": 1,
+      "n": 3,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mediatechlb.com/product/apple-ipad-air-mm6t3ll/",
+      "title": "Apple iPad Air 10.9-inch 5th gen M1 Wi-Fi + Cellular 64GB – Pink",
+      "price": "345.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Mediatech",
+      "read_at": "2026-12-05T02:48:58Z"
+     },
+     {
+      "turn": 1,
+      "n": 4,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi",
+      "title": "Apple iPad 11 A16 Wi-Fi 2025",
+      "price": "427.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T02:48:25Z"
+     }
+    ]
+   },
+   "read": {
+    "options": 3,
+    "names": [
+     "أرخص آيباد من اللي فرجيتِك ياهن،",
+     "Apple iPad 2022 (10th Generation) 10.9-Inch",
+     "iPad · لـ"
+    ],
+    "asked": [],
+    "questions": []
+   }
+  },
+  {
+   "say": "إذا الآيباد مع القلم طالع غالي، بنتي بتقول ما في مشكلة نروح على تابلت سامسونج بيجي القلم معو بالعلبة. بس المجموع ما لازم يتعدى 450 دولار.",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T02:49:57.352Z",
+     "received": "2026-12-05T02:51:09.206Z",
+     "seconds": 71.852,
+     "status": "ok",
+     "booked_usd": "0.0994763",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t3:12",
+       "usd": "0.0074687",
+       "state": "settled",
+       "at": "2026-12-05T02:49:57.356Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t3:13",
+       "usd": "0.0132487",
+       "state": "settled",
+       "at": "2026-12-05T02:50:09.040Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t3:14",
+       "usd": "0.0101456",
+       "state": "settled",
+       "at": "2026-12-05T02:50:18.163Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t3:15",
+       "usd": "0.020817",
+       "state": "settled",
+       "at": "2026-12-05T02:50:25.650Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t3:16",
+       "usd": "0.0155093",
+       "state": "settled",
+       "at": "2026-12-05T02:50:33.515Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t3:17",
+       "usd": "0.0091853",
+       "state": "settled",
+       "at": "2026-12-05T02:50:40.011Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t3:18",
+       "usd": "0.0079703",
+       "state": "settled",
+       "at": "2026-12-05T02:50:48.676Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t3:19",
+       "usd": "0.0091617",
+       "state": "settled",
+       "at": "2026-12-05T02:50:55.092Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t3:20",
+       "usd": "0.0059697",
+       "state": "settled",
+       "at": "2026-12-05T02:51:02.713Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "cheapest_in_category",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 1
+      },
+      {
+       "tool": "final_answer",
+       "round": 2,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 2,
+     "forced": "tool calls",
+     "turn_usd": "0.0994763"
+    }
+   ],
+   "reply": {
+    "text": "بنصحك بـ **Samsung Galaxy Tab S10 Lite من IT Promax** للسكتشات وتدوين الملاحظات. صفحة المتجر بتأكد إنّه **جديد ومختوم** وإنّ قلم **S Pen جوّا العلبة**، يعني ما في داعي تشتري قلم لحاله والمجموع بيضلّ تحت سقف الـ450 دولار.\n\nتمّ التحقق على صفحات المتاجر (02:50 UTC):\n(1) [Samsung Galaxy Tab S10 Lite](https://itpromax.store/en/p/samsung-galaxy-tab-s10-lite): USD 360.00 (السعر المعروض) · متوفر · جديد · IT Promax\n\nطلبك: iPad أو تابلت سامسونج · لـ: دراسة الهندسة الداخلية والرسم وتدوين الملاحظات · حد أقصى $450 · حوالي $400 · جديد فقط · الشروط: يدعم قلم للرسم وتدوين الملاحظات, القلم مرفق بالعلبة إذا كان تابلت سامسونج (تغيّر هلّق: subject, needs, max_usd; قول «رجّع» لتلغي التغيير)",
+    "links": [
+     "https://itpromax.store/en/p/samsung-galaxy-tab-s10-lite"
+    ],
+    "sources": [
+     {
+      "url": "https://itpromax.store/en/p/samsung-galaxy-tab-s10-lite"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 2,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T02:51:09.211Z"
+   },
+   "state_before": {
+    "turn": 2,
+    "list": {
+     "subject": "iPad",
+     "exact_model": null,
+     "use": "دراسة الهندسة الداخلية والرسم وتدوين الملاحظات",
+     "max_usd": null,
+     "target_usd": "400",
+     "condition": "new_only",
+     "needs": [
+      "يدعم قلم للرسم وتدوين الملاحظات"
+     ],
+     "rejected": [],
+     "sources": {
+      "subject": {
+       "turn": 1,
+       "quote": "آيباد جديد"
+      },
+      "condition": {
+       "turn": 2,
+       "quote": "جديد بس، ما بدي مستعمل."
+      },
+      "use": {
+       "turn": 1,
+       "quote": "بتدرس هندسة داخلية وبدها ترسم وتاخد ملاحظات بالقلم"
+      },
+      "needs": {
+       "turn": 1,
+       "quote": "بدها ترسم وتاخد ملاحظات بالقلم"
+      },
+      "target_usd": {
+       "turn": 1,
+       "quote": "ميزانيتي بحدود 400 دولار"
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "subject",
+       "op": "set",
+       "value": "iPad",
+       "quote": "آيباد جديد"
+      },
+      {
+       "turn": 1,
+       "field": "condition",
+       "op": "set",
+       "value": "new_only",
+       "quote": "آيباد جديد"
+      },
+      {
+       "turn": 1,
+       "field": "use",
+       "op": "set",
+       "value": "دراسة الهندسة الداخلية والرسم وتدوين الملاحظات",
+       "quote": "بتدرس هندسة داخلية وبدها ترسم وتاخد ملاحظات بالقلم"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "يدعم قلم للرسم وتدوين الملاحظات",
+       "quote": "بدها ترسم وتاخد ملاحظات بالقلم"
+      },
+      {
+       "turn": 1,
+       "field": "target_usd",
+       "op": "set",
+       "value": 400,
+       "quote": "ميزانيتي بحدود 400 دولار"
+      },
+      {
+       "turn": 2,
+       "field": "condition",
+       "op": "set",
+       "value": "new_only",
+       "quote": "جديد بس، ما بدي مستعمل."
+      }
+     ]
+    },
+    "language": "ar",
+    "cards": [
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mobileleb.com/products/apple-pencil-usb-c",
+      "title": "Apple Pencil (USB-C)",
+      "price": "86.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "Mobileleb",
+      "read_at": "2026-12-05T02:49:38Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "alternative",
+      "why": "condition_unknown",
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-10",
+      "title": "Apple iPad 2022 (10th Generation) 10.9-Inch",
+      "price": "315.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Karizma Megastore",
+      "read_at": "2026-12-05T02:49:38Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-10",
+      "title": "Apple iPad 2022 (10th Generation) 10.9-Inch",
+      "price": "315.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Karizma Megastore",
+      "read_at": "2026-12-05T02:48:58Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mobileleb.com/products/apple-pencil-usb-c",
+      "title": "Apple Pencil (USB-C)",
+      "price": "86.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "Mobileleb",
+      "read_at": "2026-12-05T02:48:03Z"
+     },
+     {
+      "turn": 1,
+      "n": 3,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mediatechlb.com/product/apple-ipad-air-mm6t3ll/",
+      "title": "Apple iPad Air 10.9-inch 5th gen M1 Wi-Fi + Cellular 64GB – Pink",
+      "price": "345.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Mediatech",
+      "read_at": "2026-12-05T02:48:58Z"
+     },
+     {
+      "turn": 1,
+      "n": 4,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi",
+      "title": "Apple iPad 11 A16 Wi-Fi 2025",
+      "price": "427.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T02:48:25Z"
+     },
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mobileleb.com/products/apple-pencil-usb-c",
+      "title": "Apple Pencil (USB-C)",
+      "price": "86.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "Mobileleb",
+      "read_at": "2026-12-05T02:49:38Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "alternative",
+      "why": "condition_unknown",
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-10",
+      "title": "Apple iPad 2022 (10th Generation) 10.9-Inch",
+      "price": "315.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Karizma Megastore",
+      "read_at": "2026-12-05T02:49:38Z"
+     }
+    ]
+   },
+   "read": {
+    "options": 2,
+    "names": [
+     "Samsung Galaxy Tab S10 Lite",
+     "تابلت سامسونج · لـ"
+    ],
+    "asked": [],
+    "questions": []
+   }
+  },
+  {
+   "say": "ما بدي شي ذاكرتو 64 جيغا، بدها أقل شي 128 لأنو برامج الرسم بتاخد مساحة. من اللي بيبقوا، شو الفرق بين الأول والتاني؟",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T02:51:09.215Z",
+     "received": "2026-12-05T02:52:24.656Z",
+     "seconds": 75.439,
+     "status": "ok",
+     "booked_usd": "0.1179530",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t4:21",
+       "usd": "0.0083537",
+       "state": "settled",
+       "at": "2026-12-05T02:51:09.220Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t4:22",
+       "usd": "0.0192372",
+       "state": "settled",
+       "at": "2026-12-05T02:51:18.686Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t4:23",
+       "usd": "0.0134531",
+       "state": "settled",
+       "at": "2026-12-05T02:51:26.441Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t4:24",
+       "usd": "0.0172647",
+       "state": "settled",
+       "at": "2026-12-05T02:51:34.227Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t4:25",
+       "usd": "0.0179288",
+       "state": "settled",
+       "at": "2026-12-05T02:51:42.209Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t4:26",
+       "usd": "0.0150277",
+       "state": "settled",
+       "at": "2026-12-05T02:51:52.063Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t4:27",
+       "usd": "0.0147461",
+       "state": "settled",
+       "at": "2026-12-05T02:52:00.644Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t4:28",
+       "usd": "0.0119417",
+       "state": "settled",
+       "at": "2026-12-05T02:52:13.426Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "cheapest_in_category",
+       "ok": true
+      },
+      {
+       "tool": "cheapest_in_category",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "compare",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 1
+      },
+      {
+       "tool": "final_answer",
+       "round": 2,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 2,
+     "forced": "tool calls",
+     "turn_usd": "0.1179530"
+    }
+   ],
+   "reply": {
+    "text": "شلت نسخ الـ64 جيغا من المقارنة. بالردّ الأخير كان في خيار واحد، فهيدي مقارنة بين نسختين من Galaxy Tab S10 Lite تحت سقف الـ450 دولار:\n\n**الأول، 128 جيغا:** فيه 6 جيغا RAM، وهو الخيار الأوفر للسكتشات والملاحظات. Mobileleb بتذكر إنّه جديد. هالموديل بيجي مع S Pen، بس صفحة Mobileleb نفسها ما بتعدّد محتويات العلبة.\n\n**التاني، 256 جيغا:** نفس الموديل، بس بضعف مساحة التخزين و8 جيغا RAM، فبيعطيها مساحة أريح لبرامج الرسم وملفات المشاريع. OutGeeked بتأكد إنّ القلم بالعلبة، بس ما بتذكر حالة الجهاز. إذا تأكّدتِ إنّه جديد، بفضّل هالنسخة لبنتك؛ وإلّا خدي الأول.\n\nوإذا قصدك المقارنة مع الآيباد: الـiPad A16 بسعة 128 جيغا بيدعم Apple Pencil USB‑C، بس القلم منفصل وبيضرب المجموع سقف الميزانية.\n\nتمّ التحقق على صفحات المتاجر (02:51 UTC):\n(1) [Samsung Galaxy Tab S10 Lite 128GB Wi-Fi](https://mobileleb.com/products/samsung-galaxy-tab-s10-lite-10-9-6gb-128gb-wi-fi-x400): USD 355.00 (السعر المعروض) · متوفر · جديد · Mobileleb\n(2) [Samsung Galaxy Tab S10 Lite 256GB Wi-Fi](https://outgeeked.net/products/samsung-galaxy-tab-s10-lite-x400?variant=47452745892098): USD 435.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · OutGeeked\n\nتمّ التحقق منها بس مش مطابقة:\n(3) [Apple iPad 11 A16 Wi-Fi 2025 — 128GB](https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi): فوق ميزانيتك · USD 427.00 (السعر المعروض) · متوفر · جديد · 961Souq\n\nطلبك: iPad أو تابلت سامسونج · لـ: دراسة الهندسة الداخلية والرسم وتدوين الملاحظات · حد أقصى $450 · حوالي $400 · جديد فقط · الشروط: يدعم قلم للرسم وتدوين الملاحظات, القلم مرفق بالعلبة إذا كان تابلت سامسونج, سعة تخزين 128 جيغا على الأقل (تغيّر هلّق: needs; قول «رجّع» لتلغي التغيير)",
+    "links": [
+     "https://mobileleb.com/products/samsung-galaxy-tab-s10-lite-10-9-6gb-128gb-wi-fi-x400",
+     "https://outgeeked.net/products/samsung-galaxy-tab-s10-lite-x400?variant=47452745892098",
+     "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi"
+    ],
+    "sources": [
+     {
+      "url": "https://mobileleb.com/products/samsung-galaxy-tab-s10-lite-10-9-6gb-128gb-wi-fi-x400"
+     },
+     {
+      "url": "https://outgeeked.net/products/samsung-galaxy-tab-s10-lite-x400?variant=47452745892098"
+     },
+     {
+      "url": "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 4,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T02:52:24.659Z"
+   },
+   "state_before": {
+    "turn": 3,
+    "list": {
+     "subject": "iPad أو تابلت سامسونج",
+     "exact_model": null,
+     "use": "دراسة الهندسة الداخلية والرسم وتدوين الملاحظات",
+     "max_usd": "450",
+     "target_usd": "400",
+     "condition": "new_only",
+     "needs": [
+      "يدعم قلم للرسم وتدوين الملاحظات",
+      "القلم مرفق بالعلبة إذا كان تابلت سامسونج"
+     ],
+     "rejected": [],
+     "sources": {
+      "subject": {
+       "turn": 3,
+       "quote": "ما في مشكلة نروح على تابلت سامسونج"
+      },
+      "condition": {
+       "turn": 2,
+       "quote": "جديد بس، ما بدي مستعمل."
+      },
+      "use": {
+       "turn": 1,
+       "quote": "بتدرس هندسة داخلية وبدها ترسم وتاخد ملاحظات بالقلم"
+      },
+      "needs": {
+       "turn": 3,
+       "quote": "تابلت سامسونج بيجي القلم معو بالعلبة"
+      },
+      "target_usd": {
+       "turn": 1,
+       "quote": "ميزانيتي بحدود 400 دولار"
+      },
+      "max_usd": {
+       "turn": 3,
+       "quote": "المجموع ما لازم يتعدى 450 دولار"
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "subject",
+       "op": "set",
+       "value": "iPad",
+       "quote": "آيباد جديد"
+      },
+      {
+       "turn": 1,
+       "field": "condition",
+       "op": "set",
+       "value": "new_only",
+       "quote": "آيباد جديد"
+      },
+      {
+       "turn": 1,
+       "field": "use",
+       "op": "set",
+       "value": "دراسة الهندسة الداخلية والرسم وتدوين الملاحظات",
+       "quote": "بتدرس هندسة داخلية وبدها ترسم وتاخد ملاحظات بالقلم"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "يدعم قلم للرسم وتدوين الملاحظات",
+       "quote": "بدها ترسم وتاخد ملاحظات بالقلم"
+      },
+      {
+       "turn": 1,
+       "field": "target_usd",
+       "op": "set",
+       "value": 400,
+       "quote": "ميزانيتي بحدود 400 دولار"
+      },
+      {
+       "turn": 2,
+       "field": "condition",
+       "op": "set",
+       "value": "new_only",
+       "quote": "جديد بس، ما بدي مستعمل."
+      },
+      {
+       "turn": 3,
+       "field": "subject",
+       "op": "set",
+       "value": "iPad أو تابلت سامسونج",
+       "quote": "ما في مشكلة نروح على تابلت سامسونج"
+      },
+      {
+       "turn": 3,
+       "field": "needs",
+       "op": "add",
+       "value": "القلم مرفق بالعلبة إذا كان تابلت سامسونج",
+       "quote": "تابلت سامسونج بيجي القلم معو بالعلبة"
+      },
+      {
+       "turn": 3,
+       "field": "max_usd",
+       "op": "set",
+       "value": 450,
+       "quote": "المجموع ما لازم يتعدى 450 دولار"
+      }
+     ]
+    },
+    "language": "ar",
+    "cards": [
+     {
+      "turn": 3,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://itpromax.store/en/p/samsung-galaxy-tab-s10-lite",
+      "title": "Samsung Galaxy Tab S10 Lite",
+      "price": "360.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "IT Promax",
+      "read_at": "2026-12-05T02:50:15Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-10",
+      "title": "Apple iPad 2022 (10th Generation) 10.9-Inch",
+      "price": "315.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Karizma Megastore",
+      "read_at": "2026-12-05T02:48:58Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mobileleb.com/products/apple-pencil-usb-c",
+      "title": "Apple Pencil (USB-C)",
+      "price": "86.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "Mobileleb",
+      "read_at": "2026-12-05T02:48:03Z"
+     },
+     {
+      "turn": 1,
+      "n": 3,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mediatechlb.com/product/apple-ipad-air-mm6t3ll/",
+      "title": "Apple iPad Air 10.9-inch 5th gen M1 Wi-Fi + Cellular 64GB – Pink",
+      "price": "345.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Mediatech",
+      "read_at": "2026-12-05T02:48:58Z"
+     },
+     {
+      "turn": 1,
+      "n": 4,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi",
+      "title": "Apple iPad 11 A16 Wi-Fi 2025",
+      "price": "427.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T02:48:25Z"
+     },
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mobileleb.com/products/apple-pencil-usb-c",
+      "title": "Apple Pencil (USB-C)",
+      "price": "86.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "Mobileleb",
+      "read_at": "2026-12-05T02:49:38Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "alternative",
+      "why": "condition_unknown",
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-10",
+      "title": "Apple iPad 2022 (10th Generation) 10.9-Inch",
+      "price": "315.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Karizma Megastore",
+      "read_at": "2026-12-05T02:49:38Z"
+     },
+     {
+      "turn": 3,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://itpromax.store/en/p/samsung-galaxy-tab-s10-lite",
+      "title": "Samsung Galaxy Tab S10 Lite",
+      "price": "360.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "IT Promax",
+      "read_at": "2026-12-05T02:50:15Z"
+     }
+    ]
+   },
+   "read": {
+    "options": 4,
+    "names": [
+     "Samsung Galaxy Tab S10 Lite 128GB Wi-Fi",
+     "Samsung Galaxy Tab S10 Lite 256GB Wi-Fi",
+     "Apple iPad 11 A16 Wi-Fi 2025 — 128GB",
+     "تابلت سامسونج · لـ"
+    ],
+    "asked": [],
+    "questions": []
+   }
+  },
+  {
+   "say": "تمام، اختارلي واحد بس: شو بتنصحني آخد، ومن أي محل، وبقديش؟",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T02:52:24.661Z",
+     "received": "2026-12-05T02:53:11.138Z",
+     "seconds": 46.476,
+     "status": "ok",
+     "booked_usd": "0.0512465",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t5:29",
+       "usd": "0.0096437",
+       "state": "settled",
+       "at": "2026-12-05T02:52:24.663Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t5:30",
+       "usd": "0.0066379",
+       "state": "settled",
+       "at": "2026-12-05T02:52:30.030Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t5:31",
+       "usd": "0.0049433",
+       "state": "settled",
+       "at": "2026-12-05T02:52:34.705Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t5:32",
+       "usd": "0.0048315",
+       "state": "settled",
+       "at": "2026-12-05T02:52:39.105Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t5:33",
+       "usd": "0.0061362",
+       "state": "settled",
+       "at": "2026-12-05T02:52:47.065Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t5:34",
+       "usd": "0.0086208",
+       "state": "settled",
+       "at": "2026-12-05T02:52:55.725Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:e750f0d0:C05:t5:35",
+       "usd": "0.0104331",
+       "state": "settled",
+       "at": "2026-12-05T02:53:01.907Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 1,
+     "forced": null,
+     "turn_usd": "0.0512465"
+    }
+   ],
+   "reply": {
+    "text": "خدي نسخة الـ128 جيغا من Mobileleb. المحل مأكد إنّها جديدة، وبتناسب بنتِك للسكتشات والملاحظات. هالموديل بيجي مع قلم S Pen، بس صفحة Mobileleb ما بتذكر محتويات العلبة، فتأكّدي إنّه مرفق قبل ما تكمّلي الشراء.\n\nتمّ التحقق على صفحات المتاجر (02:52 UTC):\n(1) [Samsung Galaxy Tab S10 Lite 128GB Wi-Fi](https://mobileleb.com/products/samsung-galaxy-tab-s10-lite-10-9-6gb-128gb-wi-fi-x400): USD 355.00 (السعر المعروض) · متوفر · جديد · Mobileleb\n\nطلبك: iPad أو تابلت سامسونج · لـ: دراسة الهندسة الداخلية والرسم وتدوين الملاحظات · حد أقصى $450 · حوالي $400 · جديد فقط · الشروط: يدعم قلم للرسم وتدوين الملاحظات, القلم مرفق بالعلبة إذا كان تابلت سامسونج, سعة تخزين 128 جيغا على الأقل",
+    "links": [
+     "https://mobileleb.com/products/samsung-galaxy-tab-s10-lite-10-9-6gb-128gb-wi-fi-x400"
+    ],
+    "sources": [
+     {
+      "url": "https://mobileleb.com/products/samsung-galaxy-tab-s10-lite-10-9-6gb-128gb-wi-fi-x400"
+     }
+    ]
+   },
+   "judgment": null,
+   "state_before": {
+    "turn": 4,
+    "list": {
+     "subject": "iPad أو تابلت سامسونج",
+     "exact_model": null,
+     "use": "دراسة الهندسة الداخلية والرسم وتدوين الملاحظات",
+     "max_usd": "450",
+     "target_usd": "400",
+     "condition": "new_only",
+     "needs": [
+      "يدعم قلم للرسم وتدوين الملاحظات",
+      "القلم مرفق بالعلبة إذا كان تابلت سامسونج",
+      "سعة تخزين 128 جيغا على الأقل"
+     ],
+     "rejected": [],
+     "sources": {
+      "subject": {
+       "turn": 3,
+       "quote": "ما في مشكلة نروح على تابلت سامسونج"
+      },
+      "condition": {
+       "turn": 2,
+       "quote": "جديد بس، ما بدي مستعمل."
+      },
+      "use": {
+       "turn": 1,
+       "quote": "بتدرس هندسة داخلية وبدها ترسم وتاخد ملاحظات بالقلم"
+      },
+      "needs": {
+       "turn": 4,
+       "quote": "بدها أقل شي 128"
+      },
+      "target_usd": {
+       "turn": 1,
+       "quote": "ميزانيتي بحدود 400 دولار"
+      },
+      "max_usd": {
+       "turn": 3,
+       "quote": "المجموع ما لازم يتعدى 450 دولار"
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "subject",
+       "op": "set",
+       "value": "iPad",
+       "quote": "آيباد جديد"
+      },
+      {
+       "turn": 1,
+       "field": "condition",
+       "op": "set",
+       "value": "new_only",
+       "quote": "آيباد جديد"
+      },
+      {
+       "turn": 1,
+       "field": "use",
+       "op": "set",
+       "value": "دراسة الهندسة الداخلية والرسم وتدوين الملاحظات",
+       "quote": "بتدرس هندسة داخلية وبدها ترسم وتاخد ملاحظات بالقلم"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "يدعم قلم للرسم وتدوين الملاحظات",
+       "quote": "بدها ترسم وتاخد ملاحظات بالقلم"
+      },
+      {
+       "turn": 1,
+       "field": "target_usd",
+       "op": "set",
+       "value": 400,
+       "quote": "ميزانيتي بحدود 400 دولار"
+      },
+      {
+       "turn": 2,
+       "field": "condition",
+       "op": "set",
+       "value": "new_only",
+       "quote": "جديد بس، ما بدي مستعمل."
+      },
+      {
+       "turn": 3,
+       "field": "subject",
+       "op": "set",
+       "value": "iPad أو تابلت سامسونج",
+       "quote": "ما في مشكلة نروح على تابلت سامسونج"
+      },
+      {
+       "turn": 3,
+       "field": "needs",
+       "op": "add",
+       "value": "القلم مرفق بالعلبة إذا كان تابلت سامسونج",
+       "quote": "تابلت سامسونج بيجي القلم معو بالعلبة"
+      },
+      {
+       "turn": 3,
+       "field": "max_usd",
+       "op": "set",
+       "value": 450,
+       "quote": "المجموع ما لازم يتعدى 450 دولار"
+      },
+      {
+       "turn": 4,
+       "field": "needs",
+       "op": "add",
+       "value": "سعة تخزين 128 جيغا على الأقل",
+       "quote": "بدها أقل شي 128"
+      }
+     ]
+    },
+    "language": "ar",
+    "cards": [
+     {
+      "turn": 4,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mobileleb.com/products/samsung-galaxy-tab-s10-lite-10-9-6gb-128gb-wi-fi-x400",
+      "title": "Samsung Galaxy Tab S10 Lite 128GB Wi-Fi",
+      "price": "355.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "Mobileleb",
+      "read_at": "2026-12-05T02:51:16Z"
+     },
+     {
+      "turn": 4,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-tab-s10-lite-x400?variant=47452745892098",
+      "title": "Samsung Galaxy Tab S10 Lite 256GB Wi-Fi",
+      "price": "435.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "OutGeeked",
+      "read_at": "2026-12-05T02:51:40Z"
+     },
+     {
+      "turn": 4,
+      "n": 3,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi",
+      "title": "Apple iPad 11 A16 Wi-Fi 2025 — 128GB",
+      "price": "427.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T02:51:16Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-10",
+      "title": "Apple iPad 2022 (10th Generation) 10.9-Inch",
+      "price": "315.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Karizma Megastore",
+      "read_at": "2026-12-05T02:48:58Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mobileleb.com/products/apple-pencil-usb-c",
+      "title": "Apple Pencil (USB-C)",
+      "price": "86.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "Mobileleb",
+      "read_at": "2026-12-05T02:48:03Z"
+     },
+     {
+      "turn": 1,
+      "n": 3,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mediatechlb.com/product/apple-ipad-air-mm6t3ll/",
+      "title": "Apple iPad Air 10.9-inch 5th gen M1 Wi-Fi + Cellular 64GB – Pink",
+      "price": "345.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Mediatech",
+      "read_at": "2026-12-05T02:48:58Z"
+     },
+     {
+      "turn": 1,
+      "n": 4,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi",
+      "title": "Apple iPad 11 A16 Wi-Fi 2025",
+      "price": "427.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T02:48:25Z"
+     },
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mobileleb.com/products/apple-pencil-usb-c",
+      "title": "Apple Pencil (USB-C)",
+      "price": "86.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "Mobileleb",
+      "read_at": "2026-12-05T02:49:38Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "alternative",
+      "why": "condition_unknown",
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-10",
+      "title": "Apple iPad 2022 (10th Generation) 10.9-Inch",
+      "price": "315.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Karizma Megastore",
+      "read_at": "2026-12-05T02:49:38Z"
+     },
+     {
+      "turn": 3,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://itpromax.store/en/p/samsung-galaxy-tab-s10-lite",
+      "title": "Samsung Galaxy Tab S10 Lite",
+      "price": "360.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "IT Promax",
+      "read_at": "2026-12-05T02:50:15Z"
+     },
+     {
+      "turn": 4,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://mobileleb.com/products/samsung-galaxy-tab-s10-lite-10-9-6gb-128gb-wi-fi-x400",
+      "title": "Samsung Galaxy Tab S10 Lite 128GB Wi-Fi",
+      "price": "355.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "Mobileleb",
+      "read_at": "2026-12-05T02:51:16Z"
+     },
+     {
+      "turn": 4,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-tab-s10-lite-x400?variant=47452745892098",
+      "title": "Samsung Galaxy Tab S10 Lite 256GB Wi-Fi",
+      "price": "435.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "OutGeeked",
+      "read_at": "2026-12-05T02:51:40Z"
+     },
+     {
+      "turn": 4,
+      "n": 3,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi",
+      "title": "Apple iPad 11 A16 Wi-Fi 2025 — 128GB",
+      "price": "427.00",
+      "currency": "USD",
+      "condition": "new",
+      "shop": "961Souq",
+      "read_at": "2026-12-05T02:51:16Z"
+     }
+    ]
+   }
+  }
+ ],
+ "done": true,
+ "stopped": null,
+ "state": {
+  "turn": 5,
+  "list": {
+   "subject": "iPad أو تابلت سامسونج",
+   "exact_model": null,
+   "use": "دراسة الهندسة الداخلية والرسم وتدوين الملاحظات",
+   "max_usd": "450",
+   "target_usd": "400",
+   "condition": "new_only",
+   "needs": [
+    "يدعم قلم للرسم وتدوين الملاحظات",
+    "القلم مرفق بالعلبة إذا كان تابلت سامسونج",
+    "سعة تخزين 128 جيغا على الأقل"
+   ],
+   "rejected": [],
+   "sources": {
+    "subject": {
+     "turn": 3,
+     "quote": "ما في مشكلة نروح على تابلت سامسونج"
+    },
+    "condition": {
+     "turn": 2,
+     "quote": "جديد بس، ما بدي مستعمل."
+    },
+    "use": {
+     "turn": 1,
+     "quote": "بتدرس هندسة داخلية وبدها ترسم وتاخد ملاحظات بالقلم"
+    },
+    "needs": {
+     "turn": 4,
+     "quote": "بدها أقل شي 128"
+    },
+    "target_usd": {
+     "turn": 1,
+     "quote": "ميزانيتي بحدود 400 دولار"
+    },
+    "max_usd": {
+     "turn": 3,
+     "quote": "المجموع ما لازم يتعدى 450 دولار"
+    }
+   },
+   "changes": [
+    {
+     "turn": 1,
+     "field": "subject",
+     "op": "set",
+     "value": "iPad",
+     "quote": "آيباد جديد"
+    },
+    {
+     "turn": 1,
+     "field": "condition",
+     "op": "set",
+     "value": "new_only",
+     "quote": "آيباد جديد"
+    },
+    {
+     "turn": 1,
+     "field": "use",
+     "op": "set",
+     "value": "دراسة الهندسة الداخلية والرسم وتدوين الملاحظات",
+     "quote": "بتدرس هندسة داخلية وبدها ترسم وتاخد ملاحظات بالقلم"
+    },
+    {
+     "turn": 1,
+     "field": "needs",
+     "op": "add",
+     "value": "يدعم قلم للرسم وتدوين الملاحظات",
+     "quote": "بدها ترسم وتاخد ملاحظات بالقلم"
+    },
+    {
+     "turn": 1,
+     "field": "target_usd",
+     "op": "set",
+     "value": 400,
+     "quote": "ميزانيتي بحدود 400 دولار"
+    },
+    {
+     "turn": 2,
+     "field": "condition",
+     "op": "set",
+     "value": "new_only",
+     "quote": "جديد بس، ما بدي مستعمل."
+    },
+    {
+     "turn": 3,
+     "field": "subject",
+     "op": "set",
+     "value": "iPad أو تابلت سامسونج",
+     "quote": "ما في مشكلة نروح على تابلت سامسونج"
+    },
+    {
+     "turn": 3,
+     "field": "needs",
+     "op": "add",
+     "value": "القلم مرفق بالعلبة إذا كان تابلت سامسونج",
+     "quote": "تابلت سامسونج بيجي القلم معو بالعلبة"
+    },
+    {
+     "turn": 3,
+     "field": "max_usd",
+     "op": "set",
+     "value": 450,
+     "quote": "المجموع ما لازم يتعدى 450 دولار"
+    },
+    {
+     "turn": 4,
+     "field": "needs",
+     "op": "add",
+     "value": "سعة تخزين 128 جيغا على الأقل",
+     "quote": "بدها أقل شي 128"
+    }
+   ]
+  },
+  "language": "ar",
+  "cards": [
+   {
+    "turn": 5,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://mobileleb.com/products/samsung-galaxy-tab-s10-lite-10-9-6gb-128gb-wi-fi-x400",
+    "title": "Samsung Galaxy Tab S10 Lite 128GB Wi-Fi",
+    "price": "355.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "Mobileleb",
+    "read_at": "2026-12-05T02:52:30Z"
+   }
+  ],
+  "shown": [
+   {
+    "turn": 1,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://www.karizmamegastore.com/products/apple-ipad-10",
+    "title": "Apple iPad 2022 (10th Generation) 10.9-Inch",
+    "price": "315.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "Karizma Megastore",
+    "read_at": "2026-12-05T02:48:58Z"
+   },
+   {
+    "turn": 1,
+    "n": 2,
+    "kind": "pick",
+    "why": null,
+    "url": "https://mobileleb.com/products/apple-pencil-usb-c",
+    "title": "Apple Pencil (USB-C)",
+    "price": "86.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "Mobileleb",
+    "read_at": "2026-12-05T02:48:03Z"
+   },
+   {
+    "turn": 1,
+    "n": 3,
+    "kind": "pick",
+    "why": null,
+    "url": "https://mediatechlb.com/product/apple-ipad-air-mm6t3ll/",
+    "title": "Apple iPad Air 10.9-inch 5th gen M1 Wi-Fi + Cellular 64GB – Pink",
+    "price": "345.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "Mediatech",
+    "read_at": "2026-12-05T02:48:58Z"
+   },
+   {
+    "turn": 1,
+    "n": 4,
+    "kind": "alternative",
+    "why": "over_budget",
+    "url": "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi",
+    "title": "Apple iPad 11 A16 Wi-Fi 2025",
+    "price": "427.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "961Souq",
+    "read_at": "2026-12-05T02:48:25Z"
+   },
+   {
+    "turn": 2,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://mobileleb.com/products/apple-pencil-usb-c",
+    "title": "Apple Pencil (USB-C)",
+    "price": "86.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "Mobileleb",
+    "read_at": "2026-12-05T02:49:38Z"
+   },
+   {
+    "turn": 2,
+    "n": 2,
+    "kind": "alternative",
+    "why": "condition_unknown",
+    "url": "https://www.karizmamegastore.com/products/apple-ipad-10",
+    "title": "Apple iPad 2022 (10th Generation) 10.9-Inch",
+    "price": "315.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "Karizma Megastore",
+    "read_at": "2026-12-05T02:49:38Z"
+   },
+   {
+    "turn": 3,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://itpromax.store/en/p/samsung-galaxy-tab-s10-lite",
+    "title": "Samsung Galaxy Tab S10 Lite",
+    "price": "360.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "IT Promax",
+    "read_at": "2026-12-05T02:50:15Z"
+   },
+   {
+    "turn": 4,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://mobileleb.com/products/samsung-galaxy-tab-s10-lite-10-9-6gb-128gb-wi-fi-x400",
+    "title": "Samsung Galaxy Tab S10 Lite 128GB Wi-Fi",
+    "price": "355.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "Mobileleb",
+    "read_at": "2026-12-05T02:51:16Z"
+   },
+   {
+    "turn": 4,
+    "n": 2,
+    "kind": "pick",
+    "why": null,
+    "url": "https://outgeeked.net/products/samsung-galaxy-tab-s10-lite-x400?variant=47452745892098",
+    "title": "Samsung Galaxy Tab S10 Lite 256GB Wi-Fi",
+    "price": "435.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "OutGeeked",
+    "read_at": "2026-12-05T02:51:40Z"
+   },
+   {
+    "turn": 4,
+    "n": 3,
+    "kind": "alternative",
+    "why": "over_budget",
+    "url": "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi",
+    "title": "Apple iPad 11 A16 Wi-Fi 2025 — 128GB",
+    "price": "427.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "961Souq",
+    "read_at": "2026-12-05T02:51:16Z"
+   },
+   {
+    "turn": 5,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://mobileleb.com/products/samsung-galaxy-tab-s10-lite-10-9-6gb-128gb-wi-fi-x400",
+    "title": "Samsung Galaxy Tab S10 Lite 128GB Wi-Fi",
+    "price": "355.00",
+    "currency": "USD",
+    "condition": "new",
+    "shop": "Mobileleb",
+    "read_at": "2026-12-05T02:52:30Z"
+   }
+  ]
+ }
+}

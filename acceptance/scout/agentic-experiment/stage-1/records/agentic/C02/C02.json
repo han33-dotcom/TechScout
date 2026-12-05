@@ -1,0 +1,1827 @@
+{
+ "id": "C02",
+ "kind": "card",
+ "language": "en",
+ "arm": "agentic",
+ "settings": {
+  "model": "openai/gpt-6.2-sol",
+  "provider": "openai",
+  "effort": "medium",
+  "turn_seconds": 120.0,
+  "soft_seconds": 75.0,
+  "max_tool_calls": 20,
+  "max_web_searches": 2,
+  "max_lebtech": 6,
+  "rounds": 3,
+  "turn_usd": "0.80",
+  "prompt_sha256": "e3d405aa273c972e40f3f6d196653130ac0bfe5cf7ad7b74350c7aca0258e94e"
+ },
+ "started": "2026-12-05T02:07:01.402Z",
+ "finished": "2026-12-05T02:12:55.776Z",
+ "turns": [
+  {
+   "say": "Hi, I'm in Lebanon and my phone just died on me. I want something with a really good camera, under $500. Used is fine if it's in good condition.",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T02:07:01.402Z",
+     "received": "2026-12-05T02:08:22.472Z",
+     "seconds": 81.068,
+     "status": "ok",
+     "booked_usd": "0.1544211",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t1:1",
+       "usd": "0.0027562",
+       "state": "settled",
+       "at": "2026-12-05T02:07:01.763Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t1:2",
+       "usd": "0.0064992",
+       "state": "settled",
+       "at": "2026-12-05T02:07:29.721Z"
+      },
+      {
+       "kind": "web_search",
+       "job": "agentic:a0317618:C02:t1:3",
+       "usd": "0.0592923",
+       "state": "settled",
+       "at": "2026-12-05T02:07:36.669Z"
+      },
+      {
+       "kind": "web_search",
+       "job": "agentic:a0317618:C02:t1:4",
+       "usd": "0.0585018",
+       "state": "settled",
+       "at": "2026-12-05T02:07:36.677Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t1:5",
+       "usd": "0.0069644",
+       "state": "settled",
+       "at": "2026-12-05T02:07:51.577Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t1:6",
+       "usd": "0.0056672",
+       "state": "settled",
+       "at": "2026-12-05T02:08:02.214Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t1:7",
+       "usd": "0.0065742",
+       "state": "settled",
+       "at": "2026-12-05T02:08:10.189Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t1:8",
+       "usd": "0.0081658",
+       "state": "settled",
+       "at": "2026-12-05T02:08:14.656Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "cheapest_in_category",
+       "ok": false
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "web_search",
+       "ok": true
+      },
+      {
+       "tool": "web_search",
+       "ok": true
+      },
+      {
+       "tool": "get_product_prices",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 1,
+     "forced": null,
+     "turn_usd": "0.1544211"
+    }
+   ],
+   "reply": {
+    "text": "I’d go with the iPhone 13 Pro if the camera is your top priority, especially for video and zoom. The Galaxy A56 is the cheaper Android option for everyday photos. Both shops describe their phones as used in like-new condition. Before buying the iPhone, check the battery health of the exact unit—the shop lists 85%–95%.\n\nChecked on the shop pages (02:08 UTC):\n(1) [Used iPhone 13 Pro Fully Tested | Apple Lebanon | IT Promax](https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested): USD 480.00 (listed price) · in stock · used · IT Promax\n(2) [USED |Samsung Galaxy A56 8GB 256GB - CTECH](https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/): USD 300.00 (listed price) · in stock · used · ctech-store.com · seller not in our reviewed list\n\nYour list: phone · max $500 · used or refurbished OK · needs: really good camera (changed now: subject, max_usd, needs, condition; say \"undo\" to take a change back)",
+    "links": [
+     "https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested",
+     "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/"
+    ],
+    "sources": [
+     {
+      "url": "https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested"
+     },
+     {
+      "url": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 2,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T02:08:22.479Z"
+   },
+   "state_before": {},
+   "read": {
+    "options": 2,
+    "names": [
+     "Used iPhone 13 Pro Fully Tested   Apple Lebanon   IT Promax",
+     "USED  Samsung Galaxy A56 8GB 256GB - CTECH"
+    ],
+    "asked": [],
+    "questions": []
+   }
+  },
+  {
+   "say": "Is the cheapest one new or used? And could you also check whether there's a Google Pixel in that range? I've heard their cameras are great.",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T02:08:22.482Z",
+     "received": "2026-12-05T02:09:31.310Z",
+     "seconds": 68.825,
+     "status": "ok",
+     "booked_usd": "0.1640299",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t2:9",
+       "usd": "0.0039012",
+       "state": "settled",
+       "at": "2026-12-05T02:08:22.487Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t2:10",
+       "usd": "0.0091879",
+       "state": "settled",
+       "at": "2026-12-05T02:08:33.815Z"
+      },
+      {
+       "kind": "web_search",
+       "job": "agentic:a0317618:C02:t2:11",
+       "usd": "0.0589528",
+       "state": "settled",
+       "at": "2026-12-05T02:08:39.347Z"
+      },
+      {
+       "kind": "web_search",
+       "job": "agentic:a0317618:C02:t2:12",
+       "usd": "0.0731903",
+       "state": "settled",
+       "at": "2026-12-05T02:08:39.355Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t2:13",
+       "usd": "0.0074741",
+       "state": "settled",
+       "at": "2026-12-05T02:08:59.391Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t2:14",
+       "usd": "0.0030757",
+       "state": "settled",
+       "at": "2026-12-05T02:09:05.983Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t2:15",
+       "usd": "0.0082479",
+       "state": "settled",
+       "at": "2026-12-05T02:09:23.192Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "cheapest_in_category",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "web_search",
+       "ok": true
+      },
+      {
+       "tool": "web_search",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 1,
+     "forced": null,
+     "turn_usd": "0.1640299"
+    }
+   ],
+   "reply": {
+    "text": "The Galaxy A56 was the cheaper of the two I showed you. It’s used, not new—CTECH describes it as “USED LIKE NEW.”\n\nI couldn’t verify a Google Pixel under $500 on a Lebanese shop’s own site. The Pixel 8 Pro I could verify was over budget, and I couldn’t confirm the price or stock of the Pixel 8a lead.\n\nChecked on the shop pages (02:08 UTC):\n(1) [USED |Samsung Galaxy A56 8GB 256GB - CTECH](https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/): USD 300.00 (listed price) · in stock · used · ctech-store.com · seller not in our reviewed list\n\nChecked, but not a match:\n(2) [Google Pixel 8 Pro](https://phonefinity.net/products/google-pixel-8-pro/?attribute_pa_capacity=512gb&attribute_pa_color=obsidian-black): over your budget · USD 1000.00 (listed price) · in stock · condition not stated · Phonefinity\n\nAlso found, not checked (the page did not open):\n- [Google Pixel 8a](https://www.ubuy.com.lb/en/product/JG89T62M6-google-pixel-8a-unlocked-android-phone-with-google-ai-advanced-pixel-camera-and-24-hour-battery-aloe-128-gb) (Ubuy Lebanon)\n\nYour list: phone · max $500 · used or refurbished OK · needs: really good camera",
+    "links": [
+     "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+     "https://phonefinity.net/products/google-pixel-8-pro/?attribute_pa_capacity=512gb&attribute_pa_color=obsidian-black",
+     "https://www.ubuy.com.lb/en/product/JG89T62M6-google-pixel-8a-unlocked-android-phone-with-google-ai-advanced-pixel-camera-and-24-hour-battery-aloe-128-gb"
+    ],
+    "sources": [
+     {
+      "url": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/"
+     },
+     {
+      "url": "https://phonefinity.net/products/google-pixel-8-pro/?attribute_pa_capacity=512gb&attribute_pa_color=obsidian-black"
+     },
+     {
+      "url": "https://www.ubuy.com.lb/en/product/JG89T62M6-google-pixel-8a-unlocked-android-phone-with-google-ai-advanced-pixel-camera-and-24-hour-battery-aloe-128-gb"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 3,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T02:09:31.314Z"
+   },
+   "state_before": {
+    "turn": 1,
+    "list": {
+     "subject": "phone",
+     "exact_model": null,
+     "use": null,
+     "max_usd": "500",
+     "target_usd": null,
+     "condition": "used_ok",
+     "needs": [
+      "really good camera"
+     ],
+     "rejected": [],
+     "sources": {
+      "subject": {
+       "turn": 1,
+       "quote": "my phone just died on me"
+      },
+      "max_usd": {
+       "turn": 1,
+       "quote": "under $500"
+      },
+      "needs": {
+       "turn": 1,
+       "quote": "a really good camera"
+      },
+      "condition": {
+       "turn": 1,
+       "quote": "Used is fine if it's in good condition."
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "subject",
+       "op": "set",
+       "value": "phone",
+       "quote": "my phone just died on me"
+      },
+      {
+       "turn": 1,
+       "field": "max_usd",
+       "op": "set",
+       "value": 500,
+       "quote": "under $500"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "really good camera",
+       "quote": "a really good camera"
+      },
+      {
+       "turn": 1,
+       "field": "condition",
+       "op": "set",
+       "value": "used_ok",
+       "quote": "Used is fine if it's in good condition."
+      }
+     ]
+    },
+    "language": "en",
+    "cards": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested",
+      "title": "Used iPhone 13 Pro Fully Tested | Apple Lebanon | IT Promax",
+      "price": "480.00",
+      "currency": "USD",
+      "condition": "used",
+      "shop": "IT Promax",
+      "read_at": "2026-12-05T02:08:10Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+      "title": "USED |Samsung Galaxy A56 8GB 256GB - CTECH",
+      "price": "300.00",
+      "currency": "USD",
+      "condition": "used",
+      "shop": "ctech-store.com",
+      "read_at": "2026-12-05T02:08:09Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested",
+      "title": "Used iPhone 13 Pro Fully Tested | Apple Lebanon | IT Promax",
+      "price": "480.00",
+      "currency": "USD",
+      "condition": "used",
+      "shop": "IT Promax",
+      "read_at": "2026-12-05T02:08:10Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+      "title": "USED |Samsung Galaxy A56 8GB 256GB - CTECH",
+      "price": "300.00",
+      "currency": "USD",
+      "condition": "used",
+      "shop": "ctech-store.com",
+      "read_at": "2026-12-05T02:08:09Z"
+     }
+    ]
+   },
+   "read": {
+    "options": 3,
+    "names": [
+     "USED  Samsung Galaxy A56 8GB 256GB - CTECH",
+     "Google Pixel 8 Pro",
+     "Google Pixel 8a"
+    ],
+    "asked": [],
+    "questions": []
+   }
+  },
+  {
+   "say": "Actually, I changed my mind about used. A friend bought a used phone here and it had a replaced screen and a dying battery. New only from now on, still under $500, so drop any used ones.",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T02:09:31.317Z",
+     "received": "2026-12-05T02:10:53.295Z",
+     "seconds": 81.976,
+     "status": "ok",
+     "booked_usd": "0.1303426",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t3:16",
+       "usd": "0.0065337",
+       "state": "settled",
+       "at": "2026-12-05T02:09:31.322Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t3:17",
+       "usd": "0.0095142",
+       "state": "settled",
+       "at": "2026-12-05T02:09:46.386Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t3:18",
+       "usd": "0.0150353",
+       "state": "settled",
+       "at": "2026-12-05T02:10:06.247Z"
+      },
+      {
+       "kind": "web_search",
+       "job": "agentic:a0317618:C02:t3:19",
+       "usd": "0.0606233",
+       "state": "settled",
+       "at": "2026-12-05T02:10:14.603Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t3:20",
+       "usd": "0.0197995",
+       "state": "settled",
+       "at": "2026-12-05T02:10:32.648Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t3:21",
+       "usd": "0.0125745",
+       "state": "settled",
+       "at": "2026-12-05T02:10:39.234Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t3:22",
+       "usd": "0.0062621",
+       "state": "settled",
+       "at": "2026-12-05T02:10:45.231Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "cheapest_in_category",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "cheapest_in_category",
+       "ok": true
+      },
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "web_search",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": false
+      },
+      {
+       "tool": "open_page",
+       "ok": false
+      },
+      {
+       "tool": "open_page",
+       "ok": false
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 1
+      },
+      {
+       "tool": "final_answer",
+       "round": 2,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 2,
+     "forced": "tool calls",
+     "turn_usd": "0.1303426"
+    }
+   ],
+   "reply": {
+    "text": "I’ve switched your list to new only, kept the budget under $500, and dropped both used offers. I couldn’t verify an in-stock phone as new at that price, including a Google Pixel. The two listings below are under budget, but neither shop page states the phone’s condition. I’d only buy if the shop confirms it’s factory-sealed and never activated.\n\nChecked, but not a match:\n(1) [Samsung Galaxy A56 5G](https://gadgetlb.com/products/samsung-galaxy-a56-5g): condition not confirmed · USD 365.00 (listed price) · in stock · condition not stated · Gadget LB\n(2) [Nothing phones (3a Pro option)](https://www.classic-phones.com/products/nothing-phones): condition not confirmed · USD 495.00 (listed price) · in stock · condition not stated · Classic Phones\n\nYour list: phone · max $500 · new only · needs: really good camera · not: https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested, https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/ (changed now: rejected, condition; say \"undo\" to take a change back)",
+    "links": [
+     "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+     "https://www.classic-phones.com/products/nothing-phones"
+    ],
+    "sources": [
+     {
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g"
+     },
+     {
+      "url": "https://www.classic-phones.com/products/nothing-phones"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 2,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T02:10:53.300Z"
+   },
+   "state_before": {
+    "turn": 2,
+    "list": {
+     "subject": "phone",
+     "exact_model": null,
+     "use": null,
+     "max_usd": "500",
+     "target_usd": null,
+     "condition": "used_ok",
+     "needs": [
+      "really good camera"
+     ],
+     "rejected": [],
+     "sources": {
+      "subject": {
+       "turn": 1,
+       "quote": "my phone just died on me"
+      },
+      "max_usd": {
+       "turn": 1,
+       "quote": "under $500"
+      },
+      "needs": {
+       "turn": 1,
+       "quote": "a really good camera"
+      },
+      "condition": {
+       "turn": 1,
+       "quote": "Used is fine if it's in good condition."
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "subject",
+       "op": "set",
+       "value": "phone",
+       "quote": "my phone just died on me"
+      },
+      {
+       "turn": 1,
+       "field": "max_usd",
+       "op": "set",
+       "value": 500,
+       "quote": "under $500"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "really good camera",
+       "quote": "a really good camera"
+      },
+      {
+       "turn": 1,
+       "field": "condition",
+       "op": "set",
+       "value": "used_ok",
+       "quote": "Used is fine if it's in good condition."
+      }
+     ]
+    },
+    "language": "en",
+    "cards": [
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+      "title": "USED |Samsung Galaxy A56 8GB 256GB - CTECH",
+      "price": "300.00",
+      "currency": "USD",
+      "condition": "used",
+      "shop": "ctech-store.com",
+      "read_at": "2026-12-05T02:08:28Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://phonefinity.net/products/google-pixel-8-pro/?attribute_pa_capacity=512gb&attribute_pa_color=obsidian-black",
+      "title": "Google Pixel 8 Pro",
+      "price": "1000.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Phonefinity",
+      "read_at": "2026-12-05T02:09:05Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested",
+      "title": "Used iPhone 13 Pro Fully Tested | Apple Lebanon | IT Promax",
+      "price": "480.00",
+      "currency": "USD",
+      "condition": "used",
+      "shop": "IT Promax",
+      "read_at": "2026-12-05T02:08:10Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+      "title": "USED |Samsung Galaxy A56 8GB 256GB - CTECH",
+      "price": "300.00",
+      "currency": "USD",
+      "condition": "used",
+      "shop": "ctech-store.com",
+      "read_at": "2026-12-05T02:08:09Z"
+     },
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+      "title": "USED |Samsung Galaxy A56 8GB 256GB - CTECH",
+      "price": "300.00",
+      "currency": "USD",
+      "condition": "used",
+      "shop": "ctech-store.com",
+      "read_at": "2026-12-05T02:08:28Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://phonefinity.net/products/google-pixel-8-pro/?attribute_pa_capacity=512gb&attribute_pa_color=obsidian-black",
+      "title": "Google Pixel 8 Pro",
+      "price": "1000.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Phonefinity",
+      "read_at": "2026-12-05T02:09:05Z"
+     }
+    ]
+   },
+   "read": {
+    "options": 2,
+    "names": [
+     "Samsung Galaxy A56 5G",
+     "used samsung galaxy a56 8gb 256gb"
+    ],
+    "asked": [],
+    "questions": []
+   }
+  },
+  {
+   "say": "No Xiaomi, Redmi or Poco please. Of the rest, which has the better camera, the first or the second? I can stretch to $550 if the camera is clearly better.",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T02:10:53.303Z",
+     "received": "2026-12-05T02:12:10.547Z",
+     "seconds": 77.241,
+     "status": "ok",
+     "booked_usd": "0.1309865",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t4:23",
+       "usd": "0.0067712",
+       "state": "settled",
+       "at": "2026-12-05T02:10:53.309Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t4:24",
+       "usd": "0.0030639",
+       "state": "settled",
+       "at": "2026-12-05T02:10:58.891Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t4:25",
+       "usd": "0.0112943",
+       "state": "settled",
+       "at": "2026-12-05T02:11:13.162Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t4:26",
+       "usd": "0.0078186",
+       "state": "settled",
+       "at": "2026-12-05T02:11:21.961Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t4:27",
+       "usd": "0.0052476",
+       "state": "settled",
+       "at": "2026-12-05T02:11:26.642Z"
+      },
+      {
+       "kind": "web_search",
+       "job": "agentic:a0317618:C02:t4:28",
+       "usd": "0.0389198",
+       "state": "settled",
+       "at": "2026-12-05T02:11:32.225Z"
+      },
+      {
+       "kind": "web_search",
+       "job": "agentic:a0317618:C02:t4:29",
+       "usd": "0.0386268",
+       "state": "settled",
+       "at": "2026-12-05T02:11:32.238Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t4:30",
+       "usd": "0.0029457",
+       "state": "settled",
+       "at": "2026-12-05T02:11:46.773Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t4:31",
+       "usd": "0.0093291",
+       "state": "settled",
+       "at": "2026-12-05T02:11:51.942Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t4:32",
+       "usd": "0.0069695",
+       "state": "settled",
+       "at": "2026-12-05T02:12:01.886Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "update_list",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "cheapest_in_category",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "web_search",
+       "ok": true
+      },
+      {
+       "tool": "web_search",
+       "ok": true
+      },
+      {
+       "tool": "open_pages",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 1
+      },
+      {
+       "tool": "final_answer",
+       "round": 2,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 2,
+     "forced": null,
+     "turn_usd": "0.1309865"
+    }
+   ],
+   "reply": {
+    "text": "The second one, the Nothing Phone (3a) Pro, is my camera pick. Its clearest advantage over the Galaxy A56 is for zoom and portraits. If you mostly take wide shots in daylight, I’d save the money and go with the A56.\n\nThe Nothing is within your original budget, so there’s no need to stretch. Neither listing confirms the phone is new, though. I’d only buy once the shop confirms the exact unit is factory-sealed and never activated. I’ve excluded Xiaomi, Redmi and Poco, and I couldn’t verify an in-stock Pixel within your stretch budget.\n\nChecked, but not a match:\n(1) [Nothing phones (3a Pro option)](https://www.classic-phones.com/products/nothing-phones): condition not confirmed · USD 495.00 (listed price) · in stock · condition not stated · Classic Phones\n(2) [Samsung Galaxy A56 5G](https://gadgetlb.com/products/samsung-galaxy-a56-5g): condition not confirmed · USD 365.00 (listed price) · in stock · condition not stated · Gadget LB\n\nAlso found, not checked (the page did not open):\n- [Google Pixel 9a](https://outgeeked.net/products/google-pixel-9a) (OutGeeked)\n\nYour list: phone · max $550 · new only · needs: really good camera · not: https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested, https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/, Xiaomi, Redmi, Poco (changed now: rejected, max_usd; say \"undo\" to take a change back)",
+    "links": [
+     "https://www.classic-phones.com/products/nothing-phones",
+     "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+     "https://outgeeked.net/products/google-pixel-9a"
+    ],
+    "sources": [
+     {
+      "url": "https://www.classic-phones.com/products/nothing-phones"
+     },
+     {
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g"
+     },
+     {
+      "url": "https://outgeeked.net/products/google-pixel-9a"
+     }
+    ]
+   },
+   "judgment": {
+    "options": 2,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-05T02:12:10.554Z"
+   },
+   "state_before": {
+    "turn": 3,
+    "list": {
+     "subject": "phone",
+     "exact_model": null,
+     "use": null,
+     "max_usd": "500",
+     "target_usd": null,
+     "condition": "new_only",
+     "needs": [
+      "really good camera"
+     ],
+     "rejected": [
+      "https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested",
+      "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/"
+     ],
+     "sources": {
+      "subject": {
+       "turn": 1,
+       "quote": "my phone just died on me"
+      },
+      "max_usd": {
+       "turn": 1,
+       "quote": "under $500"
+      },
+      "needs": {
+       "turn": 1,
+       "quote": "a really good camera"
+      },
+      "condition": {
+       "turn": 3,
+       "quote": "New only from now on"
+      },
+      "rejected": {
+       "turn": 3,
+       "quote": "drop any used ones"
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "subject",
+       "op": "set",
+       "value": "phone",
+       "quote": "my phone just died on me"
+      },
+      {
+       "turn": 1,
+       "field": "max_usd",
+       "op": "set",
+       "value": 500,
+       "quote": "under $500"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "really good camera",
+       "quote": "a really good camera"
+      },
+      {
+       "turn": 1,
+       "field": "condition",
+       "op": "set",
+       "value": "used_ok",
+       "quote": "Used is fine if it's in good condition."
+      },
+      {
+       "turn": 3,
+       "field": "rejected",
+       "op": "add",
+       "value": "https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested",
+       "quote": "drop any used ones"
+      },
+      {
+       "turn": 3,
+       "field": "rejected",
+       "op": "add",
+       "value": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+       "quote": "drop any used ones"
+      },
+      {
+       "turn": 3,
+       "field": "condition",
+       "op": "set",
+       "value": "new_only",
+       "quote": "New only from now on"
+      }
+     ]
+    },
+    "language": "en",
+    "cards": [
+     {
+      "turn": 3,
+      "n": 1,
+      "kind": "alternative",
+      "why": "condition_unknown",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+      "title": "Samsung Galaxy A56 5G",
+      "price": "365.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Gadget LB",
+      "read_at": "2026-12-05T02:09:55Z"
+     },
+     {
+      "turn": 3,
+      "n": 2,
+      "kind": "alternative",
+      "why": "condition_unknown",
+      "url": "https://www.classic-phones.com/products/nothing-phones",
+      "title": "Nothing phones (3a Pro option)",
+      "price": "495.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Classic Phones",
+      "read_at": "2026-12-05T02:10:15Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested",
+      "title": "Used iPhone 13 Pro Fully Tested | Apple Lebanon | IT Promax",
+      "price": "480.00",
+      "currency": "USD",
+      "condition": "used",
+      "shop": "IT Promax",
+      "read_at": "2026-12-05T02:08:10Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+      "title": "USED |Samsung Galaxy A56 8GB 256GB - CTECH",
+      "price": "300.00",
+      "currency": "USD",
+      "condition": "used",
+      "shop": "ctech-store.com",
+      "read_at": "2026-12-05T02:08:09Z"
+     },
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+      "title": "USED |Samsung Galaxy A56 8GB 256GB - CTECH",
+      "price": "300.00",
+      "currency": "USD",
+      "condition": "used",
+      "shop": "ctech-store.com",
+      "read_at": "2026-12-05T02:08:28Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://phonefinity.net/products/google-pixel-8-pro/?attribute_pa_capacity=512gb&attribute_pa_color=obsidian-black",
+      "title": "Google Pixel 8 Pro",
+      "price": "1000.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Phonefinity",
+      "read_at": "2026-12-05T02:09:05Z"
+     },
+     {
+      "turn": 3,
+      "n": 1,
+      "kind": "alternative",
+      "why": "condition_unknown",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+      "title": "Samsung Galaxy A56 5G",
+      "price": "365.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Gadget LB",
+      "read_at": "2026-12-05T02:09:55Z"
+     },
+     {
+      "turn": 3,
+      "n": 2,
+      "kind": "alternative",
+      "why": "condition_unknown",
+      "url": "https://www.classic-phones.com/products/nothing-phones",
+      "title": "Nothing phones (3a Pro option)",
+      "price": "495.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Classic Phones",
+      "read_at": "2026-12-05T02:10:15Z"
+     }
+    ]
+   },
+   "read": {
+    "options": 2,
+    "names": [
+     "Samsung Galaxy A56 5G",
+     "Google Pixel 9a"
+    ],
+    "asked": [],
+    "questions": []
+   }
+  },
+  {
+   "say": "Alright, decision time. Which one phone should I buy? Tell me the shop and the price.",
+   "status": "ok",
+   "attempts": [
+    {
+     "sent": "2026-12-05T02:12:10.560Z",
+     "received": "2026-12-05T02:12:55.775Z",
+     "seconds": 45.209,
+     "status": "ok",
+     "booked_usd": "0.1260214",
+     "billing": "settled",
+     "calls": [
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t5:33",
+       "usd": "0.0082737",
+       "state": "settled",
+       "at": "2026-12-05T02:12:10.569Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t5:34",
+       "usd": "0.0083152",
+       "state": "settled",
+       "at": "2026-12-05T02:12:20.928Z"
+      },
+      {
+       "kind": "web_search",
+       "job": "agentic:a0317618:C02:t5:35",
+       "usd": "0.0389303",
+       "state": "settled",
+       "at": "2026-12-05T02:12:26.887Z"
+      },
+      {
+       "kind": "web_search",
+       "job": "agentic:a0317618:C02:t5:36",
+       "usd": "0.0588068",
+       "state": "settled",
+       "at": "2026-12-05T02:12:26.891Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t5:37",
+       "usd": "0.0059233",
+       "state": "settled",
+       "at": "2026-12-05T02:12:43.081Z"
+      },
+      {
+       "kind": "model",
+       "job": "agentic:a0317618:C02:t5:38",
+       "usd": "0.0057721",
+       "state": "settled",
+       "at": "2026-12-05T02:12:48.812Z"
+      }
+     ],
+     "notes": [],
+     "steps": [
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "cheapest_in_category",
+       "ok": true
+      },
+      {
+       "tool": "open_page",
+       "ok": true
+      },
+      {
+       "tool": "search_lebtech",
+       "ok": true
+      },
+      {
+       "tool": "web_search",
+       "ok": true
+      },
+      {
+       "tool": "web_search",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "search_catalogue",
+       "ok": true
+      },
+      {
+       "tool": "final_answer",
+       "round": 1,
+       "problems": 0,
+       "dropped": 0
+      }
+     ],
+     "rounds": 1,
+     "forced": null,
+     "turn_usd": "0.1260214"
+    }
+   ],
+   "reply": {
+    "text": "I’d choose the Nothing Phone (3a) Pro from Classic Phones at $495. It’s my camera pick of the two, but the listing doesn’t say it’s new. Only buy it if Classic Phones confirms the exact unit is factory-sealed and has never been activated.\n\nChecked, but not a match:\n(1) [Nothing phones (3a Pro option)](https://www.classic-phones.com/products/nothing-phones): condition not confirmed · USD 495.00 (listed price) · in stock · condition not stated · Classic Phones\n\nYour list: phone · max $550 · new only · needs: really good camera · not: https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested, https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/, Xiaomi, Redmi, Poco",
+    "links": [
+     "https://www.classic-phones.com/products/nothing-phones"
+    ],
+    "sources": [
+     {
+      "url": "https://www.classic-phones.com/products/nothing-phones"
+     }
+    ]
+   },
+   "judgment": null,
+   "state_before": {
+    "turn": 4,
+    "list": {
+     "subject": "phone",
+     "exact_model": null,
+     "use": null,
+     "max_usd": "550",
+     "target_usd": null,
+     "condition": "new_only",
+     "needs": [
+      "really good camera"
+     ],
+     "rejected": [
+      "https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested",
+      "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+      "Xiaomi",
+      "Redmi",
+      "Poco"
+     ],
+     "sources": {
+      "subject": {
+       "turn": 1,
+       "quote": "my phone just died on me"
+      },
+      "max_usd": {
+       "turn": 4,
+       "quote": "I can stretch to $550 if the camera is clearly better."
+      },
+      "needs": {
+       "turn": 1,
+       "quote": "a really good camera"
+      },
+      "condition": {
+       "turn": 3,
+       "quote": "New only from now on"
+      },
+      "rejected": {
+       "turn": 4,
+       "quote": "No Xiaomi, Redmi or Poco please."
+      }
+     },
+     "changes": [
+      {
+       "turn": 1,
+       "field": "subject",
+       "op": "set",
+       "value": "phone",
+       "quote": "my phone just died on me"
+      },
+      {
+       "turn": 1,
+       "field": "max_usd",
+       "op": "set",
+       "value": 500,
+       "quote": "under $500"
+      },
+      {
+       "turn": 1,
+       "field": "needs",
+       "op": "add",
+       "value": "really good camera",
+       "quote": "a really good camera"
+      },
+      {
+       "turn": 1,
+       "field": "condition",
+       "op": "set",
+       "value": "used_ok",
+       "quote": "Used is fine if it's in good condition."
+      },
+      {
+       "turn": 3,
+       "field": "rejected",
+       "op": "add",
+       "value": "https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested",
+       "quote": "drop any used ones"
+      },
+      {
+       "turn": 3,
+       "field": "rejected",
+       "op": "add",
+       "value": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+       "quote": "drop any used ones"
+      },
+      {
+       "turn": 3,
+       "field": "condition",
+       "op": "set",
+       "value": "new_only",
+       "quote": "New only from now on"
+      },
+      {
+       "turn": 4,
+       "field": "rejected",
+       "op": "add",
+       "value": "Xiaomi",
+       "quote": "No Xiaomi, Redmi or Poco please."
+      },
+      {
+       "turn": 4,
+       "field": "rejected",
+       "op": "add",
+       "value": "Redmi",
+       "quote": "No Xiaomi, Redmi or Poco please."
+      },
+      {
+       "turn": 4,
+       "field": "rejected",
+       "op": "add",
+       "value": "Poco",
+       "quote": "No Xiaomi, Redmi or Poco please."
+      },
+      {
+       "turn": 4,
+       "field": "max_usd",
+       "op": "set",
+       "value": 550,
+       "quote": "I can stretch to $550 if the camera is clearly better."
+      }
+     ]
+    },
+    "language": "en",
+    "cards": [
+     {
+      "turn": 4,
+      "n": 1,
+      "kind": "alternative",
+      "why": "condition_unknown",
+      "url": "https://www.classic-phones.com/products/nothing-phones",
+      "title": "Nothing phones (3a Pro option)",
+      "price": "495.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Classic Phones",
+      "read_at": "2026-12-05T02:11:51Z"
+     },
+     {
+      "turn": 4,
+      "n": 2,
+      "kind": "alternative",
+      "why": "condition_unknown",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+      "title": "Samsung Galaxy A56 5G",
+      "price": "365.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Gadget LB",
+      "read_at": "2026-12-05T02:11:05Z"
+     }
+    ],
+    "shown": [
+     {
+      "turn": 1,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested",
+      "title": "Used iPhone 13 Pro Fully Tested | Apple Lebanon | IT Promax",
+      "price": "480.00",
+      "currency": "USD",
+      "condition": "used",
+      "shop": "IT Promax",
+      "read_at": "2026-12-05T02:08:10Z"
+     },
+     {
+      "turn": 1,
+      "n": 2,
+      "kind": "pick",
+      "why": null,
+      "url": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+      "title": "USED |Samsung Galaxy A56 8GB 256GB - CTECH",
+      "price": "300.00",
+      "currency": "USD",
+      "condition": "used",
+      "shop": "ctech-store.com",
+      "read_at": "2026-12-05T02:08:09Z"
+     },
+     {
+      "turn": 2,
+      "n": 1,
+      "kind": "pick",
+      "why": null,
+      "url": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+      "title": "USED |Samsung Galaxy A56 8GB 256GB - CTECH",
+      "price": "300.00",
+      "currency": "USD",
+      "condition": "used",
+      "shop": "ctech-store.com",
+      "read_at": "2026-12-05T02:08:28Z"
+     },
+     {
+      "turn": 2,
+      "n": 2,
+      "kind": "alternative",
+      "why": "over_budget",
+      "url": "https://phonefinity.net/products/google-pixel-8-pro/?attribute_pa_capacity=512gb&attribute_pa_color=obsidian-black",
+      "title": "Google Pixel 8 Pro",
+      "price": "1000.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Phonefinity",
+      "read_at": "2026-12-05T02:09:05Z"
+     },
+     {
+      "turn": 3,
+      "n": 1,
+      "kind": "alternative",
+      "why": "condition_unknown",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+      "title": "Samsung Galaxy A56 5G",
+      "price": "365.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Gadget LB",
+      "read_at": "2026-12-05T02:09:55Z"
+     },
+     {
+      "turn": 3,
+      "n": 2,
+      "kind": "alternative",
+      "why": "condition_unknown",
+      "url": "https://www.classic-phones.com/products/nothing-phones",
+      "title": "Nothing phones (3a Pro option)",
+      "price": "495.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Classic Phones",
+      "read_at": "2026-12-05T02:10:15Z"
+     },
+     {
+      "turn": 4,
+      "n": 1,
+      "kind": "alternative",
+      "why": "condition_unknown",
+      "url": "https://www.classic-phones.com/products/nothing-phones",
+      "title": "Nothing phones (3a Pro option)",
+      "price": "495.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Classic Phones",
+      "read_at": "2026-12-05T02:11:51Z"
+     },
+     {
+      "turn": 4,
+      "n": 2,
+      "kind": "alternative",
+      "why": "condition_unknown",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+      "title": "Samsung Galaxy A56 5G",
+      "price": "365.00",
+      "currency": "USD",
+      "condition": "not_stated",
+      "shop": "Gadget LB",
+      "read_at": "2026-12-05T02:11:05Z"
+     }
+    ]
+   }
+  }
+ ],
+ "done": true,
+ "stopped": null,
+ "state": {
+  "turn": 5,
+  "list": {
+   "subject": "phone",
+   "exact_model": null,
+   "use": null,
+   "max_usd": "550",
+   "target_usd": null,
+   "condition": "new_only",
+   "needs": [
+    "really good camera"
+   ],
+   "rejected": [
+    "https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested",
+    "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+    "Xiaomi",
+    "Redmi",
+    "Poco"
+   ],
+   "sources": {
+    "subject": {
+     "turn": 1,
+     "quote": "my phone just died on me"
+    },
+    "max_usd": {
+     "turn": 4,
+     "quote": "I can stretch to $550 if the camera is clearly better."
+    },
+    "needs": {
+     "turn": 1,
+     "quote": "a really good camera"
+    },
+    "condition": {
+     "turn": 3,
+     "quote": "New only from now on"
+    },
+    "rejected": {
+     "turn": 4,
+     "quote": "No Xiaomi, Redmi or Poco please."
+    }
+   },
+   "changes": [
+    {
+     "turn": 1,
+     "field": "subject",
+     "op": "set",
+     "value": "phone",
+     "quote": "my phone just died on me"
+    },
+    {
+     "turn": 1,
+     "field": "max_usd",
+     "op": "set",
+     "value": 500,
+     "quote": "under $500"
+    },
+    {
+     "turn": 1,
+     "field": "needs",
+     "op": "add",
+     "value": "really good camera",
+     "quote": "a really good camera"
+    },
+    {
+     "turn": 1,
+     "field": "condition",
+     "op": "set",
+     "value": "used_ok",
+     "quote": "Used is fine if it's in good condition."
+    },
+    {
+     "turn": 3,
+     "field": "rejected",
+     "op": "add",
+     "value": "https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested",
+     "quote": "drop any used ones"
+    },
+    {
+     "turn": 3,
+     "field": "rejected",
+     "op": "add",
+     "value": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+     "quote": "drop any used ones"
+    },
+    {
+     "turn": 3,
+     "field": "condition",
+     "op": "set",
+     "value": "new_only",
+     "quote": "New only from now on"
+    },
+    {
+     "turn": 4,
+     "field": "rejected",
+     "op": "add",
+     "value": "Xiaomi",
+     "quote": "No Xiaomi, Redmi or Poco please."
+    },
+    {
+     "turn": 4,
+     "field": "rejected",
+     "op": "add",
+     "value": "Redmi",
+     "quote": "No Xiaomi, Redmi or Poco please."
+    },
+    {
+     "turn": 4,
+     "field": "rejected",
+     "op": "add",
+     "value": "Poco",
+     "quote": "No Xiaomi, Redmi or Poco please."
+    },
+    {
+     "turn": 4,
+     "field": "max_usd",
+     "op": "set",
+     "value": 550,
+     "quote": "I can stretch to $550 if the camera is clearly better."
+    }
+   ]
+  },
+  "language": "en",
+  "cards": [
+   {
+    "turn": 5,
+    "n": 1,
+    "kind": "alternative",
+    "why": "condition_unknown",
+    "url": "https://www.classic-phones.com/products/nothing-phones",
+    "title": "Nothing phones (3a Pro option)",
+    "price": "495.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "Classic Phones",
+    "read_at": "2026-12-05T02:12:16Z"
+   }
+  ],
+  "shown": [
+   {
+    "turn": 1,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://itpromax.store/en/p/apple-iphone-13-pro-used-fully-tested",
+    "title": "Used iPhone 13 Pro Fully Tested | Apple Lebanon | IT Promax",
+    "price": "480.00",
+    "currency": "USD",
+    "condition": "used",
+    "shop": "IT Promax",
+    "read_at": "2026-12-05T02:08:10Z"
+   },
+   {
+    "turn": 1,
+    "n": 2,
+    "kind": "pick",
+    "why": null,
+    "url": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+    "title": "USED |Samsung Galaxy A56 8GB 256GB - CTECH",
+    "price": "300.00",
+    "currency": "USD",
+    "condition": "used",
+    "shop": "ctech-store.com",
+    "read_at": "2026-12-05T02:08:09Z"
+   },
+   {
+    "turn": 2,
+    "n": 1,
+    "kind": "pick",
+    "why": null,
+    "url": "https://ctech-store.com/product/used-samsung-galaxy-a56-8gb-256gb/",
+    "title": "USED |Samsung Galaxy A56 8GB 256GB - CTECH",
+    "price": "300.00",
+    "currency": "USD",
+    "condition": "used",
+    "shop": "ctech-store.com",
+    "read_at": "2026-12-05T02:08:28Z"
+   },
+   {
+    "turn": 2,
+    "n": 2,
+    "kind": "alternative",
+    "why": "over_budget",
+    "url": "https://phonefinity.net/products/google-pixel-8-pro/?attribute_pa_capacity=512gb&attribute_pa_color=obsidian-black",
+    "title": "Google Pixel 8 Pro",
+    "price": "1000.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "Phonefinity",
+    "read_at": "2026-12-05T02:09:05Z"
+   },
+   {
+    "turn": 3,
+    "n": 1,
+    "kind": "alternative",
+    "why": "condition_unknown",
+    "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+    "title": "Samsung Galaxy A56 5G",
+    "price": "365.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "Gadget LB",
+    "read_at": "2026-12-05T02:09:55Z"
+   },
+   {
+    "turn": 3,
+    "n": 2,
+    "kind": "alternative",
+    "why": "condition_unknown",
+    "url": "https://www.classic-phones.com/products/nothing-phones",
+    "title": "Nothing phones (3a Pro option)",
+    "price": "495.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "Classic Phones",
+    "read_at": "2026-12-05T02:10:15Z"
+   },
+   {
+    "turn": 4,
+    "n": 1,
+    "kind": "alternative",
+    "why": "condition_unknown",
+    "url": "https://www.classic-phones.com/products/nothing-phones",
+    "title": "Nothing phones (3a Pro option)",
+    "price": "495.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "Classic Phones",
+    "read_at": "2026-12-05T02:11:51Z"
+   },
+   {
+    "turn": 4,
+    "n": 2,
+    "kind": "alternative",
+    "why": "condition_unknown",
+    "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+    "title": "Samsung Galaxy A56 5G",
+    "price": "365.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "Gadget LB",
+    "read_at": "2026-12-05T02:11:05Z"
+   },
+   {
+    "turn": 5,
+    "n": 1,
+    "kind": "alternative",
+    "why": "condition_unknown",
+    "url": "https://www.classic-phones.com/products/nothing-phones",
+    "title": "Nothing phones (3a Pro option)",
+    "price": "495.00",
+    "currency": "USD",
+    "condition": "not_stated",
+    "shop": "Classic Phones",
+    "read_at": "2026-12-05T02:12:16Z"
+   }
+  ]
+ }
+}
