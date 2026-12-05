@@ -100,6 +100,7 @@ Some prefixes mean different things in different sets. Living documents always w
 | F | flow-comparison requests · fresh rehearsal F609-... | "flow-comparison F03", "rehearsal F609-03" |
 | S | LebTech items · some fixes-689 conversations | "LebTech S07" |
 | C1-C6 | rules of the sealed comparison's cards | "card rule C3" |
+| T1-T29, F1-F12, C1-C11 | threats in the [threat model](threat-model.md) · rows of the [Failure Matrix](failure-matrix.md) (shop failures F, conversation failures C) | "threat T5", "Failure Matrix row F9" |
 
 ## Result words
 

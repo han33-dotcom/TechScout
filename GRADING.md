@@ -116,6 +116,8 @@ Following the grading slides: who needs this, what to try, where it fails.
 
 ### 3. Agentic design
 
+How the design got here, generation by generation, with what each one showed and why we moved on: [design history](docs/design-history.md).
+
 | Level | Rubric | Evidence | Status |
 | --- | --- | --- | --- |
 | 1 | *(reading)* describes what the agent decides and which tools it uses | [scout design: how it works](docs/scout-agent.md#how-it-works) (model decisions, tool table, verifier) | exists |
