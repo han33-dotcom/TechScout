@@ -40,6 +40,7 @@ from eval import cli_arms_613 as apps  # noqa: E402
 from eval import control_611 as c611  # noqa: E402
 
 READ_EVERY_S = 600
+START_GAP_S = 30      # between experiment starts: each refreshes the shared shop directory files as it starts
 WINDOW = timedelta(minutes=60)
 ARMS = ('agentic', *apps.STAGE1_ARMS)
 
@@ -160,11 +161,21 @@ def run(args, steps: Steps, ids: list[str], *, every: float = READ_EVERY_S, cloc
     return 0
 
 
-def run_parallel(args, steps: Steps, ids: list[str], at_once: int, *, every: float, clock, emit) -> int:
+def run_parallel(args, steps: Steps, ids: list[str], at_once: int, *, every: float, clock, emit,
+                 gap: float = START_GAP_S) -> int:
     """``at_once`` items at the same time, each with all six arms together; one reader for everyone's links. The
     experiment's limit is shared: each item gets what is left divided by the items that may run with it."""
     out = Path(args.out).resolve()
     queue, lock, failed = list(ids), threading.Lock(), []
+    starts, last_start = threading.Lock(), [float('-inf')]
+
+    def spaced(item, share):
+        with starts:                   # two experiment processes must not refresh the directory at the same moment
+            wait = last_start[0] + gap - clock()
+            if wait > 0:
+                time.sleep(wait)
+            last_start[0] = clock()
+        return steps.agentic(item, share)
 
     def worker(w: int) -> None:
         while not failed:
@@ -182,7 +193,7 @@ def run_parallel(args, steps: Steps, ids: list[str], at_once: int, *, every: flo
             log(out, item=item, event='start', worker=w, agentic_usd_left=str(left), agentic_usd_item=str(share))
             emit(f'{utc_now()} {item}: six arms start (worker {w})')
             pair = [threading.Thread(target=lambda k=k, f=f: codes.__setitem__(k, f()), daemon=True)
-                    for k, f in (('agentic', lambda: steps.agentic(item, share)), ('others', lambda: steps.others(item, w)))]
+                    for k, f in (('agentic', lambda: spaced(item, share)), ('others', lambda: steps.others(item, w)))]
             for t in pair:
                 t.start()
             for t in pair:

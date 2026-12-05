@@ -188,8 +188,12 @@ class CoordinatorTests(unittest.TestCase):
             return 0
         steps = SimpleNamespace(agentic=agentic, others=others, read=lambda: calls.append(('read',)))
         with tempfile.TemporaryDirectory() as tmp:
-            self.assertEqual(stage1.run(self.args(tmp, '2'), steps, ['S01', 'S02', 'S03'], emit=lambda *a: None,
-                                        at_once=2), 0)
+            orig, stage1.START_GAP_S = stage1.START_GAP_S, 0
+            try:
+                self.assertEqual(stage1.run_parallel(self.args(tmp, '2'), steps, ['S01', 'S02', 'S03'], 2, every=600,
+                                                     clock=__import__('time').monotonic, emit=lambda *a: None, gap=0), 0)
+            finally:
+                stage1.START_GAP_S = orig
             self.assertEqual(sorted(c[1] for c in calls if c[0] == 'others'), ['S01', 'S02', 'S03'])
             self.assertEqual({c[2] for c in calls if c[0] == 'agentic'}, {Decimal('1.00')})   # 2 left, 2 at once
             self.assertTrue({c[2] for c in calls if c[0] == 'others'} <= {0, 1})
