@@ -7,7 +7,7 @@ This page is for anyone who wants to use TechScout on a request of their own. It
 | | |
 | --- | --- |
 | **Address** | https://18-199-4-148.sslip.io |
-| **Passcode** | `PASSCODE-GOES-HERE` |
+| **Passcode** | `ZbN6hG4wStNtZPPvPGqS` |
 
 Open the address, type the passcode on the sign-in page and press Enter. The browser stays signed in for 7 days.
 The same passcode is given at the top of [GRADING.md](../GRADING.md).

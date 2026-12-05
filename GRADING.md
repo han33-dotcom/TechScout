@@ -9,7 +9,7 @@ This is the starting point for the EECE 503P grading agent and the professor (Ap
 | **Project** | TechScout: a chat that finds the phone, laptop, tablet, monitor or headphones a buyer in Lebanon wants at the lowest listed price from a reviewed Lebanese shop, with a link to the exact listing |
 | **Team** | Hasan ([`han33-dotcom`](https://github.com/han33-dotcom)), Ahmad ([`Ahmad860187`](https://github.com/Ahmad860187)), Mohammad ([`MohamadNasrallah`](https://github.com/MohamadNasrallah)) |
 | **Version** | tag `v1.0-course` |
-| **Try it** | https://18-199-4-148.sslip.io, passcode `PASSCODE-GOES-HERE` ([what to try](docs/demo.md)) |
+| **Try it** | https://18-199-4-148.sslip.io, passcode `ZbN6hG4wStNtZPPvPGqS` ([what to try](docs/demo.md)) |
 | **System under test** | The TechScout page with the **Agentic engine** ([`experiments/agentic`](experiments/agentic/README.md), [`app/scout/agentic_turns.py`](app/scout/agentic_turns.py)); the earlier engine, **Scout** ([`app/scout`](app/scout/)), is one setting away and is the subject of the earlier evaluations |
 | **Scope** | Lebanese shops in the shop directory; the shop's listed price (VAT and delivery are not checked); no checkout, payment or account. The buyer buys on the shop's site ([buyer product contract](docs/buyer-product-contract.md)) |
 | **Rerun without keys** | [REPRODUCE.md](REPRODUCE.md): `python eval/reproduce.py` rebuilds the headline tables (10 of 10 match); `python eval/reproduce.py --failure` runs a failure case |
