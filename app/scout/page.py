@@ -434,9 +434,9 @@ TALK_SCRIPT = r"""
 // Every string from the server is drawn with textContent; links go through link(), which only opens https.
 const WORDS={
 en:{you:'You: ',undo:'Undo',open:'Open at ',rejected:'Not this one',
- best:'Best matches',alternative:'Close alternatives',buyer_listing:'Your link: a seller TechScout has not reviewed',rejected_link:'Your link: checked and excluded',chosen:'Your pick',
+ best:'Best matches',alternative:'Close alternatives',notMatch:'Checked, but not a match',buyer_listing:'Your link: a seller TechScout has not reviewed',rejected_link:'Your link: checked and excluded',chosen:'Your pick',
  basis:'listed price; VAT and delivery not checked',noPrice:'No price',noPriceBasis:'the shop shows no price',inStock:'In stock',out:'Out of stock',noStock:'Stock not published',
- cond:{new:'New',unknown:'Condition not confirmed',used:'Used',refurbished:'Refurbished',open_box:'Open box'},exact:'Exact match',near:'Similar model',different:'Different product',
+ cond:{new:'New',unknown:'Condition not confirmed',not_stated:'Condition not stated',used:'Used',refurbished:'Refurbished',open_box:'Open box'},exact:'Exact match',near:'Similar model',different:'Different product',
  unreviewed:'Seller not reviewed by TechScout',note:"Scout's note, not checked: ",
  listing:'Not a recommendation. This seller is outside the shop directory: its merchant, location and stock have not been checked. Its price and stock are as read from the page in this search.',
  asOf:'As read at ',unconfirmed:'not confirmed: ',checks:'Checks: ',gaps:{'new condition is not stated by the shop':'new condition not confirmed on the shop page','no current price published':'no current price published','currency is not published':'currency is not published','stock is not published':'stock is not published','seller location not established':'seller location not established'},unchecked:"Couldn't re-check this one just now",gone:'No longer available',recheck:{failed:"Couldn't re-check this one just now",unmatched:'The listing changed',out_of_stock:'Out of stock now',over_max:'Over your maximum now',not_suitable:'No longer fits your list'},
@@ -448,9 +448,9 @@ en:{you:'You: ',undo:'Undo',open:'Open at ',rejected:'Not this one',
  excluded:'Checked, not an option:',why:{over_max:'over your maximum',different:'a different model',not_new:'not new',unmet:'does not meet what you need',out_of_stock:'out of stock',other:"did not pass TechScout's checks"},
  slow:'This is taking longer than usual. You can wait, or stop and try again.'},
 ar:{you:'أنت: ',undo:'تراجع',open:'افتح لدى ',rejected:'ليس هذا',
- best:'أفضل النتائج',alternative:'بدائل قريبة',buyer_listing:'رابطك: بائع لم تراجعه TechScout',rejected_link:'رابطك: تم فحصه واستبعاده',chosen:'اختيارك',
+ best:'أفضل النتائج',alternative:'بدائل قريبة',notMatch:'تمّ التحقق منها بس مش مطابقة',buyer_listing:'رابطك: بائع لم تراجعه TechScout',rejected_link:'رابطك: تم فحصه واستبعاده',chosen:'اختيارك',
  basis:'السعر المعلن، من دون التحقق من الضريبة والتوصيل',noPrice:'لا سعر',noPriceBasis:'المتجر لا يعرض السعر',inStock:'متوفر',out:'غير متوفر',noStock:'التوفر غير مذكور',
- cond:{new:'جديد',unknown:'الحالة غير مؤكدة',used:'مستعمل',refurbished:'مجدد',open_box:'علبة مفتوحة'},exact:'مطابق تماماً',near:'طراز مشابه',different:'منتج مختلف',
+ cond:{new:'جديد',unknown:'الحالة غير مؤكدة',not_stated:'الحالة غير مذكورة',used:'مستعمل',refurbished:'مجدد',open_box:'علبة مفتوحة'},exact:'مطابق تماماً',near:'طراز مشابه',different:'منتج مختلف',
  unreviewed:'بائع لم تراجعه TechScout',note:'ملاحظة من Scout، غير مؤكدة: ',
  listing:'ليست توصية. هذا البائع خارج قائمة المتاجر: لم يتم التحقق من هويته أو موقعه أو مخزونه. السعر والتوفر كما وردا في الصفحة خلال هذا البحث.',
  asOf:'كما قُرئ عند ',unconfirmed:'غير مؤكد: ',checks:'الفحوصات: ',gaps:{'new condition is not stated by the shop':'لم نتأكد من صفحة المتجر أنه جديد','no current price published':'لا سعر حالي معلن','currency is not published':'العملة غير مذكورة','stock is not published':'التوفر غير مذكور','seller location not established':'موقع البائع غير مؤكد'},unchecked:'تعذر التحقق منه الآن',gone:'لم يعد متوفراً',recheck:{failed:'تعذر التحقق منه الآن',unmatched:'تغيرت الصفحة',out_of_stock:'نفد من المتجر الآن',over_max:'فوق الحد الأقصى الآن',not_suitable:'لم يعد مناسباً لطلبك'},
@@ -463,9 +463,9 @@ ar:{you:'أنت: ',undo:'تراجع',open:'افتح لدى ',rejected:'ليس ه
  slow:'يستغرق هذا وقتاً أطول من المعتاد. يمكنك الانتظار، أو الإيقاف والمحاولة مجدداً.'},
 // Lebanese Arabic in Latin letters (#665): the labels of a conversation Scout answers in Arabizi. Left to right.
 arabizi:{you:'Enta: ',undo:'Rajje3',open:'Efta7 3and ',rejected:'Mesh hayda',
- best:'A7san el khiyarat',alternative:'Badayel 2aribe',buyer_listing:'El link taba3ak: baye3 ma raja3o TechScout',rejected_link:'El link taba3ak: nfa7as w nshel',chosen:'Ekhtiyarak',
+ best:'A7san el khiyarat',alternative:'Badayel 2aribe',notMatch:'Checked, bas mesh matching',buyer_listing:'El link taba3ak: baye3 ma raja3o TechScout',rejected_link:'El link taba3ak: nfa7as w nshel',chosen:'Ekhtiyarak',
  basis:'el se3er el ma3roud, bala ma net2akkad men el TVA wel delivery',noPrice:'Ma fi se3er',noPriceBasis:'el mahal ma 3am ye3rod se3er',inStock:'Mawjoud',out:'Mesh mawjoud',noStock:'El stock mesh mazkour',
- cond:{new:'Jdid',unknown:'El 7ale mesh m2akkade',used:'Mosta3mal',refurbished:'Mjadded',open_box:'3elbe maftou7a'},exact:'Nafs el model',near:'Model 2arib',different:'Product ghayr',
+ cond:{new:'Jdid',unknown:'El 7ale mesh m2akkade',not_stated:'El 7ale mesh mazkoura',used:'Mosta3mal',refurbished:'Mjadded',open_box:'3elbe maftou7a'},exact:'Nafs el model',near:'Model 2arib',different:'Product ghayr',
  unreviewed:'Baye3 ma raja3o TechScout',note:'Mla7aza men Scout, mesh m2akkade: ',
  listing:'Mesh tawsiye. Hal baye3 barrat list el mahallet: ma t2akkadna men el tejer, el makan aw el stock. El se3er wel stock metel ma n2aro men el page b hal ba7s.',
  asOf:'Metel ma n2ara 3al ',unconfirmed:'mesh m2akkad: ',checks:'El fu7usat: ',gaps:{'new condition is not stated by the shop':'ma t2akkadna men safhet el mahal enno jdid','no current price published':'ma fi se3er ma3roud','currency is not published':'el 3emle mesh mazkoura','stock is not published':'el stock mesh mazkour','seller location not established':'makan el baye3 mesh m2akkad'},unchecked:'Ma 2derna nerja3 nefa7so halla2',gone:'Ma 3ad mawjoud',recheck:{failed:'Ma 2derna nerja3 nefa7so halla2',unmatched:'El listing tghayyar',out_of_stock:'Khalas men el mahal halla2',over_max:'Sar fo2 el max taba3ak',not_suitable:'Ma 3ad byenseb el list taba3ak'},
@@ -508,11 +508,11 @@ function offerCard(id,rec,m,w,newest){const pick=picked(id,m),current=newest&&(r
  const c=el('article',current?'card':'card old'),info=el('div','info'),buy=el('div','buy');c.setAttribute('aria-label',(n?n+', ':'')+name);c.appendChild(info);c.appendChild(buy);
  const s=el('div','shop');if(n)s.appendChild(el('span','num',n));s.appendChild(el('bdi','',o.shop));info.appendChild(s);
  const t=el('div','title');t.appendChild(el('bdi','',(o.title||'')+(showVariant(o)?' - '+o.variant:'')));info.appendChild(t);
- const p=el('div','price');p.appendChild(el('bdi','',o.price?(o.currency||'')+' '+o.price:w.noPrice));buy.appendChild(p);buy.appendChild(el('div','basis',o.price?w.basis:w.noPriceBasis));
+ const p=el('div','price');p.appendChild(el('bdi','',o.price?(o.currency||'')+' '+o.price:w.noPrice));buy.appendChild(p);buy.appendChild(el('div','basis',o.price?(o.price_note||w.basis):w.noPriceBasis));
  const f=el('div','facts');f.appendChild(o.in_stock===true?fact(w.inStock):o.in_stock===false?fact(w.out,'stop'):fact(w.noStock,'caution'));
  f.appendChild(fact(w.cond[o.condition]||o.condition,o.condition==='new'?'':'caution'));
  // "Exact match" says the listing is the model the buyer named; with no model named it says nothing (#665).
- if(!(o.tier==='alternative'&&o.identity==='near')&&!(o.identity==='exact'&&chat&&chat.named_model===false))f.appendChild(o.identity==='exact'?fact(w.exact):o.identity==='near'?fact(w.near):fact(w.different,'caution'));info.appendChild(f);
+ if(o.engine!=='agentic'&&!(o.tier==='alternative'&&o.identity==='near')&&!(o.identity==='exact'&&chat&&chat.named_model===false))f.appendChild(o.identity==='exact'?fact(w.exact):o.identity==='near'?fact(w.near):fact(w.different,'caution'));info.appendChild(f);
  if(!current||older(rec,m)||pick)info.appendChild(el('div','meta',w.asOf+clock(pick?m.card.read_at||stamp(m):(m.cards||{})[id]?stamp(m):rec.read_at||stamp(m))));
  if(o.outside_directory){const x=el('div','seller-note caution');x.appendChild($('warn-icon').content.cloneNode(true));x.appendChild(el('span','',w.unreviewed));info.appendChild(x)}
  if(o.identity_reason&&o.identity!=='exact'){const r=el('div','title',w.note+o.identity_reason);r.dir='auto';info.appendChild(r)}
@@ -525,7 +525,8 @@ function cardGroups(ids,m,w,current){const box=el('div'),rows=ids.map(id=>[id,((
  // search excluded stays in its place, as a card that no longer fits (#665).
  const tier=([id,r])=>{const t=picked(id,m)?'chosen':((m.cards||{})[id]||{}).tier||(m.tiers||{})[id]||(r.offer||{}).tier;return t==='rejected'&&r.state!=='buyer_link'?'best':t};
  for(const t of ['chosen','best','alternative','buyer_listing','rejected']){const list=rows.filter(r=>tier(r)===t);if(!list.length)continue;
-  box.appendChild(el('h2','',t==='rejected'?w.rejected_link:w[t]));if(t==='buyer_listing')box.appendChild(el('p','ev',w.listing));
+  const agentic=list.every(([,r])=>(r.offer||{}).engine==='agentic');
+  if(!(agentic&&t==='best'))box.appendChild(el('h2','',t==='rejected'?w.rejected_link:agentic&&t==='alternative'?w.notMatch:w[t]));if(t==='buyer_listing')box.appendChild(el('p','ev',w.listing));
   const g=el('div','cards');for(const [id,rec] of list)g.appendChild(offerCard(id,rec,m,w,current));box.appendChild(g)}
  return box}
 // Offers the search read and the checker excluded, under an answer that shows no option (#665): what it is, why it

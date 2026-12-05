@@ -184,6 +184,43 @@ does not switch it off, for the same reason as the conversation switch above.
 - [ ] The page loads over HTTPS with the passcode and one development request finishes with offer cards.
 - [ ] That run's record (Recent, or `var/scout-runs/`) has `"messages": "append"` when on and no such key when off.
 
+## Conversation engine: Scout or the agentic experiment
+
+`TECHSCOUT_ENGINE` picks who answers the page's conversations. `scout` (the default, and any other value) is Scout,
+exactly as before. `agentic` is the agentic experiment (`experiments/agentic`, design in its
+[README](../experiments/agentic/README.md)): for each typed message the model works freely with tools (our catalogue,
+LebTech's public MCP server, the web as a last resort, shop pages through Scout's reader) and code checks every
+claim it writes against the pages opened in that turn before the buyer sees it. Scout's code is not changed or
+removed; the experiment runs beside it (`app/scout/agentic_turns.py`).
+
+- **Same page and limits.** The experiment answers through the same conversation API: the passcode, the per-conversation
+  and per-day spending limits, Stop, saving and Recent stay the API's. Every model call and web search is held in the
+  shared ledger before it is sent and settled at its reported cost; an unknown cost keeps its whole hold.
+- **What the buyer sees.** The experiment's reply, then its checked picks as numbered cards (shop, title, price, stock,
+  condition, link), then any checked offer that doesn't fit under "Checked, but not a match", then the buyer's list. A
+  card never says "Exact match", because the experiment does not check identity. Clicks have no meaning here: the
+  buyer types.
+- **Not the evaluated configuration.** Scout's evaluations (#289, #610) were run with Scout; a run that must match them
+  needs `scout`.
+
+**The switch** is one line that `ops/aws-demo/server-deploy.sh` writes to the server's `demo.env`:
+`TECHSCOUT_ENGINE=scout`. Conversations must be on (`TECHSCOUT_CONVERSATION=on`).
+
+**Switching to the experiment.** Change that line to `TECHSCOUT_ENGINE=agentic` with a pull request. When CI passes,
+the automatic deploy releases it (it changes `ops/aws-demo/`); if `FROZEN` exists, run Actions → Deploy demo by hand.
+
+**Switching back to Scout.** Change the line back to `TECHSCOUT_ENGINE=scout` (or revert the switch-on commit) with a
+pull request; the deploy releases it the same way. Scout then answers new conversations exactly as before. Conversations
+started with the experiment stay readable in Recent; to keep searching, start a new conversation (the two engines
+keep different lists, so one is not continued by the other). Rolling back
+only the image does not switch it, for the same reason as the conversation switch above.
+
+**Check after switching.**
+
+- [ ] The page loads over HTTPS with the passcode, and one development request gets an answer with offer cards.
+- [ ] With `agentic`, the cards have no "Exact match" and the server log has no `agentic turn ended` warning for it;
+  with `scout`, the answer looks as it did before.
+
 ## Shop reads on the server
 
 The same server also reads the shop pages GitHub's runners can't (trial reads, the nightly read of
