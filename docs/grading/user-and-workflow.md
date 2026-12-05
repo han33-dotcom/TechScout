@@ -6,7 +6,7 @@ Criterion 1 of the EECE 503P rubric, issue [#380](https://github.com/han33-dotco
 | Rubric level | Where it is met |
 | --- | --- |
 | 1: names a user and a specific task | [The user and the task](#the-user-and-the-task) |
-| 3: traces one real or documented case through the current workflow and identifies the delay, cost or risk | [Today's workflow](#todays-workflow-and-where-it-goes-wrong), [One documented case](#one-documented-case-todays-workflow) (holdout request H03, #307 captures) |
+| 3: traces one real or documented case through the current workflow and identifies the delay, cost or risk | [Today's workflow](#todays-workflow-and-where-it-goes-wrong), [One documented case](#one-documented-case-todays-workflow) (holdout request H03, competitor captures from [#307](https://github.com/han33-dotcom/TechScout/issues/307)) |
 | 5: uses representative records, observations or published evidence to establish who faces the problem and how often it matters | [How often it matters: our catalogue](#how-often-it-matters-our-catalogue), [Published evidence](#published-evidence) |
 
 ## The user and the task
@@ -52,7 +52,7 @@ with a buyer who asks ChatGPT, Claude or One Souq.
 
 ## How often it matters: our catalogue
 
-**Records.** The catalogue snapshot pinned for the #289 evaluation, run `20261130T105604Z-20de33`
+**Records.** The catalogue snapshot pinned for the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)), run `20261130T105604Z-20de33`
 (shop files fetched between 29 Nov 2026 19:03 UTC and 30 Nov 2026 11:12 UTC), was read only, without
 changing it. Of its 48 shop files, 47 are
 enabled in the [shop directory](../shop-directory.md). Together they hold 222,662 rows.
@@ -212,7 +212,7 @@ a price higher than they needed to pay.
     check.
   - A buyer's own search there may find a cheaper offer. The [documented case](#one-documented-case-todays-workflow)
     does not cover them.
-  - The same limit is recorded for the #289 report in [#308](https://github.com/han33-dotcom/TechScout/issues/308).
+  - The same limit is recorded for the holdout evaluation's report in [#308](https://github.com/han33-dotcom/TechScout/issues/308).
 - **Only shops in the directory.** The 47 enabled shops passed the admission contract (Lebanese
   merchant evidence, USD or LBP prices, delivery or pickup in Lebanon, robots rules allow reading). A
   buyer's own product link from another seller is read but never presented as the recommendation.
@@ -286,19 +286,19 @@ an invented or stale price, a missed cheaper shop, a wrong variant and foreign o
 
 ### What TechScout answered
 
-For the same request on the same day, TechScout (design C) recommended Martix Stores at USD 700, new
-and in stock, listed the other Lebanese offers with their caveats, and was graded **PASS**. Design A
+For the same request on the same day, Scout Orchestrator (design C) recommended Martix Stores at USD 700, new
+and in stock, listed the other Lebanese offers with their caveats, and was graded **PASS**. Scout Loop (design A)
 listed IT Promax at USD 700 with other in-stock shops but was graded **FAIL**: it claimed Windows 11
 Pro, which the page did not state. Both are single answers on one request; the comparison of the
 designs is in [#308](https://github.com/han33-dotcom/TechScout/issues/308).
 
 ### Why a documented case and not a hand search
 
-The rubric's level 3 asks for *"one real or documented case"*. The #307 captures are documented
+The rubric's level 3 asks for *"one real or documented case"*. The competitor captures ([#307](https://github.com/han33-dotcom/TechScout/issues/307)) are documented
 cases of the workflow most buyers use today: asking a general assistant or a search site. Each has a
 timestamp, the full reply and a fact check of the shop page made within a minute. A hand search by a
 team member would record one person's habits; a buyer who knows TechScout's catalogue could not search
-blind. On 30 Nov 2026 Hasan decided to use a documented case instead (#380).
+blind. On 30 Nov 2026 Hasan decided to use a documented case instead ([#380](https://github.com/han33-dotcom/TechScout/issues/380)).
 
 Limits:
 

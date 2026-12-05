@@ -1,3 +1,5 @@
+> **Evidence index:** Development conversations, live runs (#592) · status: **development** · [all evaluations](../../../README.md) · names: [glossary](../../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Development conversations, live: 3 December 2026 (#592)
 
 The six development conversations of [`development-conversations.json`](../../development-conversations.json), sent

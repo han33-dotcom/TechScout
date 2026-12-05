@@ -1,3 +1,5 @@
+> **Evidence index:** Agentic engine development check · status: **development** · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Development check, graded blind (5 Dec 2026)
 
 Seven made-up development items ([dev-items.json](../../../../experiments/agentic/dev-items.json)), graded once with

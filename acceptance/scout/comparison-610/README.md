@@ -1,3 +1,5 @@
+> **Evidence index:** The sealed comparison (#610, #613, #614) · status: **headline** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Comparison protocol: Scout, ChatGPT, Claude and the same-model control (#610)
 
 Written on 2 Dec 2026, before any run. The 20 single requests and 15 buyer cards are sealed: only their SHA-256 and

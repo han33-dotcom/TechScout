@@ -30,12 +30,12 @@ environment, which only `main` may use; it may insert history but never change o
 | Change | Written by |
 | --- | --- |
 | A checked candidate: on trial if it passed, `rejected` with its reason if it clearly failed, `candidate` if unclear (with its `shop-review` issue) | Shop discovery (`shop-discovery.yml`) |
-| Trial record; trial to live after a clean first full read (no by-eye product check, no spot-check) | the reading queue (`catalog-catchup.yml`, #575) |
-| A GitHub-blocked shop back on trial after its evidence passed on the demo server | Shop trial, mode `admit` |
+| Trial record; trial to live after a clean first full read (no by-eye product check, no spot-check) | the reading queue (`catalog-catchup.yml`, [#575](https://github.com/han33-dotcom/TechScout/issues/575)) |
+| A GitHub-blocked shop back on trial after its evidence passed on the TechScout page's server | Shop trial, mode `admit` |
 | Approve (waive checks; the contract is re-run in code), reject, block, unblock, set fields, retry a trial | Shop decision (`shop-decision.yml`), run by a team member with the issue number |
 | A field fix the catalogue repair agent proposes | the agent comments the Shop decision inputs; a team member runs them |
 
-The repository files this replaced (`config/scout-shops.json`, `config/shop-admission/`) were deleted in #576. The
+The repository files this replaced (`config/scout-shops.json`, `config/shop-admission/`) were deleted in [#576](https://github.com/han33-dotcom/TechScout/issues/576). The
 required CI check `shop-admission` fails any pull request that brings them back or edits them.
 
 ## Readers
@@ -44,7 +44,7 @@ required CI check `shop-admission` fails any pull request that brings them back 
 
 | `TECHSCOUT_SHOPS_SOURCE` | Directory |
 | --- | --- |
-| `database` (the default) | Written from the database to `var/shop-directory/` (`TECHSCOUT_SHOPS_DIR`) on the first read, in the old file layout; the demo writes it again when a new catalogue snapshot arrives. A missing database login is an error, never a fallback. |
+| `database` (the default) | Written from the database to `var/shop-directory/` (`TECHSCOUT_SHOPS_DIR`) on the first read, in the old file layout; the TechScout page writes it again when a new catalogue snapshot arrives. A missing database login is an error, never a fallback. |
 | `folder` with `TECHSCOUT_SHOPS_DIR=<folder>` (local runs without a database) | `scout-shops.json` and `shop-admission/` in that folder, as they are; `materialize` writes one, or make a synthetic one |
 | `TECHSCOUT_SHOPS_FILE=<file>` | That exact file, whatever the source: an evaluation run reads the directory exported with its lock |
 
@@ -73,10 +73,10 @@ files: never run it on the old files in git history, which are out of date.
 - **New locks.** `eval/lock_289.py` (and `eval/scout_lock.py`) export the exact
   directory next to the lock (`acceptance/scout/eval-289/shops.json`) and record its SHA-256; `eval/run_289.py`
   makes the runs read it (`TECHSCOUT_SHOPS_FILE`) and checks its hash before the first run. A lock can't be taken from a `folder` source.
-- **The #289 locks of November 2026** name `config/scout-shops.json` at their `candidate_commit`. The file
+- **The locks of the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) in November 2026** name `config/scout-shops.json` at their `candidate_commit`. The file
   is gone from the checkout, so its hash is re-read from that commit in git history (a full clone, not a shallow one).
   `tests/test_shop_directory_eval.py` checks all three committed locks this way.
-- **Submission tag (#394).** Before the tag, export the directory and its history into the repository so a
+- **Submission tag ([#394](https://github.com/han33-dotcom/TechScout/issues/394)).** Before the tag, export the directory and its history into the repository so a
   grader can rerun offline without database access:
 
   ```text
@@ -95,8 +95,8 @@ files: never run it on the old files in git history, which are out of date.
    grants; the secret `TECHSCOUT_SHOPS_WRITER_URL` in the `demo` environment.
 2. `import` copies `config/scout-shops.json`, every evidence record, `approved.json` (as waivers) and
    `blocked.json`, then checks parity. It is idempotent.
-3. The cut-over (#561) points the workflows and the Docker image at the database and moves the writers.
-4. After one clean nightly run on the database, the repository files are deleted (stage E, #576).
+3. The cut-over ([#561](https://github.com/han33-dotcom/TechScout/issues/561)) points the workflows and the Docker image at the database and moves the writers.
+4. After one clean nightly run on the database, the repository files are deleted (stage E, [#576](https://github.com/han33-dotcom/TechScout/issues/576)).
 
-Rollback: revert #576. Nothing in the database changes. The old files only served local runs that set the
+Rollback: revert [#576](https://github.com/han33-dotcom/TechScout/issues/576). Nothing in the database changes. The old files only served local runs that set the
 `repo` source; the workflows and the Docker image read the database before and after.

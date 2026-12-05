@@ -1,14 +1,14 @@
 # Scout demo server API
 
-`python -m app.scout.server` serves the scout's demo page and its JSON API at `http://127.0.0.1:8010`
+`python -m app.scout.server` serves the TechScout page and its JSON API at `http://127.0.0.1:8010`
 (`app/scout/server.py`). The page in the browser is the only intended client. This is the interface the
-demo uses; the scout is not yet wired into the buyer API in [buyer-api.md](buyer-api.md) (#315).
+TechScout page uses. The buyer API in [buyer-api.md](buyer-api.md) belongs to the retired flow and is not connected.
 
-Two APIs live on this server. The **single-search API** (`/api/runs`, below) is the page as it runs today. The
+Two APIs live on this server. The **single-search API** (`/api/runs`, below) is the page without the conversation switch. The
 **conversation API** (`/api/conversations`, [its own section](#conversation-api-behind-techscout_conversation)) is
-built and merged but switched off: `TECHSCOUT_CONVERSATION=on` mounts it and turns the page into the chat. It stays
-off on the hosted demo until the switch-on ([#593](https://github.com/han33-dotcom/TechScout/issues/593), draft PR
-[#648](https://github.com/han33-dotcom/TechScout/pull/648)).
+built and merged: `TECHSCOUT_CONVERSATION=on` mounts it and turns the page into the chat. It is on on the hosted
+TechScout page since 3 Dec 2026 ([#593](https://github.com/han33-dotcom/TechScout/issues/593), PR
+[#648](https://github.com/han33-dotcom/TechScout/pull/648)); the single-search API is what a local run without the switch serves.
 
 The examples below come from one offline run of the real server against the synthetic shops of
 `tests/test_scout.py` and a scripted model, on 30 November 2026 ([reproduce](#reproducing-these-examples)).
@@ -28,14 +28,14 @@ The same run is shown as screenshots in [architecture.md](architecture.md#the-bu
 | Strict bodies | Unknown fields are refused (`extra='forbid'`). The page sends no delivery city or pickup mode: prices are listed prices, before VAT and delivery. | `422` with the validation detail |
 | Response headers | `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, a `Content-Security-Policy` that allows only this origin. | |
 
-There are no buyer accounts: locally the server is a single-user demo, and the [hosted demo](hosted-demo.md) adds one shared passcode. The team's own [console](admin-console.md) at `/admin` has GitHub sign-in for the three team logins, when configured. OpenAPI and its docs pages are off
+There are no buyer accounts: locally the server is a single-user TechScout page, and the [hosted demo](hosted-demo.md) adds one shared passcode. The team's own [console](admin-console.md) at `/admin` has GitHub sign-in for the three team logins, when configured. OpenAPI and its docs pages are off
 (`docs_url=None`, `openapi_url=None`).
 
 ## Endpoints
 
 | Method and path | Purpose |
 | --- | --- |
-| `GET /` | The demo page (HTML). All retailer text is rendered as plain text, never as HTML. |
+| `GET /` | The TechScout page (HTML). All retailer text is rendered as plain text, never as HTML. |
 | `POST /api/runs` | Start a search, or answer the question a finished search asked. |
 | `GET /api/runs/{run_id}` | Poll a run: its status, the last 60 live events, and the result when done. The page polls every 1.5 s. |
 | `GET /api/saved` | List saved runs (newest first, at most 200) from `var/scout-runs/` and `var/scout-eval/`, for the "Replay a saved run" menu that works without internet. |
@@ -49,7 +49,7 @@ Body (`RunRequest`):
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `text` | string, 1-1500 characters | The buyer's request, or their answer to the scout's question. |
-| `design` | `"A"` or `"C"`, optional | A, the tool loop (default for a new search), or C, the team. An answer keeps the design of the search that asked, unless given. |
+| `design` | `"A"` or `"C"`, optional | A, Scout Loop (default for a new search), or C, Scout Orchestrator. An answer keeps the design of the search that asked, unless given. |
 | `follows` | run id, optional | Present when this text answers the question of that finished run. |
 
 A new search:
@@ -574,7 +574,7 @@ says where the built API differs or adds to it. What a turn does with a message 
 | --- | --- | --- |
 | `TECHSCOUT_CONVERSATION` | `on`, anything else (default) | `on` mounts the routes below and makes `GET /` the chat page (`app/scout/page.py`, [#590](https://github.com/han33-dotcom/TechScout/issues/590)). Otherwise the routes are not there (`404 {"detail": "Not Found"}`) and the page is the single search. `/api/runs` and `/api/saved` stay in both cases. |
 | `TECHSCOUT_CONVERSATION_TURNS` | `hybrid` (default), `steps`, `table`, `run` | How a later typed message is handled: code's answer for a question about shown cards it fully covers and the multi-step run for the rest (`app/scout/conversation_hybrid.py`); the multi-step run for every message that needs judgment (`app/scout/conversation_steps.py`); the one-step table (the fallback); or the table plus re-checking spare offers before a search. Unset or any other value is `hybrid`. |
-| `TECHSCOUT_CONVERSATIONS_DIR` | a folder | Where conversations are saved. Default `var/scout-conversations/` (on the hosted demo, the server disk). |
+| `TECHSCOUT_CONVERSATIONS_DIR` | a folder | Where conversations are saved. Default `var/scout-conversations/` (on the hosted TechScout page, the server disk). |
 
 The rules for every request above (Host list, passcode, same-origin POST, response headers) apply to these routes
 too. Bodies are strict (`extra='forbid'`). A body that fails validation answers `422 {"detail": [{"loc", "msg"}]}`,

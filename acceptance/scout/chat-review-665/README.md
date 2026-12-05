@@ -1,3 +1,5 @@
+> **Evidence index:** Review of the hosted chat, 3 Dec (#665) · status: **development** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Review of the hosted chat, 3 Dec 2026: causes, fixes and replays (#665)
 
 Five simulated buyers used the hosted chat on 3 Dec 2026, 15:44 to 15:57 UTC (code `0704265`, conversation on, appended

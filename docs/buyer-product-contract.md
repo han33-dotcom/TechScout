@@ -14,7 +14,7 @@ Start with what the buyer knows about their needs, a model, or a retailer link. 
 
 Group sellers under each exact configuration. For a needs request, show up to three suitable models with reasons and tradeoffs. Carry hard constraints, preferences and earlier feedback through the chat. When the buyer adds that they commute daily, reconsider weight and explain how the choice changes.
 
-On the scout page, search is a conversation (Hasan, 2 Dec 2026, [#579](https://github.com/han33-dotcom/TechScout/issues/579); designed in
+On the TechScout page, search is a conversation (Hasan, 2 Dec 2026, [#579](https://github.com/han33-dotcom/TechScout/issues/579); designed in
 [conversation design](conversation-design.md), **not built yet**). A broad request is asked about first, at most twice, unless the buyer asks for
 options; an exact model or a link is searched at once. One buyer message is one run: every offer shown again is read again in that run, and
 earlier readings are dated history, never current evidence. The buyer's constraints are kept as a list that code checks. A hard ceiling, the
@@ -35,12 +35,12 @@ The code checker enforces this, whatever the model says ([#438](https://github.c
 - is flagged `outside_directory` on its offer card and in the run record;
 - goes into its own tier, `buyer_listing`, or `rejected` when a check excludes it. It is never `best` or `alternative`, and never complete, even when it is the exact variant, new, in stock and the cheapest;
 - is ranked after every directory offer, whatever its price;
-- is shown in its own group, under a fixed label that code writes in the buyer's language (English, Arabic or Arabizi): the buyer's link, from a seller TechScout has not reviewed, not a recommendation. The demo page shows it under its own heading with the line "Seller not reviewed by TechScout";
+- is shown in its own group, under a fixed label that code writes in the buyer's language (English, Arabic or Arabizi): the buyer's link, from a seller TechScout has not reviewed, not a recommendation. The TechScout page shows it under its own heading with the line "Seller not reviewed by TechScout";
 - cannot be called the best or cheapest price, recommended or called a good deal in a model's summary. Such a summary is replaced by the code-written answer. A plain price comparison with the directory offers is allowed.
 
 When only the buyer's link was read, nothing is recommended.
 
-Agreed by the team on 30 November 2026 ([#368](https://github.com/han33-dotcom/TechScout/issues/368)) and built for design A in #368 ([scout agent](scout-agent.md#what-code-still-enforces)); design C still refuses such links. It applies to scout versions after the [#289](https://github.com/han33-dotcom/TechScout/issues/289) evaluation lock; the #289 runs are graded without it.
+Agreed by the team on 30 November 2026 ([#368](https://github.com/han33-dotcom/TechScout/issues/368)) and built for Scout Loop (design A) in [#368](https://github.com/han33-dotcom/TechScout/issues/368) ([scout agent](scout-agent.md#what-code-still-enforces)); Scout Orchestrator (design C) still refuses such links. It applies to scout versions after the evaluation lock of the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)); the holdout evaluation's runs are graded without it.
 
 ## Condition
 

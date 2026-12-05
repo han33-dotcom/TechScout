@@ -146,7 +146,7 @@ as catalogue entries grow.
   reads of one shop in a single transaction. The refresh books 10 at a time, about 20 s of reading,
   and returns unused bookings with `release_booked()`. A booked read has no owner and needs no
   settlement. Like an uncertain attempt, it keeps its whole fetch count and time bound.
-- **Budgets** (#538). The catalogue is never paid and has no active-time cap. Catalogue reads also count
+- **Budgets** ([#538](https://github.com/han33-dotcom/TechScout/issues/538)). The catalogue is never paid and has no active-time cap. Catalogue reads also count
   in the project scope. The numbers live in `app/scout/catalog_budget.py`.
 
   | Scope | Fetches (calls) | Sized for |
@@ -167,7 +167,7 @@ as catalogue entries grow.
   changed without the cap): the health check posts one `budget` alert naming every shop cut off.
   A new shop adds its ceiling to the cap, a known, bounded cost. Its first read is not nightly work: the
   catch-up job reads it in the weekly scope. When that week's allowance runs out with shops still queued,
-  the job posts a `catch_up_budget` alert. Until #538 the catch-up scope was a one-time
+  the job posts a `catch_up_budget` alert. Until [#538](https://github.com/han33-dotcom/TechScout/issues/538) the catch-up scope was a one-time
   `catalogue:catch-up` of 100,000 (about 75,600 left on 1 Dec); its usage stays in the ledger as history.
 
   The maintenance budget (300 fetches and 30 minutes a day) stays reserved for the shop-terms job.

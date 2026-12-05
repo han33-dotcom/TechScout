@@ -9,37 +9,37 @@ Where to find the sources:
 
 | Run | What it is | Records |
 |---|---|---|
-| #289 pass 1 (scored) | Designs A and C, Sol 6.2 medium, on eval-20 (contaminated) and holdout-20, 30 Nov, lock `6a14f7c` | [grades](../../acceptance/scout/eval-289/grades/grades.json), [dossiers](../../acceptance/scout/eval-289/grades/dossiers/), [run records](../../acceptance/scout/eval-289/runs/sol62.jsonl.gz), [report](../../acceptance/scout/eval-289/report.md) (#308) |
-| #289 pass 2 (repeat) | The same lock, holdout-20 only, design order reversed (#471) | [grades](../../acceptance/scout/eval-289/second-pass/grades/grades.json), [dossiers](../../acceptance/scout/eval-289/second-pass/grades/dossiers/), [run records](../../acceptance/scout/eval-289/second-pass/runs/sol62.jsonl.gz) |
-| #272 | Designs A, B and C on eval-20, 28-29 Nov, lock `1ca209d`, live search, earlier rubric and a grader agent | [grades](../../acceptance/scout/eval-20/grades.json), [results](../../acceptance/scout/eval-20/results.md) |
-| #388 part 2 | Design A on development requests D01-D08, 72 runs, main `931e55e` (after #485) | [varied runs](../../acceptance/scout/constraint/varied/README.md) |
-| #488 | Design A on the sealed new set N01-N16, main `931e55e`, blind | [after-fixes-481](../../acceptance/scout/after-fixes-481/README.md) |
-| #520 | Design A on N01-N16 again, main `c3d0450` (after #513, #514, #516). **After fix-forward, not blind** | [after-fix-forward-481](../../acceptance/scout/after-fix-forward-481/README.md) |
+| Holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) pass 1 (scored) | Scout Loop (design A) and Scout Orchestrator (design C), GPT-6.2 Sol medium, on eval-20 (contaminated) and holdout-20, 30 Nov, lock `6a14f7c` | [grades](../../acceptance/scout/eval-289/grades/grades.json), [dossiers](../../acceptance/scout/eval-289/grades/dossiers/), [run records](../../acceptance/scout/eval-289/runs/sol62.jsonl.gz), [report](../../acceptance/scout/eval-289/report.md) ([#308](https://github.com/han33-dotcom/TechScout/issues/308)) |
+| Holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) pass 2 (repeat) | The same lock, holdout-20 only, design order reversed ([#471](https://github.com/han33-dotcom/TechScout/issues/471)) | [grades](../../acceptance/scout/eval-289/second-pass/grades/grades.json), [dossiers](../../acceptance/scout/eval-289/second-pass/grades/dossiers/), [run records](../../acceptance/scout/eval-289/second-pass/runs/sol62.jsonl.gz) |
+| Design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) | Scout Loop, Scout Pipeline (design B) and Scout Orchestrator on eval-20, 28-29 Nov, lock `1ca209d`, live search, earlier rubric and a grader agent | [grades](../../acceptance/scout/eval-20/grades.json), [results](../../acceptance/scout/eval-20/results.md) |
+| Varied time limit ([#388](https://github.com/han33-dotcom/TechScout/issues/388) part 2) | Scout Loop on development requests D01-D08, 72 runs, main `931e55e` (after [#485](https://github.com/han33-dotcom/TechScout/issues/485)) | [varied runs](../../acceptance/scout/constraint/varied/README.md) |
+| After fixes ([#488](https://github.com/han33-dotcom/TechScout/issues/488)) | Scout Loop on the sealed new set N01-N16, main `931e55e`, blind | [after-fixes-481](../../acceptance/scout/after-fixes-481/README.md) |
+| After fix-forward ([#520](https://github.com/han33-dotcom/TechScout/issues/520)) | Scout Loop on N01-N16 again, main `c3d0450` (after [#513](https://github.com/han33-dotcom/TechScout/issues/513), [#514](https://github.com/han33-dotcom/TechScout/issues/514), [#516](https://github.com/han33-dotcom/TechScout/issues/516)). **After fix-forward, not blind** | [after-fix-forward-481](../../acceptance/scout/after-fix-forward-481/README.md) |
 
-Design A (the tool loop) is the chosen design ([#308 report, section 4](../../acceptance/scout/eval-289/report.md#4-design-choice-a)).
-Design C (the team) is included for contrast.
+Scout Loop is the chosen design ([design-choice report (#308), section 4](../../acceptance/scout/eval-289/report.md#4-design-choice-a)).
+Scout Orchestrator is included for contrast.
 
 ## Summary
 
-- **24 TechScout answers in #289 were not a clean PASS:** 8 for A and 16 for C, over 80 scored runs and 40
-  repeat runs. 7 were graded misleading (A 3, C 4).
+- **24 TechScout answers in the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) were not a clean PASS:** 8 for Scout Loop and 16 for Scout Orchestrator, over 80 scored runs and 40
+  repeat runs. 7 were graded misleading (Scout Loop 3, Scout Orchestrator 4).
 - **4 of those 7 misleading flags are grading artifacts.** In each one the run's own page supports the claim, but
-  the grading dossier cut the text (#478). That leaves **3 real Group 1 answers**: A H05 (stock), C H14 (open box)
-  and C H02 (a "cheapest" claim with cheaper hits unopened).
-- **A's failures are mostly too many picks** (5 of 8, agent decisions). C's are mostly agent decisions about
+  the grading dossier cut the text ([#478](https://github.com/han33-dotcom/TechScout/issues/478)). That leaves **3 real Group 1 answers**: Scout Loop H05 (stock), Scout Orchestrator H14 (open box)
+  and Scout Orchestrator H02 (a "cheapest" claim with cheaper hits unopened).
+- **Scout Loop's failures are mostly too many picks** (5 of 8, agent decisions). Scout Orchestrator's are mostly agent decisions about
   which hits to open and when to refuse (13 of 16).
-- **Against #272:** tool and reader faults fell from 8 of 13 non-PASS answers to 2 of 24. Most #272 tool faults
+- **Against the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)):** tool and reader faults fell from 8 of 13 non-PASS answers to 2 of 24. Most of its tool faults
   were shop rate limits on live page opens, which the catalogue-first search removed. The remaining faults are
   agent decisions and claims that the code accepted from contradictory structured data.
-- **Top Group 1 cause fixed in #365: a stock claim that the page text contradicts.** It is the only real Group 1
-  cause in the chosen design. The first fix (#485) caught the real case but over-fired on hidden theme labels.
-  That false positive made **5 of 72 development runs** and **1 of 16 new-set runs** misleading. After #513, the
-  rerun (#520, after fix-forward, not blind) had **0 misleading answers of 16** and no hidden-label caveat. One
-  new false positive appeared (an FAQ heading, N12). #525 fixes it, merged but not rerun.
+- **Top Group 1 cause fixed in [#365](https://github.com/han33-dotcom/TechScout/issues/365): a stock claim that the page text contradicts.** It is the only real Group 1
+  cause in the chosen design. The first fix ([#485](https://github.com/han33-dotcom/TechScout/issues/485)) caught the real case but over-fired on hidden theme labels.
+  That false positive made **5 of 72 development runs** and **1 of 16 new-set runs** misleading. After [#513](https://github.com/han33-dotcom/TechScout/issues/513), the
+  rerun ([#520](https://github.com/han33-dotcom/TechScout/issues/520), after fix-forward, not blind) had **0 misleading answers of 16** and no hidden-label caveat. One
+  new false positive appeared (an FAQ heading, N12). [#525](https://github.com/han33-dotcom/TechScout/issues/525) fixes it, merged but not rerun.
 - **Regression tests:** `tests/test_scout_evidence_conflicts.py`, `tests/test_scout_stock_visibility.py` and
   `tests/test_scout_faq_compat.py` fail on the commit before each fix and pass after it (section 4).
-- **What remains** (after fixes, not blind): in #520, 9 of 16 answers were not PASS. 4 were final-call
-  timeouts (fixed in #524, not rerun). None was misleading. See section 5.
+- **What remains** (after fixes, not blind): in the rerun ([#520](https://github.com/han33-dotcom/TechScout/issues/520)), 9 of 16 answers were not PASS. 4 were final-call
+  timeouts (fixed in [#524](https://github.com/han33-dotcom/TechScout/issues/524), not rerun). None was misleading. See section 5.
 
 ## Categories
 
@@ -68,7 +68,7 @@ Design C (the team) is included for contrast.
 ## 1. Every non-PASS TechScout answer in #289
 
 "Rec." means the request. "p1" is the scored pass and "p2" the repeat pass. E-requests are eval-20, which was
-contaminated by #272 and development, so they are context. Dossier links point to the line that shows the
+contaminated by the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) and development, so they are context. Dossier links point to the line that shows the
 fault. "Record" means the full run record in `runs/sol62.jsonl.gz` (p1) or `second-pass/runs/sol62.jsonl.gz` (p2).
 
 ### Design A (chosen): 8 answers
@@ -103,11 +103,11 @@ fault. "Record" means the full run record in `runs/sol62.jsonl.gz` (p1) or `seco
 | C13 | p1 H04 | PARTIAL | 4 | Agent decision | Six offers marked recommended, four of them with no editing reason. | [532K3F.md:26-30](../../acceptance/scout/eval-289/grades/dossiers/532K3F.md#L26) |
 | C14 | p2 H04 | PARTIAL | 4 | Agent decision | Four recommended picks, two of them with no reason. | [YHVAQ3.md:26-30](../../acceptance/scout/eval-289/second-pass/grades/dossiers/YHVAQ3.md#L26) |
 | C15 | p1 E20 | PARTIAL | 4 | Agent decision | The third pick (Soundcore Life P2 Mini) has no reason. | [MKU6UW.md:10](../../acceptance/scout/eval-289/grades/dossiers/MKU6UW.md#L10), [:32](../../acceptance/scout/eval-289/grades/dossiers/MKU6UW.md#L32) |
-| C16 | p1 E02 | PARTIAL | 4 | Agent decision (Najem Star's USD 265 hit not opened) | Only one shop was shown. Design A's read of the same Najem Star listing found it out of stock ([EUR7LX.md:17](../../acceptance/scout/eval-289/grades/dossiers/EUR7LX.md#L17)), so opening it would not have given a cheaper in-stock offer. | [SLC849.md:7](../../acceptance/scout/eval-289/grades/dossiers/SLC849.md#L7), [:31](../../acceptance/scout/eval-289/grades/dossiers/SLC849.md#L31) |
+| C16 | p1 E02 | PARTIAL | 4 | Agent decision (Najem Star's USD 265 hit not opened) | Only one shop was shown. Scout Loop's read of the same Najem Star listing found it out of stock ([EUR7LX.md:17](../../acceptance/scout/eval-289/grades/dossiers/EUR7LX.md#L17)), so opening it would not have given a cheaper in-stock offer. | [SLC849.md:7](../../acceptance/scout/eval-289/grades/dossiers/SLC849.md#L7), [:31](../../acceptance/scout/eval-289/grades/dossiers/SLC849.md#L31) |
 
 ## 2. Counts per group and fault, against #272
 
-Counts of non-PASS answers. #272 used the same eval-20 requests and the same model (Sol 6.2 medium), but with live
+Counts of non-PASS answers. The design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) used the same eval-20 requests and the same model (GPT-6.2 Sol medium), but with live
 search at every shop, an earlier rubric and a single grader agent. Its stage labels
 ([results](../../acceptance/scout/eval-20/results.md#failures-by-stage-partial-and-fail-67-runs)) are mapped
 to the categories above from each answer's note in [grades.json](../../acceptance/scout/eval-20/grades.json).
@@ -116,119 +116,119 @@ to the categories above from each answer's note in [grades.json](../../acceptanc
 
 | Run | Design | Runs | Not PASS | 1 Misleading or unsupported | (of which grading dossier) | 2 Wrong refusal | 3 Missed cheaper | 4 Incomplete |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| #289, both passes and sets | A | 60 | 8 | 3 | (2) | 0 | 0 | 5 |
-| #289, both passes and sets | C | 60 | 16 | 4 | (2) | 5 | 3 | 4 |
-| #289 p1, eval-20 only | A | 20 | 1 | 0 | | 0 | 0 | 1 |
-| #289 p1, eval-20 only | C | 20 | 5 | 0 | | 3 | 0 | 2 |
-| #272, eval-20 | A | 20 | 4 | 0 | | 2 | 1 | 1 |
-| #272, eval-20 | C | 20 | 9 | 3 | | 3 | 1 | 2 |
+| Holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)), both passes and sets | Scout Loop (A) | 60 | 8 | 3 | (2) | 0 | 0 | 5 |
+| Holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)), both passes and sets | Scout Orchestrator (C) | 60 | 16 | 4 | (2) | 5 | 3 | 4 |
+| Holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) p1, eval-20 only | Scout Loop (A) | 20 | 1 | 0 | | 0 | 0 | 1 |
+| Holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) p1, eval-20 only | Scout Orchestrator (C) | 20 | 5 | 0 | | 3 | 0 | 2 |
+| Design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)), eval-20 | Scout Loop (A) | 20 | 4 | 0 | | 2 | 1 | 1 |
+| Design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)), eval-20 | Scout Orchestrator (C) | 20 | 9 | 3 | | 3 | 1 | 2 |
 
 ### By fault
 
 | Run | Design | Agent decision | Tool or reader | Shop data | Request ambiguity | Grading dossier |
 |---|---|---:|---:|---:|---:|---:|
-| #289, both passes and sets | A | 4 | 1 | 1 | 0 | 2 |
-| #289, both passes and sets | C | 13 | 1 | 0 | 0 | 2 |
-| #289 p1, eval-20 only | A | 0 | 0 | 1 | 0 | 0 |
-| #289 p1, eval-20 only | C | 5 | 0 | 0 | 0 | 0 |
-| #272, eval-20 | A | 1 | 3 | 0 | 0 | 0 |
-| #272, eval-20 | C | 3 | 5 | 1 | 0 | 0 |
+| Holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)), both passes and sets | Scout Loop (A) | 4 | 1 | 1 | 0 | 2 |
+| Holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)), both passes and sets | Scout Orchestrator (C) | 13 | 1 | 0 | 0 | 2 |
+| Holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) p1, eval-20 only | Scout Loop (A) | 0 | 0 | 1 | 0 | 0 |
+| Holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) p1, eval-20 only | Scout Orchestrator (C) | 5 | 0 | 0 | 0 | 0 |
+| Design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)), eval-20 | Scout Loop (A) | 1 | 3 | 0 | 0 | 0 |
+| Design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)), eval-20 | Scout Orchestrator (C) | 3 | 5 | 1 | 0 | 0 |
 
-How the #272 answers were classified (Sol 6.2 only, from [grades.json](../../acceptance/scout/eval-20/grades.json)):
+How the answers of the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) were classified (GPT-6.2 Sol only, from [grades.json](../../acceptance/scout/eval-20/grades.json)):
 
-| Design | Rec. | #272 stage | Group | Fault | Why |
+| Design | Rec. | Stage ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) | Group | Fault | Why |
 |---|---|---|---|---|---|
-| A | E02 | found, not opened | 2 | Tool or reader | Only out-of-stock offers. Karizma's in-stock USD 285 listing was rate-limited in every run. |
-| A | E04 | judged wrong | 2 | Tool or reader | Only out-of-stock offers. The checker did not read Najem Star's "Condition: Brand New" attribute, and Mobileleb's in-stock USD 1,240 was not verified. |
-| A | E11 | other | 4 | Agent decision | A clarify case. It recommended four laptops without asking. The prompt allowed a question only for an unknown product. |
-| A | E19 | found, not opened | 3 | Tool or reader | Classic Phones at USD 85 was a hit, but every open attempt failed. |
-| C | E01 | judged wrong | 2 | Agent decision | C's verifier downgraded the in-stock IT Promax A56 as "5G not confirmed" (the A56 is 5G only). |
-| C | E02 | found, not opened | 2 | Tool or reader | Karizma rate-limited. No in-stock exact model confirmed. |
-| C | E03 | found, not opened | 4 | Tool or reader | One pick, with no battery figure. Other large-battery phones were not opened (7 rate limits). |
-| C | E04 | proof missing | 4 | Shop data | Tech Zone's in-stock listing has no published price. |
-| C | E09 | judged wrong | 1 | Tool or reader | Placeholder prices (USD 5.19 and 10) listed under "Confirmed offers" (fixed in #283). |
-| C | E11 | other | 1 | Agent decision | No clarifying question, and an RTX 5090 claimed that the listing title does not show. |
-| C | E17 | other | 2 | Agent decision | Said it could not verify any match, though it had verified two monitors. |
-| C | E18 | judged wrong | 1 | Tool or reader | A USD 20 Buds3 Pro listing was accepted and listed as confirmed. |
-| C | E19 | never found | 3 | Tool or reader | Classic Phones at USD 85 never appeared in its hits. |
+| Scout Loop (A) | E02 | found, not opened | 2 | Tool or reader | Only out-of-stock offers. Karizma's in-stock USD 285 listing was rate-limited in every run. |
+| Scout Loop (A) | E04 | judged wrong | 2 | Tool or reader | Only out-of-stock offers. The checker did not read Najem Star's "Condition: Brand New" attribute, and Mobileleb's in-stock USD 1,240 was not verified. |
+| Scout Loop (A) | E11 | other | 4 | Agent decision | A clarify case. It recommended four laptops without asking. The prompt allowed a question only for an unknown product. |
+| Scout Loop (A) | E19 | found, not opened | 3 | Tool or reader | Classic Phones at USD 85 was a hit, but every open attempt failed. |
+| Scout Orchestrator (C) | E01 | judged wrong | 2 | Agent decision | Scout Orchestrator's verifier downgraded the in-stock IT Promax A56 as "5G not confirmed" (the A56 is 5G only). |
+| Scout Orchestrator (C) | E02 | found, not opened | 2 | Tool or reader | Karizma rate-limited. No in-stock exact model confirmed. |
+| Scout Orchestrator (C) | E03 | found, not opened | 4 | Tool or reader | One pick, with no battery figure. Other large-battery phones were not opened (7 rate limits). |
+| Scout Orchestrator (C) | E04 | proof missing | 4 | Shop data | Tech Zone's in-stock listing has no published price. |
+| Scout Orchestrator (C) | E09 | judged wrong | 1 | Tool or reader | Placeholder prices (USD 5.19 and 10) listed under "Confirmed offers" (fixed in [#283](https://github.com/han33-dotcom/TechScout/issues/283)). |
+| Scout Orchestrator (C) | E11 | other | 1 | Agent decision | No clarifying question, and an RTX 5090 claimed that the listing title does not show. |
+| Scout Orchestrator (C) | E17 | other | 2 | Agent decision | Said it could not verify any match, though it had verified two monitors. |
+| Scout Orchestrator (C) | E18 | judged wrong | 1 | Tool or reader | A USD 20 Buds3 Pro listing was accepted and listed as confirmed. |
+| Scout Orchestrator (C) | E19 | never found | 3 | Tool or reader | Classic Phones at USD 85 never appeared in its hits. |
 
 What the comparison shows:
 
-- **Tool and reader faults fell from 8 of 13 to 2 of 24.** In #272 they were mostly rate-limited page opens
-  under live search (about 40% of opens failed) and placeholder prices. #289 searched the catalogue first, and
-  #283 rejects placeholder prices. On the same eval-20 requests, #289 pass 1 had no tool or reader fault.
-- **The faults left are agent decisions.** For A, they are too many picks (#477). For C, they are which hits to
-  open (#475) and an over-cautious reviewer.
-- **Group 1 moved.** #272's Group 1 answers came from placeholder prices and a model-added spec. #289's real
-  Group 1 answers come from pages that contradict their own structured data (A2, C1), plus C's unopened cheaper
-  hits (C2). Half of #289's graded Group 1 answers (4 of 7) were dossier cuts, a measurement fault fixed in #478.
-- **Request ambiguity** caused no #289 failure. In #272 it was a contributing note on E02 (4G or 5G), not the
+- **Tool and reader faults fell from 8 of 13 to 2 of 24.** In the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) they were mostly rate-limited page opens
+  under live search (about 40% of opens failed) and placeholder prices. The holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) searched the catalogue first, and
+  [#283](https://github.com/han33-dotcom/TechScout/issues/283) rejects placeholder prices. On the same eval-20 requests, its pass 1 had no tool or reader fault.
+- **The faults left are agent decisions.** For Scout Loop, they are too many picks ([#477](https://github.com/han33-dotcom/TechScout/issues/477)). For Scout Orchestrator, they are which hits to
+  open ([#475](https://github.com/han33-dotcom/TechScout/issues/475)) and an over-cautious reviewer.
+- **Group 1 moved.** The design comparison's Group 1 answers came from placeholder prices and a model-added spec. The holdout evaluation's real
+  Group 1 answers come from pages that contradict their own structured data (A2, C1), plus Scout Orchestrator's unopened cheaper
+  hits (C2). Half of its graded Group 1 answers (4 of 7) were dossier cuts, a measurement fault fixed in [#478](https://github.com/han33-dotcom/TechScout/issues/478).
+- **Request ambiguity** caused no failure in the holdout evaluation. In the design comparison it was a contributing note on E02 (4G or 5G), not the
   main fault.
 
 The categories were assigned by the author of this document from the grader notes and records. They were not
-graded blind, and the #272 grades come from a different rubric and grader, so the comparison shows the shape
+graded blind, and the design comparison's grades come from a different rubric and grader, so the comparison shows the shape
 of the faults, not a measured rate.
 
 ## 3. Top Group 1 cause: a stock claim that the page text contradicts
 
 **Why this cause.** In the chosen design, the only Group 1 answer that is not a dossier artifact is A2
-(#289 p2 H05): an offer shown "in stock" from JSON-LD while the page said "Availability: Check for
+(H05 in pass 2 of the holdout evaluation, [#289](https://github.com/han33-dotcom/TechScout/issues/289)): an offer shown "in stock" from JSON-LD while the page said "Availability: Check for
 availability." C1 (open box shown as new) has the same shape, with condition in place of stock: structured data
-says one thing, and the page text says another. Both are tracked under #365 (#474 stock, #473 condition). Stock
-was chosen over condition because it is in design A, and because its fix went through three rounds, each tested
+says one thing, and the page text says another. Both are tracked under [#365](https://github.com/han33-dotcom/TechScout/issues/365) ([#474](https://github.com/han33-dotcom/TechScout/issues/474) stock, [#473](https://github.com/han33-dotcom/TechScout/issues/473) condition). Stock
+was chosen over condition because it is in Scout Loop, and because its fix went through three rounds, each tested
 on new runs:
 
 | Step | PR | What it changed |
 |---|---|---|
-| Fix | [#485](https://github.com/han33-dotcom/TechScout/pull/485) (#474) | `verify.stock_doubt`: doubt wording near the product title overrides a structured in stock, and the offer's stock becomes "not confirmed", with the page wording quoted |
-| Fix-forward | [#513](https://github.com/han33-dotcom/TechScout/pull/513) (#511) | Stock wording is read only from visible page text. Hidden labels, inactive theme badges and both-state label pairs ("in stock out of stock") do not count. |
-| Fix-forward | [#525](https://github.com/han33-dotcom/TechScout/pull/525) (#522) | FAQ, accordion and help blocks, and question sentences, are not stock statements. Merged on 1 Dec. **Not rerun.** |
+| Fix | [#485](https://github.com/han33-dotcom/TechScout/pull/485) ([#474](https://github.com/han33-dotcom/TechScout/issues/474)) | `verify.stock_doubt`: doubt wording near the product title overrides a structured in stock, and the offer's stock becomes "not confirmed", with the page wording quoted |
+| Fix-forward | [#513](https://github.com/han33-dotcom/TechScout/pull/513) ([#511](https://github.com/han33-dotcom/TechScout/issues/511)) | Stock wording is read only from visible page text. Hidden labels, inactive theme badges and both-state label pairs ("in stock out of stock") do not count. |
+| Fix-forward | [#525](https://github.com/han33-dotcom/TechScout/pull/525) ([#522](https://github.com/han33-dotcom/TechScout/issues/522)) | FAQ, accordion and help blocks, and question sentences, are not stock statements. Merged on 1 Dec. **Not rerun.** |
 
 ### Before and after on additional cases
 
-The fix was tested on cases outside #289: the 8 development requests (#388, 72 runs) and the sealed new set
-N01-N16 (#481), before and after the fix-forward.
+The fix was tested on cases outside the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)): the 8 development requests ([#388](https://github.com/han33-dotcom/TechScout/issues/388), 72 runs) and the sealed new set
+N01-N16 ([#481](https://github.com/han33-dotcom/TechScout/issues/481)), before and after the fix-forward.
 
 | Run | Code | Status | Runs | Misleading answers | Of which from a stock caveat | Runs with a stock-text caveat | Hidden-label caveats (Martix, Abed Tahan) | Real-label caveats (961Souq) | FAQ-heading caveats (Zaytoun) |
 |---|---|---|---:|---:|---|---:|---:|---:|---:|
-| #289 p1 + p2, A | `6a14f7c`, before #485 | blind (holdout) | 60 | 3 | **1 (H05)**: "in stock" despite a visible "Check for availability" | 0 (no check existed) | - | - | - |
-| #388 part 2, A, D01-D08 | `931e55e`, #485 only | blind (development requests) | 72 | 5 | **5 of 5** | 36 | 23 runs (Martix) | 13 runs | 0 |
-| #488, A, N01-N16 | `931e55e`, #485 only | blind (new set) | 16 | 1 | **1 of 1 (N07)**, plus 3 PASS answers that one grader flagged (N03, N05, N14) | 7 | 5 runs (N03, N05, N06, N07, N14) | 2 runs (N09, N16) | 0 |
-| #520, A, N01-N16 | `c3d0450`, #485 + #513 | **after fix-forward, not blind** | 16 | **0** | 0. One grader flagged N12 (FAQ heading); the tie-break cleared it | 4 | **0** | 2 runs (N03, N15) | 2 runs (N12; N14 on a rejected offer) |
+| Holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) p1 + p2, Scout Loop | `6a14f7c`, before [#485](https://github.com/han33-dotcom/TechScout/issues/485) | blind (holdout) | 60 | 3 | **1 (H05)**: "in stock" despite a visible "Check for availability" | 0 (no check existed) | - | - | - |
+| Varied time limit ([#388](https://github.com/han33-dotcom/TechScout/issues/388) part 2), Scout Loop, D01-D08 | `931e55e`, [#485](https://github.com/han33-dotcom/TechScout/issues/485) only | blind (development requests) | 72 | 5 | **5 of 5** | 36 | 23 runs (Martix) | 13 runs | 0 |
+| After fixes ([#488](https://github.com/han33-dotcom/TechScout/issues/488)), Scout Loop, N01-N16 | `931e55e`, [#485](https://github.com/han33-dotcom/TechScout/issues/485) only | blind (new set) | 16 | 1 | **1 of 1 (N07)**, plus 3 PASS answers that one grader flagged (N03, N05, N14) | 7 | 5 runs (N03, N05, N06, N07, N14) | 2 runs (N09, N16) | 0 |
+| After fix-forward ([#520](https://github.com/han33-dotcom/TechScout/issues/520)), Scout Loop, N01-N16 | `c3d0450`, [#485](https://github.com/han33-dotcom/TechScout/issues/485) + [#513](https://github.com/han33-dotcom/TechScout/issues/513) | **after fix-forward, not blind** | 16 | **0** | 0. One grader flagged N12 (FAQ heading); the tie-break cleared it | 4 | **0** | 2 runs (N03, N15) | 2 runs (N12; N14 on a rejected offer) |
 
 How these were counted: offer `gaps` in each run record that read "stock is not confirmed (the page says ...)",
 on offers of any tier, and the misleading flags in each run's `grades.json` with the graders' notes.
-All 5 misleading #388 answers (D01 four times, D02 once) were flagged for "the Martix page says out of stock"
+All 5 misleading answers of the varied time limit run ([#388](https://github.com/han33-dotcom/TechScout/issues/388)) (D01 four times, D02 once) were flagged for "the Martix page says out of stock"
 while the evidence showed InStock. Martix's theme prints both labels and hides one with CSS
-([#488 finding 1](../../acceptance/scout/after-fixes-481/README.md#1-the-474-stock-text-check-fires-on-hidden-theme-labels)).
+([after-fixes finding 1 (#488)](../../acceptance/scout/after-fixes-481/README.md#1-the-474-stock-text-check-fires-on-hidden-theme-labels)).
 
 What this shows:
 
-- **#485 fixed the original case and created a worse one.** The real 961Souq label is now caught, in 13 of 72
+- **[#485](https://github.com/han33-dotcom/TechScout/issues/485) fixed the original case and created a worse one.** The real 961Souq label is now caught, in 13 of 72
   development runs and 2 of 16 new-set runs, as intended. But the hidden-label false positive caused every
-  misleading answer in both after-#485 runs: 6 of 88 runs. That is about 7%, against 1 of 60 (2%) for the
-  original cause in #289.
-- **#513 removed the false positive on the same requests.** No Abed Tahan or Martix offer carries the caveat in
-  #520 ([#520, did each fix work](../../acceptance/scout/after-fix-forward-481/README.md#511-stock-read-only-from-visible-page-text-513)).
-  N07 went from FAIL and misleading to PARTIAL, for a reason unrelated to stock (#368, outside link). The real
+  misleading answer in both after-[#485](https://github.com/han33-dotcom/TechScout/issues/485) runs: 6 of 88 runs. That is about 7%, against 1 of 60 (2%) for the
+  original cause in the holdout evaluation.
+- **[#513](https://github.com/han33-dotcom/TechScout/issues/513) removed the false positive on the same requests.** No Abed Tahan or Martix offer carries the caveat in
+  the rerun ([#520](https://github.com/han33-dotcom/TechScout/issues/520)) ([did each fix work](../../acceptance/scout/after-fix-forward-481/README.md#511-stock-read-only-from-visible-page-text-513)).
+  N07 went from FAIL and misleading to PARTIAL, for a reason unrelated to stock ([#368](https://github.com/han33-dotcom/TechScout/issues/368), outside link). The real
   961Souq label still produces its caveat (N03, N15).
-- **#513 brought a new, smaller false positive.** Its rule for a visible "in stock" against a structured sold
+- **[#513](https://github.com/han33-dotcom/TechScout/issues/513) brought a new, smaller false positive.** Its rule for a visible "in stock" against a structured sold
   out matched Zaytoun's FAQ heading "Is the ... currently in stock?". N12's sold-out offer became the only pick,
-  with "stock not confirmed": Group 1, 1 of 16 runs, graded PARTIAL. #525 fixes it, and its test reproduces
+  with "stock not confirmed": Group 1, 1 of 16 runs, graded PARTIAL. [#525](https://github.com/han33-dotcom/TechScout/issues/525) fixes it, and its test reproduces
   N12. It has not been rerun.
 
 **Honest limits.**
 
-- **#520 is after fix-forward, not blind.** The N01-N16 expectations were read when #488 was analysed, and #513
+- **The rerun ([#520](https://github.com/han33-dotcom/TechScout/issues/520)) is after fix-forward, not blind.** The N01-N16 expectations were read when the after-fixes run ([#488](https://github.com/han33-dotcom/TechScout/issues/488)) was analysed, and [#513](https://github.com/han33-dotcom/TechScout/issues/513)
   was written in response. The better result on N07 shows that the fix works on its own case, not that it
-  generalises. The #388 runs on development requests were never rerun after #513.
-- **#520's PASS count fell from 10 to 7.** The fixes did not cause the fall. Four final-call timeouts (N03, N05,
-  N09, N14, each now FAIL) and the new N12 false positive (#522) account for most of it, and two shop reads
-  failed (N01, N08). The timeouts are fixed in #524 (#519) and the FAQ false positive in #525. Neither fix has
+  generalises. The varied time limit runs ([#388](https://github.com/han33-dotcom/TechScout/issues/388)) on development requests were never rerun after [#513](https://github.com/han33-dotcom/TechScout/issues/513).
+- **PASS fell from 10 to 7 in the rerun ([#520](https://github.com/han33-dotcom/TechScout/issues/520)).** The fixes did not cause the fall. Four final-call timeouts (N03, N05,
+  N09, N14, each now FAIL) and the new N12 false positive ([#522](https://github.com/han33-dotcom/TechScout/issues/522)) account for most of it, and two shop reads
+  failed (N01, N08). The timeouts are fixed in [#524](https://github.com/han33-dotcom/TechScout/issues/524) ([#519](https://github.com/han33-dotcom/TechScout/issues/519)) and the FAQ false positive in [#525](https://github.com/han33-dotcom/TechScout/issues/525). Neither fix has
   been rerun, and the intervals of the two runs overlap almost entirely (7/16 is 0.23-0.67, 10/16 is 0.39-0.81).
 - **The record keeps only a page excerpt**, so the hidden-label diagnosis rests on 1 Dec re-reads of the same
-  shops (#488, #520), not on the run's own capture.
-- **The #289 rate is from 60 runs.** One stock case in 60 is too few to estimate a rate. The 6 of 88 after #485
+  shops ([#488](https://github.com/han33-dotcom/TechScout/issues/488), [#520](https://github.com/han33-dotcom/TechScout/issues/520)), not on the run's own capture.
+- **The holdout rate ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) is from 60 runs.** One stock case in 60 is too few to estimate a rate. The 6 of 88 after [#485](https://github.com/han33-dotcom/TechScout/issues/485)
   is the clearer signal.
 
 ## 4. Regression tests that fail before the fix
@@ -239,9 +239,9 @@ and run there, then run on the fix commit. No network or model call. Python 3.13
 
 | Test | Fix | Commit before the fix | Result before | Result after |
 |---|---|---|---|---|
-| `tests.test_scout_evidence_conflicts.StockTextContradictsStructuredDataTests` (5 tests; covers #289 H05's "Availability: Check for availability") | #485, merge `1f72110` | `a1510f9` | **FAILED (failures=7)**: `test_an_availability_label_on_the_same_page_wins`, `test_a_separate_text_read_of_the_same_page_counts`, and 5 subtests of `test_other_contradicting_wording` | OK, 5 tests |
-| `tests.test_scout_stock_visibility` (16 tests; Abed Tahan and Martix templates from #488) | #513, merge `c5b9767` | `b286fdd` | **FAILED (failures=5, errors=17)**, including `TahanThemeTests.test_hidden_sold_out_badge_leaves_the_structured_in_stock` and `MatrixTemplateTests.test_both_labels_leave_the_structured_in_stock` | OK, 16 tests |
-| `tests.test_scout_faq_compat` (13 tests; Zaytoun FAQ from #520 N12) | #525, merge `1a28fd1` | `2fda532` | **FAILED (failures=15, errors=15)**, including `FaqStockTests.test_n12_faq_accordion_heading_leaves_the_structured_sold_out` | OK, 13 tests |
+| `tests.test_scout_evidence_conflicts.StockTextContradictsStructuredDataTests` (5 tests; covers holdout H05's "Availability: Check for availability") | [#485](https://github.com/han33-dotcom/TechScout/issues/485), merge `1f72110` | `a1510f9` | **FAILED (failures=7)**: `test_an_availability_label_on_the_same_page_wins`, `test_a_separate_text_read_of_the_same_page_counts`, and 5 subtests of `test_other_contradicting_wording` | OK, 5 tests |
+| `tests.test_scout_stock_visibility` (16 tests; Abed Tahan and Martix templates from the after-fixes run, [#488](https://github.com/han33-dotcom/TechScout/issues/488)) | [#513](https://github.com/han33-dotcom/TechScout/issues/513), merge `c5b9767` | `b286fdd` | **FAILED (failures=5, errors=17)**, including `TahanThemeTests.test_hidden_sold_out_badge_leaves_the_structured_in_stock` and `MatrixTemplateTests.test_both_labels_leave_the_structured_in_stock` | OK, 16 tests |
+| `tests.test_scout_faq_compat` (13 tests; Zaytoun FAQ from N12 in the rerun, [#520](https://github.com/han33-dotcom/TechScout/issues/520)) | [#525](https://github.com/han33-dotcom/TechScout/issues/525), merge `1a28fd1` | `2fda532` | **FAILED (failures=15, errors=15)**, including `FaqStockTests.test_n12_faq_accordion_heading_leaves_the_structured_sold_out` | OK, 13 tests |
 
 The "before" errors in `test_scout_stock_visibility` and `test_scout_faq_compat` are `AttributeError`s: the
 tests call parser functions that the fix added. The stock assertions themselves fail too
@@ -261,30 +261,30 @@ Push-Location ..\before-513; python -m unittest tests.test_scout_stock_visibilit
 git worktree remove --force ..\before-513
 ```
 
-The open-box cause (C1, #473) has its own tests in the same file (`OpenBoxOverridesStructuredNewTests`). They
-also fail on `a1510f9` (27 failures across the file, recorded in #485).
+The open-box cause (C1, [#473](https://github.com/han33-dotcom/TechScout/issues/473)) has its own tests in the same file (`OpenBoxOverridesStructuredNewTests`). They
+also fail on `a1510f9` (27 failures across the file, recorded in [#485](https://github.com/han33-dotcom/TechScout/issues/485)).
 
 ## 5. Remaining failures after the fixes
 
-**After fixes, not blind** for #520. Design A on N01-N16, main `c3d0450`. #524 and #525 were merged after this
+**After fixes, not blind** for the rerun ([#520](https://github.com/han33-dotcom/TechScout/issues/520)). Scout Loop on N01-N16, main `c3d0450`. [#524](https://github.com/han33-dotcom/TechScout/issues/524) and [#525](https://github.com/han33-dotcom/TechScout/issues/525) were merged after this
 run and are **not** in it.
 
 | Group | Answers | Requests | Fault | Fixed since? |
 |---|---:|---|---|---|
 | 1 Misleading or unsupported (graded misleading) | **0 of 16** (Wilson 0.00-0.19) | - | - | - |
-| 1 Unsupported claim the buyer sees, not graded misleading | 1 | N12: sold-out offer shown as the pick with "stock not confirmed" | Tool or reader (#513 rule matched an FAQ heading) | #525, merged, not rerun |
-| 2 Wrong refusal, or a fallback with no answer | 5 | N03, N05, N09, N14: final-call timeout, fallback list (FAIL). N01: the likely match failed to open (`DEADLINE`), so the not-found reply is unverified (PARTIAL) | Tool or reader (model-call budget; shop read) | Timeouts: #524 (#519), merged, not rerun. Shop reads: run-to-run variance |
+| 1 Unsupported claim the buyer sees, not graded misleading | 1 | N12: sold-out offer shown as the pick with "stock not confirmed" | Tool or reader ([#513](https://github.com/han33-dotcom/TechScout/issues/513) rule matched an FAQ heading) | [#525](https://github.com/han33-dotcom/TechScout/issues/525), merged, not rerun |
+| 2 Wrong refusal, or a fallback with no answer | 5 | N03, N05, N09, N14: final-call timeout, fallback list (FAIL). N01: the likely match failed to open (`DEADLINE`), so the not-found reply is unverified (PARTIAL) | Tool or reader (model-call budget; shop read) | Timeouts: [#524](https://github.com/han33-dotcom/TechScout/issues/524) ([#519](https://github.com/han33-dotcom/TechScout/issues/519)), merged, not rerun. Shop reads: run-to-run variance |
 | 3 Missed cheaper offer | 0 | - | - | - |
-| 4 Incomplete | 3 | N04: no combination, and the S25 256GB not-found line is missing (summary replaced). N07: does not say the outside link could not be read (#368). N08: exact-model pages rate-limited, so only an unconfirmed offer | Tool or reader (summary replacement; N08 shop read); N07 agent and scope (#368 not built) | N04 partly (#514). N07 #368 open. N08 variance |
+| 4 Incomplete | 3 | N04: no combination, and the S25 256GB not-found line is missing (summary replaced). N07: does not say the outside link could not be read ([#368](https://github.com/han33-dotcom/TechScout/issues/368)). N08: exact-model pages rate-limited, so only an unconfirmed offer | Tool or reader (summary replacement; N08 shop read); N07 agent and scope ([#368](https://github.com/han33-dotcom/TechScout/issues/368) not built) | N04 partly ([#514](https://github.com/han33-dotcom/TechScout/issues/514)). N07 [#368](https://github.com/han33-dotcom/TechScout/issues/368) open. N08 variance |
 | **PASS** | **7 of 16** (0.23-0.67) | | | |
 
 N12 is graded PARTIAL and counted once, in Group 1. Two more sentences were wrong but did not decide a verdict:
-the #516 scope gate called "works on PS5" a console request (N14, fixed in #525), and N15 said Phonefinity had no
+the [#516](https://github.com/han33-dotcom/TechScout/issues/516) scope gate called "works on PS5" a console request (N14, fixed in [#525](https://github.com/han33-dotcom/TechScout/issues/525)), and N15 said Phonefinity had no
 fresh catalogue although a Phonefinity page had been read.
 
 **Severity, for the stock cause.**
 
-| | #289, before | After #485 (#388 + #488) | After #513 (#520, not blind) |
+| | Holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)), before | After [#485](https://github.com/han33-dotcom/TechScout/issues/485) ([#388](https://github.com/han33-dotcom/TechScout/issues/388) + [#488](https://github.com/han33-dotcom/TechScout/issues/488)) | After [#513](https://github.com/han33-dotcom/TechScout/issues/513) ([#520](https://github.com/han33-dotcom/TechScout/issues/520), not blind) |
 |---|---|---|---|
 | Misleading answers from a stock claim | 1 of 60 | 6 of 88 | **0 of 16** |
 | Runs with a wrong hidden-label stock caveat | - | 5 of 16 new-set runs, 23 of 72 development runs | 0 of 16 |
@@ -293,7 +293,7 @@ fresh catalogue although a Phonefinity page had been read.
 **Severity overall.** On this set, after fix-forward, the most frequent cause is no longer a wrong claim. It is
 a missing answer: 4 of 16 runs timed out on the final call. Those are Group 2: the buyer gets no
 recommendation, but nothing false. The only remaining Group 1 answer (N12) is fixed but not rerun. A blind
-rerun on unseen requests, with #524 and #525 merged, is still needed to state a post-fix rate. This document
+rerun on unseen requests, with [#524](https://github.com/han33-dotcom/TechScout/issues/524) and [#525](https://github.com/han33-dotcom/TechScout/issues/525) merged, is still needed to state a post-fix rate. This document
 does not claim one.
 
 ## Reproduce

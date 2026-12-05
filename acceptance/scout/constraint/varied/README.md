@@ -1,3 +1,5 @@
+> **Evidence index:** Scout Loop at run time limits of 60, 90 and 120 s (#388, development requests) · status: **supporting** · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # #388 part 2: design A at run time limits of 60, 90 and 120 s
 
 **Tables, plot and spread: [varied.md](varied.md)** (`varied.json` holds the same data, and

@@ -1,3 +1,5 @@
+> **Evidence index:** Reader messages, development conversations and pass rules (#583) · status: **development** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Reader messages, development conversations and pass rules (#583)
 
 Written on 2 Dec 2026, before any run. Design: [conversation-design.md](../../../docs/conversation-design.md).

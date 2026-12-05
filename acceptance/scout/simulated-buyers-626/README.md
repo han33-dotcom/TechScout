@@ -1,3 +1,5 @@
+> **Evidence index:** Simulated buyers (#626); only run 2 counts · status: **supporting** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Simulated buyers on synthetic shops (#626)
 
 Written on 3 Dec 2026, before any run. Run 1 was cut off and is incomplete: see the amendment below.

@@ -1,3 +1,5 @@
+> **Evidence index:** Second pass on holdout-20, a repeat for consistency (#471) · status: **supporting** · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # #308 conditional second pass: A and C once more on holdout-20
 
 **This is a repeat run that measures consistency. It is not a fresh blind test.** The code, prompts,

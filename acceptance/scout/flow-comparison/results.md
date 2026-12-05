@@ -1,3 +1,5 @@
+> **Evidence index:** Flow comparison of four Scout variants (28 Nov) · status: **history** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Buyer-flow comparison: results (28 November 2026)
 
 Four buyer-flow designs answered the same 16 requests (`requests.json`), in the

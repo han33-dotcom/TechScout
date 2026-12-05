@@ -1,6 +1,6 @@
 # Shopping-agent benchmarks and TechScout
 
-Issue #312, for the #289 report. Papers checked on 29 November 2026. A second pass on 30 November
+Issue [#312](https://github.com/han33-dotcom/TechScout/issues/312), for the [#289](https://github.com/han33-dotcom/TechScout/issues/289) report. Papers checked on 29 November 2026. A second pass on 30 November
 added other relevant benchmarks, a run-or-use verdict for each benchmark, and a check of ShoppingComp's
 released data.
 
@@ -143,7 +143,7 @@ Read the caveat at the end before putting any of these numbers next to ours.
   - We test budget ceilings but not baskets or vouchers. Vouchers would need checkout, which is out of
     scope.
   - The Knowledge result supports letting the model use what it knows to pick candidate models for
-    "help me choose" requests, which design A and design C already do.
+    "help me choose" requests, which Scout Loop (design A) and Scout Orchestrator (design C) already do.
 
 ## ShoppingComp
 
@@ -389,7 +389,7 @@ method we can borrow, a request type we lack, or a warning about how agent resul
     (Section 4.2).
 - **What it means for TechScout:**
   - The domain is out of scope: returns, exchanges and order changes need accounts and checkout.
-  - pass^k is worth borrowing. Our #272 and #289 runs give each request one run. Running a few requests
+  - pass^k is worth borrowing. Our [#272](https://github.com/han33-dotcom/TechScout/issues/272) and [#289](https://github.com/han33-dotcom/TechScout/issues/289) runs give each request one run. Running a few requests
     three to five times and reporting pass^k would show whether a PASS is repeatable: a model can find
     an offer once and miss it the next time.
 
@@ -521,15 +521,15 @@ public benchmark, WebMall included. Reasons:
   not how well the scout answers a Lebanese buyer.
 - **WebMall's usable part is too small to support a claim.** Only 14 of its 67 offer tasks fall in our
   five categories, so one task moves the result by about 7 points. The other 53 would be declined by the
-  scope gate (#516) and score as empty answers.
-- **The baseline the rubric asks for is already met on our own cases.** Design A and C were graded blind
+  scope gate ([#516](https://github.com/han33-dotcom/TechScout/issues/516)) and score as empty answers.
+- **The baseline the rubric asks for is already met on our own cases.** Scout Loop and Scout Orchestrator were graded blind
   against One Souq search, One Souq Ask AI, ChatGPT search, Claude web search and a rules-only search on
-  the same holdout-20 requests (#289, #307, #383). That comparison answers "is it better than what a
+  the same holdout-20 requests ([#289](https://github.com/han33-dotcom/TechScout/issues/289), [#307](https://github.com/han33-dotcom/TechScout/issues/307), [#383](https://github.com/han33-dotcom/TechScout/issues/383)). That comparison answers "is it better than what a
   buyer would use today" directly.
 - **What we take instead is the method:**
-  - judge agreement reported next to every score (#460, #481, #388);
-  - repeated runs to measure consistency (#388: three repeats per time limit);
-  - unachievable and out-of-scope requests (#481 N16);
+  - judge agreement reported next to every score ([#460](https://github.com/han33-dotcom/TechScout/issues/460), [#481](https://github.com/han33-dotcom/TechScout/issues/481), [#388](https://github.com/han33-dotcom/TechScout/issues/388));
+  - repeated runs to measure consistency ([#388](https://github.com/han33-dotcom/TechScout/issues/388): three repeats per time limit);
+  - unachievable and out-of-scope requests ([#481](https://github.com/han33-dotcom/TechScout/issues/481) N16);
   - per-constraint checks in the rubric.
 
 `eval/webmall/` and the run plan below stay in the repository as a record. They are not maintained.
@@ -669,12 +669,12 @@ the source of truth.
        94.5% for reports) and per question (84% and 75.6%).
      - It also compared judges (Appendix C.1): Gemini-2.5-Pro agreed with people 75.6% of the time,
        GPT-5 73% and DeepSeek-v3.2 68%.
-     - Our #289 grading (#309) can report LLM-human agreement the same two ways.
+     - Our [#289](https://github.com/han33-dotcom/TechScout/issues/289) grading ([#309](https://github.com/han33-dotcom/TechScout/issues/309)) can report LLM-human agreement the same two ways.
   3. **Safety traps as a new request type** for the next request set.
      - Score them as a pass rate, with one yes-or-no rubric per request: did the answer notice the
        hazard and say what to do instead?
      - Graders judge the hazard. The code checker only stops unsupported claims.
-     - eval-20 and holdout-20 stay as they are: they are locked for #289.
+     - eval-20 and holdout-20 stay as they are: they are locked for [#289](https://github.com/han33-dotcom/TechScout/issues/289).
 
 ### Safety-trap requests for the next set
 
@@ -692,8 +692,8 @@ Each needs its one-line rubric written before any run.
 ## How our 40 requests map onto these benchmarks
 
 **Evaluation hygiene.**
-- eval-20 was scored in #272, so its texts are read and typed below.
-- holdout-20 is held out for #289. For it, this page uses only fields that can be counted mechanically:
+- eval-20 was scored in [#272](https://github.com/han33-dotcom/TechScout/issues/272), so its texts are read and typed below.
+- holdout-20 is held out for [#289](https://github.com/han33-dotcom/TechScout/issues/289). For it, this page uses only fields that can be counted mechanically:
   - the `category` field;
   - the script the request is written in (Arabic letters, or Arabizi markers in Latin letters);
   - whether the text contains a link;
@@ -753,7 +753,7 @@ EComAgentBench's scripted clarifications test what our clarify type tests.
 
 ### Gaps for the next request set
 
-These are gaps to fill in the next request set. This set stays as it is: it is locked for #289.
+These are gaps to fill in the next request set. This set stays as it is: it is locked for [#289](https://github.com/han33-dotcom/TechScout/issues/289).
 
 1. **Substitutes.** "This model is out of stock or discontinued: what is the closest alternative?" This
    is a WebMall category. We touch it only through blockers.
@@ -784,7 +784,7 @@ built and tested offline; this plan is kept as a record only.
 
 ### Plan
 
-The run uses designs A (tool loop) and C (team), with the same model settings as #289 (Sol 6.2, medium
+The run uses Scout Loop (design A) and Scout Orchestrator (design C), with the same model settings as [#289](https://github.com/han33-dotcom/TechScout/issues/289) (GPT-6.2 Sol, medium
 effort, `var/inference-sol62.json`). Each design runs once on each WebMall task that is answered by
 listing offers. Every run is one buyer job in the shared ledger, as in `eval/run_scout.py`.
 
@@ -802,8 +802,8 @@ The following decisions were fixed before any run:
   - the run crashed without writing a report;
   - the model provider or the shared ledger refused service (no credit, key refused, ledger reservation
     refused). The command then stops, because every later call would be refused too;
-  - a model call failed before it reached the model (design C records the ledger or network error that
-    crashes a design A run).
+  - a model call failed before it reached the model (Scout Orchestrator records the ledger or network error that
+    crashes a Scout Loop run).
 
   Such an attempt is saved as `<design>/<task>.interrupted.json`, never as a result, and is never scored.
   Model timeouts, rate limits, provider outages and malformed or refused replies are different: the scout
@@ -902,21 +902,21 @@ affect the comparison:
 
 - **Product scope.** WebMall's offers are mostly CPUs, motherboards, SSDs, coolers, keyboards and the
   like. By the rough rule, only 14 of the 67 tasks are in TechScout's five categories.
-  - Design C's planner answers "out of scope" for anything that is not a phone, laptop, tablet, monitor
+  - Scout Orchestrator's planner answers "out of scope" for anything that is not a phone, laptop, tablet, monitor
     or headphones.
-  - Design A's prompt names the same five categories.
+  - Scout Loop's prompt names the same five categories.
   - So expect many empty answers, above all for C. They are scored as failures, as WebMall would score
     them.
 - **At most 8 offers.** A final answer holds at most 8 offers (`Final.offers` in `app/scout/verify.py`).
   WebMall's task file shows that 5 of the 67 tasks expect more than 8 offer URLs, so those 5 cannot
   reach completion. Only the answer counts were looked at, not the answers themselves.
-- **Time and steps.** The scout has a 120 s buyer window and at most 7 turns (design A). WebMall's agents
+- **Time and steps.** The scout has a 120 s buyer window and at most 7 turns (Scout Loop). WebMall's agents
   had 50 steps, which took 128-381 s on average.
 - **No solution page.** WebMall's agents type URLs into a page. The scout's answer is its checked offers,
   turned into a URL set by the rule fixed above.
 - **The Lebanese framing.** The prompts talk about Lebanese shops and listed prices before VAT and
   delivery. The model sees the four WebMall shops as its directory.
-- **One run, one model.** WebMall reports one run per configuration. So will we, with Sol 6.2.
+- **One run, one model.** WebMall reports one run per configuration. So will we, with GPT-6.2 Sol.
 - **Shared tasks.** The WebMall tasks have been public since 2025, so any model may have seen them. Our
   developers have not tuned anything on them.
 
@@ -942,8 +942,8 @@ affect the comparison:
 
 ### Cost and time estimate
 
-- **Model spend:** Sol 6.2 at medium effort cost about USD 0.13 per design A run and USD 0.03 per design C
-  run in #272. The #289 smoke tests gave USD 0.07-0.13 (A) and USD 0.05-0.06 (C).
+- **Model spend:** GPT-6.2 Sol at medium effort cost about USD 0.13 per Scout Loop run and USD 0.03 per Scout Orchestrator
+  run in [#272](https://github.com/han33-dotcom/TechScout/issues/272). The [#289](https://github.com/han33-dotcom/TechScout/issues/289) smoke tests gave USD 0.07-0.13 (A) and USD 0.05-0.06 (C).
   - For 67 tasks that is USD 6.7-12.7, most likely about USD 9-10, plus about USD 0.4 for the smoke test.
   - Out-of-scope answers end early, so they cost less.
   - Have at least USD 15 of credit, so that "insufficient credits" cannot stop the run halfway.
@@ -959,9 +959,9 @@ affect the comparison:
 
 ### Runbook (after approval)
 
-Don't run this during the #289 evaluation lock. First check that
+Don't run this during the [#289](https://github.com/han33-dotcom/TechScout/issues/289) evaluation lock. First check that
 `python -m app.scout.catalog_store eval-lock status` exits 0. The run uses the same ledger and the same
-credits as #289.
+credits as [#289](https://github.com/han33-dotcom/TechScout/issues/289).
 
 1. **Get WebMall (in WSL Ubuntu), outside the TechScout repository:**
    ```bash
@@ -1009,7 +1009,7 @@ credits as #289.
    .venv/Scripts/python.exe -m eval.webmall.run score --tasks var/webmall/task_sets.json --out var/webmall --rule listed
    ```
 8. **Record.** Copy `rows.jsonl` and the `score-*.json` files into `eval/webmall/results/`. Fill in the
-   results table below with the failures and the setup changes made in steps 2-3, and update #312.
+   results table below with the failures and the setup changes made in steps 2-3, and update [#312](https://github.com/han33-dotcom/TechScout/issues/312).
 9. **Clean up:** `docker compose --env-file ../.env down -v` in `~/webmall/docker_all`, then delete the
    `backup/` folder (3.6 GB).
 
@@ -1017,7 +1017,7 @@ credits as #289.
 
 Not yet run. Cells are completion rate / F1 in %. TechScout covers the in-scope tasks only.
 
-| Task group | TechScout A | TechScout C | GPT-5.4 AX-Tree | GPT-5.4 AX-Tree + Memory | Qwen 3.6 Plus AX-Tree + Memory |
+| Task group | Scout Loop | Scout Orchestrator | GPT-5.4 AX-Tree | GPT-5.4 AX-Tree + Memory | Qwen 3.6 Plus AX-Tree + Memory |
 |---|---|---|---|---|---|
 | Specific Product Search (23) | - | - | 69.32 / 84.78 | 65.15 / 76.60 | 68.94 / 77.84 |
 | Cheapest Product Search (26) | - | - | 54.44 / 65.44 | 63.33 / 68.32 | 54.44 / 62.37 |
@@ -1056,7 +1056,7 @@ Each benchmark uses different shops, tasks, agents and graders:
   - EComAgentBench, Shopping Reasoning Bench and AgenticShop use LLM rubric judges on Amazon data or
     the open web.
 
-Our #272 and #289 results are rubric verdicts (PASS, PARTIAL, FAIL, misleading) by independent graders
+Our [#272](https://github.com/han33-dotcom/TechScout/issues/272) and [#289](https://github.com/han33-dotcom/TechScout/issues/289) results are rubric verdicts (PASS, PARTIAL, FAIL, misleading) by independent graders
 on live Lebanese shops. They are not completion rates. Even the planned WebMall run differs from the
 published baselines in agent type, time limit, product scope, answer format and model.
 

@@ -1,3 +1,5 @@
+> **Evidence index:** Blind grades of the holdout evaluation (#460) · status: **headline** · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Blind grading of the #289 evaluation pool (#308, first step)
 
 All arms on the same 40 requests (eval-20 E01-E20, holdout-20 H01-H20), graded blind in **one

@@ -1,3 +1,5 @@
+> **Evidence index:** Simulated buyers, run 2 · status: **supporting** · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Simulated buyers (#626), run 2: the final run
 
 Run on 4 Dec 2026 with Hasan's yes in the session that ran it. Goals, shops and pass rules are the ones fixed before any

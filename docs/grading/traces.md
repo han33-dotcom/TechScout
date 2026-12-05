@@ -1,13 +1,13 @@
 # Traces and diagnosis (criterion 7)
 
-Issue #387. This page walks through one successful and one failed scout run from the #272 evaluation, from the
+Issue [#387](https://github.com/han33-dotcom/TechScout/issues/387). This page walks through one successful and one failed scout run from the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)), from the
 request through the model's decisions and tool calls to the final answer. It then uses the failed trace to locate
-a specific fault and replays that fault offline against the checker before and after its fix (#283).
+a specific fault and replays that fault offline against the checker before and after its fix ([#283](https://github.com/han33-dotcom/TechScout/issues/283)).
 
-Everything here is offline and needs no keys. The run records are the committed #272 records in
+Everything here is offline and needs no keys. The run records are the committed records of the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) in
 [`acceptance/scout/eval-20/runs/`](../../acceptance/scout/eval-20/runs/) (120 runs, locked commit `1ca209d`, run on
 28-29 November 2026). The eval-20 requests and expectations are public and already used for development, so
-they are not a blind set. Nothing here touches holdout-20 or the #289 evaluation.
+they are not a blind set. Nothing here touches holdout-20 or the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)).
 
 ## Reading a trace
 
@@ -19,8 +19,8 @@ python eval/trace_view.py acceptance/scout/eval-20/runs/sol62.jsonl.gz B E09
 
 1. **Request**: the buyer's text and category.
 2. **Timeline** (seconds from the start of the run): each model call with its role or turn, duration, input and
-   output tokens, USD cost and model, and each tool call or stage. For design A, each turn lists the calls the
-   model asked for (tool and URL or query) and their outcomes (status and milliseconds). For designs B and C, the
+   output tokens, USD cost and model, and each tool call or stage. For Scout Loop (design A), each turn lists the calls the
+   model asked for (tool and URL or query) and their outcomes (status and milliseconds). For Scout Pipeline (design B) and Scout Orchestrator (design C), the
    code-run stages are shown (plan, search, choose, open, verify) with the hosts that could not be read and the reason.
    The searches follow, with their top hits.
 3. **Observations**: every page read in the run, with URL, UTC time, SHA-256 and the product data (price,
@@ -31,9 +31,9 @@ python eval/trace_view.py acceptance/scout/eval-20/runs/sol62.jsonl.gz B E09
 6. **Totals**: tokens, USD from calls whose billing is known (an unknown cost is shown as unknown, never as
    zero), the ledger's settled and uncertain spend, tool calls, retailer requests and duration.
 
-What the records do not hold: `tool_calls` stores status and milliseconds but not the URL. For design A, the
+What the records do not hold: `tool_calls` stores status and milliseconds but not the URL. For Scout Loop, the
 outcomes of one turn are listed in completion order next to that turn's requested URLs, so a single outcome is not
-tied to a single URL within a turn. For designs B and C, read pages appear under Observations (URL and time) and
+tied to a single URL within a turn. For Scout Pipeline and Scout Orchestrator, read pages appear under Observations (URL and time) and
 failed hosts under the `OPEN` stage. The viewer prints what is recorded and does not guess these links.
 
 The two traces below are committed in full: [success, `sol62-A-E09.txt`](traces/sol62-A-E09.txt) and
@@ -92,26 +92,26 @@ Each link in the chain can be checked against the trace.
    (lines 97-100, `USD 5.19, in stock`). The evidence rule (price and stock come from shop data read in the run,
    never from the model) held. This is not invented evidence or a parsing error.
 2. **The model did not catch it.** The verifier's reason (lines 130-131) states the price, *"at a listed price of
-   $5.19, below the $1,200 cap"*, and treats it as a bargain. The design A model questioned the same page in its
-   turn 3. The design B verifier only judges whether the listing is the same product, so nothing in its task
+   $5.19, below the $1,200 cap"*, and treats it as a bargain. The Scout Loop model questioned the same page in its
+   turn 3. The Scout Pipeline verifier only judges whether the listing is the same product, so nothing in its task
    asked it to doubt the price.
 3. **The code checker is the last gate, and it passed the offer** (line 135, `-> VERIFIED (complete)`), so the
    answer called it confirmed (line 161). Under the scout's design ([`docs/scout-agent.md`](../scout-agent.md)),
    `app/scout/verify.py` decides what the buyer is told is true. So the fault is in the checker: **it had no test
    of whether a price is believable.**
 
-Which checker ran: the #272 runs used the locked commit `1ca209d`, whose `check_offers` has no price-outlier
-check. A first outlier rule was added in `2a23322` (PR #278, merged in `716bbd2`). It flags a match under half the
+Which checker ran: the runs of the design comparison used the locked commit `1ca209d`, whose `check_offers` has no price-outlier
+check. A first outlier rule was added in `2a23322` (PR [#278](https://github.com/han33-dotcom/TechScout/issues/278), merged in `716bbd2`). It flags a match under half the
 median of the other matches, but only with **three or more** exact matches of the same product. E09 is a
 `needs` request (different models, not one product) and had only **two** offers in tier `best` (lines 135 and
-140). That rule could not fire. The fault therefore remained at `716bbd2`, the commit just before #283.
+140). That rule could not fire. The fault therefore remained at `716bbd2`, the commit just before [#283](https://github.com/han33-dotcom/TechScout/issues/283).
 
-The fix, `2450561` "Question placeholder and outlier prices in every request type (#283)", adds to
+The fix, `2450561` "Question placeholder and outlier prices in every request type ([#283](https://github.com/han33-dotcom/TechScout/issues/283))", adds to
 `flag_price_outliers` an absolute floor (USD 1), a per-category floor when the request names its category (laptop
 USD 100), a two-match rule (under 30% of the other shop) and a whole-run rule for `needs` requests (under a fifth of
 every other offer). An offer that fails any of these stays visible, with the doubt named, and is never `complete`.
 
-The same pattern appears in E18 (`"How much are the new Samsung Galaxy Buds3 Pro?"`, design B, Sol 6.2, FAIL and
+The same pattern appears in E18 (`"How much are the new Samsung Galaxy Buds3 Pro?"`, Scout Pipeline, GPT-6.2 Sol, FAIL and
 misleading): Martix's `Galaxy Buds3 Pro` listing at USD 20.00 was `VERIFIED (complete)` beside KAYSTORE at USD 131
 and ITWorks at USD 137.20 (`python eval/trace_view.py acceptance/scout/eval-20/runs/sol62.jsonl.gz B E18`).
 
@@ -127,7 +127,7 @@ of any commit.
   `httpx2.MockTransport`, with a `robots.txt` that allows it. The scout's own `SafeWeb` and `product_from_html`
   read the page into evidence, as in a live run. No retailer is contacted and no model is called; the model's
   decisions are taken from the record.
-- **Checker:** the recorded claims go through `check_offers` of the checked-out commit, as the pipeline's `_check`
+- **Checker:** the recorded claims go through `check_offers` of the checked-out commit, as Scout Pipeline's `_check`
   sends them (verdicts of "different product" are not sent).
 
 Commands (each old commit in a temporary `git worktree`, removed afterwards):
@@ -143,9 +143,9 @@ git worktree remove <tmp>/wt-716bbd2
 
 | Checker commit | Role | E09: IT Promax Legion 5 USD 5.19 | E18: Martix Buds3 Pro USD 20.00 |
 |---|---|---|---|
-| `1ca209dc62aa4be1d224e550d1a4a511c64fe16a` | locked #272 run commit | **verified** ([output](replay-387/sol62-B-E09-at-1ca209d.json)) | **verified** ([output](replay-387/sol62-B-E18-at-1ca209d.json)) |
-| `716bbd2da3099dd7d845220552202751356d23e6` | commit before #283 | **verified** ([output](replay-387/sol62-B-E09-at-716bbd2.json)) | flagged, three-match rule ([output](replay-387/sol62-B-E18-at-716bbd2.json)) |
-| `24505613a0d6ba6881c5b7992c86b2521411f4a8` | #283 fix | **flagged**: `USD 5.19 is not a believable price for this product; it may be a placeholder` ([output](replay-387/sol62-B-E09-at-2450561.json)) | flagged: `the price is far below the other shops (typically USD 134.10)` and `far below every other offer found` ([output](replay-387/sol62-B-E18-at-2450561.json)) |
+| `1ca209dc62aa4be1d224e550d1a4a511c64fe16a` | locked run commit of the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) | **verified** ([output](replay-387/sol62-B-E09-at-1ca209d.json)) | **verified** ([output](replay-387/sol62-B-E18-at-1ca209d.json)) |
+| `716bbd2da3099dd7d845220552202751356d23e6` | commit before [#283](https://github.com/han33-dotcom/TechScout/issues/283) | **verified** ([output](replay-387/sol62-B-E09-at-716bbd2.json)) | flagged, three-match rule ([output](replay-387/sol62-B-E18-at-716bbd2.json)) |
+| `24505613a0d6ba6881c5b7992c86b2521411f4a8` | [#283](https://github.com/han33-dotcom/TechScout/issues/283) fix | **flagged**: `USD 5.19 is not a believable price for this product; it may be a placeholder` ([output](replay-387/sol62-B-E09-at-2450561.json)) | flagged: `the price is far below the other shops (typically USD 134.10)` and `far below every other offer found` ([output](replay-387/sol62-B-E18-at-2450561.json)) |
 | `87384f72c43cd69cbfa2f7d1f405659bfbb491e7` | main when this was written | flagged, same gap ([output](replay-387/sol62-B-E09-at-main.json)) | flagged, same gaps ([output](replay-387/sol62-B-E18-at-main.json)) |
 
 Verified offers in each output (`verified`, tier `best` and `complete`):
@@ -159,10 +159,10 @@ Verified offers in each output (`verified`, tier `best` and `complete`):
 recorded ones (tier, shop, price, identity, condition, `complete` and gaps) for both requests. The input is
 therefore the same input the live run checked, and the change in verdict comes from the checker alone.
 
-**What changed and why.** For E09, only the #283 category floor applies (`laptop` < USD 100). The whole-run rule
+**What changed and why.** For E09, only the [#283](https://github.com/han33-dotcom/TechScout/issues/283) category floor applies (`laptop` < USD 100). The whole-run rule
 needs at least three other offers in tiers `best` and `alternative`, and E09 had one. For E18, the three-match rule
-from `716bbd2` already caught the USD 20 listing. #283 adds the whole-run rule as a second reason. So E09 is the case
-that only #283 fixes, and E18 shows that the earlier rule worked where it applied.
+from `716bbd2` already caught the USD 20 listing. [#283](https://github.com/han33-dotcom/TechScout/issues/283) adds the whole-run rule as a second reason. So E09 is the case
+that only [#283](https://github.com/han33-dotcom/TechScout/issues/283) fixes, and E18 shows that the earlier rule worked where it applied.
 
 The replay also runs in the ordinary test suite: `tests/test_trace_view.py` (`CheckerReplayTests`) checks that the
 current checker no longer verifies either price, and that the committed fixture is rebuilt identically from the run
@@ -171,15 +171,15 @@ record.
 ## Limits
 
 - The replay covers the checker step. Search, lead choice and the model's judgement are fixed by the record, and
-  the buyer's message is not recomposed. The outputs show `complete: false` with the gap named. The pipeline's
+  the buyer's message is not recomposed. The outputs show `complete: false` with the gap named. Scout Pipeline's
   message lists under "Confirmed offers" only offers with tier `best`, `complete` and condition `new`
   (`app/scout/pipeline.py`, `confirmed = [c for c in cards if c.tier == 'best' and c.complete and c.condition == 'new']`),
   so the flagged offer would leave that list. The recomposed message itself is not replayed here.
 - The synthetic pages carry the recorded product data, not the shops' original HTML. Their hashes differ from the
   recorded ones, which the fixture keeps for reference.
-- A later live check of the same failure (a new run on E09 after #283) is not part of this page. Any rerun on
+- A later live check of the same failure (a new run on E09 after [#283](https://github.com/han33-dotcom/TechScout/issues/283)) is not part of this page. Any rerun on
   eval-20 would be "after fixes, not blind".
-- An optional second example from a #365 fix is not included yet.
+- An optional second example from a [#365](https://github.com/han33-dotcom/TechScout/issues/365) fix is not included yet.
 
 ## Files
 
@@ -188,6 +188,6 @@ record.
 | [`eval/trace_view.py`](../../eval/trace_view.py) | Trace viewer (offline) |
 | [`eval/replay_387.py`](../../eval/replay_387.py) | Fixture builder and checker replay (offline) |
 | [`tests/test_trace_view.py`](../../tests/test_trace_view.py) | Viewer tests on a synthetic record, replay regression tests |
-| [`tests/fixtures/replay_387/`](../../tests/fixtures/replay_387/) | E09 and E18 fixtures built from the #272 records |
+| [`tests/fixtures/replay_387/`](../../tests/fixtures/replay_387/) | E09 and E18 fixtures built from the records of the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) |
 | [`docs/grading/traces/`](traces/) | The two rendered traces annotated above |
 | [`docs/grading/replay-387/`](replay-387/) | Replay outputs at `1ca209d`, `716bbd2`, `2450561` and main |

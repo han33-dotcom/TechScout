@@ -1,3 +1,5 @@
+> **Evidence index:** Mixed development conversations, live runs (#585) · status: **development** · [all evaluations](../../../../README.md) · names: [glossary](../../../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Mixed development conversations, live: table, hybrid and steps (3 December 2026, #585)
 
 The comparison pre-registered in [`../../README.md`](../../README.md) (committed in `66b1130` before any paid run), run
