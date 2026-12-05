@@ -331,9 +331,16 @@ class DaySpend:
     """The page's spending for the current UTC day (settled + uncertain), kept in one small file next to the
     conversations so a restart keeps it. A reservation from an interrupted turn stays uncertain for its day."""
 
+    @property
+    def limit(self) -> Decimal:
+        return DAY_USD if self._limit is None else self._limit
+
     def __init__(self, path: Path, clock: Callable[[], datetime], limit: Decimal | None = None):
         self.path, self.clock = path, clock
-        self.limit = day_limit() if limit is None else limit
+        # The setting is read once, when the page starts; without it the default DAY_USD is read at each check.
+        if limit is None and (os.environ.get(DAY_USD_ENV) or '').strip():
+            limit = day_limit()
+        self._limit = limit
         self.day, self.settled, self.uncertain = self._today(), Decimal('0'), Decimal('0')
         self.inflight = Decimal('0')   # reservations of turns still running, whatever day they were made on
         try:
