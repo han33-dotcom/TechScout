@@ -1,0 +1,542 @@
+{
+ "format": 1,
+ "arm": "claude_strongest",
+ "item": "C08",
+ "run": 1,
+ "language": "en",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "How much is a MacBook Pro 14 with the M4 chip, the base 16GB/512GB one, in Lebanon right now? I edit 4K wedding videos.",
+   "reply": "**Roughly $1,500–$1,700 USD, but the base M4 is now the previous generation and mostly sold out in Lebanon.** The only listing I could confirm as in stock is $1,699.\n\n| Store | Price (M4, 16GB/512GB) | Status |\n|---|---|---|\n| Options Mega Store | $1,699 | Listed as available (US model MW2W3LL/A, English-only keyboard) |\n| DSLR Zone | $1,639 | Unverified: the page blocked me, and the price comes from a search snippet |\n| OutGeeked | $1,570 | Sold out, though the page says you can order via WhatsApp |\n| 961souq | $1,485 | Shown with a \"Sold Out\" label; I couldn't load the page to confirm |\n| iStyle (Apple reseller) | — | No longer lists the base M4 |\n\nThese are web listings, not confirmed shelf prices, so message the store before going.\n\n**Consider the M5 instead.** The M5 14-inch with the same 16GB/512GB is listed close to the M4 price:\n- **OutGeeked:** from $1,600 on its collection page, but its homepage says from $1,850, so confirm which is real.\n- **iStyle:** from $1,975.\n- **Options Mega Store:** $2,100.\n\nIf OutGeeked's $1,600 holds, I'd take the M5 over paying $1,699 for the M4.\n\n**For 4K wedding editing:** the base M4 with 16GB handles 4K timelines fine. The 512GB drive is the real constraint, since a single wedding shoot can fill it. Budget for a fast external SSD (1–2TB) to edit from, or step up to the 1TB model if the price gap is small.\n\nSources:\n- [Options Mega Store – MacBook Pro](https://optionsmegastore.com/95-macbook-pro)\n- [OutGeeked – MacBook prices in Lebanon](https://outgeeked.net/collections/apple-macbook)\n- [OutGeeked – MacBook Pro M4 14-inch](https://outgeeked.net/products/apple-macbook-pro-m4-14-inch-2024)\n- [961souq – MacBook Pro 14\"](https://961souq.com/collections/macbook-pro-14)\n- [DSLR Zone – MacBook Pro 14\" M4](https://www.dslr-zone.com/product/apple-macbook-pro-14-m4/)\n- [iStyle Lebanon – MacBook Pro](https://istyle.com.lb/collections/macbook-pro)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:07:49.506Z",
+   "replied_at": "2026-12-05T16:08:41.042Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "MacBook Pro 14 M4 16GB 512GB price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "MacBook Pro 14-inch M4 16GB 512GB Lebanon USD price December 2026 iStyle OR Mojitech OR \"Abed Tahan\" OR Ayoub Computers",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"MacBook Pro 14 M4 16GB 512GB price Lebanon\"\n\nLinks: [{\"title\":\"Buy 14-inch MacBook Pro: Apple M4 Pro chip with 12-core CPU and 16-core GPU, 512GB SSD - Space Black Online in Beirut, Lebanon\",\"url\":\"https://istyle.com.lb/products/14-inch-macbook-pro-m4-pro-mx2h3ae-a\"},{\"title\":\"Buy 14-inch MacBook Pro: Apple M4 chip with 10-core CPU and 10-core GPU, 1TB SSD - Space Black Online in Beirut, Lebanon\",\"url\":\"https://istyle.com.lb/products/14-inch-macbook-pro-m4-mcx04ae-a\"},{\"title\":\"Apple MacBook Pro 14\\\" M4 Chip - Lebanon\",\"url\":\"https://www.dslr-zone.com/product/apple-macbook-pro-14-m4/\"},{\"title\":\"Shop MacBook Pro in Lebanon: High-Performance Laptops\",\"url\":\"https://distiplus.net/38-macbook-pro\"},{\"title\":\"Buy Apple Macbook Pro Online In Lebanon At Dslr Zone\",\"url\":\"https://www.dslr-zone.com/product-category/apple-products/macbook-pro/\"},{\"title\":\"Buy MacBook Pro 14\\\"\",\"url\":\"https://961souq.com/collections/macbook-pro-14\"},{\"title\":\"Apple MacBook Laptops in Lebanon (2)\",\"url\":\"https://optionsmegastore.com/93-apple-macbook-laptops?page=2\"},{\"title\":\"MacBook Prices in Lebanon\",\"url\":\"https://outgeeked.net/collections/apple-macbook\"},{\"title\":\"Apple MacBook Pro M4 Pro (14-inch, 2024)\",\"url\":\"https://outgeeked.net/products/apple-macbook-pro-m4-pro-14-inch-2024\"},{\"title\":\"Apple Mac Price in Lebanon from $735\",\"url\":\"https://outgeeked.net/collections/apple-mac\"}]\n\nLebanese retailers list the base 14-inch M4 MacBook Pro (16GB/512GB) at roughly $1,485 to $1,699, but the prices conflict and several listings show sold out.\n\n- **961souq:** Lists this configuration at $1,485, marked down from $2,000, though the page also shows a \"Sold Out\" label near it. Apple MacBook Pro 14\" M4 Chip - 10‑core CPU - 16GB Ram - 512GB SSD - 10‑core GPU appears in the listing.\n- **OutGeeked:** Shows a sale price of $1,570, down from $2,000, for the M4 14-inch. The page is dated September 2026 and says previous-generation M4 models are still listed too. The same site's \"Apple Mac Price in Lebanon\" page also shows a sale price from $1,600.00 USD, regular price $1,799.00 for a 16GB/512GB configuration, though the product it belongs to isn't named.\n- **OptionsMegaStore:** Lists the 2024 M4 14-inch with 16GB and 512GB at $1,699.\n- **iSTYLE:** Lists the M4 14-inch (MCX04AE/A) with 16GB/512GB at $2,440, but the page shows it as out of stock.\n- **DSLR Zone:** Shows a $799 price for this model, but the listing is about 605 days old and the price looks unreliable, so I would not rely on it.\n\nAll prices are in USD. Stock is inconsistent across sites, so check availability before buying. Some of these pages look stale, and I could not confirm the current date of each listing.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"MacBook Pro 14-inch M4 16GB 512GB Lebanon USD price December 2026 iStyle OR Mojitech OR \"Abed Tahan\" OR Ayoub Computers\"\n\nLinks: [{\"title\":\"Buy 14-inch MacBook Pro: Apple M4 Pro chip with 12-core CPU and 16-core GPU, 512GB SSD - Space Black Online in Beirut, Lebanon\",\"url\":\"https://istyle.com.lb/products/14-inch-macbook-pro-m4-pro-mx2h3ae-a\"},{\"title\":\"Buy 14-inch MacBook Pro: Apple M4 Pro chip with 14‑core CPU and 20‑core GPU, 1TB SSD - Silver Online in Beirut, Lebanon\",\"url\":\"https://istyle.com.lb/products/14-inch-macbook-pro-m4-pro-mx2f3ae-a\"},{\"title\":\"Apple MacBook Pro 14\\\" M4 Chip - Lebanon\",\"url\":\"https://www.dslr-zone.com/product/apple-macbook-pro-14-m4/\"},{\"title\":\"Shop MacBook Pro in Lebanon: High-Performance Laptops\",\"url\":\"https://distiplus.net/38-macbook-pro\"},{\"title\":\"Buy Apple Macbook Pro Online In Lebanon At Dslr Zone\",\"url\":\"https://www.dslr-zone.com/product-category/apple-products/macbook-pro/\"},{\"title\":\"Buy MacBook Pro 14\\\"\",\"url\":\"https://961souq.com/collections/macbook-pro-14\"},{\"title\":\"Apple MacBook Pro Lebanon\",\"url\":\"https://optionsmegastore.com/95-macbook-pro\"},{\"title\":\"MacBook Prices in Lebanon\",\"url\":\"https://outgeeked.net/collections/apple-macbook\"},{\"title\":\"Apple MacBook Pro M4 Pro (14-inch, 2024)\",\"url\":\"https://outgeeked.net/products/apple-macbook-pro-m4-pro-14-inch-2024\"},{\"title\":\"Apple Mac Price in Lebanon from $735\",\"url\":\"https://outgeeked.net/collections/apple-mac\"}]\n\nI found several Lebanese listings for the base M4 14-inch with 16GB/512GB, but none are dated December 2026, and the store-specific results were uneven.\n\n- **OutGeeked:** Its Mac collection lists the M4 14-inch (16GB/512GB configuration) with a sale price from $1,570, against a $2,000 regular price. Its MacBook price page, last updated September 15, 2026, shows a $3,895–$5,175 range for the 14-inch MacBook Pro line, which likely covers other configurations. Apple MacBook Pro M4 (14-inch, 2024) Regular price From $1,570.00 USD\n- **DSLR Zone:** A listing for the 10-core CPU, 16GB, 512GB M4 14-inch shows $1,639.\n- **961souq:** Its listing for the same configuration shows $1,485 against a $2,000 regular price, though the page's date is unclear.\n- **Options Mega Store:** The M4 14-inch 16GB/512GB listing shows $1,699.00.\n- **iSTYLE:** Its results only showed M4 Pro configurations, including a 24GB/512GB model at $2,496 USD, so I found no base M4 price there.\n- **Not found:** I found no results for Abed Tahan, Mojitech, or Ayoub Computers, and I found no December 2026 pricing.\n\nPrices vary by store and by sale status, and the page dates are inconsistent, so check each store's current listing before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/collections/macbook-pro-14",
+      "prompt": "List every MacBook Pro 14\" with the plain M4 chip (not M4 Pro/Max), 16GB RAM, 512GB SSD: exact title, price, compare-at price, and whether it is in stock or sold out. Also list any M5 14\" base model prices."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": true,
+     "content": "connect EACCES 23.227.38.65:443"
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/collections/apple-macbook",
+      "prompt": "List MacBook Pro 14-inch M4 (plain M4, 16GB/512GB) price, stock status, and any M5 14-inch base model price. Note any 'last updated' date on the page."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.dslr-zone.com/product/apple-macbook-pro-14-m4/",
+      "prompt": "What is the current price, configuration (CPU, RAM, SSD), and stock status of this product?"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://optionsmegastore.com/95-macbook-pro",
+      "prompt": "List MacBook Pro 14-inch with plain M4 chip 16GB/512GB: price and stock status. Also list any M5 14-inch base model prices."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**MacBook Pro M4 (14-inch, 2024)**, the plain M4 model with 16GB/512GB:\n- **Price:** From $1,570.00 USD (sale price), down from $2,000.00 USD\n- **Stock:** Listed as sold out\n- **Configurations:** 16GB/512GB, 16GB/1TB, and 24GB/1TB, in 2 colours\n\n**MacBook Pro M5 (14-inch, 2025)**, the base M5 14-inch model:\n- **Price:** From $1,600.00 USD (sale price), down from $1,799.00 USD\n- **Stock:** Not marked sold out\n- **Configurations:** 16GB/512GB to 32GB/1TB, in 2 colours\n\nThe page's homepage section lists the M5 14-inch at \"From $1,850,\" which doesn't match the $1,600.00 shown on its collection listing.\n\n**Last updated:** The page shows no \"last updated\" date. It only shows a © 2026 copyright notice."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**M4 14-inch, 16GB/512GB:**\n\n- **Apple MacBook Pro 14\" 2024 - M4 Chip, 512GB, 16GB** (MW2W3LL/A): **$1,699.00**, listed as available.\n- **Apple MacBook Pro 14.2\" M4 Chip, 16GB RAM** (MW2U3LL/A): **Out of stock**, with no price shown.\n- **Apple MacBook Pro (MCX04LL/A) 14.2\" M4 chip**: **$2,150.00**, listed as available. The listing doesn't state its RAM or storage, so it may not match the 16GB/512GB configuration.\n\n**M5 14-inch base model prices:**\n\n- **Apple MacBook Pro 14\" (MDE44) - M5 Chip, 512GB SSD, 16GB RAM**: **$2,100.00**, listed as available. This is the closest match to a base configuration.\n- **Apple MacBook Pro 14.2\" M5 Chip** (Z1KH000US, 32GB RAM, 1TB): **$2,499.00**, with \"Last items in stock\" noted. This is a higher configuration.\n\nThe page doesn't label any model as the \"base\" M5 model, so the MDE44 is my best inference."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://istyle.com.lb/collections/macbook-pro",
+      "prompt": "List all 14-inch MacBook Pro models with plain M4 or M5 chip (not Pro/Max): title, RAM, SSD, price in USD, stock status."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/products/apple-macbook-pro-m4-14-inch-2024",
+      "prompt": "Price for each configuration (16GB/512GB etc.) and whether each is in stock or sold out."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "961souq MacBook Pro 14\" M4 10-core CPU 16GB 512GB price sold out",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"961souq MacBook Pro 14\" M4 10-core CPU 16GB 512GB price sold out\"\n\nLinks: [{\"title\":\"Best Buy Tech Fest SaleEnds Sunday. Limited quantities. No rainchecks.Shop now\",\"url\":\"https://www.bestbuy.com/site/6602741.p\"},{\"title\":\"apple macbook pro 14 inch 2024 m4 with 10 core cpu 16gb ram 512gb ssd 10 core gpu macos sequoia english keyboard space black middle east version 2\",\"url\":\"https://uae.sharafdg.com/product/apple-macbook-pro-14-inch-2024-m4-with-10-core-cpu-16gb-ram-512gb-ssd-10-core-gpu-macos-sequoia-english-keyboard-space-black-middle-east-version-2/\"},{\"title\":\"Product image 1 of 1 for Apple M4 14\\\" MacBook Pro\",\"url\":\"https://store.suu.edu/products/apple-m4-14%22-macbook-pro\"},{\"title\":\"uae.sharafdg.com\",\"url\":\"https://uae.sharafdg.com/?p=4817127\"},{\"title\":\"uae.sharafdg.com\",\"url\":\"https://uae.sharafdg.com/?p=4817151\"},{\"title\":\"apple macbook pro 14 inch 2024 m4 with 10 core cpu 16gb ram 512gb ssd 10 core gpu macos sequoia english keyboard silver middle east version 2\",\"url\":\"https://uae.sharafdg.com/product/apple-macbook-pro-14-inch-2024-m4-with-10-core-cpu-16gb-ram-512gb-ssd-10-core-gpu-macos-sequoia-english-keyboard-silver-middle-east-version-2/\"},{\"title\":\"Today 12:30 PM\",\"url\":\"https://www.carrefouruae.com/mafuae/en/notebooks-computers/apple-mpro-m4-1410-16-512gb-ar-sbk/p/2217185\"},{\"title\":\"apple macbook pro 14 2024 laptop apple m4 ppd103j5umw7\",\"url\":\"https://smartprix.com/laptops/apple-macbook-pro-14-2024-laptop-apple-m4-ppd103j5umw7\"},{\"title\":\"๐‘ช๐’๐’Š๐’„๐’Œ ๐’‰๐’†๐’“๐’†๐Ÿ‘‰๐Ÿ‘‰*๐™ป๐š’๐š—๐š” ๐š’๐š— ๐™ฑ๐š’๐š˜*\",\"url\":\"https://take.app/eadintech/p/cmdpsb2rp000akw0415yjrirb\"},{\"title\":\"apple mw2x3zs a macbook pro 14 10c cpu 10c gpu 16gb 1tb ssd 2024 zsa m4 silver\",\"url\":\"https://jumbosouq.com/en/apple-mw2x3zs-a-macbook-pro-14-10c-cpu-10c-gpu-16gb-1tb-ssd-2024-zsa-m4-silver\"},{\"title\":\"14 inch macbook pro m4 mw2u3zp a\",\"url\":\"https://www.machines.com.my/products/14-inch-macbook-pro-m4-mw2u3zp-a\"},{\"title\":\"14-inch MacBook Pro: Apple M4 Pro chip with 12-core CPU and 16-core GPU, 512GB SSD - Space Black\",\"url\":\"https://istyle.ae/products/14-macbook-pro-m4-pro-chip-24gb-ram-512gb-ssd-with-12-core-cpu-and-16-core-gpu-arabic-english-keyboard-space-black-mx2h3ab-a\"},{\"title\":\"apple macbook pro 14 m4 pro chip 12 core cpu 16 core gpu 24gb ram 512gb ssd english arabic space black mx2h3ab a\",\"url\":\"https://jumbosouq.com/ar/apple-macbook-pro-14-m4-pro-chip-12-core-cpu-16-core-gpu-24gb-ram-512gb-ssd-english-arabic-space-black-mx2h3ab-a\"},{\"title\":\"apple macbook pro 14 inch 2024 m4 pro with 12 core cpu 24gb ram 512gb ssd 16 core gpu macos sequoia english keyboard silver middle east version 2\",\"url\":\"https://uae.sharafdg.com/product/apple-macbook-pro-14-inch-2024-m4-pro-with-12-core-cpu-24gb-ram-512gb-ssd-16-core-gpu-macos-sequoia-english-keyboard-silver-middle-east-version-2/\"},{\"title\":\"SALE OUT OF STOCK\",\"url\":\"https://istyle.ae/products/14-macbook-pro-m4-chip-16gb-ram-512gb-ssd-with-10-core-cpu-and-10-core-gpu-arabic-english-keyboard-silver-mw2w3ab-a\"},{\"title\":\"14 inch macbook pro m4 mw2u3zp a\",\"url\":\"https://shop.switch.com.my/products/14-inch-macbook-pro-m4-mw2u3zp-a\"}]\n\nI couldn't find any 961souq listing for the MacBook Pro 14\" M4 with 10-core CPU, 16GB and 512GB, so I can't confirm its price or stock status. The results were all from other retailers.\n\nComparable listings from other retailers:\n\n- **Best Buy (US):** A Space Black 16GB/512GB model shows $1,290, down from $1,599.99, with a note that quantities are limited. Best Buy Tech Fest Sale ends Sunday. Limited quantities.\n- **Sharaf DG (UAE):** A listing for this configuration appeared, but the results didn't include a clear price.\n- **Carrefour UAE:** Listed at AED 7,018 including VAT, with a note that only 7 were left.\n- **Istyle (UAE):** A Silver 16GB/512GB model was marked as sold out at AED 6,899, reduced to AED 6,279.\n- **Switch (Malaysia):** Listed at RM6,999 for a Space Black 16GB/512GB configuration.\n\nTo check 961souq directly, search the site for the exact product name or SKU, since its listing wasn't indexed in these results.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page lists one price for the product, **$1,570.00 USD** (regular $2,000.00), and doesn't show separate prices for each configuration. Every storage option is marked sold out:\n\n| Configuration (M4, 10-core CPU/10-core GPU) | Price | Status |\n|---|---|---|\n| 16GB/512GB | $1,570.00 USD | Sold out |\n| 16GB/1TB | $1,570.00 USD | Sold out |\n| 24GB/1TB | $1,570.00 USD | Sold out |\n\nThe page says the product is \"Out of stock\" and offers a \"Notify me\" option. Space Black and Silver are both offered as colors, but the page doesn't mark either one as in stock. The sold-out options can be ordered through WhatsApp, where the page says \"Message us on WhatsApp to order it.\""
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Only one listing matches: the **14-inch MacBook Pro M5**. The page has no 14-inch model with a plain M4 chip.\n\n| Title | RAM | SSD | Price (USD) | Stock status |\n|---|---|---|---|---|\n| 14-inch MacBook Pro M5 (homepage link) | Not listed | Not listed | From 1,975 | Not listed |\n| 14-inch MacBook Pro M5 (collection link, Space Black) | Not listed | 1TB | From 2,399 | Not explicitly stated; the button reads \"Notify me\" |\n\n- The page shows two different starting prices for the M5 model, 1,975 and 2,399, under different product links.\n- The \"Notify me\" button suggests the Space Black model may be unavailable, but the page doesn't say so directly.\n- The \"MacBook Pro M4\" entry links to a collection page with a \"From USD 2,496\" price. That matches the M4 Pro listing, and the page gives no 14-inch plain M4 details."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:07:49.506Z",
+     "received": "2026-12-05T16:08:41.042Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "My max is $1,600, and refurbished is okay if the shop gives a warranty. Is 16GB of RAM enough for 4K in DaVinci Resolve, or should I look for more?",
+   "reply": "**16GB will work, but for wedding work in Resolve I'd look for more: 24GB at minimum, ideally 32–36GB.** At $1,600 that means refurbished, because the cheapest new 24GB model I found in Lebanon is about $2,000.\n\n## Why 16GB is tight\nBlackmagic's official Mac minimum is 8GB, or 16GB if you use Fusion, so 16GB is supported. In practice, on a Mac that memory is shared between the system and the GPU, and Resolve leans on the GPU heavily.\n\n- **Fine on 16GB:** cutting, basic colour grading and two- or three-camera multicam in 4K, especially with proxies.\n- **Struggles on 16GB:** noise reduction on dark reception footage, Magic Mask, Fusion titles and long ceremony timelines with heavy grades. Expect \"GPU memory full\" errors and slow renders.\n\n## What to look for under $1,600\nI'd prioritise a refurbished 14-inch with more memory and a stronger GPU over a new base model:\n\n- **M3 Pro with 36GB** (the 18GB version is only a small step up from 16GB)\n- **M2 Max or M1 Max with 32GB**\n\nI couldn't find priced refurbished listings from Lebanese shops online, and OutGeeked's used section is empty. You'll need to ask shops directly. As a benchmark, refurbished M3 Pro 36GB/512GB units sell for about $1,260–$1,350 in the US, so $1,600 locally looks plausible, though I couldn't confirm it.\n\nBefore paying for a refurbished unit, get the warranty length in writing and check the battery cycle count. Also confirm it isn't Activation Locked or company-managed.\n\n## If you can't find one\nThe new 16GB options within budget are:\n\n| Model | Price | Status |\n|---|---|---|\n| M5 14-inch, 16GB/512GB (OutGeeked) | $1,600 on the collection page | Flagged sold out, order via WhatsApp; the product page shows $1,850 for the 1TB version, so confirm the price |\n| M4 14-inch, 16GB/512GB (OutGeeked) | $1,570 | Sold out, order via WhatsApp |\n| M4 14-inch, 16GB/512GB (961souq) | $1,485 | Shown as sold out; I couldn't load the page to confirm |\n\nThe in-stock M4 at Options Mega Store ($1,699) is over your limit. If you go with 16GB, edit with proxies and keep footage on an external SSD.\n\nOne correction to my earlier answer: OutGeeked now lists an M6 14-inch (from $2,150), so the M4 is two generations old, not one. That should give you room to negotiate on any remaining M4 stock.\n\nSources:\n- [Blackmagic – About DaVinci Resolve 20 (system requirements)](https://www.blackmagicdesign.com/us/support/content/readme/a6e2bbb59c294d728d131fa21d18676b)\n- [OutGeeked – MacBook prices in Lebanon](https://outgeeked.net/collections/apple-macbook)\n- [OutGeeked – MacBook Pro M5 14-inch](https://outgeeked.net/products/apple-macbook-pro-m5-14-inch-2025)\n- [OutGeeked – Used Devices](https://outgeeked.net/collections/used-devices)\n- [961souq – MacBook Pro 14\"](https://961souq.com/collections/macbook-pro-14)\n- [Options Mega Store – MacBook Pro](https://optionsmegastore.com/95-macbook-pro)\n- [refurb.me – Refurbished MacBook Pro 14-inch M3 Pro](https://www.refurb.me/refurbished/macbook/macbook-pro/14-inch/m3-pro)\n- [Back Market – MacBook Pro M3 series](https://www.backmarket.com/en-us/p/macbook-pro-m3-series)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:08:41.086Z",
+   "replied_at": "2026-12-05T16:10:06.084Z",
+   "searches": 4,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "refurbished MacBook Pro 14 Lebanon warranty M3 Pro OR \"M4 Pro\" OR \"M2 Max\" OR \"M1 Max\" 32GB OR 36GB OR 24GB price",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "MacBook Pro 14 M4 24GB 1TB OR \"M4 Pro\" 24GB 512GB price Lebanon USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "DaVinci Resolve 20 system requirements Mac Apple silicon RAM 16GB 32GB 4K recommended",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"refurbished MacBook Pro 14 Lebanon warranty M3 Pro OR \"M4 Pro\" OR \"M2 Max\" OR \"M1 Max\" 32GB OR 36GB OR 24GB price\"\n\nLinks: [{\"title\":\"Refurbished Mac - 14-inch - MacBook Pro - Apple\",\"url\":\"https://www.apple.com/shop/refurbished/mac/14-inch-macbook-pro\"},{\"title\":\"MacBook Pro (M3 series) Refurbished\",\"url\":\"https://www.backmarket.com/en-us/p/macbook-pro-m3-series\"},{\"title\":\"MacBook Pro (M4 series) Refurbished\",\"url\":\"https://www.backmarket.com/en-us/p/macbook-pro-m4-series\"},{\"title\":\"Refurbished MacBook Pro (2024) 14-inch\",\"url\":\"https://reebelo.com/collections/macbook-pro-14-inch-2024\"},{\"title\":\"Buy Refurbished MacBook Pro 14 inch\",\"url\":\"https://techable.com/collections/refurbished-14-inch-macbook-pro\"},{\"title\":\"Refurbished MacBook Pro 14 inch with M3 chip: Compare Prices\",\"url\":\"https://www.refurb.me/refurbished/macbook/macbook-pro/14-inch/m3\"},{\"title\":\"Refurbished MacBook Pro 14 inch kopen? RefurbishedDirect\",\"url\":\"https://refurbisheddirect.com/en/laptops/macbook-pro/14-inch/\"},{\"title\":\"Refurbished MacBook Pro 14-inch\",\"url\":\"https://www.iused.be/en/refurbished/macbook/pro/14-inch/\"},{\"title\":\"Buy Refurbished MacBook Pro 14-inch M4 Pro\",\"url\":\"https://refurbished.deals/apple/macbook-pro-14-m4-pro/\"}]\n\nI found no Lebanon-specific listings. None of the results mention Lebanon, shipping there, or local pricing in LBP or USD, so I can't say what these cost there. Every price below is a US or EU retailer listing.\n\n- **Apple's own refurbished store:** Apple's 14-inch MacBook Pro page lists an M4 Pro model at $3,269, and Apple says its refurbished units include a 1-year warranty (Tested and certified by Apple including a 1-year warranty.). That $3,269 price looks like a listing error, so verify it before relying on it.\n- **Back Market, M4 Pro configurations:** The M4 Pro 14-inch shows 24GB at $1,719 and 32GB at $2,199, with 36GB sold out. The M4-series base model is listed at $1,343 (Fair $1,343.00 · Good $1,377.00 · Excellent $1,461.00 · Premium $1,458.00).\n- **M3 Pro and M3 Max:** Back Market's M3-series page lists an M3 Pro 14-inch at $1,341 and an M3 Max 14-inch at $2,152, with grade-dependent pricing.\n- **Warranty terms vary by seller:** Reebelo offers up to 12-months coverage, RefurbishedDirect advertises a 2-year warranty, and iused.be advertises a 3-year warranty on its refurbished 14-inch models.\n- **M1 Max and M2 Max:** Nothing in these results covered these chips, so I have no pricing for them.\n\nTo get Lebanon prices, check local resellers directly or ask a follow-up search for Lebanese retailers.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"DaVinci Resolve 20 system requirements Mac Apple silicon RAM 16GB 32GB 4K recommended\"\n\nLinks: [{\"title\":\"apps.apple.com\",\"url\":\"https://apps.apple.com/app/davinci-resolve/id571213070?mt=12\"},{\"title\":\"About DaVinci Resolve 20\",\"url\":\"https://www.blackmagicdesign.com/fr/support/content/readme/a6e2bbb59c294d728d131fa21d18676b\"},{\"title\":\"apps.apple.com\",\"url\":\"https://apps.apple.com/cz/app/davinci-resolve/id571213070?mt=12\"},{\"title\":\"DaVinci Resolve\",\"url\":\"https://apps.apple.com/app/id571213070\"},{\"title\":\"DaVinci Resolve\",\"url\":\"https://apps.apple.com/dk/app/davinci-resolve/id571213070?mt=12&uo=2\"},{\"title\":\"About DaVinci Resolve 20\",\"url\":\"https://www.blackmagicdesign.com/us/support/content/readme/5065f0e3b4804bb1b3b34301e9a69e01\"},{\"title\":\"apps.apple.com\",\"url\":\"https://apps.apple.com/la/app/davinci-resolve/id571213070?mt=12\"},{\"title\":\"apps.apple.com\",\"url\":\"https://apps.apple.com/app/davinci-resolve-studio/id900392332\"},{\"title\":\"About DaVinci Resolve 20\",\"url\":\"https://www.blackmagicdesign.com/us/support/content/readme/a6e2bbb59c294d728d131fa21d18676b\"},{\"title\":\"DaVinci Resolve\",\"url\":\"https://apps.apple.com/kr/app/davinci-resolve/id571213070?mt=12\"},{\"title\":\"About DaVinci Resolve 20\",\"url\":\"https://www.blackmagicdesign.com/us/support/content/readme/a43f22f783a145d59d942086b18ea312\"},{\"title\":\"apps.apple.com\",\"url\":\"https://apps.apple.com/gb/app/davinci-resolve/id571213070\"},{\"title\":\"DaVinci Resolve\",\"url\":\"https://apps.apple.com/es/app/id571213070\"},{\"title\":\"DaVinci Resolve\",\"url\":\"https://apps.apple.com/de/app/davinci-resolve/id571213070?mt=12\"},{\"title\":\"About DaVinci Resolve 20\",\"url\":\"https://www.blackmagicdesign.com/us/support/content/readme/03b73b4e07884309948b326912184f86\"},{\"title\":\"About DaVinci Resolve 20\",\"url\":\"https://www.blackmagicdesign.com/us/support/content/readme/b2ed24d7ddaf4ed9a639be3a63e7f484\"},{\"title\":\"DaVinci Resolve\",\"url\":\"https://apps.apple.com/fr/app/id571213070\"},{\"title\":\"About DaVinci Resolve 20\",\"url\":\"https://www.blackmagicdesign.com/us/support/content/readme/4cda8043eecf4c00a40a781dffed2bc9\"}]\n\nThe search didn't find any Mac-specific 32GB requirement for 4K. The official Blackmagic readme for DaVinci Resolve 20 gives the Mac minimum as 8 GB of system memory, rising to 16 GB when using Fusion. Blackmagic lists macOS 14 Sonoma as the minimum for Mac, with 8 GB of memory or 16 GB when using Fusion. The Mac requirements also call for Apple silicon with Metal support. Blackmagic's list names an Apple Silicon computer or GPU that supports Metal.\n\nThe 32GB figure for 4K appears only in other platform sections. The Windows for Arm and Linux sections call for 32 GB for 4K or Fusion work on Arm, and 32 GB on Linux. Windows for Arm requires a Qualcomm Snapdragon X Elite series processor and 16 GB of memory, or 32 GB for 4K or when using Fusion.\n\nThe App Store listing gives a higher OS floor. It says the app requires macOS 14.5 or later.\n\nI found no source stating an official recommended (as opposed to minimum) RAM figure for 4K on Apple silicon. The results show only the minimums above.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"MacBook Pro 14 M4 24GB 1TB OR \"M4 Pro\" 24GB 512GB price Lebanon USD\"\n\nLinks: [{\"title\":\"Buy 14-inch MacBook Pro: Apple M4 chip with 10-core CPU and 10-core GPU, 1TB SSD - Space Black Online in Beirut, Lebanon\",\"url\":\"https://istyle.com.lb/products/14-inch-macbook-pro-m4-mcx04ae-a\"},{\"title\":\"Buy 14-inch MacBook Pro: Apple M4 Pro chip with 12-core CPU and 16-core GPU, 512GB SSD - Space Black Online in Beirut, Lebanon\",\"url\":\"https://istyle.com.lb/products/14-inch-macbook-pro-m4-pro-mx2h3ae-a\"},{\"title\":\"Buy 14-inch MacBook Pro: Apple M4 Pro chip with 14‑core CPU and 20‑core GPU, 1TB SSD - Silver Online in Beirut, Lebanon\",\"url\":\"https://istyle.com.lb/products/14-inch-macbook-pro-m4-pro-mx2f3ae-a\"},{\"title\":\"Apple Macbook Pro 14\\\" M4 (12-Core Chip) 512GB / 24GB\",\"url\":\"https://abedtahan.com/products/apple-macbook-pro-14-m4-12-core-chip-512gb-24gb-1\"},{\"title\":\"MacBook Pro 14-inch M4 2024 Best Sale Price Deals Discounts\",\"url\":\"https://prices.appleinsider.com/macbook-pro-14-inch-m4\"},{\"title\":\"Apple 14\\\" MacBook Pro (M4 Pro, Space Black) 24GB RAM - 1TB SSD - MX2J3 - Lebanon\",\"url\":\"https://www.dslr-zone.com/product/macbook-pro-m4/\"},{\"title\":\"Shop MacBook Pro in Lebanon: High-Performance Laptops\",\"url\":\"https://distiplus.net/38-macbook-pro\"},{\"title\":\"Buy MacBook Pro 14\\\"\",\"url\":\"https://961souq.com/collections/macbook-pro-14\"},{\"title\":\"MacBook Prices in Lebanon\",\"url\":\"https://outgeeked.net/collections/apple-macbook\"},{\"title\":\"Apple MacBook Pro M4 Pro (14-inch, 2024)\",\"url\":\"https://outgeeked.net/products/apple-macbook-pro-m4-pro-14-inch-2024\"}]\n\nHere's what the search turned up. Lebanese retailers list these in USD, but prices vary a lot and many listings show as sold out or out of stock.\n\n**M4 base, 14-inch, 24GB/1TB**\n- iSTYLE lists it at $2,440, but the page shows it as out of stock. [istyle.com.lb]\n- 961souq lists an M4 10-core, 24GB, 1TB model at $2,118, with a $2,550 reference price. [961souq.com]\n\n**M4 Pro, 14-inch, 24GB/512GB**\n- OutGeeked lists $2,070, marked out of stock. [outgeeked.net]\n- Abed Tahan lists the 12-core M4 (not Pro) 512GB/24GB model at $2,199, which is a different configuration from the M4 Pro. [abedtahan.com]\n- iSTYLE lists $2,496, marked out of stock. [istyle.com.lb]\n- 961souq lists $1,999, marked sold out. [961souq.com]\n\n**M4 Pro, 14-inch, 24GB/1TB**\n- dslr-zone lists $2,469 (SKU MX2J3). [dslr-zone.com]\n- OutGeeked lists $2,280, marked out of stock. [outgeeked.net]\n- iSTYLE lists $3,018 for a Silver unit, marked out of stock. [istyle.com.lb]\n- 961souq lists $2,230, marked sold out. [961souq.com]\n\n**Caveats**\n- The most consistent in-stock option I found was the dslr-zone M4 Pro 24GB/1TB at $2,469, but its stock status wasn't shown.\n- AppleInsider's tracker shows US prices (M4 24GB/1TB at $1,999), not Lebanon prices, so it's only a baseline. [prices.appleinsider.com]\n- Some pages are undated or appear stale, so check live prices before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "used OR refurbished OR \"open box\" MacBook Pro 14 M3 Pro 18GB OR 36GB OR M2 Pro OR M1 Max Lebanon price warranty Beirut shop",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/collections/apple-macbook",
+      "prompt": "List every MacBook Pro 14-inch or 16-inch listing (any chip: M1 Pro/Max, M2 Pro/Max, M3, M3 Pro/Max, M4, M4 Pro, M5) including any marked used, refurbished, pre-owned or open box: title, RAM/storage options, price, stock status. Also note any stated warranty terms."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"used OR refurbished OR \"open box\" MacBook Pro 14 M3 Pro 18GB OR 36GB OR M2 Pro OR M1 Max Lebanon price warranty Beirut shop\"\n\nLinks: [{\"title\":\"Refurbished MacBook Pro M3 for sale\",\"url\":\"https://www.ebay.com/sch/i.html?_nkw=refurbished+macbook+pro+m3&_sop=12\"},{\"title\":\"MacBook Pro (M3 series) Refurbished\",\"url\":\"https://www.backmarket.com/en-us/p/macbook-pro-m3-series\"},{\"title\":\"Refurbished MacBook Pro 14 inch with M3 Pro chip from $1,089: 34 Offers\",\"url\":\"https://www.refurb.me/refurbished/macbook/macbook-pro/14-inch/m3-pro\"},{\"title\":\"Refurbished MacBook Pro with M3 Pro chip from $1,241: 46 Offers\",\"url\":\"https://www.refurb.me/refurbished/macbook/macbook-pro/m3-pro\"},{\"title\":\"25+ M3 Pro 14 for sale\",\"url\":\"https://www.ebay.com/shop/m3-pro-14?_nkw=m3+pro+14\"},{\"title\":\"25+ MacBook Pro M3 for sale\",\"url\":\"https://www.ebay.com/shop/macbook-pro-m3?_nkw=macbook+pro+m3\"},{\"title\":\"Refurbished MacBook Pro 14-inch (2023) - M3\",\"url\":\"https://reebelo.com/collections/apple-macbook-pro-2023-m3-14-inch\"},{\"title\":\"Refurbished MacBook - Certified, Cheap & Tested\",\"url\":\"https://www.backmarket.com/en-us/l/apple-macbook/a059fa0c-b88d-4095-b6a2-dcbeb9dd5b33\"},{\"title\":\"Refurbished MacBook Pro (2023) 14-inch\",\"url\":\"https://reebelo.com/collections/apple-macbook-pro-2023-14-inch\"},{\"title\":\"Refurbished MacBook Pro 14 inch kopen? RefurbishedDirect\",\"url\":\"https://refurbisheddirect.com/en/laptops/macbook-pro/14-inch/\"}]\n\nThe search returned no Lebanon-specific results, so I can't confirm Beirut sellers, local prices, or local warranty terms. The results do cover international refurbished M3 Pro 14-inch prices, which give a rough benchmark.\n\n- **Back Market aggregate (refurb.me):** Listings for the 14-inch M3 Pro (2023) run from about $1,089 for 18GB/512GB in Fair condition, with 36GB/512GB listings around $1,261 to $1,349. The same page lists 36GB/1TB units at about $1,835 to $1,855. 34 offers at 5 sellers, $1,089 to $2,599.\n- **eBay:** Refurbished 18GB/512GB units appear around $1,049 to $1,199, and 36GB/512GB units around $1,599.\n- **Warranty:** A few eBay listings mention a warranty, and the refurb.me page says warranty and return terms are shown per offer. Terms vary by seller and I didn't find details for any of them.\n- **Limits:** These are US and EU retail prices in USD or EUR, and they exclude shipping, import duties, and Lebanese taxes. Lebanese local-market prices will likely differ.\n\nFor Lebanon, I'd suggest searching Lebanese marketplaces or Beirut retailers directly, or asking local sellers about Apple's warranty coverage in Lebanon and whether they offer a return policy.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**MacBook Pro 14-inch and 16-inch listings (OutGeeked, Apple MacBook category)**\n\n| # | Listing | Size | RAM/storage options | Price (USD) | Stock status |\n|---|---|---|---|---|---|\n| 1 | MacBook Pro M5 Pro (16-inch, PROLED XDR, 2026), Space Black | 16\" | 48GB/1TB | $4,150.00 | Add to cart shown (in stock) |\n| 2 | MacBook Pro M6 (14-inch, 2026) | 14\" | 16GB/1TB, 24GB/1TB | From $2,150.00 | Choose options (no sold-out label) |\n| 3 | MacBook Pro 16-inch (M5 Max, 2026) | 16\" | 36GB/2TB, 48GB/2TB, 64GB/2TB | From $3,856.00 | Choose options (no sold-out label) |\n| 4 | MacBook Pro M5 Pro (16-inch, 2026) | 16\" | 24GB/1TB, 48GB/1TB | From $2,845.00 | Choose options (no sold-out label) |\n| 5 | MacBook Pro M5 Pro (14-inch, 2026) | 14\" | 24GB/1TB to 48GB/2TB | From $2,450.00 | Choose options (no sold-out label) |\n| 6 | MacBook Pro M5 (14-inch, 2025) | 14\" | 16GB/512GB to 32GB/1TB | $1,600.00 (was $1,799.00, -9%) | Choose options (no sold-out label) |\n| 7 | MacBook Pro 14-inch (M5 Max, 2026) | 14\" | 36GB/2TB, 48GB/2TB, 64GB/2TB | From $3,650.00 | Sold out |\n| 8 | MacBook Pro M4 Pro (16-inch, 2024) | 16\" | 24GB/512GB, 48GB/512GB | From $2,450.00 (was $2,750.00) | Sold out |\n| 9 | MacBook Pro M4 Pro (14-inch, 2024) | 14\" | 24GB/512GB, 24GB/1TB | From $2,070.00 (was $2,200.00) | Sold out |\n| 10 | MacBook Pro M4 Max (14-inch, 2024) | 14\" | 36GB/1TB | From $3,050.00 (was $3,390.00) | Sold out |\n| 11 | MacBook Pro M4 (14-inch, 2024) | 14\" | 16GB/512GB, 16GB/1TB, 24GB/1TB | From $1,570.00 (was $2,000.00) | Sold out |\n\n**Notes**\n\n- **Chips:** The page has no M1, M2, M3 or M3 Pro/Max listings. Item 2 is an M6 model, which wasn't in your list, so I included it because it is a 14-inch MacBook Pro.\n- **Used, refurbished, pre-owned or open-box:** None appear in the page content. The navigation links to a \"Used Devices\" collection, but no MacBook Pro items from it are shown.\n- **Warranty:** The only warranty statement is a general one: \"1 year warranty on most phones, laptops and gadgets.\" The page gives no MacBook Pro-specific terms, and \"most\" suggests not every item is covered.\n- **Stock counts:** The filter panel shows \"In stock 9\" and \"Out of stock 14,\" which doesn't add up to the 16 products listed, so the stock labels above are the more reliable signal.\n- **Price mismatch:** The homepage card lists the MacBook Pro 14\" (M5) from $1,850, while its listing shows $1,600. Check the product page before ordering."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/products/apple-macbook-pro-m5-14-inch-2025",
+      "prompt": "Price and stock status for each RAM/storage configuration (16GB/512GB, 16GB/1TB, 24GB/..., 32GB/...). Warranty terms stated."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/collections/used-devices",
+      "prompt": "List all used/refurbished MacBook listings: title, chip, RAM, storage, price, stock, warranty."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page contains no used or refurbished MacBook listings. The Used Devices collection shows: \"Sorry, there are no products in this collection.\"\n\nThe page does list two new MacBooks under Laptops & Mac, but they are not used or refurbished:\n\n- **Apple MacBook Pro M5 (14-inch, 2025):** from $1,600 USD (regular $1,799), 16GB/512GB to 32GB/1TB, 2 colours\n- **Apple MacBook Air M5 (13-inch, 2026):** from $1,200 USD\n\nThe page doesn't list chip, RAM, storage, stock, or warranty for the MacBook Air, and it gives no stock count for the MacBook Pro."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Apple MacBook Pro M5 (14-inch, 2025): Price and Stock**\n\n| Configuration | Model number | Price (USD) | Stock status |\n|---|---|---|---|\n| Space Black, 16GB/1TB | MDE14LL/A | $1,850 | Storage option flagged sold out |\n| Silver, 16GB/1TB | MDE54LL/A | $1,850 | Storage option flagged sold out |\n| Space Black, 24GB/1TB | MDE34LL/A | $2,100 | Storage option flagged sold out |\n| Silver, 24GB/1TB | MDE64LL/A | $2,125 | Storage option flagged sold out |\n| Space Black, 32GB/1TB | MJ3D4LL/A | $2,500 | Storage option flagged sold out |\n| Silver, 32GB/1TB | MJ3E4LL/A | $2,450 | Storage option flagged sold out |\n| 16GB/512GB | Not listed | Not listed | Flagged sold out |\n\nThe storage selector labels each option \"This option is sold out. Message us on WhatsApp to order it.\" The page doesn't give stock counts. That conflicts with the model table, which describes these as configurations the store stocks, so confirm availability with the seller before ordering.\n\nThe page also shows inconsistent prices. The product page lists a sale price of $1,850 (regular $2,050), while the collection listing shows \"From $1,600.00\" (regular $1,799.00).\n\n**Warranty**\n- 1-year official local manufacturer warranty.\n- Apple products include both local and international warranty, per Apple's policy.\n- Accessories such as cables, covers, and power banks are not covered.\n- Check the item at delivery. You may refuse the order if you notice damage.\n\n**Returns**\n- You can return an item within 10 days of delivery.\n- The product page requires original, unopened packaging. The shipping policy says \"original condition,\" so confirm the exact requirement.\n- Refunds go to the original payment method, and defective items are replaced at no extra cost."
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:08:41.086Z",
+     "received": "2026-12-05T16:10:06.084Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Show me a Windows option too, something with an RTX 4060 or better and 32GB RAM under $1,600, so I can compare it with the Mac.",
+   "reply": "Three laptops in Lebanon match RTX 5060 and 32GB under $1,600, but only one is confirmed in stock: the **HP OMEN 16 at $1,599**. I found no RTX 4060 or 4070 models with 32GB that were both priced and in stock, as the 5060 has replaced them.\n\n| Laptop | Price | Key specs | Status |\n|---|---|---|---|\n| HP OMEN 16 (MediaTech) | $1,599 | Ryzen 9 8940HX, RTX 5060 8GB, 32GB (2×16GB), 1TB, 16.1\" 144Hz IPS | In stock; warranty length not stated on the page |\n| HP OMEN Transcend 14 (Laptops King) | $1,455 | Core Ultra 7 255H, RTX 5060 8GB, 32GB, 1TB, 14\" 2.8K OLED 120Hz | Sold out online; labelled \"New OB\" (apparently open box); warranty not stated |\n| Gigabyte Aero X16 (Laptops King) | $1,599 | Ryzen AI 7 350, RTX 5060 8GB, 32GB, 1TB, 16\" 2560×1600 165Hz | Sold out online; 1-year warranty |\n\nThe OMEN 16's page gives conflicting screen resolutions (1920×1080 and 1920×1200) and no colour gamut, so ask the shop about the panel and the warranty.\n\n## How it compares with the base MacBook Pro\nThe Resolve points below are from general knowledge, not something I re-checked today.\n\n| | Windows (RTX 5060, 32GB) | MacBook Pro 14 (base, 16GB) |\n|---|---|---|\n| Memory headroom | 32GB plus 8GB of separate video memory | 16GB shared between system and GPU |\n| Heavy effects (noise reduction, Magic Mask) | Faster | Slower, and may hit memory limits |\n| Camera files in free Resolve | No hardware decoding of H.264/H.265 on Windows, so playback is poor without Studio (about $295) or proxies | Hardware decoding works in the free version |\n| Screen for grading | OMEN 16 is a basic gaming panel; the Transcend 14 OLED is much closer to the Mac | Excellent and colour-accurate out of the box |\n| On battery | Slows down noticeably and drains fast | Full speed, long battery life |\n| Portability | 16-inch models are heavy with a large charger | Light, small charger |\n\n## Which I'd pick\n- **You have Resolve Studio and edit plugged in at a desk:** go Windows. The Transcend 14 is the best match if Laptops King can supply one with a written warranty; otherwise take the OMEN 16 and grade on an external monitor.\n- **You use free Resolve, or edit at venues and on the move:** stay with the Mac. A refurbished 32–36GB MacBook Pro is still my first choice if you can find one.\n\nSources:\n- [MediaTech – HP OMEN 16 (Ryzen 9 8940HX, RTX 5060)](https://mediatechlb.com/product/hp-omen-16-bp1q1uaraba/)\n- [MediaTech – Gaming laptops](https://mediatechlb.com/product-category/best-selection-of-laptops-in-lebanon-msi-asus-acer-hp-lenovo/gaming-laptops/)\n- [Laptops King – HP OMEN Transcend 14](https://laptopsking.com/products/hp-omen-transcend-14-14-2-8k-oled-120hz-intel-core-ultra-7-255h-32gb-ram-1tb-ssd-rtx-5060-8gb-laptop-new-ob)\n- [Laptops King – Gigabyte Aero X16](https://laptopsking.com/products/gigabyte-aero-x16-16-qhd-165hz-amd-ryzen-ai-7-350-32gb-ram-1tb-ssd-rtx-5060-8gb-laptop-new)\n- [Laptops King – home page listings](https://laptopsking.com/)\n- [PCandParts – 32GB laptops](https://pcandparts.com/size/32gb/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:10:06.113Z",
+   "replied_at": "2026-12-05T16:11:53.662Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "laptop RTX 4060 OR \"RTX 5060\" OR \"RTX 4070\" OR \"RTX 5070\" 32GB RAM price Lebanon USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "gaming laptop Lebanon RTX 5060 32GB 1TB price Ayoub Computers OR Mojitech OR PCandParts OR 961souq OR \"Abed Tahan\"",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "creator laptop Lebanon OLED RTX 4060 OR RTX 4070 OR RTX 5060 32GB \"ProArt\" OR \"Vivobook Pro\" OR \"Zephyrus\" OR \"Yoga Pro\" OR \"Legion\" price",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"laptop RTX 4060 OR \"RTX 5060\" OR \"RTX 4070\" OR \"RTX 5070\" 32GB RAM price Lebanon USD\"\n\nLinks: [{\"title\":\"Gaming Laptops in Lebanon\",\"url\":\"https://ayoubcomputers.com/gaming-laptops/\"},{\"title\":\"rtx 5060 gaming laptop 32gb\",\"url\":\"https://www.newegg.com/p/pl?d=rtx+5060+gaming+laptop+32gb\"},{\"title\":\"Gaming Laptops in Lebanon\",\"url\":\"https://www.pixelzones.com/collections/gaming-laptops\"},{\"title\":\"Best Laptop Store and Accessories in Lebanon cheapest prices\",\"url\":\"https://mediatechlb.com/\"},{\"title\":\"Laptops for Sale in Lebanon\",\"url\":\"https://laptopsking.com/\"},{\"title\":\"Shop Gaming Laptops in Lebanon\",\"url\":\"https://www.dslr-zone.com/product-category/computers/gaming-laptops-in-lebanon/\"},{\"title\":\"Surface Laptop Studio\",\"url\":\"https://en.wikipedia.org/wiki/Surface_Laptop_Studio\"},{\"title\":\"Gaming Laptops Lebanon\",\"url\":\"https://outgeeked.net/collections/gaming-laptops\"},{\"title\":\"GeForce RTX 5060\",\"url\":\"https://pcandparts.com/p-type/geforce-rtx-5060/\"}]\n\nI searched for RTX 5060 laptops with 32GB RAM sold in Lebanon, priced in USD. I narrowed the query to RTX 5060 only, so I didn't get results for the 4060, 4070, or 5070.\n\n- **Ayoub Computers** lists an ASUS TUF F16 with an i7-14650HX, RTX 5060, 32GB RAM, and 1TB SSD at $1,699.00.\n- **PixelZones** lists the same ASUS TUF F16 at a higher $1,750.00 USD, and a separate RTX 5060 model with 16GB RAM at $1,699.00 USD.\n- **Laptops King** lists a Gigabyte Aero X16 with 32GB RAM and an RTX 5060 at $1,599.00, down from a higher listed price. An HP OMEN Transcend 14 with 32GB RAM and an RTX 5060 is listed at $1,455.00.\n- **DSLR Zone** lists a Lenovo Yoga Pro 7i Aura with 32GB RAM and an RTX 5060 at $2,675, and an HP OMEN MAX 16 with 32GB RAM and an RTX 5060 at $1,650.\n- **Mediatech LB** lists the same Yoga Pro 7i Aura at $2,675.0. That page was indexed 43 days ago, so its prices may be stale.\n\nAcross these shops, 32GB RTX 5060 laptops appear to run from roughly $1,450 to $2,675. Prices and stock change often, and some listings differ between retailers for the same model, so check each product page before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"gaming laptop Lebanon RTX 5060 32GB 1TB price Ayoub Computers OR Mojitech OR PCandParts OR 961souq OR \"Abed Tahan\"\"\n\nLinks: [{\"title\":\"rtx 5060 gaming laptop 32gb\",\"url\":\"https://www.newegg.com/p/pl?d=rtx+5060+gaming+laptop+32gb\"},{\"title\":\"Gaming Laptops in Lebanon\",\"url\":\"https://ayoubcomputers.com/gaming-laptops/\"},{\"title\":\"Gaming Laptops in Lebanon\",\"url\":\"https://www.pixelzones.com/collections/gaming-laptops\"},{\"title\":\"Laptops in Lebanon\",\"url\":\"https://www.macrotronics.net/collections/laptops\"},{\"title\":\"Gaming Laptops in Lebanon\",\"url\":\"https://mediatechlb.com/product-category/best-selection-of-laptops-in-lebanon-msi-asus-acer-hp-lenovo/gaming-laptops/\"},{\"title\":\"Laptops for Sale in Lebanon\",\"url\":\"https://laptopsking.com/\"},{\"title\":\"Shop Gaming Laptops in Lebanon\",\"url\":\"https://www.dslr-zone.com/product-category/computers/gaming-laptops-in-lebanon/\"},{\"title\":\"GeForce RTX 5060\",\"url\":\"https://pcandparts.com/p-type/geforce-rtx-5060/\"},{\"title\":\"Gaming Laptops Lebanon\",\"url\":\"https://outgeeked.net/collections/gaming-laptops\"}]\n\nThe search turned up RTX 5060 laptops with 32GB RAM and 1TB SSD listed by Lebanese sellers, mostly priced in USD. It did not surface Mojitech, 961souq, or Abed Tahan, so those stores are unverified.\n\n- **Ayoub Computers:** Its gaming laptop page lists an ASUS TUF F16 with Intel Core i7-14650HX, RTX 5060, 32GB RAM and 1TB SSD at $1,699.00.\n- **Pixelzones:** The same ASUS TUF F16 configuration is listed at $1,750.00 USD.\n- **Macrotronics:** The same ASUS TUF F16 is listed at $1,699.00 including VAT.\n- **PCandParts:** Several RTX 5060 models with 32GB and 1TB appear, including an HP Omen League of Legends Limited Edition with i7, 32GB, 1TB SSD and RTX 5060, but the listing shows as out of stock. Its prices include tax.\n- **Other Lebanese listings:** Laptopsking lists a HP OMEN Transcend 14 with Core Ultra 7 255H, 32GB RAM, 1TB SSD and RTX 5060 8GB at $1,455.00 (sale price shown against $1,655.00). MediaTech lists an HP OMEN 16 with Ryzen 9 8940HX, 32GB, 1TB and RTX 5060 8GB at $1,599.00.\n\nTwo caveats: a retailer's \"$1,699\" price may be a list price rather than the price you would pay, and one reseller page says each product page shows the current USD price, so prices should be confirmed on the page before buying. Some listings also show older Lenovo or Acer models at lower prices, so check the exact CPU, GPU, and RAM configuration before comparing.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"creator laptop Lebanon OLED RTX 4060 OR RTX 4070 OR RTX 5060 32GB \"ProArt\" OR \"Vivobook Pro\" OR \"Zephyrus\" OR \"Yoga Pro\" OR \"Legion\" price\"\n\nLinks: [{\"title\":\"Dell XPS 16\\\" 3.2K OLED Touchscreen Laptop NVIDIA RTX Spark N1X (2026) 32GB Memory 512GB Storage Graphite - Best Buy\",\"url\":\"https://www.bestbuy.com/product/dell-xps-16-3-2k-oled-touchscreen-laptop-nvidia-rtx-spark-n1x-2026-32gb-memory-512gb-storage-graphite/J3K4L6QH28\"},{\"title\":\"creator laptop\",\"url\":\"https://www.newegg.com/p/pl?d=creator+laptop\"},{\"title\":\"Best Laptop Store and Accessories in Lebanon cheapest prices\",\"url\":\"https://mediatechlb.com/\"},{\"title\":\"Gaming Laptops - Page 2 Of 10 In Lebanon - Best Prices\",\"url\":\"https://www.dslr-zone.com/product-category/computers/gaming-laptops-in-lebanon/page/2/\"},{\"title\":\"Shop Gaming Laptops in Lebanon\",\"url\":\"https://www.dslr-zone.com/product-category/computers/gaming-laptops-in-lebanon/\"},{\"title\":\"Laptops in Lebanon\",\"url\":\"https://technomediatrade.com/\"},{\"title\":\"Gaming Laptops - Page 3 Of 10 In Lebanon - Best Prices\",\"url\":\"https://www.dslr-zone.com/product-category/gaming-laptops-in-lebanon/page/3/\"},{\"title\":\"32GB\",\"url\":\"https://pcandparts.com/size/32gb/\"},{\"title\":\"Laptops in Lebanon - TechnoMediatrade\",\"url\":\"https://technomediatrade.com/product-category/laptops/\"}]\n\nI ran one search. It turned up only a few Lebanese retailer listings that match your specs closely, and the prices are listed in dollars with no dates on the dslr-zone pages.\n\n**Lebanon listings (closest matches):**\n- **HP OMEN MAX 16 (Ultra 7, 32GB, 1TB, 2.5K OLED, RTX 5080):** Listed at $2,850, now $2,499 on MediaTech Lebanon. This is the only Lebanese listing I found with a clear price cut.\n- **ASUS ProArt 13.3\" 3K OLED with RTX 4050, 32GB, 1TB:** $1,649 on DSLR Zone.\n- **HP OMEN TRANSCEND Ultra 7, 32GB, 1TB, 14\" 3K, RTX 5060:** $1,699 on DSLR Zone. The listing doesn't explicitly say OLED.\n- **ASUS ROG Zephyrus G16 (Ultra 9, 32GB, 2TB, RTX 5080):** $3,099 on DSLR Zone. The listing doesn't explicitly say OLED.\n- **Lenovo Yoga Pro 7i Aura Edition (Ultra 9 386H, 32GB, 1TB, 15.3\" 2.5K OLED, RTX 5060):** Listed on TechnoMediaTrade, but the snippet shows no price.\n\n**Non-Lebanon reference points:** A US Newegg listing for the Lenovo Yoga Pro 9i (RTX 5060, 32GB, OLED) shows $2,199.99, and Best Buy lists the Dell XPS 16 Creator Edition (RTX Spark, 32GB, OLED) at $3,419.99 - $3,799.99. These are US prices and don't reflect Lebanese retail.\n\n**Gaps:** I didn't find a Lebanese price for an RTX 4060 or RTX 4070 model with 32GB and OLED, or for the ASUS ProArt or Lenovo Yoga Pro 7i Aura with the exact specs you asked for. Checking the individual Lebanese retailer pages (MediaTech, DSLR Zone, TechnoMediaTrade) would confirm current prices and stock.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://laptopsking.com/",
+      "prompt": "List every laptop with an RTX 4060, 4070, 5060, 5070 or better GPU and 32GB RAM: full title, CPU, RAM, SSD, screen (size, resolution, panel type OLED/IPS), price, original price, stock status, and product URL. Also note any warranty terms the store states."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mediatechlb.com/product-category/best-selection-of-laptops-in-lebanon-msi-asus-acer-hp-lenovo/gaming-laptops/",
+      "prompt": "List every laptop with an RTX 4060, 4070, 5060, 5070 or better GPU and 32GB RAM priced at $1,700 or less: full title, CPU, RAM, SSD, screen, price, stock status, product URL. Note any warranty terms."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://ayoubcomputers.com/gaming-laptops/",
+      "prompt": "List every laptop with an RTX 4060, 4070, 5060, 5070 or better GPU and 32GB RAM priced at $1,700 or less: full title, CPU, RAM, SSD, screen, price, stock status, product URL. Note any warranty terms."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/size/32gb/",
+      "prompt": "List every laptop with an RTX 4060, 4070, 5060, 5070 or better GPU and 32GB RAM priced at $1,700 or less: full title, CPU, RAM, SSD, screen, price, stock status, product URL. Note whether prices include VAT and any warranty terms."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page content you provided doesn't include any laptop listings. It contains only a page title (\"Gaming Laptops\"), a breadcrumb navigation trail, and a meta description. It has no product titles, CPUs, GPUs, RAM, SSD, screen specs, prices, stock status, product URLs, or warranty terms, so I can't identify any laptop that meets your criteria.\n\nTo get this list, please paste the product listing content from the page, or check the category page directly at https://ayoubcomputers.com/gaming-laptops/."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Only one laptop on this page meets all your criteria: the **HP OMEN 16** (Ryzen 9 8940HX, RTX 5060).\n\n| Field | Details |\n|---|---|\n| Full title | \"HP OMEN 16 GAMING AMD Ryzen 9 8940HX 32GB 1TB NVMe 16.1″ 144Hz NVIDIA® RTX 5060 8GB SHADOW BLACK\" |\n| CPU | AMD Ryzen 9 8940HX |\n| GPU | NVIDIA RTX 5060 8GB |\n| RAM | 32GB |\n| SSD | 1TB NVMe |\n| Screen | 16.1″, 144Hz |\n| Price | $1,599.00 (listed as reduced from $1,700.00) |\n| Stock status | Not stated. The listing shows an \"Add to cart\" button, but no explicit stock level. |\n| Product URL | https://mediatechlb.com/product/hp-omen-16-bp1q1uaraba/ |\n| Warranty | Not specified on this listing. The site links to a \"Warranty Terms and Conditions\" page, but the page content isn't included here. |\n\n**Notes:**\n- The page shows only the first 16 of 1,612 gaming laptop results, so other matches may exist on later pages.\n- Several RTX 5060, 5070 Ti, and 5080 models on this page are excluded because they have 16GB RAM or cost more than $1,700.\n- The Lenovo LOQ 15 (i7-13650HX, RTX 5060, $1,399) has 16GB RAM in its title, so I excluded it, though its URL slug mentions 24GB."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**No laptop in the visible page meets all three criteria** (RTX 4060 or better, 32GB RAM, $1,700 or less) with a confirmed price. The page content is also truncated, so unseen listings may exist.\n\n- **Priced at $1,700 or less:** the 32GB laptops here use Intel Arc, AMD Radeon, or integrated graphics, not RTX 4060 or better.\n- **RTX 4060+ with 32GB:** the priced ones are all above $1,700, and the rest show \"Request Price\" or no price.\n\n**RTX 4060+, 32GB, out of stock, no price shown.** I can't confirm these are under $1,700.\n\n| Title (abbreviated) | CPU | SSD | Screen | Stock | Product URL |\n|---|---|---|---|---|---|\n| Asus TUF Gaming F16 FX608JMR (RTX 5060) | Core i7 | 1TB | 15.6\" | Out | https://pcandparts.com/product/asus-tuf-gaming-f16-fx608jmr-i7-32gb-ram-1tb-ssd-rtx-5060-15-6-win11-tax-included/ |\n| Lenovo Legion 5 83LY00N9AX (RTX 5070) | Core i9 | 1TB | 15.1\" OLED | Out | https://pcandparts.com/product/lenovo-legion-5-83ly00n9ax-i9-32gb-1tb-ssd-rtx-5070-15-1-oled-tax-included/ |\n| Asus TUF A16 FA608UP-A16.R95070 (RTX 5070) | Ryzen 9 | 1TB | 16\" | Out | https://pcandparts.com/product/asus-tuf-a16-fa608up-a16-r95070-ryzen-9-32gb-1tb-ssd-rtx-5070-16-win11-tax-included/ |\n| Acer Nitro V15 ANV15-51-77DQ (RTX 4060) | Core i7 | 512GB | 15.6\" | Out | https://pcandparts.com/product/acer-nitro-v15-anv15-51-77dq-i7-32gb-512gb-ssd-rtx-4060-15-6-win11-tax-included/ |\n| Lenovo Legion 5 16IRX9 83DG004JUS (RTX 4060) | Core i9 | 1TB | 16\" | Out | https://pcandparts.com/product/lenovo-legion-5-16irx9-83dg004jus-i9-32gb-1tb-ssd-rtx-4060-16-win11-tax-included/ |\n| Lenovo Yoga Pro 9 83DN0007US (RTX 4060) | Core Ultra 9 | 1TB | 16\" 3.2K Touch | Out | https://pcandparts.com/product/lenovo-yoga-pro-9-83dn0007us-ultra-9-32gb-1tb-ssd-16-3-2k-touch-rtx-4060-win11-tax-included/ |\n| Lenovo Yoga Pro 9i Aura Edition (RTX 5060) | Core Ultra 9 | 1TB | 16\" 3.2K OLED Touch | Out | https://pcandparts.com/product/lenovo-yoga-pro-9i-aura-edition-ultra-9-32gb-1tb-ssd-16-3-2k-oled-touch-rtx-5060-win11-tax-included/ |\n| Lenovo Legion Pro 5 82WK0083US (RTX 4070) | Core i9 | 1TB | 16\" | Out | https://pcandparts.com/product/lenovo-legion-pro-5-82wk0083us-i9-32gb-1tb-ssd-rtx-4070-16-win11-tax-included/ |\n| Lenovo Legion Pro 5 83F2002BUS (RTX 5070) | Ryzen 9 | 1TB | 16\" | Out | https://pcandparts.com/product/lenovo-legion-pro-5-83f2002bus-ryzen-9-32gb-1tb-ssd-rtx-5070-16-windows-11-tax-included/ |\n| Acer Predator Helios Neo 14 PHN14-51-98B1 (RTX 4070) | Core Ultra 9 | 1TB | Not stated | Out | https://pcandparts.com/product/acer-predator-helios-neo-14-phn14-51-98b1-ultra-9-32gb-1tb-ssd-rtx-4070-win11-tax-included/ |\n| Asus ROG Zephyrus G16 GU605CR (RTX 5070Ti) | Core Ultra 9 | 1TB | 16\" | Out | https://pcandparts.com/product/asus-rog-zephyrus-g16-gu605cr-g16-u95070ti-ultra-9-32gb-1tb-ssd-rtx-5070ti-16-win11-tax-included/ |\n| Lenovo Legion Pro 7 83DE000AUS (RTX 4090) | Core i9 | 2TB | 16\" | Out | https://pcandparts.com/product/lenovo-legion-pro-7-83de000aus-i9-32gb-2tb-ssd-rtx-4090-16-win11-tax-included/ |\n\n**Other RTX 4060+ 32GB laptops marked \"Request Price\" (no price shown, so unverified):** Lenovo Legion Pro 5 83NN001XAX (RTX 5070), Lenovo LOQ 17IRX10 83JH00D1DP (RTX 5060), Lenovo Legion Pro 5 83LU0052US (RTX 5070Ti), ASUS ROG STRIX G16 G615LW (RTX 5080), and ASUS ROG STRIX G16 G615LR-S5328 (RTX 5070Ti).\n\n**Pricing and warranty:**\n- Many titles say \"(TAX included),\" but the page doesn't state whether every price includes VAT.\n- The page shows no warranty terms.\n\nTo check the rest, the full page or a complete listing is needed, since the content was cut off.\n\n[WebFetch note: this page's text is 144490 characters long and the answer above covers only characters 0 to 100000; the final 44490 were not read — to read on, call WebFetch again with the same url and offset: 100000.]"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "I found 13 laptops on the page that list an RTX 4060 or better (including 5060, 5070, and 5080/5090) with 32GB or more RAM. The page does not state stock status for any listing, and no panel type is given except where noted.\n\n| # | Full title | CPU | RAM | SSD | Screen | Price (original) | Stock | URL |\n|---|---|---|---|---|---|---|---|---|\n| 1 | MSI Vector 16 2560x1600 240Hz Intel Core Ultra 9 275HX RTX 5080 16GB 32GB DDR5 1TB SSD (Open Box) | Intel Core Ultra 9 275HX | 32GB DDR5 | 1TB | 16\", 2560x1600, 240Hz (panel not stated) | $2,499 ($2,999) | Not stated | [Link](https://laptopsking.com/products/msi-vector-16-2560x1600-240hz-intel-core-ultra-9-275hx-rtx-5080-16gb-32gb-ddr5-1tb-ssd-open-box) |\n| 2 | HP OMEN Transcend 14 14 2.8K OLED 120Hz Intel Core Ultra 7 255H 32GB RAM 1TB SSD RTX 5060 8GB Laptop (New OB) | Intel Core Ultra 7 255H | 32GB | 1TB | 14\", 2.8K, 120Hz, OLED | $1,455 ($1,655) | Not stated | [Link](https://laptopsking.com/products/hp-omen-transcend-14-14-2-8k-oled-120hz-intel-core-ultra-7-255h-32gb-ram-1tb-ssd-rtx-5060-8gb-laptop-new-ob) |\n| 3 | Gigabyte Aero X16 16 QHD+ 165Hz AMD Ryzen AI 7 350 32GB RAM 1TB SSD RTX 5060 8GB Laptop (New) | AMD Ryzen AI 7 350 | 32GB | 1TB | 16\", QHD+, 165Hz (panel not stated) | $1,599 ($1,799) | Not stated | [Link](https://laptopsking.com/products/gigabyte-aero-x16-16-qhd-165hz-amd-ryzen-ai-7-350-32gb-ram-1tb-ssd-rtx-5060-8gb-laptop-new) |\n| 4 | HP OMEN 16 16-AM0300CA Gaming Laptop Intel Core 7 32GB DDR5 1TB SSD NVMe RTX 5070 8GB GDDR7 16\" WUXGA 240Hz (New OB) | Intel Core 7 (model not stated) | 32GB DDR5 | 1TB NVMe | 16\", WUXGA, 240Hz (panel not stated) | $1,699 ($1,899) | Not stated | [Link](https://laptopsking.com/products/hp-omen-16-16-am0300ca-gaming-laptop-intel-core-7-32gb-ddr5-1tb-ssd-nvme-rtx-5070-8gb-gddr7-16-wuxga-240hz-new-ob) |\n| 5 | MSI Crosshair Gaming Laptop 18 HX AI A2XWGKG Intel Core Ultra 9 275HX RTX 5070 8GB 32 RAM 1TB SSD 18\" QHD+ 240Hz (New OB) | Intel Core Ultra 9 275HX | 32GB | 1TB | 18\", QHD+, 240Hz (panel not stated) | $1,799 ($2,099) | Not stated (\"Buy now\" button shown) | [Link](https://laptopsking.com/products/msi-crosshair-gaming-laptop-18-hx-ai-a2xwgkg-intel-core-ultra-9-275hx-rtx-5070-8gb-32-ram-1tb-ssd-18-qhd-240hz-new-ob) |\n| 6 | Gigabyte Gaming A18 18 QHD+ 165Hz AMD Ryzen 7 260 32GB RAM 1TB SSD RTX 5070 8GB Laptop (New) | AMD Ryzen 7 260 | 32GB | 1TB | 18\", QHD+, 165Hz (panel not stated) | $1,799 ($1,899) | Not stated | [Link](https://laptopsking.com/products/gigabyte-gaming-a18-18-qhd-165hz-amd-ryzen-7-260-32gb-ram-1tb-ssd-rtx-5070-8gb-laptop-new) |\n| 7 | ASUS ROG Strix G18 Gaming Laptop Intel Core Ultra 9 275HX RTX 5060 8GB GDDR7 32GB/64GB RAM 1TB SSD 18\" 2.5K 240Hz (New OB) | Intel Core Ultra 9 275HX | 32GB or 64GB (listing doesn't specify which) | 1TB | 18\", 2.5K, 240Hz (panel not stated) | $1,855 ($2,099) | Not stated | [Link](https://laptopsking.com/products/asus-rog-strix-g18-gaming-laptop-intel-core-ultra-9-275hx-rtx-5060-8gb-gddr7-1tb-ssd-18-2-5k-240hz-new-ob) |\n| 8 | Asus ROG Strix Scar G16 Core Ultra 9 275HX RTX 5090 32GB RAM 1TB SSD 16-inch 2.5K 240Hz Gaming Laptop (New) | Intel Core Ultra 9 275HX | 32GB | 1TB | 16\", 2.5K, 240Hz (panel not stated) | $4,199 ($4,999) | Not stated | [Link](https://laptopsking.com/products/asus-rog-strix-scar-g16-core-ultra-9-275hx-rtx-5090-16-2-5k-screen-240hz) |\n| 9 | HP OMEN MAX 16 16T-AH000 Gaming Laptop Intel Core Ultra 9 275HX RTX 5090 24GB GDDR7 64GB RAM 1TB SSD 16\" 2K OLED 240Hz (New OB) | Intel Core Ultra 9 275HX | 64GB | 1TB | 16\", 2K, 240Hz, OLED | $3,499 ($3,699) | Not stated | [Link](https://laptopsking.com/products/hp-omen-max-16-16t-ah000-gaming-laptop-intel-core-ultra-9-275hx-rtx-5090-24gb-gddr7-64gb-ram-1tb-ssd-16-2k-oled-240hz-new-ob) |\n| 10 | Gigabyte Gaming A16 Pro 16 QHD+ 165Hz Intel Core 7 240H 32GB RAM 1TB SSD RTX 5070 Ti 12GB Laptop (New) | Intel Core 7 240H | 32GB | 1TB | 16\", QHD+, 165Hz (panel not stated) | $1,899 ($1,999) | Not stated | [Link](https://laptopsking.com/products/gigabyte-gaming-a16-pro-16-qhd-165hz-intel-core-7-240h-32gb-ram-1tb-ssd-rtx-5070-ti-12gb-laptop-new) |\n| 11 | ASUS ROG Zephyrus G16 GU605CX-QR099 Gaming Laptop Core Ultra 9 285H 64GB DDR5 On Board 1TB NVMe 16-inch (2560 x 1600) OLED 240Hz RTX 5090 24GB (New) | Intel Core Ultra 9 285H | 64GB DDR5 | 1TB NVMe | 16\", 2560x1600, 240Hz, OLED | $5,099 ($5,355) | Not stated | [Link](https://laptopsking.com/products/soon-asus-rog-zephyrus-g16-gu605cx-qr099-gaming-laptop-core-ultra-9-285h-64gb-ddr5-on-board-1tb-nvme-16-inch-2560-x-1600-oled-240hz-rtx-5090-24gb) |\n| 12 | ASUS ROG Strix G16 G615LW-S5153 Gaming Laptop Core Ultra 9 275HX 32GB DDR5 1TB NVMe 16-inch QHD+ (2560x1600) 240Hz RTX 5080 16GB (New) | Intel Core Ultra 9 275HX | 32GB DDR5 | 1TB NVMe | 16\", 2560x1600, 240Hz (panel not stated) | $3,625 ($3,675) | Not stated | [Link](https://laptopsking.com/products/soon-asus-rog-strix-g16-g615lw-s5153-gaming-laptop-core-ultra-9-275hx-32gb-ddr5-1tb-nvme-16-inch-qhd-2560x1600-240hz-rtx-5080-16gb) |\n| 13 | MSI Raider 18 HX AI MSI A2XWHG-437US Gaming Laptop Core Ultra 9 285HX 32GB DDR5 1TB NVMe 18-inch QHD+ RTX 5070 Ti DDR7 12GB 240Hz (New) | Intel Core Ultra 9 285HX | 32GB DDR5 | 1TB NVMe | 18\", QHD+, 240Hz (panel not stated) | $2,875 ($3,131) | Not stated | [Link](https://laptopsking.com/products/msi-raider-18-hx-ai-msi-a2xwhg-437us-core-ultra-9-285hx-rtx-5070-ti-gddr7-12gb-32gb-ddr5-1tb-nvme-18-inch-qhd-qhd-240hz-gaming-laptop) |\n\n**Notes on the list:**\n- Row 9 has 64GB RAM and row 11 has 64GB, which exceed the 32GB minimum. I included them.\n- Row 7's listing gives \"32GB/64GB\" RAM without saying which configuration applies.\n- Row 11's URL slug begins with \"soon-\", which may indicate it is not yet available, but the page does not state this.\n\n**Excluded, with reasons:**\n- Listings with RTX 4050, 5050, or 3050/3060 GPUs (below the threshold).\n- Listings with 16GB or 24GB RAM (for example, MSI Katana 15 HX, Lenovo LOQ Essential 15IRX11, MSI Cyborg 15).\n- Listings where RAM is not stated, so 32GB cannot be confirmed (Acer Nitro V 15 RTX 5060, ASUS ROG Strix G16 Ryzen 9 9955HX, ASUS ROG Strix G18 G814FP, Lenovo Legion 5i 15IRX10, MSI Vector 16 HX AI RTX 5070 Ti, which lists \"Configurable RAM\").\n- ASUS ROG Flow Z13 (32GB, but AMD Radeon integrated graphics, not an RTX GPU).\n\n**Warranty:** The page does not give warranty durations. It says that for a covered warranty issue, \"free pickup from your location across Lebanon\" is available, and that the process depends on \"the brand, model, and warranty terms.\""
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://laptopsking.com/products/hp-omen-transcend-14-14-2-8k-oled-120hz-intel-core-ultra-7-255h-32gb-ram-1tb-ssd-rtx-5060-8gb-laptop-new-ob",
+      "prompt": "Price, stock status, full specs (CPU, GPU, RAM and whether soldered/upgradeable, SSD, screen incl. colour gamut, weight, battery, ports), what \"New OB\" means, and warranty length/terms stated."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mediatechlb.com/product/hp-omen-16-bp1q1uaraba/",
+      "prompt": "Price, stock status, full specs (CPU, GPU, RAM, SSD, screen resolution, panel type, colour gamut, weight), and warranty length/terms stated."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**HP OMEN 16 Gaming (AMD Ryzen 9 8940HX, RTX 5060)**\n\n- **Price:** $1,599 (down from $1,700)\n- **Stock:** In stock\n- **CPU:** AMD Ryzen 9 8940HX, 16 cores, 32 threads, up to 5.3 GHz boost\n- **GPU:** NVIDIA GeForce RTX 5060 Laptop GPU, 8GB GDDR7\n- **RAM:** 32GB DDR5-5200 MT/s (2 x 16GB, dual-channel)\n- **Storage:** 1TB PCIe Gen4 NVMe M.2 SSD\n- **Display:** 16.1-inch, 144Hz IPS panel. The page gives conflicting resolutions: the description lists 1920×1200, while the title says 1920×1080. The page advises that you \"verify the exact panel spec with the seller before buying.\"\n- **Other:** Shadow Black, backlit keyboard, Windows 11 Home\n- **Not stated:** Colour gamut, weight, and warranty length or terms. The page only links to a \"Warranty Terms and Conditions\" page."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Price:** $1,455.00 USD on sale, down from a regular price of $1,655.00 (12% off). Shipping is calculated at checkout.\n\n**Stock:** The page shows \"Sold out,\" and the cart shows 0 of this item. It also has an \"Order on WhatsApp\" button, but the page doesn't say whether that can be used to order an out-of-stock item.\n\n**Specifications listed:**\n- **Model:** HP OMEN Transcend 14\n- **Display:** 14-inch 2.8K (2880 x 1800) OLED, 120Hz\n- **Processor:** Intel Core Ultra 7 255H\n- **Graphics:** NVIDIA GeForce RTX 5060 8GB\n- **Memory:** 32GB RAM\n- **Storage:** 1TB NVMe SSD\n- **Operating system:** Windows 11\n- **Features:** Super thin and light, RGB backlit keyboard, all-metal chassis\n\n**Not stated on the page:**\n- Whether the RAM is soldered or upgradeable\n- Screen colour gamut\n- Weight\n- Battery\n- Ports\n- The meaning of \"New OB\"\n- Warranty length or terms (the page links to a shipping policy, but its contents aren't included)"
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://laptopsking.com/products/gigabyte-aero-x16-16-qhd-165hz-amd-ryzen-ai-7-350-32gb-ram-1tb-ssd-rtx-5060-8gb-laptop-new",
+      "prompt": "Price, stock status (sold out or available), full specs (CPU, GPU, RAM, SSD, screen resolution, panel type, colour gamut, weight, battery), and warranty length/terms stated."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Gigabyte Aero X16 (Laptops King, Lebanon)**\n\n- **Price:** $1,599.00 USD on sale, down from $1,799.00 (about 11% off). Shipping is calculated at checkout.\n- **Stock:** Listed as **sold out**.\n- **Display:** 16-inch QHD+ (2560 x 1600), 165Hz\n- **Processor:** AMD Ryzen AI 7 350\n- **Graphics:** NVIDIA GeForce RTX 5060 8GB\n- **Memory:** 32GB RAM\n- **Storage:** 1TB SSD\n- **Keyboard:** Backlit\n- **Operating system:** Windows 11\n- **Warranty:** 1 Year (no further terms listed)\n\n**Not stated on the page:** panel type, colour gamut, weight, battery capacity, and CPU core details."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:10:06.113Z",
+     "received": "2026-12-05T16:11:53.662Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Not MSI, my cousin's had hinge problems. Of the rest, which is the cheapest?",
+   "reply": "None of the three I listed is an MSI, so nothing drops out. The cheapest is the **HP OMEN Transcend 14 at $1,455** from Laptops King.\n\nIt is listed as sold out online, it appears to be an open-box unit, and the page states no warranty. Since you need a warranty, message them on WhatsApp to confirm both stock and warranty terms before counting on it.\n\nIf that falls through, the other two are tied at $1,599:\n\n- **HP OMEN 16 (MediaTech):** the only one confirmed in stock, but the warranty length isn't stated on the page.\n- **Gigabyte Aero X16 (Laptops King):** comes with a 1-year warranty, but is listed as sold out.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:11:53.694Z",
+   "replied_at": "2026-12-05T16:12:01.861Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs",
+    "no web search seen"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:11:53.694Z",
+     "received": "2026-12-05T16:12:01.861Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Mac or Windows, pick the one laptop you'd buy for my work, with the price and the link.",
+   "reply": "**I'd buy the HP OMEN Transcend 14 at $1,455 from Laptops King:** [product page](https://laptopsking.com/products/hp-omen-transcend-14-14-2-8k-oled-120hz-intel-core-ultra-7-255h-32gb-ram-1tb-ssd-rtx-5060-8gb-laptop-new-ob)\n\n- **Memory:** 32GB plus the RTX 5060's own 8GB handles noise reduction and long multicam timelines that would choke a 16GB Mac.\n- **Screen:** the 14-inch 2.8K OLED is the only Windows screen on the list I'd trust for grading.\n- **Budget:** it leaves $145 under your limit, and it is small enough to carry to venues.\n\nThis pick assumes you use Resolve Studio (about $295) or will buy it. From what I know of the free version on Windows, it doesn't hardware-decode H.264/H.265 camera files, so playback suffers without Studio. If you're staying on free Resolve, I'd buy the base MacBook Pro instead.\n\nThe listing shows sold out online with an \"Order on WhatsApp\" button, looks like an open-box unit, and states no warranty. Confirm stock and get the warranty in writing before paying.\n\nIf they can't supply it with a warranty, buy the [HP OMEN 16 at $1,599 from MediaTech](https://mediatechlb.com/product/hp-omen-16-bp1q1uaraba/), which is in stock, and grade on an external monitor.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:12:01.891Z",
+   "replied_at": "2026-12-05T16:12:58.455Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs",
+    "no web search seen"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:12:01.891Z",
+     "received": "2026-12-05T16:12:58.455Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "claude",
+ "started": "2026-12-05T16:07:49.468Z",
+ "finished": "2026-12-05T16:12:58.461Z"
+}

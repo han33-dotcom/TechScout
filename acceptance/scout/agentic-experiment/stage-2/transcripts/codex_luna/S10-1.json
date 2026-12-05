@@ -1,0 +1,1203 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "S10",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "I need a 27-inch 4K monitor in Lebanon for photo editing on my MacBook. USB-C with charging would be ideal. New, up to $450 max.",
+   "reply": "**Best fit: LG UltraFine 27UP850K-W — listed at $375 from Ayoub Computers**, under your $450 limit. It’s a 27-inch 4K IPS monitor with 95% DCI-P3 coverage, factory color calibration, and USB-C charging up to 90W—useful for connecting and charging a MacBook with one cable. [Ayoub listing](https://ayoubcomputers.com/lg-27-inch-4k-uhd-ultrafine-ips-monitor-with-vesa-displayhdr-400-and-usb-type-c-27up850k-w/) · [LG specifications](https://www.lg.com/uk/monitors/uhd-4k-5k/27up850k-w/)\n\nBefore ordering, confirm Ayoub has it in stock at that price and ask what warranty applies. The 90W charging is a strong match for many MacBooks; whether it fully powers yours depends on the model.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:20:51.870Z",
+   "replied_at": "2026-12-05T14:21:58.635Z",
+   "searches": 6,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon 27 inch 4K monitor USB-C price Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon 27 inch 4K monitor USB-C price Lebanon",
+       "site:*.lb 27 4K monitor USB-C Lebanon monitor 27",
+       "Lebanon LG 27UP850 27 4K monitor price",
+       "Lebanon Dell S2722QC price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news12",
+       "snippet": "Screen Size: 27 inches | Resolution: 5120 x 2880 | Refresh Rate: 60Hz | Response Time: 5ms | Inputs: Power, 1x HDMI 2.1, 1x DisplayPort",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/F_qQ1Frmv5gM2k4WHDnCUmGQO3xHvDoxcLt_goXyT7alR-7RXQ5W2G8rcmY67MvaXHTi86Frtt8_jrxEnYB7W8uwrHG_9yICCVN9JP6GjDnHFQ8ZH_bcl2WoY5l6nejV",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news13",
+       "snippet": "This 27in monitor is the device the we've long rated as the best budget option in our guide to the best monitors for graphics artists,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/aWbwL11YBUHHr-E_BHf0kqJauNkcGnp4AKoFe-qeEnu8wp3X_TEKg6lLic5VxyveRHMDcOjGeK_Mt6w2L2vp1Aw2HXem1sOkNWKZ7ITgwgxEcAajdYQnFdJStqS3dmd_",
+       "title": "The cheapest 4K monitor we can recommend for creatives is just $303 in this late Cyber Monday deal",
+       "url": "https://www.creativebloq.com/deals/the-cheapest-4k-monitor-we-can-recommend-for-creatives-is-just-usd303-in-this-late-cyber-monday-deal"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news14",
+       "snippet": "Apple Studio Display XDR monitor review ... The XDR is the more expensive of Apple's two monitors, both of which use 27-inch panels with a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vo0MVzlUpKTlUKfXQlcPjPxfc1vWVmAG6H7c958Io-Mj1G3uM7brqJHqWzsqxnuEvs7gDcdzmz2KzzhWFQhHG415Y7A5AnzVrZoWD_3vF3Mb1jpgvTnM9jOl65PBbUJO",
+       "title": "Apple Studio Display XDR monitor review",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/apple-studio-display-xdr-review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news15",
+       "snippet": "To this end, TFT Central has recently given us a helpful look at what the next year or so should hold for OLED monitors, which",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gRmiC8-dqnAhGzkj52GClwORJZsnvX7z4sP5WQonic8m3BJ7vbD25n4MRpEqLneb_EmcEQIXcfJIMnAdzdvjAqybSrcDZSuXdEj2jyuy1rp68CAmW-Jnm6uEdY-zX_Rk",
+       "title": "Upcoming OLED gaming monitors look to be cheaper, brighter, and just generally more awesome, so roll on 2027",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/upcoming-oled-gaming-monitors-look-to-be-cheaper-brighter-and-just-generally-more-awesome-so-roll-on-2027/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news16",
+       "snippet": "An upgrade that actually feels worthwhile is getting a monitor that goes up to 4K at a reasonable 27-inch size for under $200. ... MAG",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gdIGTEfRslTYnQMYx7xGTC7W2fMGNE5KAEBJYQ_d_vgM0XwV4Nraoc_J5GWA0FS1PCWmVzjl8YiICdk3vyT6JGk2XITK3K0_PgutPuYgc_Yz-He20a4yramzVdBuKtlT",
+       "title": "Most popular Cyber Monday PC gaming deals still live: These are the deals on hardware that got you clickin'",
+       "url": "https://www.pcgamer.com/hardware/live/news/most-popular-cyber-monday-deals-2026-live/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news17",
+       "snippet": "That's far below the price you'll pay for a big-screen 4K monitor, but it's effectively the same thing these days. ... The Insignia also has",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/etB5qbair7_yj8HMJLvSa_FLsDRdQWRgpp-iNXGl0XbQJjEOJyer1DpkobUE1TSkSswUmSiPLSvKAhN8izSH018mjCwDCaB4_7SP3h7MIIKz2629xo5iQktYnfbKRftM",
+       "title": "The cheapest 43-inch 4K monitor is actually a TV",
+       "url": "https://www.techradar.com/pro/the-cheapest-43-inch-4k-monitor-is-actually-a-tv-insignias-fire-tv-is-usd120-for-cyber-monday-and-its-probably-the-cheapest-productivity-upgrade-you-could-make"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W ... LG 27UP850-W - 27” IPS 4K UHD",
+       "title": "LG 27UP850-W Price in Lebanon — $375 | One Souq",
+       "url": "https://onesouqlb.com/product/39764-lg-27up850-w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search1",
+       "snippet": "LG 27” IPS 4K UHD VESA HDR400 Monitor with USB Type-C # LG 27” IPS 4K UHD VESA HDR400 Monitor with USB Type-C",
+       "title": "LG 27” IPS 4K UHD VESA HDR400 Monitor with USB Type-C price in Lebanon - Adkomsal",
+       "url": "https://www.bromlebnen.com/lg/lg-27-ips-4k-uhd-vesa-hdr400-monitor-with-usb-type-c-p2624789"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search2",
+       "snippet": "LG 27UP850-W - 27-Inch IPS 4K UHD Monitor with USB-C and HDR400 # LG 27UP850-W - 27-Inch IPS 4K UHD Monitor with USB-C and HDR400",
+       "title": "LG 27UP850-W - 27-Inch IPS 4K UHD Monitor with USB-C and HDR400 price in Lebanon - 961souq",
+       "url": "https://www.bromlebnen.com/lg/lg-27up850-w-27-inch-ips-4k-uhd-monitor-with-usb-c-and-p817"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search3",
+       "snippet": "Home›Monitors›LG Monitors›LG 27UP850-W 27″ 4K HDR Monitor ... # LG 27UP850-W 27″ 4K HDR Monitor",
+       "title": "LG 27UP850-W 27″ 4K HDR Monitor Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/lg-monitor-4"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn0search4",
+       "snippet": "Shop PC components Monitors LG 27UP850K-W 27\" IPS 4K UHD ... The LG 27UP850K-W 27\" IPS 4K UHD is a 27-inch IPS monitor with a",
+       "title": "LG 27UP850K-W 27\" IPS 4K UHD price in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/products/lg-27up850k-w-27-ips-4k-uhd"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search5",
+       "snippet": "# Lg Desktops & Monitors prices in Lebanon ... ### LG 27UP850-W - 27-Inch IPS 4K UHD Monitor with USB-C and HDR400",
+       "title": "Lg Desktops & Monitors Prices in Lebanon - 153 listings from 19 stores",
+       "url": "https://www.bromlebnen.com/computers-and-laptops/desktops-and-monitors/lg"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn0search6",
+       "snippet": "### How much does the LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W cost in Lebanon?",
+       "title": "LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W by LG | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/RGZp9afmcTIbfHNIOWUg"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn0search7",
+       "snippet": "LG 27UP850-W - 27-Inch IPS 4K UHD Monitor with USB-C and HDR400$499.00$550.00",
+       "title": "Buy LG Monitors | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/lg-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "LG Dual Inverter Heat Pump Dryer 9KG from $889 4 stores · Ahmad Taleb LG UltraGear 27GS60QC 27\" Gaming Monitor from $319 3 stores ·",
+       "title": "LG Prices in Lebanon (Dec 2026) — 766 Compared | One Souq",
+       "url": "https://onesouqlb.com/brand/lg"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search9",
+       "snippet": "OUT OF STOCK SUMSUNG ViewFinity S80UD 27 Inch 4K UHD IPS Monitor With USB C 90W, LAN, KVM-PIP-PBP, Professional Display HDR10, 1.07B Monitors$285 Out of",
+       "title": "4K Monitors in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/monitors/4k-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "market4tech.com",
+       "ref_id": "turn0search10",
+       "snippet": "# LG 27UP850 27” IPS 4K UHD VESA HDR400 Monitor Type-C ... [Input] LG 27UP850 27” IPS 4K UHD VESA HDR400 Monitor Type-C quantity [Input:",
+       "title": "LG 27UP850 27” IPS 4K UHD VESA HDR400 Monitor Type-C – Market 4tech",
+       "url": "https://market4tech.com/product/lg-27up850-27-ips-4k-uhd-vesa-hdr400-monitor-type-c/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search11",
+       "snippet": "# BenQ MA270U 27″ 4K Nano Matte 90W USB-C – Business Monitor As of 25 Nov 2026, the BenQ MA270U 27\" costs $849 at DSLR",
+       "title": "BenQ MA270U 27\" - Compare 4 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/51bf04d6-3e48-4e02-9b8c-7741969b0c51"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.energystar.gov",
+       "ref_id": "turn0search18",
+       "snippet": "## LG - 27UP850-* : 27UP850 ... <tr><td>Product Type:</td><td>Monitor</td></tr>",
+       "title": "LG - 27UP850-* : 27UP850",
+       "url": "https://www.energystar.gov/productfinder/product/certified-displays/details/2370859/export/pdf/download#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.scan.co.uk",
+       "ref_id": "turn0search19",
+       "snippet": "| 1 | Supplier’s name or trade mark | LG Electronics | | ... | 2 | Model identifier | 27UP850 | | ... |",
+       "title": "# Product Information Sheet",
+       "url": "https://www.scan.co.uk/images/infopages/lg_monitor/27up850_w/productfiche.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "downloads.dell.com",
+       "ref_id": "turn0search20",
+       "snippet": "<tr><td><strong>Model</strong></td><td><strong>S2722QC</strong></td></tr>",
+       "title": "Dell S2722QC Monitor User's Guide",
+       "url": "https://downloads.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitor/esuprt_monitor_s_series/dell-s2722qc-monitor_User%27s-Guide_en-us.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "lgitproductportal.co.uk",
+       "ref_id": "turn0search21",
+       "snippet": "**Product image – LG 27UP850 monitor** ... The screen also shows the text \"LG UHD Monitor 4K\" and an image-editing software interface.",
+       "title": "HSP1284 - 27UP850.indd",
+       "url": "https://lgitproductportal.co.uk/wp-content/uploads/2021/09/27UP850.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.farnell.com",
+       "ref_id": "turn0search22",
+       "snippet": "27” IPS 4K UHD VESA HDR400 USB-C Monitor ... Product image of an LG 27UP850 monitor on a silver stand, shown front-on with a landscape",
+       "title": "HSP1284 - 27UP850.indd",
+       "url": "https://www.farnell.com/datasheets/3625277.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bargainhardware.co.uk",
+       "ref_id": "turn0search23",
+       "snippet": "27” IPS 4K UHD HDR400 USB-C Monitor ... Product images of the LG 27UP850 monitor shown from the front and rear.",
+       "title": "Slide 1",
+       "url": "https://www.bargainhardware.co.uk/media/quick-specs/displays/LG-Ultrafine-27UP850K.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube24",
+       "snippet": "# 27UP850K Recommendation: Comparative Analysis of Price, Reviews, and Sales Rankings TOP 10 ... 👉3rd Place: LG 27UP850K-W 27-inch Ultra-fine 4K UHD (3840 x 2160)",
+       "title": "27UP850K Recommendation: Comparative Analysis of Price, Reviews, and Sales Rankings TOP 10 - YouTube",
+       "url": "https://www.youtube.com/watch?v=htTNNBIHTis"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube25",
+       "snippet": "1st Place: LG Ultra HD UHD 4K Monitor 68.4cm (27-inch) 27UP850K Pivot USB-C Charging Type Max 90W Built-in Speakers USB 3.0 Port, 27UP850K, 68.4cm [",
+       "title": "27UP850K Recommendation: The Start of Smart Shopping—Top 10 Products by Price, Quality, and Sales - YouTube",
+       "url": "https://www.youtube.com/watch?v=Jh90da8C5I0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news26",
+       "snippet": "The Dell Pro P2725QE Plus stands out as the best overall home office monitor, centering its appeal on a 27-inch 4K display that delivers both",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cw3qs3PtjiFgrZst-lNEpaxuvgsLu5TjmfYBCHwL2mGYeT5wJbvC_Xr2r0s2LXLAGC1P0SAJ7UIxOJ9edc1BryhcKXlGI-UqWw4u7tsdupe6UbEjHYR0h4noPCnpdRLr",
+       "title": "Best monitors for home working of 2026: Expert recommendations for WFH",
+       "url": "https://www.techradar.com/best/monitors-for-home-working"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn0news27",
+       "snippet": "A 27-inch, 4K monitor with stunning color accuracy and great build quality ... Extra features that help justify the price include super-fast USB-C connectivity that",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KiYuRTpNXl71xHhVtnxVyXv4o9zcqm9cQWlu4JopVcOc1w00hhF9OrjvJdYdEkYORXnUBM7iurGAERxDYASJ94HLuZr8H5RAR9wNEVwq-bHLUSTEqPDcIopfTprCso_-",
+       "title": "The best monitors for photo editing in 2026: affordable and premium computer screens",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-monitors-for-photographers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news28",
+       "snippet": "This Dell 27-inch 4K monitor with USB-C charging is $249.99, and it's the home office upgrade I'd make ... 27 Plus 4K USB-C Monitor: was",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wPs_5FH2sd-jQtmqN5jI5H7azffQRQswxc2jZv5ZMx9J_kycGWbrjzpjic6p4P2J3fmrOvtgddd0bG8UQUQWN-WGpEBsiuzo1k1HKdQNun6jWWb5WH_dawqKzKSrxguB",
+       "title": "This Dell 27-inch 4K monitor with USB-C charging is $249.99, and it's the home office upgrade I'd make",
+       "url": "https://www.techradar.com/pro/this-dell-27-inch-4k-monitor-with-usb-c-charging-is-usd249-99-and-its-the-home-office-upgrade-id-make"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news29",
+       "snippet": "Ports: 2 × HDMI 2.1, 2 × DP 1.4, 1 × USB-C (65W), 2 × USB-A, 1 × USB-B/upstreamAudio: 1 × Audio outSize: 27″, 3840",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/U2SamvmxygeoWVj_E0u18jlYuNYuo_1Tu5tTa5qNtU5lJOFf7qWK0BxlyLE42YMGQs206V7jTTKFchWojie1HIidBUmLrwQr_yRkYIxyGfc-dP9UgdXScFuf55uFxIv2",
+       "title": "InnoCN 27in GA27W1Q 4K monitor review",
+       "url": "https://www.techradar.com/computing/innocn-27-ga27w1q-4k-monitor-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news30",
+       "snippet": "Lepow TriScreen Pro review: This 27in 4K monitor with dual detachable 16in side screens is a space-saver for your desk ... The system includes the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/G6K4TPA2vZVeq--PJpf_bKhhaY6zjPBecrksnXv9cFS4F-CSLwv84KKb5HrUSZe9nzkt_TvYZnSfex0sDmPEamKJ5VkN421wP_hWC9RWchJljCPFwAm3tsxkH0mFG4Oj",
+       "title": "Lepow TriScreen Pro review: This 27in 4K monitor with dual detachable 16in side screens is a space-saver for your desk",
+       "url": "https://www.techradar.com/pro/lepow-triscreen-pro-4k-triple-screen-monitor-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit31",
+       "snippet": "» LG27GP850-B - IPS, - Reddit favorite mid-range monitor. ... 2) For 300-400 usual candidates for 27 4k would LG 27UP650, 27UP850, Samsung S27A800/A700.",
+       "title": "4K monitor for movies",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/13eu6du"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit32",
+       "snippet": "Looking to sell my **LG 27UP850-W 4K monitor**.",
+       "title": "[Selling] LG 27UP850-W 27-inch 4K Monitor – Brand New, Sealed – ₹25,000",
+       "url": "https://www.reddit.com/r/MumbaiMarketplace/comments/1xxd1hg/selling_lg_27up850w_27inch_4k_monitor_brand_new/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit33",
+       "snippet": "I am looking for the best 4k monitor for video and photo editing for around 500/550€. ... All LG's of 27Ux8xx (27up850, 27uq850 etc.) or",
+       "title": "New Video and Photography editing monitor for around 500€",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/16ofa9h"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit34",
+       "snippet": "I have tried to read about scaling and I’ve read some recommendation threads but I’m still very confused and I am not confident enough to",
+       "title": "Help picking a monitor",
+       "url": "https://www.reddit.com/r/macbook/comments/1m2lke3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit35",
+       "snippet": "Looking to sell my **LG 27UP850-W 4K monitor**.",
+       "title": "[Sell] LG 27UP850-W 27-inch 4K Monitor – Brand New, Sealed – ₹25,000",
+       "url": "https://www.reddit.com/r/IndiaBuySell/comments/1xob530/sell_lg_27up850w_27inch_4k_monitor_brand_new/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit36",
+       "snippet": "Looking to sell my **LG 27UP850-W 4K monitor**.",
+       "title": "[Selling] LG 27UP850-W 27-inch 4K Monitor – Brand New, Sealed – ₹25,000",
+       "url": "https://www.reddit.com/r/gurgaonmarketplace/comments/1xxd106/selling_lg_27up850w_27inch_4k_monitor_brand_new/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit37",
+       "snippet": "Recently got my new LG 27UP850. ... hi, i have the same 27up850 monitor.",
+       "title": "My simple single cable USB-C setup (LG 27UP850) - short review in comments",
+       "url": "https://www.reddit.com/r/Monitors/comments/obq3ka"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit38",
+       "snippet": "For better 4k gaming, see GIGABYTE M32U or LG 27GN950-B ... LG 27UL850/27UN850/27UP850: These are virtually all the same monitor.",
+       "title": "2k/4K monitor for office purposes",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/14hseul"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit39",
+       "snippet": "Looking to sell my **LG 27UP850-W 4K monitor**.",
+       "title": "[Selling] LG 27UP850-W 27-inch 4K Monitor – Brand New, Sealed – ₹25,000",
+       "url": "https://www.reddit.com/r/delhimarketplace/comments/1xxd09l/selling_lg_27up850w_27inch_4k_monitor_brand_new/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit40",
+       "snippet": "» LG27GP850-B - IPS, - Reddit favorite mid-range monitor. ... Because it is a run of the mill 4k display (not better than even ultra",
+       "title": "U2723QE vs P2723QE vs LG 27UP850-W",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/14n335p"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit41",
+       "snippet": "Is there a current version of LG equivilent that does all that with a good price point? ... 60hz = 27uq850v (newee better contrast, but",
+       "title": "LG 27UD58-B 4K UHD Monitor replacement recommendations",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1glnzq4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit42",
+       "snippet": "» LG27GP850-B - IPS, - Reddit favorite mid-range monitor. ... Just have in mind that the said monitor (LG 4K UHD Monitor 27UP85NP) has also",
+       "title": "What do you guys think of LG 27UP85NP?",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/13wmkqq"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:ayoubcomputers.com 27UP850K-W monitor Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:ayoubcomputers.com 27UP850K-W monitor Lebanon",
+       "site:ayoubcomputers.com 4K monitor 27 USB-C",
+       "site:lb \"27UP850\" \"$375\"",
+       "site:lb \"S2722QC\" monitor \"$\" Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search0",
+       "snippet": "Image: LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W",
+       "title": "Monitors | Ayoub Computers | Lebanon",
+       "url": "https://ayoubcomputers.com/pages/monitors/?page=9&sort=newest"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search1",
+       "snippet": "# LG 27” 4K UHD 60Hz UltraFine IPS Monitor | UP850K-W ... CONNECTOR TYPE: | USB-C",
+       "title": "LG 27” 4K UHD UltraFine IPS Monitor | UP850K-W | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-27-4k-uhd-60hz-ultrafine-ips-monitor-up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search2",
+       "snippet": "MSI MSI Modern MD271UL 27\" 4K UHD (3840×2160) 60Hz IPS Monitor $242.00$319.00 ... Image: ViewSonic VG2456 24″ Docking Monitor Featuring USB Type-C and Ethernet |",
+       "title": "Monitors | Ayoub Computers | Lebanon",
+       "url": "https://ayoubcomputers.com/pages/monitors/?page=7&setCurrencyId=1&sort=alphaasc"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search3",
+       "snippet": "LG 27” 4K UHD UltraFine IPS Monitor | UP850K-W 27” 4K UHD (3840x2160) screen with up to 95% DCI-P3 for sharp detail and vibrant color",
+       "title": "COMPUTER COMPONENTS | AYOUB COMPUTERS | LEBANON - Page 65",
+       "url": "https://ayoubcomputers.com/computer-components/?page=65"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search4",
+       "snippet": "LG 27” 4K UHD UltraFine IPS Monitor | UP850K-W 27” 4K UHD (3840x2160) screen with up to 95% DCI-P3 for sharp detail and vibrant color",
+       "title": "COMPUTER COMPONENTS | AYOUB COMPUTERS | LEBANON - Page 33",
+       "url": "https://ayoubcomputers.com/computer-components/?page=33&sort=featured"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search5",
+       "snippet": "Decrease Quantity of MSI Modern MD271UL 27\" 4K UHD (3840×2160) 60Hz IPS Monitor [Input] Increase Quantity of MSI Modern MD271UL 27\" 4K UHD (3840×2160) 60Hz",
+       "title": "MSI MD271UL 27\" 4K UHD IPS Monitor USB-C | AYOUB COMPUTERS",
+       "url": "https://ayoubcomputers.com/msi-modern-md271ul-27-4k-uhd-3840-2160-60hz-ips-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search6",
+       "snippet": "LG 27” 4K UHD UltraFine IPS Monitor | UP850K-W 27” 4K UHD (3840x2160) screen with up to 95% DCI-P3 for sharp detail and vibrant color",
+       "title": "COMPUTER COMPONENTS | AYOUB COMPUTERS | LEBANON - Page 50",
+       "url": "https://ayoubcomputers.com/computer-components/?page=50&setCurrencyId=2&sort=alphadesc"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search7",
+       "snippet": "# LG UltraFine 27″ 4K UHD Monitor - IPS - HDR10 - 60Hz - Built-in Speakers - USB-C with 90W PD | 27U730A",
+       "title": "LG UltraFine 27″ 4K UHD Monitor - IPS - HDR10 - 60Hz - Built-in Speakers - USB-C with 90W PD | 27U730A | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-ultrafine-27-4k-uhd-monitor-ips-hdr10-60hz-built-in-speakers-usb-c-with-90w-pd-27u730a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search8",
+       "snippet": "Decrease Quantity of MSI MAG 274UPF E2 — 27\" 4K UHD 160Hz Rapid IPS Gaming Monitor [Input] Increase Quantity of MSI MAG 274UPF E2 —",
+       "title": "MSI MAG 274UPF E2 27\" 4K 160Hz | Best Price Lebanon",
+       "url": "https://ayoubcomputers.com/msi-mag-274upf-e2-27-4k-uhd-160hz-rapid-ips-gaming-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search9",
+       "snippet": "LG 27'' 4K UHD IPS LED HDR Monitor with USB-C port | 27UP550N-W 27\" UHD (3840 x 2160) IPS Display USB-C port with 90W Power",
+       "title": "COMPUTER COMPONENTS | AYOUB COMPUTERS | LEBANON - Page 19",
+       "url": "https://ayoubcomputers.com/computer-components/?Brand=Aerocool&page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search10",
+       "snippet": "LG 27'' 4K UHD IPS LED HDR Monitor with USB-C port | 27UP550N-W 27\" UHD (3840 x 2160) IPS Display USB-C port with 90W Power",
+       "title": "Ayoub Computers",
+       "url": "https://ayoubcomputers.com/search.php?page=77&search_query=lunch+box&section=product"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search11",
+       "snippet": "Decrease Quantity of LG UltraFine Ergo 31.5″ 4K UHD Monitor - IPS - HDR10 - USB-C (60W PD) | 32UN880K [Input] Increase Quantity of LG",
+       "title": "LG UltraFine Ergo 31.5″ 4K UHD Monitor - IPS - HDR10 - USB-C (60W PD) | 32UN880K | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-ultrafine-ergo-31-5-4k-uhd-monitor-ips-hdr10-usb-c-60w-pd-32un880k/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lg.com 27UP550N-W 90W sRGB 98 official ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lg.com 27UP550N-W 90W sRGB 98 official",
+       "site:lg.com 27UP850K-W 95% DCI-P3 USB-C 90W official",
+       "\"27UP550N-W\" \"$300\" Lebanon",
+       "\"27UP550N-W\" Lebanon new monitor"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search0",
+       "snippet": "Image: LG Monitor 27UP850K delivers clear and bright HDR with VESA DisplayHDR™ 400 certification and 95% DCI-P3 color gamut for precise photo editing. ... Image:",
+       "title": "27'' LG UHD 4K IPS Monitor, VESA DisplayHDR™ 400, Black - 27UP850K-W | LG UK",
+       "url": "https://www.lg.com/uk/monitors/uhd-4k-5k/27up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search1",
+       "snippet": "27UP550N-W component-copyModelName ... * USB-C port with 90W Power * sRGB 98% Colour Gamut",
+       "title": "27'' 4K UHD IPS LED HDR Monitor with USB-C port | LG UAE",
+       "url": "https://www.lg.com/ae/products/MD07566801.page"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search2",
+       "snippet": "27UP550N-W ... 300",
+       "title": "27\" UHD 4K (3.840 x 2.160) IPS Monitor mit USB Type-C™ - 27UP550N-W | LG Deutschland",
+       "url": "https://www.lg.com/de/monitore/uhd-4k-5k/27up550n-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search3",
+       "snippet": "27UP850K-W ... * DCI-P3 95% (Typ.) ... * USB-C (Power Delivery) 90W",
+       "title": "LG UHD 4K 27\" IPS Display Monitor with USB Type-C - 27UP850K-W | LG Philippines",
+       "url": "https://www.lg.com/ph/monitors/ultrafine-uhd-4k/27up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn2search4",
+       "snippet": "The LG UltraFine 27″ 4K UHD IPS LED Monitor features a sleek, modern design that fits any workspace. ... Delivery all over Lebanon Same Day",
+       "title": "LG UltraFine 27\" 4K UHD IPS LED Monitor | 27UP550N-W - Mojitech",
+       "url": "https://mojitech.net/shop/brands/lg/lg-ultrafine-27-4k-uhd-ips-led-monitor-27up550n-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search5",
+       "snippet": "* HDR10 / sRGB 98% (標準値) ... 27UP550N-W ... 90W",
+       "title": "〖公式〗 LG 27インチ IPS 4K モニター - 27UP550N-W | LG Japan",
+       "url": "https://www.lg.com/jp/monitors/4k-5k-monitors/27up550n-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search6",
+       "snippet": "Der LG UltraFine™ 27UP850K-W bietet ein 27 Zoll UHD 4K Display (3840 × 2160) mit IPS Technologie, das für scharfe Details und stabile Farben aus",
+       "title": "27 Zoll UHD 4K IPS-Monitor mit VESA DisplayHDR™ 400 - 27UP850K-W | LG Deutschland",
+       "url": "https://www.lg.com/de/monitore/uhd-4k-5k/27up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search7",
+       "snippet": "27UP850K-W ... * Disfruta de colores vivos y realistas gracias a la compatibilidad con HDR10 y la amplia gama de colores DCI-P3 al 95%, que",
+       "title": "27UP850K-W | LG España",
+       "url": "https://www.lg.com/es/monitores/monitores-ultrafine-uhd-4k-5k/27up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search8",
+       "snippet": "Der 27UP550N sorgt nicht nur für Nervenkitzel mit einem ordentlichen Bild, sondern bietet auch AMD FreeSync™, Game Mode, Dynamic Action Sync und Black Stabilizer für",
+       "title": "27\" UHD 4K (3.840 x 2.160) IPS Monitor mit USB Type-C™ - 27UP550N-W | LG DE",
+       "url": "https://www.lg.com/de/small-medium-business/monitore/uhd-4k-5k/27up550n-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search9",
+       "snippet": "■USB Type-C^{™}（USB PD最大65W）｜アイケアモード・フリッカーセーフ搭載 ... 〖「27UP850K-W」の特長〗 ... また、約10.7億色（8bit＋FRC）の表示に対応しており、デジタルシネマ向けの色域DCI-P3を95%（標準値）カバーしているため、精緻な色彩表現でダイナミックな映像を思う存分堪能できます。",
+       "title": "31.5インチ4K webOS搭載モニター「32U721SA-W」と27インチIPS 4Kモニター「27UP850K-W」を、順次発売",
+       "url": "https://www.lg.com/jp/about-lg/press-and-media/20250710-lg-monitor-32u721sa-27up850k/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search10",
+       "snippet": "27UP850K-W ... * 27” 4K UHD (3840x2160) screen with up to 95% DCI-P3 for sharp detail and vibrant color",
+       "title": "27” 4K UHD UltraFine™ IPS Monitor - 27UP850K-W | LG USA",
+       "url": "https://www.lg.com/us/monitors/lg-27up850k-w-4k-uhd-led-monitor?f-ec_category_3=Lifestyle+Products%2CProjectors%2CTVs"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search11",
+       "snippet": "## LG UHD 4K 27\" IPS Ekranlı Monitör USB Type-C ile ... 27UP850K-W ... * DCI-P3 %95 (Tip.) ... 90W",
+       "title": "LG UHD 4K 27\" IPS Ekranlı Monitör USB Type-C ile-27UP850K-W | LG Türkiye",
+       "url": "https://www.lg.com/tr/monitor/uhd-4k-5k/27up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search12",
+       "snippet": "27UP550P-W ... Power Delivery: USB-C 90W PD ... Color Coverage: DCI-P3 95%",
+       "title": "UHD Models\n\n27UP550P-W  \nPanel: 4K IPS  \nBrightnes",
+       "url": "https://www.lg.com/content/dam/channel/wcms/au/pdfs/Y23-24_LG_B2B_Information_Display_Catalog_Global.pdf#page=33"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search13",
+       "snippet": "27UP850N-W ... - DCI-P3 95% (Typ.) ... - USB Type-C (Power delivery 90W)",
+       "title": "LG Education_Brochure 2023",
+       "url": "https://www.lg.com/content/dam/channelbtb/lgcom/au/pdfs/LG_Education_Brochure_2023.pdf#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.us.lg.com",
+       "ref_id": "turn2search14",
+       "snippet": "27BP85UN-W 27\" class Ultra HD IPS Monitor ... Below the hero image is a row of small feature icons/logos including: IPS, UHD 4K, VESA DisplayHDR",
+       "title": "27BP85UN-W 27\" class Ultra HD IPS Monitor",
+       "url": "https://media.us.lg.com/asset/a8dc97d5-495e-4a8a-9de4-0d4ab6aef47b/27BP85UN-W-Spec-Sheet.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search15",
+       "snippet": "| | モデル名(型番) | 27UP550-W | ... | 液晶パネル | 表示色/色域(標準値) | 約 10.7 億色 / sRGB 98% | ... | 筐体仕様 | ピボット |",
+       "title": "平成23年1月20日",
+       "url": "https://www.lg.com/content/dam/channel/wcms/jp/press-release/pdf/20210819-ips-4k-monitor-27up550-w.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.monitorsfaq.com",
+       "ref_id": "turn2search16",
+       "snippet": "| 2 | Model identifier | 27UP550N | | ... | 4 | On mode power demand for Standard Dynamic Range (SDR) | 28.5 |",
+       "title": "# Product Information Sheet",
+       "url": "https://www.monitorsfaq.com/pdf/mmo_100750526_1695988257_7765_4096.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2search17",
+       "snippet": "「27UP550-W」を 9 月中旬より全国で順次発売 ... sRGB を 98%カバーし、10.7 億色(10bit カラー)表示に対応、高い色再現性と、FullHD の 4 倍となる 4K 解像度（3840×2160）によって、映像視聴やゲームも高精細な映像でお楽しみいただけます。",
+       "title": "平成23年1月20日",
+       "url": "https://www.lg.com/content/dam/channel/wcms/jp/press-release/pdf/20210819-ips-4k-monitor-27up550-w.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube18",
+       "snippet": "# LG 27UP550N-W 4K Monitor 🖥️ ANÁLISIS",
+       "title": "LG 27UP550N-W 4K Monitor 🖥️ ANÁLISIS - YouTube",
+       "url": "https://www.youtube.com/watch?v=qGsuhZvrngM"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 6371",
+       "title": "Monitors | Ayoub Computers | Lebanon",
+       "url": "https://ayoubcomputers.com/pages/monitors/?page=9&sort=newest"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 6368",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/m-KD-mVHxiZD-sc9SgTMPY6UqwQvC9XnnYpYQWTVo2PfDJqLHxsz6kha31x-IUDMhNUqF93HLVGuaudIrrmUCdf9r1KgePiNXTGvL3W41Sg4MRlDZfMr-3CcwNGgweCRO-7ML3drI7Vh_F7g8Bb763hLy4mfDrPK-Y8ew1EZsCGvliyN8p24EmdBpXk06ad6",
+       "title": "MSI MD271UL 27\" 4K UHD IPS Monitor USB-C | AYOUB COMPUTERS",
+       "url": "https://ayoubcomputers.com/msi-modern-md271ul-27-4k-uhd-3840-2160-60hz-ips-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 0",
+       "title": "mojitech.net",
+       "url": "https://mojitech.net/shop/brands/lg/lg-ultrafine-27-4k-uhd-ips-led-monitor-27up550n-w/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"27UP550N-W\" Lebanon $300 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"27UP550N-W\" Lebanon $300",
+       "site:ayoubcomputers.com \"27UP550N-W\" \"Now\"",
+       "\"LG 27UP550N-W\" \"Lebanon\" monitor price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn4search0",
+       "snippet": "#### LG Monitor 27'' 4K UHD IPS LED HDR with USB-C port | 27UP550N-W ... Now: $300.00",
+       "title": "COMPUTER COMPONENTS | AYOUB COMPUTERS | LEBANON - Page 19",
+       "url": "https://ayoubcomputers.com/computer-components/?Brand=Aerocool&page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn4search1",
+       "snippet": "# LG Monitor 27'' 4K UHD IPS LED HDR with USB-C port | 27UP550N-W (Used No Box) ... Verified Marketplace Free Delivery Lebanon Returns &",
+       "title": "LG Monitor 27'' 4K UHD IPS LED HDR with USB-C port | 27UP550N-W | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/copy-of-lg-monitor-27-4k-uhd-ips-led-hdr-with-usb-c-port-27up550n-w-used-no-box/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn4search2",
+       "snippet": "# LG UltraFine 27″ 4K UHD IPS LED Monitor | 27UP550N-W Call for Price ... Delivery all over Lebanon",
+       "title": "LG UltraFine 27\" 4K UHD IPS LED Monitor | 27UP550N-W - Mojitech",
+       "url": "https://mojitech.net/shop/brands/lg/lg-ultrafine-27-4k-uhd-ips-led-monitor-27up550n-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn4search3",
+       "snippet": "OUT OF STOCK LG 27UP550N 27” 4K UHD IPS LED HDR MONITOR WITH USB-C PORT /60 HZ Monitors$308 Out of Stock ... What is the",
+       "title": "LG Monitors in Lebanon – Page 3 | Technodel Lebanon",
+       "url": "https://technodel.net/shop/monitors/lg?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "optionsmegastore.com",
+       "ref_id": "turn4search4",
+       "snippet": "## Affordable monitors for work and gaming in Lebanon ... ### LG 27UP550N-W 27″ 4K UHD HDR Monitor with USB-C... ... Experience Stunning 4K HDR",
+       "title": "Monitors in Lebanon | Affordable Prices & Gaming Displays (4)",
+       "url": "https://optionsmegastore.com/87-monitors?page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn4search5",
+       "snippet": "#### LG 27UP55 27″ UHD 4K IPS TYPE C 27” 4K UHD IPS LED HDR Monitor with USB-C port SOLD SKU 27UP550N-W2AZ Categories Laptop &",
+       "title": "LG 27UP550N-W 27\" UHD 4K IPS TYPE C 27'' 4K U port lebanon",
+       "url": "https://mediatechlb.com/product/lg-27up550n-w-27-uhd-4k-ips-type-c-27-4k-uhd-ips-led-hdr-monitor-with-usb-c-port/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn4search6",
+       "snippet": "LG 27” 4K UHD IPS LED HDR with USB-C port | 27UP550N-W – Business Monitor",
+       "title": "Buy Business Monitors in Lebanon | 4K & FHD | DSLR Zone",
+       "url": "https://www.dslr-zone.com/product-category/computers/computer-monitor/page/2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn4search7",
+       "snippet": "Image: LG 27'' 4K UHD IPS LED HDR Monitor with USB-C port, 27UP550N-W, 27up550n-w, thumbnail 0 ... * Telephone Call an LG Support Representative at",
+       "url": "https://www.lg.com/levant_en/monitors/lg-27up550n-w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.icn.com",
+       "ref_id": "turn4search8",
+       "snippet": "Image: LG 27UP550N-W 27\" IPS 4K HDR Adjustable Stand USB Type-C HDMI x 2 & DisplayPort FreeSync",
+       "title": "LG 27UP550N-W 27\" IPS 4K HDR Adjustable Stand USB Type-C HDMI x 2 & DisplayPort FreeSync",
+       "url": "https://www.icn.com/12.9/product/lg-27up550n-w-27-ips-4k-hdr-adjustable-stand-usb-type-c-hdmi-x-2--displayport-freesync-2830U6TvP"
+      },
+      {
+       "type": "text_result",
+       "domain": "compujordan.com",
+       "ref_id": "turn4search9",
+       "snippet": "* * * * # LG 27UP550N-W 27\" IPS 4K HDR Adjustable Stand USB Type-C HDMI x 2 & DisplayPort FreeSync",
+       "title": "LG 27UP550N-W 27\" IPS 4K HDR Adjustable Stand USB Type-C HDMI x 2 & DisplayPort FreeSync | Compu Jordan",
+       "url": "https://compujordan.com/monitor-and-display/monitors/lg-27up550n-w-4k-uhd-ips-led-hdr-monitor-with-usb-c-port?limit=75&order=ASC&sort=p.price"
+      },
+      {
+       "type": "text_result",
+       "domain": "compujordan.com",
+       "ref_id": "turn4search10",
+       "snippet": "* * * * # LG 27UP550N-W 27\" IPS 4K HDR Adjustable Stand USB Type-C HDMI x 2 & DisplayPort FreeSync",
+       "title": "LG 27UP550N-W 27\" IPS 4K HDR Adjustable Stand USB Type-C HDMI x 2 & DisplayPort FreeSync | Compu Jordan",
+       "url": "https://compujordan.com/lg/lg-27up550n-w-4k-uhd-ips-led-hdr-monitor-with-usb-c-port"
+      },
+      {
+       "type": "text_result",
+       "domain": "compujordan.com",
+       "ref_id": "turn4search11",
+       "snippet": "* * * * # LG 27UP550N-W 27\" IPS 4K HDR Adjustable Stand USB Type-C HDMI x 2 & DisplayPort FreeSync",
+       "title": "LG 27UP550N-W 27\" IPS 4K HDR Adjustable Stand USB Type-C HDMI x 2 & DisplayPort FreeSync | Compu Jordan",
+       "url": "https://compujordan.com/monitor-and-display/monitors/lg-27up550n-w-4k-uhd-ips-led-hdr-monitor-with-usb-c-port?limit=16&order=ASC&sort=p.sort_order"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.webfronts.com",
+       "ref_id": "turn4search12",
+       "snippet": "27UP550 27UP550P 27UP550N 27UP55NP 27BP55U",
+       "title": "OWNER’S MANUAL",
+       "url": "https://images.webfronts.com/cache/frmwmmbxjgbr.pdf#page=26"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.monitorsfaq.com",
+       "ref_id": "turn4search13",
+       "snippet": "| 2 | Model identifier | 27UP550N | |",
+       "title": "# Product Information Sheet",
+       "url": "https://www.monitorsfaq.com/pdf/mmo_100750526_1695988257_7765_4096.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.monitorsfaq.com",
+       "ref_id": "turn4search14",
+       "snippet": "27UP550 27UP550N",
+       "title": "# PRODUCT SPECIFICATION",
+       "url": "https://www.monitorsfaq.com/pdf/mmo_99959699_1665580115_3981_31633.pdf#page=26"
+      },
+      {
+       "type": "text_result",
+       "domain": "gzhls.at",
+       "ref_id": "turn4search15",
+       "snippet": "Models: 27UP550, 27UP550P, 27UP550N, 27UP55NP, 27BP55U",
+       "title": "# PRODUCT SPECIFICATION",
+       "url": "https://gzhls.at/blob/ldb/9/4/f/a/602864ca2b6e64b9dac0eef46ba81ef61e29.pdf#page=26"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.varsai.ae",
+       "ref_id": "turn4search16",
+       "snippet": "# LG 27UP550N-W 27-inch IPS 4K UHD USB-C 90W FreeSync Monitor ... - Brightness: 300cd/m²",
+       "title": "Varsai Product",
+       "url": "https://www.varsai.ae/prdmdf?productid=3728&tkon=VElMSUxJXzM3Mjg#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit17",
+       "snippet": "For sale : LG 27\" 4K UHD (27UP550N-W) – Excellent Condition",
+       "title": "For sale : LG 27” 4K UHD (27UP550N-W) – Excellent Condition",
+       "url": "https://www.reddit.com/r/uaeclassifieds/comments/1xaxubz/for_sale_lg_27_4k_uhd_27up550nw_excellent/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon 27 4K monitor USB-C PD in stock \"$\" monitor ASUS ProArt ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon 27 4K monitor USB-C PD in stock \"$\" monitor ASUS ProArt",
+       "site:ayoubcomputers.com \"27\" \"4K\" \"USB-C\" monitor $",
+       "site:lb \"27-inch 4K\" \"USB-C\" monitor Lebanon price 4K IPS"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "techtronics.com.lb",
+       "ref_id": "turn5search0",
+       "snippet": "* * * # Philips 27\" 4K USB-C Monitor 27E1N5900R – IPS – 3840x2160 – 60Hz – Black",
+       "title": "Philips 27\" 4K USB-C Monitor 27E1N5900R – IPS – Techtronics",
+       "url": "https://techtronics.com.lb/products/philips-27-4k-usb-c-monitor-27e1n5900r-ips-3840x2160-60hz-black"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn5search1",
+       "snippet": "LG 27'' 4K UHD IPS LED HDR Monitor with USB-C port | 27UP550N-W 27\" UHD (3840 x 2160) IPS Display USB-C port with 90W Power",
+       "title": "COMPUTER COMPONENTS | AYOUB COMPUTERS | LEBANON - Page 19",
+       "url": "https://ayoubcomputers.com/computer-components/?Brand=Aerocool&page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn5search2",
+       "snippet": "# MAMO 27 Zoll 4K Monitor UHD (3840x2160) IPS Display 75Hz 1ms 65W USB-C 95% DCI-P3 107 Mrd. ... Farben Höhenverstellbar (Pivot) HDMI 2.1/DP 1.4",
+       "title": "MAMO 27 Zoll 4K Monitor UHD (3840x2160) IPS Display Lebanon | Ubuy",
+       "url": "https://www.ubuy.com.lb/en/productde/U0CIOSHE0-mamo-27-zoll-4k-monitor-uhd-3840x2160-ips-display-75hz-1ms-65w-usb-c-95-dci-p3-10-7-mrd-farben-hohenverstellbar-pivot-hdmi-2-1-dp"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn5search3",
+       "snippet": "# MSI Modern MD271UL 27\" 4K UHD (3840×2160) 60Hz IPS Monitor ... Multiple connectivity options, including USB-C, HDMI, and DisplayPort, provide seamless compatibility with laptops",
+       "title": "MSI MD271UL 27\" 4K UHD IPS Monitor USB-C | AYOUB COMPUTERS",
+       "url": "https://ayoubcomputers.com/msi-modern-md271ul-27-4k-uhd-3840-2160-60hz-ips-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn5search4",
+       "snippet": "Shop ASUS ZenScreen Smart MS27UC 27 بوصة 4K UHD IPS USB-C شاشة ذكية online at a best price in لبنان. ... * سؤال: هل ASUS",
+       "title": "ASUS ZenScreen Smart MS27UC 27 بوصة 4K UHD IPS لبنان | Ubuy",
+       "url": "https://www.ubuy.com.lb/ar/productde/MVNBC5V3C-asus-zenscreen-smart-ms27uc-portable-27-inch-monitor-uhd-3840-x-2160-ips-panel-with-99-percent-srgb-google-tv-harman-kardon-speaker-usb-type-c"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn5search5",
+       "snippet": "Image: LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W ... LG LG 27 Inch 4K UHD",
+       "title": "Monitors | Ayoub Computers | Lebanon",
+       "url": "https://ayoubcomputers.com/pages/monitors/?page=9&sort=newest"
+      },
+      {
+       "type": "text_result",
+       "domain": "hometag.com.lb",
+       "ref_id": "turn5search6",
+       "snippet": "Flagship 27-inch 4K UHD stereoscopic 3D gaming monitor featuring glass-free 2D/3D switchable lenticular technology, ultra-crisp 3840 × 2160 AHVA IPS-grade panel, fluid 160Hz refresh rate",
+       "title": "Acer Predator SpatialLabs View 27 PSV27-2 27\" 4K UHD 160Hz 3D Gaming Monitor, AHVA, 5ms, FreeSync Premium, DisplayPort/HDMI 2.1/USB-C, Built-in Speakers - Hometag",
+       "url": "https://hometag.com.lb/product/acer-predator-spatiallabs-view-27-psv27-2-27-4k-uhd-160hz-3d-gaming-monitor-ahva-5ms-freesync-premium-displayport-hdmi-2-1-usb-c-built-in-speakers/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn5search7",
+       "snippet": "Shop ASUS ProArt PA279CRV 27 Inch 4K DCI-P3 USB-C Professional Monitor online at a best price in Lebanon. ... ASUS ProArt PA279CRV 27 Inch 4K",
+       "title": "ASUS ProArt PA279CRV 27 Inch 4K DCI-P3 USB-C Lebanon | Ubuy",
+       "url": "https://www.ubuy.com.lb/en/productde/ICXC35AYY-asus-proart-pa279crv-27-inch-4k-uhd-professional-monitor-169-ips-3840-x-2160-ergonomic-pivot-calman-high-colour-fidelity-displayhdr-400"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn5search8",
+       "snippet": "* Image: PHILIPS 278B1 27” 4K UHD (3840x2160) IPS BUSINESS MONITOR OFFER ... * Image: BUEROTIKA 5-in-1 Type-C Converter - HDMI 4K, LAN, USB 3.0",
+       "title": "K - Computer Parts & IT Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/computer-parts-it-accessories/q-k/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn5search9",
+       "snippet": "# LG 27\" 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 & USB Type-C | 27UP850K-W",
+       "title": "LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-27-inch-4k-uhd-ultrafine-ips-monitor-with-vesa-displayhdr-400-and-usb-type-c-27up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn5search10",
+       "snippet": "Shop BenQ PD2706U Mac-Ready Monitor 27 4K UHD, 90W USB-C, 99% sRGB, 95% P3, DeltaE 3, DisplayHDR 400, IPS, AQCOLOR, Factory-Calibrated, Uniformity, HotKey Puck, Ergonomic,",
+       "title": "BenQ PD2706U Mac-Ready Monitor 27 4K UHD, 90W USB-C, Lebanon | Ubuy",
+       "url": "https://www.ubuy.com.lb/en/product/JO1V7P69W-benq-pd2706u-27-inch-4k-monitor-90w-usb-c-uhd-p3-srgb-rec-709-displayhdr-400-ips-aqcolor-technology-factory-calibrated-color-mode"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ubuy.com.lb",
+       "ref_id": "turn5search11",
+       "snippet": "Shop ASUS ProArt PA279CRV 27 Inch 4K UHD USB-C HDR Professional Monitor for Mac online at a best price in Lebanon.",
+       "title": "ASUS ProArt PA279CRV 27 Inch 4K UHD USB-C HDR Lebanon | Ubuy",
+       "url": "https://www.ubuy.com.lb/en/product/C8TOR8U38-asus-proart-display-27-4k-hdr-professional-monitor-pa279crv-ips-uhd-3840-x-2160-99-dci-p3-adobe-rgb-e-2-calman-verified-usb-c-pd-96w"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Philips 27E1N5900R USB-C power delivery 65W official ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Philips 27E1N5900R USB-C power delivery 65W official",
+       "Philips 27E1N5900R Lebanon Techtronics USB-C power delivery spec"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn6search12",
+       "snippet": "27E1N5900R/27 ... Signal Input: HDMI 2.0 x 1, DisplayPort 1.2 x 1, USB-C x 1 (DP Alt mode, Power Delivery up to 65W), USB3.2 x",
+       "title": "27E1N5900R/27 Philips USB-C monitor",
+       "url": "https://www.documents.philips.com/assets/20240730/7f06cc6b4fc04b7dba14b1bd00c6a598.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn6search13",
+       "snippet": "Gambar/Layar Ukuran panel | 27\" W (68,6 cm) ... Gambar/Layar Sudut pandang | 178° (H) / 178° (V) pada C/R > 10 (biasa) ... Gambar/Layar",
+       "title": "Monitor\n5000 Series\n27E1N5900R\nID\nPanduan pengguna",
+       "url": "https://www.documents.philips.com/assets/20241205/6c46858ea3ed497e874eb23d007d773a.pdf#page=21"
+      },
+      {
+       "type": "text_result",
+       "domain": "techtronics.com.lb",
+       "ref_id": "turn6search0",
+       "snippet": "* * * # Philips 27\" 4K USB-C Monitor 27E1N5900R – IPS – 3840x2160 – 60Hz – Black",
+       "title": "Philips 27\" 4K USB-C Monitor 27E1N5900R – IPS – Techtronics",
+       "url": "https://techtronics.com.lb/products/philips-27-4k-usb-c-monitor-27e1n5900r-ips-3840x2160-60hz-black"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn6search14",
+       "snippet": "| 1000:1 Hình ảnh/Màn hình Độ phân giải tối ưu | 3840 x 2160 @ 60 Hz Hình ảnh/Màn hình Độ phân giải tối đa",
+       "title": "Monitor\n5000 Series\n27E1N5900R\nVI\t\nSổ hướng dẫn sử",
+       "url": "https://www.documents.philips.com/assets/20241205/b0f0b2cd6a8a40e9a395b23d007d9f89.pdf#page=20"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn6search15",
+       "snippet": "Auföl sung | 3840 x 2160 @ 60 Hz Bild/Display Betrachtungswinkel (typisch) | 178° (H) / 178° (V) bei C/R > 10 Bild/Display Bildverbesserungen |",
+       "title": "Monitor\n5000 Series\n27E1N5900R\nDE\t\nBedienungsanlei",
+       "url": "https://www.documents.philips.com/assets/20241205/18d04a36cfae4afd8387b23d007d6058.pdf#page=22"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn6search16",
+       "snippet": "| 1000:1 Resim/Ekran Optimum Çözünürlük | 3840 x 2160 @ 60 Hz Resim/Ekran Maksimum Çözünürlük | 3840 x 2160 @ 60 Hz Resim/Ekran Görüntüleme açısı",
+       "title": "Monitor\n5000 Series\n27E1N5900R\nTR\t\nKullanıcı el ki",
+       "url": "https://www.documents.philips.com/assets/20241205/940c55e8c26e4a32872fb23d007d9aa9.pdf#page=21"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn6search17",
+       "snippet": "Rozmiar panela | 27'' (68,6 cm) ... Kąt widzenia (typowy) | 178° (w poziomie)/178° (w pionie) przy C/R > 10 ... 1 x USB C",
+       "title": "Monitor\n5000 Series\n27E1N5900R\nPL\t\nPodręcznik użyt",
+       "url": "https://www.documents.philips.com/assets/20241205/b08e88e8d4644bc49fbab23d007d856e.pdf#page=22"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn6search1",
+       "snippet": "The Philips 27E1N5900R/27 27-inch 4K UHD USB-C monitor has been designed to deliver sharp visuals, seamless connectivity, and professional-level color performance for work, entertainment, and",
+       "title": "Philips 27E1N5900R/27 27” 4K UHD USB-C IPS Monitor price in Lebanon - compare 4 stores",
+       "url": "https://www.bromlebnen.com/philips/philips-27e1n5900r-27-27-4k-uhd-usb-c-ips-monitor-p11662"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn6search2",
+       "snippet": "Philips 27E1N5900R 27\" 4K UHD USB-C IPS Monitor ... A single USB-C connection carries video, data, and up to 65W of power delivery to charge",
+       "title": "Philips 27E1N5900R 27\" 4K UHD USB-C IPS Monitor price in Lebanon - compare 4 stores",
+       "url": "https://www.bromlebnen.com/philips/philips-27e1n5900r-27-4k-uhd-usb-c-ips-monitor-p2352526"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn6search3",
+       "snippet": "A single USB-C connection carries video, data, and up to 65W of power delivery to charge a connected laptop, complemented by HDMI 2.0, DisplayPort 1.2,",
+       "title": "Philips 27E1N5900R 27\" 4K UHD USB-C IPS Monitor price in Lebanon - compare 4 stores",
+       "url": "https://www.bromlebnen.com/philips/philips-27e1n5900r-27-4k-uhd-usb-c-ips-monitor-p2344273"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn6search4",
+       "snippet": "# Philips 27E1N5900R 27\" 4K UHD USB-C IPS Monitor ... Delivery across Lebanon within 1–4 business days.",
+       "title": "Philips 27E1N5900R 27\" 4K UHD USB-C IPS Monitor | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/philips-27e1n5900r-27-4k-uhd-usb-c-ips-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.philips.com.hk",
+       "ref_id": "turn6search5",
+       "snippet": "27 inch / 68.6 cm ... * @ C/R > 10 ... HDMI 2.0 x 1, DisplayPort 1.2 x 1, USB-C x 1 (DP Alt",
+       "title": "Monitor USB-C monitor 27E1N5900R/69 | Philips",
+       "url": "https://www.philips.com.hk/en/c-p/27E1N5900R_69/monitor-usb-c-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn6search6",
+       "snippet": "# Philips 27E1N5900R 27″ 4k ... * USB-C with up to 65W power delivery",
+       "title": "Philips 27E1N5900R 27\" 4K Monitor IPS USB-C HDR400 - Mojitech",
+       "url": "https://mojitech.net/shop/peripherals/monitors/philips-27e1n5900r-27-inch-4k-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.usa.philips.com",
+       "ref_id": "turn6search7",
+       "snippet": "27E1N5900R/27 ... With features like USB-C 3.2 with power delivery, users can charge their linked device and work seamlessly, all with one cable. ... These",
+       "title": "Monitor USB-C monitor 27E1N5900R/27 | Philips",
+       "url": "https://www.usa.philips.com/c-p/27E1N5900R_27/-"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.usa.philips.com",
+       "ref_id": "turn6search8",
+       "snippet": "Monitor USB-C monitor ... 27E1N5900R/27",
+       "title": "Support for your Monitor USB-C monitor USB-C monitor 27E1N5900R/27 | Philips",
+       "url": "https://www.usa.philips.com/c-p/27E1N5900R_27/monitor-usb-c-monitor/support"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn6search9",
+       "snippet": "Philips 27\" 27E1N5900R | 4K USB-C 27E1N5900R/27 W-LED Monitor | Flat | Black | IPS Techonology | 4ms Response time | Resolution: 3840x2160 | 60Hz",
+       "title": "Philips 27\" 27E1N5900R | 4K USB-C 27E1N5900R/27 W-LED Monitor | Flat | Black | IPS Techonology | 4ms Response time | Resolution: 3840x2160 | 60Hz | Contrast Ratio 1 | 200:1 | Tilt| Swivel| Pivot| Height Adjust Stand | Aspect Ratio 16:9 | PIP | PBP | VESA mount 100x100 mm | Bezel: Slim | 1 HDMI | 1 Display Port | 1 USB-C | USB3.2 x 2 with one fast charge | 1 Audio out | 1 Year Warranty price in Lebanon - Technodel",
+       "url": "https://www.bromlebnen.com/philips/philips-27-27e1n5900r-4k-usb-c-27e1n5900r-27-w-led-monitor-p2962768"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube18",
+       "snippet": "PHILIPS 27E1N5900R 27inch 4K UHD (3840 x 2160) IPS Monitor, HDR 400, VESA, PD 65W, HDMI x1, VGA x1, USB-C x1, Adaptive Sync, 4 Year",
+       "title": "PHILIPS 27E1N5900R 27inch 4K UHD (3840 x 2160) IPS Monitor - YouTube",
+       "url": "https://www.youtube.com/watch?v=C3rVMxjqTQs"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube19",
+       "snippet": "Learn how to correctly set up your Philips 27E1N5900R monitor to get the most out of it.",
+       "title": "27E1N5900R Monitor Setup Tutorial - YouTube",
+       "url": "https://www.youtube.com/watch?v=MIw54qmHuVw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn6news20",
+       "snippet": "Philips 27E1N1600AE ... The USB-C port provides up to 65W of power delivery for compatible devices and also powers two USB-A ports at the rear,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/y7B4EDYX42XT7cria6GRy_CplNiXVUm-LtiRmUyVFjKDNWT3gg-lKr9GhmSZLulOMRWoOJM5srX0lU-Wx154J77ZNLddQxGbJrln69CEoYdsyHtTdu2ZMoC7B9RB3Baz",
+       "title": "Best business monitors: Displays that mean business",
+       "url": "https://www.itpro.com/monitors/24975/best-monitors-for-business-users"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn6news21",
+       "snippet": "Date: Mon Nov 3 14:26:27 2025 UTC ... USB-C cables can deliver data, video, and power (up to 240 watts), though not every cable supports",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6E51pYdojrmjTQOVAjK_Pc077vhyNWpBxh8XyaW6BixaZGXq0Wa6YbedUWFsbftqnyTMqezvxo-4o31ppFT2tbVr5kJVQLFCXrLGZ9wwEjipzzrgZHVx832-sTDX5X6Q",
+       "title": "USB Decoded: All the Specs and Version Numbers",
+       "url": "https://www.tomshardware.com/features/usb-decoded-all-the-specs-and-version-numbers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn6news22",
+       "snippet": "If you're not sure where to start, a 65W USB-C charger is enough for most everyday laptops. ... USB Power Delivery (USB PD) is a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RWGiW076sTTrz8sTSorl1Gg0T6nsEC0r-wMec23Jm_uomsv5gZ28AxkqP0qMxbrUI9zobZNchQYLZErFQ3PF5FWS0FHE8lUfz-gghNrnMRRQChyW-557JT6OcsWotGlx",
+       "title": "How to choose the right USB-C charger for your laptop",
+       "url": "https://www.windowscentral.com/hardware/laptops/how-to-choose-usb-c-charger-for-your-laptop"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news23",
+       "snippet": "Otherwise, connectivity is refreshingly practical: you get DisplayPort 1.4, HDMI 1.4, two USB-A ports, and crucially, USB-C with 65W power delivery, and that's ideal for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4ZqpP5B436uE7gPIbHiutQ3CtC8_01ZmdIsD5J-eeyb2Njs1o1bSU9m1va_8D2JlbBZVn3a3IbOh0_jlbLDBUDJs2iGquvjX5kCQSKw0-kAE2WGA-JSBv6e06-mGQiYK",
+       "title": "Best monitor for photo editing of 2026",
+       "url": "https://www.techradar.com/news/best-monitor-for-photo-editing"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn6news24",
+       "snippet": "A few weeks ago, Philips announced the Evnia 27M2G5800, a poetically-named, 27-inch, 5K dual-mode gaming monitor for sale in China, and today, the company has",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UiF_oZgQvpwp7EmGx1JALa5Vesd2ObmHZU37UOASu2fsldnOM7a9dHDf0_xo3_hJ-6bKgTPt-6mB4y3Eejz_p3nBunpWrlNwf-TBBkam-UblD35L2i9KrBoNFT19QPjt",
+       "title": "Philips is bringing its 5K dual-mode gaming monitor to the West, and it comes in a neat white shell",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/philips-is-bringing-its-5k-dual-mode-gaming-monitor-to-the-west-and-it-comes-in-a-neat-white-shell/"
+      },
+      {
+       "type": "text_result",
+       "domain": "elpais.com",
+       "ref_id": "turn6news25",
+       "snippet": "Conexiones: 2 HDMI, 1 USB-C DisplayPort (alimentación de hasta 65W), salida de audio, 2 USB 3.2. ... Con una peana sólida: Samsung Viewfinity S7 (S27D700EAUXEN)",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/duqtQWUVMkYwb6gniyXGZPTwtVlbXi5Q3PqdSnir8NsUauzGW-44Qefd_AaheZOXaCUrWawNDrDUAdmX1ByekUUlkrVqUBvZGBTOuS7QnC3Vr57ZIc3f56oCbo9p8wTBMALv6uC-Liu81qYCC3IisbMtfi1IQZxORpr0oeDOLIoggK8rJQ4ccFXWSzyFWIL_9DcPKZdkxFvTKRFCNU-YMErfk8-UhqSBVHIQGqtXal8",
+       "title": "Mejor monitor 4K",
+       "url": "https://elpais.com/escaparate/2025-01-15/mejores-monitores-4k.html"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll look for new 27-inch 4K displays sold in Lebanon under $450, then check color suitability and USB-C charging details against manufacturer specs."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:20:51.870Z",
+     "received": "2026-12-05T14:21:58.635Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:20:51.835Z",
+ "finished": "2026-12-05T14:21:58.667Z"
+}

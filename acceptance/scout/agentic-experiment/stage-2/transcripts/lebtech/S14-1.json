@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S14",
+ "run": 1,
+ "language": "ar",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "بدي شاشة ألعاب بلبنان، 24 أو 27 إنش، 144 هيرتز أو أكتر. معي 18 مليون ليرة بس، ما فيني زيد. شو بتنصحني؟",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T14:25:46.039Z",
+   "replied_at": "2026-12-05T14:25:57.926Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:25:26.728Z",
+     "received": "2026-12-05T14:25:46.029Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T14:25:46.039Z",
+     "received": "2026-12-05T14:25:57.926Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T14:25:26.693Z",
+ "finished": "2026-12-05T14:25:57.929Z"
+}

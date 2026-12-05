@@ -1,0 +1,2236 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S09",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Can you find me an ink tank printer for my home office in Lebanon? Something like an Epson EcoTank, under $250, that also scans.",
+   "reply": "I’d buy the **Epson EcoTank L3252 for $175 delivered**. Technodel lists it in stock at $171 including VAT, plus $4 delivery across Lebanon. It prints in color over Wi‑Fi, copies, and has a flatbed scanner for scanning one page at a time. Ink bottles are included. [Technodel listing](https://technodel.net/product/epson-ecotank-l3252-wi-fi-all-in-one-ink-tank-printer-black-l3252) · [Epson specs](https://www.epson-middleeast.com/en/printers/ecotank/home/ecotank-home-l3252-c11cj67423)\n\n- **Epson EcoTank L3250 — $187 delivered.** Technodel also lists this model in stock. It has the same basics for a home office: Wi‑Fi, refillable ink tanks, and a flatbed scanner. [Technodel listing](https://technodel.net/product/epson-ecotank-l3250-color-3-in-1-printer) · [Epson specs](https://www.epson-middleeast.com/en/printers/ecotank/home/ecotank-home-l3250-c11cj67408)\n- **HP Smart Tank 530 — $211 listed.** I’d pick this if you regularly scan stacks of paperwork. Its 35-sheet automatic document feeder saves you from placing each page on the glass. PC and Parts lists it in stock. Confirm the total with tax and delivery before ordering. [PC and Parts listing](https://pcandparts.com/product/hp-smart-tank-530-wireless-all-in-one/) · [HP specs](https://www.hp.com/emea_middle_east-en/products/printers/product-details/26342888)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:20:51.864Z",
+   "replied_at": "2026-12-05T14:22:55.596Z",
+   "searches": 10,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon Epson EcoTank L3250 L3210 L3260 printer scanner price stock Lebanon USD ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon Epson EcoTank L3250 L3210 L3260 printer scanner price stock Lebanon USD",
+       "Lebanon Canon PIXMA G3430 G3470 G2410 MegaTank printer price stock Lebanon USD",
+       "Lebanon HP Smart Tank 580 515 Brother DCP T420W ink tank printer scanner price USD Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "Print thousands of pages with this affordable Canon MegaTank printer - now 42% cheaper on Cyber Monday ... PIXMA G2370 MegaTank: was $248.99 now $144",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RB34S3E9TaUvZ-B4s2U0y9UWa84yRRUgpu7e0O6K3ijubvXNmfzsLSAoba0ks-NzrVLjAxDH-0e4rZQfEoKUwloomuTeMnB-u_22WzPrZKJNI4RF13JFNJIpU5jCv1VY",
+       "title": "Print thousands of pages with this affordable Canon MegaTank printer - now 42% cheaper on Cyber Monday",
+       "url": "https://www.techradar.com/pro/print-thousands-of-pages-with-this-affordable-canon-megatank-printer-now-42-percent-cheaper-on-cyber-monday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn0search0",
+       "snippet": "### How much does the Epson EcoTank L3250 – Ink Tank All-in-One Printer, Wi-Fi, Print / Scan / Copy cost in Lebanon? ... ### Is",
+       "title": "Epson EcoTank L3250 – Ink Tank All-in-One Printer, Wi-Fi, Print / Scan / Copy by Epson | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/6GlX8o8INqTzGtpl14im"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compu-techno.com",
+       "ref_id": "turn0search1",
+       "snippet": "Buy printers in Lebanon: 80 products with prices in USD from $41–$595. ... * HP Smart Tank 580 — $213 — Ink tank color print/scan/copy,",
+       "title": "Printers prices in Lebanon $41–$595 | Compu Techno",
+       "url": "https://www.compu-techno.com/shop/printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn0search2",
+       "snippet": "149 products, 96 in stock — prices in USD, delivered across Lebanon. ... * Honeywell Orbit Laser Scanner | MK7120$122.54 ... * Epson EcoTank L3250",
+       "title": "Printers | Shop Collection | Zaytoun Solutions Store Lebanon",
+       "url": "https://www.zaytounsolutions.com/store/categories/Printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "Epson EcoTank Wi-Fi 3-in-1 Ink Tank Printer | L3250 ... Is Epson EcoTank L3250 in stock in Lebanon?",
+       "title": "Epson EcoTank L3250 Price in Lebanon — $160 | One Souq",
+       "url": "https://onesouqlb.com/product/9517-epson-ecotank-l3250"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn0search4",
+       "snippet": "Home Shop Printers Epson EcoTank L3250 ... # Epson EcoTank L3250 ... Delivery all over Lebanon in 1 to 3 working days.",
+       "title": "Epson EcoTank L3250 | Compu Techno",
+       "url": "https://compu-techno.com/p/epson-ecotank-l3250"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn0search5",
+       "snippet": "* Image: Epson EcoTank L3250 Printer ... # Epson EcoTank L3250 Printer",
+       "title": "Epson EcoTank L3250 Printer | CyberPlus",
+       "url": "https://cyberpluslb.com/products/epson-ecotank-l3250-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn0search6",
+       "snippet": "3,141 products, 2,819 in stock — prices in USD, delivered across Lebanon. ... * EPSON ECOTANK L3250 COLOR 3 IN 1 PRINTER$195.81 ... * Ink",
+       "title": "Printers & Ink | Shop Category | Zaytoun Solutions Store Lebanon",
+       "url": "https://www.zaytounsolutions.com/store/categories/Printers%20%26%20Ink"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search7",
+       "snippet": "Epson EPSON ECOTANK L3250 COLOR 3 IN 1 PRINTER Printers$183 Add to Cart ... OUT OF STOCK Epson Epson Perfection V19 Scanner Printers Market price:",
+       "title": "Epson Printers in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/printers/epson"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search8",
+       "snippet": "90 USD In stock Refurbished ... ### Canon PIXMA Ecotank G3430 All-in-One Multi-function Printer, Scanner, Copier, Black, Color, Wifi ... ### Canon Pixma TS3640 Wireless",
+       "title": "Printers at Basselcomputers - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/basselcomputers.com/printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search9",
+       "snippet": "12% Epson LQ-350 from $215 ~~$245~~ 5 stores · Ayoub Computers Epson TM T20III Thermal POS Receipt Printer from $189 3 stores · Ayoub Computers",
+       "title": "Epson Prices in Lebanon (Dec 2026) — 205 Compared | One Souq",
+       "url": "https://onesouqlb.com/brand/epson"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn0search10",
+       "snippet": "# Epson EcoTank Wi-Fi 3-in-1 Ink Tank Printer | L3250 ... Decrease Quantity of Epson EcoTank Wi-Fi 3-in-1 Ink Tank Printer | L3250 [Input] Increase",
+       "title": "Epson EcoTank Wi-Fi 3-in-1 Ink Tank Printer | L3250 | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/epson-ecotank-wi-fi-3-in-1-ink-tank-printer-l3250/"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn0search11",
+       "snippet": "# Epson EcoTank L3250 - Wireless All-in-One Ink Tank Printer ... * Scanner Type: Contact Image Sensor (CIS)",
+       "title": "Epson EcoTank L3250 Wireless All-in-One Ink Tank Printer | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/epson-ecotank-l3250-wireless-all-in-one-ink-tank-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn0search13",
+       "snippet": "| Epson EcoTank® L3250 Printer, installation guide, CD with drivers, power cable, USB cable | ... | Printer | Multifunction Epson EcoTank® L3250 Printer -",
+       "title": "EcoTank L3250_ENG_alta",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/f9c9cad1a95782776ec8553798f70712a74d7ed2/original?assetDescr=EcoTank+L3250_ENG_alta.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn0search14",
+       "snippet": "CODE Brother | MODEL None | CONNECT None | FUNCTION None | SRP None --- | --- | --- | --- | --- CODE 27477",
+       "title": "CODE Brother | MODEL None | CONNECT None | FUNCTION None | SRP None --- | --- | --- | --- | --- CODE 27477 | MODEL DCP-T420W | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 8,350 CODE 31133 | MODEL DCP-T430W | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 8,950 CODE 29241 | MODEL DCP-T426W BUNDLE ZLKT426BCMY +BTD60BK +BT5CMY | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 9,710 CODE | MODEL DCP-T436W | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 8,950 CODE 27536 | MODEL DCP-T520W | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 9,950 CODE | MODEL DCP-T530DW | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 10,950 CODE 27537 | MODEL DCP-T720DW | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 12,950 CODE 31134 | MODEL DCP-T730DW | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 13,950 CODE 27538 | MODEL DCP-T820DW | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 13,950 CODE 31135 | MODEL DCP-T830DW | CONNECT WIFI/ USB/ WLESS DIRECT/LAN | FUNCTION PRINT/ SCAN/ COPY | SRP 14,950 CODE 27539 | MODEL DCP-T920DW | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY/ FAX | SRP 18,950 CODE | MODEL MFC-T930DW | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY/ FAX | SRP 19,950 CODE 24152 | MODEL MFC-T4500DW | CONNECT WIFI/ USB/ WLESS DIRECT/ LAN | FUNCTION PRINT/ SCAN/ COPY/ FAX | SRP 39,950 CODE 29532 | MODEL MFC-J2340DW | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY/ FAX | SRP 15,990 CODE 29531 | MODEL MFC-J3540DW | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY/ FAX | SRP 24,499 CODE 18277 | MODEL DCP-L2540DW MONO LASER | CONNECT WIFI/ USB/ WLESS DIRECT/ LAN | FUNCTION PRINT/ SCAN/ COPY | SRP 13,950 CODE 25223 | MODEL DCP-L2550DW | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 12,950 CODE 30406 | MODEL DCP-L2640DW | CONNECT WIFI/ USB/ WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 11,950 CODE 25403 | MODEL MFC-L2750DW MONO LASER | CONNECT WIFI/ USB/ WLESS DIRECT/ NFC | FUNCTION PRINT/ SCAN/ COPY/ FAX | SRP 21,950 CODE Canon | MODEL None | CONNECT None | FUNCTION None | SRP None CODE 23255 | MODEL TS207 | CONNECT USB | FUNCTION PRINT | SRP 2,295 CODE 20987 | MODEL MG2570S | CONNECT USB | FUNCTION PRINT/ SCAN/ COPY | SRP 2,995 CODE 21312 | MODEL MG3070S | CONNECT USB; WI-FI; LAN WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 3,885 CODE 28071 | MODEL PIXMA TS5370 | CONNECT USB; WI-FI; WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 8,095 CODE 23229 | MODEL G1010 SF INK TANK | CONNECT USB | FUNCTION PRINT | SRP 4495 CODE 29713 | MODEL G1730 | CONNECT USB | FUNCTION PRINT | SRP 5,995 CODE 23230 | MODEL G2010 AIO INK TANK | CONNECT USB | FUNCTION PRINT/ SCAN/ COPY | SRP 7495 CODE 29714 | MODEL G2730 | CONNECT USB | FUNCTION PRINT/ SCAN/ COPY | SRP 8,395 CODE 23231 | MODEL G3010 AIO WIFI INK TANK | CONNECT USB; WI-FI; WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 7995 CODE 29715 | MODEL G3730 | CONNECT USB; WI-FI; WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 9,995 CODE | MODEL G3780 | CONNECT USB; WI-FI; WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 11,995 CODE 29644 | MODEL G4770 AIO WIFI INK TANK | CONNECT USB; WI-FI; WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY/ FAX ADF | SRP 13,495 CODE | MODEL G4780 | CONNECT USB; WI-FI; WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY/ w/ADF | SRP 14,595 CODE 28873 | MODEL G3020 AIO WIFI INK TANK | CONNECT USB; WI-FI; WLESS DIRECT; LAN | FUNCTION PRINT/ SCAN/ COPY | SRP 11,295 CODE | MODEL MAXIFY GX4070 | CONNECT Wi-Fi, LAN, AirPrint, Mopria, Direct Wireless | FUNCTION Print, Scan, Copy, Fax | SRP 31,995 CODE 29568 | MODEL MAXIFY GX5070 | CONNECT USB; WI-FI; WLESS DIRECT; LAN | FUNCTION PRINT | SRP 25,995 CODE 28520 | MODEL MAXIFY GX6070 | CONNECT USB; WI-FI; WLESS DIRECT; LAN | FUNCTION PRINT/ SCAN/ COPY/ FAX | SRP 32,995 CODE 28521 | MODEL MAXIFY GX7070 | CONNECT USB; WI-FI; WLESS DIRECT; LAN | FUNCTION PRINT/ SCAN/ COPY/ FAX | SRP 39,995 CODE 25683 | MODEL GM2070 MONO WIFI INK TANK | CONNECT USB; WI-FI; WLESS DIRECT | FUNCTION PRINT | SRP 10,995 CODE 25681 | MODEL G5070 SF WIFI INK TANK | CONNECT USB; WI-FI; WLESS DIRECT | FUNCTION PRINT | SRP 13,995 CODE 25682 | MODEL G6070 AIO WIFI INK TANK | CONNECT USB; WI-FI; WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 18,995 CODE 26499 | MODEL G7070 AIO WIFI INK TANK | CONNECT USB; WI-FI; WLESS DIRECT | FUNCTION PRINT/ SCAN/ COPY | SRP 21,295 CODE 28829 | MODEL E4570 | CONNECT USB; WI-FI; WLESS DIRECT | FUNCTION Print, Scan, Copy, Fax | SRP 6,695REFERENCE NO. 09122025",
+       "url": "https://manuals.plus/m/1db8cf24facf20d649314f98025b8ec1b01b22f49c3d5d2c2cb32fe786185b93.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn0search15",
+       "snippet": "ECOTANK L3250 ... <tr><td>Scanning</td><td>Scanner Type</td><td>Flatbed colour image scanner</td></tr> ... Product image of a black Epson EcoTank printer shown in three-quarter front view, with dimens",
+       "title": "SPECIFICATIONS",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/e31d692b201366584d051fd38597857e9de1ae3a/original%3FassetDescr%3DEpson%2520L3250%2520Brochure#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.alcaidc.com",
+       "ref_id": "turn0search16",
+       "snippet": "| Specification | L3210/L3211 | L3250/L3251 | ... | Scanner Type | Flatbed colour image scanner | Flatbed colour image scanner | ... | Print",
+       "title": "# SPECIFICATIONS",
+       "url": "https://www.alcaidc.com/Public/product/pdf/L3250.pdf?DisplayDateTime=10%2F5%2F2022+12%3A19%3A31+PM#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news19",
+       "snippet": "It's fast to print, the quality is excellent for documents and photos, and I struggle to think of a printer so feature-packed and so generous",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lIfQMUHmdyfN7g4cjNiOdjvIqGvO38XOKBjYG6EldEHwcdd71tjFcrv3jVs1nfNsTqo_juLr2Tp4-4ZrwWD0LleW0mIUkeCPob8jkZb4EuWKWa7MY2-WTEEKzt4EF1PG",
+       "title": "Best ink tank printer of 2026",
+       "url": "https://www.techradar.com/best/ink-tank-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news20",
+       "snippet": "The Smart Tank series is HP's answer to the refillable-ink trend we've tracked closely, and for the price, it's worth checking out the HP Smart",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/j5OrR-DRpz1TGdnBaNhR2ZHOU6liy8fPEhgutP40jO6vbjcb850so9C0-oiYazwLsnIVeh8Sxi6C9XpukBK6eGwfzjmKj4ZDaDRdIqP4oTXTFyFX8_kI-Qq1c6N8-uZ0",
+       "title": "Upgrade your setup: HP's Smart Tank 5101 ink tank printer drops to $170 with 2 years of ink",
+       "url": "https://www.techradar.com/pro/hp-smart-tank-5101-ink-tank-printer-deal"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube21",
+       "snippet": "# Epson CISS Ecotank L3200 L3250 L3256 L3260 L3270 L3280 ET-2810 Product Review and Unboxing (part1) ... L3210 ... L1250 is printer only model",
+       "title": "Epson CISS Ecotank L3200 L3250 L3256 L3260 L3270 L3280 ET-2810 Product Review and Unboxing (part1) - YouTube",
+       "url": "https://www.youtube.com/watch?v=d7w_1cMw-p0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news22",
+       "snippet": "I’m delighted by Brother’s switch to ink tank printing for the DCP-T580DW but my tests showed there are better options out there ... The Brother",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/fuq99Mvqutj9xNVVfTsXVM-845-80.jpg",
+       "title": "I'm delighted by Brother's switch to ink tank printing for the DCP-T580DW but my tests showed there are better options out there",
+       "url": "https://www.techradar.com/pro/brother-dcp-t580dw-ink-tank-printer-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news23",
+       "snippet": "These are all features you'd expect on a cartridge printer at this price, but the big attraction here is the remarkably low TCO (total cost",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/aiuVv3LVdcCczUFjL7XCBi-845-80.jpg",
+       "title": "I tested Brother's first true ink tank printer and it left me dazzled",
+       "url": "https://www.techradar.com/pro/brother-dcp-t780dw-ink-tank-printer-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news24",
+       "snippet": "Best printer deals 2026 — big savings on Epson, HP, Canon, and Brother inkjet, ink tank, and laser printers for work and study ... Its",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dgUtv_gmA8eUALVM2E3sY7F1BMZyhAbDe7HCY3fzWWJjkTBjpLywrivjt7jOk-NIG8XFfDrvwyhZ66EXOLbqvCcdiNoG_qJGeiHxNvUqXTaQa0nLIRFV6nOMMrhiauhB",
+       "title": "Best printer deals 2026 - big savings on Epson, HP, Canon, and Brother inkjet, ink tank, and laser printers for work and study",
+       "url": "https://www.techradar.com/pro/best-printer-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube25",
+       "snippet": "# Best printer to Buy - Brothers DCP-T420W Printer,Scanner,Copy(3 in 1)⚡️WIFI* ... Brother DCP-T420W All-in One Ink Tank Refill System Printer with Built-in-Wireless Technology",
+       "title": "Best printer to Buy - Brothers DCP-T420W Printer,Scanner,Copy(3 in 1)⚡️WIFI* - YouTube",
+       "url": "https://www.youtube.com/watch?v=mjud7ySS_R0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news26",
+       "snippet": "The HP Smart Tank 5101 is a wireless AIO inkjet printer. ... In our HP Smart Tank Plus 651 review, we said if high image",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vrND7KYww4sgK5TpObf_pU4MgE64_GW035kLT3UTJrSq_JI96htpY58hO3yqhKY90WfsHlZlWj5LFdSovsEgV6YIeGIE4LN0EUyH2N3VN--pIP2TxHcEbXKDIPzT35Rl",
+       "title": "Hurry! Save up to $100 on these HP Smart Tank printers",
+       "url": "https://www.tomsguide.com/computing/printers/hurry-save-up-to-usd100-on-these-hp-smart-tank-printers"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Epson Middle East EcoTank L3250 L3252 Epson Lebanon official flatbed 103 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Epson Middle East EcoTank L3250 L3252 Epson Lebanon official flatbed 103",
+       "\"G3430\" Lebanon Canon printer price G3430 site:ayoubcomputers.com OR site:961souq.com OR site:pcandparts.com OR site:adkom.net OR site:basselcomputers.com",
+       "\"Smart Tank 580\" \"Lebanon\" $ in stock printer HP Ayoub 961souq Compu Techno"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn1search0",
+       "snippet": "Home Shop Printers HP Smart Tank 580 ... $185+ 11% VAT In stock ... Delivery all over Lebanon in 1 to 3 working days.",
+       "title": "HP Smart Tank 580 | Compu Techno",
+       "url": "https://compu-techno.com/p/hp-smart-tank-580"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn1search1",
+       "snippet": "The Canon Pixma G3430 is a cost-effective, high-performance wireless MegaTank printer that combines affordability with functionality. ... The Canon Pixma G3430 is a robust, cost-effective",
+       "title": "Canon Pixma G3430 - Wireless MegaTank Printer, Lebanon | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/canon-pixma-g3430-wireless-megatank-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtechleb.com",
+       "ref_id": "turn1search2",
+       "snippet": "Image: HP Smart Tank 580 All-in-One Printer Image: HP Smart Tank 580 All-in-One Printer ... We offer cash on delivery all over Lebanon",
+       "title": "HP Smart Tank 580 All-in-One Printer – Mtech",
+       "url": "https://mtechleb.com/collections/printers/products/hp-smart-tank-580-all-in-one-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compu-techno.com",
+       "ref_id": "turn1search3",
+       "snippet": "Buy printers in Lebanon: 80 products with prices in USD from $41–$595. ... * HP Smart Tank 580 — $213 — Ink tank color print/scan/copy,",
+       "title": "Printers prices in Lebanon $41–$595 | Compu Techno",
+       "url": "https://www.compu-techno.com/shop/printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search4",
+       "snippet": "# CANON PIXMA G3430 3-in-1 MegaTank Printer | G3430 ... Verified Marketplace Free Delivery Lebanon Returns & Refunds Covered ... CANON PIXMA G3430 3-in-1 MegaTank",
+       "title": "Canon PIXMA 3-in-1 MegaTank Printers | G3430 | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/canon-pixma-g3430-3-in-1-megatank-printer-g3430/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.basselcomputers.com",
+       "ref_id": "turn1search5",
+       "snippet": "3 TO 5 DAYS DELIVERY AVAILABLE ACROSS ALL LEBANON ... * * * * * # Canon PIXMA Ecotank G3430 All-in-One Multi-function Printer, Scanner, Copier,",
+       "title": "Canon PIXMA Ecotank G3430 All-in-One Multi-function Printer, Scanner, Copier, Black, Color, Wifi",
+       "url": "https://www.basselcomputers.com/printer-canon-pixma-g3430-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn1search6",
+       "snippet": "Canon Pixma G3430 - Wireless MegaTank Printer$175.00$200.00",
+       "title": "Buy Inkjet Printers | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/ink-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn1search7",
+       "snippet": "Closed now +961 71 500 848 العربية ... Priced in dollars, in stock, delivered across Lebanon in 1 to 3 days, with repairs and installation",
+       "title": "Compu Techno | Laptops, Printers, Cameras & Networking in Lebanon",
+       "url": "https://compu-techno.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compu-techno.com",
+       "ref_id": "turn1search8",
+       "snippet": "USD prices, delivery across Lebanon. ... * HP Smart Tank 580 — $213 — Ink tank color print/scan/copy, Wi-Fi, very low cost per page ...",
+       "title": "All products | Compu Techno Lebanon",
+       "url": "https://www.compu-techno.com/shop"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson-middleeast.com",
+       "ref_id": "turn1search9",
+       "snippet": "* Easy setup with Epson Smart Panel² ... ### EcoTank Home L3250",
+       "title": "EcoTank | Epson Middle East",
+       "url": "https://www.epson-middleeast.com/en/discover/printers/ecotank"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson-middleeast.com",
+       "ref_id": "turn1search10",
+       "snippet": "# EcoTank Home L3250 ... Single sided scan speed A4 black speed (with flatbed scan) 1 ... Compared to best-selling similarly-featured printers in Middle East",
+       "title": "EcoTank Home L3250 | Epson Middle East",
+       "url": "https://www.epson-middleeast.com/en/printers/ecotank/home/ecotank-home-l3250-c11cj67408"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson-middleeast.com",
+       "ref_id": "turn1search11",
+       "snippet": "* Easy setup with Epson Smart Panel² ... ### EcoTank Home L3250",
+       "title": "Ecotank Home | Epson Middle East",
+       "url": "https://www.epson-middleeast.com/en/discover/printers/ecotank-home"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn1search12",
+       "snippet": "| Type of scanner | Flat bed with color CIS line sensor | ... | Epson EcoTank® L3250 Printer, installation guide, CD with drivers, power",
+       "title": "EcoTank L3250_ENG_alta",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/f9c9cad1a95782776ec8553798f70712a74d7ed2/original?assetDescr=EcoTank+L3250_ENG_alta.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn1search13",
+       "snippet": "Product image: Epson EcoTank L3252 printer, shown in a three-quarter front-right perspective. The printer has a black/dark charcoal body, a flatbed scanner on top, a",
+       "title": "# SPECIFICATIONS",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/3ac7e3f68bac99457e4dc93a44695f05e0eb8bac/original?assetDescr=Epson+L3252+Brochure#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn1search14",
+       "snippet": "<tr><td>Single-sided scan speed (A4 black)</td><td>200 DPI; , 11 sec. with flatbed scan</td></tr> ... Ink bottle compatibility chart for EcoTank L3250. ... An image of an",
+       "title": "# PRODUCT SPECIFICATIONS",
+       "url": "https://cdn.cs.1worldsync.com/syndication/feeds/epson/inline-content/device_inkjet/B/7/B79CD3A331DB29A47B1E85D40807A920FF6E308E_source.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn1search15",
+       "snippet": "ECOTANK L3250 ... <tr><td>Scanning</td><td>Scanner Type</td><td>Flatbed colour image scanner</td></tr> ... © 2022 Epson India Pvt.",
+       "title": "SPECIFICATIONS",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/e31d692b201366584d051fd38597857e9de1ae3a/original%3FassetDescr%3DEpson%2520L3250%2520Brochure#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn1search16",
+       "snippet": "| Scanning | Scanner Type | Flatbed colour image scanner | ... Product image: Epson EcoTank L3250 printer, shown in a three-quarter front-right perspective.",
+       "title": "# SPECIFICATIONS",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/2a0d399c184d52be7741ad4262fca6505245375e/original?assetDescr=Epson+L3250+Brochure#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cnetcontent.com",
+       "ref_id": "turn1search17",
+       "snippet": "Epson L3250 ... 103 ... 200 DPI; , 11 sec. with flatbed scan ... See epson.co.uk/ecotankfootnotes",
+       "title": "DATASHEET / BROCHURE",
+       "url": "https://cdn.cnetcontent.com/syndication/feeds/epson/inline-content/device_inkjet/C/A/CA2083B80261042391F275346A285806701323E2_source.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube18",
+       "snippet": "# Unboxing & Self test print Epson L3250 ... Scanner Type : Flatbed colour image scanner",
+       "title": "Unboxing & Self test print Epson L3250 - YouTube",
+       "url": "https://www.youtube.com/watch?v=N07_d7pmdIw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube19",
+       "snippet": "# Designed for impressive prints-Epson EcoTank L3250",
+       "title": "Designed for impressive prints-Epson EcoTank L3250 - YouTube",
+       "url": "https://www.youtube.com/watch?v=1YOQjnWvykY"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news20",
+       "snippet": "Crucially, the Epson EcoTank ET-2950 can auto-duplex and has a flatbed scanner, unlike the HP Smart Tank 210, and it has Wi-Fi with AirPrint and",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/stxjI3fVIgnGRuiE18jC06mEUuyAg6FTfBtSUTVITLrQ1RVvpL1uj2gukr6kUXpec5vblOcxpLwpQU2dHj4jWLc1wjoXVv6UXZEBL_pcytWZREJv11wyWuy6DQIUlSG9",
+       "title": "Epson EcoTank ET-2980 (ET-2950) ink tank printer review: I'd buy Epson's entry-level EcoTank for its crisp low cost pages",
+       "url": "https://www.techradar.com/pro/epson-ecotank-et-2980-et-2950-ink-tank-printer-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news21",
+       "snippet": "[Image 2: Epson EcoTank ET-4850 during our tests]",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/Wq6gRXJzUB8eEiDbMBgw45-845-80.jpg",
+       "title": "Best Epson printer of 2025",
+       "url": "https://www.techradar.com/best/best-epson-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news22",
+       "snippet": "Reader offer: Get 10% off on Brother Wireless HL-L2460DWF Laser Printer ... The Epson EcoTank ET-4950 series is a feature-laden four-in-one inkjet aimed at the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mcAS8HBxk7iEuDuE6H0QiPgq-dCqLIADn9mmTNEcnF_q5Jf1aFWyEyZVMu3luEHa1ggnyQefynKiopu6Bn4u98gYZ5ozlwI6IHEVnGw13XbVC_AOUyPXTMxacjEe1tDH",
+       "title": "Best home printer of 2026",
+       "url": "https://www.techradar.com/news/best-home-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news23",
+       "snippet": "Reader offer: Get 10% off on Brother Wireless HL-L2460DWF Laser Printer ... [Image 2: Epson EcoTank ET-2850 ink tank printer during our testing process] ...",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/FdA4FTFopuNzmKpKkxEqBc-845-80.jpg",
+       "title": "Best printer for students of 2025",
+       "url": "https://www.techradar.com/news/best-printer-for-students"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 6348",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qvb8opl4EB3JmIBSGVKbifzVzjKGnvMhiCXg9jiw3gpEGnX3pklLJkDP4F_T6STz4pD24XtjcLz8n3lOwj6k1gdhYGjF5V4jyYJCYgdFksKIg7WZr-Il88kZz6R4HBLERJLP4omectiEgObArsYelNGAN9mzfW1FZW8sV2XeB80",
+       "title": "Epson EcoTank Wi-Fi 3-in-1 Ink Tank Printer | L3250 | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/epson-ecotank-wi-fi-3-in-1-ink-tank-printer-l3250/"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 13",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QxAHohwbky4aPsxTmkuIvByN7TrkWFYOycacA9XYvVa5Oa5YtZ7CXVBuxDJ3SfG9NrPX7bkEzMwA553JHQrHFAzNqSxu5I8hZXaF-vVmQZ8",
+       "title": "Epson EcoTank L3250 — $225 price in Lebanon | Compu Techno",
+       "url": "https://compu-techno.com/p/epson-ecotank-l3250"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 371",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FjfbzAqX90x4EJR6CnAtFQiNVfEWsRZgH7kS69WLSPbioFfQl8M9sWSzYEH1izM2ZQyYFrJleQNjueKhyIjM-d376_PVr7BZy3EzpMeW6fUgxM3ZshJVY-ntxYXlqbP0Gac00Y5QMNRYjuRHr5MxxA",
+       "title": "Epson EcoTank L3250 Printer | CyberPlus",
+       "url": "https://cyberpluslb.com/products/epson-ecotank-l3250-printer"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn1view3",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn1view4",
+       "snippet": "Total lines: 123",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HJSBUh1tajbBbdstTuC5M-_Bnfad998QOcZ4EbsVpi5lPDO1QB-I5Ic6pABg4YmP0uF2HVywcEkTGTIqZsdDuKoARfu817iJ9qVn1BdZ95j5GVcSFyezId4lzuhBxA4YBxzP2J4TFoKh8U0iVwywED6UuSJlGTtzw7fQFtib6yQvCGu_Of54E0ixTgH5HIsolKrAMpF1-FXYTOami_cXZKVEaFZw4GilJSW4LDbCQ4J2nZunQ4tRdfHPzimmrSFz3O_H5D_P8W0ZeE6m7DQaYA",
+       "title": "Epson EcoTank L3250 – Ink Tank All-in-One Printer, Wi-Fi, Print / Scan / Copy by Epson | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/6GlX8o8INqTzGtpl14im"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon ink tank printer ADF under $250 Canon PIXMA G4470 HP Smart Tank 670 720 Epson L5290 Brother T730DW Lebanon price in stock ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon ink tank printer ADF under $250 Canon PIXMA G4470 HP Smart Tank 670 720 Epson L5290 Brother T730DW Lebanon price in stock",
+       "\"L3252\" Epson Lebanon printer in stock Ayoub $",
+       "\"L3210\" Epson Lebanon printer price in stock USB"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news12",
+       "snippet": "Print thousands of pages with this affordable Canon MegaTank printer - now 42% cheaper on Cyber Monday ... Refillable ink-tank printers offer a more affordable",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hkmr4G3uZSriohHmp16m0lRC2trjiRtZEfCCgabnRK4KlB3HDMJTI9aQtuAmCTWhvBLNoE_S1hhoPNH7FtO4pZuk1U9IPUaSw7NJ8bMIkfL0JCxz0by1xDQbWHw6DDDd",
+       "title": "Print thousands of pages with this affordable Canon MegaTank printer - now 42% cheaper on Cyber Monday",
+       "url": "https://www.techradar.com/pro/print-thousands-of-pages-with-this-affordable-canon-megatank-printer-now-42-percent-cheaper-on-cyber-monday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news13",
+       "snippet": "Reader offer: Save $100 on the HP Smart Tank 6001 all-in-one printer ... Canon's bottled ink is cheap enough that you don't need to worry",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zmKYKPIE91Cwhw1faXNTq2rKmi3EW_Oul3sATw3fsJq8WpgRlhHEvlKkNzJBNJL2wajlTOS5a_vC6acjd0ecFWB_g142BgTI27vBKHPVsmTEcnN4ULcd9wN5hURLz9oA",
+       "title": "Best small business printers of 2026",
+       "url": "https://www.techradar.com/best/best-small-business-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2search0",
+       "snippet": "Decrease Quantity of Epson EcoTank L3252 Wi-Fi All-in-One Ink Tank Printer (Black) | L3252 [Input] Increase Quantity of Epson EcoTank L3252 Wi-Fi All-in-One Ink Tank",
+       "title": "Epson EcoTank L3252 Wi-Fi All-in-One Ink Tank Printer (Black) | L3252 | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/epson-ecotank-l3252-wi-fi-all-in-one-ink-tank-printer-black-l3252/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn2search1",
+       "snippet": "The lowest price for Epson EcoTank L3252 in Lebanon today is $155 (≈ 13,873,000 LBP) at Ayoub Computers, compared across 2 Lebanese stores with prices",
+       "title": "Epson EcoTank L3252 Price in Lebanon — $155 | One Souq",
+       "url": "https://onesouqlb.com/product/39437-epson-ecotank-l3252"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn2search2",
+       "snippet": "* Image: Epson EcoTank L3252 A4 Wi-Fi All-in-One Ink Tank Printer ... Available to order from CyberPlus in Dbayeh, with delivery across Lebanon and cash",
+       "title": "Epson EcoTank L3252 A4 Wi-Fi All-in-One Ink Tank Printer | CyberPlus",
+       "url": "https://cyberpluslb.com/products/epson-ecotank-l3252-a4-wi-fi-all-in-one-ink-tank-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search3",
+       "snippet": "### CANON Pixma G4470 Ink Tank – 4-in-1 Printer (Print, Scan, Copy, Fax) WiFi with ADF (Ink GI-41 PGBK/C/M/Y) ... ### Epson EcoTank L18050 (C11CK38403)",
+       "title": "Printers at Techtronics - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/techtronics.com.lb/printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn2search4",
+       "snippet": "Epson EcoTank L3252 All-in-One Printer ... Available at IT Works Lebanon.",
+       "title": "Epson EcoTank L3252 All-in-One Printer | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/epson-ecotank-l3252-all-in-one-printer-824578"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn2search5",
+       "snippet": "### How much does the Epson EcoTank L3252 Wi-Fi All-in-One Ink Tank Printer (Black) | L3252 cost in Lebanon? ... ### Is the Epson EcoTank",
+       "title": "Epson EcoTank L3252 Wi-Fi All-in-One Ink Tank Printer (Black) | L3252 by Epson - On Sale | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/f2f0bff5-642a-4d74-9721-311054811cc0"
+      },
+      {
+       "type": "text_result",
+       "domain": "techtronics.com.lb",
+       "ref_id": "turn2search6",
+       "snippet": "CANON Pixma G4470 Ink Tank – 4-in-1 Printer (Print, Scan, Copy, Fax) WiFi with ADF (Ink GI-41 PGB... ... Epson EcoTank L5290 (C11CJ65405) – Ink",
+       "title": "Ink Tank Printers – Techtronics",
+       "url": "https://techtronics.com.lb/collections/ink-tank-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn2search7",
+       "snippet": "# Printer price in Lebanon (December 2026) ... 10 Epson EcoTank L3252 Sold by 2 stores · cheapest at Ayoub Computers · up to $40",
+       "title": "Printer Price in Lebanon (Dec 2026) — All Models Compared",
+       "url": "https://onesouqlb.com/guides/printer-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn2search8",
+       "snippet": "12% Epson LQ-350 from $215 ~~$245~~ 5 stores · Ayoub Computers Epson TM T20III Thermal POS Receipt Printer from $189 3 stores · Ayoub Computers",
+       "title": "Epson Prices in Lebanon (Dec 2026) — 205 Compared | One Souq",
+       "url": "https://onesouqlb.com/brand/epson"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn2search9",
+       "snippet": "# Epson in Lebanon 62 products in stock at ITWorks ... Epson EcoTank L3252 All-in-One Printer$194.25",
+       "title": "Epson in Lebanon | ITWorks",
+       "url": "https://shop.itworkslb.net/brands/epson"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search10",
+       "snippet": "Image: Canon PIXMA G4470 Wireless MegaTank All-in-One Printer | Print Scan Copy Fax - G4470 ... * Image Ayoub Computers Cheapest viewing In stock ·",
+       "title": "Canon G4470 - Compare 3 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4f78952d-33de-4c4e-83c5-e81874e46824"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn2search11",
+       "snippet": "Epson Epson EcoTank L3251 Multifunction Wi-Fi Ink Tank A4 Printer C11CJ67409-V | 3in1 | Print | Scan | Copy | USB | WiFi | Wi-Fi",
+       "title": "Ink Tank Printers in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/printers/ink-tank-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn2search14",
+       "snippet": "| Connectivity | USB 2.0 Hi-speed | ... L3210 product image: black Epson printer viewed from the front, with a colour print emerging from the",
+       "title": "INKTANK PRINTER",
+       "url": "https://device.report/m/4f03dc37a0d01b5078ec8e6e9deb31c7a2e7e7c4e8dc9e5e1b43d429b2dc76f9.pdf#page=35"
+      },
+      {
+       "type": "text_result",
+       "domain": "epsonrewardsme.com",
+       "ref_id": "turn2search15",
+       "snippet": "EPSON ... <tr><td>A15</td><td>طابعات EcoTank للمستهلك</td><td>L3252</td><td>3 أمريكي دولار</td></tr>",
+       "title": "Epson ME - Products & Points - July 2025 - Arabic",
+       "url": "https://epsonrewardsme.com/wp-content/uploads/2025/11/Epson-ME-Products-and-Points-October-2025-Arabic.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "epsonemear.a.bigcontent.io",
+       "ref_id": "turn2search16",
+       "snippet": "<tr><td>L1250</td><td>L3252</td><td>L3252</td><td>L3252</td><td>L3252</td><td>L3252</td></tr>",
+       "title": "# كامل الشروط والأحكام:",
+       "url": "https://epsonemear.a.bigcontent.io/v1/static/TLC_TC_Epson_BTS_Arabic_V01_14.08#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "dictdxb.com",
+       "ref_id": "turn2search17",
+       "snippet": "**Product image: Epson EcoTank L3210** Black Epson EcoTank L3210 multifunction printer, shown from a front-left three-quarter viewpoint. ... | Connection | USB connection icon |",
+       "title": "# EcoTank L3210",
+       "url": "https://dictdxb.com/wp-content/uploads/2024/08/ecotank-l3210-datasheet.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "teknosiparis.com",
+       "ref_id": "turn2search18",
+       "snippet": "<td>EPSON L3354 COLOR TANK FOT/TAR/YAZ A4 WIFI(OUTLET)</td> ... <td>EPSON ECO TANK L3252 INKJET YAZICI(OUTLET)</td>",
+       "title": "# Epson Mürekkep Püskürtmeli Yazıcılar",
+       "url": "https://teknosiparis.com/epson-urunleri/outlet/d_pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "ezorder.com.lb",
+       "ref_id": "turn2search19",
+       "snippet": "Product collage of seven printers: a large light-gray multifunction copier/printer on the left, a white multifunction printer in the center, a black HP-style printer at",
+       "title": "page 181\n\nCOMPUTER ACCESSORIES  \nPrinters\n\nWe carr",
+       "url": "https://ezorder.com.lb/public/files/EZ%20Order%20Catalogue.pdf#page=203"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube20",
+       "snippet": "# NEW GENERATION MULTI-FUNCTION INKJET PRINTER EPSON ECOTANK L3210 ... Let's explore more about the unique and useful features of Epson Ecotank L3210 in the",
+       "title": "NEW GENERATION MULTI-FUNCTION INKJET PRINTER EPSON ECOTANK L3210 - YouTube",
+       "url": "https://www.youtube.com/watch?v=GJKe1mlwZro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube21",
+       "snippet": "# Epson EcoTank L3210 All-in-One Ink Tank Printer Review ... The Epson EcoTank L3210 printer is an ideal, economical choice for homes and small offices,",
+       "title": "Epson EcoTank L3210 All-in-One Ink Tank Printer Review - YouTube",
+       "url": "https://www.youtube.com/watch?v=C-09ENGJlUg"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit22",
+       "snippet": "I am a user of **EPSON L3210** btw ✨. ... * Connectivity: USB only (no Wi-Fi) **Price is around 8-9k PHP** ... Skl party supplier",
+       "title": "Printing Business",
+       "url": "https://www.reddit.com/r/SmallBusinessPH/comments/1mtgi6e"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit23",
+       "snippet": "Kung print lang sa long edi may makukuha ka ng printer in the price madaming epson ngayon na mura. ... Highly recommended ko is **EPSON",
+       "title": "Printer",
+       "url": "https://www.reddit.com/r/TechPhilippines/comments/1qoaw6v/printer/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit24",
+       "snippet": "Best option mo at that price would be Epson Ecotank L3210 around 8k. which is more convenient and cost-efficient than laser printer, mas pricey kasi",
+       "title": "I need printer recommendations! :D",
+       "url": "https://www.reddit.com/r/CollegeAdmissionsPH/comments/1mo92qm"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit25",
+       "snippet": "* Connectivity: USB only (no Wi-Fi) ... Yes si Epson L3210 tipid sa ink at maganda ang quality ng print nya. ... Epson EcoTank L5290",
+       "title": "Printer reco",
+       "url": "https://www.reddit.com/r/artph/comments/1n1zz53"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news26",
+       "snippet": "Best printer deals 2026 — big savings on Epson, HP, Canon, and Brother inkjet, ink tank, and laser printers for work and study ... Pixma",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LiN72tJvZIJ3oEAI4BcmOaJgCiwEYShYT9nIdiqRpaU8Z1HnVNwLLeXLjs2c0DQisuIHISIvcsc03SS7wpodrRbXxY-iqLXt0T6N9KDar8KwgEIeDQPykcun3D-JQh43",
+       "title": "Best printer deals 2026 - big savings on Epson, HP, Canon, and Brother inkjet, ink tank, and laser printers for work and study",
+       "url": "https://www.techradar.com/pro/best-printer-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news27",
+       "snippet": "Canon's Pixma G3270 is an entry-level MegaTank printer with refillable ink tanks that impressed us for its versatility across text and color documents and printing",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/68XCm0z5_XfLQ4tFqGkFO7TR2YpeDra0AlONbrKrRVNOTBQy6fx-SimTfImRWYqUmiUD5DVi5i4fBOx3d8pF0g41cQJSfcnZlWIz0fL45hGLmn2g8OHfEDYAB8sumtYg",
+       "title": "Canon's Pixma G3270 MegaTank is our top budget cartridge-free printer - and it's down to $144 at Amazon",
+       "url": "https://www.techradar.com/pro/canons-pixma-g3270-megatank-is-our-top-budget-cartridge-free-printer-and-its-down-to-usd144-at-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit28",
+       "snippet": "Our current printer is an old HP Deskjet 2545 and it is driving me nuts that it takes about an hour to print (connection issues,",
+       "title": "Recommended Mac-friendly printer",
+       "url": "https://www.reddit.com/r/TechPhilippines/comments/1movcrk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit29",
+       "snippet": "Can anyone tell me what affordable printer is best for a college student and where to buy it in the city? ... I am a",
+       "title": "Printer Advice!",
+       "url": "https://www.reddit.com/r/makati/comments/1mtdlia"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news30",
+       "snippet": "For a cheap home ink tank printer, there are a fair amount of trade-offs here, but at least the Pixma G3270 won't break the bank.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pg-Sf_gvzIHV-_8qwe1i27fGlgM9_DnxqVnYE6HLvInDHIEDWF-cKhVu3tagzl1VaRyUPUcIo5C4yn00S5Dp1plAxkyEuf-fYPx1BQuWlxCgubecxLGkpmnu76XKtuny",
+       "title": "Best ink tank printer of 2026",
+       "url": "https://www.techradar.com/best/ink-tank-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news31",
+       "snippet": "The Canon MegaTank Pixma G3290 ($249) is an entry-level ink tank printer that offers basic features and very low ink costs. ... The Epson ET-2850",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZrnowKm6fyXw33aGcF9sG9-1280-80.jpg",
+       "title": "Canon MegaTank Pixma G3290 review",
+       "url": "https://www.tomsguide.com/computing/printers/canon-megatank-pixma-g3290-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit32",
+       "snippet": "| Connectivity | USB lang, kailangan ng driver | May Wi-Fi, pero kailangan pa rin printer driver/an installer para Mac | May Wi-Fi, compatible sa",
+       "title": "Student friendly printers?",
+       "url": "https://www.reddit.com/r/Tomasino/comments/1ncho3j"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit33",
+       "snippet": "You can only print to the device via USB connectivity. ... I ask because my Epson printer couldn’t find my network because I have an",
+       "title": "EPSON Ecotank L3210 support wireless connection but there's no clear instruction on how to do it",
+       "url": "https://www.reddit.com/r/Epson/comments/10lr9ry"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit34",
+       "snippet": "Currently, I have the Epson L3210 -- 3 in 1 na siya: printer, scanner, and photocopy. ... When I checked it online, around 8-9k lang",
+       "title": "Finally decided to buy a printer, suggestions please.",
+       "url": "https://www.reddit.com/r/adultingph/comments/18zpoa5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit35",
+       "snippet": "do you have any printer recommendations na may quality but also student friendly?? ... What I use is Epson L3210, I think if budget friendly",
+       "title": "Printer",
+       "url": "https://www.reddit.com/r/SLUBaguio/comments/1ntgont"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://www.compu-techno.com/p/hp-smart-tank-580",
+     "action": {
+      "type": "open_page",
+      "url": "https://www.compu-techno.com/p/hp-smart-tank-580"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.compu-techno.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 13",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/I485jsIRPXqrQaAWroDtu0Sjm1WstAPE3XI2hpNK_mQ_nizLerZ9K2WGURjS0cd1cxW4MilfQxKS-J57kfENIUc2lEDdZKIhNzA9A19sPL8",
+       "title": "HP Smart Tank 580 — $213 price in Lebanon | Compu Techno",
+       "url": "https://www.compu-techno.com/p/hp-smart-tank-580"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 216",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3SxD83loaYJmXoWW6jg6M-SoSOuyMUYLDdsrRyEyLRjVRYYi1kcxzVchfXj5dG-Er9yvBjRE8VauUoN9t9W_CA",
+       "title": "Epson Printers in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/printers/epson"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.basselcomputers.com",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 448",
+       "title": "Canon PIXMA Ecotank G3430 All-in-One Multi-function Printer, Scanner, Copier, Black, Color, Wifi",
+       "url": "https://www.basselcomputers.com/printer-canon-pixma-g3430-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn3view3",
+       "snippet": "Total lines: 6352",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DC4wvTiFL2tPMftkUlm1FQ1Bq9NBIObTZp7WDBdSbdKlr-TIgb2bBxX5HGknZzGPz60B2NDkYjC5aOkeogIOiiJB0O4JDsOjgFfHo4DKw9gy0NF2fYHSAk5P9FerzOR55fRQbcZ4CZuBPfCd4qkiHqNMx_QoDiIlbKkAhQXn3hs",
+       "title": "Canon PIXMA 3-in-1 MegaTank Printers | G3430 | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/canon-pixma-g3430-3-in-1-megatank-printer-g3430/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson-middleeast.com",
+       "ref_id": "turn3view4",
+       "snippet": "Total lines: 273",
+       "title": "EcoTank Home L3250 | Epson Middle East",
+       "url": "https://www.epson-middleeast.com/en/printers/ecotank/home/ecotank-home-l3250-c11cj67408"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson-middleeast.com",
+       "ref_id": "turn3view5",
+       "snippet": "Total lines: 273",
+       "title": "EcoTank Home L3250 | Epson Middle East",
+       "url": "https://www.epson-middleeast.com/en/printers/ecotank/home/ecotank-home-l3250-c11cj67408"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"EPSON ECOTANK L3250 COLOR 3 IN 1 PRINTER\" Technodel printer $183 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"EPSON ECOTANK L3250 COLOR 3 IN 1 PRINTER\" Technodel printer $183",
+       "HP Smart Tank 580 official HP Middle East flatbed AirPrint 1F3Y2A",
+       "Canon G3430 Canon Middle East specs AirPrint flatbed",
+       "\"HP Smart Tank 530\" Lebanon price in stock automatic document feeder $"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn4search0",
+       "snippet": "HP Smart Tank 530 Wireless All-in-One Printer | 4SB24A Functions: Print, scan, copy, ADF, wireless Print speed: Print speed up to 11 ppm (black) and",
+       "title": "HP Smart Tank 530 Wireless All-in-One Printer | 4SB24A by HP | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/164ee919-0342-4081-99ac-912bb3af50a9"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn4search1",
+       "snippet": "The lowest price for HP Smart Tank 530 Wireless All in in Lebanon today is $207 (≈ 18,527,000 LBP) at Mojitech, compared across 5 Lebanese",
+       "title": "HP Smart Tank 530 Wireless All in Price in Lebanon — $207 | Compare 5 Stores",
+       "url": "https://onesouqlb.com/product/5229-hp-smart-tank-530-wireless-all-in"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn4search2",
+       "snippet": "Yes — it is available at Technodel with delivery across all of Lebanon: same-day to Beirut, Sour, Tripoli and surroundings, and 1–2 days to every",
+       "title": "EPSON ECOTANK L3250 COLOR 3 IN 1 PRINTER | Technodel Lebanon",
+       "url": "https://technodel.net/product/epson-ecotank-l3250-color-3-in-1-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search3",
+       "snippet": "Image: Pcandparts logo Pcandparts In stock HP Smart Tank 530 Wireless All-in-One ... Shown in USD at index time; a * marks a price the",
+       "title": "HP Smart Tank 530 Wireless All-in-One price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/compare/p/hp-smart-tank-530-wireless-all-in-one-g18756"
+      },
+      {
+       "type": "text_result",
+       "domain": "martixstores.com",
+       "ref_id": "turn4search4",
+       "snippet": "Image: EPSON ECOTANK L3250 COLOR 3 IN 1 PRINTER Image: EPSON ECOTANK L3250 COLOR 3 IN 1 PRINTER",
+       "title": "EPSON ECOTANK L3250 COLOR 3 IN 1 PRINTER",
+       "url": "https://martixstores.com/products/epson-ecotank-l3250-color-3-in-1-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.canon-me.com",
+       "ref_id": "turn4search5",
+       "snippet": "* Print seamlessly from a range of devices thanks to wireless Wi-Fi connectivity and support for Cloud Integration Service, Canon PRINT app, Apple AirPrint and",
+       "title": "Buy Canon PIXMA G3430 Wireless Colour 3-in-1 Refillable MegaTank Printer, Black — Canon UAE Store",
+       "url": "https://en.canon-me.com/store/ae/5989C009/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn4search6",
+       "snippet": "Decrease Quantity of HP Smart Tank 530 Wireless All-in-One Printer | 4SB24A [Input] Increase Quantity of HP Smart Tank 530 Wireless All-in-One Printer | 4SB24A",
+       "title": "HP Smart Tank 530 Wireless All-in-One Printer | 4SB24A | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/hp-smart-tank-530-wireless-all-in-one-printer-4sb24a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcb.inc.hp.com",
+       "ref_id": "turn4search12",
+       "snippet": "ProductSheet | HP Smart Tank 580 All-in-One Printer (1F3Y2A) ... <tr><td>Mobile printing capability</td><td>HP app; Apple AirPrint; Mopria Print Service; HP Print Service Plugin (Android printing);",
+       "title": "ProductSheet | HP Smart Tank 580 All-in-One Printer (1F3Y2A)",
+       "url": "https://pcb.inc.hp.com/dc/api/productsheet/ae-en/2100426104/pdf/1F3Y2A.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn4search7",
+       "snippet": "* Image: HP Smart Tank 530 Wireless All-in-One 4SB24A-V ... Available to order from CyberPlus in Dbayeh, with delivery across Lebanon and cash on delivery.",
+       "title": "HP Smart Tank 530 Wireless All-in-One 4SB24A-V | CyberPlus",
+       "url": "https://cyberpluslb.com/products/hp-smart-tank-530-wireless-all-in-one-4sb24a-v"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn4search8",
+       "snippet": "# HP, Smart Tank 530 Wireless Printer, Print, Scan, Copy, All In One ... Fast Delivery in Lebanon ... Notify me when this item is",
+       "title": "HP Smart Tank 530 Wireless Printer Print Scan Copy Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/products/hp-smart-tank-530-wireless-printer-print-scan-copy-all-in-one-530"
+      },
+      {
+       "type": "text_result",
+       "domain": "h20195.www2.hp.com",
+       "ref_id": "turn4search13",
+       "snippet": "Data sheet | HP Smart Tank 580 All-in-One Printer ... | Standard print languages | HP PCL 3 GUI; HP PCLm (HP Apps/UPD); URF (AirPrint)",
+       "title": "Data sheet | HP Smart Tank 580 All-in-One Printer",
+       "url": "https://h20195.www2.hp.com/v2/GetPDF.aspx/c09153086#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "gcscomputerpro.com",
+       "ref_id": "turn4search9",
+       "snippet": "HP (4SB24A) Smart Tank 530 AiO Color Ink Tank Printer - Print, Copy, Scan - Wifi - Black ... In Stock ... Price excludes VAT.",
+       "title": "GCS | HP (4SB24A) Smart Tank 530 AiO Color Ink Tank Printer - Print, Copy, Scan - Wifi - Black",
+       "url": "https://gcscomputerpro.com/shop/products/hp-4sb24a-smart-tank-530-all-in-one-printer-print-copy-scan-wi-fi-black-2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn4search10",
+       "snippet": "520 USD In stock ... ### HP Smart Tank 530 Wireless All-in-One",
+       "title": "Printers at Kaystore - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/kaystore.com/printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn4search11",
+       "snippet": "Image: HP Smart Tank 580 All-in-One Printer ... HP PCL 3 GUI; HP PCLm (HP Apps/UPD); URF (AirPrint) ... Flatbed only",
+       "title": "HP Smart Tank 580 All-in-One Printer - Specifications & Accessories | HP® Support",
+       "url": "https://support.hp.com/emea_middle_east-en/product/product-specs/hp-smart-tank-580-all-in-one-printer/2100992726"
+      },
+      {
+       "type": "text_result",
+       "domain": "h20195.www2.hp.com",
+       "ref_id": "turn4search14",
+       "snippet": "High e: Input voltage 200 to 240 VAC (+/- 10%), 50/60 Hz (+/- 3Hz) ; mption: 0.109 watts (manual-Off), 3.023 watts (ready), 1.096 watt (sleep)",
+       "title": "Preview",
+       "url": "https://h20195.www2.hp.com/v2/GetPDF.aspx/c08315578#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "offerinksa.com",
+       "ref_id": "turn4search15",
+       "snippet": "## طابعة Canon PIXMA G3430 ... - AirPrint (iOS), Mopria (Android), PIXMA Cloud Link",
+       "title": "# الطابعات\n\nدليل التسوق من مكتبة جرير\n\n<visual_ele",
+       "url": "https://offerinksa.com/wp-content/uploads/2025/04/jarir-shopping-guide-march-may2025_compressed-1.pdf#page=64"
+      },
+      {
+       "type": "text_result",
+       "domain": "h20195.www2.hp.com",
+       "ref_id": "turn4search16",
+       "snippet": "# HP Smart Tank 580 All-in-One Printer ... Compact, light-gray/white printer with a flatbed scanner lid on top, HP logo centered on the front, four",
+       "title": "# HP Smart Tank 580 All-in-One Printer",
+       "url": "https://h20195.www2.hp.com/v2/GetPDF.aspx/c09153086#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcb.inc.hp.com",
+       "ref_id": "turn4search17",
+       "snippet": "ProductSheet | HP Smart Tank 580 All-in-One Printer (1F3Y2A)",
+       "title": "ProductSheet | HP Smart Tank 580 All-in-One Printer (1F3Y2A)",
+       "url": "https://pcb.inc.hp.com/dc/api/productsheet/ae-en/2100426104/pdf/1F3Y2A.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube18",
+       "snippet": "HP Smart Tank 580 All-in-One Printer 1F3Y2A, 4A8D2A, 5D1B4A",
+       "title": "كيفيةُ استبدال رأس الطباعة | طابعات HP Smart Tank الإصدار 210 و520 و540 و580-590 و5100 | HP Support - YouTube",
+       "url": "https://www.youtube.com/watch?v=y3NQkj3ZXkM"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube19",
+       "snippet": "HP Smart Tank 580 All-in-One Printer 1F3Y2A, 4A8D2A, 5D1B4A;",
+       "title": "How to fix a paper jam | HP Smart Tank 210, 520, 540, 580-590, 5100 | HP Printers | HP Support - YouTube",
+       "url": "https://www.youtube.com/watch?v=2eMjSMXmNFU"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news20",
+       "snippet": "Apple AirPrint: yes ... There's no scanner bed, which is available on the step-up HP Smart Tank 5100. ... It means the HP Smart Tank",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pSNSk8HABGMvkyOrKLq6v_9fTxjl-QfrVNt8wxL7BNda3nlmeE5wxh4TJTL7_PFlVVyz3PrcFarmwJfzL1Fa5AkaWo3l-8vvxe8X6pmn2gXki4PpCvlEvNxc8Q5Er7BG",
+       "title": "HP Smart Tank 210 review: The company's cheapest ink tank printer is basic, but I can't fault the quality at this price",
+       "url": "https://www.techradar.com/pro/hp-smart-tank-210-ink-tank-printer-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news21",
+       "snippet": "Canon MegaTank Pixma G3290 review: Print speed ... Using the Canon Print app you can print, scan, store to the cloud, and make a smartphone",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ZrnowKm6fyXw33aGcF9sG9-1280-80.jpg",
+       "title": "Canon MegaTank Pixma G3290 review",
+       "url": "https://www.tomsguide.com/computing/printers/canon-megatank-pixma-g3290-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn4news22",
+       "snippet": "This new flagship replaces the Pro-1000, and remains the king of supersized photos and pristine print quality. ... I like that, as with other Canon",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NzQVlzUJ1ZOP1BBpUujx2XVqRyru1TDAmXYsnyG6B12HN1HIOWXx0jk8Ms4eIsSUltyhd-XbVbT7jQTdbjw-wI072L89PtmjR0tX1F91-9_5GXE1CQX6w7BAQZmoZrOL",
+       "title": "The best photo printer in 2026: my top choices for printing photographs in regular, large, and extra-large sizes",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-photo-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news23",
+       "snippet": "For most people, I rate the HP Smart Tank 7001, an ink tank printer that delivered exceptionally good print-outs for documents and images. ... Naturally,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AeaZMxjjyRRNlZyr_Z4eJHJiO3miMFuGD8Y01mTh975GgUWeaobWkCNh072ZAsv9DnAf8ruYnv-eNs2T8q9Qui-dpCOdV91PFZ85ZXQA6KTNmEhQ9ReThLZmZQBS_ocX",
+       "title": "Best HP printer of 2026: I tested over two hundred printers and these are my top picks from Hewlett-Packard",
+       "url": "https://www.techradar.com/best/best-hp-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news24",
+       "snippet": "It's a basic color A4 all-in-one with key features such as auto-duplex printing, hi-res scanning and Wi-Fi with AirPrint compatibility built in. ... The Brother",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/fuq99Mvqutj9xNVVfTsXVM-845-80.jpg",
+       "title": "I'm delighted by Brother's switch to ink tank printing for the DCP-T580DW but my tests showed there are better options out there",
+       "url": "https://www.techradar.com/pro/brother-dcp-t580dw-ink-tank-printer-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news25",
+       "snippet": "[Image 1: Canon PIXMA G3270 pages] ... ✅ You want to print from your phone: With Wi-Fi and Apple AirPrint built in, the G3270 makes",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Pz7jIerZLbUI5dxc8gd-FcMgR91okvUtzE0BmvfAv_J9njXFFuCk7DQpYne_hlJItNMZ5zbz76Fkp9hf0uXyOAMMllLx3CoEXe-03lW1TNTO9zYBKtL84PSsyv5nGL0w",
+       "title": "Best wireless printer of 2026",
+       "url": "https://www.techradar.com/news/best-wireless-printers"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"HP Smart Tank 530\" site:mojitech.net OR site:pcandparts.com OR site:abedtahan.com € 4SB24A ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"HP Smart Tank 530\" site:mojitech.net OR site:pcandparts.com OR site:abedtahan.com € 4SB24A",
+       "HP Smart Tank 530 4SB24A HP official 35 sheet auto document feeder"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news12",
+       "snippet": "The HP Smart Tank 6001 comes with print, scan, and copy capabilities. ... Category: color A4 laser multifunction printer | Print speed: 35ppm (mono) |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7GJZyb1zDEN-Ou-62lOObr4w0UfMmeqts0WrvpLo1btKm2h74b4lEqFUsk1cF9xSV_F_mEtU890Ivq_JivKpznVlbdcAktuwPPf2E8aD3SCgc3TcBThGUTsaihSUndNf",
+       "title": "Best small business printers of 2026",
+       "url": "https://www.techradar.com/best/best-small-business-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn5search0",
+       "snippet": "Bulletins and Alerts for HP Smart Tank 530 Wireless All-in-One ... 30-sheet output tray ... 24-bit Automatic document feeder capacity Up to 35 sheets ...",
+       "title": "HP Smart Tank 530 Wireless All-in-One - Specifications & Accessories | HP® Support",
+       "url": "https://support.hp.com/us-en/product/product-specs/hp/26342882"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn5search1",
+       "snippet": "EMEA EM: HP Smart Tank 530; 3 x HP GT53XL 135-ml Black Original Ink Bottle; HP GT52 Cyan Original Ink Bottle; HP GT52 Magenta Original",
+       "title": "HP Smart Tank 530 Wireless All-in-One - Specifications & Accessories | HP® Support",
+       "url": "https://support.hp.com/us-en/product/product-specs/hp/26342888"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hp.com",
+       "ref_id": "turn5search2",
+       "snippet": "# HP Smart Tank 530 Wireless All-in-One (4SB24A) ... * Automatic document feeder capacity: Up to 35 sheets ... HP Smart Tank 530 Wireless All-in-One",
+       "title": "HP Smart Tank 530 Wireless All-in-One | HP® Middle East",
+       "url": "https://www.hp.com/emea_middle_east-en/products/printers/product-details/26342888"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.flixcar.com",
+       "ref_id": "turn5search13",
+       "snippet": "Short data sheet | HP Smart Tank 530 All-in-One Printer ... | Print | Speed¹ | **Black (draft, A4):** Up to 22 ppm; **Colour (draft,",
+       "title": "Short data sheet | HP Smart Tank 530 All-in-One Printer",
+       "url": "https://media.flixcar.com/f360cdn/HP-4371392791-4aa7-5190eep.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "h20195.www2.hp.com",
+       "ref_id": "turn5search14",
+       "snippet": "**Alimentador de documentos automático:** Hasta 35 hojas. ... | Contenido de la caja | **4SB24A** Impresora Todo-en-Uno HP Smart Tank 530 inalámbrica; Dos botellas de",
+       "title": "# Impresora Todo-en-Uno HP Smart Tank 530 inalámbrica",
+       "url": "https://h20195.www2.hp.com/v2/getpdf.aspx/c08207734.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn5search3",
+       "snippet": "Image: HP Smart Tank 530 Wireless All-in-One series ... Print speed black (ISO, A4) ... 30-sheet output tray ... 24-bit ... Automatic document feeder capacity",
+       "title": "HP Smart Tank 530 Wireless All-in-One series - Specifications & Accessories | HP® Support",
+       "url": "https://support.hp.com/id-en/product/product-specs/hp-smart-tank-530-wireless-all-in-one-series/26342881"
+      },
+      {
+       "type": "text_result",
+       "domain": "h20195.www2.hp.com",
+       "ref_id": "turn5search15",
+       "snippet": "Data sheet | HP Smart Tank 530 Wireless All-in-One ... 4SB24A HP Smart Tank 530 Wireless All-in-One; Two HP GT53XL 135-ml Black ... Auto Document",
+       "title": "Datasheet\nHP Smart Tank 530 Wireless \nAll-in-One\nT",
+       "url": "https://h20195.www2.hp.com/v2/GetDocument.aspx?cc=py&doclang=EN_US&docname=4AA7-5750ENL&doctype=data+sheet&lc=es&searchquery=#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn5search16",
+       "snippet": "Short data sheet | HP Smart Tank 530 All-in-One Printer ... <tr><td>Speed¹</td><td><b>Black (draft, A4):</b> Up to 22 ppm; <b>Colour (draft, A4):</b> Up to 16 ppm;",
+       "title": "Short data sheet | HP Smart Tank 530 All-in-One Printer",
+       "url": "https://device.report/m/ffdf63977d41ced63d695f6ad2e1ed2cc62e6fd684907163d6b5e55a0cb71d9e.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hp.com",
+       "ref_id": "turn5search4",
+       "snippet": "# HP Smart Tank 530 Wireless All-in-One (4SB24A) ... * Automatic document feeder capacity: Up to 35 sheets ... HP Smart Tank 530 Wireless All-in-One",
+       "title": "HP Smart Tank 530 Wireless All-in-One | HP® Africa",
+       "url": "https://www.hp.com/emea_africa-en/products/printers/product-details/26342888"
+      },
+      {
+       "type": "text_result",
+       "domain": "emergingsolutions.in",
+       "ref_id": "turn5search17",
+       "snippet": "<tr><td><b>Paper handling</b></td><td>Input Capacities: Up to 100 sheets Standard; Up to 10 envelopes; Up to 30 cards; Up to 100 sheets Legal<br>Output Capacities: Up to 30",
+       "title": "Data sheet | HP Smart Tank 530 Wireless All-in-One",
+       "url": "https://emergingsolutions.in/public/uploads/all/74b3df35dd38d8bd9e71a5dadd07d805.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hp.com",
+       "ref_id": "turn5search5",
+       "snippet": "# HP Smart Tank 530 Wireless All-in-One (4SB24A) HP Smart Tank 530 Wireless All-in-One (4SB24A) All tech specs ... Automatic document feeder capacity | Up",
+       "title": "HP Smart Tank 530 Wireless All-in-One | HP® Middle East",
+       "url": "https://www.hp.com/emea_middle_east-en/products/printers/product-details/product-specifications/26342888"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hp.com",
+       "ref_id": "turn5search6",
+       "snippet": "# Impresora Todo-en-Uno HP Smart Tank 530 inalámbrica (4SB24A) ... Impresora Todo-en-Uno HP Smart Tank 530 inalámbrica (4SB24A)",
+       "title": "Impresora Todo-en-Uno HP Smart Tank 530 inalámbrica | HP® Ecuador",
+       "url": "https://www.hp.com/ec-es/products/printers/product-details/26342888"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hp.com",
+       "ref_id": "turn5search7",
+       "snippet": "# HP Smart Tank 530 All-in-One Printer (4SB24A) ... * Automatic document feeder capacity: Up to 35 sheets HP Smart Tank 530 All-in-One Printer (4SB24A)",
+       "title": "HP Smart Tank 530 All-in-One Printer | HP® Bangladesh",
+       "url": "https://www.hp.com/bd-en/products/printers/product-details/26342888"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hp.com",
+       "ref_id": "turn5search8",
+       "snippet": "# HP Smart Tank 530 All-in-One Printer (4SB24A) ... | Work fast and hands-free—the 35-page auto-feeder helps you complete jobs quickly.",
+       "title": "HP Smart Tank 530 All-in-One Printer | HP® Sri Lanka",
+       "url": "https://www.hp.com/lk-en/products/printers/product-details/product-features/26342888"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn5search9",
+       "snippet": "Bulletins and Alerts for HP Smart Tank 530 Wireless All-in-One ... 30-sheet output tray ... 24-bit ... Automatic document feeder capacity Up to 35 sheets",
+       "title": "HP Smart Tank 530 Wireless All-in-One - Specifications & Accessories | HP® Support",
+       "url": "https://support.hp.com/lv-en/product/product-specs/hp/model/26342882"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hp.com",
+       "ref_id": "turn5search10",
+       "snippet": "# HP Smart Tank 530 Wireless All-in-One (4SB24A) ... * Automatic document feeder capacity: Up to 35 sheets ... HP Smart Tank 530 Wireless All-in-One",
+       "title": "HP Smart Tank 530 Wireless All-in-One | HP® South Africa",
+       "url": "https://www.hp.com/za-en/products/printers/product-details/26342888"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hp.com",
+       "ref_id": "turn5search11",
+       "snippet": "# HP Smart Tank 530 Wireless All-in-One (4SB24A) This cartridge-free printer with an automatic document feeder delivers great quality and up to 3 years of",
+       "title": "HP Smart Tank 530 Wireless All-in-One | HP® Hrvatska",
+       "url": "https://www.hp.com/hr-hr/products/printers/product-details/26342888"
+      },
+      {
+       "type": "text_result",
+       "domain": "h20195.www2.hp.com",
+       "ref_id": "turn5search18",
+       "snippet": "HP Smart Tank 530 Wireless ... with an automatic document ... the 35-page auto-feeder. ... A mobile app such as HP",
+       "title": "Datasheet\nHP Smart Tank 530 Wireless \nAll-in-One\nT",
+       "url": "https://h20195.www2.hp.com/v2/GetDocument.aspx?cc=py&doclang=EN_US&docname=4AA7-5750ENL&doctype=data+sheet&lc=es&searchquery=#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube19",
+       "snippet": "HP Smart Tank 500 502 508 510 511 514 515 516 517 518 519 530 531 532 533 534 536 538 539 610 615 617",
+       "title": "Unbox and Set Up the HP Smart Tank 500 and 600 Printer Series | HP Smart Tank | HP Support - YouTube",
+       "url": "https://www.youtube.com/watch?v=YNjfNMZlZ1U"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube20",
+       "snippet": "This guide walks through removing packaging materials, connecting power, downloading HP Smart from 123.hp.com, connecting to Wi-Fi (Smart Tank supports 2.4 GHz), and finishing setup",
+       "title": "HP Smart Tank 520/540 Setup: Unbox, Install HP Smart, Fill Ink, Install Printheads | HP Support - YouTube",
+       "url": "https://www.youtube.com/watch?v=4kAOon7yiFQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news21",
+       "snippet": "The HP Smart Tank 7001 (known as the 7005 outside the US) is a relatively affordable refillable inkjet all-in-one aimed at small business, or a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Sya6ctQuaXD5YnvTSyOXPqqiG9xR8uufYaDCh-buANeu4Ej9yEtvgofJAnLWC4D8zSDu8kbQFqWcOSMVP29VdsrVHZOIBSheCWdTJVi1c2TVHFN_fvs1VkZTVLz8qCJv",
+       "title": "Best HP printer of 2026: I tested over two hundred printers and these are my top picks from Hewlett-Packard",
+       "url": "https://www.techradar.com/best/best-hp-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news22",
+       "snippet": "It's a severely stripped-back print-only device with no auto-duplex mode, no ethernet port or paper drawer and a very basic display. but the print engine",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/L5xq2soBgOhaqbM3pNi6l_cdCpn1K3zqSkJwM8aUZmT5dr0OKK-Ylhlf3iEhT6DJoeHMOD8luTm4f03nNdK-7GKtg7Ei77mIHLRHW_ARZVEUtoUH_w3PE2Cxm_PqzXGJ",
+       "title": "HP Smart Tank 210 review: The company's cheapest ink tank printer is basic, but I can't fault the quality at this price",
+       "url": "https://www.techradar.com/pro/hp-smart-tank-210-ink-tank-printer-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn5news23",
+       "snippet": "We generally recommend duplex (double-sided) printing and, on MFPs, a scanner with a duplex automatic document feeder (ADF). ... A four-in-one combining printing, scanning, copying,",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/wRh9AP6HdjUsNaSmWmg7yQ-845-80.jpg",
+       "title": "Best printers for small business 2025: Quality, reliable, and easy-to-use printers for your business",
+       "url": "https://www.itpro.com/hardware/peripherals/366589/best-printer-for-small-business"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news24",
+       "snippet": "Using the HP Smart iPhone app was problematic-the app turned a five-page .doc file into a four-page document, while the .docx version was reformatted onto",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/FMdcUoyVmdtJUe3YS5r2bm-1280-80.jpg",
+       "title": "Best portable printers in 2025: Our top picks tested and rated",
+       "url": "https://www.tomsguide.com/best-picks/best-portable-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn5news25",
+       "snippet": "HP has a knack for building good small office inkjets, and the OfficeJet Pro 9135e is the perfect example. This four-in-one doesn't just address the",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/weR5S94keUtUkmsK6WkWkA-1280-80.jpg",
+       "title": "Best cheap printers: Office printing on a budget",
+       "url": "https://www.itpro.com/hardware/367527/best-cheap-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 208",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/yJFyIPFtKJ_tDPHBYWckm1G2p-JJJc7JULz8OXNOVbcaCY-K4d4ZwcxLqyf1t2R0kBuihSGl9F-c6LPt2A5FwsQcoP4N1u_ztGMxzKezobcvVm3joYvvfFW2a1HwSg8RrkzN1isL2QD6fS1JCY8SwGKHMaIN3xqG6zbcu-UQi1Vrm794bXGuSTB-a7T5rV1qizvjeJVJSQ8_xCWuwsjvbov6DAzsrT-PigHFiHmPVxoTDhtSzyZzh4dPPDjxaFEv",
+       "title": "EPSON ECOTANK L3250 COLOR 3 IN 1 PRINTER Price in Lebanon",
+       "url": "https://technodel.net/product/epson-ecotank-l3250-color-3-in-1-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 214",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/GLBric6eA-0UL9bVYhMr982VcQEo8JEF3prTEq0nuiIksC5DTWiIiCK5p8AlYkcMToH7coTpGc42CmCVCjwi8NVmAf2ydmV9QbQWyHLlPoAP3onvKI4hex0lbUbflAimg3X6T_KEifLlxs7RKWUSvzG_s4eRajouGW0Qj22MV77CCaxgJ2vHDoHRKGZD-TEFQnlKofJcd2flxOxiIJLYRKWLLJ_r-QIsYmvRYGcpR-ARFc1mTA1iAI2_F57hbH6G63ui6N3MHivWQHJ5ZhTyDyiyDHhk0b_Gw8bdwfEdSsNXF9K7bEYVNWUJn6QeRPLxmNEYK3FkbsYR2FuflDqkQg",
+       "title": "Epson EcoTank L3252 Wi-Fi All-in-One Ink Tank Printer (Black) | L3252",
+       "url": "https://technodel.net/product/epson-ecotank-l3252-wi-fi-all-in-one-ink-tank-printer-black-l3252"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn5view2",
+       "snippet": "Total lines: 6353",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JYPJUjHU9ZvL2bau_sSfGyZoMAye3mgnRJDrEeVns1EecsjjTWjoJ_QFEjpjyJ9in43RNcNCJ76ywJTLG6TsZA7WhORO75M9U0wKMU-KR9uU5E39Lip7r9MPpsVryH7x6kiHKQCSI_g6PKz_F7sY-lGT5uW95I7L1ppcHDCKHGg",
+       "title": "HP Smart Tank 530 Wireless All-in-One Printer | 4SB24A | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/hp-smart-tank-530-wireless-all-in-one-printer-4sb24a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "gcscomputerpro.com",
+       "ref_id": "turn5view3",
+       "snippet": "Total lines: 79",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3ZX3eQpR7ykphHTBrnQZBH80uFuO6g1-N9gblDhQMBa55maIMCohWDf9cGurAPdz_THOZOBEpdlp5qrlLjU38SeyqHHSPEZpxc0pU8kum639sj7UKHGSAvmK1B_VMvMotq2r7uhIKZKY47sneHkU6w",
+       "title": "GCS | HP (4SB24A) Smart Tank 530 AiO Color Ink Tank Printer - Print, Copy, Scan - Wifi - Black",
+       "url": "https://gcscomputerpro.com/shop/products/hp-4sb24a-smart-tank-530-all-in-one-printer-print-copy-scan-wi-fi-black-2"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Epson EcoTank L3252 Epson Middle East C11 Wi-Fi flatbed specification Epson 103",
+     "action": {
+      "type": "search",
+      "query": "Epson EcoTank L3252 Epson Middle East C11 Wi-Fi flatbed specification Epson 103"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.epson-middleeast.com",
+       "ref_id": "turn6search0",
+       "snippet": "Image: EcoTank Home L3252 product image ... SKU: C11CJ67423 ... * Wi-Fi Direct ... Single sided scan speed A4 black speed (with flatbed scan) 1",
+       "title": "EcoTank Home L3252 | Epson Middle East",
+       "url": "https://www.epson-middleeast.com/en/printers/ecotank/home/ecotank-home-l3252-c11cj67423"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn6search12",
+       "snippet": "EcoTankL3252 ... 200 DPI; , 11 sec. with flatbed scan ... prints of ISO/IEC 24711) of EcoTank “101” and “103” ... Epson Middle East",
+       "title": "DATASHEET / BROCHURE",
+       "url": "https://cdn.cs.1worldsync.com/syndication/feeds/epson/inline-content/device_inkjet/D/7/D7680133A2ACBDD8F31A6B8AFA171FCF32E02C05_source.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson-middleeast.com",
+       "ref_id": "turn6search1",
+       "snippet": "Image: EcoTank Home L3252 product image ... طابعة A4 ألوان ثلاثية الوظائف ومزوّدة بخاصية Wi-Fi Direct ... مقارنة بين متوسط الإنتاجية (مطبوعات A4 وفقًا للمعيار",
+       "title": "EcoTank Home L3252 | Epson Middle East",
+       "url": "https://www.epson-middleeast.com/printers/ecotank/home/ecotank-home-l3252-c11cj67423"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson.ae",
+       "ref_id": "turn6search2",
+       "snippet": "Image: EcoTank Home L3252 product image ... SKU: C11CJ67424 ... * Wi-Fi Direct ... Single sided scan speed A4 black speed (with flatbed scan) 1",
+       "title": "EcoTank Home L3252 | Epson United Arab Emirates",
+       "url": "https://www.epson.ae/printers/ecotank/home/ecotank-l3252-c11cj67424"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.pdx.stibosystems.com",
+       "ref_id": "turn6search13",
+       "snippet": "# L3252 META ... <tr><td>SKU</td><td>C11CJ67424</td></tr> ... Compared to best-selling similarly-featured printers in Middle East & Africa (IDC, Quarterly Hardcopy Peripherals Tracker, Q1 2023 to Q4",
+       "title": "Datasheet EcoTank Home L3252 (United Arab Emirates English)",
+       "url": "https://cdn.pdx.stibosystems.com/submitted/assets/73fc40d2-58cf-334d-a8ab-be4ebec69b2e/9b136562-1e8e-5a27-b42c-0aa3f74a9f09/9b136562-1e8e-5a27-b42c-0aa3f74a9f09_m_pdf_3.pdf?v=1793329269867#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn6search14",
+       "snippet": "| Category | Specification | Value | ... | | Network | Wi-Fi, Wi-Fi Direct | ... Black Epson EcoTank L3252 printer, shown in a",
+       "title": "# SPECIFICATIONS",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/ee786501da713bb9a003cf58beeba75da6714867/original?assetDescr=Epson+L3252+Brochure#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn6search15",
+       "snippet": "ECOTANK L3252 ... <tr><td>Scanner Type</td><td>Flatbed colour image scanner</td></tr> ... <tr><td>Network</td><td>Wi-Fi, Wi-Fi Direct</td></tr> ... Text: “EcoTank L3252” and “Weight: 3.9 kg”. ... *5 Q",
+       "title": "SPECIFICATIONS",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/b677950cf2a8f7fe7a830008d914279fd99abb85/original?assetDescr=Epson+L3252+Brochure.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediaserver.goepson.com",
+       "ref_id": "turn6search16",
+       "snippet": "ECOTANK L3252 ... <tr><td>Scanner Type</td><td>Flatbed colour image scanner</td></tr> ... <tr><td>Network</td><td>Wi-Fi, Wi-Fi Direct</td></tr> ... Right-side “Dimensions &amp; Weight” panel with a ph",
+       "title": "SPECIFICATIONS",
+       "url": "https://mediaserver.goepson.com/ImConvServlet/imconv/63b24ad30ecdd756ac65973740f72659a30fdae1/original%3FassetDescr%3DEpson%2520L3252%2520Brochure%2520revise%2520February%25202025.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn6search17",
+       "snippet": "**EcoTankL3252** ... <tr><td>Single-sided scan speed (A4 black)</td><td>200 DPI; 11 sec. with flatbed scan</td></tr> ... Based on Epson calculations, the average cost per page saving and",
+       "title": "PRODUCT SPECIFICATIONS",
+       "url": "https://cdn.cs.1worldsync.com/syndication/feeds/epson/inline-content/device_inkjet/F/0/F04828F6E3DFF30DE37AA3FF3C5337AFD19DC4BE_source.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson-middleeast.com",
+       "ref_id": "turn6search3",
+       "snippet": "SKU: C11CJ67408 # EcoTank Home L3250 ... * Wi-Fi Direct ... Single sided scan speed A4 black speed (with flatbed scan) 1 ... Compared to",
+       "title": "EcoTank Home L3250 | Epson Middle East",
+       "url": "https://www.epson-middleeast.com/en/printers/ecotank/home/ecotank-home-l3250-c11cj67408"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson-middleeast.com",
+       "ref_id": "turn6search4",
+       "snippet": "## Why Epson EcoTank is the world’s favourite ink tank printer? ... * Wi-Fi Direct ... ### EcoTank Home L3252",
+       "title": "EcoTank | Epson Middle East",
+       "url": "https://www.epson-middleeast.com/en/discover/printers/ecotank"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson-middleeast.com",
+       "ref_id": "turn6search5",
+       "snippet": "## Why Epson EcoTank is the world’s favourite ink tank printer? ... * Wi-Fi Direct ... ### EcoTank Home L3252",
+       "title": "Ecotank Home | Epson Middle East",
+       "url": "https://www.epson-middleeast.com/en/discover/printers/ecotank-home"
+      },
+      {
+       "type": "text_result",
+       "domain": "uae.sharafdg.com",
+       "ref_id": "turn6search6",
+       "snippet": "[[\"Online Shopping\",\"https:\\/\\/uae.sharafdg.com\"],[\"Computing\",\"https:\\/\\/uae.sharafdg.com\\/c\\/computing\\/\"],[\"Printers & Ink\",\"https:\\/\\/uae.sharafdg.com\\/c\\/computing\\/printers_ink\\/\"],[\"Epson EcoTa",
+       "title": "sharafdg.com: Epson EcoTank L3252 WiFi All-in-One Ink Tank Printer",
+       "url": "https://uae.sharafdg.com/product/epson-ecotank-l3252-wifi-all-in-one-ink-tank-printer/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson-middleeast.com",
+       "ref_id": "turn6search7",
+       "snippet": "* Print, Copy & Scan with Wi-Fi * Easy setup with Epson Smart Panel² ... ### EcoTank Home L3252",
+       "title": "EcoTank | Epson Middle East",
+       "url": "https://www.epson-middleeast.com/en/discover/printers/ecotank?tab=overview"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson.co.il",
+       "ref_id": "turn6search8",
+       "snippet": "Image: EcoTank Home L3252 product image ... SKU: C11CJ67423 ... * Wi-Fi Direct ... Compared to best-selling similarly-featured printers in Middle East & Africa (IDC,",
+       "title": "EcoTank Home L3252 | Epson Israel",
+       "url": "https://www.epson.co.il/printers/ecotank/home/ecotank-home-l3252-c11cj67423"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.epson.ae",
+       "ref_id": "turn6search9",
+       "snippet": "Image: EcoTank Home L3252 product image ... SKU: C11CJ67424 ... طابعة A4 ألوان ثلاثية الوظائف ومزوّدة بخاصية Wi-Fi Direct ... Epson Connect (iPrint, Email Print,",
+       "title": "EcoTank Home L3252 | Epson United Arab Emirates",
+       "url": "https://www.epson.ae/ar/printers/ecotank/home/ecotank-home-l3252-c11cj67424"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.jarir.day",
+       "ref_id": "turn6search10",
+       "snippet": "# EcoTank L3252 All-in-One Multi-function Printer, Wi-Fi, Inkjet Printing (Ink Tank) ... Blic | (Epson) 103 EcoTank (Black) ... Mxsa | Flatbed: A4/Letter ... Shipping",
+       "title": "EcoTank L3252 All-in-One Multi-function Printer, Wi-Fi, Inkjet Printing (Ink Tank) — Jarir Bookstore",
+       "url": "https://www.jarir.day/product.php?sku=628641"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.amasouq.ae",
+       "ref_id": "turn6search11",
+       "snippet": "# Epson EcoTank L3252 All-in-One Wi-Fi Colour Ink Tank Printer | L3252 ... Quantity Decrease Quantity for Epson EcoTank L3252 All-in-One Wi-Fi Colour Ink Tank",
+       "title": "Epson EcoTank L3252 Printer | Wi-Fi Ink Tank – YOUR ONLINE TECH STORE",
+       "url": "https://www.amasouq.ae/products/epson-ecotank-l3252-wifi-all-in-one-printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube18",
+       "snippet": "# Unboxing & Self test print Epson L3250 ... Specification : ... Flatbed (Black / Colour) : Up to 11 sec / 28 sec ...",
+       "title": "Unboxing & Self test print Epson L3250 - YouTube",
+       "url": "https://www.youtube.com/watch?v=N07_d7pmdIw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube19",
+       "snippet": "# Обзор принтеров и МФУ Epson EcoTank L1250, L3200, L3201, L3250, L3251, L3256 L3260 и L3266 ... EcoTank L3250 - МФУ с фронтальными чернильными емкостями,",
+       "title": "Обзор принтеров и МФУ Epson EcoTank L1250, L3200,  L3201, L3250, L3251, L3256 L3260 и L3266 - YouTube",
+       "url": "https://www.youtube.com/watch?v=O4tt0N2Fb64"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news20",
+       "snippet": "For an all-in-one bulk tank device with an integrated 8.5\" x 11\" scanner, the Epson EcoTank ET-2950 is reasonably compact. ... Crucially, the Epson EcoTank",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1w2odGalwvKnGlcSkCqu7rSmMMq65R8PEKzyiQpGxibPdCBw5QPbHdswhXh7UMwTAneC5KajTe8GBfiynxMLApn4GpOAzWhk2tkNmxvNIppGdZkPEetC4_4xfXvZqyF-",
+       "title": "Epson EcoTank ET-2980 (ET-2950) ink tank printer review: I'd buy Epson's entry-level EcoTank for its crisp low cost pages",
+       "url": "https://www.techradar.com/pro/epson-ecotank-et-2980-et-2950-ink-tank-printer-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn6news21",
+       "snippet": "There's no wired Ethernet port either, just support for dual-band Wi-Fi, but this opens up various print-from and scan-to-cloud opportunities - arguably more flexible than",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xChBDPkGMsH9kf-zbMvVmkFnfgRayueDoOV7IIj77KftK02N4MGgr0lHgySW10IyOvXRLlURJWMauH-eNrQPtr6PMF4zqNXPHzhWM-8x16P81-xcddx5NGpmnpRcPx3O",
+       "title": "Epson EcoTank ET-4956 review: Refillable and fully featured, this inkjet MFP is spot-on for home and micro offices",
+       "url": "https://www.itpro.com/hardware/printers/epson-ecotank-et-4956-review-refillable-and-fully-featured-this-inkjet-mfp-is-spot-on-for-home-and-micro-offices"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn6news22",
+       "snippet": "Alternatively, the more recent breed of Canon MegaTank and Epson EcoTank printers run on bottles rather than cartridges, which can be more efficient, less wasteful,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/k6JmGWlCuB6-CE3rmofYf-97qIquDALDgvb7jK48vkKvwpQH7kXVpo3cD9A-xuDM_3qI9Y1Dapg8vR211S_XJeJfiRvwLoF3Jxb1W9vG-j1uid3hJXUucX-xSv7d1ZOo",
+       "title": "The best photo printer in 2026: here's my pick of the top printers for creating A4, A3 and A2 photos",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-photo-printers-2017-the-best-inkjet-printers-for-your-digital-photos"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news23",
+       "snippet": "[Image 2: Epson EcoTank ET-4850 during our tests] ... [Image 11: Epson EcoTank ET-2850 ink tank printer during our testing process] ... On the other",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/Wq6gRXJzUB8eEiDbMBgw45-845-80.jpg",
+       "title": "Best Epson printer of 2025",
+       "url": "https://www.techradar.com/best/best-epson-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "elpais.com",
+       "ref_id": "turn6news24",
+       "snippet": "Nuestra experta ha elegido la Canon Pixma TS8250 y la Epson EcoTank ET-2726 como las mejores impresoras multifunción para el hogar, ya que cubren a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cGFXp5-GjiuVA54Wa_tChwcCsErSH1PFteU_0nw_4aPYGkSL4ZSv7uZIAPK8cCwvSMa1u8GOcmpOxap_2LgvSeL2E13b9TEMsNpOKQRcLcuTpAtWz59hRzs0UD77zuLphtXh5Szl_Vb-8esHTnjdypQPPgp-ABAiF9neCw_q9qoTmpgbseNQRLSZFLRhg-AtQs5D-c73BiC4XeJ7taVu0NqAmzAUfvLcGoX0STkUeuk",
+       "title": "Comparativa | Cuatro impresoras multifunción de tinta para el hogar",
+       "url": "https://elpais.com/elpais/2019/09/09/escaparate/1568041937_463912.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn6news25",
+       "snippet": "Printer Type: Inkjet | Features: Print, copy, scan, fax | Display: 2.7-inch color touch screen | Ink/Toner: Four cartridges (black, cyan, magenta, yellow) | Connectivity:",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/2FceYUBkx7DgceDnG7cggL-1280-80.jpg",
+       "title": "Best all-in-one printers in 2025: our top picks tested and rated",
+       "url": "https://www.tomsguide.com/us/best-all-in-one-printers,review-2026.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 130",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lRxcX6hLN2jZkDNKRdvA8quza1SI4QxxaxxMzoQZO--gtqBocfNTScm0IMA9fuZDJfzFNMWYs3zxwu3_kRomd26H_bbaSF-93l6N-YLQVQr4oHy-kN96EbzKJdBPKoTYvA1EqH7AYRsld5k7v1avNB5rNYkK_OX-HQ2mwTA51A3Y8ZUI_WxaXOapu7-Fclomt7YRMXNr0evr27_GTs74fspQppqNIgc7quLdrx0KF0w",
+       "title": "Epson EcoTank L3252 All-in-One Printer | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/epson-ecotank-l3252-all-in-one-printer-824578"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://technodel.net/product/epson-ecotank-l3252-wi-fi-all-in-one-ink-tank-printer-black-l3252",
+     "action": {
+      "type": "open_page",
+      "url": "https://technodel.net/product/epson-ecotank-l3252-wi-fi-all-in-one-ink-tank-printer-black-l3252"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 216",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Bg4-zW5HOTDz8E1xRTn97pmXE_blj0YkhnQKxWZ5CvK91HYfeWdtrdxBzKXdza8oEcR3JkhuL-rebTBDaYLuNqSfzfnHmwzg_fh6y2sltIQ9VJvyzJJvW4N_DsWv0J8GjrdcuruCj12fI-eIIWBh5-OzgsnsJV5XE-eRp0RYq87uPwzGn86F8Z8Gel_q3wz6pTNwUe9lvB4givn2_QKVNztyJXvbRAiz9Nx8LJ7XnRXFjq95FcL_iJ2WbVQqsiOX5AFBJWLNPqx-a1lcNqCzTEo0EoScGdasXh2crTGxJ4dfHVDGUJOdSNeNkB_weR1C0wbWkXi1nQjniNZw1HDBmA",
+       "title": "Epson EcoTank L3252 Wi-Fi All-in-One Ink Tank Printer (Black) | L3252",
+       "url": "https://technodel.net/product/epson-ecotank-l3252-wi-fi-all-in-one-ink-tank-printer-black-l3252"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn7view1",
+       "snippet": "Total lines: 208",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XxbN-JXTG_3V1TSkhSFGIwQ5L5mFJwfoP-AceXSl5uNXMn0XPjRgmG8yACHV-NBFegRsApXjMj_9SpR1qyHFqeqqvbw5ImfyBdmxxwVylFoDnBbZs_qYntuG7AuhxoeGbt9lUXVwh3prK4WH7Nax2JNBcLv8ZoiMLgjjcsmZMaP2A37z2BpeHABr1s6O7HpvQQxeoMD2xrxRa5nXRoZitZseHcnIfLcRkB6frhPuUHhg5sdAupo8ODfzIR0fXCvX",
+       "title": "EPSON ECOTANK L3250 COLOR 3 IN 1 PRINTER Price in Lebanon",
+       "url": "https://technodel.net/product/epson-ecotank-l3250-color-3-in-1-printer"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Mojitech HP Smart Tank 530 Wireless All-in-One 4SB24A-V Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Mojitech HP Smart Tank 530 Wireless All-in-One 4SB24A-V Lebanon",
+       "PC and Parts HP Smart Tank 530 Wireless All-in-One Lebanon $211",
+       "Abed Tahan smart tank 530 3 black bottles Lebanon $235"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn8search0",
+       "snippet": "# HP Smart Tank 530 Wireless All in price in Lebanon ... PC and Parts | $211 | 18,885,000 LBP | In stock",
+       "title": "HP Smart Tank 530 Wireless All in Price in Lebanon — $207 | Compare 5 Stores",
+       "url": "https://onesouqlb.com/product/5229-hp-smart-tank-530-wireless-all-in"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search1",
+       "snippet": "Prices run from $211.00 at Pcandparts to $280.00, a gap of 33% between the cheapest and dearest offer. ... Image: Pcandparts logo Pcandparts In stock",
+       "title": "HP Smart Tank 530 Wireless All-in-One price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/compare/p/hp-smart-tank-530-wireless-all-in-one-g18756"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search2",
+       "snippet": "### HP Smart Tank 530 Wireless All-in-One ... from 211 USD at 2 stores Updated 2 days ago View at Kaystore↗",
+       "title": "Printers at Kaystore - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/kaystore.com/printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn8search3",
+       "snippet": "* Image: HP Smart Tank 530 Wireless All-in-One 4SB24A-V",
+       "title": "HP Smart Tank 530 Wireless All-in-One 4SB24A-V | CyberPlus",
+       "url": "https://cyberpluslb.com/products/hp-smart-tank-530-wireless-all-in-one-4sb24a-v"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn8search4",
+       "snippet": "Image: HP HP Smart Tank 530 Wireless All-in-One Printer | 4SB24A - Printers & Ink - Lebanon",
+       "title": "HP Smart Tank 530 Wireless All-in-One Printer | 4SB24A by HP | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/164ee919-0342-4081-99ac-912bb3af50a9"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn8search5",
+       "snippet": "30% HP LaserJet M111w from $105 ~~$149~~ 13 stores · PC and Parts 18% HP COLOR LASERJET MFP 178NW from $299 ~~$365~~ 9 stores ·",
+       "title": "HP Prices in Lebanon (Dec 2026) — 3,567 Compared | One Souq",
+       "url": "https://onesouqlb.com/brand/hp"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn8search6",
+       "snippet": "# HP Smart Tank 530 Wireless All-in-One Printer | 4SB24A ... Decrease Quantity of HP Smart Tank 530 Wireless All-in-One Printer | 4SB24A [Input] Increase",
+       "title": "HP Smart Tank 530 Wireless All-in-One Printer | 4SB24A | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/hp-smart-tank-530-wireless-all-in-one-printer-4sb24a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn8search7",
+       "snippet": "The HP Smart Tank 750 is an all-in-one printer.Available to order from CyberPlus in Dbayeh, with delivery across Lebanon and cash on deli... ... ##",
+       "title": "Printers & scanners in Lebanon – Page 3 | CyberPlus",
+       "url": "https://cyberpluslb.com/collections/printers?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn8search8",
+       "snippet": "# Printer price in Lebanon (December 2026) ... 13 HP Smart Tank 530 Wireless All in Sold by 5 stores · cheapest at Ayoub Computers",
+       "title": "Printer Price in Lebanon (Dec 2026) — All Models Compared",
+       "url": "https://onesouqlb.com/guides/printer-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn8search9",
+       "snippet": "# HP Smart Tank 530 - Wireless All-in-One Printer ... Equipped with dual-band Wi-Fi, the HP Smart Tank 530 ensures faster and more reliable connections.",
+       "title": "HP Smart Tank 530 Wireless All-in-One Printer – Lebanon | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/hp-smart-tank-530-wireless-all-in-one-printer-4sb24a"
+      },
+      {
+       "type": "text_result",
+       "domain": "techtronics.com.lb",
+       "ref_id": "turn8search10",
+       "snippet": "* * * # HP Smart Tank 530 (4SB24A-V) – Wireless All-in-One Ink Tank Printer, Print / Scan / Copy – 22ppm Black, 16ppm Color",
+       "title": "HP Smart Tank 530 (4SB24A-V) – Wireless All-in-One Ink Tank… – Techtronics",
+       "url": "https://techtronics.com.lb/products/hp-smart-tank-530-4sb24a-v-wireless-all-in-one-ink-tank-printer-print-scan-copy-22ppm-black-16ppm-color-adf-airprint-bluetooth"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn8search11",
+       "snippet": "# HP, Smart Tank 530 Wireless Printer, Print, Scan, Copy, All In One ... HP Smart Tank 530 Wireless All-in-One (4SB24A) ... * Delivering at",
+       "title": "HP Smart Tank 530 Wireless Printer Print Scan Copy Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/products/hp-smart-tank-530-wireless-printer-print-scan-copy-all-in-one-530"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.regie.com.lb",
+       "ref_id": "turn8search12",
+       "snippet": "**سعر تسليم المستهلك – ل.",
+       "title": "# أسعار مبيع أصناف السجائر للعموم",
+       "url": "https://www.regie.com.lb/DocumentFiles/Tobacco%20Prices-639271342272727059.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.regie.com.lb",
+       "ref_id": "turn8search13",
+       "snippet": "<tr><td>TEREA</td><td>235,000</td></tr>",
+       "title": "# أسعار مبيع أصناف السجائر للعموم",
+       "url": "https://www.regie.com.lb/DocumentFiles/Tobacco%20Prices-639271342417571947.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "h41201.www4.hp.com",
+       "ref_id": "turn8search14",
+       "snippet": "HP Smart Tank 520 All-in-One Printer ... HP Smart Tank 530 WW",
+       "title": "Terms & Conditions",
+       "url": "https://h41201.www4.hp.com/WMCF.Web/Dispatcher.aspx?action=terms&country=p2&language=en&ocugid=0&program=16440&simdate=2026-10-31#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.flixcar.com",
+       "ref_id": "turn8search15",
+       "snippet": "جدول البيانات | الطابعة المتكاملة HP Smart Tank 530 Wireless",
+       "title": "جدول البيانات | الطابعة المتكاملة HP Smart Tank 530 Wireless",
+       "url": "https://media.flixcar.com/f360cdn/hp-90109624-c06662335.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "static.2014.gorenje.cc",
+       "ref_id": "turn8search16",
+       "snippet": "Abed Tahan",
+       "title": "gorenje\n\nAbed Tahan  \nMazraa- Jnah- Mkalles- Ghobe",
+       "url": "https://static.2014.gorenje.cc/files/default/markets/Lebanon/Gorenje_Libanon_brosura_Retro_2018-07-11.pdf#page=20"
+      },
+      {
+       "type": "text_result",
+       "domain": "ics.sr",
+       "ref_id": "turn8search17",
+       "snippet": "Continuous Inkjet System HP Smart Tank Spec | HP Smart Tank 520 | HP Smart Tank 580 Wireless | HP Smart Tank 530 --- |",
+       "title": "Protect your",
+       "url": "https://ics.sr/wp-content/uploads/2024/06/ICS-prod-catalogue.pdf#page=32"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news18",
+       "snippet": "• The deal: The HP Smart Tank 5003 wireless all-in-one ink tank printer is $170 (was $190) at Amazon ... The bundled multi-year ink supply",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/n56Ls-4DpWAvWfkJU8YVlsCCpVau7CEqdH6TwHfhDvTMhtawlgNfp2UDQ0VrbK7pXIVHHJo_UgAgCXwTS39LoGHcoc5dqgak9rSAiedV9PaQ6Ow2kv9AQ_GslCTKVUsp",
+       "title": "HP's cartridge-free Smart Tank 5003 all-in-one printer with 3 years' free ink drops to $170 at Amazon",
+       "url": "https://www.techradar.com/pro/hps-cartridge-free-smart-tank-5003-all-in-one-printer-with-3-years-free-ink-drops-to-usd170-at-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news19",
+       "snippet": "• Why we like it: This is the lowest ever price for the Smart Tank 5003 - it's part of Amazon's early Big Deal Days",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CPZSyJEUT9zmoMcwhDmRgiYI6lsFiCz9tNuP2_ccJ67qexMbhxGjJVA35-9FjjijzeCZ1KoMTrm7udRSVwxy2EFLEhIbCTcDL9qAVSeBwU3HUPvKIvbDGMhTAuBMgvZy",
+       "title": "HP's cartridge-free Smart Tank 5003 ink tank printer hits its lowest ever price at Amazon hours before the October Prime Day sale starts - and includes 3 years' free ink",
+       "url": "https://www.techradar.com/pro/hps-cartridge-free-smart-tank-5003-ink-tank-printer-hits-its-lowest-ever-price-at-amazon-hours-before-the-october-prime-day-sale-starts-and-includes-3-years-free-ink"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news20",
+       "snippet": "The Smart Tank series is HP's answer to the refillable-ink trend we've tracked closely, and for the price, it's worth checking out the HP Smart",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JDzZybnr8ZpROqcZ1SfHdHYqarZ2R456OKn8NdDlGVrC5FDzWEaY9GGYPZFPgPp6mRldocQx-dgqURCldduUKyoUS0GzJveS4SDVlwTQvW9Ry4bRZGaBDZwlvAEhZu04",
+       "title": "Upgrade your setup: HP's Smart Tank 5101 ink tank printer drops to $170 with 2 years of ink",
+       "url": "https://www.techradar.com/pro/hp-smart-tank-5101-ink-tank-printer-deal"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news21",
+       "snippet": "So, if you're preparing for back-to-school or a home office upgrade, I've found a great deal on the HP Smart Tank 6001 tank printer for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HB7F4vReLh1v46Z0fgzADN_FKS9urAXZA0pj3OTkfL-ZMlVgffjlTgjeZfz-GoEnv7ocUrQVS44_Gkw2eOBZscSELUzCOdvE8Nfutg3qK0HqU2A5MUrrtNsXQ7IAqrBR",
+       "title": "HP Smart Tank 6001 comes with two years of free ink for home office printing, but I love the back-to-school discount even more",
+       "url": "https://www.techradar.com/pro/hp-smart-tank-6001-comes-with-two-years-of-free-ink-for-home-office-printing-but-i-love-the-back-to-school-discount-even-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news22",
+       "snippet": "The HP Smart Tank 5101 is a wireless AIO inkjet printer. ... If you're in the market for a color printer that provides outstanding color",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qo1RwaNeNzjKmcK2TlYNqKhw0Salv_peNK5d4uKJfHFxSBtbJhJk5mt9AEpO7vlwUgsBKPS4-GDiG8RQtfv1yeFhuZKjkT95jnGMBWXRIBUtIavVVMR_R_GXJuUZ3NoJ",
+       "title": "Hurry! Save up to $100 on these HP Smart Tank printers",
+       "url": "https://www.tomsguide.com/computing/printers/hurry-save-up-to-usd100-on-these-hp-smart-tank-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news23",
+       "snippet": "Sure, it prints, scans, copies and sends faxes, but it also includes auto-double-sided printing, automatic document feeder, and and relatively quick print speeds compared to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/C8E7no5HFeonpN4iPEafNaT_ls_HPfVMBQ4pBUFnmBAcrmxCJVOxTUw_GtvfX0vVzlici2mYH8qtIR8ytro9whWIhyExCWBiyinw5EkpJ6KyYxZgkPEIB3ESTWE1i4_I",
+       "title": "Best printer deals 2026 - big savings on Epson, HP, Canon, and Brother inkjet, ink tank, and laser printers for work and study",
+       "url": "https://www.techradar.com/pro/best-printer-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 6353",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IqyLBhqQptLZcKzt-Gldm3-Tuy5hVOxxS6j5ZOpAbmM272FiaG-VTzhwcu3vo4-0bH4ZiZsYuzssJwrObBk_ubbUX1dI6ew-731G11jN1GdUPXFsnAodzyMPSFebMllQyqHL4ClP_SR2SX9GQ0P3V-Iy3tsXsxz7ZXQI19DSmpE",
+       "title": "HP Smart Tank 530 Wireless All-in-One Printer | 4SB24A | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/hp-smart-tank-530-wireless-all-in-one-printer-4sb24a/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Mojitech Best'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Mojitech Best"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 244",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XDlxtp-26lCT9RFeRCHKj8Axo75bsK2WMqTTq3XhOWPgokpW7pFHYUmWCGhZoZzVgl1HJYcpOknvb8jaCRHn_7s0eaVb-YxIKLdL6P815hinvGYP177iwZjHnfv6hVG0",
+       "title": "HP Smart Tank 530 Wireless All in Price in Lebanon — $208",
+       "url": "https://onesouqlb.com/product/5229-hp-smart-tank-530-wireless-all-in"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 567",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IgCFj6acGXmb5Om13ZUxSQtiSODkm_fT1HcLY2jVgV5Rs_TX-LVCDEHfFEyjbJVJTaP4-5vtLRb5aAD10nlr1A",
+       "title": "HP Smart Tank 530 Wireless All-in-One price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/compare/p/hp-smart-tank-530-wireless-all-in-one-g18756"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn9view2",
+       "snippet": "Total lines: 365",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/GLw4c6LsK4NBgFVAmYutzDs_IXgAaPbiIOUKZoHEOe8dlnHnRFu_qcDu7WSofoQ-gSR-ETV0ccodXrJaC3HOZdgBjkajTtsS522_ExzZyYSRijTg27Fck9eaAieoDyj5NJh5-cA5fZTH8_88zmfXe_PKbwpXj53EVXe1-wEk7wIr_Fe4UvTO67ee83BMTaPm",
+       "title": "HP Smart Tank 530 Wireless All-in-One 4SB24A-V | CyberPlus",
+       "url": "https://cyberpluslb.com/products/hp-smart-tank-530-wireless-all-in-one-4sb24a-v"
+      },
+      {
+       "type": "text_result",
+       "domain": "techtronics.com.lb",
+       "ref_id": "turn9view3",
+       "snippet": "Total lines: 384",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jEt8eaya4bc2Lu0AFemlGC1Ngcb5r4pyxKbD2N9jDaW6rHnUt1C2erWLsWIAU2o6lOnv84Gwgm_61td3kD38VSqNNd8DXYZ7mKUjMblgja4M1bX8Os2P4Q9NdLKHLoTHpWxr_kN-OO0ER5lev3kUKgtr4ue3khAVhxoxGoTSfRwMeMrYLGR95c91CeWRMkb75lgibB5NDtCh7yBG6RWG2g",
+       "title": "HP Smart Tank 530 (4SB24A-V) – Wireless All-in-One Ink Tank… – Techtronics",
+       "url": "https://techtronics.com.lb/products/hp-smart-tank-530-4sb24a-v-wireless-all-in-one-ink-tank-printer-print-scan-copy-22ppm-black-16ppm-color-adf-airprint-bluetooth"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"HP Smart Tank 530 Wireless All-in-One\" \"PCandParts\" printer 4SB24A site:pcandparts.com",
+     "action": {
+      "type": "search",
+      "query": "\"HP Smart Tank 530 Wireless All-in-One\" \"PCandParts\" printer 4SB24A site:pcandparts.com"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "techtronics.com.lb",
+       "ref_id": "turn10view0",
+       "snippet": "Total lines: 384",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/R1AsymDrjZFLtpiQbPHQKbW6JCJT4KTsH4K_XdMs5oE9E3QjeahPoOX0XLklE75n5FY0iWCcMQ8weZrXoz9StIRtWGZ6qUF3KLKv2Th6AU3ee708MYt6cwUfyYGf3VoF6Tw93mPt1yKIiB73tUaDnu91bWaob8WzcGaRUf5X2PPKgXH-9p5eUl1mglO_KXCr-bCX3xLyKkZ9P6bn4B6tuA",
+       "title": "HP Smart Tank 530 (4SB24A-V) – Wireless All-in-One Ink Tank… – Techtronics",
+       "url": "https://techtronics.com.lb/products/hp-smart-tank-530-4sb24a-v-wireless-all-in-one-ink-tank-printer-print-scan-copy-22ppm-black-16ppm-color-adf-airprint-bluetooth"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn10view1",
+       "snippet": "Total lines: 244",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nVJMQ8IdvpUX_ttK2BqBcNEaTfw9wNAyvgBf9m6kwvVHoZXBVonisBEfGvrsvUwF6aqFHKssq6FasKel_waJpdu0w4fdnw4-daJL_jMr289cLPRkMw9PCFAIDepVdlq5",
+       "title": "HP Smart Tank 530 Wireless All in Price in Lebanon — $208",
+       "url": "https://onesouqlb.com/product/5229-hp-smart-tank-530-wireless-all-in"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn11view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn11view1",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Abed Tahan HP \"Smart Tank 530\" printer Lebanon 3 black bottles abedtahan",
+     "action": {
+      "type": "search",
+      "query": "Abed Tahan HP \"Smart Tank 530\" printer Lebanon 3 black bottles abedtahan"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn12search0",
+       "snippet": "The lowest price for HP Smart Tank 530 Wireless All in in Lebanon today is $207 (≈ 18,527,000 LBP) at Mojitech, compared across 5 Lebanese",
+       "title": "HP Smart Tank 530 Wireless All in Price in Lebanon — $207 | Compare 5 Stores",
+       "url": "https://onesouqlb.com/product/5229-hp-smart-tank-530-wireless-all-in"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn12search1",
+       "snippet": "EMEA EM: HP Smart Tank 530; 3 x HP GT53XL 135-ml Black Original Ink Bottle; HP GT52 Cyan Original Ink Bottle; HP GT52 Magenta Original",
+       "title": "HP Smart Tank 530 Wireless All-in-One - Specifications & Accessories | HP® Support",
+       "url": "https://support.hp.com/us-en/product/product-specs/hp/26342888"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn12search2",
+       "snippet": "Bulletins and Alerts for HP Smart Tank 530 Wireless All-in-One series ... Black: As fast as 14 sec For details see http://www.hp.com/go/printerclaims ... 4 (1",
+       "title": "HP Smart Tank 530 Wireless All-in-One series - Specifications & Accessories | HP® Support",
+       "url": "https://support.hp.com/emea_middle_east-en/product/product-specs/hp-smart-tank-530-wireless-all-in-one-series/model/26342881/"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn12search3",
+       "snippet": "* HP Smart Tank 530 ... * Number of Print Cartridges: 4 (1 each black bottle, set of 3 color bottles)",
+       "title": "HP Smart Tank 530 Wireless All-in-One Printer – Lebanon | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/hp-smart-tank-530-wireless-all-in-one-printer-4sb24a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hp.com",
+       "ref_id": "turn12search4",
+       "snippet": "First page out black (letter, ready) | (For details see http://www.hp.com/go/printerclaims) ... What's in the box | HP Smart Tank 530; 3 x HP GT53XL",
+       "title": "HP Smart Tank 530 Wireless All-in-One | HP® Middle East",
+       "url": "https://www.hp.com/emea_middle_east-en/products/printers/product-details/product-specifications/26342888"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn12search5",
+       "snippet": "Image: HP Smart Tank 530 Wireless All-in-One ... Black: As fast as 14 sec For details see http://www.hp.com/go/printerclaims ... 4 (1 each black bottle, set",
+       "title": "HP Smart Tank 530 Wireless All-in-One - Specifications & Accessories | HP® Support",
+       "url": "https://support.hp.com/in-en/product/product-specs/hp-smart-tank-530-wireless-all-in-one-series/model/26342882"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn12search6",
+       "snippet": "# HP Smart Tank 530 All-in-One Printer (4SB24A) ... What’s in the box | HP Smart Tank 530; 3 x HP GT53XL 135-ml Black Original",
+       "title": "HP Smart Tank 530 Wireless AlO 3in1, Print, Scan, Copy,22ppm Black,16ppm color, ADF, Bluetooth, Airprint, Duty Cycle 1000 pages - Tech Zone",
+       "url": "https://techzone.com.lb/product/hp-smart-tank-530-wireless-alo-3in1-print-scan-copy22ppm-black16ppm-color-adf-bluetooth-airprint-duty-cycle-1000-pages/"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn12search7",
+       "snippet": "# HP Smart Tank 530 Wireless All-in-One series ... Printer drivers included ... 4 (1 each black bottle, set of 3 color bottles)",
+       "title": "HP Smart Tank 530 Wireless All-in-One series - Specifications & Accessories | HP® Support",
+       "url": "https://support.hp.com/bg-en/product/product-specs/hp-smart-tank-530-wireless-all-in-one-series/26342881"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.hp.com",
+       "ref_id": "turn12search8",
+       "snippet": "Image: HP Smart Tank 530 Wireless All-in-One series ... Black: As fast as 14 sec For details see http://www.hp.com/go/printerclaims ... 4 (1 each black bottle,",
+       "title": "HP Smart Tank 530 Wireless All-in-One series - Specifications & Accessories | HP® Support",
+       "url": "https://support.hp.com/id-en/product/product-specs/hp-smart-tank-530-wireless-all-in-one-series/26342881"
+      },
+      {
+       "type": "text_result",
+       "domain": "macarabia.me",
+       "ref_id": "turn12search9",
+       "snippet": "# HP Smart Tank 530 - Wireless All-in-One Printer ... * Number of Print Cartridges: 4 (1 each black bottle, set of 3 color bottles)",
+       "title": "HP Smart Tank 530 Wireless All-in-One Printer – Lebanon",
+       "url": "https://macarabia.me/products/hp-smart-tank-530-wireless-all-in-one-printer-4sb24a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tonercorp.co.za",
+       "ref_id": "turn12search12",
+       "snippet": "| Mobile printing capability³ | HP Smart app; Apple AirPrint™; Fire™; Google Cloud Print 2.0; HP ePrint; Android printing; Mopria™-certified | ... | What's in",
+       "title": "Data sheet | HP Smart Tank 530 Wireless All-in-One",
+       "url": "https://www.tonercorp.co.za/wp-content/uploads/2025/06/HP-Smart-Tank-530-Brochure.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "techtronics.com.lb",
+       "ref_id": "turn12search10",
+       "snippet": "HP Smart Tank 581 All-in-One 3-in-1 Printer – Print, Scan, Copy – 12ppm Black / 5ppm Color ... HP Smart Tank 530 (4SB24A-V) – Wireless",
+       "title": "Ink Tank Printers – Techtronics",
+       "url": "https://techtronics.com.lb/collections/ink-tank-printers"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.flixcar.com",
+       "ref_id": "turn12search13",
+       "snippet": "Data sheet | HP Smart Tank 530 Wireless All-in-One ... Printer smart software features ... 4 (1 each black bottle, set of 3 color bottles)",
+       "title": "Data sheet\nHP Smart Tank 530 Wireless All-in-\nOne",
+       "url": "https://media.flixcar.com/webp/synd-asset/hp-110492618-c08350250.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "h20195.www2.hp.com",
+       "ref_id": "turn12search14",
+       "snippet": "4SB24A HP Smart Tank 530 Wireless All-in-One; Two HP GT53XL 135-ml Black ... 4 (1 each black bottle, set of 3 color bottles) ... HP",
+       "title": "Datasheet\nHP Smart Tank 530 Wireless \nAll-in-One\nT",
+       "url": "https://h20195.www2.hp.com/v2/GetDocument.aspx?cc=py&doclang=EN_US&docname=4AA7-5750ENL&doctype=data+sheet&lc=es&searchquery=#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "barin.bg",
+       "ref_id": "turn12search15",
+       "snippet": "4 (1 each black bottle, set of 3 color bottles) ... 4SB24A: HP Smart Tank 530; 3 x HP GT53XL 135-ml Black ... Compared with",
+       "title": "Data sheet\nData sheet\nHP Smart Tank 530 Wireless A",
+       "url": "https://barin.bg/uploads/bank/193424413430/files/HP-SMART-TANK-530.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.hp.com",
+       "ref_id": "turn12search11",
+       "snippet": "محتويات صندوق المنتج | HP Smart Tank 530؛ 3 زجاجات حبر أسود أصلي GT53XL HP سعة 135 مل؛ زجاجة حبر سماوي أصلي HP GT52‎‏؛ زجاجة",
+       "title": "الطابعة المتكاملة HP Smart Tank 530 Wireless | HP® المملكة العربية السعودية",
+       "url": "https://www.hp.com/sa-ar/products/printers/product-details/product-specifications/26342888"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.flixcar.com",
+       "ref_id": "turn12search16",
+       "snippet": "| What's in the box | **4SB24A:** HP Smart Tank 530; 3 x HP GT53XL 135-ml Black Original Ink Bottle; HP GT52 Cyan Original Ink",
+       "title": "Data sheet | HP Smart Tank 530 Wireless All-in-One",
+       "url": "https://media.flixcar.com/f360cdn/hp-110303460-c08350270.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.flixcar.com",
+       "ref_id": "turn12search17",
+       "snippet": "جدول البيانات | الطابعة المتكاملة HP Smart Tank 530 Wireless ... | الخدمة والدعم | UC3C1E: خدمة الاستبدال القياسية لمدة 3 سنوات من HP للطابعة",
+       "title": "جدول البيانات | الطابعة المتكاملة HP Smart Tank 530 Wireless",
+       "url": "https://media.flixcar.com/f360cdn/hp-90109624-c06662335.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn12view0",
+       "snippet": "Total lines: 245",
+       "title": "HP Smart Tank 530 Wireless All-in-One | PC and Parts Lebanon - Online Computer Store",
+       "url": "https://www.bromlebnen.com/go/pcandparts.com/493955"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'$211'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "$211"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn13view0",
+       "snippet": "Total lines: 245",
+       "title": "HP Smart Tank 530 Wireless All-in-One | PC and Parts Lebanon - Online Computer Store",
+       "url": "https://www.bromlebnen.com/go/pcandparts.com/493955"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn13view1",
+       "snippet": "Total lines: 587",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RJYu73Oe_goOmhk9wwEBPJYhXpnFpXUC0WVrUt6dvsr_x8X4gOZ5VW_zujzYfPpbDhz5qrUzcc10cY0IgCIZlqRsLbU0GxET903WLWf3P5XRy86sGLZWm8xyodaHyQIXjgKapfR0ZXrfSQGoQTPOARSbeNUeP73ZcD6RHMIltnw",
+       "title": "HP Smart Tank 530 Wireless AlO 3in1, Print, Scan, Copy,22ppm Black,16ppm color, ADF, Bluetooth, Airprint, Duty Cycle 1000 pages - Tech Zone",
+       "url": "https://techzone.com.lb/product/hp-smart-tank-530-wireless-alo-3in1-print-scan-copy22ppm-black16ppm-color-adf-bluetooth-airprint-duty-cycle-1000-pages/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:pcandparts.com PC and Parts Lebanon prices VAT delivery shipping 11%",
+     "action": {
+      "type": "search",
+      "query": "site:pcandparts.com PC and Parts Lebanon prices VAT delivery shipping 11%"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "pcandparts.com",
+       "ref_id": "turn14search0",
+       "snippet": "logo or animation, and customize lighting, all via our MasterPlus+ ... series uses our SickleFlow 120 fans, with redesigned and enlarged",
+       "title": "MASTERLIQUID ML240 VIVID",
+       "url": "https://pcandparts.com/wp-content/uploads/cooler-master-ml240-vivid-liquid-cooler.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcandparts.com",
+       "ref_id": "turn14search1",
+       "snippet": "and lighting effects Redesigned and enlarged",
+       "title": "MASTERLIQUID ML240 VIVID",
+       "url": "https://pcandparts.com/wp-content/uploads/cooler-master-ml240-vivid-liquid-cooler.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn14view0",
+       "snippet": "Total lines: 245",
+       "title": "HP Smart Tank 530 Wireless All-in-One | PC and Parts Lebanon - Online Computer Store",
+       "url": "https://www.bromlebnen.com/go/pcandparts.com/493955"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn14view1",
+       "snippet": "Total lines: 245",
+       "title": "HP Smart Tank 530 Wireless All-in-One | PC and Parts Lebanon - Online Computer Store",
+       "url": "https://www.bromlebnen.com/go/pcandparts.com/493955"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'terms and conditions'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "terms and conditions"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn15view0",
+       "snippet": "Total lines: 245",
+       "title": "HP Smart Tank 530 Wireless All-in-One | PC and Parts Lebanon - Online Computer Store",
+       "url": "https://www.bromlebnen.com/go/pcandparts.com/493955"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn15view1",
+       "snippet": "Total lines: 245",
+       "title": "HP Smart Tank 530 Wireless All-in-One | PC and Parts Lebanon - Online Computer Store",
+       "url": "https://www.bromlebnen.com/go/pcandparts.com/493955"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "pcandparts.com",
+       "ref_id": "turn16view0",
+       "snippet": "Total lines: 212",
+       "title": "Shipping Options",
+       "url": "https://pcandparts.com/shipping-options/"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcandparts.com",
+       "ref_id": "turn16view1",
+       "snippet": "Total lines: 202",
+       "title": "How To Order",
+       "url": "https://pcandparts.com/how-to-order/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check Lebanese retailers for ink-tank printers with a scanner and verify which models are in stock under $250."
+    },
+    {
+     "type": "progress_message",
+     "text": "I found two Epson EcoTanks listed in stock for under $190 delivered. I’m checking one HP model with a document feeder in case you scan multi-page documents."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:20:51.864Z",
+     "received": "2026-12-05T14:22:55.596Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:20:51.828Z",
+ "finished": "2026-12-05T14:22:55.635Z"
+}

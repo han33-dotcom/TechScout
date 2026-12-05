@@ -17,7 +17,8 @@ Arabizi), and the 90 answers were graded blind in one pool. The protocol and its
   budget, in the right condition, on a link that works, and at the page's price. Picks whose pages the reader could not
   open count as not good. PARTIAL means safe but not fully what was asked.
 - **No claim from stage 1.** With 15 requests the ranges are wide, so stage 1 shows a direction only. Its trigger for
-  stage 2, set in the protocol before the runs, was met. Stage 2 is decided in Amendment 7.
+  stage 2, set in the protocol before the runs, was met. Stage 2 is decided in Amendment 7; its results are in
+  [stage-2/RESULTS.md](../stage-2/RESULTS.md).
 - **LebTech's numbers measure our harness, not LebTech.** 31 of its 40 turns got no answer, mostly because of a
   fault in our browser driver, now fixed (Amendment 7).
 

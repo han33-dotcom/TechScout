@@ -1,0 +1,807 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "S03",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "In Lebanon, which is the better buy for gaming on a PS5 and a PC: the LG UltraGear 27GS75Q or the Samsung Odyssey G5 27-inch (LS27CG510)? Please show me the prices of both.",
+   "reply": "**I’d choose the LG UltraGear 27GS75Q for mixed PS5 and PC gaming**, provided you can find it at a reasonable price. Its IPS panel and higher PC refresh rate make it the stronger all-round choice, especially for fast games. The Samsung is appealing if you prefer deeper blacks for dark games or can get it substantially cheaper.\n\n| Monitor | Lebanese price found | Availability |\n|---|---:|---|\n| **LG 27GS75Q-B** | **No public price found** | [Ayoub Computers](https://ayoubcomputers.com/lg-27-ultragear-qhd-200hz-1ms-g-sync-compatible-ips-gaming-monitor-27gs75q-b/) lists it as out of stock and asks customers to request a quote. |\n| **Samsung Odyssey G5 LS27CG510** | **$190–$250 in listings found** | [LebTech](https://lebtechlb.com/product/83381134-bb78-4d37-b6ba-bdc5d3006c47) reports $190 at Gamers Stop; [One Souq](https://onesouqlb.com/product/271868-samsung-27-odyssey-g5-cg510-qhd-flat) lists $250 at Phonefinity and Game Bros LB. Confirm the price and stock with the seller. |\n\nPrices checked **December 5, 2026**. Because I couldn’t verify an LG price, I can’t make a definitive value-for-money comparison.\n\nBoth are flat, 27-inch **1440p** monitors. The [LG](https://www.lg.com/hk_en/monitors/gaming/27gs75q-b/) runs at 180 Hz, or 200 Hz overclocked using DisplayPort; the [Samsung G51C](https://pcmasterlb.com/product/samsung-odyssey-g5-g51c-27-165hz-2k-gaming-monitor) runs at 165 Hz. On PC, the LG’s IPS panel is generally a safer choice for clear motion in fast games, while the Samsung’s VA panel offers higher contrast and deeper blacks. Actual response times depend on the monitor and its settings; their advertised 1 ms figures use different measurement methods.\n\nFor **PS5**, the LG’s extra refresh rate above 120 Hz won’t provide a benefit. Both are plausible choices for 1440p gaming, but ask the seller to confirm **1440p at 120 Hz over HDMI with a PS5** for the exact unit before buying. Also, don’t count on PS5 variable refresh rate: Sony specifies an HDMI 2.1 VRR-compatible display, while these are marketed around PC FreeSync support. [PlayStation’s display guidance](https://www.playstation.com/en-ph/ps5/ps5-features/)\n\nIf the LG becomes available close to the Samsung’s price, I’d buy the **LG**. If the Samsung’s $190 listing is confirmed and the LG costs considerably more, the **Samsung** is a good budget choice, particularly for single-player games in a dim room.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T11:58:22.796Z",
+   "replied_at": "2026-12-05T11:59:11.904Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon LG 27GS75Q price monitor ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon LG 27GS75Q price monitor",
+       "Lebanon Samsung LS27CG510 price 27 monitor",
+       "LG 27GS75Q Samsung LS27CG510 specifications PS5 1440p review"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news12",
+       "snippet": "Just note this monitor uses Samsung's budget QD-OLED panel and it's not the brightest.Key specs: 27-inch | 1440p | 240 Hz | 0.03 ms |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/p4mmVxwPzjfaZ2D54LFt_0mINPcZdTWrg4B8ehmZM7L3T0xOaXtxB7cXSLccPen-LSUhZS2B0nKcY7iWBxbT0ia69bO5pQBR5fxu2ZGC-mW-yS9a2JtJDl9G1XAe_eou",
+       "title": "As a life-long competitive Counter-Striker, these are the high-refresh rate gaming monitor deals I'm salivating over for Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/as-a-life-long-competitive-counter-striker-these-are-the-high-refresh-rate-gaming-monitor-deals-im-salivating-over-for-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news13",
+       "snippet": "From 5K OLED displays and ultrawide curved screens to budget-friendly 1080p monitors, we've tested them all - using professional-grade equipment to benchmark colors, HDR brightness,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DjmiZG0X9HP322aGzv6r5rG4NeOkO5rKITA-toHJFQSym9RGrcy8p4gSCJM2Vm_l1OjFAk8mlof6mOKEGYtED0t4wIxRd-Wa0XjwfYZeL0lFsRHQw7yknfjLFMVnrJTa",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news14",
+       "snippet": "32GS60QC-B | 32-inch | 1440p | 180 Hz: was $199.99 now $179.99 This LG screen comes in at a respectable 32 inches and with a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/h9PSbQxNd_7DBvPxjlYfr-Pe-GTW4qxKAw6gpBx_Tn5PlQvTl-60N3qSj-M5WFv80JeQx7JyEIwCi090J7qOuWkPWBjd0txW8loX6fXZ2Vin_oLrLLorRs_EThFDKX4P",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news15",
+       "snippet": "32GS60QC-B | 32-inch | 1440p | 180 Hz: was $199.99 now $179 This LG screen comes in at a respectable 32 inches and with a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PaRZxv7UqDv9y5o9ev3YS-UmHbElSUiwqoIg6DsqY3nFYDiKv2sqxNmzi4QjqWTZa9NLcdQzN9bFPo_125DpPzTMI6o7rub1DdrAM-aV6qgaB5hUZF4Q10Y4m_utKmfD",
+       "title": "Black Friday gaming monitor deals 2026",
+       "url": "https://www.pcgamer.com/black-friday-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news16",
+       "snippet": "This is an LG tandem WOLED panel, not Samsung QD-OLED. ... Especially as this will include next-gen (5th gen) versions that use an RGB-stripe subpixel",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Zc6kN-IRmjYXrgFzqPKPOhKbDB0d0fYFHBhhU0QeyeTjOeVgmLmI7v20mWNjL-FUDdKfbNwArizdWsU939XQNaEmfGu_TALnE5RDl1odNXhEH7R6bWVH4_krXrAj2tc6",
+       "title": "Upcoming OLED gaming monitors look to be cheaper, brighter, and just generally more awesome, so roll on 2027",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/upcoming-oled-gaming-monitors-look-to-be-cheaper-brighter-and-just-generally-more-awesome-so-roll-on-2027/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news17",
+       "snippet": "Odyssey G5 G50F 27-inch: was $279.99 now $169.99 This huge $110 saving makes the Samsung Odyssey G5 a real steal this Cyber Monday. ... Odyssey",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0VIQRJP07JY0l5lpuvLs0Keo4u9OvrG9VpdhaQEUUAP_xRNGskxpDV0AlX4ve_SpRs0bXjSOMRJrQXhGQGz5UsIiP8xIC8iblBq-kU4i-NO014itbYyY2rP-j21mCFGb",
+       "title": "Cyber Monday monitor deals 2026: huge discounts on displays from Samsung, LG, Alienware, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-monitor-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Listed as: Samsung Odyssey G5 27″ VA 165Hz 1ms QHD 2K Gaming Monitor With AMD FreeSync Premium - S27CG510EM As of 10 Nov 2026, the",
+       "title": "Samsung LS27CG510E 27\" Price in Lebanon - 3 Shops | LebTech",
+       "url": "https://lebtechlb.com/product/83381134-bb78-4d37-b6ba-bdc5d3006c47"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "The lowest price for Samsung 27″ Odyssey G5 CG510 QHD Flat in Lebanon today is $250 (≈ 22,375,000 LBP) at Phonefinity, compared across 2 Lebanese",
+       "title": "Samsung 27″ Odyssey G5 CG510 QHD Price in Lebanon — $250",
+       "url": "https://onesouqlb.com/product/271868-samsung-27-odyssey-g5-cg510-qhd-flat"
+      },
+      {
+       "type": "text_result",
+       "domain": "afifitani.com",
+       "ref_id": "turn0search2",
+       "snippet": "* SAMSUNG MONITOR 27INCH qhd 2k LS27CG510EMXUE $353 ... As a legacy retailer since 1970, we guarantee that every Samsung product you purchase from us",
+       "title": "Samsung Lebanon: Buy TVs & Appliances | Afif Itani",
+       "url": "https://afifitani.com/brand/samsung/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "VAT LG 32GN50R-B 32″ 165Hz Gaming (TAX included)32\"$238 compare 3 Cheapest of 3 · up to $329 Compare Ayoub Computers cheapest of 3 shops+2 LG+11%",
+       "title": "LG Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors?brand=LG"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn0search4",
+       "snippet": "# LG monitors in Lebanon ... LG LG 27GS60QC-B QHD 180Hz ... LG LG 27GR75Q-B 27\" 165Hz",
+       "title": "LG monitors in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/shop/monitors/lg"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcmasterlb.com",
+       "ref_id": "turn0search5",
+       "snippet": "Image: Samsung Odyssey G5 G51C 27\" 165Hz 2K Gaming Monitor ... Brand: Samsung Odyssey Model: S27CG510EM (G51C) Screen Size: 27\" (68cm) Resolution: 2560×1440 QHD (2K)",
+       "title": "Samsung Odyssey G5 G51C 27\" 165Hz 2K Gaming Monitor | PC Master Lebanon",
+       "url": "https://pcmasterlb.com/product/samsung-odyssey-g5-g51c-27-165hz-2k-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn0search6",
+       "snippet": "Samsung Odyssey G5 27″ VA 165Hz 1ms QHD 2K Gaming Monitor With AMD FreeSync Premium - S27CG510EM",
+       "title": "Samsung Odyssey G5 27-inch 165Hz QHD Gaming Monitor | IT Promax",
+       "url": "https://itpromax.store/ar/p/samsung-odyssey-g5-27-va-165hz-1ms-qhd-2k-gaming-monitor-with-amd-freesync-premi"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search7",
+       "snippet": "LG Dual Inverter Heat Pump Dryer 9KG from $889 4 stores · Ahmad Taleb LG UltraGear 27GS60QC 27\" Gaming Monitor from $319 3 stores ·",
+       "title": "LG Prices in Lebanon (Dec 2026) — 766 Compared | One Souq",
+       "url": "https://onesouqlb.com/brand/lg"
+      },
+      {
+       "type": "text_result",
+       "domain": "thetechvault-lb.com",
+       "ref_id": "turn0search8",
+       "snippet": "AVAILABLE Image: Samsung Odyssey G5 27″ VA 165Hz 1ms QHD 2K Gaming Monitor With AMD FreeSync Premium - S27CG510EM View technology ... ### Samsung Odyssey",
+       "title": "Computers, Gaming & Tech Store Lebanon | TTV",
+       "url": "https://thetechvault-lb.com/shop?q=Samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn0search9",
+       "snippet": "# LG 27\" UltraGear QHD 200Hz 1ms G-Sync Compatible IPS Gaming Monitor | 27GS75Q-B ... Verified Marketplace Free Delivery Lebanon Returns & Refunds Covered",
+       "title": "LG 27\" UltraGear QHD 200Hz 1ms G-Sync Compatible IPS Gaming Monitor | 27GS75Q-B | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-27-ultragear-qhd-200hz-1ms-g-sync-compatible-ips-gaming-monitor-27gs75q-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn0search10",
+       "snippet": "LG 27\" UltraGear 1000R curved gaming monitor, QHD, 1ms (GtG), 180Hz$273.75 ... Lebanon's trusted electronics store.",
+       "title": "Monitors | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/collections/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "gamingreviewed.com",
+       "ref_id": "turn0search11",
+       "snippet": "LG UltraGear 27GS75Q: best 1440p monitor for PS5",
+       "title": "Best Monitor for PS5 in India (2026) | GamingReviewed",
+       "url": "https://gamingreviewed.com/reviews/best-monitor-for-ps5-india"
+      },
+      {
+       "type": "text_result",
+       "domain": "files.bbystatic.com",
+       "ref_id": "turn0search18",
+       "snippet": "Product image: LG UltraGear 27GS75Q-B.AUS gaming monitor, shown from the front at a slightly elevated perspective.",
+       "title": "# HOME ENTERTAINMENT",
+       "url": "https://files.bbystatic.com/jumWZPofvvHA4a23sa/bXg%3D%3D/Specification%2BSheet#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn-files.myshopline.com",
+       "ref_id": "turn0search19",
+       "snippet": "# Monitor Price List – Global Cybermind Technologies Pte Ltd ... | LG ULTRAGEAR GAMING 27GS75Q | 27\" | IPS | 2560x1440 | 200Hz |",
+       "title": "LCD Pricelist (DEC).xlsx",
+       "url": "https://cdn-files.myshopline.com/file/store/1699507075863/LCD-33.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.krefel.be",
+       "ref_id": "turn0search20",
+       "snippet": "| 1 | Supplier’s name or trade mark | LG Electronics | | ... | 2 | Model identifier | 27GS75Q | | ... |",
+       "title": "# Product Information Sheet",
+       "url": "https://media.krefel.be/sys-master/productFiches/41011001_20250131153026.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lge.co.kr",
+       "ref_id": "turn0search21",
+       "snippet": "LG 울트라기어 ... QHD(2560×1440) 해상도로 환상적인 화질과 응답속도 1ms대(GtG) 빠른 반응속도로 게임의 몰입감이 한차원 상승 ... ※ 27GS75Q, 27GS85Q는 오버클럭 시 최대 200Hz 지원",
+       "title": "LG 울트라기어  \n게이밍모니터\n\n완벽한 승리의 조건\n\n2024 대한민국 브랜드 명예의 전",
+       "url": "https://www.lge.co.kr/kr/ebook/2024/august/pc_himart/catImage/426/202408_pc_himart_catalogue.pdf#page=46"
+      },
+      {
+       "type": "text_result",
+       "domain": "student.thsamsungcampaign.com",
+       "ref_id": "turn0search22",
+       "snippet": "Samsung monitor lineup comparison page with multiple product families and specifications. ... - Odyssey: LS27CG510EEXXT, LS32CG510EEXXT, LS24AG320NEXXT, LS27AG320NEXXT",
+       "title": "Samsung monitor lineup comparison page with multiple product families and specifications.",
+       "url": "https://student.thsamsungcampaign.com/leaflet/AW-AC-Catalog-2024_Q1.pdf#page=40"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn0search23",
+       "snippet": "# Samsung – Gaming Monitor Odyssey G51C ... - Artikelnummer: LS27CG510EUXEN",
+       "title": "# Samsung – Gaming Monitor Odyssey G51C",
+       "url": "https://images.samsung.com/is/content/samsung/assets/de/display/pdf/Datenblatt_Monitor_B2C_Odyssey-Gaming-Monitor-G51C_S27CG510EUXEN.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube24",
+       "snippet": "# LG Ultragear 27GS75Q Unboxing & Comparison with the LG 27GN800 (PS5 Test in Call of Duty) ... #lg #playstation5 #monitor #unboxing #review",
+       "title": "LG Ultragear 27GS75Q Unboxing & Comparison with the LG 27GN800 (PS5 Test in Call of Duty) - YouTube",
+       "url": "https://www.youtube.com/watch?v=9ITtTHWEIq8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "Hey, I got the LG 27GS75Q-B for my PS5 to play warzone on 1440 and 120hz, and also to work on a MacBook, anyone has",
+       "title": "Hey, I got the LG 27GS75Q-B for my PS5 to play warzone on 1440 and 120hz, and also to work on a MacBook, anyone has the best settings and color configuration? Thanks",
+       "url": "https://www.reddit.com/r/buildapc/comments/1m8d8wt/hey_i_got_the_lg_27gs75qb_for_my_ps5_to_play/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube26",
+       "snippet": "# LG UltraGear 27GS75Q-B 🖥️ | ¿Monitor 1440p 200Hz BARATO? ... Today we're reviewing the LG Ultragear 27GS75Q monitor.",
+       "title": "LG UltraGear 27GS75Q-B 🖥️ | ¿Monitor 1440p 200Hz BARATO? 🔥 IPS con Overdrive y G‑Sync Compatible - YouTube",
+       "url": "https://www.youtube.com/watch?v=EzsfjYU1VVw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "The SAMSUNG 32-Inch Odyssey G50D is now cheaper ($299) than the Samsung 27\" one ($350) and I compared it to this exact model LG and",
+       "title": "LG 27GS75Q-B UltraGear 27inch monitor - Is this a good option?",
+       "url": "https://www.reddit.com/r/Monitors/comments/1mhu0hq/lg_27gs75qb_ultragear_27inch_monitor_is_this_a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit28",
+       "snippet": "Here is how usually work in this price category, if you buy 180Hz monitor it's good for \\~165Hz without any problem, if you use it",
+       "title": "LG 27GS75Q 1440p Monitor",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1e53kzp/lg_27gs75q_1440p_monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit29",
+       "snippet": "I am leaning towards the LG 27GS85Q rather than the 27GS75Q. ... Do you know if the 27GS85Q will achieve 1440p at 120hz consistently on",
+       "title": "Ultra gear 27GS75Q Vs 27GS85Q-B",
+       "url": "https://www.reddit.com/r/Monitors/comments/1ib4jm7/ultra_gear_27gs75q_vs_27gs85qb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "Hello, i just wanna say something about this monitors since i couldnt find proper review for it, and there were tons of reddit discussion ppl",
+       "title": "27GS75Q highly recommend",
+       "url": "https://www.reddit.com/r/Monitors/comments/1g8wpjq/27gs75q_highly_recommend/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit31",
+       "snippet": "Hey, I got the LG 27GS75Q-B for my PS5 to play warzone on 1440 and 120hz, and also to work on a MacBook, anyone has",
+       "title": "LG 27GS75Q-B",
+       "url": "https://www.reddit.com/r/buildapcmonitor/comments/1m8chwo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit32",
+       "snippet": "LG UltraGear 27GS75Q-B - 220$ ... If you think to buy LG monitor, the best model is 27gs85q.",
+       "title": "Confused with choosing monitor for first pc",
+       "url": "https://www.reddit.com/r/Monitors/comments/1qeo0mz/confused_with_choosing_monitor_for_first_pc/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit33",
+       "snippet": "I have a 1080p 144Hz TN panel LG Ultragear. It's very old now, like 6+ years old, and I want a bigger, higher res display,",
+       "title": "Best budget 1440p 27\" IPS monitor for PS5 and PC?",
+       "url": "https://www.reddit.com/r/Monitors/comments/1ntcbc4/best_budget_1440p_27_ips_monitor_for_ps5_and_pc/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit34",
+       "snippet": "1) SAMSUNG 27\" Odyssey G5 (G50D) IPS 2K HDR400 180hz 1ms AMD FreeSync w/ Adjustable Stand - Black 2) LG UltraGear 27GS75Q 27\" IPS 2K",
+       "title": "What is the best 2K 27\" IPS display out of those two ?",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1md6yp2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit35",
+       "snippet": "My old 165hz monitor broke and i need to buy a new one atleast 165hz budget 150euros 1080p ... I just bought LG UltraGear 27GS75Q-B.",
+       "title": "What monitor should i buy",
+       "url": "https://www.reddit.com/r/pcmasterrace/comments/1qmg413/what_monitor_should_i_buy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit36",
+       "snippet": "Not sure what’s happening this is an LG UltraGear 27GS75Q ... I just got a ps5 pro using the hdmi that came with ... I",
+       "title": "Am I doing something wrong?",
+       "url": "https://www.reddit.com/r/Monitors/comments/1nol15l"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit37",
+       "snippet": "I bought this LG 27GS75Q-B as an open box from Best Buy - $145 after tax vs. their typical pre-tax price of $240. ... i",
+       "title": "Display Model - Worth the Risk?",
+       "url": "https://www.reddit.com/r/PcBuild/comments/1oq2so1/display_model_worth_the_risk/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news38",
+       "snippet": "HDMI forum VRR: This is supported by both the PS5 and Xbox Series X, and is an official part of the HDMI 2.1 spec. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PAWfnsMyWOQA6HOjXD_waYuLDVMfrqYfvKWDlNKs4EC5pYFCk8txxaHkMysmO3DY533S09NGtBSSyMo-uD0hghSV2po_y292Epjsym9EIjPX0ENPfH776Cqg3Z_PriIL",
+       "title": "The best gaming TV for all budgets, all real-world tested by our experts.",
+       "url": "https://www.techradar.com/televisions/the-best-gaming-tv-for-all-budgets-all-real-world-tested-by-our-experts"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn0news39",
+       "snippet": "✅ You want something stylish: Out of all the screen's we've tested, Samsung's 1440p display is one of the best looking. ... Admittedly, pairing the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5fH9BPty-LBNMLxxYrfnednz25pNiZQ7hUAyhcKo2WgsHh548_CS2InFIDOd6vQBpel8XWpXptrF-LWdf_E1lCRwV-2MUklfySHIcNLjszPtP_rN6FR4wG63pHuL1SkX",
+       "title": "The best monitor for PS5 2026: high spec screens for the OG and Pro",
+       "url": "https://www.gamesradar.com/best-ps5-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news40",
+       "snippet": "The 27-inch PlayStation gaming monitor impresses thanks to its elegant design, vibrant picture quality, smooth performance, and PS5-centric features. ... The only two real negatives",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0GN4OqYNrxkP2XJrijWHo3LRqJGXO4fd8J9xBfotHsFfZRr5_GHoqfQk-c5Kym2soPzl9CuNYyGJEFteHC8I9WueOQVIBMhRCjz8_EqS2HPO_IJxETb9js90WP_F0eCp",
+       "title": "PlayStation's 27-inch gaming monitor is perfect for PS5 and PC gamers - here's why",
+       "url": "https://www.tomsguide.com/gaming/playstation/playstation-27-gaming-monitor-review"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"27GS75Q\" Lebanon price $ ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"27GS75Q\" Lebanon price $",
+       "\"27GS75Q-B\" \"Lebanon\" price",
+       "site:lg.com 27GS75Q 180 200 HDMI specifications",
+       "site:samsung.com LS27CG510EM specifications hdmi 1440 120"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search0",
+       "snippet": "27GS75Q-B ... Verified Marketplace Free Delivery Lebanon Returns & Refunds Covered",
+       "title": "LG 27\" UltraGear QHD 200Hz 1ms G-Sync Compatible IPS Gaming Monitor | 27GS75Q-B | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-27-ultragear-qhd-200hz-1ms-g-sync-compatible-ips-gaming-monitor-27gs75q-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search12",
+       "snippet": "- Artikelnummer: LS27CG510EUXEN ... - Anschlüsse: 1x Display Port, 2x HDMI",
+       "title": "# Samsung – Gaming Monitor Odyssey G51C",
+       "url": "https://images.samsung.com/is/content/samsung/assets/de/display/pdf/Datenblatt_Monitor_B2C_Odyssey-Gaming-Monitor-G51C_S27CG510EUXEN.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search1",
+       "snippet": "* Image: HDMI icon. ... 27 ... 180 200 (O/C)",
+       "title": "27” UltraGear™ QHD IPS gaming monitor | 1ms (GtG), 180Hz (O/C 200Hz), HDR10 - 27GS75Q-B | LG Hong Kong",
+       "url": "https://www.lg.com/hk_en/monitors/gaming/27gs75q-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search2",
+       "snippet": "Image: LG 27” UltraGear™ QHD IPS 180Hz (O/C 200Hz) gaming monitor | 1ms (GtG), HDR10, front view, 27GS75Q-B, thumbnail 0",
+       "title": "27” UltraGear™ QHD IPS 180Hz (O/C 200Hz) gaming monitor | 1ms (GtG), HDR10",
+       "url": "https://www.lg.com/np/consumer-monitors/lg-27gs75q-b"
+      },
+      {
+       "type": "text_result",
+       "domain": "rakhys.com",
+       "ref_id": "turn1search3",
+       "snippet": "إل جي شاشة الألعاب Ultra Gear‏ 27GS75Q‏، 27 بوصة، 1440p‏، 180Hz، زمن استجابة 1ms، شاشة IPS، HDR‏ 10، متوافقة مع NVIDIA G-Sync و AMD FreeSync،",
+       "title": "إل جي 27 بوصة - 27GS75Q | Rakhys",
+       "url": "https://rakhys.com/ar/products/lg-27-inch-27gs75q-VC_1565543"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search4",
+       "snippet": "* Image: Front view of 27” Gaming Monitor UltraGear™ QHD IPS 180Hz (O/C 200Hz) | 1ms (GtG), HDR10 27GS75Q-B ... * HDMI",
+       "title": "27” Gaming Monitor UltraGear™ QHD IPS 180Hz (O/C 200Hz) | 1ms (GtG), HDR10 - 27GS75Q-B | LG Indonesia",
+       "url": "https://www.lg.com/id/monitor/gaming/27gs75q-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search5",
+       "snippet": "Image: Front view of 27” LG UltraGear™ QHD IPS Gaming Monitor, 180Hz (O/C 200Hz), 1ms (GtG), HDR10, Black 27GS75QN-B ... Image: LG UltraGear Gaming Monitor",
+       "title": "27” UltraGear gaming monitor 27GS75QN-B | LG UK",
+       "url": "https://www.lg.com/uk/monitors/gaming/27gs75qn-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search13",
+       "snippet": "<tr><td>Artikelnummer</td><td>LS27CG510EUXEN</td></tr> ... <tr><td>HDMI</td><td>1x</td></tr>",
+       "title": "# Technische Daten",
+       "url": "https://images.samsung.com/is/content/samsung/assets/de/display/pdf/Datenblatt_Monitor_B2C_Odyssey-Gaming-Monitor-G51C_S27CG510EUXEN.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search14",
+       "snippet": "| 項目 | 27GS85Q-B | 32GS75Q-B | 27GS65F-B | 24GS65F-B | 27GS60QC-B | 27GS50F-B | 24GS50F-B | ... | コントラスト比 | 1,000:1 | 1,200:1 |",
+       "title": "LG_UltraGear_catalog_H1_H4_A3",
+       "url": "https://www.lg.com/content/dam/channel/wcms/jp/catalog/pdf/202410_monitor_ultragear.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search6",
+       "snippet": "Image: Front view of 27インチUltraGear™ WQHD IPS 180Hzゲーミングモニター | 1ms（GTG）、HDR 10 27GS75Q-B ... * 180Hz（O/C 200Hz）リフレッシュレート",
+       "title": "〖公式〗27GS75Q-B | モニター | LG Japan",
+       "url": "https://www.lg.com/jp/monitors/gaming-monitors/27gs75q-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ormpc.com",
+       "ref_id": "turn1search7",
+       "snippet": "Estimated Price LBP 333,507,270 ... Image: LG 27GS75Q-B -27inch Ultragear QHD (2560x1440) Gaming Monitor, 1ms(GTG), 180Hz (O/C 200Hz), IPS, NVIDIA G-SYNC Compatible, AMD FreeSync, HDR10,",
+       "title": "Buy Developer PC Build 10 | Only LBP 333,507,270 | OrmPC Lebanon",
+       "url": "https://ormpc.com/lb/pc/developer-pc/developer-pc-build-10"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search8",
+       "snippet": "Image: Front view of 27” monitor gamingowy UltraGear™ QHD IPS 200 Hz | 1ms (GtG), HDR10 27GS75Q-B",
+       "title": "27” monitor gamingowy UltraGear™ QHD IPS 200 Hz | 1ms (GtG), HDR10 - 27GS75Q-B | LG Polska",
+       "url": "https://www.lg.com/pl/monitory/ultragear-gaming/27gs75q-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search9",
+       "snippet": "* HDMI (версия HDCP) ... 48~180Гц ... Разгон (OC) : 48 ~ 200Гц",
+       "title": "27-дюймовый игровой монитор UltraGear™ QHD IPS с частотой обновления 180Hz (разгон 200Hz) | 1ms (GtG), HDR10 | LG Россия",
+       "url": "https://www.lg.com/ru/monitors/lg-27gs75q-b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search15",
+       "snippet": "| モデル名(型番) | | **27GR75Q-B** | ... | 垂直走査周波数 | | HDMI: 48-144Hz, DisplayPort: 48-165Hz |",
+       "title": "■主な仕様\n\n<table id=\"e1\">\n\n| 項目 | 詳細項目 | 仕様 |\n|---|--",
+       "url": "https://www.lg.com/content/dam/channel/wcms/jp/press-release/pdf/20230531-lg-ultragear-ips-1ms-27gr75q.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search10",
+       "snippet": "ТАК (200 Гц @ DP OC) ... * HDMI (версія HDCP)",
+       "title": "27-дюймовий ігровий монітор UltraGear™ QHD IPS 180Hz (O/C 200Hz) | 1 мс (GtG), HDR10 | LG Україна",
+       "url": "https://www.lg.com/ua/monitors/lg-27gs75q-b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search11",
+       "snippet": "Image: Monitor Gamingowy LG UltraGear 27GS75Q-B przedstawia wymiary w widoku z przodu i z boku, mierząc 613.5 mm szerokości, 371.6 mm wysokości wyświetlacza, 467.7 -",
+       "title": "27” monitor gamingowy UltraGear™ QHD IPS 200 Hz | 1ms (GtG), HDR10 - 27GS75Q-B | LG Polska",
+       "url": "https://www.lg.com/pl/monitory/ultragear-gaming/27gs75q-b/lgsubscribe/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search16",
+       "snippet": "<tr><td>Frame Rate</td><td>Max 165Hz</td><td>Max 240Hz</td><td>Max 175Hz</td><td>Max 144Hz</td></tr> ... <tr><td>Resolution</td><td>3,840 x 2,160</td><td>5,120 x 1,440</td><td>3,440 x 1,440</td><td>3,",
+       "title": "Q4 Oct_Dec 23_CE_Cat_P74-75_MWO_Monitor_14p_OK_CR",
+       "url": "https://images.samsung.com/is/content/samsung/assets/th/microsite/ce/catalog/2023/q4/v2-Q4Oct_Dec23_CE_Cat_P74-79_MWO_Monitor_14p_OK_CR.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search17",
+       "snippet": "LG Electronics 27GS75Q",
+       "title": "ENERG\n\nLG Electronics  27GS75Q\n\nA\nB\nC\nD\nE\nF\nG\n\nF",
+       "url": "https://www.lg.com/es/lgecs.downloadFile.ldwf?DOC_ID=20240208211094&FILE_NAME=27GS75Q_EU+new+Erp+label%7F%5B20240208091744084%5D.pdf&GSRI_DOC=GSRI&ORIGINAL_NAME_b1_a1=27GS75Q_EU+new+Erp+label%7F.pdf&SPEC_DOWNLOAD=N&TC=DwnCmd#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 6352",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/9fGyJVS4Qy9B5TkXuZwUPAfyT2HFh-C4t379qsaTGxvzdGqLCd_gsTqLCe4AItegM54orLcKCU7H_T1GBPzZJdpQk9aI5Bzteh4YVeVq_aJiwYMufpo2Wg06mU9SeVlEt06mPKvIaGx7WWpRzM13RkmtTdc9M5DyjZ8vxVbBDPW4sp-vjlskTAoN2xNluA0a",
+       "title": "LG 27\" UltraGear QHD 200Hz 1ms G-Sync Compatible IPS Gaming Monitor | 27GS75Q-B | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-27-ultragear-qhd-200hz-1ms-g-sync-compatible-ips-gaming-monitor-27gs75q-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcmasterlb.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 249",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/n4u5y-AMR9aOGpQl7ueIYMY8osKbDSzUWv9owuYbxV6WNHdCbGm1HhSjUi4ydLK0n1HqANsvirihZZ4hCL71Sr8yfvMOjmbKKJMCZYg9WpEOVUqfUmadijCPUA9VvCF_",
+       "title": "Samsung Odyssey G5 G51C 27\" 165Hz 2K Gaming Monitor | PC Master Lebanon",
+       "url": "https://pcmasterlb.com/product/samsung-odyssey-g5-g51c-27-165hz-2k-gaming-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 140",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nZ7j4L-3UU_lLuh_MCp8vrsRUMtiNvW9Cy_NsEjEvwXtn_YnXbmsqyD26wAL7VhqmOWCTr9uL6b-lkE_GpHrZLMFSbwWh-_w4nbgYgJctKCkJV-RPPDLLcYN6fMsk6Q677dEtBk2_5G_KU9wwR1n2TM4WAZORomf0FQ3sODvJ9ooix1Ya3Dsjky1gyKgce4UYRahiO7y13q4OCNqYkYF5A",
+       "title": "Samsung LS27CG510E 27\" Price in Lebanon - 3 Shops | LebTech",
+       "url": "https://lebtechlb.com/product/83381134-bb78-4d37-b6ba-bdc5d3006c47"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1view3",
+       "snippet": "Total lines: 196",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/oAuHnzRCvqT4ZfbWQrHF7RvfRq5PMqFduQGQ0IhNTu7-YFpTOobIMkGxmN5RRL5UoybfTUpMk3NYmPytFe7g5to4jZgAgNNTeJl1jiMRI5ZjVnagsAYPXL5Qv2iTvG7O",
+       "title": "Samsung 27″ Odyssey G5 CG510 QHD Price in Lebanon — $250",
+       "url": "https://onesouqlb.com/product/271868-samsung-27-odyssey-g5-cg510-qhd-flat"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:samsung.com \"LS27CG510EM\" hdmi 1 VA ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:samsung.com \"LS27CG510EM\" hdmi 1 VA",
+       "site:playstation.com PS5 VRR HDMI 2.1 1440p 120hz",
+       "\"27GS75Q\" \"Lebanon\" \"$\" monitor"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "blog.playstation.com",
+       "ref_id": "turn2search0",
+       "snippet": "HDMI 2.1 supports 4K 120Hz, but HDMI 2.1-compatible 4K TVs have not yet fully penetrated the market. ... PS5 hardware supports Variable Refresh Rate (VRR)",
+       "title": "PS5: The Ultimate FAQ – PlayStation.Blog",
+       "url": "https://blog.playstation.com/2020/11/09/ps5-the-ultimate-faq/"
+      },
+      {
+       "type": "text_result",
+       "domain": "blog.playstation.com",
+       "ref_id": "turn2search1",
+       "snippet": "HDMI 2.1 supports 4K 120Hz, but HDMI 2.1-compatible 4K TVs have not yet fully penetrated the market. ... PS5 hardware supports Variable Refresh Rate (VRR)",
+       "title": "PS5: The Ultimate FAQ – PlayStation.Blog",
+       "url": "https://blog.playstation.com/2020/11/09/ps5-the-ultimate-faq/comment-page-14/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search2",
+       "snippet": "If you’re playing a game with a higher native resolution (such as 4K), you may benefit from improved anti-aliasing through supersampling down to 1440p output.",
+       "title": "PS5 features | Discover new ways to play on PlayStation 5",
+       "url": "https://www.playstation.com/en-ph/ps5/ps5-features/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search3",
+       "snippet": "If you’re playing a game with a higher native resolution (such as 4K), you may benefit from improved anti-aliasing through supersampling down to 1440p output.",
+       "title": "PS5 features | Discover new ways to play on PlayStation 5",
+       "url": "https://www.playstation.com/en-vn/ps5/ps5-features/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search4",
+       "snippet": "* If your PlayStation®VR2 is connected and your TV is set to 8K output, your VR headset can't display video. ... The PS5 console supports",
+       "title": "How to change PS5 console resolution",
+       "url": "https://www.playstation.com/en-ph/support/hardware/ps5-4k-resolution-guide/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search5",
+       "snippet": "Even if you set ALLM to Off, it automatically switches to low-latency mode when you're using VRR output. ... If there is an HDMI port",
+       "title": "How to change PS5 console resolution",
+       "url": "https://www.playstation.com/en-ca/support/hardware/ps5-4k-resolution-guide/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search6",
+       "snippet": "Find out how to enable 4K resolution and adjust video output settings on your PlayStation®5 console. ... View details about the connected HDMI device's resolution,",
+       "title": "How to change PS5 console resolution",
+       "url": "https://www.playstation.com/en-id/support/hardware/ps5-4k-resolution-guide/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search7",
+       "snippet": "Hier erfährst du, wie du die 4K-Auflösung aktivieren und die Videoausgabe-Einstellungen auf deiner PlayStation®5-Konsole anpassen kannst. ... Lass dir Details über die Auflösung des angeschlossenen",
+       "title": "So änderst du die Auflösung auf einer PS5-Konsole",
+       "url": "https://www.playstation.com/de-de/support/hardware/ps5-4k-resolution-guide/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search8",
+       "snippet": "If you’re playing a game with a higher native resolution (such as 4K), you may benefit from improved anti-aliasing through supersampling down to 1440p output.",
+       "title": "PS5 features | Discover new ways to play on PlayStation 5",
+       "url": "https://www.playstation.com/en-ca/ps5/ps5-features/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search9",
+       "snippet": "※ PS5で1440p映像出力を行うには、1440p/60Hz、または1440p/60Hzおよび120Hzに対応したテレビまたはPCモニターが必要です。 ... PS5本体で可変リフレッシュレート（VRR）をオンにすることで、HDMI 2.1 VRR対応のテレビやPCモニターにおいて、本機能対応のPlayStation5ゲームのビジュアルパフォーマンスを向上することができます。",
+       "title": "PS5の機能 | PlayStation 5で実現された新たなゲームの楽しみ方をチェック",
+       "url": "https://www.playstation.com/ja-jp/ps5/ps5-features/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search10",
+       "snippet": "Descubre cómo activar la resolución 4K y modificar los ajustes de salida de vídeo en tu consola PlayStation®5. ... Vea detalles sobre la resolución del",
+       "title": "Cómo cambiar la resolución en una consola PS5",
+       "url": "https://www.playstation.com/es-es/support/hardware/ps5-4k-resolution-guide/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search11",
+       "snippet": "* HDMI-Videoausgabe in 1440p auf PS5 erfordert einen Fernseher oder PC-Monitor, der 1440p/60 Hz oder 1440p/60 Hz und 120 Hz unterstützt. ... Damit kann deine",
+       "title": "PS5-Features | Entdecke neue Spielmöglichkeiten für PlayStation 5",
+       "url": "https://www.playstation.com/de-de/ps5/ps5-features/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search12",
+       "snippet": "## 1. Insert the horizontal stand feet into the hole in the grooves of the PlayStation®5 console. ... <visual_element id=\"e2\"> ... Connect the HDMI cable",
+       "title": "# Let’s get started",
+       "url": "https://www.playstation.com/content/dam/global_pdc/pt-pt/corporate/support/manuals/ps5-docs/2100ab/CFI-21XX_PS5_Instruction_Manual_Web%24pt-pt.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search13",
+       "snippet": "PlayStation®5 console ... <tr><td>Storage</td><td>825 GB Custom SSD*1*2</td></tr> ... Included HDMI cable and USB cable",
+       "title": "CFI-1115B",
+       "url": "https://www.playstation.com/content/dam/global_pdc/en/corporate/support/manuals/ps5-docs/1000b-digital-edition/EN_FR_ES_AMER_CFI-1115B_Safety_Guide_Web.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search14",
+       "snippet": "PlayStation®5 console ... <tr><td>Input/output*²</td><td>USB Type-A port (Hi-Speed USB)<br>USB Type-A port (SuperSpeed USB 10Gbps) ×2<br>USB Type-C® port (SuperSpeed USB 10Gbps)</td></tr> ... <tr><td>",
+       "title": "CFI-1002B",
+       "url": "https://www.playstation.com/content/dam/global_pdc/en/corporate/support/manuals/ps5-docs/1000b-digital-edition/ANZ_PS5_Digital_Web_Safety_Guide_ENG.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search15",
+       "snippet": "<th>PlayStation®5 Digital Edition console</th> ... <td>220–240 V ~ 1.65 A<br>50/60 Hz</td> ... 2.5 kg</td> ... *3 Use the included HDMI cable.",
+       "title": "Specifications",
+       "url": "https://www.playstation.com/content/dam/global_pdc/en-gb/corporate/support/manuals/ps5-docs/2100ab/CFI-21XX_PS5_Instruction_Manual_Web%24en-gb.pdf#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search16",
+       "snippet": "PlayStation®5 console ... Input/output*2 | USB Type-A port (Hi-Speed USB) ... Bluetooth® 5.1 ... *3 Use the included HDMI cable.",
+       "title": "PlayStation®5 Digital Edition",
+       "url": "https://www.playstation.com/content/dam/global_pdc/en-gb/corporate/support/manuals/ps5-docs/1000b-digital-edition/CFI-10XXB_PS5_Safety_Guide%24en-gb.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.playstation.com",
+       "ref_id": "turn2search17",
+       "snippet": "## 1. ... **Connection diagram — rear view of PlayStation 5 console and display** The diagram shows the rear of the PS5 console, a display,",
+       "title": "CFI-7019",
+       "url": "https://www.playstation.com/content/dam/global_pdc/en/corporate/support/manuals/ps5-docs/7000/CFI-7019_PS5_Quick_Start_Guide_Web%24en.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamers-stop.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 239",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QNMIjj0hX28Z9TKMXKOgsmfPygmT0hR8fTtrBX_cBnUz4Qe7aikIz7b1XVWGSau0tiei4d2NSwunBLVhgEm9jLKM2igjCT9BCSwKofNVg1KXAhc3oclF1-mqcz07J1KY-bQgEXV7UefIoLKRV0qBnpWmZufvUyhL53xlQCryC_yo56-W72QV6iO6Iqjntqgf",
+       "title": "Samsung Odyssey G5 27″ VA 165Hz 1ms QHD 2K Gaming Monitor With AMD Fre",
+       "url": "https://www.gamers-stop.com/products/samsung-odyssey-g5-27-va-165hz-1ms-qhd-2k-gaming-monitor-with-amd-freesync-premium-s27cg510em"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn2view1",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'$'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "$"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 1248",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qMC7Ziho2mDRWCkpu6aSD7-3zO0xWI_joy7G5DZPAbm6dXiQLvwte-4UmGpX-n39JXV1c4J08anDssC_BCweVOogoiScsJc6yMZa-Ka2Aq8K_ZgQB7Cys1cBh-S8Q1J67V2spOLrz0ZPKfqVgqak2kop8QAOiNEYyoC2w6oFf2ls-xxNb9CxpncWLDpp8it9",
+       "title": "27” UltraGear™ QHD IPS gaming monitor | 1ms (GtG), 180Hz (O/C 200Hz), HDR10 - 27GS75Q-B | LG Hong Kong",
+       "url": "https://www.lg.com/hk_en/monitors/gaming/27gs75q-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 172",
+       "title": "# Samsung – Gaming Monitor Odyssey G51C",
+       "url": "https://images.samsung.com/is/content/samsung/assets/de/display/pdf/Datenblatt_Monitor_B2C_Odyssey-Gaming-Monitor-G51C_S27CG510EUXEN.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamers-stop.com",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 238",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1RHzYIE1sTfP6FeoHb42oLYcf1ZJEFX60vmyDbGuFlysY1ZJcTWQjSk6xxp1KDC5v_CaAFdo2xUc2Cj3WxEn9dhd6phPjHxe__D9v_NyOGsdPWQCiCfX2p8Woi4q9XmbskH2RKAfdLXYp8iESbAHnZhXcu_hKxG2bk883uPfDuCOQwFSOMHVv8DhG0Brfipt",
+       "title": "Samsung Odyssey G5 27″ VA 165Hz 1ms QHD 2K Gaming Monitor With AMD Fre",
+       "url": "https://www.gamers-stop.com/products/samsung-odyssey-g5-27-va-165hz-1ms-qhd-2k-gaming-monitor-with-amd-freesync-premium-s27cg510em"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcmasterlb.com",
+       "ref_id": "turn3view3",
+       "snippet": "Total lines: 249",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/G8O40E336WZRzIQjrD9NTmHpRXzjZMOqNQ9pw-vHWJKV1tjjhafcFNiQge5huTFur15qWF20gqLxAGse2NI6yxtsOeQ62H6FnLmfyZ8wxv37NZd03OBQBd4I-2pphj0S",
+       "title": "Samsung Odyssey G5 G51C 27\" 165Hz 2K Gaming Monitor | PC Master Lebanon",
+       "url": "https://pcmasterlb.com/product/samsung-odyssey-g5-g51c-27-165hz-2k-gaming-monitor"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll compare their gaming performance and check current Lebanese prices and availability for the exact models."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T11:58:22.796Z",
+     "received": "2026-12-05T11:59:11.904Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T11:58:22.755Z",
+ "finished": "2026-12-05T11:59:11.941Z"
+}

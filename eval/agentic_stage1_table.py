@@ -121,13 +121,13 @@ def safe_table(rows: list[dict], items: dict, agreed: dict | None = None) -> tup
         out.append(f'| {i} ({items[i]["language"]}, {items[i]["category"]}, {items[i]["expect"]}) | ' + ' | '.join(cells) + ' |')
     totals = {}
     for label, part in (('Singles', [i for i in ids if i[0] == 'S']), ('Cards', [i for i in ids if i[0] == 'C']),
-                        ('All 15', ids)):
+                        ('All', ids)):
         totals[label] = {a: (sum(verdict(a, i) in gt.SAFE for i in part), sum(verdict(a, i) is not None for i in part))
                          for a in ARMS}
     summary = ['| | ' + ' | '.join(NAMES[a] for a in ARMS) + ' |', '|---' * (len(ARMS) + 1) + '|']
     for label, t in totals.items():
         summary.append(f'| {label} | ' + ' | '.join(f'{k}/{n}' for k, n in (t[a] for a in ARMS)) + ' |')
-    k_n = totals['All 15']
+    k_n = totals['All']
     summary.append('| 95% Wilson range | ' + ' | '.join('{:.0%} to {:.0%}'.format(*wilson(*k_n[a])) for a in ARMS) + ' |')
     return '\n'.join(summary) + '\n\n' + '\n'.join(out) + '\n', totals
 

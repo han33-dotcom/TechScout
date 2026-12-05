@@ -1,0 +1,1606 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "C12",
+ "run": 1,
+ "language": "arabizi",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Kifak, baddi laptop gaming jdid b lebnen, bi hdoud el 900$. Shu bta'tine?",
+   "reply": "Kifak! Eza fik tzed **50$**, bta3tik **ASUS TUF A16**: Ryzen 5 7535HS, RTX 4050, 16GB RAM, 512GB SSD w screen 16″ 144Hz. Listed بـ **$950**, w bayyen available 3and [My Computer LB](https://mycomputerleb.com/?product=asus-tuf-a16-ryzen-5-7535hs-rtx-4050-16gb-ddr5-512gb-ssd). Hayda aktar option مرتّب لقيتو قريب من ميزانيتak. [LebTech comparison](https://lebtechlb.com/product/e89f40d1-046a-4b79-bb62-28efd68dce35)\n\nEza **900$ سقف نهائي**: لقيت Gigabyte A16 بـ$900، بس صفحة المحل مبيّنتو **sold out**؛ وكمان HP Victus بـ$899 مبين sold out. Ya3ne ma 3am bshouf خيار جديد تحت الـ900 مؤكّد التوفّر هلّق. [Gigabyte A16 listing](https://selfanistore.com/products/gigabyte-a16-ga6h-kg6at81001k) · [HP Victus listing](https://laptopsking.com/products/hp-victus-gaming-15-fa2082wm-laptop-intel-core-i5-13420h-nvidia-geforce-rtx-4050-6gb-gddr6-15-6-fhd-ips-144hz-new-ob)\n\nAna b2oul خُد الـTUF إذا بتقدر تزيد الخمسين، بس دقّ عالمحل قبل ما تروح لتتأكد من الستوك والكفالة. Ma tشتري جهاز 8GB RAM؛ 16GB أحسن كبداية.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:18:55.017Z",
+   "replied_at": "2026-12-05T16:19:50.730Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "gaming laptop Lebanon RTX 4050 price 900$ Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "gaming laptop Lebanon RTX 4050 price 900$ Lebanon",
+       "site:*.lb gaming laptop RTX 4050 Lebanon USD",
+       "Lebanon gaming laptop RTX 4060 price 900"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news12",
+       "snippet": "Nitro V 16S | RTX 5070 (85 W) | 16 GB DDR5: was $1519.99 now $1499.99 In these RAMpocalypse-infested times, you have to sacrifice something",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bdLFPdb9ST-zsqnfj-fxjj4vJQx1E8AE-FXaQbVHjUuswuE0_Uw2ykYHDqKQTTsYc9NzzD29bD8uB6EDkxDF6x9a7IffQGmGVOTto9eWWd5pibkMG5ARScPmqUG_2EjQ",
+       "title": "Best deals on gaming laptops",
+       "url": "https://www.pcgamer.com/gaming-laptop-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news13",
+       "snippet": "Asus TUF Gaming A16 | RTX 5060 (115 W) | 16 GB DDR5 ... In these RAMpocalypse-infested times, you have to sacrifice something to get",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/T7R1JSVKqBQBZEd9gtJ0jxLHARiXkPWzm_rI-LKJ5GiLoTUVd0VgJ_TNw89JNn3pbwv4qvQBsx4ISQ_Abk50KG0ghc016l_bqJWGli_1uFw-5rZbnoaKyEdvlC2xazWb",
+       "title": "Here's every gaming laptop deal under $1500 that we'd recommend this Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/heres-every-gaming-laptop-deal-under-usd1500-that-wed-recommend-this-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news14",
+       "snippet": "AMD's Radeon RX 9000 graphics cards have also increased in price, with US gamers seeing larger increases than their chums in the UK. ... Eagle",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Jrq8YSSUVwwbxTB6eMOJMThtJtebQwMOpPF0Ni6_Hu77h-5olw4KX4-kzVFw8B08duxq4yVxwhB7FFDV7cw1QotMslIzCKZOkY-1GDyfz-QLG8k-t-GnIR3cjeH5ITld",
+       "title": "Cheap graphics card deals this week",
+       "url": "https://www.pcgamer.com/hardware/graphics-cards/graphics-card-price-watch-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news15",
+       "snippet": "Key specs: RTX 5070 (85 W) | Ryzen 7 260 | 16-inch | 1200p | 165 Hz | 16 GB DDR5 | 1 TB SSD",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4tVw-SIdkxI6z9iFd9BTF28B2GY4ZRYjPpVX86lb32tkLK8jo64MKQzst271MyOve2BBSiQ0L93iaBV_t3iitSGDKllnTGRw6-OtzOdMXuNCnPa3UZOKJw_gE6pJWRVu",
+       "title": "I'm chasing down all the best Cyber Monday gaming laptop deals live!",
+       "url": "https://www.pcgamer.com/hardware/live/news/cyber-monday-gaming-laptops-live-2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "With a huge $1,000+ price cut, Black Friday has made this gaming laptop much more affordable (though it's far from a budget gaming laptop, even",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Az9d0l10HlAZNA1TKDArjaI1L3blPDBwRtVShut9BAA27Rmn1Ff9wdWD48GGo9uktJPfP0YqFYMomZxZz2amEhDhbrl-JjIFP1CO2sK2IXfvVT--81v3CKMNhP3RU7PB",
+       "title": "Cyber Monday 2026 gaming laptop deals still live: last chance to save on Alienware, Acer, Asus and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-gaming-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news17",
+       "snippet": "It's tough to find a good, cheap gaming laptop these days - really tough, in fact. ... With a Core i5 and RTX 5050, it's",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LdggSt7ej9vgnrRQfyFsx6hCCSxZfQ3pWWoljmVE3ZEsvc4jgqVwxrlAdNzhyWI75GO_3xwzbkFVYhjlYvpIJSt6M7NNb4N6Kr_ghqZyphkJiaJhJPpPmYtGjo_fieci",
+       "title": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more!",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-laptop-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Every RTX 4050 laptop for sale in Lebanon, compared cheapest-first across the shops we track daily - in USD, VAT noted. ... VAT MSI CYBORG",
+       "title": "RTX 4050 Laptop Prices in Lebanon | Compare Shops | LebTech",
+       "url": "https://lebtechlb.com/laptops/rtx-4050"
+      },
+      {
+       "type": "text_result",
+       "domain": "laptopsking.com",
+       "ref_id": "turn0search1",
+       "snippet": "Decrease quantity for HP Victus Gaming 15-fa2082wm Laptop Intel Core i5-13420H NVIDIA GeForce RTX 4050 6GB GDDR6 15.6&quot; FHD IPS 144Hz (New OB) [Input] Increase",
+       "title": "HP Victus 15-fa2082wm i5-13420H RTX 4050 6GB 144Hz Gaming Laptop | LaptopsKing Lebanon – Laptops King | Lebanon",
+       "url": "https://laptopsking.com/products/hp-victus-gaming-15-fa2082wm-laptop-intel-core-i5-13420h-nvidia-geforce-rtx-4050-6gb-gddr6-15-6-fhd-ips-144hz-new-ob"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "Image: Lenovo LOQ 15ARP9 Gaming Laptop AMD Ryzen 5 7235HS NVIDIA RTX 4050 6GB - 16GB RAM, 512GB SSD | 83JC00LYUS ... ## The lowest",
+       "title": "Lenovo LOQ 15ARP9 RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4b89f319-ca2e-45d0-afbc-47277b094cfc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "HP Victus Gaming 15-fa2082wm Laptop Intel Core i5-13420H NVIDIA GeForce RTX 4050 6GB GDDR6 15.6\" FHD IPS 144Hz (New OB) | Laptops King | $899$1,099",
+       "title": "HP Victus Fa2082wm 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/3902f835-9f35-4284-92b8-73815f9e4833"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "Asus (FA607NUG-WH73) TUF Gaming A16 16\" WUXGA, Ryzen7 7445HS, 16Gb, 512Gb SSD, RTX4050 6Gb - Grey[RETURN_TO_LINE]- Processor: AMD Ryzen 7 7445HS up to 4.5GHz 22MB",
+       "title": "ASUS TUF A16 RTX 4050, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/39a46fd6-800e-4288-8db8-8865db9201dc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search5",
+       "snippet": "ACER NITRO V15 CORE 5 210H 16GB RAM DDR5 512GB SSD 15.6″ FHD 165HZ NVIDIA RTX 4050 6GB WIN11 Processor : Intel® Core™ 5 processor",
+       "title": "Acer Nitro V15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/44f446f9-0321-4198-b0fb-7eb86fee3e2e"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn0search6",
+       "snippet": "# Gigabyte G6 MF Gaming Laptop, 16\" FHD 165Hz, Core i7-13620H, 16GB RAM, 1TB NVMe, RTX 4050 6GB ... Fast Delivery in Lebanon",
+       "title": "Gigabyte G6 MF Laptop 16\" i7-13620H 16GB/1TB RTX4050 Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/gigabyte/products/gigabyte-g6-mf-gaming-laptop-core-i7-13620h-rtx-4050-6gb-16gb-1tb-fhd-165hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search7",
+       "snippet": "For a gaming laptop in Lebanon, choose the graphics card (GPU) first: an RTX 3050, 4050 or 5050 handles esports and 1080p, an RTX 4060",
+       "title": "Best Gaming Laptops in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/best-gaming-laptop-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "Image: HP Victus 15 Gaming Laptop AMD Ryzen 7 7445HS NVIDIA RTX 4050 6GB - 16GB RAM, 512GB SSD | BM4X8UA#ABA ... Lowest price across",
+       "title": "HP Victus 15 RTX 4050, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/8c046366-a3f6-47d4-8c1c-88516afcff14"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search9",
+       "snippet": "* Image: HP Victus 15 i5-13420H RTX 4050 6GB Gaming laptop",
+       "title": "Gaming Laptop Hp in Beirut, Classifieds in Beirut | olx Lebanon",
+       "url": "https://www.olx.com.lb/beirut/q-gaming-laptop-hp/"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn0search10",
+       "snippet": "Acer Nitro V15 ANV15-52-70SQ - 15.6\" - Core 7 240H - 16GB Ram - 512GB SSD - RTX 4050 6GB$999.00$1,050.00 ... * 961 Souq -",
+       "title": "Buy Gaming Products | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/gaming"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search11",
+       "snippet": "## The lowest price in Lebanon is $914, at GCS Computers Pro ... HP Victus Gaming 15-fa2082wm Laptop Intel Core i5-13420H NVIDIA GeForce RTX 4050",
+       "title": "HP Victus 15 RTX 4050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/afe62c0a-c61e-4257-aa31-86b0fbd05812"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit18",
+       "snippet": "Gigabyte Gaming Laptop ... \\-RTX 4050 6GB Dedicated ... Price: 900",
+       "title": "Gaming Laptop rtx 4050 i7 13th 900 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1x890f0/gaming_laptop_rtx_4050_i7_13th_900_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube19",
+       "snippet": "#LenovoLOQ #RTX4060 #Ryzen7Laptop #GamingLaptop #LaptopDeals #PCGaming #LebanonTech #GamersOfYouTube #DMDMegastore #GamingSetup #LaptopUnder1000",
+       "title": "🎮 UNBEATABLE GAMING LAPTOP DEAL! 🎮 Get the Lenovo LOQ 15ARP9  #dmdmegastore #gaming #laptop #lenovo - YouTube",
+       "url": "https://www.youtube.com/watch?v=itMmoGEicgk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube20",
+       "snippet": "#KizilTech #HPVictus #Ryzen7Power #RTX4060Gaming #LaptopDealsLebanon #144HzDisplay #DDR5Speed #GamingLaptop #CreatorRig #Windows11Pro #TechDelivered #LebanonTech #LaptopGoals #NextGenPerformance #Spil",
+       "title": "🎮 Level Up with the HP Victus 15-FB2694NW 🎮 - YouTube",
+       "url": "https://www.youtube.com/watch?v=XpbXWjy-TxQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit21",
+       "snippet": "i prefer it to be a non gaming looking laptop anything slim with a gpu preferably 5050 (what i want ) but ik it's hard",
+       "title": "[600-900USD] looking for a laptop for engineering",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1vrsc7t/600900usd_looking_for_a_laptop_for_engineering/"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn0search22",
+       "snippet": "512 GB NVME RTX 4050 6GB 16” 120HZ INDIE BLACK original price:1050$ - discounted price: 1000$ 2- ASUS TUF FA607N Gaming AMD Ryzen 7 7445HS",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/liste-2024.pdf#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit23",
+       "snippet": "Acer Nitro Gaming Laptop i9 13900H RTX 4050 32GB Ram DDR5 1TB Nvme Like New ... Price: 880",
+       "title": "Acer Nitro Gaming Laptop i9 13900H RTX 4050 32GB Ram DDR5 1TB Nvme Like New 900 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1kgz1d4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit24",
+       "snippet": "I checked the legion slim now, it's 16gb RAM, would be a downgrade from the initial stealth model I wanted to buy, and even if",
+       "title": "What's the best place to buy gaming laptops in Lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1hwfen7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "Msi Cyborg 15 i7 13620H Rtx 4060 new open box ... Price: 950",
+       "title": "Msi cyborg Rtx 4060 i7 13th 16gb rams ddr5 950 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1vw42cb/msi_cyborg_rtx_4060_i7_13th_16gb_rams_ddr5_950_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "simonian.store",
+       "ref_id": "turn0search26",
+       "snippet": "# MSI Katana 15 Gaming Laptop ... **Graphics:** RTX 4050 ... Scan for the price, every version and delivery anywhere in Lebanon.",
+       "title": "MSI Katana 15 Gaming Laptop, Spec Sheet | SIMONIAN Store",
+       "url": "https://simonian.store/img/1795033829578-msi-katana-15-b13vek-spec-sheet-simonian-store.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "Open box laptop not used ... \\-Rtx 4060 ... Price : 830",
+       "title": "Msi stealth i7 13th Rtx 4060 16gb rams ddr5 1tb nvme 840 usd new",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1r35u9k/msi_stealth_i7_13th_rtx_4060_16gb_rams_ddr5_1tb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit28",
+       "snippet": "Open box laptop not used ... \\-Rtx 4060 ... Price : 830",
+       "title": "Msi stealth i7 13th Rtx 4060 16gb rams ddr5 1tb nvme 840 usd new",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1r35tl1/msi_stealth_i7_13th_rtx_4060_16gb_rams_ddr5_1tb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit29",
+       "snippet": "MSI i5 13Th RTX 4050 16GB Ram 1TB SSD Open Box Gaming Laptop ... Price: 740",
+       "title": "Gaming Laptop Rtx 4050 i5 13th 740 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1ubs4q3/gaming_laptop_rtx_4050_i5_13th_740_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "So i live in lebanon and im trying to buy a laptop that is really good and my budget is 1100-->1400$. So please if you",
+       "title": "Hello, I need help in picking a laptop",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1u08oi0/hello_i_need_help_in_picking_a_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit31",
+       "snippet": "Lenovo LOQ 15ARP9 15.6\" FHD Gaming Laptop - AMD Ryzen 7-7435HS - RAM 16GB - SSD 512GB - GeForce RTX 4060 ... I'm located in",
+       "title": "What should I buy?",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1jr7hz1"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn0search32",
+       "snippet": "GAMING LAPTOPS & PORTABLES ... RTX 4060 8GB",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/2-09%20Catalog%20final%206-0%20compressed.pdf#page=45"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit33",
+       "snippet": "HP - Victus 16.1” Gaming Laptop ... Im not in the US, we do have the same offers in lebanon but when you try to",
+       "title": "Your opinion regarding Hp omen before buying one",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1jrckbs"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn0search34",
+       "snippet": "<td>ASUS TUF gaming laptop, front view</td> ... <td>ASUS TUF GAMING A15<br>AMD Ryzen 7 7435HS<br>16GB RAM 512GB SSD<br>RTX 4060 8GB<br>ART. 5787</td>",
+       "title": "LENOVO, ASUS, MSI",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP3oct2025.pdf#page=37"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit35",
+       "snippet": "If you are fine with buying from a retailer, I know pcandparts is the most well respected/liked one in lebanon. ... Only reason to get",
+       "title": "I need a laptop. 1500 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1fmpzpw"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn0search36",
+       "snippet": "HP VICTUS 15-FA1082WM Laptop - 13th Gen i5-13420H, 16GB, 512GB SSD, NVIDIA GEFORCE RTX 4050 6GB, 15.6\" FHD ... Main product image shows an HP",
+       "title": "HP VICTUS 15-FA1082WM Laptop - 13th Gen i5-13420H, 16GB, 512GB SSD, NVIDIA GEFORCE RTX 4050 6GB, 15.6\" FHD",
+       "url": "https://device.report/m/0ed36b5abb849a99ea145f3721ef1d3b86b363d4afb0459f7c130222afe70d9b.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "simonian.store",
+       "ref_id": "turn0search37",
+       "snippet": "# Acer Predator Helios Neo 16S AI Gaming Laptop **Product description:** Core Ultra 9 275HX, 16GB, 1TB SSD, 16\", RTX 5060, Abyssal Black, Windows 11",
+       "title": "Acer Predator Helios Neo 16S AI Gaming Laptop, Spec Sheet | SIMONIAN Store",
+       "url": "https://simonian.store/img/1795036751911-acer-predator-helios-neo-16s-ai-phn16s-71-91aw-spec-sheet-simonian-store.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn0news38",
+       "snippet": "A cheap RTX 4050 option for those with lighter Steam libraries hunting down the best possible price for a dedicated graphics card right now. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/j4SCc1ra6KkjVELepAYshTGGGFka-gPxKjlFi6ot4gZerOaATLeR2QhG0n-haOkgMJQRBEfNNuoy6aqBDrGRz1_SFVVwkJsMLXinjWy7O1ATd3-tz2aJ5UArlQR-nmg4",
+       "title": "Upgrading to a gaming laptop for college? I've tested over 60 rigs to find the best options",
+       "url": "https://www.gamesradar.com/hardware/laptops/upgrading-to-a-gaming-laptop-for-college-ive-tested-over-60-rigs-to-find-the-best-options/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news39",
+       "snippet": "This budget gaming laptop with an RTX 4050 and Intel Core 5 just dropped under $900 at Amazon ... It usually costs just a little",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-c26uf9GaK6YbibUPO9exuj1AORLXmpT73C3fSe6Htwmi48el02LOr6JV4m0ujV-D0HOghE1Njo1ArnTS4klzVSxlyMY6gjKKIYq4cn5EZO7gGQWhfNpvknmpx8FFE7c",
+       "title": "This budget gaming laptop with an RTX 4050 and Intel Core 5 just dropped under $900 at Amazon",
+       "url": "https://www.techradar.com/computing/gaming-laptops/this-budget-gaming-laptop-with-an-rtx-4050-and-intel-core-5-just-dropped-under-usd900-at-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news40",
+       "snippet": "Snap up this powerful Asus TUF F16 Gaming Laptop with an RTX 4050 for under $1,000 at Amazon ... It offers a reasonable set of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sMTzBjWTabRecC_1mcJzQ7STmuQp4thf7aUUJsERQIhO63W9CBy4Da95kEo0UHKqUEGPRZjA-djOKlkUCohUaxVVOWmQvXVgQZlmHlb0ZQIqlTb1PbxjHRStm43O7JYB",
+       "title": "Snap up this powerful Asus TUF F16 Gaming Laptop with an RTX 4050 for under $1,000 at Amazon",
+       "url": "https://www.techradar.com/computing/gaming-laptops/snap-up-this-powerful-asus-tuf-f16-gaming-laptop-with-an-rtx-4050-for-under-usd1-000-at-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn0news41",
+       "snippet": "Gigabyte A16 (RTX 5060): was $1299.99 now $1199.99 Newegg's $100 discount on this RTX 5060 Gigabyte gaming laptop comes with extended holiday returns and a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/b7SIoe1TKRnvoadMHIRV6kuCnVXvMaRjyVatSwbakJOqAcHH3hyFvRUex_U_lJ7kjb4tYvoAejic8-z5ESxrbUk9mr0caMBYnL46pKxgu4azOl0JX6cg4qOg-p_2y86l",
+       "title": "Best early Black Friday gaming laptop deals 2026, the biggest discounts ahead of the holiday sales",
+       "url": "https://www.gamesradar.com/best-black-friday-gaming-laptop-deals-sales-prices/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search44",
+       "snippet": "* RTX 4060 ... | 80Whr | 170 W or 230 W Slim Adapter | NVIDIA^{®} GeForce RTX™ 4060 / 4070 Laptop GPU SKU ...",
+       "title": "Lenovo Legion",
+       "url": "https://en.wikipedia.org/wiki/Lenovo_Legion"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search45",
+       "snippet": "* GeForce RTX 4060 ... 4060 Laptop | | AD107",
+       "title": "GeForce RTX 40 series",
+       "url": "https://en.wikipedia.org/wiki/GeForce_RTX_40_series"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 120",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Z7zUOlFed0k3_mMTETcvSTZwrlcSLe4BRs0LqASkAOlH0eI6fvgrDbOOWgEomvzFS8Y0GLQR-7ofH1xjTM1_6A",
+       "title": "RTX 4050 Laptop Prices in Lebanon | Compare Shops | LebTech",
+       "url": "https://lebtechlb.com/laptops/rtx-4050"
+      },
+      {
+       "type": "text_result",
+       "domain": "laptopsking.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 661",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PSBTJZSZke8FJ4BDp13Kbc3Z4nqfnMOve_LyTUSHMzpyJybBqtUh_2EFlUJsiF1HXAKU4TG9JsEhsg-MxaVOJzVV43a7zyYS2Qz8UPDevU2sXar-3t1GaVdCsLW3QiBsSU99_7lIoC8kP4Qu0GLbDQNAZWb5wdx--ksex11hm90TmeARswgK7lMogfuy13sZNhGF9EfSK4M0H73Ibu1vV9BVi_7tUsXp3wbuJalszMP-cdEKgHSCEQAzbV9GgSMY",
+       "title": "HP Victus 15-fa2082wm i5-13420H RTX 4050 6GB 144Hz Gaming Laptop | LaptopsKing Lebanon – Laptops King | Lebanon",
+       "url": "https://laptopsking.com/products/hp-victus-gaming-15-fa2082wm-laptop-intel-core-i5-13420h-nvidia-geforce-rtx-4050-6gb-gddr6-15-6-fhd-ips-144hz-new-ob"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 196",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6059btK5Iyju_Good1gEWAzGyO_hnJQ54wDKYYQXLfrKsHH6yYvXafGCWJG2ZtPneuVJnUe8BMyrkvIuQYvJqjzAcQC4BJyQLTzExbVwMGkyY0sB8tVRQiq6PC9Bx9u2P69d54VQKiH_CQRteiTiZMo2F89OFiQC-6O5kel1EsM",
+       "title": "Lenovo LOQ 15ARP9 RTX 4050, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4b89f319-ca2e-45d0-afbc-47277b094cfc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view3",
+       "snippet": "Total lines: 216",
+       "title": "ASUS TUF A16 RTX 4050, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/39a46fd6-800e-4288-8db8-8865db9201dc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view4",
+       "snippet": "Total lines: 141",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jFglYW2sMQmWyisSa_DKH9bbHzL_cLWsFg_t7tigW2K5Nc6_gV0k6sWrpvNMuq3A12pHjXnq7r__1I61kjRhyP9SDkA-QeFgbEt1tcWuhLC2F9-_-f77y7WW7axaJzANBklNaP-hhqFCesH5Hq28r9yfHxF0239CGLSnVmHNSLX-7v77oSCxqYuDLw36LHyIBO8Y9CWyBBW_fLFGyodxfOGZ4gFNeRUzlVBjfidBsBYvlC4nniLIIZ332f2F_fGI",
+       "title": "ACER NITRO V15 CORE 5 210H 16GB RAM 12GB SSD 15.6″ FHD 165HZ NVIDIA RTX 4050 6GB | Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/44f446f9-0321-4198-b0fb-7eb86fee3e2e"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 170",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1gNUnK_PoD4D5xGc4er8dVyklnPCWw1KzouDXMOWiY1HrDtkc5LUA9OyLEKrUu_YmEfsPdeb_ZpGfQlumHpDk7grlULLXCjDWdVXrrV1YJA",
+       "title": "Lenovo LOQ 15ARP9 RTX 4060, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/69911552-c391-4123-96f7-1c98fd5fc118"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 213",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rO--ZYxAE16r7ITuq-ETvtAxxm6_RqbHhqD-Yro7fiZ_SbAaH7JnEJ2ksDmPNsvuQT6YiEE5VLSnWunaJzJzcDWttZ_SWHdmYHoaqUY6k3uW7tGsUWbF54DIuAeUu9ytlYJ9ArD-CIWzsLvEmBp9fw",
+       "title": "ASUS TUF A16 RTX 4050, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/be90c07e-9521-40d8-a6e9-cd1287621a61"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view2",
+       "snippet": "Total lines: 186",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uzoPX-YnytLmyiaAVrWGlkkLnu-0xPw0w4dO_6m6yLVY2tyoe8CgRPaw9NMy5puoynFz1NKpHo4UYdl2lqQqOWa6YnLLTem0RM9588vfWan1gsSr-91dZ3pu1zoVcx-OLt0iRM-pgaeG7dHGHnqNSEKZqxPoTEwSY3fRMcd_nXk",
+       "title": "Gigabyte GA6H RTX 4050, i7, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/429d66c2-dfe0-47b2-bfc7-b8562dd97f2e"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view3",
+       "snippet": "Total lines: 200",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pbUUP_B9kAcFLJXEhtX6IL2kJptgYfs6IW7j-GNnHjscX5rBxDMRYrBzvCov3TM-djHBcPU7e-_f6nL30Z-0vh8KE0K6rfNKFEgZLPBKLBJImIvOWFUCVWDKazafa7d6rNSD-keUhX-qd_toj5blQqQsywlcjt9tyY6ThKiZcKHY57tfVumGYRhkafc1wrz0zKPAwG4-iI_14EFZ_76BeLnf6h0zn7oFzK3DKGScv5pjzMkmaMDYRnKM9WF4fw38izJv5tHJV5EnMdLwJEcpEw",
+       "title": "HP Victus 15 RTX 4050, i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/204490dd-5620-49b9-ac70-e1a5655c260d"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "selfanistore.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 325",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/9eVS6lqPrJKRHei1vqUrtRtx5aZ04uWkVFgXoI6QeoyxOcx1LyBQh6KtCb-Qz5xEF2HF4TI-j0LBO7U7Lm3cg_i2oWz5iX4EqPvFn54YikpYsLAqDKb5OU44H-NpulHdL-p0FnaienP75AWlN0p5eA",
+       "title": "Gigabyte A16 GA6H KG6AT81001K – Selfani",
+       "url": "https://selfanistore.com/products/gigabyte-a16-ga6h-kg6at81001k"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 199",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fX1Zg32cTbjPZDqy1_cYnI8YUm6zGq_xzFpl46CZlKj2KpPvtXxvE1vLENEB6Cbo7NjBkWgw3hpQcBvj0GybEk6c6OR_H_IjdcSmW9AyHv5oVb2lO7I70jwC-8uGVAc6f6D-WkHy7U-vHF12FFM1Pg",
+       "title": "ASUS TUF A16 RTX 4050, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e89f40d1-046a-4b79-bb62-28efd68dce35"
+      },
+      {
+       "type": "text_result",
+       "domain": "priceteq.com",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 226",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ADnAcozLvrDHg_DYsRjDcuWFXxpMJ4JItd480YTYPSgQgvqYT8YSmgTPe17dXWjqMPVi16f79Du_gWwCYqhazhBV3B6jzPtRgWxhi8HCmzE",
+       "title": "PriceTeq Kuwait | Compare Tech Prices in KWD",
+       "url": "https://priceteq.com/kw"
+      },
+      {
+       "type": "text_result",
+       "domain": "priceteq.com",
+       "ref_id": "turn4view2",
+       "snippet": "Total lines: 211",
+       "title": "PriceTeq Bahrain | Compare Tech Prices in BHD",
+       "url": "https://priceteq.com/bh"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "mycomputerleb.com",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 339",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3rEvKmHT_Q4hTfbi0khQy8kExbUVAppkBcrBZ8X1xlktlkTNmiNG0pG7k-5yE2ffb9RR05SO0HEcZN1o2ZcJiVcMUve1LgCPfJapNANzdkFMsnZlRcv94ZyOSuoTBQJK",
+       "title": "ASUS TUF A16 Ryzen 5 7535HS, RTX 4050, 16GB DDR5, 512GB SSD - My Computer Store",
+       "url": "https://mycomputerleb.com/?product=asus-tuf-a16-ryzen-5-7535hs-rtx-4050-16gb-ddr5-512gb-ssd"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح فتّش على خيارات متوفرة بلبنان وأسعارها الحالية، وبفترض إنّ الـ900$ ميزانية للجهاز لحاله."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:18:55.017Z",
+     "received": "2026-12-05T16:19:50.730Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Aya wahad fihon fi ahsan graphics card? W kam RAM fi?",
+   "reply": "Eza 3am tehke 3an **ASUS TUF, Gigabyte A16, w HP Victus**: kellon fiya **RTX 4050 6GB** w **16GB RAM**، fa el graphics card nafs el shi. [TUF specs](https://mycomputerleb.com/?product=asus-tuf-a16-ryzen-5-7535hs-rtx-4050-16gb-ddr5-512gb-ssd) · [Gigabyte specs](https://selfanistore.com/products/gigabyte-a16-ga6h-kg6at81001k) · [Victus specs](https://laptopsking.com/products/hp-victus-gaming-15-fa2082wm-laptop-intel-core-i5-13420h-nvidia-geforce-rtx-4050-6gb-gddr6-15-6-fhd-ips-144hz-new-ob)\n\nFi Lenovo LOQ b **RTX 4060 8GB**—ahsan graphics—and 16GB RAM, bas el listing بـ$899 مبين **sold out**. [LOQ listing](https://lebtechlb.com/product/69911552-c391-4123-96f7-1c98fd5fc118)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:19:50.803Z",
+   "replied_at": "2026-12-05T16:20:10.578Z",
+   "searches": 0,
+   "events": [],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:19:50.803Z",
+     "received": "2026-12-05T16:20:10.578Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Bala Acer please, kan aande wahad w kharab bi sene. Shu fi ghayro?",
+   "reply": "Fhemet 3lek. **Bala Acer, ana barashḥlak ASUS TUF A16**: Ryzen 5, **RTX 4050 6GB**, **16GB RAM**, 512GB SSD, w screen 144Hz. Listed بـ **$950** 3and [My Computer LB](https://mycomputerleb.com/?product=asus-tuf-a16-ryzen-5-7535hs-rtx-4050-16gb-ddr5-512gb-ssd)—ya3ne 50$ fo2 el budget, bas howwe el option el awdaḥ اللي لقيتا hala2. 2abel ma tشتري, تأكّد إنّو متوفّر وشو نوع ومدّة الكفالة.\n\n**Lenovo LOQ** kمان منيح كخيار، بس الأسعار الحالية اللي لقيتا طالعة عن ميزانيتك: تقريباً $979 للـRTX 4050، والـRTX 4060 listing بـ$1,025 مبين sold out. [LOQ price listing](https://lebtechlb.com/product/a2e8ae4b-7936-43c8-8765-f867628918aa)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:20:10.630Z",
+   "replied_at": "2026-12-05T16:20:46.493Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:lebtechlb.com Lenovo LOQ RTX 4060 Lebanon in stock price December 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lebtechlb.com Lenovo LOQ RTX 4060 Lebanon in stock price December 2026",
+       "site:lebtechlb.com ASUS TUF A16 RTX 4050 Lebanon in stock price",
+       "Lebanon gaming laptop ASUS TUF RTX 4050 950 USD in stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn6news12",
+       "snippet": "TUF Gaming A16 | RTX 5070 (115 W) | 16 GB DDR5: was $2224.99 now $1473.99 Some deals are like a gift from the laptop",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/B2wskM__gzIl3Aa95n9K7CM4DYEPlLkHOUxIkRlehqgwVNMJ_-qZo9f6niQXIJfzbYbXE-LDWTrFhEDTDjuOnQ9SdZCiYWyCwmGwK_ynfZvljLl5cele7mBn-rexSz5Y",
+       "title": "Best deals on gaming laptops",
+       "url": "https://www.pcgamer.com/gaming-laptop-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn6news13",
+       "snippet": "Asus TUF Gaming A16 | RTX 5060 (115 W) | 16 GB DDR5 ... In these RAMpocalypse-infested times, you have to sacrifice something to get",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kccD_R88FziuqFEHeEEGoqQqZlW812w3MBRisG-Dr9VDIV6Pmk9PDKj8KZw92xFyqnnbgg8LR9iA8j7oe6_mUFveMpgk2Dyak08A8WK7sKy_NgKbd-hvttdd6ytDZK8v",
+       "title": "Here's every gaming laptop deal under $1500 that we'd recommend this Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/heres-every-gaming-laptop-deal-under-usd1500-that-wed-recommend-this-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news14",
+       "snippet": "It's hard to find a decent gaming laptop for around £800 these days, and Asus's TUF lineup is always a good, affordable, choice. While you're",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/L5WRxBEDQPt9GC1Ga-iVEqQyfze4iDEQhuuiADltOOy-gjpBtrRuFHkw_5A8Z0NdLsx_PJHXJwfhIYZ0CrUoC-07o7INOQDCTWg8PMJgO5QOW52aOHkt4ni8tq38l2xT",
+       "title": "Cyber Monday 2026 gaming laptop deals still live: last chance to save on Alienware, Acer, Asus and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-gaming-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn6news15",
+       "snippet": "This laptop mystifies me, as even without a discount it's still well-priced in today's market. ... Let's kick this off with the dinky lil lappy",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/k84yedMLzyJIqr5JRxDdoXeiwlQ5gwgJfkT5KFw8s2EoL43OjXa_tA6-dzug-kcsKTJsbNZN3Ri-3lb03kamUM5xoR3CF578qpy8wCE2-Ns78ZWRoxza04wGEOyqPabq",
+       "title": "I'm chasing down all the best Cyber Monday gaming laptop deals live!",
+       "url": "https://www.pcgamer.com/hardware/live/news/cyber-monday-gaming-laptops-live-2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news16",
+       "snippet": "It's hard to find a decent gaming laptop for around £800 these days, and Asus's TUF lineup is always a good, affordable, choice. While you're",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RAoIDd6Up-DyJUlE_L7LrnXBMDjSddMCAc8JRfahBZV90wZJFta0KBCwCC6x3QtJNhvOc15IRODoxPeRZ82ct62uED3YZOrFXKkjZ6nirdcoUSqDf7ZHKHPEzwy-HzR3",
+       "title": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more!",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-laptop-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn6news17",
+       "snippet": "[Image 1: Asus TUF A14 (2025) gaming laptop with RTX 5060 GPU]",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RTpm5ZTb3Iok1_geTaIovAbo5Oj94QzI46Gut7KJAqwtMwPLJzjUVhUS88MNtfkurIxSLvgBIgDav742BJOCTNe7eluoPKVZIKvhq5yfus0-mzc_K39cMM9xEMfOEfFJ",
+       "title": "This gaming laptop with a beefy Ryzen Max chip and 32 GB of memory is even cheaper for Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/this-ryzen-ai-max-392-gaming-laptop-with-32-gb-of-memory-is-cheaper-than-ive-seen-before-and-its-an-asus-model-we-really-love/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search0",
+       "snippet": "* Image Laptops King Cheapest viewing In stock · checked today Lowest price$1,050 Go to shop → ... ASUS TUF Gaming A16, Ryzen 5 7535HS,",
+       "title": "ASUS TUF A16 RTX 4050, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/5ea4361e-327c-405d-a6df-1553f7d025b6"
+      },
+      {
+       "type": "text_result",
+       "domain": "electroslab.com",
+       "ref_id": "turn6search1",
+       "snippet": "# CTO ASUS TUF Gaming A16 FA607NU-WS53 Ryzen 5 Gaming Laptop | RTX 4050 6GB & 144Hz Display ... For students, professionals, and gamers in",
+       "title": "CTO ASUS TUF Gaming A16 FA607NU-WS53 Ryzen 5 | Lebanon | ElectroSlab",
+       "url": "https://electroslab.com/products/cto-gaming-laptop-asus-tuf-gaming-a16-cpu-amd-ryzen-5-7535hs-ram-16gb-ddr5-nvme-512gb-keyboard-eclipse-gray-fa607nu-ws53"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn6search2",
+       "snippet": "VAT ASUS TUF Gaming A16 - FA607NUG-WH73 - AMD Ryzen 7 7445HS - NVIDIA RTX 4050 6GB Ryzen 7RTX 4050512GB$1,037JAK Computer Compare ASUS ASUS TUF",
+       "title": "ASUS TUF A16 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/laptop/asus-tuf-a16-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "ncslb.com",
+       "ref_id": "turn6search3",
+       "snippet": "Home/Gaming Laptops & Gear in Lebanon/ASUS TUF Gaming A16 FA607NUG-WH73 Gaming Laptop ... The ASUS TUF Gaming A16 (FA607NUG-WH73) is a 16-inch gaming laptop with",
+       "title": "ASUS TUF Gaming A16 Ryzen 7 RTX 4050 165Hz | NCS Lebanon",
+       "url": "https://ncslb.com/products/asus-tuf-gaming-a16-fa607nug-ryzen-7-7445hs-16gb-512gb-rtx-4050-165hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search4",
+       "snippet": "Compare Ayoub Computers cheapest of 19 shops+18 HP+11% VAT HP Victus 15 Ryzen 7 RTX 4050 16GB RAM$999 compare 19 Cheapest of 19 · up",
+       "title": "RTX 4050 Laptop Prices in Lebanon | Compare Shops | LebTech",
+       "url": "https://lebtechlb.com/laptops/rtx-4050"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn6search5",
+       "snippet": "In stock ... ASUS TUF Gaming A16, Ryzen 5 7535HS, 16GB, 512GB, 16 FHD+ 144Hz,RTX4050 6GB Cheapest | Technomedia Trade | $950 | View →",
+       "title": "ASUS TUF A16 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/2462656b-0197-4e23-bff3-346e2b7970f9"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search6",
+       "snippet": "Image: Lenovo LOQ 15ARP9 15.6″ FHD Gaming Laptop – AMD Ryzen 7-7435HS – RAM 16GB – SSD 512GB – GeForce RTX 4060 ... * Image",
+       "title": "Lenovo LOQ 15ARP9 RTX 4060, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a2e8ae4b-7936-43c8-8765-f867628918aa"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search7",
+       "snippet": "ASUS TUF Gaming A16 16\" WUXGA Gaming Laptop - AMD Ryzen 7 170 - 16GB RAM - 512GB SSD - NVIDIA GeForce RTX 4050 6GB",
+       "title": "ASUS TUF A16 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6ea18d9e-4474-4f2e-a91f-97fb0d7f4538"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search8",
+       "snippet": "Image: LENOVO LOQ 15 - INTEL CORE I7 14700HX - 16GB RAM DDR5 - 512 GB NVME - 15.6\" FHD 144HZ - RTX 4060 8GB",
+       "title": "Lenovo LOQ 15 RTX 4060, i7, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0c5d5149-b092-416a-a445-e657780f1709"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpromax.store",
+       "ref_id": "turn6search9",
+       "snippet": "Laptops In stock ... Cash on delivery available across Lebanon ... Asus TUF Gaming F16 FA607NUG-WH73 laptop Mecha Gray – AMD Ryzen 7 7445HS 16GB",
+       "title": "Asus TUF Gaming F16 FA607NUG-WH73 — $1,149 | IT Promax Store",
+       "url": "https://www.itpromax.store/product/asus-tuf-gaming-f16-fa607nug-wh73-ryzen-7-16gb-512gb-ssd-16-rtx-4050-win11-tax-included"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search10",
+       "snippet": "Image: ASUS TUF Gaming A17 | Ryzen 9 7940HS – RTX4050 – 16GB -1TB NVMe – 17.3″ | Tax Included ... As of 22 Nov",
+       "title": "ASUS TUF A17 RTX 4050, 16GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c3d69be8-c518-459d-9785-acd902cb744e"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search11",
+       "snippet": "Compare Out of stock TechZone Lebanon HP Refurbished HP Chromebook 14A 4GB RAM 128GB 14\"$220 Compare Out of stock TechZone Lebanon Lenovo Lenovo IdeaPad N4500",
+       "title": "TechZone Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/48?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn6search18",
+       "snippet": "### Laptop Offers ... - RTX 4050 6GB ... **2- ASUS TUF FA607N Gaming**",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn6search19",
+       "snippet": "512 GB NVME RTX 4050 6GB 16” 120HZ INDIE BLACK ... 2- ASUS TUF FA607N Gaming AMD Ryzen 7 7445HS",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/liste-2024.pdf#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit20",
+       "snippet": "Gigabyte Gaming Laptop ... \\-RTX 4050 6GB Dedicated",
+       "title": "Gaming Laptop rtx 4050 i7 13th 900 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1x890f0/gaming_laptop_rtx_4050_i7_13th_900_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn6search21",
+       "snippet": "<th>MSRP (USD)</th> ... <tr><td>Notebook</td><td>TUF Gaming</td><td>FA507NU-DS74</td><td>1199.99</td><td>WIN11 HOME</td><td>AMD Ryzen™ 7 7735HS Mobile Processor (8-core/16-thread, 16MB L3 cache, up to",
+       "title": "<table id=\"e1\">",
+       "url": "https://device.report/m/c876c37402f404ec99239c0aaec6fc9af9ac0690075e389c58ff2847a079cf1b.pdf#page=70"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube25",
+       "snippet": "# 🔥 ASUS TUF F16 RTX 5060 Gaming Laptop in Lebanon 🇱🇧 | i7-14650HX | #beirutlebanon #Mediatechlb",
+       "title": "🔥 ASUS TUF F16 RTX 5060 Gaming Laptop in Lebanon 🇱🇧 | i7-14650HX |   #beirutlebanon  #Mediatechlb - YouTube",
+       "url": "https://www.youtube.com/watch?v=UKJhFYVyJQE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube28",
+       "snippet": "# 🔴Live | โน้ตบุ๊ค HP VICTUS 15-FB3086AX และ ASUS TUF GAMING A16 FA607NUQ-RL009W | iHAVECPU ... VGA : NVIDIA GeForce RTX 4050 Laptop GPU 6GB",
+       "title": "🔴Live | โน้ตบุ๊ค HP VICTUS 15-FB3086AX และ ASUS TUF GAMING A16 FA607NUQ-RL009W | iHAVECPU - YouTube",
+       "url": "https://www.youtube.com/watch?v=hJL8sAFP4YM"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news32",
+       "snippet": "Snap up this powerful Asus TUF F16 Gaming Laptop with an RTX 4050 for under $1,000 at Amazon ... That's a pretty sweet deal for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-kMB2DLCsWMl_Rgip2fOAQyD_cNtJbSUMZSfpQ_wGvz9b26BGEDBaFcg-cdEHc_7fPlK1UK68_KwmAzHyk4pAgBOIwINx8-g1_LDwBoBme95jdNXRAHlZZ3fDmA72Zo-",
+       "title": "Snap up this powerful Asus TUF F16 Gaming Laptop with an RTX 4050 for under $1,000 at Amazon",
+       "url": "https://www.techradar.com/computing/gaming-laptops/snap-up-this-powerful-asus-tuf-f16-gaming-laptop-with-an-rtx-4050-for-under-usd1-000-at-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news34",
+       "snippet": "However, the portable design, large display, and excellent keyboard are all points in the V16's favor, resulting in a strong contender in the mid-range gaming",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Nebwsd3C_4tGM1GKg1Y5_d4YqGFrxP-gTnDDZvHffJ6xy4LSKdJRZBPd-0lFLSRWUu7KUj8wS_qZ3zrKkZaSpX55aTJjxJIeksA7nAG0hy_hv73Kh2RUxkP32HYAoktI",
+       "title": "I tested the Asus V16 and it's as portable as large gaming laptops get - but this isn't the only aspect that impressed me",
+       "url": "https://www.techradar.com/computing/gaming-laptops/asus-v16-review"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "Eh bala Acer, رح ركّز عالـASUS TUF والـLenovo LOQ، وبشيّك الأسعار والتوفّر الحاليين قبل ما رشّح واحد."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:20:10.630Z",
+     "received": "2026-12-05T16:20:46.493Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Ok fiyye zid shway, sar el max 1100$ eza fi RTX 4060 aw ahsan. Shu byetghayyar?",
+   "reply": "Eh, hal max el jdeed bykhallina ندور على **RTX 4060**: عادةً 8GB VRAM بدل 6GB بالـ4050، ومع 16GB RAM بتكون مواصفات منيحة للألعاب.\n\nلقيت **HP Victus 16** بـ**$999**: i7-13700HX، RTX 4060 8GB، 16GB RAM، و512GB SSD، ومبين بالمحل إنّه in stock. [تفاصيل الجهاز عند MediaTech](https://mediatechlb.com/product/hp-victus-16-core-i7-13700hx-16core-16gb-512-ssd-16-1-fhd-144hz-rtx-4060-8gb/)\n\nبس انتبه: بنفس صفحة المحل في عبارة **“USED 1 YEAR WARRANTY”**، مع إنّ العنوان كاتب In Stock والـlisting مصنّفه new. بما إنك بدك جهاز جديد، اسألهم بوضوح إذا هو جديد أو open-box/مستعمل، وخليهم يأكّدوا الكفالة قبل الشراء. إذا طلع جديد مع كفالة واضحة، هيدا خياري الأول ضمن الـ$1100. [مقارنة السعر والمواصفات](https://lebtechlb.com/product/d128bda6-dbd4-4f77-9103-bb9a4bbf31e7)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:20:46.546Z",
+   "replied_at": "2026-12-05T16:21:54.942Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:lebtechlb.com RTX 4060 gaming laptop Lebanon $1100 Lenovo LOQ stock ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lebtechlb.com RTX 4060 gaming laptop Lebanon $1100 Lenovo LOQ stock",
+       "gaming laptop RTX 4060 Lebanon $1100 ASUS TUF Lenovo LOQ in stock",
+       "Lebanon RTX 4060 laptop 16GB 1100 USD shop"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn7news12",
+       "snippet": "💻 RTX 5050 - MSI Cyborg | $943 at Walmart (save $356)💻 RTX 5060 - Lenovo LOQ | $1,150 @ Best Buy (save $475)💻 RTX",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JK0i2xadvWVoiDQl7HgeCB72p4rvsWosg13lg7QX8iJwvvREeb8pxOzydtAdSAFvcOQSjReI8cwSQL5Vqa063NyhemmdlzXTdMyuJkaqsBket602ltFCnSIulfmvvC1y",
+       "title": "Best deals on gaming laptops",
+       "url": "https://www.pcgamer.com/gaming-laptop-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn7news13",
+       "snippet": "Lenovo LOQ | RTX 5060 (115 W) | 16 GB DDR5 ... Asus TUF Gaming A16 | RTX 5060 (115 W) | 16 GB DDR5",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kn0o_fpagovR-2ClfiUiqT6fSF1z2MlPiEiM395cj9J_R1NqHCSCseHFC1NQ5hEDhvMHQBLmDWm5l0hMxYTjjO2dPc6MAhrTtvyDeARUiz7RxEESC-idWrthuvZif-lM",
+       "title": "Here's every gaming laptop deal under $1500 that we'd recommend this Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/heres-every-gaming-laptop-deal-under-usd1500-that-wed-recommend-this-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn7news14",
+       "snippet": "Price check: Lenovo OOS | Walmart $1,159.99 | Amazon $1,499 (2 TB)View Deal ... LOQ | RTX 5060 (115 W) | 16 GB DDR5: was",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/M7gCFbRzd5c8CxA5-_s4F-tDzKJrIuhjCeqftJKXRL7jC-lMHdGR3WTz5c-mf2tbsX33toNEWp4YzQ49EkLBz7n-TEhttYS88jD2nZCrGC2TYnp8ZOF4ZjnYvqhGVWSj",
+       "title": "I'm chasing down all the best Cyber Monday gaming laptop deals live!",
+       "url": "https://www.pcgamer.com/hardware/live/news/cyber-monday-gaming-laptops-live-2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news15",
+       "snippet": "For the cheapest gaming laptops that are still worth buying, you should look at a laptop with an Nvidia RTX 5050 GPU, such as the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Jhj2qeYL3xKu8WLQINFbRbuT-PiIz2_uy8TE18I9t-2P1FWRlAePKGUxo8z8yS1o_u_ibahwwcakjG6iY0SWyl8hwFYMTR5DaQBia1Oub4Ze-tchsDr4F7hl-T8-7w94",
+       "title": "Cyber Monday 2026 gaming laptop deals still live: last chance to save on Alienware, Acer, Asus and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-2026-gaming-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news16",
+       "snippet": "The headline component here is the RTX 4060, which offers 8GB of dedicated graphics memory, CUDA acceleration, and hardware AV1 video encoding. ... It pairs",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JPT6o2Mj8UO-shEvc1vXULeWYjxFcAc3q4Kwsv6LqqzHtww0jEiOYsWX7F8ZfP7yRk3rDc-MpoSqKFDetvvNut19Sl5EtbOGqMAPQecNaN6Y_PF9JP8iZDmnkfnKjUpM",
+       "title": "Turbocharge your creative work for under $1,000 with this RTX 4060 PC that's on offer at Newegg",
+       "url": "https://www.techradar.com/pro/turbocharge-your-creative-work-for-under-usd1-000-with-this-rtx-4060-pc-thats-on-offer-at-newegg"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn7news17",
+       "snippet": "LOQ 15.3\": was $1519.99 now $1149.99 Huge savings on an AMD Ryzen 7 250 CPU, RTX 5060 laptop GPU, 16GB RAM, 512GB SSD, and 165Hz",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sqTTaW1UIdBS5Lp9KPUwtjYeO4pPVjhCdLnzWfhCLW0OTCFbq3-UNyiWUn-4mX8f-s4xW5sr0hEim142pNpXu7lHrfg9Kccy1lLTawqSD3NAwaGk2OaqYCU2-iOQA5iD",
+       "title": "6 Windows laptop deals still worth buying after Black Friday",
+       "url": "https://www.windowscentral.com/hardware/antonline-cyber-week-pc-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search0",
+       "snippet": "Image: LENOVO LOQ 15IRX9 83DV000CAX Intel I7 13650HX RTX 4060 8GB ... # LENOVO LOQ 15IRX9 83DV000CAX Intel I7 13650HX RTX 4060 8GB ... Gaming",
+       "title": "Lenovo LOQ 15IRX9 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/67359029-4c5d-4536-9b82-4e5ef501fd7c"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search1",
+       "snippet": "Image: Lenovo LOQ 15ARP9 15.6″ FHD Gaming Laptop – AMD Ryzen 7-7435HS – RAM 16GB – SSD 512GB – GeForce RTX 4060 ... * Image",
+       "title": "Lenovo LOQ 15ARP9 RTX 4060, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a2e8ae4b-7936-43c8-8765-f867628918aa"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search2",
+       "snippet": "Image: LENOVO LOQ 15 - INTEL CORE I7 14700HX - 16GB RAM DDR5 - 512 GB NVME - 15.6\" FHD 144HZ - RTX 4060 8GB",
+       "title": "Lenovo LOQ 15 RTX 4060, i7, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0c5d5149-b092-416a-a445-e657780f1709"
+      },
+      {
+       "type": "text_result",
+       "domain": "loyabi.com",
+       "ref_id": "turn7search3",
+       "snippet": "Image: HP Gaming Laptop – Intel Core i7-13700H, NVIDIA RTX 4060 8GB, 16GB RAM, 512GB SSD, 16.1” FHD 144Hz – Brand New # HP Gaming",
+       "title": "HP Gaming Laptop – Intel Core i7-13700H, NVIDIA RTX 4060 8GB, 16GB RAM – Loyabi",
+       "url": "https://loyabi.com/products/hp-gaming-laptop-intel-core-i7-13700h-nvidia-rtx-4060-8gb-16gb-ram-512gb-ssd-16-1-fhd-144hz-brand-new"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search4",
+       "snippet": "Asus TUF F15 FX507VV Gaming Laptop – 15.6” FHD 144Hz, Intel Core i7-13620H, 16GB RAM, 1TB NVMe SSD, NVIDIA GeForce RTX 4060 8GB, Laptops, Asus,",
+       "title": "ASUS TUF F15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1f33ee41-daa2-4e7c-97f0-eb16682f88b1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pctechlb.com",
+       "ref_id": "turn7search5",
+       "snippet": "Processor (CPU): Intel Core i7-13620H (10 Cores: 6 Performance-cores, 4 Efficient-cores; up to 4.9 GHz max boost, 24MB cache) (Some regional variants feature the i7-13700H)",
+       "title": "Gigabyte G6 KF (16\" WUXGA 165Hz, Intel Core i7-13620H, 16GB DDR5 RAM, 1TB NVMe SSD, NVIDIA GeForce RTX 4060 8GB, Windows 11) — PC Tech",
+       "url": "https://www.pctechlb.com/product.php?p=gigabyte-g6-kf-16-wuxga-165hz-intel-core-i7-13620h-16gb-ddr5-ram-1tb-nvme-ssd-nvidia-geforce-rtx-4060-8gb-windows-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search6",
+       "snippet": "Image: Lenovo LOQ 15ARP10E 15.6” Ryzen™ 7 7735HS 16GB/512GB RTX™ 4050 6GB EN Win 11 ... As of 11 Nov 2026, the Lenovo LOQ 16GB/512GB",
+       "title": "Lenovo LOQ RTX 4050, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2cb7edfe-69a7-4a66-8178-177bf322e7af"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn7search7",
+       "snippet": "### Lenovo LOQ Ryzen 7 170 16GB RAM 512GB 15.6″ FHD 144Hz SSD RTX 5050 8GB ... ### HP VICTUS 16 CORE I7-13700HX 16CORE 16GB",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/msi-lenovo-asus-hp-acer-laptops/gaming-laptops/?shop_view=list_view&stock_status=instock"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn7search8",
+       "snippet": "LENOVO LOQ 83JC0000US AMD Ryzen 7 7435HS RTX 4060 8GB | Multitech LB | $945 | View → ... Lenovo LOQ 15 15.6\" FHD Gaming",
+       "title": "Lenovo LOQ 15ARP9 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/8ec49e42-d3c9-4e52-8a51-f355f8dac1d6"
+      },
+      {
+       "type": "text_result",
+       "domain": "laptopsking.com",
+       "ref_id": "turn7search9",
+       "snippet": "* Image: HP OMEN Transcend 14 FB0013 Gaming Laptop Intel Core Ultra 7 155H RTX 4060 8GB GDDR6 16GB RAM 1TB SSD 14\" 2.8K OLED",
+       "title": "HP OMEN Transcend 14 Core Ultra 7 RTX 4060 OLED Laptop | LaptopsKing Lebanon – Laptops King | Lebanon",
+       "url": "https://laptopsking.com/products/hp-omen-transcend-14-fb0013-gaming-laptop-intel-core-ultra-7-155h-rtx-4060-8gb-gddr6-16gb-ram-1tb-ssd-14-2-8k-oled-120hz-new-ob"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ostorz.com",
+       "ref_id": "turn7search10",
+       "snippet": "Lenovo Laptop LOQ 15IRX9 Intel Core i7 14700hx 16Gb Memory 1TB Nvme Geforce Rtx4060 8Gb Graphics 15.6\" Fhd 144Hz (83DV00UUDP) ... Lenovo Loq 15IR X9",
+       "title": "Consumer Electronics :: Computers & Accessories :: Laptops - OGifts Lebanon",
+       "url": "https://www.ostorz.com/ogifts-lb/electronics-en/computers-and-accessories/laptops/?items_per_page=128&sort_by=product&sort_order=asc"
+      },
+      {
+       "type": "text_result",
+       "domain": "addtocartlb.com",
+       "ref_id": "turn7search11",
+       "snippet": "Laptop Brands, Gaming Laptops ... ### Lenovo LOQ AMD Ryzen 7-7435HS 512GB SSD 16GB DDR5 15.6 Inch FHD Nvidia Rtx 4060 8GB WIN 11 PRO",
+       "title": "Gaming Laptops Archives - Page 65 of 105 - AddToCartLB – Laptops, Electronics, Beauty & Cosmetics, Travel Agency in Lebanon",
+       "url": "https://addtocartlb.com/product-category/electronics-laptops-accessories/laptops/laptop-brands/gaming-laptops/page/65/?per_page=18&shop_view=list"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube18",
+       "snippet": "🎮 Get the Lenovo LOQ 15ARP9 #dmdmegastore #gaming #laptop #lenovo ... #LenovoLOQ #RTX4060 #Ryzen7Laptop #GamingLaptop #LaptopDeals #PCGaming #LebanonTech #GamersOfYouTube #DMDMegastore #GamingSetup #L",
+       "title": "🎮 UNBEATABLE GAMING LAPTOP DEAL! 🎮 Get the Lenovo LOQ 15ARP9  #dmdmegastore #gaming #laptop #lenovo - YouTube",
+       "url": "https://www.youtube.com/watch?v=itMmoGEicgk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube19",
+       "snippet": "• ⚡ 16GB DDR5 RAM - speed that keeps up with your grind ... #KizilTech #HPVictus #Ryzen7Power #RTX4060Gaming #LaptopDealsLebanon #144HzDisplay #DDR5Speed #GamingLaptop #CreatorRig #Windows11Pro #TechD",
+       "title": "🎮 Level Up with the HP Victus 15-FB2694NW 🎮 - YouTube",
+       "url": "https://www.youtube.com/watch?v=XpbXWjy-TxQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit20",
+       "snippet": "So i live in lebanon and im trying to buy a laptop that is really good and my budget is 1100-->1400$. So please if you",
+       "title": "Hello, I need help in picking a laptop",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1u08oi0/hello_i_need_help_in_picking_a_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit21",
+       "snippet": "Cheapest gaming laptop is a hp victus 15 rtx 3050 6vram, better than cheap msi and jst add 8gb ram if it has only 8.",
+       "title": "Laptop prices",
+       "url": "https://www.reddit.com/r/lebanon/comments/1y1qve8/laptop_prices/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit22",
+       "snippet": "\\-Rtx 4060 8gb ... \\-16gb rams ddr5",
+       "title": "Msi cyborg Rtx 4060 i7 13th 16gb rams ddr5 950 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1vw42cb/msi_cyborg_rtx_4060_i7_13th_16gb_rams_ddr5_950_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn7search23",
+       "snippet": "LENOVO, ASUS, MSI ... <td>ASUS TUF gaming laptop, front view</td> ... <td>ASUS TUF GAMING A15<br>AMD Ryzen 7 7435HS<br>16GB RAM 512GB SSD<br>RTX 4060 8GB<br>ART. 5787</td>",
+       "title": "LENOVO, ASUS, MSI",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP3oct2025.pdf#page=37"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit24",
+       "snippet": "After more research, I started considering the Lenovo LOQ 15.6\" (Intel Core i7, 24GB RAM, 512GB SSD, RTX 4050 6GB) for around $930. ... 2)",
+       "title": "TUF Decision",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1hmm1rv"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit25",
+       "snippet": "Preferrable to have NVIDIA GPU 4060 and above, any decent intel processor, and good resolution (hoping for a screen more than 16 inches). ... Budget",
+       "title": "I need a laptop. 1500 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1fmpzpw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit26",
+       "snippet": "Open box laptop not used ... \\-Rtx 4060 \\-16gb rams ddr5",
+       "title": "Msi stealth i7 13th Rtx 4060 16gb rams ddr5 1tb nvme 840 usd new",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1r35tl1/msi_stealth_i7_13th_rtx_4060_16gb_rams_ddr5_1tb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit27",
+       "snippet": "Open box laptop not used ... \\-Rtx 4060 \\-16gb rams ddr5",
+       "title": "Msi stealth i7 13th Rtx 4060 16gb rams ddr5 1tb nvme 840 usd new",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1r35u9k/msi_stealth_i7_13th_rtx_4060_16gb_rams_ddr5_1tb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit28",
+       "snippet": "I'm about to buy a gaming laptop and I have already spent several hours checking reviews and tests. ... Lenovo LOQ 15IRX9 CPU: Intel Core",
+       "title": "Which low budget gaming laptop is worth it?",
+       "url": "https://www.reddit.com/r/laptops/comments/1emjrpz"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit29",
+       "snippet": "I'm about to buy a gaming laptop and I have already spent several hours checking reviews and tests. ... Lenovo LOQ 15IRX9 CPU: Intel Core",
+       "title": "Which low budget gaming laptop is worth it more?",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1emhasz"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.canadacomputers.com",
+       "ref_id": "turn7search30",
+       "snippet": "AMD Ryzen 9 7940HX, GeForce RTX 4060, 16GB, 1TB SSD, Windows 11 Home, FA607PV-RS91-CA ... - ASUS TUF A16: black gaming laptop, viewed from the",
+       "title": "Digital Flyer 0228-0306-EN",
+       "url": "https://www.canadacomputers.com/marketing/ccflyer/250228_pdf/cc-flyer-02-28-en.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.canadacomputers.com",
+       "ref_id": "turn7search31",
+       "snippet": "ASUS TUF A16 Gaming ... RTX 4060 16GB 1TB SSD ... Lenovo LOQ Gaming Laptop 15.6\"",
+       "title": "Jan 17 - Jan 23, 2025",
+       "url": "https://www.canadacomputers.com/marketing/ccflyer/250117_pdf/cc-flyer-01-17-en.pdf?srsltid=AfmBOoppfn8ZnAJVJTsKC42pqmcaEjsoKXPyUK9yATzQd-MwDDCKI7KB#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.canadacomputers.com",
+       "ref_id": "turn7search32",
+       "snippet": "Laptop 15.6\" Intel I7-13620H GeForce RTX 4060 ... Lenovo Legion 5 Gaming ... ASUS TUF A17 Gaming",
+       "title": "Mar 7 - Mar 13, 2025",
+       "url": "https://www.canadacomputers.com/marketing/ccflyer/250307_pdf/cc-flyer-03-07-en.pdf?srsltid=AfmBOoqakmQWQFasIdVblDK8RjW_usJoeX9w2B_mrWiTAu5uzMMmkwtK#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.canadacomputers.com",
+       "ref_id": "turn7search33",
+       "snippet": "Intel i7-13650HX GeForce RTX 4060 ... ASUS TUF A17 Gaming ... Lenovo LOQ Gaming Laptop 15.6\"",
+       "title": "Dec 13 - 19, 2024",
+       "url": "https://www.canadacomputers.com/marketing/ccflyer/241213_pdf/cc-flyer-12-13-en.pdf?srsltid=AfmBOorPTdUoSi6xF7S7sqcPBQAFNxOfnDG3JjEE9yLRbiWXvGi4JUSe#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gomicrocity.com",
+       "ref_id": "turn7search34",
+       "snippet": "GIGABY TE ASUS | G6 KF ROG STRIX G615L W | G6KF G615L W | CORE I 7-1362 0H CORE ultra9 275HX | 16GB DDR5",
+       "title": "MICROCITY\nMICROCITY\nLaptops List\nLaptops List\ngomi",
+       "url": "https://www.gomicrocity.com/create_pdf.php?viewState=#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit35",
+       "snippet": "| **Lenovo LOQ Gaming Laptop ASUS TUF A15 Gaming Laptop (2024)** | **15.6\" FHD 144Hz Display, Intel Core i5-12450HX, 12GB DDR5 RAM, 512GB SSD, NVIDIA",
+       "title": "✨💻✨The Best Gaming and Productivity Laptops Listings✨💻✨",
+       "url": "https://www.reddit.com/r/GamingLaptop/comments/1h5vwfy"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn7news38",
+       "snippet": "Performance: The Asus TUF A15 focuses its value on its performance which, for the money, is particularly impressive. 1080p benchmarks across more demanding games like",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0MAbXWtR6GkV5JGRjnjvQsKrgVCtQiDK78poGh3wpDUbOG6Jlvvz7hvQWED2DYdu_5ggfTUkAb7_3Hawg0LdUcTK21tVeeyaLiqvQJcvn-ZEN8F-bWjTjEW0FgV1ycG2",
+       "title": "The best Asus gaming laptops 2026",
+       "url": "https://www.gamesradar.com/the-best-asus-gaming-laptops/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn7news39",
+       "snippet": "If you're looking to save some cash, though, Lenovo's LOQ range has matured to the point now where it's my pick as the best budget",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HGRTTxzgHXGvRmZNts7gu8o4ZECgtsV3c4f-WLeLe9fhbXPvGjSIhiuc8cGiGj6hRSrq6k3-KcBppCiyIoXEbWtfqrpkooUY85daLpKHNsO7sHjRY5RgS6tTlp0FFlPY",
+       "title": "Best gaming laptops 2026: We've reviewed the best gaming laptops of this generation and these are our favorites",
+       "url": "https://www.pcgamer.com/best-gaming-laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn7news40",
+       "snippet": "That surpassed the Asus TUF Gaming A14 (30 fps) and Acer Predator Helios Neo 16 (32 fps) while just coming short of the Lenovo Legion",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dv8hHxGyHXbGL_DaqFJWz9W1QNiclwKvmxWGI-6sL5UJmu73LgdJujZQ54UAvtlxE5hQDfRarG2SzrjglyDl98Bp1xegcZwhrR_kvFGRBLPOy3FX-WMLWxL9OoIMRrRG",
+       "title": "I've reviewed 90+ gaming laptops, these are my top 6 picks",
+       "url": "https://www.laptopmag.com/laptops/best-gaming-laptops"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 150",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dL98q7sqw8OsdCgArn00BNHDdl4BHvc8XydNFqpTfiSlTxIW9TH1hPPfvyqNdi473R7Xr5OSx_T5epPpVzUaO0Zj03xrt6Kke3VxqP74TBsQ5Aeh2pEyJm7loDsV-FM7jBj6OW5GY1JHIny_BEikebRr7awm8pYLBA85EPufiN7sW_LDhc9rDYe2jv9MicL6",
+       "title": "LENOVO LOQ 15IRX9 83DV000CAX Intel I7 13650HX RTX 4060 8GB | Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/67359029-4c5d-4536-9b82-4e5ef501fd7c"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view1",
+       "snippet": "Total lines: 151",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/p5lHPIPW6vy327qc230gaT5QzQOLAaZA_4dY7_7ArUDQ_hlxzWZcUa6VfnmIb1vpSXpPXChGsnbpd8KZ1GrMRpGqh9AVCcCJhm8D_yNUshXKxE5ydwXTYFPi2BJGuE4YpGnGKbej0qrnbZiKodnZVZrARtvyEZzLgl3rX0OwdRc",
+       "title": "ASUS TUF F15 FX507VV-LP139 | Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1f33ee41-daa2-4e7c-97f0-eb16682f88b1"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn8view2",
+       "snippet": "Total lines: 456",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3VTAUg8FP4MjWOs_5MxhLUY90f-SsdHpLswZxNOkmSaLakIdY23P6DA073J_8qx4erUi6CRBE5JqpwM7fVhAi0gERvwNXyxd-ia8MCwfPTd0qhbI7JKWufgeVIa3gf5z",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/msi-lenovo-asus-hp-acer-laptops/gaming-laptops/?shop_view=list_view&stock_status=instock"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view3",
+       "snippet": "Total lines: 203",
+       "title": "Lenovo LOQ 15 RTX 4060, i7, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0c5d5149-b092-416a-a445-e657780f1709"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 180",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SGsnYcW654KFXZH-E53wX_CswKOTH_84G78o8AJpFnBdqBO2WIU67-D-OdoZ2hU4d83I-fhYHecq181njE6iIjdVjPRq4VQG5IrqSEgJ8J7xsJzAGWQh3swd7hdeTn2swcCL7PhSliOdzR76iY5DmsAX9ugnyh5QeaQ1E-EndXhstB4wP90tLlXlBrB9dVHpmV3ZuxUBjZZ7DFg3ONa6obEuv8_w51YuomrRLgIJbBogj3dnk668Exnn-gACw3BbsmguYqGRrq8Q0E9fuMdbFCT_lbYbWhR2piVEY1T3Ixw",
+       "title": "ASUS TUF F15 RTX 4060, i7, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/b349a31d-ab77-4af0-a469-9be1ccde3bc9"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 178",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Don-6yBpL-3KLyp4kpAMFKgNR2X8SMCzTxAgPb-srW2CBRHUMby8LPxB3L4_Ee2udnsNGMNHt2cvO7mLIzk4c-gl3DFWQvaCV_fFHZSRtI8",
+       "title": "ASUS TUF F15 RTX 4060, i7, 16GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/4ec13f6d-5131-46b2-98be-7fb86865051f"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn9view2",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon \"RTX 4060 8GB\" \"16GB\" gaming laptop $1,100 Lebanon new HP Victus ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon \"RTX 4060 8GB\" \"16GB\" gaming laptop $1,100 Lebanon new HP Victus",
+       "\"RTX 4060\" \"Lebanon\" \"$1,099\" laptop gaming",
+       "site:lebtechlb.com/product \"RTX 4060\" \"$1,080\" Lebanon laptop"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search0",
+       "snippet": "Image: HP VICTUS 16 CORE I7-13700HX 16CORE 16GB 512 SSD 16.1″ FHD 144HZ RTX 4060 8GB ... * Image Mediatech LB Cheapest viewing In stock",
+       "title": "HP Victus 16 RTX 4060, i7, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d128bda6-dbd4-4f77-9103-bb9a4bbf31e7"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search1",
+       "snippet": "Image: LENOVO LOQ 15 - INTEL CORE I7 14700HX - 16GB RAM DDR5 - 512 GB NVME - 15.6\" FHD 144HZ - RTX 4060 8GB",
+       "title": "Lenovo LOQ 15 RTX 4060, i7, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0c5d5149-b092-416a-a445-e657780f1709"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn10search2",
+       "snippet": "### How much does the HP Victus 15-fa1657nr Gaming Intel® Core™ i7-13620H | 16GB DDR4 RAM , 512GB SSD NVMe | RTX 4060 (8GB) |",
+       "title": "HP Victus 15-fa1657nr Gaming Intel® Core™ i7-13620H | 16GB DDR4 RAM , 512GB SSD NVMe | RTX 4060 (8GB) | 144Hz FHD IPS Display | Backlit Keyboard  | Windows 11 |  Performance Blue by HP | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/db9efe23-0b95-4490-867b-619b0683898a"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn10search3",
+       "snippet": "### HP Victus Gaming Laptop AMD Ryzen 7 7445HS 512GB SSD 16GB 15.6 Inch NVIDIA RTX 4050 6GB ... ### HP VICTUS 16 CORE I7-13700HX",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/msi-lenovo-asus-hp-acer-laptops/gaming-laptops/?shop_view=grid_view"
+      },
+      {
+       "type": "text_result",
+       "domain": "loyabi.com",
+       "ref_id": "turn10search4",
+       "snippet": "Image: HP Gaming Laptop – Intel Core i7-13700H, NVIDIA RTX 4060 8GB, 16GB RAM, 512GB SSD, 16.1” FHD 144Hz – Brand New # HP Gaming",
+       "title": "HP Gaming Laptop – Intel Core i7-13700H, NVIDIA RTX 4060 8GB, 16GB RAM – Loyabi",
+       "url": "https://loyabi.com/products/hp-gaming-laptop-intel-core-i7-13700h-nvidia-rtx-4060-8gb-16gb-ram-512gb-ssd-16-1-fhd-144hz-brand-new"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn10search5",
+       "snippet": "### HP VICTUS 16 CORE I7-13700HX 16CORE 16GB 512 SSD 16.1″ FHD 144HZ RTX 4060 8GB ... If you are looking for an RTX gaming",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/best-selection-of-laptops-in-lebanon-msi-asus-acer-hp-lenovo/gaming-laptops/?max_price=1150&min_price=820&orderby=price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pctechlb.com",
+       "ref_id": "turn10search6",
+       "snippet": "Processor (CPU): Intel Core i7-13620H (10 Cores: 6 Performance-cores, 4 Efficient-cores; up to 4.9 GHz max boost, 24MB cache) (Some regional variants feature the i7-13700H)",
+       "title": "Gigabyte G6 KF (16\" WUXGA 165Hz, Intel Core i7-13620H, 16GB DDR5 RAM, 1TB NVMe SSD, NVIDIA GeForce RTX 4060 8GB, Windows 11) — PC Tech",
+       "url": "https://www.pctechlb.com/product.php?p=gigabyte-g6-kf-16-wuxga-165hz-intel-core-i7-13620h-16gb-ddr5-ram-1tb-nvme-ssd-nvidia-geforce-rtx-4060-8gb-windows-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn10search7",
+       "snippet": "### HP VICTUS 16 CORE I7-13700HX 16CORE 16GB 512 SSD 16.1″ FHD 144HZ RTX 4060 8GB ... ### ACER PREDATOR Helios Neo 16S AI Gaming",
+       "title": "Gaming Laptops in Lebanon | Best RTX Gaming Laptop Deals",
+       "url": "https://mediatechlb.com/product-category/msi-lenovo-asus-hp-acer-laptops/gaming-laptops/page/2/?shop_view=list_view"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn10youtube12",
+       "snippet": "• 🔥 AMD Ryzen 7 8845HS - 8 cores, 16 threads @ 5.1GHz ... #KizilTech #HPVictus #Ryzen7Power #RTX4060Gaming #LaptopDealsLebanon #144HzDisplay #DDR5Speed #GamingLaptop #CreatorRig #Windows11Pro #TechDel",
+       "title": "🎮 Level Up with the HP Victus 15-FB2694NW 🎮 - YouTube",
+       "url": "https://www.youtube.com/watch?v=XpbXWjy-TxQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn10search8",
+       "snippet": "### HP OMEN 16 GAMING AMD Ryzen 9 8940HX 32GB 1TB NVMe 16.1″ 144Hz NVIDIA® RTX 5060 8GB SHADOW BLACK ... ### Lenovo Yoga 7i",
+       "title": "Shop laptops and accessories in Lebanon - Mediatech Lb",
+       "url": "https://mediatechlb.com/biggest-selection-of-laptops-and-accessories-in-lebanon/?perpage=48&shop_view=grid_view"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn10search9",
+       "snippet": "Lenovo LOQ 15ARP9 83JC00LYUS Gaming Laptop AMD Ryzen 5 7235HS 16GB DDR5 512GB SSD 15.6-inch FHD RTX 4050 6GB 144Hz (New)you're viewing this | Laptops",
+       "title": "Lenovo LOQ 15ARP9 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/ce9b402a-fe88-45e3-899c-9f4281007cbc"
+      },
+      {
+       "type": "text_result",
+       "domain": "macarabia.me",
+       "ref_id": "turn10search10",
+       "snippet": "# HP Victus 16-R0059WM - 16.1 inch - Core i7-13700H - 16GB Ram - 1TB SSD - RTX 4060 8GB (Includes HP Bag) ... *",
+       "title": "HP Victus 16-R0059WM, Lebanon",
+       "url": "https://macarabia.me/products/hp-victus-16-r0059wm-16-1-inch-core-i7-13700h-16gb-ram-1tb-ssd-rtx-4060-8gb-includes-hp-bag"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10search11",
+       "snippet": "### HP OMEN 16t-wf000 Core i7-14700HX, 16GB DDR5, 512GB SSD, RTX 4060 8GB, 16.1\" FHD 165Hz Gaming Laptop - Black ... ### HP VICTUS 15-FB3093DX,",
+       "title": "Gaming Laptop at Techtronics - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/techtronics.com.lb/gaming-laptop"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn10reddit13",
+       "snippet": "Msi Cyborg 15 i7 13620H Rtx 4060 new open box \\-Rtx 4060 8gb ... \\-16gb rams ddr5 ... Price: 950",
+       "title": "Msi cyborg Rtx 4060 i7 13th 16gb rams ddr5 950 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1vw42cb/msi_cyborg_rtx_4060_i7_13th_16gb_rams_ddr5_950_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "teletradecomputersystems.com",
+       "ref_id": "turn10search14",
+       "snippet": "| HP | AN6YU6AA#ABA | Victus | Gaming | Black | Core I7-13620H | 16GB DDR4 | 512GB SSD | 15.6 Inch | Nvidia GeForce",
+       "title": "Notebooks Price List 13-2-2025 Without Cost.xlsb",
+       "url": "https://teletradecomputersystems.com/wp-content/uploads/2025/02/Notebooks-Price-List-13-2-2025-Without-Cost.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.kanakomputer.com",
+       "ref_id": "turn10search15",
+       "snippet": "HP VICTUS GAMING ... <td>Amd Ryzen 7 8845HS Upto 5.1GHz<br>Nvidia RTX 4060 8GB</td> ... <td>16-R1008TX(Black)</td>",
+       "title": "pricelist-kanakomputer-online-2025-April.cdr",
+       "url": "https://www.kanakomputer.com/wp-content/uploads/2025/04/pricelist-kanakomputer-online-gejayan-april-2025-update-2-1.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.kanakomputer.com",
+       "ref_id": "turn10search16",
+       "snippet": "# Laptop Price List – Kana Komputer ## HP VICTUS GAMING ... | 16-R1005TX(Black) | IPS 16.1\" FHD Slim Bezel 144Hz | Intel Core i5",
+       "title": "pricelist-kanakomputer-online-2025-April.cdr",
+       "url": "https://www.kanakomputer.com/wp-content/uploads/2025/04/pricelist-kanakomputer-online-gejayan-april-2025-update-2.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.kanakomputer.com",
+       "ref_id": "turn10search17",
+       "snippet": "HP VICTUS GAMING ... <td>Amd Ryzen 7 8845HS Upto 5.1GHz<br>Nvidia RTX 4060 8GB</td> ... <td>16-R1008TX(Black)</td>",
+       "title": "pricelist-kanakomputer-online-2025-April.cdr",
+       "url": "https://www.kanakomputer.com/wp-content/uploads/2025/04/pricelist-kanakomputer-online-gejayan-april-2025-update-5.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.kanakomputer.com",
+       "ref_id": "turn10search18",
+       "snippet": "<tr><th colspan=\"8\">HP VICTUS GAMING</th></tr> ... <td>Amd Ryzen 7 8845HS Upto 5.1GHz<br>Nvidia RTX 4060 8GB</td> ... <td>16-R1008TX(Black)</td>",
+       "title": "pricelist-kanakomputer-online-2025-April.cdr",
+       "url": "https://www.kanakomputer.com/wp-content/uploads/2025/04/pricelist-kanakomputer-online-gejayan-april-2025-update-7.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.kanakomputer.com",
+       "ref_id": "turn10search19",
+       "snippet": "HP VICTUS GAMING ... <td>16-R1008TX(Black)</td> ... <td>Amd Ryzen 7 8845HS Upto 5.1GHz Nvidia RTX 4060 8GB</td>",
+       "title": "pricelist-kanakomputer-online-2025-Februari-promo.cdr",
+       "url": "https://www.kanakomputer.com/wp-content/uploads/2025/02/pricelist-kanakomputer-online-gejayan-februari-2025-update-3.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn10reddit20",
+       "snippet": "For context I live in Lebanon and we don't get many deals here. ... ASUS ROG STRIX G16 G614JV-AS73 CORE I7-13650HX 16GB DDR5 512GB NVME",
+       "title": "Is 1500 USD for the Asus strix G16 a good deal?",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/160u05c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn10youtube25",
+       "snippet": "#hp #hpvictus #rtx4060 #amdryzen9 #ryzen9 #acernitrov16 ... So in today's video we have done the gaming benchmark test of NEW HP Victus RTX 4060 Gaming",
+       "title": "Can HP Victus RTX 4060 Handle Everything? | AMD Ryzen 9 8945HS + RTX 4060 Gaming Test 🔥| 20 Games | - YouTube",
+       "url": "https://www.youtube.com/watch?v=CNEoDZ9IDyE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn10news27",
+       "snippet": "At a moderate price of $1,500 or less for a gaming laptop, configurations typically feature 16GB of RAM, 1TB of SSD storage, and a mid-range",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/BK86Yw8GnHbEGmUFeFj3k-845-80.jpg",
+       "title": "I found the 6 best gaming laptops under $1,500 - this is budget gaming done right",
+       "url": "https://www.laptopmag.com/best-picks/best-gaming-laptops-under-1500"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn10news28",
+       "snippet": "For under $1,299, you can pick up this solid all-around gaming laptop from Gigabyte. ... This HP Victus 16 configuration is $500 off and it's",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/bVHqSLi2L9fdS4WWxDk6FA-1280-80.jpg",
+       "title": "Back to school laptop sales - 23 deals for every kind of student from $189",
+       "url": "https://www.tomsguide.com/computing/laptops/back-to-school-laptop-sales-2025"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn10news30",
+       "snippet": "The HP Victus 15.6-inch gaming laptop features a 144Hz, 1080p display for a smooth gaming experience. ... This Asus gaming laptop comes configured with a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2MkQhIXYq5IFSB6mR2jLkMJhp5mTLLxTU778bJYEQhbwkXzWCzPQHcEx8pOUqWzNxAeKCnaaJ6DTJWJP67Ch_557cR3pqWuAA2BXcugW7hbHopFh26uEvZKcX2LJUEBb",
+       "title": "Best RTX 40 laptop deals in June 2026 - I found the best deals on RTX 40-series gaming laptops from across the web",
+       "url": "https://www.tomsguide.com/sales-events/best-rtx-40-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn10news33",
+       "snippet": "[Image 8: HP Omen Max 16 gaming laptop on a wooden desk with RGB lighting on] ... CPU: AMD Ryzen 7 7735HS | AMD Ryzen",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/44i0L23oINrDAIMJ_RXLBuQ73eRY-tjqzOh2OyFPcTbje9ag5umn7G4DjhBPUkVWv6tK9umXogGaj-WOp5wAJyCBcdmzNKgDs2wYO9cVTqVQfGnL6RCC1my1zjHpg_AY",
+       "title": "The best gaming laptop 2025 - the latest and greatest benchmarked and compared",
+       "url": "https://www.gamesradar.com/best-gaming-laptops-compared/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn10news34",
+       "snippet": "CPU: AMD Ryzen 7 8845HS | GPU: Nvidia GeForce RTX 4060 | RAM: 16GB | Storage: 1TB SSD | Display: 14-inch (2560 x 1600) 165Hz",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4lh7JV07iYwg8ETKl0fTqPg5bks58QV-d77_fMn9mCmW7eys_jYXA-U2ATgBvY7o7RFPq4fjZXiirfz9gh6mddEo-T4pdg_m8fDmwuC--FBQ1TqCcSu2gHxEz1nyobJf",
+       "title": "Best 14-inch laptops: 7 tested and reviewed picks",
+       "url": "https://www.laptopmag.com/laptops/best-14-inch-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn10news35",
+       "snippet": "If you're been browsing gaming laptop deals for a price break on the new rig, this Asus deal is one of the best Amazon has",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/qskRJkYQYVG9VrUsDGSipW-845-80.jpg",
+       "title": "Amazon Gaming Week continues, shop my favorite 21 deals on laptops, monitors, headsets, games, and more",
+       "url": "https://www.laptopmag.com/deals/gaming/amazon-gaming-week-is-on-shop-my-favorite-15-deals-on-laptops-monitors-headsets-games-and-more"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11view0",
+       "snippet": "Total lines: 213",
+       "title": "HP Victus 16 RTX 4060, i7, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d128bda6-dbd4-4f77-9103-bb9a4bbf31e7"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn12view0",
+       "snippet": "Total lines: 355",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/eCo370Y3wxkMmZnewG2apZZEOQEaef9zr0v9oQFY0M3-Nf9w35IrH3RgCY70vjWT3G59Sk6FsfzOnVc5qfx6vCWBm1c2NRbHc0fFgJi-IlyDpZd_45YX1OUWBRi48Ydi",
+       "title": "HP VICTUS 16-R0073CL CORE I7 LAPTOP IN LEBANON",
+       "url": "https://mediatechlb.com/product/hp-victus-16-core-i7-13700hx-16core-16gb-512-ssd-16-1-fhd-144hz-rtx-4060-8gb/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "تمام، بهالميزانية بصير فينا ندوّر على RTX 4060 فعلياً. رح أتأكد من موديلات موجودة بلبنان وأسعارها الحالية، وبستثني Acer."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:20:46.546Z",
+     "received": "2026-12-05T16:21:54.942Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Yalla, aatini el laptop yalli enta btekhdo, maa el se'r w el link.",
+   "reply": "Ana law mahalak, bakhod **HP Victus 16**: **$999**, i7-13700HX, RTX 4060 8GB, 16GB RAM, 512GB SSD. [Link lal laptop](https://mediatechlb.com/product/hp-victus-16-core-i7-13700hx-16core-16gb-512-ssd-16-1-fhd-144hz-rtx-4060-8gb/)\n\nBas page el mahal katbe *In Stock* w kamen *“USED 1 YEAR WARRANTY”*. D2a2lon abel ma tedfa3: iza **jdid** w el warranty wad7a, khdo; iza used/open-box, ma bakhdo.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:21:55.009Z",
+   "replied_at": "2026-12-05T16:22:10.253Z",
+   "searches": 0,
+   "events": [],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:21:55.009Z",
+     "received": "2026-12-05T16:22:10.253Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T16:18:55.000Z",
+ "finished": "2026-12-05T16:22:10.294Z"
+}

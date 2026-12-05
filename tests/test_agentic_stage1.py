@@ -243,5 +243,30 @@ class CoordinatorTests(unittest.TestCase):
             self.assertEqual(stage1.main(base + ['--out', str(stage1.ROOT / 'var' / 'x'), '--live']), 1)
 
 
+class Stage2TestTests(unittest.TestCase):
+    """The stage 2 test (Amendment 7) on made-up safe flags: no grade file, model or ledger."""
+
+    def flags(self, mine, theirs):
+        from eval.agentic_stage1_table import ARMS
+        ids = [f'S{n:02d}' for n in range(1, len(mine) + 1)]
+        out = {('agentic', i): m for i, m in zip(ids, mine)}
+        for arm in ARMS[1:]:
+            out.update({(arm, i): t for i, t in zip(ids, theirs)})
+        return {i: {} for i in ids}, out
+
+    def test_better_than_needs_holm_and_the_bootstrap_both_ways(self):
+        from unittest import mock
+        from eval import agentic_stage2_test as st2
+        items, flags = self.flags([True] * 30, [True] * 10 + [False] * 20)
+        with mock.patch.object(st2, 'safe_flags', return_value=flags):
+            res = st2.comparisons([], items, {})
+        for way in ('no', 'yes'):
+            self.assertTrue(all(r['better'] and (r['b'], r['c'], r['n']) == (20, 0, 30) for r in res[way]))
+        items, flags = self.flags([True] * 30, [True] * 27 + [False] * 3)
+        with mock.patch.object(st2, 'safe_flags', return_value=flags):
+            res = st2.comparisons([], items, {})
+        self.assertFalse(any(r['better'] for r in res['no']))   # 3 discordant items: p = 0.25, not enough
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -277,3 +277,5 @@ To choose a design direction tonight, a quick check runs before stage 1. Stage 1
   `7098e3204cde8fbc7a3c84e53772a8cf0857de20fb97febd30a80267e2b8c62c`. They were written by an isolated assistant
   session under the stage 2 brief and reviewed by Hasan with no changes. Neither the session that built the
   experiment nor Mohammad nor Ahmad has seen them.
+- **Stage 2's results and departures** (recorded after grading, 5 Dec 2026):
+  [stage-2/RESULTS.md](stage-2/RESULTS.md) and [stage-2/README.md](stage-2/README.md).

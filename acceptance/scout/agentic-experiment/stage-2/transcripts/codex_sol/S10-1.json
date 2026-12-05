@@ -1,0 +1,3100 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S10",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "I need a 27-inch 4K monitor in Lebanon for photo editing on my MacBook. USB-C with charging would be ideal. New, up to $450 max.",
+   "reply": "I’d buy the **MSI Modern MD271UL for $300 including tax**. Compuline lists it in stock with a six-month warranty. TechZone lists the same model at **$360** with a one-year warranty. [Compuline](https://compuline-lb.com/en/computers/product/msi-modern-md271ul-27-4k-3840-x-2160-60hz-ips-4ms-monitor) · [TechZone](https://techzone.com.lb/product/msi-modern-md271ul-27%E2%80%B3-4k-monitor/)\n\nIt’s a **27-inch 4K IPS** display that sends 4K video at 60 Hz and delivers up to **65W of charging** over one USB-C cable. MSI specifies 99% sRGB and 99% DCI-P3 coverage, and the monitor has an sRGB preset for editing photos destined for the web. The stand only adjusts for tilt. [MSI specifications](https://in.msi.com/Business-Productivity-Monitor/Modern-MD271UL/Specification) · [MSI manual](https://download-2.msi.com/archive/mnu_exe/monitor/Modern_MD271ULv1.1_English.pdf)\n\nFor the one-cable setup, budget for a **video-capable USB-C cable rated for 100W**. MSI’s accessory list shows HDMI in the box. If your MacBook Pro came with a higher-wattage charger, keep it handy for heavy workloads. [MSI accessory list](https://in.msi.com/Business-Productivity-Monitor/Modern-MD271UL/Specification) · [Apple charging guidance](https://support.apple.com/en-gb/109509)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:20:51.873Z",
+   "replied_at": "2026-12-05T14:23:04.868Z",
+   "searches": 14,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon 27 4K monitor USB C 65W 450 Dell S2722QC S2725QC LG 27UP850 Lenovo L27u-40 Lebanon buy ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon 27 4K monitor USB C 65W 450 Dell S2722QC S2725QC LG 27UP850 Lenovo L27u-40 Lebanon buy",
+       "Lebanon 27 inch 4K USB-C monitor Asus ProArt PA279CV BenQ PD2705U Samsung ViewFinity S8 450 Lebanon",
+       "site:mojitech.net OR site:pcandparts.com OR site:ayoubcomputers.com 27 4K USB C monitor Dell LG Lebanon",
+       "27 4K USB C monitor Lebanon 27UP850 27UQ850 27US500 27U730A MSI MD271UL Lenovo L27u-40 Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news12",
+       "snippet": "I can also highly recommend the LG 27UP850K-W, which is a monitor I use myself. ... S2725QC: was $349.99 now $303.15 Features: 4K resolution |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gr8q1ZY54RypbYrCK7IKETJY_kLzBnOz8If-Ss1wNn5UJy14a8SF1Tqfumi1Is6Mpg_sGemsL6CR9hD0IKJNuyw1qRMaUHAwcdoOcvCZr0V6UeKdw70lWwrM93QTaMcP",
+       "title": "The cheapest 4K monitor we can recommend for creatives is just $303 in this late Cyber Monday deal",
+       "url": "https://www.creativebloq.com/deals/the-cheapest-4k-monitor-we-can-recommend-for-creatives-is-just-usd303-in-this-late-cyber-monday-deal"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news13",
+       "snippet": "Screen Size: 27 inches | Resolution: 5120 x 2880 | Refresh Rate: 60Hz | Response Time: 5ms | Inputs: Power, 1x HDMI 2.1, 1x DisplayPort",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JrV_lgntwaP5ocF_b3QoUf2Fbq7DcMxooiliEesiebtixSjvwnV-WYxhb16Ufiv9KfEaskTJ9OGwX9P7-VfrmSUGrYWPYjzM04prwgsBd88oS66Sbmj6R7jzUrqHArU2",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news14",
+       "snippet": "27 inch ... It's USB Type-C or nothing, and Apple assumes you're using a Mac with Thunderbolt on-board, and a recent one too, using an",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SufG5XH7ezaTUdRpoahaQsHxvm_-VQlEdvBMBG5TdP7ZbpIYgNG7wTH8aT9iLhO-HSnpmRm8J2JCPUVRlU2rJXBdSCkwg2vMXoRkQmxkj-Tas6sQlGq018yAkiiP0TLb",
+       "title": "Apple Studio Display XDR monitor review",
+       "url": "https://www.pcgamer.com/hardware/gaming-monitors/apple-studio-display-xdr-review/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news15",
+       "snippet": "32GS60QC-B | 32-inch | 1440p | 180 Hz: was $199.99 now $179.99 This LG screen comes in at a respectable 32 inches and with a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pji7d_1-5tKLfsggPmB0UZlpljVWPPIR7Lk_RNSVef-1U7iQoA0bbwuo-lA5tCg1REGdXW9kSpJFhWX_KeOMj7gnAgkEi7eNVvhRug2NEv9cPC5C0qiBslFN5Vd2yIaq",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search0",
+       "snippet": "Home›Monitors›Dell Monitors›Dell 27″ 4K UHD USB-C Monitor – S2722QC Image: Dell 27″ 4K UHD USB-C Monitor – S2722QC – Stunning Display with Advanced Features –",
+       "title": "Dell 27″ 4K UHD USB-C Monitor – S2722QC – Price in Lebanon",
+       "url": "https://technodel.net/product/dell-27"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "The lowest price for LG 27UP850-W in Lebanon today is $375 (≈ 33,563,000 LBP) at Ayoub Computers, compared across 2 Lebanese stores with prices from",
+       "title": "LG 27UP850-W Price in Lebanon — $375 | One Souq",
+       "url": "https://onesouqlb.com/product/39764-lg-27up850-w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn0search2",
+       "snippet": "The ASUS PA279CRV is available now at CompuWorld Lebanon, backed by official warranty and fast Beirut-wide delivery. ... Under the hood, this monitor comes with",
+       "title": "ASUS PA279CRV – Best Price in Lebanon | CompuWorld",
+       "url": "https://www.compuworld.me/product/asus-pa279crv/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "Image: MSI Modern MD271UL 27\" 4K UHD (3840×2160) 60Hz IPS Monitor ... As of 9 Nov 2026, the MSI MD271UL 27\" costs from $269 at",
+       "title": "MSI MD271UL 27\" - Compare 9 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0fdc20d8-2d26-44fd-8922-78bb9be1f325"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcstationlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "* Image: ASUS ProArt PA329CRV 31.5-inch 4K IPS professional monitor – front view official ASUS ... ASUS ProArt PA27JCV 27\" 5K IPS Professional Monitor –",
+       "title": "Professional Monitors & ASUS ProArt Lebanon | PC Station LB",
+       "url": "https://pcstationlb.com/collections/professional-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebanon.desertcart.com",
+       "ref_id": "turn0search5",
+       "snippet": "S2725qc 27 4k 3840 2160 Usb C Monitor Titan Grey | Desertcart LEBANON Image: S2725QC 27\" 4K (3840 * 2160) USB-C Monitor|Titan Grey|IPS 120Hz| 350",
+       "url": "https://lebanon.desertcart.com/products/738992563-s2725qc-27-4k-3840-2160-usb-c-monitor-titan-grey"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search6",
+       "snippet": "### Asus ProArt Display PA279CRV - 27\" 4K UHD IPS Professional Monitor ... ### ASUS ProArt Display PA27JCV - 27\" 5K HDR Professional Monitor -",
+       "title": "Monitors at Gadgetlb - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/gadgetlb.com/monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search7",
+       "snippet": "Lenovo Lenovo Legion 27U-10 27\" 4K 160Hz/FHD 320Hz Gaming Monitor Monitors$450 Add to Cart ... Asus ASUS ProArt PA329CRV 32\" 4K Professional Monitor Monitors$1,055 Add",
+       "title": "4K Monitors in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/monitors/4k-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "# MSI Modern MD271UL 27\" 4K IPS Monitor ... Decrease quantity for MSI Modern MD271UL 27&quot; 4K IPS Monitor [Input] Increase quantity for MSI Modern",
+       "title": "MSI Modern MD271UL 27\" 4K IPS Monitor | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/msi-modern-md271ul-27-4k-ips-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "laptopsking.com",
+       "ref_id": "turn0search9",
+       "snippet": "* Image: ASUS ProArt PA279CRV IPS 4K HDR400 USB-C Professional Monitor 27\" (New) * Image: ASUS ProArt PA279CRV IPS 4K HDR400 USB-C Professional Monitor 27\"",
+       "title": "ASUS ProArt PA279CRV 4K Monitor 27\" Lebanon – Laptops King | Lebanon",
+       "url": "https://laptopsking.com/products/asus-proart-pa279crv-ips-4k-hdr400-usb-c-professional-monitor-27-new"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search10",
+       "snippet": "# Asus ProArt Display PA279CRV - 27\" 4K UHD IPS Professional Monitor ... Connectivity: 1x USB-C (96W PD), 2x DisplayPort 1.4 (daisy-chain), 2x HDMI 2.0,",
+       "title": "Asus ProArt Display PA279CRV - 27\" 4K UHD IPS Professional Monitor price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/asus/asus-proart-display-pa279crv-27-4k-uhd-ips-professional-p2343116"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search11",
+       "snippet": "ASUS ProArt PA279CRV IPS 4K HDR400 USB-C Professional Monitor 27\" (New) | Laptops King | $555$799 | View → ... VAT ViewSonic VP2768a 2K 27″",
+       "title": "Asus Pa279crv 27\" - Compare 5 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e8605b33-68ed-4e4a-a64b-0cdebfd30944"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn0search16",
+       "snippet": "| 5 | USB-C 5Gbps upstream port (DisplayPort 1.4 Alternate Mode, Power Delivery up to 65 W) | Connect the USB-C to C 10Gbps 100W",
+       "title": "Dell 27 Plus 4K USB-C Monitor S2725QC User's Guide",
+       "url": "https://cdn.cs.1worldsync.com/b5/41/b5418c91-9e2c-4b21-9864-cde076c018a3.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "download.msi.com",
+       "ref_id": "turn0search17",
+       "snippet": "Monitor | | Modern MD271UL ... Size | | 27 inch ... ∙ USB Type-C Port x1 ... | Gross | 7.4 kg16",
+       "title": "Modern Series",
+       "url": "https://download.msi.com/archive/mnu_exe/monitor/Modern_MD271ULv1.1_English.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "dlcdnets.asus.com",
+       "ref_id": "turn0search18",
+       "snippet": "Model Panel Size | PA279CV 27”W (68.47cm) --- | --- Model Max. ... | PA279CV 1000:1 Model Viewing Angle (CR=10) | PA279CV 178°(V) /178°(H) Model",
+       "title": "PA279CV Series",
+       "url": "https://dlcdnets.asus.com/pub/ASUS/LCD%20Monitors/PA279CV/ASUS_PA279CV_English.pdf?model=PA279CV#page=29"
+      },
+      {
+       "type": "text_result",
+       "domain": "dlcdnimgs.asus.com",
+       "ref_id": "turn0search19",
+       "snippet": "# ProArt Display PA279CV ... Panel Size: 27-inch (68.47 cm) Wide Screen (16:9)<br> ... Gamma Adjustment: Yes (Support Gamma 2.6, 2.4, 2.2, 2.0, and 1.8)<br>",
+       "title": "PowerPoint 簡報",
+       "url": "https://dlcdnimgs.asus.com/websites/global/products/0hsvs65d9munx2ek/pdf/proart%20display%20pa279cv%20data%20sheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.asus.com",
+       "ref_id": "turn0search20",
+       "snippet": "Display PA279CV ... 709 / DCI-P3 / Rapid Rendering / HDR / DICOM / Scenery / Reading / Darkroom / User mode1 / User mode2)",
+       "title": "Display PA279CV",
+       "url": "https://www.asus.com/Websites/fi/products/0hsvs65d9munx2ek/pdf/ProArt%20Display%20PA279CV%20Data%20Sheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "8ad48833d1ade579b77fe49652b73f00.r2.cloudflarestorage.com",
+       "ref_id": "turn0search21",
+       "snippet": "ASUS ProArt PA279CV computer monitor 68.6 cm (27\") 3840 x 2160 pixels 4K Ultra HD LED Black, Silver ... - 27\", IPS, 4K UHD, 3840",
+       "title": "ASUS ASUS ProArt PA279CV computer monitor 68.6 cm (27\") 3840 x 2160 pixels 4K Ultra HD LED Black, Silver",
+       "url": "https://8ad48833d1ade579b77fe49652b73f00.r2.cloudflarestorage.com/qxlstore-manuals/manuals/a/asus-proart-pa279cv-computer-monitor-68-6-cm-90lm06m1-b01170-datasheet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=563a487b4bba244c5956338a5de5fcde%2F20261031%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261031T223918Z&X-Amz-Expires=3600&X-Amz-Signature=bf41692bfc8260b173bb2d07db31740ad294735edca5692536766fb355a2838c&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B+filename%3D%22asus-proart-pa279cv-computer-monitor-68-6-cm-90lm06m1-b01170-datasheet.pdf%22#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube22",
+       "snippet": "DELL S2722QC - 68.5cm (27\") (3840x2160) UHD 4K IPS LED USB-C Monitor ... Power Delivery up to 65 W),",
+       "title": "Unboxing the Dell S2722QC 27\" 4K IPS Monitor #dell #monitor #unboxing - YouTube",
+       "url": "https://www.youtube.com/watch?v=DDE107h96Gw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube23",
+       "snippet": "# Unboxing of ASUS ProArt Display PA279CV Professional Monitor - 27-inch | 4k HDR | 100% sRGB ... today i am sharing unboxing and setup",
+       "title": "Unboxing of ASUS ProArt Display PA279CV Professional Monitor - 27-inch |  4k HDR | 100% sRGB - YouTube",
+       "url": "https://www.youtube.com/watch?v=wngOJVwCK6g"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit24",
+       "snippet": "Dell S2722QC (\\~$300–$320) ... * USB-C with 65W Power Delivery ... **LG 27UP850-W** (\\~$470) ... BenQ PD2725U Thunderbolt 3 Monitor for Macbook 27\" 4K UHD",
+       "title": "Looking for Monitor Recommendations for Photo Editing.",
+       "url": "https://www.reddit.com/r/Lightroom/comments/1luep0l"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "I also like the Dell S2725QC ($316) and the PA279CRV ($379) but the price is a bit more. ... I'm picking up a Dell 32\"",
+       "title": "LG 27UP850K-W for M4",
+       "url": "https://www.reddit.com/r/macmini/comments/1qyz5a3/lg_27up850kw_for_m4/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news26",
+       "snippet": "If you want a sharper work screen that also charges your laptop, the Dell 27 Plus 4K USB-C monitor (S2725QC) is $249.99 at Best Buy.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6JwT2ZWHvLU8QYMJ5-Y1awYQMB4p44CFEdqsZggcqE3BLAc-iE6w5D88zRZcMvFW-fY9ezwY1PA7XJZba3Z0XjljmyQvbMg2uv0ILUzTBky9NS_JpUoyCsEeS6-0E5zb",
+       "title": "This Dell 27-inch 4K monitor with USB-C charging is $249.99, and it's the home office upgrade I'd make",
+       "url": "https://www.techradar.com/pro/this-dell-27-inch-4k-monitor-with-usb-c-charging-is-usd249-99-and-its-the-home-office-upgrade-id-make"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news27",
+       "snippet": "There's a lot we liked about the Dell U2723QE, with its ultra-thin bezels, bi-directional 90-degree pivot, and high 4K resolution that makes viewing in landscape",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/u_tGUKfdykAesMHh8gf9ryhH8Kwzz8itW3CDql-zsHbExw-FEXpBPnU3ir2krAhxV5XOtpUUeHngLPUKrONfxKcEhZm9LFGDGGxd-4Q2Qe4xNAqZsxfpgrNuk7QKdWlx",
+       "title": "Best vertical monitor of 2026: Top 90-degree pivoting screens tested for work and play",
+       "url": "https://www.techradar.com/pro/best-vertical-monitors-in-year"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn0news28",
+       "snippet": "[Image 0: ASUS ProArt Display OLED PA279CDV Professional Monitor] ... Elsewhere, you get USB-C connectivity with 90W Power Delivery, plus BenQ's third-generation color Uniformity Technology,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8J9bSRqeTC1rI0HXkAxmQldVKpQ5Km7tvMQjKtUUZpkleSAz5gGsFt-V-O28qLiYVTtmV9GlvNitnpLAMPzUkq_u7C82cvceXpQo6kJp9Af0aHDDbaxbWsD5ZIXcIO9d",
+       "title": "The best monitors for photo editing in 2026: affordable and premium computer screens",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-monitors-for-photographers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn0news29",
+       "snippet": "The 27-inch panel runs at 4K (3840 x 2160) resolution, but more notably it can display an impressive 98% of the DCI-P3 video color gamut.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cKQ6RBtwnOVG59CmA9kcbOw4sdUEWqiRxU1SY6DrXp_y-gfQF-DuQULffeSvHIr_6UpREtUVHswc_e0fdEEyvhfxB0elUMmGSFJjB5e4psgSsYG95ORfLYsKQ4Z2dIVc",
+       "title": "ASUS ProArt Display PA27UCGE monitor review",
+       "url": "https://www.digitalcameraworld.com/tech/monitors/asus-proart-display-pa27ucge-monitor-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit31",
+       "snippet": "I mean I spent yesterday comparing the 27'' 4K models of Benq, Asus, Dell, Lg, Msi, Phillips... ... I don't want built-in speakers, KVM, USB",
+       "title": "Help me choose 27\" 4K: ASUS ProArt PA279CRV vs. BenQ PD2705U vs. ASUS ProArt PA279CV vs. Dell S2725QS",
+       "url": "https://www.reddit.com/r/Monitors/comments/1xzax0o/help_me_choose_27_4k_asus_proart_pa279crv_vs_benq/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit32",
+       "snippet": "I mean I spent yesterday comparing the 27'' 4K models of Benq, Asus, Dell, Lg, Msi, Phillips... ... I don't want built-in speakers, KVM, USB",
+       "title": "Help me choose 27\" 4K: ASUS ProArt PA279CRV vs. BenQ PD2705U vs. ASUS ProArt PA279CV vs. Dell S2725QS",
+       "url": "https://www.reddit.com/r/ASUS/comments/1y05e5y/help_me_choose_27_4k_asus_proart_pa279crv_vs_benq/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit33",
+       "snippet": "I mean I spent yesterday comparing the 27'' 4K models of Benq, Asus, Dell, Lg, Msi, Phillips... ... I don't want built-in speakers, KVM, USB",
+       "title": "Help me choose 27\" 4K: ASUS ProArt PA279CRV vs. BenQ PD2705U vs. ASUS ProArt PA279CV vs. Dell S2725QS",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1xzn057/help_me_choose_27_4k_asus_proart_pa279crv_vs_benq/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit34",
+       "snippet": "Clean cables: USB-C with at least 65W Power Delivery so I can run a single-cable setup. ... I’ve been looking at options like the Dell",
+       "title": "Best budget 4K USB-C monitor for a Mac-based digital marketing & remote work desk setup?",
+       "url": "https://www.reddit.com/r/mac/comments/1xwwbph/best_budget_4k_usbc_monitor_for_a_macbased/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit35",
+       "snippet": "**BenQ PD2705U:** https://www.benq.eu/en-eu/monitor/professional/pd2705u.html **Dell S2722QC:**https://www.dell.com/en-us/shop/dell-27-4k-uhd-usb-c-monitor-s2722qc/apd/210-bbqt/monitors-monitor-access",
+       "title": "Best 27\" 4k External Screen for Macbook M3 Pro? BenQ PD2705U vs Dell S2722QC vs ASUS ProArt PA279CV",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1d2uzk9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit36",
+       "snippet": "The USB-C port for the Dell charges at 65W vs 96W for the LG. ... For example I can get the Dell S2722QC for 340",
+       "title": "Dell S2722QC vs LG 27UP850",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/wx7zm7/dell_s2722qc_vs_lg_27up850/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit37",
+       "snippet": "ASUS ProArt PA279CV 27” 4K Monitor – Like New Selling an ASUS ProArt PA279CV 27-inch 4K professional monitor.",
+       "title": "[WTS] Asus PROART 4K 27\" INCH Monitor",
+       "url": "https://www.reddit.com/r/dubaiclassifieds/comments/1sw6fey/wts_asus_proart_4k_27_inch_monitor/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"27UP850K-W\" Ayoub Computers Lebanon 375 961 souq ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"27UP850K-W\" Ayoub Computers Lebanon 375 961 souq",
+       "\"MD271UL\" Ayoub Computers Lebanon $269 MSI Modern official specifications 65W sRGB DCI P3",
+       "Lebanon \"S80UD\" 27 LS27D800UA 90W buy price in stock",
+       "LG 27UP850K-W official LG 90W 96W DCI-P3 hardware calibration specs MSI MD271UL official"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news12",
+       "snippet": "Screen Size: 31.5 inches | Resolution: 3840 x 2160 | Refresh Rate: 240Hz | Response rate: 0.03ms | Inputs: 2 x HDMI 2.1, 1 x",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7DecLbJ_PCh6b7oOgX48iLPv-DNlk3qL_3DspvlD_I3OrupQpAJAn029EcFhIURuNkLpesLnyb8k27VK2uqWnqA5xOxNe7BxxJCn4IbQYAj_FcjnRUqROs7U8Q38twj4",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search0",
+       "snippet": "Now: $375.00 ... Verified Marketplace Free Delivery Lebanon Returns & Refunds Covered ... Contact us at customerservice@ayoubcomputers.com · WhatsApp: +961 71 222 667 ... The",
+       "title": "LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-27-inch-4k-uhd-ultrafine-ips-monitor-with-vesa-displayhdr-400-and-usb-type-c-27up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "The lowest price for LG 27UP850-W in Lebanon today is $375 (≈ 33,563,000 LBP) at Ayoub Computers, compared across 2 Lebanese stores with prices from",
+       "title": "LG 27UP850-W Price in Lebanon — $375 | One Souq",
+       "url": "https://onesouqlb.com/product/39764-lg-27up850-w"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn1search13",
+       "snippet": "Product presentation of the MSI Modern MD271UL monitor, shown in three views against a white background: ... | DCI-P3 | 99% (CIE 1976) | ...",
+       "title": "Modern MD271UL",
+       "url": "https://storage-asset.msi.com/datasheet/pro-monitors/global/Modern-MD271UL.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search2",
+       "snippet": "As of 9 Nov 2026, the MSI MD271UL 27\" costs from $269 at Ayoub Computers to $375 at the shops in Lebanon that have it",
+       "title": "MSI MD271UL 27\" - Compare 9 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0fdc20d8-2d26-44fd-8922-78bb9be1f325"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search3",
+       "snippet": "And you can enjoy vivid brightness, and wide colour range when playing on LG UHD 4K monitor with VESA DisplayHDR™ 400 technology in support of",
+       "title": "27'' LG UHD 4K IPS Monitor, VESA DisplayHDR™ 400, Black - 27UP850K-W | LG UK",
+       "url": "https://www.lg.com/uk/monitors/uhd-4k-5k/27up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "download-2.msi.com",
+       "ref_id": "turn1search14",
+       "snippet": "| الشاشة | Modern MD271UL | ... | DCI-P3* / sRGB | 139% / 99% |",
+       "title": "المواصفات\n\n<table id=\"e1\">\n\n| البند | القيمة |\n|--",
+       "url": "https://download-2.msi.com/archive/mnu_exe/monitor/Modern_MD271ULv1.1_Arabic.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "t-support.gr",
+       "ref_id": "turn1search15",
+       "snippet": "| Brightness (Typical, Minimum IPS | ) Color Depth (Number of Colo 0.1554 x 0.1554 mm Aspect Ratio Resolution | Brightness (Typical, Minimum Response Time",
+       "title": "27” 4K UHD UltraFine™ IPS Monitor - 27UP850K-W | LG USA",
+       "url": "https://t-support.gr/image/catalog/pdf/54dbdb41bd911cc1d80f041550a73d58-27UP850K-W.pdf?inline=true#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "download.msi.com",
+       "ref_id": "turn1search16",
+       "snippet": "Monitor | | Modern MD271UL ... DCI-P3*/ sRGB | | 99% / 139% ... Display Colors | | 1.07B (8 bit + FRC) Monitor Power",
+       "title": "Modern Series",
+       "url": "https://download.msi.com/archive/mnu_exe/monitor/Modern_MD271ULv1.1_English.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search4",
+       "snippet": "# 27UP850K-W.AUS ... [Mac OS] LG Switch - version 7.90 ... LG_ULTRAFINE_(27UP850K).zip",
+       "title": "LG 27UP850K-W.AUS<!-- -->: Support, Manuals, Warranty & More | LG USA Product Support Page",
+       "url": "https://www.lg.com/us/support/product/lg-27UP850K-W.AUS?tab=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "t-support.gr",
+       "ref_id": "turn1search17",
+       "snippet": "| 3840 x 2160 | 5ms (GtG at Faster) | 27\" | 178° (R/L), 178° (U/D) | ... | Flicker Safe | H/W Calibration (True",
+       "title": "27” 4K UHD UltraFine™ IPS Monitor - 27UP850K-W | LG USA",
+       "url": "https://t-support.gr/image/catalog/pdf/54dbdb41bd911cc1d80f041550a73d58-27UP850K-W.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search5",
+       "snippet": "Before you pay, ask the store about the warranty (official agent or imported), returns and delivery. ... SKU | 27UP850K-W ... Shown in USD at",
+       "title": "LG 27” IPS 4K UHD VESA HDR400 Monitor with USB Type-C price in Lebanon - Adkomsal",
+       "url": "https://www.bromlebnen.com/lg/lg-27-ips-4k-uhd-vesa-hdr400-monitor-with-usb-type-c-p2624789"
+      },
+      {
+       "type": "text_result",
+       "domain": "multitech-lb.com",
+       "ref_id": "turn1search6",
+       "snippet": "Image: MSI Modern MD271UL 27 Inch 4K Monitor # MSI Modern MD271UL 27 Inch 4K Monitor ... 139% sRGB 99% DCI-P3 ... 2 x HDMI",
+       "title": "MSI Modern MD271UL 27 Inch 4K Monitor - Multitech Computers Lebanon",
+       "url": "https://multitech-lb.com/product/msi-modern-md271ul-27-inch-4k-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn1search7",
+       "snippet": "LG LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W $375.00",
+       "title": "Monitors | Ayoub Computers | Lebanon",
+       "url": "https://ayoubcomputers.com/pages/monitors/?page=9&sort=newest"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search8",
+       "snippet": "DCI-P3 95% ... 27UP850K-W ... 90W ... * LG Calibration Studio",
+       "title": "27UP850K-W | モニター | LGエレクトロニクス・ジャパン | LG Japan",
+       "url": "https://www.lg.com/jp/monitors/4k-5k-monitors/27up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn1search18",
+       "snippet": "MSI — Business Productivity Monitor Modern MD271UL ... | Display | sRGB (CIE1976 area percentage/overlap) | 139%/99% | ... | Display | DCI-P3 (CIE1976 area",
+       "title": "Modern MD271UL",
+       "url": "https://storage-asset.msi.com/specSheet/my/pro-monitors/Modern%20MD271UL.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lge.co.kr",
+       "ref_id": "turn1search9",
+       "snippet": "DCI-P3 95% ... DP1.4 x 1, HDMI2.0 x 2, USB-C x 1 (w/ PD 90W) ... [Button: LG Calibration Studio]",
+       "title": "LG 울트라HD 모니터 | 27UP850K | 모니터 | PC/모니터 | 제품/소모품 | LG전자",
+       "url": "https://www.lge.co.kr/product/monitors/27up850k?modelId=MD10491828&pdpType=PURCHASE&sKwd=TV%EC%97%90%EC%84%9C&sRank=12&sTab=unit_product_list"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn1search10",
+       "snippet": "Image: LG 27UP850K-W UltraFine Monitor displaying vibrant color splash with thin bezels and adjustable stand ... * 27” 4K UHD (3840x2160) screen with up to",
+       "title": "27” 4K UHD UltraFine™ IPS Monitor - 27UP850K-W | LG USA",
+       "url": "https://www.lg.com/us/monitors/lg-27up850k-w-4k-uhd-led-monitor?f-ec_category_3=Lifestyle+Products%2CProjectors%2CTVs"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn1search11",
+       "snippet": "The MSI Modern MD271UL puts a 27\" IPS panel to work at full 4K UHD resolution (3840x2160), delivering crisp text and detailed imagery for office",
+       "title": "MSI Modern MD271UL 27\" 4K IPS Monitor | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/msi-modern-md271ul-27-4k-ips-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube19",
+       "snippet": "# Modern MD271UL - Elegantly Crafted for Productivity & Content Creation | MSI India ... Modern MD271UL, a winner of the Red Dot Design Award",
+       "title": "Modern MD271UL - Elegantly Crafted for Productivity & Content Creation | MSI India - YouTube",
+       "url": "https://www.youtube.com/watch?v=pQTW-2eoBz0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube20",
+       "snippet": "# พรีวิว MSI Modern MD271UL จอแต่งภาพ 27 นิ้ว 4K 60Hz sRGB 139% กับงาน Video Grading ไม่ถึงหมื่น!! ... พรีวิว MSI Modern MD271UL จอแต่งภาพ 27 นิ้ว 4K",
+       "title": "พรีวิว MSI Modern MD271UL จอแต่งภาพ 27 นิ้ว 4K 60Hz sRGB 139% กับงาน Video Grading ไม่ถึงหมื่น!! - YouTube",
+       "url": "https://www.youtube.com/watch?v=YR-3X6YFSlg"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news21",
+       "snippet": "Screen size: 27-inch | Aspect ratio: 16:9 | Resolution: 4K (3840 x 2160) | Brightness: 1000cd/m2 | Contrast ratio: 1,500,000:1 | Color space coverage: 100%",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/GMT48IDxx3FBye453lEk2EMhKirG3BUV86ZRowafUqjiubgdS-6P4i3PhoWcvYrr37V4XI5f4_fcFKvU7JbG4O2Fl6qXXmChqjDiBb9PRQJc4u6v62ZthFHEVKfzkqm8",
+       "title": "The best video editing monitors in 2026: superb screens for movie makers",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-video-editing-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn1news22",
+       "snippet": "The AccuPel DVG-5000 can generate all types of video signals at any resolution and refresh rate up to 1920 x 1080 (1080p or FHD) at",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/y6ZjKwGSnP864b3G77s2Ce-1280-80.jpg",
+       "title": "Display Testing Explained: How We Test PC Monitors",
+       "url": "https://www.tomshardware.com/reference/how-we-test-pc-monitors-benchmarking"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news23",
+       "snippet": "Screen size: 27-inch | Resolution: 4K (3840 x 2160) | Panel: IPS | Response: 2ms | Brightness: 400cd/m2 | Color coverage: 99% Adobe RGB, 99%",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pXIPB--D-vMPeBZfpsOufirYt5_cWWZXk958kZORR6SVekeMrlCo9rPqFS7UTycQmgJMA9qQcm33DVM6UV9RBK030epQ3u-V0kkWvOaHpxBxTh0O7I3Pp11F3lh-rbL9",
+       "title": "Best monitor for video editing of 2026",
+       "url": "https://www.techradar.com/best/monitors-for-video-editing"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news24",
+       "snippet": "The BenQ DesignVue PD3205U boasts a huge 31.5 inches of screen real estate, while its 4K resolution keeps everything super-crisp even at this screen size.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/IMPZ6PhIJcDidBSP96QQERrBCmXP0qRTdhRFMozzD0cjw0MPTfH9wvzGyWibUve6jqaOQQkR5cMw6pOdhtvyeIgSDEyZLi_b4plkL9C5FmUUoKRnRG_5OIhmxsIJk9YH",
+       "title": "The best monitors for photo editing in 2026: affordable and premium computer screens",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-monitors-for-photographers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn1news25",
+       "snippet": "MSI, Gigabyte debut new 5K 27-inch Mini-LED monitors with 2,304 dimming zones and glossy panel — both models double the native 180 Hz refresh rate",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-0aLZSA1r7IsW9CFMrm0qgBpfmnjUx-6zOyIC6_MDHMzNM56_VqeXaRo6z-IZemDvBaXoNxxn5OulrFvc97_xKanGuraJx7xW3U2w2X1v10p8-YXPES9iAx8noc6I3l6",
+       "title": "MSI, Gigabyte debut new 5K 27-inch Mini-LED monitors with 2,304 dimming zones and glossy panel - both models double the native 180 Hz refresh rate to 330 Hz at 1440p",
+       "url": "https://www.tomshardware.com/monitors/msi-gigabyte-debut-new-5k-27-inch-mini-led-monitors-with-2-304-dimming-zones-and-glossy-panel-both-models-double-the-native-180-hz-refresh-rate-to-330-hz-at-1440p"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 238",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/r0gZNf3jVFrGlFgevNUFY63FIIPVB-WzOwZ9OcHHksl-X-SCteb4qDdAhg-PJC-69t8q3V1Dc5aVJAKhZZ_t0tuH9jY7IF1IRtwk_J103rzS8epfLhdbJ96PVf10HtxaHtTgwDPAL_7jt_rPJkV83rAI649oa4l7MIWcfieZ4OUxpRYlSod1Bv8_YQmvrYlaoYCSzqpDAAmQmX2s4oISKrsQhny_8F1FW557IK8GGLs",
+       "title": "Dell 27″ 4K UHD USB-C Monitor – S2722QC – Price in Lebanon",
+       "url": "https://technodel.net/product/dell-27"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn1view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 203",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/MUkEDkrj4lvu35HsG3rvsBapWblLqPF4EGI4Tv_xf2VABzHPr8phxfEFahni4JU5pyazJndE9ZqyOUW546my-VRHPds4tqZuqFq2y4mmwc42TL9Dy_lr9KsCeVCwR1J1_3CfH1c9j-gmgWAy-a04Tte4pTOn5g8AOOISN82HFSbFfY8PHZSyc1Kzzc6P8tbN",
+       "title": "LG 27UP850-W Price in Lebanon — $375 | One Souq",
+       "url": "https://onesouqlb.com/product/39764-lg-27up850-w"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"MD271UL\" site:ayoubcomputers.com ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"MD271UL\" site:ayoubcomputers.com",
+       "\"MD271UL\" Lebanon price stock $ monitor ITworks PC and Parts MSI",
+       "\"PA279CV\" Lebanon USD monitor buy available new",
+       "\"PD2705U\" OR \"MA270U\" OR \"S2725QC\" Lebanon monitor USD in stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn2news12",
+       "snippet": "Amazon still has 13% off the Dell S2725QC 4K monitor, reducing the price to just $303. ... But stock is running low - Amazon says",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Cs_pzrok6tQADpnjna8VBbsKKIdHeH1GWBryHMTbonwJ0M-89m5Mm07CHXEhX3_aH-LFhuIPayxw65OZGueMsxQTgNFIsQIMatYaIzYwAzUjlaeWSIKXznLZqd-U4A2m",
+       "title": "The cheapest 4K monitor we can recommend for creatives is just $303 in this late Cyber Monday deal",
+       "url": "https://www.creativebloq.com/deals/the-cheapest-4k-monitor-we-can-recommend-for-creatives-is-just-usd303-in-this-late-cyber-monday-deal"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search0",
+       "snippet": "As of 6 Nov 2026, the MSI MD271UL 27\" costs from $230 at Compuline Technology to $375 at the shops in Lebanon that have it",
+       "title": "MSI MD271UL 27\" - Compare 9 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/41034713-a651-4f21-a1ac-7ce068c2a08d"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn2search1",
+       "snippet": "Image: MSI Modern MD271UL 27\" 4K UHD (3840×2160) 60Hz IPS Monitor ... Live offer · Price/stock updated 11 hours ago ... Cash on delivery available",
+       "title": "MSI Modern MD271UL 27\" 4K UHD (3840×2160) 60Hz IPS Monitor…",
+       "url": "https://itpromax.store/product/msi-modern-md271ul-27-4k-uhd-38402160-60hz-ips-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn2search2",
+       "snippet": "all Lebanon # MSI Modern MD271UL 27″ 4K Monitor SKU: MD271UL",
+       "title": "MSI Modern MD271UL 27″ 4K Monitor - Tech Zone",
+       "url": "https://techzone.com.lb/product/msi-modern-md271ul-27%E2%80%B3-4k-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search3",
+       "snippet": "### BENQ MA270U | 27\" 4K Nano Matte Monitor for MacBook Pro and MacBook Air ... 270 USD In stock ... Shown in USD at",
+       "title": "monitor at Selfanistore - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/selfanistore.com/monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "multitech-lb.com",
+       "ref_id": "turn2search4",
+       "snippet": "Image: MSI Modern MD271UL 27 Inch 4K Monitor ... Categories: PC Parts, Monitors",
+       "title": "MSI Modern MD271UL 27 Inch 4K Monitor - Multitech Computers Lebanon",
+       "url": "https://multitech-lb.com/product/msi-modern-md271ul-27-inch-4k-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn2search5",
+       "snippet": "SKU MONITOR-BENQ-MA270U-27-VO1EH Condition new ... In stock · ships in 1-2 days ... It costs $798.09 in Lebanon.",
+       "title": "BenQ MA270U 27\" 4K UHD price in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/products/benq-ma270u-27-4k-uhd"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn2search6",
+       "snippet": "Image: MSI MODERN MD271UL 27″ – 4K IPS Computer Monitor resolution 3840 x 2160 designed for multitasking IPS panel ... Currently Out of Stock ...",
+       "title": "MSI MODERN MD271UL 27″ Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/msi-modern-md271ul"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpromax.store",
+       "ref_id": "turn2search7",
+       "snippet": "[Input] In stock only ### Price ... ### MSI Modern MD271UL 27\" 4K UHD (3840×2160) 60Hz IPS Monitor ... IT Promax Store Trusted IT products",
+       "title": "Buy MSI in Lebanon | IT Promax Store",
+       "url": "https://www.itpromax.store/shop?brand=MSI&category=monitors-displays"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search8",
+       "snippet": "Compare TechZone Lebanon cheapest of 4 shops+3 MSI MSI Modern MD271UL 27″ 4K Monitor 27\"$360 compare 4 Cheapest of 4 · up to $375 Compare",
+       "title": "TechZone Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/48?cat=storage"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn2search9",
+       "snippet": "# MSI Modern MD271UL 27\" 4K IPS Monitor ... Color performance is a standout for this class, with 99% DCI-P3, 95% Adobe RGB, and 139%",
+       "title": "MSI Modern MD271UL 27\" 4K IPS Monitor | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/msi-modern-md271ul-27-4k-ips-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search10",
+       "snippet": "Compare Multitech LB cheapest of 8 shops+7 Philips Philips Monitor 27 Inch Full HD 75 Hz 271V8LA/71 27\"$103 compare 8 Cheapest of 8 · up",
+       "title": "Multitech LB - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/9?cat=monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn2search11",
+       "snippet": "الإلكترونيات › كمبيوتر وقطع › MSI › MSI Modern MD271UL (27-inch 4K UHD Monitor, 10 bits Color Depth, 4ms, 60Hz)",
+       "title": "سعر MSI Modern MD271UL (27-inch 4K UHD Monitor, 10 bits Color Depth, 4ms, 60Hz) في لبنان: $370 في OutGeeked | SoukCompare",
+       "url": "https://soukcompare.com/ar/p/187352-msi-modern-md271ul-27-inch-4k-uhd-monitor-10-bits-color-depth-4ms-60hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.energystar.gov",
+       "ref_id": "turn2search13",
+       "snippet": "# DELL - S2725QC : S2725QCb ... | Product Type: | Monitor |",
+       "title": "DELL - S2725QC : S2725QCb",
+       "url": "https://www.energystar.gov/productfinder/product/certified-displays/details/4001289/export/pdf/download#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.akinpc.com",
+       "ref_id": "turn2search14",
+       "snippet": "| Image placeholder (crossed box) | ASUS ZENSCREEN TOUCH MB16AMTR 16\" MONITOR(OUTLET) | Asus | 1 | 261,45 USD | ... | Image placeholder (crossed",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.akinpc.com/asus-urunleri/outlet/d_pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "dadecityfl.civicweb.net",
+       "ref_id": "turn2search15",
+       "snippet": "In Stock ... Dell 27 Plus 4K USB-C Monitor - S2725QC - 27-inch 4K (3840 x 2160) 120Hz 16:9 Display, AMD FreeSync Premium, sRGB 99%,",
+       "title": "Amazon.com Shopping Cart",
+       "url": "https://dadecityfl.civicweb.net/document/197507/AmazonCart.pdf?handle=53E3EECE5DDB464E8452F797FA8BEE27#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "static.digitecgalaxus.ch",
+       "ref_id": "turn2search16",
+       "snippet": "| Model identifier | S2725QC | | ... | Electronic display category | Monitor | |",
+       "title": "# Product Information Sheet",
+       "url": "https://static.digitecgalaxus.ch/Files/7/6/8/9/3/3/5/6/S2725QC.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "dlcdnets.asus.com",
+       "ref_id": "turn2search17",
+       "snippet": "| Model | PA279CV | ... ASUS LCD Monitor PA279 Series",
+       "title": "## 3.2 Specifications",
+       "url": "https://dlcdnets.asus.com/pub/ASUS/LCD%20Monitors/PA279CV/ASUS_PA279CV_English.pdf#page=29"
+      },
+      {
+       "type": "text_result",
+       "domain": "esupportdownload.benq.com",
+       "ref_id": "turn2search18",
+       "snippet": "PD2705U / PD2705UE / PD2705UA | ... • The connected device can be charged via USB-C™ port even when the monitor is in",
+       "title": "LCD Monitor",
+       "url": "https://esupportdownload.benq.com/esupport/VERTICAL%20%26%20PROFESSIONAL%20DISPLAY/UserManual/PD2705U/UM_EN_241107092721.pdf#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news19",
+       "snippet": "If you want a sharper work screen that also charges your laptop, the Dell 27 Plus 4K USB-C monitor (S2725QC) is $249.99 at Best Buy.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/vFdXbT98WQzmGioXaHQ3GLecvjbahDxg6SmbosgYtjpcRnjzO_5--Y6juFSCKEGtDolp3wWNoiR5Bq4CUM4XmCjE3Zi8ZNoR-7r-Z9I6ytaIcT9_XG513A76odDMV9j7",
+       "title": "This Dell 27-inch 4K monitor with USB-C charging is $249.99, and it's the home office upgrade I'd make",
+       "url": "https://www.techradar.com/pro/this-dell-27-inch-4k-monitor-with-usb-c-charging-is-usd249-99-and-its-the-home-office-upgrade-id-make"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit20",
+       "snippet": "Dell 27 Plus 4K USB-C Monitor - S2725QC $349.99 USD",
+       "title": "IS the any promotion on this monitor soon?",
+       "url": "https://www.reddit.com/r/Dell/comments/1uvuol5/is_the_any_promotion_on_this_monitor_soon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube21",
+       "snippet": "Dell 27 Plus 4K USB-C Monitor - S2725QC - 27-inch 4K (3840 x 2160) 120Hz 16:9 Display, AMD FreeSync Premium, sRGB 99%, Integrated Speakers, 1500:1",
+       "title": "Dell 27 Plus 4K USB-C Monitor - S2725QC - 27-inch 4K (3840 x 2160) 120Hz - YouTube",
+       "url": "https://www.youtube.com/watch?v=KlILyLegmSY"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit22",
+       "snippet": "Hello, I would like to purchase a monitor for work, either 27\"1440p or 32\"2160p. ... I'm in a similar use case and eyeing the Dell",
+       "title": "Monitor for Office 95% / Gaming 5%",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1rwk8fm/monitor_for_office_95_gaming_5/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube23",
+       "snippet": "# The BEST 4K Monitor Under $300 for Mac? ... In this review, the Dell S2725QC is put through real world testing including color accuracy,",
+       "title": "The BEST 4K Monitor Under $300 for Mac? Dell S2725QC Review - YouTube",
+       "url": "https://www.youtube.com/watch?v=_Y6JyA_YH5o"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news27",
+       "snippet": "The MA270S is a 5K monitor with a resolution of 5120 x 2880 at 218 pixels per inch, 99% P3 color coverage, and a 2000:1",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/85TdEJySJGIE-oDW2LGA0gvaD-NxjUbgy9Z1i8YqdUV91dd41DNfiwfQsjf4dOK9UB5fXKDs6o9oT6_Y2oOyvKyBspaHQcJhoN0zzs8SJe-vzHN99bRV7w6z5nOzYNRv",
+       "title": "BenQ says its new monitors will transform work for Mac users - but will it be enough to tempt them away from Apple's own devices?",
+       "url": "https://www.techradar.com/pro/benq-says-its-new-monitors-will-transform-work-for-mac-users-but-will-it-be-enough-to-tempt-them-away-from-apples-own-devices"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 6360",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/l-brLgXJ6bZ12bq_FxBlCVD01umLEsEQYHQZYNUQrJp63c7dlVqC_rYl3Rp6-oxaEF6i0zn2eJnwcjauusTgkvemnELBbPs6XajMioUdqM4Ig6Q1YZllHgyvT9W8rcvyyjH2TpLoEupeUx_bIhJimIIzeHoKcBHEMMJ3cQfQKlgVp0haqfyYQ0PpbuQSoK2N",
+       "title": "LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-27-inch-4k-uhd-ultrafine-ips-monitor-with-vesa-displayhdr-400-and-usb-type-c-27up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 6360",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NuCINoCEkcBGZcWJoJxWCr8isavnyknwolAn5AGZrEiQk44Unu1DrmVvaGJ8zJr3nQzproaa4CT6eqLcH-IsMbYUpgNoXr_H9h6UuzIxXnGP6wVDAOpp22EHMoxITPNKiTjA2qZ7ybTTcJUkHHyUlfSoyL4dZChWhZXmb1C4IJavuXdF2Vwe1j6-hlsQug60",
+       "title": "LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-27-inch-4k-uhd-ultrafine-ips-monitor-with-vesa-displayhdr-400-and-usb-type-c-27up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "multitech-lb.com",
+       "ref_id": "turn2view2",
+       "snippet": "Total lines: 138",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Du6GT1WvooyXyloPKd9vAQuVJhTJ46vzvhlUbQb5NiRkT9SXphXvZIOYidhKqmZL5XSULFMLq5sg4z7EUQekye4wtMRHuf1YQnkYYyty_d8mfbjXxpL8qXzaBsRHC7csyAzDBSpASVM_YiSWJoCqJTHrqmcNRefslkzc-U6dcpg",
+       "title": "MSI Modern MD271UL 27 Inch 4K Monitor - Multitech Computers Lebanon",
+       "url": "https://multitech-lb.com/product/msi-modern-md271ul-27-inch-4k-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn2view3",
+       "snippet": "Total lines: 1549",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NzJzcg9Efb-p_lUjk_4orpPQldpwXsyI8disBzxYGxnn2BtST3GcBY5d1_aFdOOYxVCXOmL3omr9pmgCNN6-2Cr5pCT2krprh0iIxu6DeeAl5hdq99hs2OT2_5AHO_bkZYX8ILI3_eHZgo7ZU8Ym_w",
+       "title": "LG IPS 4K UHD 27\" Monitor - 27UP850K-W | LG UK",
+       "url": "https://www.lg.com/uk/monitors/uhd-4k-5k/27up850k-w/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"27UP850K-W\" Lebanon monitor buy stock Adkom 961 LG $ ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"27UP850K-W\" Lebanon monitor buy stock Adkom 961 LG $",
+       "\"27UP850-W\" Lebanon LG monitor buy stock 450",
+       "\"27UP850K\" Lebanon monitor LG price stock -ayoubcomputers",
+       "MSI Modern MD271UL official msi specs sRGB mode tilt vesa"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn3news12",
+       "snippet": "This 27in monitor is the device the we've long rated as the best budget option in our guide to the best monitors for graphics artists,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7e_ZwwagrbbTcyi9pgiIxGHZ-MGiLQ65caARElpmWweZZuNoLRyehBJNljC-1QyR8PTtbm4oU09TK-qL4dmJl7sSNsxuqhfS8LTPoE7rNEReJzIqsv-nK2N3VLHmqfn8",
+       "title": "The cheapest 4K monitor we can recommend for creatives is just $303 in this late Cyber Monday deal",
+       "url": "https://www.creativebloq.com/deals/the-cheapest-4k-monitor-we-can-recommend-for-creatives-is-just-usd303-in-this-late-cyber-monday-deal"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news13",
+       "snippet": "Along with a range of editing features, like sRGB, Display P3, DCI P3, Rec.709, HDR and Darkroom color modes, and a DualView mode to display",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fLiJI9lX2JBhEMWtQq6M7YSmlJl2obA8oWPd75V948jJ55SF-OkQRqC2gqL5Rho7JutprN8kueaUABe1A18_RZ0NwD5Wm6RpaI4xcq3O5LTJOxlO5k74AsMo9RhmCeoV",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search0",
+       "snippet": "The lowest price for LG 27UP850-W in Lebanon today is $375 (≈ 33,563,000 LBP) at Ayoub Computers, compared across 2 Lebanese stores with prices from",
+       "title": "LG 27UP850-W Price in Lebanon — $375 | One Souq",
+       "url": "https://onesouqlb.com/product/39764-lg-27up850-w"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search1",
+       "snippet": "550 USD In stock Price updated 2 days ago ... Adkomsal lists LG 27” IPS 4K UHD VESA HDR400 Monitor with USB Type-C at $550.00,",
+       "title": "LG 27” IPS 4K UHD VESA HDR400 Monitor with USB Type-C price in Lebanon - Adkomsal",
+       "url": "https://www.bromlebnen.com/lg/lg-27-ips-4k-uhd-vesa-hdr400-monitor-with-usb-type-c-p2624789"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search2",
+       "snippet": "LG 27UP850-W - 27-Inch IPS 4K UHD Monitor with USB-C and HDR400 ... 500 USD In stock Price updated 2 days ago ... Lowest 450",
+       "title": "LG 27UP850-W - 27-Inch IPS 4K UHD Monitor with USB-C and HDR400 price in Lebanon - 961souq",
+       "url": "https://www.bromlebnen.com/lg/lg-27up850-w-27-inch-ips-4k-uhd-monitor-with-usb-c-and-p817"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn3search3",
+       "snippet": "Decrease Quantity of LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W [Input] Increase Quantity of LG",
+       "title": "LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-27-inch-4k-uhd-ultrafine-ips-monitor-with-vesa-displayhdr-400-and-usb-type-c-27up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn3search4",
+       "snippet": "In stock · ships in 1-2 days ... The LG 27UP850K-W 27\" IPS 4K UHD is a 27-inch IPS monitor with a 3840 × 2160",
+       "title": "LG 27UP850K-W 27\" IPS 4K UHD price in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/products/lg-27up850k-w-27-ips-4k-uhd"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn3search5",
+       "snippet": "Image: LG LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W - Computers & Tech - Lebanon",
+       "title": "LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W by LG | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/RGZp9afmcTIbfHNIOWUg"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.msi.com",
+       "ref_id": "turn3search6",
+       "snippet": "### Modern MD271UL",
+       "title": "Modern MD271UL| Best 4K Monitor 27 inch| Be Your Window To The World",
+       "url": "https://www.msi.com/Business-Productivity-Monitor/Modern-MD271UL/Specification"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search7",
+       "snippet": "# Lg Desktops & Monitors prices in Lebanon ... 1,999 USD In stock ... ### LG 27UP850-W - 27-Inch IPS 4K UHD Monitor with USB-C",
+       "title": "Lg Desktops & Monitors Prices in Lebanon - 153 listings from 19 stores",
+       "url": "https://www.bromlebnen.com/computers-and-laptops/desktops-and-monitors/lg"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.msi.com",
+       "ref_id": "turn3search8",
+       "snippet": "Image: MSI Modern MD271UL Banner ... The Modern MD271UL has 139% coverage of the sRGB color space, bringing the best viewing experience when watching a",
+       "title": "Modern MD271UL| Best 4K Monitor 27 inch| Be Your Window To The World",
+       "url": "https://www.msi.com/Business-Productivity-Monitor/Modern-MD271UL/Overview"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn3search14",
+       "snippet": "Modern MD271UL ... Front view of an MSI monitor showing a pink/purple abstract wallpaper and on-screen badges: “red dot winner 2023,” “27\",” “4KUHD 3840 x",
+       "title": "Modern MD271UL",
+       "url": "https://storage-asset.msi.com/datasheet/pro-monitors/uk/Modern-MD271UL.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "download-2.msi.com",
+       "ref_id": "turn3search15",
+       "snippet": "<tr><th>Monitor</th><th>Modern MD271UL</th></tr> ... <tr><td>DCI-P3*/ sRGB</td><td>99% / 139%</td></tr> ... <tr><td>Adjustment (Tilt)</td><td>-5° ~ 20°</td></tr>",
+       "title": "# Specifications",
+       "url": "https://download-2.msi.com/archive/mnu_exe/monitor/Modern_MD271ULv1.1_English.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn3search9",
+       "snippet": "The LG 27UP850K UltraFine is a 27-inch 4K UHD monitor with a 60 Hz IPS panel.Resolution: 3840 x 2160Available to order from CyberPlus in ...",
+       "title": "LG in Lebanon | CyberPlus",
+       "url": "https://cyberpluslb.com/collections/vendors?q=LG"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn3search10",
+       "snippet": "Home›Monitors›LG Monitors›LG 27UP850-W 27″ 4K HDR Monitor ... # LG 27UP850-W 27″ 4K HDR Monitor ... Currently Out of Stock ... Yes — it is",
+       "title": "LG 27UP850-W 27″ 4K HDR Monitor Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/lg-monitor-4"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search11",
+       "snippet": "LG Dual Inverter Heat Pump Dryer 9KG from $889 4 stores · Ahmad Taleb LG UltraGear 27GS60QC 27\" Gaming Monitor from $319 3 stores ·",
+       "title": "LG Prices in Lebanon (Dec 2026) — 766 Compared | One Souq",
+       "url": "https://onesouqlb.com/brand/lg"
+      },
+      {
+       "type": "text_result",
+       "domain": "download.msi.com",
+       "ref_id": "turn3search16",
+       "snippet": "Monitor | | Modern MD271UL ... DCI-P3*/ sRGB | | 99% / 139% ... Adjustment (Tilt) | | -5° ~ 20°",
+       "title": "Modern Series",
+       "url": "https://download.msi.com/archive/mnu_exe/monitor/Modern_MD271ULv1.1_English.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn3search17",
+       "snippet": "MSI — Business Productivity Monitor ... | Model | MKT Spec | Modern MD271UL | ... | Display | sRGB (CIE1976 area percentage/overlap) | 139%/99%",
+       "title": "Modern MD271UL",
+       "url": "https://storage-asset.msi.com/specSheet/my/pro-monitors/Modern%20MD271UL.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "download-2.msi.com",
+       "ref_id": "turn3search18",
+       "snippet": "モニター サイズ | | Modern MD271UL 27インチ --- | --- | --- モニター 曲率 | | Modern MD271UL フラット モニター パネルタイプ | | Modern MD271UL",
+       "title": "Modernシリーズ\n液晶モニター\nModern MD271UL (3PB8)\nユーザーズガイド",
+       "url": "https://download-2.msi.com/archive/mnu_exe/monitor/Modern_MD271ULv1.1_Japanese.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn3search19",
+       "snippet": "# MSI Modern MD271UL ... | 色域 | sRGBカバー率: 99% AdobeRGBカバー率: 95% DCI-P3カバー率: 99% |",
+       "title": "Modern MD271UL",
+       "url": "https://storage-asset.msi.com/datasheet/pro-monitors/jp/Modern-MD271UL.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube20",
+       "snippet": "# Modern MD271UL - Elegantly Crafted for Productivity & Content Creation | MSI India ... Modern MD271UL, a winner of the Red Dot Design Award",
+       "title": "Modern MD271UL - Elegantly Crafted for Productivity & Content Creation | MSI India - YouTube",
+       "url": "https://www.youtube.com/watch?v=pQTW-2eoBz0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube21",
+       "snippet": "# MSI｜Modern MD271UL｜4Kビジネスモニター ... 27インチ｜4K UHD｜sRGBカバー率：99%｜DCI-P3カバー率：99%",
+       "title": "MSI｜Modern MD271UL｜4Kビジネスモニター - YouTube",
+       "url": "https://www.youtube.com/watch?v=eRqR23rZClI"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit22",
+       "snippet": "I would like to buy msi modern md271ul , is there a better one at same price range ? ... My only issue was with",
+       "title": "I would like to buy msi modern md271ul",
+       "url": "https://www.reddit.com/r/buildapc/comments/1f36pl6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit23",
+       "snippet": "Msi modern md271ul it's pretty good but no Vesa mount option",
+       "title": "Suggestions?",
+       "url": "https://www.reddit.com/r/macsetups/comments/1djb1sj"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news24",
+       "snippet": "[Image 3: MSI Modern AM271 M11][Image 1: Tom's Guide Recommended product badge] ... The MSI Modern is more adjustable than the iMac M4 as well,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LDaT8_ZTwD3ZipZ-6gEqFiSdgwjghfg5mbd8wyBgPfkCAdRdDwK5q_53c31vY8zj8lT5p0i_pJ6OSVmj9tt5tCnQdkzhjB7r3r8nNiiACSXJbMALEGjjUgCB5Lfv39XP",
+       "title": "The best all-in-one computer in 2026: Upgrade your home office with our top picks",
+       "url": "https://www.tomsguide.com/us/best-all-in-one-pc,review-2159.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news25",
+       "snippet": "MSI MSI Pro Max 271UPXW12G: Specs ... While the Pro Max 271UPXW12G has a circular cutout for the included monitor stand, MSI includes a standard",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6MUnatemneZWZ1eJwo3NAh6Uob2wO0gmNhvgBfjBigGwZdLQx0C1oeIkoX7c7hhZ9Zy0RqXK6O9dxHjb1k0I9z7vuYalp1XmsTUAoP2LNfGTyMt1Q3A3YEUIYOVz0O_w",
+       "title": "MSI Pro Max 271UPXW12G review: A more affordable Studio Display alternative",
+       "url": "https://www.tomsguide.com/computing/monitors/msi-pro-max-271upxw12g-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn3news26",
+       "snippet": "Size: 27-inch | Ratio: 16:9 | Resolution: 3840 x 2160 | Brightness: 1000cd/m2 | Contrast ratio: 1,500,000:1 | sRGB gamut (claimed): 100% | Adobe RGB",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4AUMDo845snGqwVAVxcaSlgxeFe2n5VoivoV64TO_ZysVeCOl3XzxCQTNUQyR4Iou6x8wSQUG86ujcQWPeB4ac0rSMi-Sdf08-YKQVg8oXvvChK8LKuhimYCk9IIRpIl",
+       "title": "The best monitors for photo editing in 2026: affordable and premium computer screens",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-monitors-for-photographers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn3news27",
+       "snippet": "Everyone is talking about next-gen OLED monitors at Computex, but there's a high-end LCD panel slowly creeping up with insane specs. ... Let's start with",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dEE67_CVGuECr_Thr_e9bF5bFb5DJcofhY5Tez1HIsKXcUF-7vsH3i2cN6OIMoUkaSMAmsrE1Y3FILI3r6dygincZVgJd4qigLoIC0fxMSNWFwNy82ZzFyYQbXOVPhri",
+       "title": "MSI, Gigabyte debut new 5K 27-inch Mini-LED monitors with 2,304 dimming zones and glossy panel - both models double the native 180 Hz refresh rate to 330 Hz at 1440p",
+       "url": "https://www.tomshardware.com/monitors/msi-gigabyte-debut-new-5k-27-inch-mini-led-monitors-with-2-304-dimming-zones-and-glossy-panel-both-models-double-the-native-180-hz-refresh-rate-to-330-hz-at-1440p"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 507",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/9yxKfXBsE-2-qrtxwPGY9hitoT8hdu-t7PSVNZYeRKuEKnwqyHPckGZ7Mlz4jEMM9HPz0pqTsm7DxuvGbef0OHAFybxpyuy7drUvF8b0ICU",
+       "title": "MONITOR – Shop online in Lebanon | IT Promax",
+       "url": "https://itpromax.store/product/msi-modern-md271ul-27-4k-uhd-38402160-60hz-ips-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 335",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-5BpI_scTsg_yGtFE-tHkuH0rH7y_034tvR1cA8ABkbDLs8N99JljcxtP7r2yu7A86MNmGqblQye0EA8xpkyRDbWRfXsYu8ik1ciOMOeckxJMMjHm6xID3PqroEKMYJj",
+       "title": "MSI Modern MD271UL 27″ 4K Monitor - Tech Zone",
+       "url": "https://techzone.com.lb/product/msi-modern-md271ul-27%E2%80%B3-4k-monitor/"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn3view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3view3",
+       "snippet": "Total lines: 575",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ADZMtROZWpVrSl2sjoWEjr-4mA7KhPzyqyui5zC-uu-rD8QSWbpiTN4gaPTGtSa7whQlMBGqtUIjsdWFRSBBSQ",
+       "title": "LG 27” IPS 4K UHD VESA HDR400 Monitor with USB Type-C price in Lebanon - Adkomsal",
+       "url": "https://www.bromlebnen.com/lg/lg-27-ips-4k-uhd-vesa-hdr400-monitor-with-usb-type-c-p2624789"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"MD271UL\" \"ITWorks\" monitor Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"MD271UL\" \"ITWorks\" monitor Lebanon",
+       "\"MD271UL\" \"Ayoub\" monitor 269 Lebanon direct",
+       "site:gpudoctor.com/products \"MD271UL\" Lebanon",
+       "site:cyberpluslb.com/products \"27UP850K\" LG"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search0",
+       "snippet": "As of 9 Nov 2026, the MSI MD271UL 27\" costs from $269 at Ayoub Computers to $375 at the shops in Lebanon that have it",
+       "title": "MSI MD271UL 27\" - Compare 9 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0fdc20d8-2d26-44fd-8922-78bb9be1f325"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search1",
+       "snippet": "* Image Ayoub Computers In stock · +VAT shown · checked today+$39 · 17%$269 Go to shop → ... MSI Modern Md271Ul Monitor | ITWorks",
+       "title": "MSI MD271UL 27\" - Compare 9 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/41034713-a651-4f21-a1ac-7ce068c2a08d"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn4search2",
+       "snippet": "Fulfilled by AyoubComputers.com — click to learn more Verified Marketplace Free Delivery Lebanon Returns & Refunds Covered ... MSI Modern MD271UL 27\" 4K UHD (3840×2160)",
+       "title": "MSI MD271UL 27\" 4K UHD IPS Monitor USB-C | AYOUB COMPUTERS",
+       "url": "https://ayoubcomputers.com/msi-modern-md271ul-27-4k-uhd-3840-2160-60hz-ips-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn4search3",
+       "snippet": "The LG 27UP850K UltraFine is a 27-inch 4K UHD monitor with a 60 Hz IPS panel.Resolution: 3840 x 2160Available to order from CyberPlus in ...",
+       "title": "LG in Lebanon | CyberPlus",
+       "url": "https://cyberpluslb.com/collections/vendors?q=LG"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search4",
+       "snippet": "Compare TechZone Lebanon cheapest of 5 shops+4 MSI MSI Modern MD271UL 27″ 4K Monitor 27\"$360 compare 5 Cheapest of 5 · up to $375 Compare",
+       "title": "TechZone Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/48?cat=monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn4search5",
+       "snippet": "MSI MSI Modern MD271UL 27\" 4K UHD (3840×2160) 60Hz IPS Monitor $242.00$319.00 ... AOC AOC 21.45\" FHD 100Hz VA Monitor | 22B30HM2 $77.00 ... Image:",
+       "title": "Monitors | Ayoub Computers | Lebanon",
+       "url": "https://ayoubcomputers.com/pages/monitors/?page=9&sort=newest"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search6",
+       "snippet": "Compare TechZone Lebanon cheapest of 5 shops+4 MSI MSI Modern MD271UL 27″ 4K Monitor 27\"$360 compare 5 Cheapest of 5 · up to $375 Compare",
+       "title": "TechZone Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/48?cat=printer"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn4search7",
+       "snippet": "MSI MSI Modern MD271UL 27\" 4K UHD (3840×2160) 60Hz IPS Monitor $242.00$319.00 ... AOC AOC 21.45\" FHD 100Hz VA Monitor | 22B30HM2 $77.00 ... Image:",
+       "title": "Monitors | Ayoub Computers | Lebanon",
+       "url": "https://ayoubcomputers.com/pages/monitors/?page=7&setCurrencyId=1&sort=alphaasc"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search8",
+       "snippet": "Compare TechZone Lebanon cheapest of 5 shops+4 MSI MSI Modern MD271UL 27″ 4K Monitor 27\"$360 compare 5 Cheapest of 5 · up to $375 Compare",
+       "title": "TechZone Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/48?cat=camera"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search9",
+       "snippet": "Compare TechZone Lebanon cheapest of 5 shops+4 MSI MSI Modern MD271UL 27″ 4K Monitor 27\"$360 compare 5 Cheapest of 5 · up to $375 Compare",
+       "title": "TechZone Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/48?cat=component"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn4search10",
+       "snippet": "The LG 27UP850K UltraFine is a 27-inch 4K UHD monitor with a 60 Hz IPS panel.Resolution: 3840 x 2160Available to order from CyberPlus in ...",
+       "title": "lg in Lebanon | CyberPlus",
+       "url": "https://cyberpluslb.com/collections/vendors?q=lg"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search11",
+       "snippet": "Compare TechZone Lebanon cheapest of 5 shops+4 MSI MSI Modern MD271UL 27″ 4K Monitor 27\"$360 compare 5 Cheapest of 5 · up to $375 Compare",
+       "title": "TechZone Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/48?cat=networking"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 259",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/MJC9VRoRnZv4rzzbpO4IoUU6iL92c47wIjtsVKts_wc6QZ3tNg0v589c7aUiEPgsuxxFtw6eT1ahS14-ad0mTQRiy0VUrBkh8qJliT6sxnnWsYBVqkNwDROfwJ0uc_Nx9JTxK9t-sPTB2oRXTKcVzg",
+       "title": "LG 27UP850K-W 27\" IPS 4K UHD price in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/products/lg-27up850k-w-27-ips-4k-uhd"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 110",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1GvRN2EeZxJsI-Cz_BvaHSe0i_heUCuTw7PqnLaf3Z5heDQKw0DF_xA45hH8uP80GhEX4mKnu0Dzh89hQY4ZyW_yD_plND7ldOqRrDQqYA7aWcp8UA6goNY7uiaq933cJ6wpyeo4B9VPRgvsDmyNKtgKgTW-My6mArC03dbP_SDDmDMqMKpcCBuRZ9gGwGri",
+       "title": "LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W by LG | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/RGZp9afmcTIbfHNIOWUg"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn4view2",
+       "snippet": "Total lines: 565",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NvlLqoaTB1vDq2BY3WHeLtpzr9REc9V3YAcglT-MSwZ5sr35ZqhfakaQGK-EmRCylkkUTQKfKR4sQpDUlsiVWc6AxYgmpJQMK74UvFleuSikMY6_E2-p6oDQ2FIcIVGsel0r6ks0GgW_B5y-AK4556NfzP-hhAt6b5LAPAs8fxU",
+       "title": "LG in Lebanon | CyberPlus",
+       "url": "https://cyberpluslb.com/collections/vendors?q=LG"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn4view3",
+       "snippet": "Total lines: 1549",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/BdjOiURhHh6wtBbb6W_fQjL4eP8KaFbRj-HwGBRR3PCSk5xyrt4X_XsFNE-OUnhJEYL7-RAAywA3BPmtOO7ULCCzFK7jF_QcYUEDf3sebjJwhPIcuUZGuXHJqQPI1KdY05ka4Dy0DL3-NK8UOLck4g",
+       "title": "LG IPS 4K UHD 27\" Monitor - 27UP850K-W | LG UK",
+       "url": "https://www.lg.com/uk/monitors/uhd-4k-5k/27up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view4",
+       "snippet": "Total lines: 207",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/A5isZQT_z06DJh5LEnHZLKCQxPXCYXCcWhSu98KMcx4EHG0Fl7woSO-43p_d30UW7vwmtHAFMzXzMo51l-OKNsBEJfbyq806wTODPVwuwvm4cR1aRdqJ4lfgtY5J9FjFlH3P17Kg_k8Z9HJ8Q_hX4FaHH3zlu9scfNKN9TX8JC1WKE4ME3ajqSUit-f5rWb_",
+       "title": "MSI MD271UL 27\" - Compare 9 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0fdc20d8-2d26-44fd-8922-78bb9be1f325"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"MD271UL\" \"Compuline\" \"$230\" Lebanon monitor ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"MD271UL\" \"Compuline\" \"$230\" Lebanon monitor",
+       "\"MD271UL\" \"Lord Cell\" monitor Lebanon",
+       "\"MD271UL\" \"M2\" Lebanon monitor 340",
+       "Lebanon 27 4k IPS monitor \"USB-C\" charging ViewFinity S80UA S80UD Lenovo ThinkVision P27u P27pz Philips 279P1"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news12",
+       "snippet": "Screen Size: 27 inches | Resolution: 5120 x 2880 | Refresh Rate: 60Hz | Response Time: 5ms | Inputs: Power, 1x HDMI 2.1, 1x DisplayPort",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/POWmy5EZsUeK2TSFqGbFslyRcZyNlcKz8R5RVUkpOSKGt3NoUavBUo_sdurCboacaZPjCJlGXjuqWUiquxNW_NhvkdK_jotMhO29gCvxHG5lV79bsjDGQOosw2M-9xuV",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn5news13",
+       "snippet": "This 27in monitor is the device the we've long rated as the best budget option in our guide to the best monitors for graphics artists,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AzvUMFOEKbNpt7yWmLE8ztMbn4zsfnLh_W1o3pjYMmSOXAlPxBGGaIk9g7-Z-ExgfxSx1wRfjGMeuv7bNYceHgOm0GCGhwkUukHB0X5mTJozCCBrtMiVPbIszbUgvC62",
+       "title": "The cheapest 4K monitor we can recommend for creatives is just $303 in this late Cyber Monday deal",
+       "url": "https://www.creativebloq.com/deals/the-cheapest-4k-monitor-we-can-recommend-for-creatives-is-just-usd303-in-this-late-cyber-monday-deal"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search0",
+       "snippet": "As of 6 Nov 2026, the MSI MD271UL 27\" costs from $230 at Compuline Technology to $375 at the shops in Lebanon that have it",
+       "title": "MSI MD271UL 27\" - Compare 9 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/41034713-a651-4f21-a1ac-7ce068c2a08d"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search1",
+       "snippet": "Image: MSI Modern MD271UL 27″ 4K Monitor ... As of 29 Nov 2026, the MSI MD271UL 27\" costs from $360 at TechZone Lebanon to $375",
+       "title": "MSI MD271UL 27\" - Compare 6 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/193647ff-43a8-4952-bd2b-807b3d127d53"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn5search2",
+       "snippet": "OUT OF STOCK Samsung Samsung 27\" S27A804UJN | S80UA 4K UHD Monitor | Flat | Black | IPS Technology | 5ms Response Time | Resolution:",
+       "title": "4K Monitors in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/monitors/4k-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search3",
+       "snippet": "ViewFinity S80UA 27\" 4K UHD Monitor with Speakers USB-C Ergonomic | Samsung US # 27\" ViewFinity S80UA 4K UHD IPS HDR10 Monitor with USB-C, Speakers",
+       "title": "ViewFinity S80UA 27\" 4K UHD Monitor with Speakers USB-C Ergonomic | Samsung US",
+       "url": "https://www.samsung.com/us/computing/monitors/uhd-and-wqhd/27-viewfinity-s80ua-4k-uhd-ips-hdr10-monitor-with-usb-c-speakers-and-ergonomic-stand-ls27a80dunnxza/?gQT=1&gRefinements=MEASURE%3AUnder+27+in"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search4",
+       "snippet": "# 27\" ViewFinity S80UA 4K UHD IPS HDR10 Monitor with USB-C, Speakers and Ergonomic Stand",
+       "title": "ViewFinity S80UA 27\" 4K UHD Monitor with Speakers USB-C Ergonomic | Samsung US",
+       "url": "https://www.samsung.com/us/computing/monitors/uhd-and-wqhd/27-viewfinity-s80ua-4k-uhd-ips-hdr10-monitor-with-usb-c-speakers-and-ergonomic-stand-ls27a80dunnxza/?redir=LS27A80DUNNXZA"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn5search14",
+       "snippet": "LCD monitor with USB-C docking P Line 27\" (68.6 cm), 3840 x 2160 (4K UHD) ... 279P1/27 ... - LCD panel type: IPS technology ...",
+       "title": "279P1/27 Philips LCD monitor with USB-C docking",
+       "url": "https://www.documents.philips.com/assets/20230608/dc7aa5899e2d4173b344b01b014066d2.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "multitech-lb.com",
+       "ref_id": "turn5search5",
+       "snippet": "Image: MSI Modern MD271UL 27 Inch 4K Monitor ... Maximum Brightness | 300 nits / cd/m2",
+       "title": "MSI Modern MD271UL 27 Inch 4K Monitor - Multitech Computers Lebanon",
+       "url": "https://multitech-lb.com/product/msi-modern-md271ul-27-inch-4k-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn5search6",
+       "snippet": "# Samsung 27\" S80UA 4K UHD IPS Business Monitor 60Hz | S27A804UJN ... * USB-C Charging Power: 90W",
+       "title": "Samsung 27\" S80UA 4K UHD Monitor 60Hz | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/samsung-27-s80ua-4k-uhd-ips-business-monitor-60hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search7",
+       "snippet": "# 27\" UHD Monitor with DCI-P3 98%, HDR and USB type-C ... Image: The monitor is connected to a laptop on the right via a",
+       "title": "27\" UHD Monitor with DCI-P3 98%, HDR and USB type-C LS27B800PXMXUE | Samsung Lebanon",
+       "url": "https://www.samsung.com/lb/monitors/high-resolution/s80pb-27-inch-ips-uhd-hdr-ls27b800pxmxue/"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn5search15",
+       "snippet": "| **Picture/Display** | Monitor Panel Type | IPS Technology | ... | | Panel Size | 27\" W (68.5 cm) | ... | | Power",
+       "title": "PHILIPS 279P1 Brilliance 27 Inch IPS LED 4K UHD Monitor User Manual",
+       "url": "https://manuals.plus/m/52597f71ba51b535d198263714d3a999ddc31097e050f7de438a47046abf6344_optim.pdf#page=26"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn5search16",
+       "snippet": "LCD monitor with USB-C docking ... 279P1/27 ... * For USB-C power and charging function, your Notebook/device must support USB-C standard Power Delivery specifications. ...",
+       "title": "279P1/27 Philips LCD monitor with USB-C docking",
+       "url": "https://www.documents.philips.com/assets/20230608/dc7aa5899e2d4173b344b01b014066d2.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search8",
+       "snippet": "ViewFinity S80UA 27\" 4K UHD Monitor with Speakers USB-C Ergonomic | Samsung US # 27\" ViewFinity S80UA 4K UHD IPS HDR10 | Monitor with USB-C,",
+       "title": "ViewFinity S80UA 27\" 4K UHD Monitor with Speakers USB-C Ergonomic | Samsung US",
+       "url": "https://www.samsung.com/us/monitors/flat/s80ua-27-27-inch-ips-uhd-speaker-sku-ls27a80dunnxza/?gQT=1&gRefinements=MEASURE%3AUnder+27+in"
+      },
+      {
+       "type": "text_result",
+       "domain": "psrefstuff.lenovo.com",
+       "ref_id": "turn5search17",
+       "snippet": "If you are a photographer, a video editor, a graphic designer or a professional who doesn’t like compromises, it’s time you met ThinkVision P27u-20. ...",
+       "title": "# ThinkVision P27u-20",
+       "url": "https://psrefstuff.lenovo.com/syspool/Sys/PDF/datasheet/ThinkVision_P27u-20_datasheet_EN.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "psrefstuff.lenovo.com",
+       "ref_id": "turn5search18",
+       "snippet": "# ThinkVision P27u-20 ... | Software | Lenovo ThinkColour (Lenovo Display Control Center)⁵ | ... | USB Type-C Power Delivery (W) | Up to 27W⁷",
+       "title": "# ThinkVision P27u-20",
+       "url": "https://psrefstuff.lenovo.com/syspool/Sys/PDF/datasheet/ThinkVision_P27u-20_datasheet_EN.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.dustin.eu",
+       "ref_id": "turn5search19",
+       "snippet": "# LCD monitor with USB-C **P Line 27\" (68.6 cm), 3840 x 2160 (4K UHD)** **Model: 279P1/00** ... - LCD panel type: IPS technology ...",
+       "title": "279P1/00 Philips LCD monitor with USB-C",
+       "url": "https://media.dustin.eu/media/d200001001660988/p-line-279p1-productdatasheetbrochure.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.onedirect.co.uk",
+       "ref_id": "turn5search9",
+       "snippet": "# Samsung ViewFinity S80UD 27'' 4K USB-C Monitor ... x Samsung ViewFinity S80UD 27'' 4K USB-C Monitor",
+       "title": "Samsung 27 inch 4K USB C monitor ergonomic IPS",
+       "url": "https://www.onedirect.co.uk/product/samsung-ls27d800uau-27-computer-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn5search10",
+       "snippet": "IPS ... * USB-C Charging Power ... 27\" ViewFinity S80UA UHD Business Monitor ... 4.0 25% [Button: (1) ]",
+       "title": "27\" S80UA ViewFinity Monitor - Black | Samsung AU",
+       "url": "https://www.samsung.com/au/monitors/business/s80ua-27-inch-ips-uhd-4k-ls27a800ujexxy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "secondhandledmonitor.com",
+       "ref_id": "turn5search11",
+       "snippet": "18 monitors in our spec table match 4K (3840x2160), IPS, USB-C charging 65W+, from ASUS, Acer, BenQ, Dell, LG, Lenovo, MSI, Philips, Samsung and ViewSonic.",
+       "title": "4K (3840x2160), IPS, USB-C charging 65W+ (18) | SH Monitor",
+       "url": "https://secondhandledmonitor.com/m/4k/ips/usb-c-65w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube20",
+       "snippet": "# LG 27UK850-W 27\" 4K UHD IPS Monitor Review - With USB-C Power Delivery ... Buy it on Amazon - URL (affiliate link) - LG's",
+       "title": "LG 27UK850-W 27\" 4K UHD IPS Monitor Review - With USB-C Power Delivery - YouTube",
+       "url": "https://www.youtube.com/watch?v=dhGXiHBFVOY"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube21",
+       "snippet": "# Philips 279P1/00 27-Inch 4K USB-C Monitor Review",
+       "title": "Philips 279P1/00 27-Inch 4K USB-C Monitor Review - YouTube",
+       "url": "https://www.youtube.com/watch?v=Dg7ihnylmis"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news22",
+       "snippet": "The Lenovo ThinkVision P27Q is a 27-inch QHD IPS monitor with a 2560x1440 resolution, built for professionals who need a workstation, especially if that workstation",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iOqjVJs_kd9DJbwVopPi6OrqKskRrl1ydn414xIndUogEQSK01t33AsCu98LASOMZ5FnIKzgWiOtcfvhICQjSIttLlpeXASbfZedh5AZHeFB1ngi1e4lVWsikMjRGZ8C",
+       "title": "I tested the Lenovo ThinkVision P27Q-40 - and it's the IT manager's dream display, allowing for fleet control at scale, reliability by users, and ease of use for all",
+       "url": "https://www.techradar.com/pro/lenovo-thinkvision-p27q-40-monitor-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news23",
+       "snippet": "I went eyes-on with Lenovo’s new 27-inch 4K OLED monitor — and now I want it for work ... Here are my early thoughts on",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/S5cnip1Xs7lYw-FEznU8-bqmLf8bAVK84E3IBP_hOaxh-VQ3IY8juU6llcr6QhW7sluAETpmezZk7HwJ7UxNJevw4Ic7tygMv7NyCdw5pjTHVrJ7gi5UdX22kMNqyZz5",
+       "title": "I went eyes-on with Lenovo's new 27-inch 4K OLED monitor - and now I want it for work",
+       "url": "https://www.tomsguide.com/computing/monitors/lenovo-thinkvision-p27ul-40-hands-on"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news24",
+       "snippet": "✅ You're simplifying your laptop docking setup: The P2725QE Plus functions as a desk hub, with a generous USB-C port array providing charging and connectivity",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NjqgYxcBIRAN4IlSjk8mwBE3blGTNdATxoSR1xB9LDiyldmVCONQMp7wPMdYoCza3wCkHUnDqs8znEYBtbvQYyqy5pX4JmI4S9r-vid_62vSlyH1JitmNcQeeAyWx58M",
+       "title": "Best monitors for home working of 2026: Expert recommendations for WFH",
+       "url": "https://www.techradar.com/best/monitors-for-home-working"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn5news25",
+       "snippet": "The ASUS ProArt Display OLED PA279CDV will blow you away from the moment it powers on: its contrast, vibrancy, and overall image clarity are so",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rpnJMG7LHySIt2OStpV1WXhFvkB8K-qI5oQdqH23puqgzVbb9nuots-UcQZuSs-C_0-0AG1tZoqhHy6gGXyhF48Wkv8T0ZVddlV8fwvP_cS8H804t0IJcuHXojw5sebV",
+       "title": "The best monitors for photo editing in 2026: affordable and premium computer screens",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-monitors-for-photographers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn5news26",
+       "snippet": "Size: 27in | Type: IPS, 2,560 x 1,440 | Refresh rate: 100Hz | Ports: HDMI 1.4, USB-C (65W PD), 2 x USB-A 3.2 Gen 1,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/762Xe27STBzHvMsf8W5Soj55SFiA3Lv_mjZjL10qVSwlP4bFj5d64yZAfYmz9cP9yiMTksyTzGecOVGAGFzld9pFAe0XGnshgMaKJJgm3oc-eaZ9j-ltL2FLA6YGkyW3",
+       "title": "Best business monitors: Displays that mean business",
+       "url": "https://www.itpro.com/monitors/24975/best-monitors-for-business-users"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit27",
+       "snippet": "I’m looking to buy a 4K monitor for my Mac Mini M2 and I’m currently deciding between these two models: • MSI MD271UL (my first",
+       "title": "Help choosing a 4K monitor for Mac Mini M2: MSI MD271UL vs BenQ MA270U",
+       "url": "https://www.reddit.com/r/MacOS/comments/1kx2phh"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit28",
+       "snippet": "I’m looking to buy a 4K monitor for my Mac Mini M2 and I’m currently deciding between these two models: • MSI MD271UL (my first",
+       "title": "Help choosing a 4K monitor for Mac Mini M2: MSI MD271UL vs BenQ MA270U",
+       "url": "https://www.reddit.com/r/macmini/comments/1kx2sdd"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit29",
+       "snippet": "I’m looking to buy a 4K monitor for my Mac Mini M2 and I’m currently deciding between these two models: • MSI MD271UL (my first",
+       "title": "Help choosing a 4K monitor for Mac Mini M2: MSI MD271UL vs BenQ MA270U",
+       "url": "https://www.reddit.com/r/mac/comments/1kx2nsq"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit30",
+       "snippet": "I’m looking to buy a 4K monitor for my Mac Mini M2 and I’m currently deciding between these two models: • MSI MD271UL (my first",
+       "title": "Help choosing a 4K monitor for Mac Mini M2: MSI MD271UL vs BenQ MA270U",
+       "url": "https://www.reddit.com/r/macbook/comments/1kx375h"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 6368",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Rj17d4Kz5hDL2l056TnyNfCWKWxTcNg2Ar75fc9yl87AB33mloc3_hvwEVzLR2B4anpQOCyGXDbIJn5E_sdkt4dnZlrrwKLjP6ViQgAgAlBkXM3bfvamXM5wsMyHV2fbjANVJhbw4OauS22Ovkq1HoBadZJ-gBC5xCOfCo3VviQ9Afx3Uq7jAtopF6cOrLrm",
+       "title": "MSI MD271UL 27\" 4K UHD IPS Monitor USB-C | AYOUB COMPUTERS",
+       "url": "https://ayoubcomputers.com/msi-modern-md271ul-27-4k-uhd-3840-2160-60hz-ips-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 6368",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5zuw_NWN9aSrN8BmziU7uuMmlTaTMPv0ovO3aYBlqEpK_iungPZVuX-vP_y7vHbR--to1gHH-6HjnWpu8umr0IN0t8fiXF9FJrUhXpuk15udGtWXCfeAy9hATvWhpZKNgVQqvQ9A6QtEl_2r1f43ytPo4eEze0lBZTtyGurzFz-UAoahvFk0Mcd4WKOFzsQV",
+       "title": "MSI MD271UL 27\" 4K UHD IPS Monitor USB-C | AYOUB COMPUTERS",
+       "url": "https://ayoubcomputers.com/msi-modern-md271ul-27-4k-uhd-3840-2160-60hz-ips-monitor/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"S27A804UJN\" Lebanon 375 4K monitor ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"S27A804UJN\" Lebanon 375 4K monitor",
+       "\"LS27B800PXMXUE\" Lebanon price buy Samsung $",
+       "\"P2725QE\" Lebanon monitor price Dell 4K in stock 450",
+       "\"LG 27UP850-W\" 961souq direct"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn6search0",
+       "snippet": "Every product sold by 961 Souq is sourced from trusted suppliers and verified before dispatch. ... Featuring USB-C connectivity with 96W power delivery and data",
+       "title": "LG 27UP850-W - 27” IPS 4K UHD VESA HDR400, Lebanon | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/lg-27up850-w-27-ips-4k-uhd-vesa-hdr400-usb-c-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn6search1",
+       "snippet": "LS27B800PXMXUE Where to buy ... ## Samsung ViewFinity, a new benchmark for high resolution",
+       "title": "27\" UHD Monitor with DCI-P3 98%, HDR and USB type-C LS27B800PXMXUE | Samsung Lebanon",
+       "url": "https://www.samsung.com/lb/monitors/high-resolution/s80pb-27-inch-ips-uhd-hdr-ls27b800pxmxue/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn6search2",
+       "snippet": "## Price history at 961souq ... SKU | LG-27UP850-W-R57-K",
+       "title": "LG 27UP850-W - 27-Inch IPS 4K UHD Monitor with USB-C and HDR400 price in Lebanon - 961souq",
+       "url": "https://www.bromlebnen.com/lg/lg-27up850-w-27-inch-ips-4k-uhd-monitor-with-usb-c-and-p817"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn6search12",
+       "snippet": "S27A804UJN ... <tr><td>Resolution</td><td>4K / UHD (3840 x 2160)</td></tr> ... Connectivity diagrams show the monitor’s port layout with numbered callouts 1–7, plus product views of the",
+       "title": "Samsung S80UA Series",
+       "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/datasheet/S80UA_Series_Datasheet_S27A804UJN.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "techtronics.com.lb",
+       "ref_id": "turn6search3",
+       "snippet": "Samsung S80UA 4K UHD (S27A804UJN) – 27\" 4K UHD IPS Monitor, 60Hz, 5ms – HDR10 – HDMI / DisplayPor...",
+       "title": "All Monitors – Page 2 – Techtronics",
+       "url": "https://techtronics.com.lb/collections/all-monitors?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn6search4",
+       "snippet": "# Dell Pro P 27 4K USB-C Hub Monitor - P2725QE ... [Input] Compare Compare Dell Pro P 27 4K USB-C Hub Monitor - P2725QE",
+       "title": "Dell Pro P 27 Inch 4K USB-C Hub  Computer Monitor - P2725QE | Dell USA",
+       "url": "https://www.dell.com/en-us/shop/monitors/apd/dell-pro-p-27-4k-usb-c-hub-monitor-p2725qe/p2725qe_monitor/-"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn6search5",
+       "snippet": "S27A804UJN / LS27A804UJNXGO ... S27A804UJN - 4K UHD Monitor for Business",
+       "title": "S80UA Series 27\" 4K UHD Monitor | Samsung Business US",
+       "url": "https://www.samsung.com/us/business/monitors/high-resolution/27-s80ua-uhd-high-resolution-monitor-with-usb-c-sku-ls27a804ujnxgo/"
+      },
+      {
+       "type": "text_result",
+       "domain": "hamendali.com",
+       "ref_id": "turn6search6",
+       "snippet": "SKU: LS27B800PXMXUE Sale price 600.000 IQD Regular price 610.000 IQD ... لخدمة الضمان، يتواصل الزبون مباشرة مع وكالة Samsung على الرقم: 80010080",
+       "title": "Samsung ViewFinity S8 27 4K IPS USB-C Monitor | Hamendali",
+       "url": "https://hamendali.com/en/products/samsung-viewfinity-s8-4k-ips-usb-c-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn6search7",
+       "snippet": "Image: Samsung 27\" S27A804UJN | S80UA 4K UHD Monitor | Flat | Black | IPS Technology | 5ms Response Time | Resolution: 3840x2160 | 60",
+       "title": "Samsung 27\" S27A804UJN S80UA 4K UHD Monitor Flat, Black",
+       "url": "https://technodel.net/product/samsung-27-s27a804ujn-s80ua-4k-uhd-monitor-flat-black-ips-technology-5ms-response-time-resolution-3840x2160-60-hz-contra"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn6search8",
+       "snippet": "## S27A804UJN ... * S80UA Series (S27A804UJN) ... OCT 29,2024 ... The diagonal measurement of a TV screen or monitor, from corner to corner.",
+       "title": "S80UA Series Business Monitor S27A804UJN Support & Manual | Samsung Business",
+       "url": "https://www.samsung.com/us/business/support/owners/product/s80ua-series-s27a804ujn/"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn6search13",
+       "snippet": "27\" | S27A804UJN ... With 4K/UHD 3840 x 2160 resolution, you’ll have four times the resolution of a standard 1080p monitor.",
+       "title": "SAMSUNG\n\nS80UA Series Desktop Monitor  \n27\" | S27A",
+       "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/datasheet/S80UA_Series_Datasheet_S27A804UJN.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.elryan.com",
+       "ref_id": "turn6search9",
+       "snippet": "شاشة حاسبة سامسونج ViewFinity S8 S80PB LS27B800PXMXUE مقاس 27 إنش بدقة 4K UHD ولوحة IPS ومعدل تحديث حتى 60 هرتز.",
+       "title": "الريان: شاشة حاسبة سامسونج ViewFinity S8 S80PB‏ - 27 إنش - 4K UHD‏ - IPS‏ - 60 هرتز - زمن استجابة 5 مللي ثانية - اسود",
+       "url": "https://www.elryan.com/ar/samsung-viewfinity-s8-s80pb-ls27b800pxmxue-monitor-27-inch-4k-uhd-ips-60-hz-5-ms-black-225995.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "computia.me",
+       "ref_id": "turn6search10",
+       "snippet": "Image: Samsung ViewFinity S8 27\" IPS 4K , 60Hz, USB C 90W TUV Monitor - Black | LS27B800PXMXUE",
+       "title": "LS27B800PXMXUE UHD / 4K 27\" | Computia",
+       "url": "https://computia.me/arabic/product/samsung-viewfinity-s8-27-27inch-ips-4k-60hz-usb-c-90w-tuv-certified-eye-care-monitor-ls27b800pxmxue/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ibazzar.com",
+       "ref_id": "turn6search11",
+       "snippet": "Image: Samsung 27\" B800 Series 4K IPS Monitor ... SKU:LS27B800PXMXUE",
+       "title": "Samsung 27\" B800 Series 4K IPS Monitor",
+       "url": "https://ibazzar.com/en/realestate/product/59998"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn6search14",
+       "snippet": "<td>S27A804UJN</td> ... <td>27inch IPS panel, 4K/UHD 3840x2160, HDR10, 60hz, fully adj. stand, USB-C/DP/HDMI/USB Hub x3, 3 yr wrty; Size 27inch; Contrast Ratio 1000:1(Typ); Response Time",
+       "title": "SAMSUNG\n\n# SAMSUNG Display MSRP Price List - EFFEC",
+       "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/solutions/industries/government/msrp-price-sheets/may-2021/Samsung-Display-MSRP-Price-File-May2021.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "res.cloudinary.com",
+       "ref_id": "turn6search15",
+       "snippet": "<tr><td>4K UHD Display</td><td>Yes</td><td>Adjustable Stand</td><td>Yes</td></tr> ... https://www.samsung.com/us/computing/monitors/uhd-and-wqhd/27-s80ua-uhd-high-resolution-monitor-with-usb-c-ls27a80",
+       "title": "5/12/23, 7:18 AM",
+       "url": "https://res.cloudinary.com/iwh/image/upload/q_auto%2Cg_center/assets/1/26/SamsungS27A804UJN_Spec_Sheet.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "iraqtech-store.com",
+       "ref_id": "turn6search16",
+       "snippet": "صورة المنتج: شاشة Samsung موديل LS27B800PXMXUE، باللون الأسود، مع حواف نحيفة وقاعدة مكتبية سوداء مستطيلة وعمود دعم مركزي.",
+       "title": "تقنية العراق | كتالوج شاشات Samsung - 29 موديل",
+       "url": "https://iraqtech-store.com/samsung-catalog.pdf#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.peopledriven.com",
+       "ref_id": "turn6search17",
+       "snippet": "<tr><td>PDT25T-P2725QE</td><td>252430</td><td>Dell Pro 27 Plus 4K USB-C Hub Monitor - P2725QE</td><td>$449.99</td><td><strong>$379.05</strong></td></tr> ... <tr><td>PDT25T-U2725QE</td><td>252430</td><",
+       "title": "# REMC Technology and Furniture 2025",
+       "url": "https://www.peopledriven.com/media/pajjbvtd/pdt-dell-accessories.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube18",
+       "snippet": "Dell P2725QE 27 inch 4K UHD Monitor|IPS Panel|Height Tilt Swivel Pivot|1 HDMI, 1 DP 1.4, 2 USB-C, 3 USB Type-A, 1 RJ45 Ethernet|90W Power Delivery|5ms|100Hz",
+       "title": "Unboxing Best Mid Budget 4k Monitor in 2025! Dell P2725QE - YouTube",
+       "url": "https://www.youtube.com/watch?v=d-QF20InrmM"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news19",
+       "snippet": "This 27-inch 4K computer monitor performed exceptionally well when we tested a range of productivity tasks, and for the mid-range price, it delivers plenty of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/M8fPiYOsoofx32Q4Lzo7ubTrLf_Xg-fJUUDFJ2h4UCLKoHhQkcM2SkPymLpP9ET-YUJTjifux-V9BHhk1NNY5EqpJyIb9K8i2oH5zRTWYlgAnoO8_A5sXkuRms5HNQ6e",
+       "title": "Best business monitor of 2026",
+       "url": "https://www.techradar.com/news/best-business-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news20",
+       "snippet": "For a budget pick without the 4K price tag, the BenQ PD2706QN gets our vote. ... The Dell Pro 27 Plus P2725QE is an incredibly",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/h-GtOfH9sK1trIdHxbaeSVpW5DQeDfiIskbs4kvQYpvyDWERIqHhgB4Jrlw8ZRFpab74ENkIPhb5VnVdCRCGk5th32XZm-nhuNliHYnSnM_f4R-Hy38KQ3cVhZtb8J42",
+       "title": "Best monitors for the Mac mini of 2026",
+       "url": "https://www.techradar.com/best/monitors-for-the-mac-mini"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news21",
+       "snippet": "My first monitor I have been able to check out from Dell since this name change is today's review, the Dell Pro 27 P2725QE Plus.",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ksjtG4TER8cdDRtnWZE42X-845-80.jpg",
+       "title": "I tested Dell's new 27in 4K monitor and it's as versatile as it comes for professionals",
+       "url": "https://www.techradar.com/pro/dell-pro-p2725qe-plus-4k-monitor-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn6news22",
+       "snippet": "With a 27-inch 4K panel, ample connectivity, and a highly adjustable stand, Dell has taken the understated style of its recent UltraSharp designs and dressed",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/WDe8wWQAUR3Z5tuNUWVbHM-1280-80.jpg",
+       "title": "The Dell Pro 27 Plus is sharp, stylish, and oh-so-sensible - a nearly perfect business monitor",
+       "url": "https://www.itpro.com/hardware/monitors/the-dell-pro-27-plus-is-sharp-stylish-and-oh-so-sensible-a-nearly-perfect-business-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news23",
+       "snippet": "Dell Pro P2725QE Plus 4K monitor ... The Dell Pro P2725QE Plus stands out as the best overall home office monitor, centering its appeal on",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Ys-zPpr3adVPcsRV-7psEVVqM7bCWnbhvy0HKPiz6MlxJB__Jpelp5p8kNfFy-NqyDKFyRLoqNHdIL9U7UQDW43lSAHOI-sB2V1Y7iksFePJs0Qmlk5rCxzhI_NjwRym",
+       "title": "Best monitors for home working of 2026: Expert recommendations for WFH",
+       "url": "https://www.techradar.com/best/monitors-for-home-working"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit24",
+       "snippet": "She had a pair of 24\" Dell monitors, swapped one for the 27\", likes it and is now thinking about replacing the other 24\" with",
+       "title": "Second 27\" Monitor to Pair with U2718Q (Office/Teams) — U2723QE, U2725QE, P2725QE, S Models? Feedback Needed",
+       "url": "https://www.reddit.com/r/Dell/comments/1oy93ix/second_27_monitor_to_pair_with_u2718q_officeteams/"
+      },
+      {
+       "type": "text_result",
+       "domain": "elpais.com",
+       "ref_id": "turn6news25",
+       "snippet": "En concreto, los monitores 4K con mejor valoración son el LG 27UP850-W y el Samsung LS27A800UJUXEN, que sobre todo destacan por su diseño ergonómico y",
+       "thumbnail_url": "https://imagenes.elpais.com/resizer/v2/ANH7N5LAWFF55OVR46G7WPOIVE.png?auth=f27adf7f8e04341a61a4e0b50cf8655de8a0be5b676e437d8ef5c67090577a88&width=500",
+       "title": "Los mejores monitores 4K para el ordenador de casa",
+       "url": "https://elpais.com/escaparate/2023-01-18/los-mejores-monitores-4k-para-el-ordenador-de-casa.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube26",
+       "snippet": "# The ULTIMATE 4K Mac Display: LG Ultrafine 27UP850-W 4K Monitor",
+       "title": "The ULTIMATE 4K Mac Display: LG Ultrafine 27UP850-W 4K Monitor - YouTube",
+       "url": "https://www.youtube.com/watch?v=_maTcf7mZ0c"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 187",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/i_-00bKRSvBiHQvjtbWTWPC2LBik0H6t7NfXQ12IlEcfd_bghggBM000P_XywdpYK1rYTBkgaPEeMXPIUeu6_G4_648sjsM-iyw-ECyOQ7b-wue0TgffDoS83us7sXMK",
+       "title": "MSI MD271UL 27\" - Compare 6 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/193647ff-43a8-4952-bd2b-807b3d127d53"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn6view1",
+       "snippet": "Total lines: 326",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1frfDegSzoNV3fU3j40fmX8D-hJxU7_ajvpG6ALLNxD2N9EbY8iIxuyMKqEjY8YhGDhiRpBua3FssUNfkxY9mXk-xCS_Se2tfVLrHBPlVl4fAPl15Czl5_522UoVA8HATyHWqSUeE2Ae-lyw-lcV2g",
+       "title": "Samsung 27\" S80UA 4K UHD Monitor 60Hz | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/samsung-27-s80ua-4k-uhd-ips-business-monitor-60hz"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon \"MP273U\" MSI monitor price in stock Lebanon 27 4k ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon \"MP273U\" MSI monitor price in stock Lebanon 27 4k",
+       "site:support.apple.com Mac laptop USB-C power adapter wattage charge MacBook Air MacBook Pro external display lower wattage"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search0",
+       "snippet": "# MSI PRO MP273U 27″ 4K As of 25 Nov 2026, the MSI MP273U 27\" costs $249 at PC and Parts, the lowest in-stock price",
+       "title": "MSI MP273U 27\" - Compare 4 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e1cf461a-43a3-4f5c-87e1-4b26d46763d6"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search1",
+       "snippet": "# MSI PRO MP273U 27″ 4K UHD 4ms (3840×2160) Gaming Monitor As of 22 Nov 2026, the MSI MP273U 27\" costs from $240 at Mojitech",
+       "title": "MSI MP273U 27\" - Compare 4 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/f7553a61-99a3-4f3d-ab54-2ed11000b94f"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn7search2",
+       "snippet": "MSI PRO MP273U 27″ 4K UHD 4ms (3840×2160) Gaming Monitor ... Is MSI PRO MP273U in stock in Lebanon?",
+       "title": "MSI PRO MP273U Price in Lebanon — $260 | Compare 2 Stores",
+       "url": "https://onesouqlb.com/product/2484-msi-pro-mp273u"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn7search3",
+       "snippet": "Buy the MSI PRO MP273U 27″ 4K UHD IPS Monitor in Lebanon at CompuWorld.",
+       "title": "MSI PRO MP273U Price in Lebanon | CompuWorld",
+       "url": "https://www.compuworld.me/product/msi-pro-mp273u-27-4k-uhd-ips-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn7search4",
+       "snippet": "* Image: MSI PRO MP273U 4ms (3840x2160) 27\" 4K UHD 60 Hz Monitor ... # MSI PRO MP273U 4ms (3840x2160) 27\" 4K UHD 60 Hz",
+       "title": "MSI PRO MP273U 4ms (3840x2160) 27\" 4K UHD 60 Hz Monitor | CyberPlus",
+       "url": "https://cyberpluslb.com/products/msi-pro-mp273u-4ms-3840x2160-27-4k-uhd-60-hz-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "thetechvault-lb.com",
+       "ref_id": "turn7search5",
+       "snippet": "Image: MSI PRO MP273U 27″ 4K UHD 4ms (3840&#215;2160) Gaming Monitor MSI · TTV-3FC74133-09D ... # MSI PRO MP273U 27″ 4K UHD 4ms (3840×2160) Gaming",
+       "title": "MSI PRO MP273U 27″ 4K UHD 4ms (3840×2160) Gaming Monitor Price in Lebanon | TTV",
+       "url": "https://thetechvault-lb.com/products/3fc74133-09d3-4b75-a55e-beea42f60717"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn7search6",
+       "snippet": "If your Mac uses USB-C to charge, you can charge your Mac laptop with any USB-C power adapter or display that supports USB Power Delivery",
+       "title": "Use a power adapter with your Mac – Apple Support (UK)",
+       "url": "https://support.apple.com/en-gb/109509"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn7search7",
+       "snippet": "### MSI PRO MP273U 27\" 4K ... Shopping for an MSI monitor in Lebanon? ... ## What is the price of MSI monitors in Lebanon?",
+       "title": "MSI Desktop Monitors Lebanon | From $91 | OutGeeked",
+       "url": "https://outgeeked.net/collections/msi-desktop-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search8",
+       "snippet": "VAT MSI MAG 255XF 24.5″ 0.5ms 300Hz Gaming (TAX included)24.5\"$149 compare 13 Cheapest of 13 · up to $280 Compare Mojitech cheapest of 12 shops+11",
+       "title": "MSI Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors?brand=MSI"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn7search9",
+       "snippet": "Sold Out MSI PRO MP273U, 27\" IPS 3840 x 2160 (UHD) Computer Monitor, 4K, 60 Hz, Adaptive-Synch, HDMI, DisplayPort, 4ms (GTG), Black : Electronics Call",
+       "title": "MSI Products | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/msi-products"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn7search10",
+       "snippet": "If your Mac uses USB-C to charge, you can charge your Mac laptop with any USB-C power adapter or display that supports USB Power Delivery",
+       "title": "Use a power adapter with your Mac - Apple Support (IE)",
+       "url": "https://support.apple.com/en-ie/109509"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn7search11",
+       "snippet": "# MSI PRO MP273U 27″ 4K UHD 4ms (3840×2160) Gaming Monitor ... [Input] MSI PRO MP273U 27″ 4K UHD 4ms (3840x2160) Gaming Monitor quantity [Input:",
+       "title": "MSI PRO MP273U 27\" 4K UHD IPS Monitor - Mojitech",
+       "url": "https://mojitech.net/shop/peripherals/monitors/msi-pro-mp273u-27-4k-uhd-ips-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn7search12",
+       "snippet": "27-inch 4K UHD business productivity monitor. ... Product images showing the MSI PRO MP273U monitor from three viewpoints:",
+       "title": "PRO MP273U",
+       "url": "https://storage-asset.msi.com/datasheet/pro-monitors/global/PRO-MP273U.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn7search13",
+       "snippet": "MSI — BUSINESS PRODUCTIVITY MONITOR PRO MP273U ... | Display | Screen Size | 27\" (69 cm) | ... | Display | Pixel pitch (mm)",
+       "title": "PRO MP273U",
+       "url": "https://storage-asset.msi.com/specSheet/uk/pro-monitors/PRO%20MP273U.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn7search14",
+       "snippet": "Product views of the MSI PRO MP273U monitor: a front view showing a thin black bezel, stand, and a photo of a woman and child",
+       "title": "PRO MP273U",
+       "url": "https://storage-asset.msi.com/datasheet/pro-monitors/in/PRO-MP273U.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn7search15",
+       "snippet": "**Product appearance – MSI PRO MP273U monitor** ... <tr><td>Tamaño de la caja (An x Al x Pr)</td><td>697 x 458 x 119 mm<br>(27.5 x 18.04 x",
+       "title": "PRO MP273U",
+       "url": "https://storage-asset.msi.com/datasheet/pro-monitors/es/PRO-MP273U.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn7search16",
+       "snippet": "MSI PRO MP273U monitor shown from three viewpoints: ... The upper-right corner of the screen displays \"27\", \"4KUHD\", and \"3840 X 2160\".",
+       "title": "PRO MP273U",
+       "url": "https://storage-asset.msi.com/datasheet/pro-monitors/us/PRO-MP273U.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube18",
+       "snippet": "# A 4K monitor at this price? - MSI Pro MP273U Review! ... Who should buy this 27-inch 4K monitor?",
+       "title": "A 4K monitor at this price? - MSI Pro MP273U Review! - YouTube",
+       "url": "https://www.youtube.com/watch?v=njD4qpUhl28"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn7news19",
+       "snippet": "In fact, the only drawback here is the monitor's price, which is significantly more than some rival screens like the Dell UltraSharp U2723QE which perform",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/f2fQFao7fZ1qm1RmY3h4wvTJbfklcY4dvSsbTvZaR-rPvaRfxH41D7sDDh14QIyRvrfd2RbTCK3ZsHDN1l-9KPF22Qi2z01Y0MTd9aPDtD8NOsfN6wvKrG54l2QT9a-l",
+       "title": "The best monitors for photo editing in 2026: affordable and premium computer screens",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-monitors-for-photographers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube20",
+       "snippet": "# MSI PRO 27'\" 4k Monitor Unboxing & Gaming Test #msi #4kgaming #4kmonitor ... Hey everyone, I just got the MSI PRO MP273U 4K monitor",
+       "title": "MSI PRO 27'\" 4k Monitor Unboxing & Gaming Test #msi #4kgaming #4kmonitor - YouTube",
+       "url": "https://www.youtube.com/watch?v=i-N05oaZ4Y8"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 187",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uACjQWhe_338PeL3U-7LYuydMxO7sBLWKkHMVizJC5q6j87d8u-_4ejdmNAQfyJO1DbBDE6Hx9DfhuO1UdvGrW-1nDrzgosqJOj5ql1_IWfyQH06F7NE6qgq09mVF7Hb",
+       "title": "MSI MD271UL 27\" - Compare 6 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/193647ff-43a8-4952-bd2b-807b3d127d53"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn7view1",
+       "snippet": "Total lines: 326",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kxSwHqqmhYCa_zRqwY_twZ27bnJxRWlQPR5YSyAnsnry14fjDhFN_6tnHOoNLPV0JVkfo0uKsta214jrFwkiRNm-jlOdOz3_dd6pTAuyQdubiF5PBEQesSHyqKexQDboNBRYkZtPt3J5xwdbx3NJfA",
+       "title": "Samsung 27\" S80UA 4K UHD Monitor 60Hz | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/samsung-27-s80ua-4k-uhd-ips-business-monitor-60hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "techtronics.com.lb",
+       "ref_id": "turn7view2",
+       "snippet": "Total lines: 297",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iOmMNLteomRDbCNQONjVCQuIxcnuhZFvUpjd3m3DmoM5CXKH2qd7rRgicHNlGcNscC2PhgL5mPw4foek7tfWGjx_GlovWRDQklZzdd2qwmX_1JqM-zZNA8JfEzyXUAfYlSbFOKYNwLdwBOFk5R24pF_pB_EXfkNLUPCfRSLf_jbaR_kNa5ns0cIhBPGel2XaHeQfPEK9sqIHduVUqNnsag",
+       "title": "All Monitors – Page 2 – Techtronics",
+       "url": "https://techtronics.com.lb/collections/all-monitors?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn7view3",
+       "snippet": "Total lines: 326",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HL0znwBueGyYcGy1g8ngKx0QJ4CNneYoNjv6qQLce02bdQbz3DTqBT5_QLegoq4Y3r6JXu99v6kDrEHUYee2AZPY3sakDbkBQLBEIrUAraMiERacuhHZFrqoCO_WVQv1",
+       "title": "S80UA Series 27\" 4K UHD Monitor | Samsung Business US",
+       "url": "https://www.samsung.com/us/business/monitors/high-resolution/27-s80ua-uhd-high-resolution-monitor-with-usb-c-sku-ls27a804ujnxgo/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"S27A804UJN\" \"Techtronics\" Samsung monitor Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"S27A804UJN\" \"Techtronics\" Samsung monitor Lebanon",
+       "\"MD271UL\" \"Compuline\" monitor Lebanon PC Compuline product",
+       "\"MD271UL\" \"Lordcell\" Lebanon MSI",
+       "\"S80UD\" Samsung Lebanon 27 4K monitor 90W store S27D800"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search0",
+       "snippet": "As of 6 Nov 2026, the MSI MD271UL 27\" costs from $230 at Compuline Technology to $375 at the shops in Lebanon that have it",
+       "title": "MSI MD271UL 27\" - Compare 9 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/41034713-a651-4f21-a1ac-7ce068c2a08d"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search1",
+       "snippet": "Image: MSI Modern MD271UL 27″ 4K Monitor ... As of 29 Nov 2026, the MSI MD271UL 27\" costs from $360 at TechZone Lebanon to $375",
+       "title": "MSI MD271UL 27\" - Compare 6 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/193647ff-43a8-4952-bd2b-807b3d127d53"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search2",
+       "snippet": "* Image Compuline Technology In stock · checked 2 days ago Lowest price$230 Go to shop → ... MSI Modern Md271Ul Monitor | ITWorks Lebanon",
+       "title": "MSI MD271UL 27\" - Compare 9 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0fdc20d8-2d26-44fd-8922-78bb9be1f325"
+      },
+      {
+       "type": "text_result",
+       "domain": "techtronics.com.lb",
+       "ref_id": "turn8search3",
+       "snippet": "Samsung S80UA 4K UHD (S27A804UJN) – 27\" 4K UHD IPS Monitor, 60Hz, 5ms – HDR10 – HDMI / DisplayPor... ... * Techtronics Store, Kfaraaka el",
+       "title": "Monitors by Brand - Samsung – Techtronics",
+       "url": "https://techtronics.com.lb/collections/monitors-by-brand-samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn8search4",
+       "snippet": "OUT OF STOCK Samsung Samsung 27\" S27A804UJN | S80UA 4K UHD Monitor | Flat | Black | IPS Technology | 5ms Response Time | Resolution:",
+       "title": "4K Monitors in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/monitors/4k-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "techtronics.com.lb",
+       "ref_id": "turn8search5",
+       "snippet": "Samsung S80UA 4K UHD (S27A804UJN) – 27\" 4K UHD IPS Monitor, 60Hz, 5ms – HDR10 – HDMI / DisplayPor... ... * Techtronics Store, Kfaraaka el",
+       "title": "All Monitors – Page 2 – Techtronics",
+       "url": "https://techtronics.com.lb/collections/all-monitors?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "techtronics.com.lb",
+       "ref_id": "turn8search6",
+       "snippet": "Samsung S80UA 4K UHD (S27A804UJN) – 27\" 4K UHD IPS Monitor, 60Hz, 5ms – HDR10 – HDMI / DisplayPor... ... * Techtronics Store, Kfaraaka el",
+       "title": "Business Monitors – Techtronics",
+       "url": "https://techtronics.com.lb/collections/business-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn8search7",
+       "snippet": "Sold Out Samsung 37-Inch ViewFinity S8 S80UD 4K UHD Monitor with HDR10 - S37D800UANXZA$650.00$750.00 ... Sold Out Samsung 27\" S80UA 4K UHD IPS Business Monitor",
+       "title": "Samsung Monitors | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/samsung-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search12",
+       "snippet": "S27D800UAU ... | Serie | S80UD | ... - USB-C Anschluss (90 W) ... Product images of the monitor shown in three views: front view",
+       "title": "Samsung\n\nBusiness Monitor  \nS27D800UAU\n\n68 cm (27",
+       "url": "https://images.samsung.com/is/content/samsung/assets/de/display/pdf/Datenblatt_Business_Monitor_LS27D800UAUXEN.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn8search8",
+       "snippet": "Image: Samsung 32\" ViewFinity S8 S80UD 4K UHD VA Monitor - Open Box, No Stand (Used) - Computers & Tech - Lebanon ... Please contact",
+       "title": "Samsung 32\" ViewFinity S8 S80UD 4K UHD VA Monitor - Open Box, No Stand (Used) by Samsung | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/PA0ewmhDbqzoDqYWXA9g"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn8search13",
+       "snippet": "Business Monitor S27D800UAU ... S80UD ... USB‑C Anschluss (90 W) ... Samsung Electronics GmbH · Am Kronberger Hang 6 · 65824 Schwalbach · Hotline 06196",
+       "title": "Business Monitor",
+       "url": "https://images.samsung.com/is/content/samsung/assets/de/display/pdf/Datenblatt_Monitor_B2B_LS27D800UAUXEN.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search9",
+       "snippet": "# 27 Inch ViewFinity S8 S80UD 4K | HDR10 | USB-C | High Resolution | Monitor ... ##### Check Eligibility for Samsung Offer Program ...",
+       "title": "ViewFinity 27-Inch S80UD UHD Monitor | Samsung US",
+       "url": "https://www.samsung.com/us/monitors/high-resolution/27-inch-viewfinity-s8-s80ud-4k-uhd-hdr10-high-resolution-monitor-with-usb-c-and-ergonomic-stand-sku-ls27d802uanxgo/?msockid=3d4d6909382d6c6a2c9d7f8439c76dcd"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search10",
+       "snippet": "# 27 Inch ViewFinity S8 S80UD 4K | HDR10 | USB-C | High Resolution | Monitor ... 27 Inch ViewFinity S8 S80UD 4K | HDR10",
+       "title": "ViewFinity 27-Inch S80UD UHD Monitor | Samsung US",
+       "url": "https://www.samsung.com/us/monitors/high-resolution/27-inch-viewfinity-s8-s80ud-4k-uhd-hdr10-high-resolution-monitor-with-usb-c-and-ergonomic-stand-sku-ls27d802uanxgo/?cid=product_recommend"
+      },
+      {
+       "type": "text_result",
+       "domain": "assetserver.net",
+       "ref_id": "turn8search14",
+       "snippet": "Model Code | | LS27D806UANXGO | LS32D806UANXGO ... | Power Consumption (Max) | 90 W | 130 W ... ©2024 Samsung Electronics America, Inc. ...",
+       "title": "27\" / 32\" ViewFinity S8 (S80UD) 4K UHD HDR10",
+       "url": "https://assetserver.net/_assets/samsung/pdf/s27d806uan-spec.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search11",
+       "snippet": "# 27 Inch ViewFinity S8 S80UD 4K | HDR10 | USB-C | High Resolution | Monitor ... 27 Inch ViewFinity S8 S80UD 4K | HDR10",
+       "title": "ViewFinity 27-Inch S80UD UHD Monitor | Samsung US",
+       "url": "https://www.samsung.com/us/monitors/high-resolution/27-inch-viewfinity-s8-s80ud-4k-uhd-hdr10-high-resolution-monitor-with-usb-c-and-ergonomic-stand-sku-ls27d802uanxgo/?r=true"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search15",
+       "snippet": "Brand name: Samsung Model name(s): S27D800UAU ... The icons depict recycling arrows, a weight, a power symbol, and a monitor, respectively.",
+       "title": "ViewFinity S80UD Product Environmental Report",
+       "url": "https://www.samsung.com/global/sustainability/landing_hub-file/AZABKYAqElsALYNu/Monitor_S80UD_Environmental_Report_EN.pdf#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bhphotovideo.com",
+       "ref_id": "turn8search16",
+       "snippet": "Samsung 27\" ViewFinity S8 (S80UD) 4K UHD HDR10 High Resolution Monitor with USB-C and Ergonomic Stand ... A USB-C port allows for 90W charging and",
+       "title": "LS27D802UANXGO / LS32D804UANXGO Product Guide",
+       "url": "https://www.bhphotovideo.com/lit_files/1145782.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn8search17",
+       "snippet": "A purple panel lists: Brand name: Samsung; Model name(s): S27D800UAU; Separate power supply: No.",
+       "title": "ViewFinity S80UD Product Environmental Report",
+       "url": "https://www.samsung.com/global/sustainability/landing_hub-file/AZABKYAqElsALYNu/Monitor_S80UD_Environmental_Report_EN_2503.pdf#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn8youtube18",
+       "snippet": "What features make the Samsung ViewFinity S80UD an ideal workstation monitor?",
+       "title": "Introducing the new 37\" ViewFinity monitors with advanced connectivity S80UD | Samsung - YouTube",
+       "url": "https://www.youtube.com/watch?v=jOz2UZxUKGc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn8youtube19",
+       "snippet": "# ViewFinity S80UD: Official Introduction | Samsung ... #ViewFinity #S80UD #S8 #HighResolutionMonitor #ExpandYourCreativeRealm #Samsung",
+       "title": "ViewFinity S80UD: Official Introduction | Samsung - YouTube",
+       "url": "https://www.youtube.com/watch?v=j0Jo0_0hWtc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news20",
+       "snippet": "Samsung has introduced the ViewFinity S8 (S80UD), a 37-inch 4K UHD monitor which looks to take the fight to a category where LG recently revealed",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/zUGVodEhniysNs8W2mWn3Q-1280-80.jpg",
+       "title": "Samsung joins LG with a 37-inch 4K monitor which can charge your laptop - but the ViewFinity S8 can also take a LAN port, has a KVM switch, and PBP/PIP modes",
+       "url": "https://www.techradar.com/pro/samsung-joins-lg-with-a-37-inch-4k-monitor-that-can-charge-your-laptop-but-the-s8-can-also-take-a-lan-port-has-a-kvm-switch-and-pbp-pip-modes"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn8news21",
+       "snippet": "Samsung apuesta por la productividad con el ViewFinity S8 (S80UD), el modelo más grande de esta nueva línea, con una pantalla de 37 pulgadas y",
+       "thumbnail_url": "https://imagenes.elpais.com/resizer/v2/5QL6WBBOK5CYHDTIFIGPTKCUQM.jpg?auth=6da0fc56c74d5158839d1a56c90f3bf1b7829c55d8092bf298d7ecef3f8a3ef6&width=500",
+       "title": "Samsung presenta nuevos monitores en el CES 2025, con un modelo de 37 pulgadas como gran protagonista",
+       "url": "https://cincodias.elpais.com/smartlife/gadgets/2025-01-02/nuevos-monitores-samsung-ces-2025.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 187",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VFrK2dCj7nGRf-Qicwrva_D0q9HGzQSPQAohfnocXBgLSByZhx76f9wTJ2d7hPHBvTXQEiUaKJ0VbFn8ktAr2C6kYU2BrpUPM7hBwrJPdzUCEfFKtsyzjVxNW0rm9nhO",
+       "title": "MSI MD271UL 27\" - Compare 6 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/193647ff-43a8-4952-bd2b-807b3d127d53"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn8view1",
+       "snippet": "Total lines: 326",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/faq6Et8RZD4rOL9aER123R3FhCirqCXAzA1rdFroDYp0tK80iRIsq90n7mV2OrYoeJrbq1afqul8vH2QSgNprEKNY2d3WRH6997XlLlRXFAjEBgEpP2bHf7FbR6d-YFCmAw3mPAf58ruCKpbc2Vvbw",
+       "title": "Samsung 27\" S80UA 4K UHD Monitor 60Hz | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/samsung-27-s80ua-4k-uhd-ips-business-monitor-60hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn8view2",
+       "snippet": "Total lines: 159",
+       "title": "Samsung S80UA Series",
+       "url": "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdfs/datasheet/S80UA_Series_Datasheet_S27A804UJN.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn8view3",
+       "snippet": "Total lines: 326",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8JjxVthvwikIRS3I15SOI2FND3FN5iL5Jdd01OM72_ciLr_isbsGNwqyKICJIahd241yEcN5orlsiF1V7WnIw5O8VtJvKvH2Zrp-tYXVTpyNvH9DQhpUctLLINBOfwu8RkN22RpBbWY23wa1plHbHg",
+       "title": "Samsung 27\" S80UA 4K UHD Monitor 60Hz | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/samsung-27-s80ua-4k-uhd-ips-business-monitor-60hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn8view4",
+       "snippet": "Total lines: 0",
+       "title": "mojitech.net",
+       "url": "https://mojitech.net/shop/peripherals/monitors/msi-pro-mp273u-27-4k-uhd-ips-monitor/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"PRO MP273U\" \"pcandparts.com\" $249 MSI ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"PRO MP273U\" \"pcandparts.com\" $249 MSI",
+       "\"MD271UL\" site:compuworld.me OR site:compuline.com.lb OR site:lordcell.com OR site:m2.com.lb"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn9search0",
+       "snippet": "* Monitors MSI MODERN MD271UL monitor",
+       "title": "Shop - CompuWorld",
+       "url": "https://www.compuworld.me/shop-2/page/30/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn9search1",
+       "snippet": "* Monitors MSI MODERN MD271UL monitor",
+       "title": "Buy High-Quality Monitors Online - Best Prices & Deals",
+       "url": "https://www.compuworld.me/product-category/monitors/page/3/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn9search2",
+       "snippet": "* Monitors MSI PRO MP251 monitor",
+       "title": "MSI - CompuWorld",
+       "url": "https://www.compuworld.me/brand/msi/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 187",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/aqZNwWB9Cz3yKdBE2Pb5carcP9fQOb1k6-jpSKX_DPFpLWOSCfvmK6cUcXOb-wlNE768AfzzPpWQhqmh5h3irnmYXI3jPxjN_Ir5bQPsjYn99fODKHrEE9EKbGucTgXi",
+       "title": "MSI MD271UL 27\" - Compare 6 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/193647ff-43a8-4952-bd2b-807b3d127d53"
+      },
+      {
+       "type": "text_result",
+       "domain": "techtronics.com.lb",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 297",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/M-7Fbk62p0VkzZxt9b73qgTI8Jweox_mZJBekGK2iyLUNr5lTnMpUOMJ38_nJ7hYiqS2CQTcSRdmX7lwnk1rwg_GiknOeXsUlN2TlwXAeugWCwNmFbUpiBzO3AWxHXSav7GCJPlecz525D4rYK-NYNpQFLm8t8Dw_JbpD03bmMiLWzKcPDBu7yQkJj3WqaH3pS1En8crw-dqyOB3n95DfQ",
+       "title": "Monitors by Brand - Samsung – Techtronics",
+       "url": "https://techtronics.com.lb/collections/monitors-by-brand-samsung"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn9view2",
+       "snippet": "Total lines: 211",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3I7hxlx8P4Mv9ESpI6Fe7XRdOannouL3YKz3TuHJYS0nTVOlKgPVWNWISgB97orC-hjjA74SdkGMpw0REE3hDtr08yAytDsUZdWfvikwvNEuPhWVh9kG0S_6nZmnJzGfv7fLmZBdZnh6zyF_0JS_1TcvCZREoOwBKxN6FMvg8aY",
+       "title": "MSI PRO MP273U Price in Lebanon | CompuWorld",
+       "url": "https://www.compuworld.me/product/msi-pro-mp273u-27-4k-uhd-ips-monitor/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'65W'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "65W"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn10view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "compuline-lb.com",
+       "ref_id": "turn10view1",
+       "snippet": "Total lines: 191",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XeK7oVzePDwwV6R4nihpr0R5SJeykluZxvUAa69-Oc6Quc-f-IG3mWbpT13FWLTRfaRxmZMXLBMywT_HoEhJrJClbg2wRQ-3J_D0D08ccz-1VokC3v-SmPyAO8qxaS__",
+       "title": "MSI MODERN MD271UL 27″, 4K (3840 x 2160), 60Hz, IPS, 4ms, MONITOR | Compuline Computers & Parts",
+       "url": "https://compuline-lb.com/en/computers/product/msi-modern-md271ul-27-4k-3840-x-2160-60hz-ips-4ms-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn10view2",
+       "snippet": "Total lines: 367",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2YniXXldTsNbSrSi3OMLe30V9nJ97pPAJGnVErfmkLximelfgImdlG5w52WdoL5cf3D-cgPNjKKnE_OBq-tWEMTQl4UktT5Hx3hAEgWI3oziWdtP5o7kBzCpSOcUG-nR",
+       "title": "MSI Modern MD271UL (27-inch 4K UHD Monitor, 10 bits Color Depth, 4ms, 60Hz) | Lebanon - OutGeeked",
+       "url": "https://outgeeked.net/products/msi-modern-md271ul"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn10view3",
+       "snippet": "Total lines: 371",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/hj5EwSVPVBXSDcjE2515zH9aLKD2YJ2XdBQYvYTpeXTd71KS18ZwoquqigYwqHNKGrTbrSTDhsf3EWInkP1YAeVFHVGbVHEELqBkdX7pcvWfurDHD8JDmojLtg4JCSTP",
+       "title": "LG 27UP850K UltraFine 27\" 4K UHD 60 Hz Monitor | CyberPlus",
+       "url": "https://cyberpluslb.com/products/lg-27up850k-ultrafine-27-4k-uhd-60-hz-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.msi.com",
+       "ref_id": "turn10view4",
+       "snippet": "Total lines: 110",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/eiIyTHwffVITRGoleBaxThERO-lczW5h_d6ab3yTOWmKd36q0qs3DTJyymGi2uUfaZ8QZgg8W4mLhybc_jYlXUXXqsLzKbBcZHgqrFAWcmyje0NPKD9DGvSPe67djhuxbV4jCQ-EnhAgFLIJ-oIAYV4bztfuhX6uYm1WcviBd1s",
+       "title": "Modern MD271UL| Best 4K Monitor 27 inch| Be Your Window To The World",
+       "url": "https://www.msi.com/Business-Productivity-Monitor/Modern-MD271UL/Specification"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn10view5",
+       "snippet": "Total lines: 172",
+       "title": "PRO MP273U",
+       "url": "https://storage-asset.msi.com/specSheet/uk/pro-monitors/PRO%20MP273U.pdf#page=2"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon \"27U730A\" 27 inch LG monitor USB-C 4K local ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon \"27U730A\" 27 inch LG monitor USB-C 4K local",
+       "Lebanon \"27U731A\" OR \"27UP650\" OR \"27UQ850\" monitor LG USB-C",
+       "Lebanon 27 4K 90W USB-C in stock monitors \"90W\" Lebanon 27 IPS USD shop Acer Lenovo Dell Viewsonic 2026",
+       "MSI Modern MD271UL in box USB C cable included MSI specification"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn11news12",
+       "snippet": "Screen Size: 31.5 inches | Resolution: 3840 x 2160 | Refresh Rate: 240Hz | Response rate: 0.03ms | Inputs: 2 x HDMI 2.1, 1 x",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/A2Tht-tYplZPwquklKj0luCBJQuMEHEI5s_XXooNgqGOURFoW4koJbIPn05AytdLoEfcq_R-ebKBB-1ZIcjIEw5eufnjfou39onUUm16wdyjAzBM4wzSxST-g4BVv4px",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn11search13",
+       "snippet": "MSI ... # SPECIFICATION ... <tr><td>Model</td><td>MKT Name</td><td>Modern MD271UL</td></tr> ... <tr><td>In The Box</td><td>USB Type C to Type A Cable</td><td>0</td></tr>",
+       "title": "Modern MD271UL",
+       "url": "https://storage-asset.msi.com/specSheet/vn/pro-monitors/Modern%20MD271UL.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.msi.com",
+       "ref_id": "turn11search0",
+       "snippet": "### Modern MD271UL ... 1x Type C (DP Alternate with 65W Power Delivery) ... Product specification, functions and appearance may vary by models and differ",
+       "title": "Modern MD271UL| Best 4K Monitor 27 inch| Be Your Window To The World",
+       "url": "https://www.msi.com/Business-Productivity-Monitor/Modern-MD271UL/Specification"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.zaytounsolutions.com",
+       "ref_id": "turn11search1",
+       "snippet": "It offers USB-C with 90W power delivery and daisy chain support, and connects through HDMI, DisplayPort, USB-C, RJ45 Ethernet and audio out. ... ### How",
+       "title": "ViewSonic ColorPro VP2768a 27\" QHD 60Hz IPS Monitor by ViewSonic | Buy in Lebanon | Zaytoun Solutions",
+       "url": "https://www.zaytounsolutions.com/store/products/fH2cwMZxsOSwGUFjK03N"
+      },
+      {
+       "type": "text_result",
+       "domain": "in.msi.com",
+       "ref_id": "turn11search2",
+       "snippet": "### Modern MD271UL ... USB Type C to Type A Cable | 0",
+       "title": "Modern MD271UL| Best 4K Monitor 27 inch| Be Your Window To The World",
+       "url": "https://in.msi.com/Business-Productivity-Monitor/Modern-MD271UL/Specification"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn11search3",
+       "snippet": "# LG UltraFine 27″ 4K UHD Monitor - IPS - HDR10 - 60Hz - Built-in Speakers - USB-C with 90W PD | 27U730A ... Experience",
+       "title": "LG UltraFine 27″ 4K UHD Monitor - IPS - HDR10 - 60Hz - Built-in Speakers - USB-C with 90W PD | 27U730A | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-ultrafine-27-4k-uhd-monitor-ips-hdr10-60hz-built-in-speakers-usb-c-with-90w-pd-27u730a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "8ad48833d1ade579b77fe49652b73f00.r2.cloudflarestorage.com",
+       "ref_id": "turn11search14",
+       "snippet": "Monitor Documentation | Modern MD271UL Quick Start Guide --- | --- Monitor Accessories | Modern MD271UL Stand with Screw(s) Monitor None | Modern MD271UL Power",
+       "title": "MSI MSI Modern MD271UL 27 Inch Monitor, UHD (3840 x 2160), 60Hz, IPS, 4ms, Adaptive-Sync, 2x HDMI, DisplayPort, USB Type-C, Anti-Glare, Anti-Flicker, Less Blue light, TÜV Certified, Kensington, Grey",
+       "url": "https://8ad48833d1ade579b77fe49652b73f00.r2.cloudflarestorage.com/qxlstore-manuals/manuals/m/msi-modern-md271ul-27-inch-monitor-uhd-modern-md271ul-user-manual.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=563a487b4bba244c5956338a5de5fcde%2F20260527%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20260527T051521Z&X-Amz-Expires=3600&X-Amz-Signature=ca378107a7f89f26e30665905a077b8c8417cc8fe4f89fbf17c603e062ea5cec&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B+filename%3D%22msi-modern-md271ul-27-inch-monitor-uhd-modern-md271ul-user-manual.pdf%22#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.msi.com",
+       "ref_id": "turn11search4",
+       "snippet": "Image: MSI Modern MD271UL Banner ... Built-in one reversible USB Type-C connections with 65W power delivery, one DisplayPort and two HDMI™ ports, the former allows",
+       "title": "Modern MD271UL| Best 4K Monitor 27 inch| Be Your Window To The World",
+       "url": "https://www.msi.com/Business-Productivity-Monitor/Modern-MD271UL/Overview"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn11search5",
+       "snippet": "# LG UltraFine™ 27-Inch 4K UHD IPS Monitor - 27U730A ... Video output, data transmission, and device charging are supported simultaneously through a single USB-C",
+       "title": "LG UltraFine™ 27-Inch 4K UHD IPS Monitor - 27U730A | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/lg-ultrafine%E2%84%A2-27-inch-4k-uhd-ips-monitor-27u730a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.energystar.gov",
+       "ref_id": "turn11search15",
+       "snippet": "**LG - 27UP650-* : 27UP650** ... <tr><td>Product Type:</td><td>Monitor</td></tr>",
+       "title": "LG - 27UP650-* : 27UP650",
+       "url": "https://www.energystar.gov/productfinder/product/certified-displays/details/2373592/export/pdf/download#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "storage-asset.msi.com",
+       "ref_id": "turn11search16",
+       "snippet": "Modern MD271UL ... Front view of an MSI monitor showing a pink/purple abstract wallpaper and on-screen badges: “red dot winner 2023,” “27\",” “4KUHD 3840 x",
+       "title": "Modern MD271UL",
+       "url": "https://storage-asset.msi.com/datasheet/pro-monitors/uk/Modern-MD271UL.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn11search6",
+       "snippet": "### Acer 27 Inch – IPS Panel – Full HD EK271 ... from 114 USD at 4 stores Updated 2 days ago View at DSLR",
+       "title": "Business Monitors at DSLR ZONE - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/dslr-zone.com/business-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn11search7",
+       "snippet": "# 27UQ850-W.AUS ### 27 Inch 4K UHD UltraFine™ Nano IPS Black Monitor with VESA DisplayHDR™ 400 and USB Type-C™ ... LG Electronics warrants against defects",
+       "title": "LG 27UQ850-W.AUS<!-- -->: Support, Manuals, Warranty & More | LG USA Product Support Page",
+       "url": "https://www.lg.com/us/support/product/lg-27UQ850-W.AUS?tab=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn11search17",
+       "snippet": "cable (not included). ... Visible ports include two HDMI ports, one DisplayPort, one USB-C port with a cable plugged in, two round headphone/audio jacks, and",
+       "title": "MSI Modern MD271UL User Manual",
+       "url": "https://manuals.plus/asin/B0C15K7C5S.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn11search8",
+       "snippet": "[Input] BenQ MA270U 27″ 4K Nano Matte 90W USB-C - Business Monitor quantity [Input: ] [Input] ... * 27″ 4K UHD (3840×2160) IPS Nano Matte",
+       "title": "BenQ MA270U 27″ 4K Nano Matte 90W USB-C Monitor | Price in Lebanon",
+       "url": "https://www.dslr-zone.com/product/benq-ma270u-27%E2%80%B3-4k-nano-matte-monitor-90w-usb-c/"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn11search9",
+       "snippet": "ViewSonic Monitor, USB-C connectivity with 90W power delivery, Daisy Chain supported for dual monitor setup, World 1st TÜV SÜD tested color blindness mode, Eye-care technology,",
+       "title": "ViewSonic Monitor, USB-C connectivity with 90W power",
+       "url": "https://shop.itworkslb.net/products/viewsonic-monitor-usb-c-connectivity-with-90w-power-delivery-daisy-chain-supported-for-dual-monitor-setup-world-1st-tuv-sud-tested-color-blindness-mode-eye-care-technology-27-inch-60-hz-qhd-2-usb-1-usb-c-1-audio-2-hdmi-1-displayport-1108222"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn11search10",
+       "snippet": "# ViewSonic VP2768a, 27-Inch Premium IPS 1440p Monitor with Advanced Ergonomics, ColorPro 100% SRGB Rec 709, 14-Bit 3D LUT, Eye Care, 90W USB C, RJ45,",
+       "title": "ViewSonic VP2768a 27-Inch Premium IPS 1440p Monitor Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/viewsonic/products/viewsonic-vp2768a-27-inch-premium-ips-1440p-monitor-with-advanced-ergonomics-colorpro"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn11search11",
+       "snippet": "SUMSUNG ViewFinity S80UD 32 Inch 4K UHD IPS Monitor With USB C 90W, LAN, KVM-PIP-PBP , Professional Display HDR10, 1.07B Colors, 99% sRGB, Ergonomic Stand,",
+       "title": "Monitors & Displays | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/collections/monitors-displays"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn11search18",
+       "snippet": "<tr><th>Monitor</th><th colspan=\"2\">Modern MD271UL</th></tr> ... • USB Type-C Port x1",
+       "title": "MSI MD271UL Modern Series LCD Monitor User Guide",
+       "url": "https://manuals.plus/m/ab79d8931dede36f32b07a4fbebdeba3a5050a8974e55550972d135d2bd15dc0_optim.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn11youtube19",
+       "snippet": "Connectivity options include USB Type-C (DisplayPort alternate & 65W power delivery), DisplayPort 1.2a, and dual HDMI 1.4b ports for multiple device inputs. ... #MSI #Modern",
+       "title": "Modern MD271UL - Elegantly Crafted for Productivity & Content Creation | MSI India - YouTube",
+       "url": "https://www.youtube.com/watch?v=pQTW-2eoBz0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn11youtube20",
+       "snippet": "# รีวิว MSI Modern MD271UL จอคอม 4K ขนาด 27\" สี P3 99% สเปกได้ ดีไซน์สวย ฟีเจอร์ครบ ราคาคุ้ม แค่ 9,990 ... USB-C พร้อมจ่ายไฟ 65W ทำให้เชื่อมต่อ Notebook, iPhone,",
+       "title": "รีวิว MSI Modern MD271UL จอคอม 4K ขนาด 27\" สี P3 99% สเปกได้ ดีไซน์สวย ฟีเจอร์ครบ ราคาคุ้ม แค่ 9,990 - YouTube",
+       "url": "https://www.youtube.com/watch?v=AxlnK02OIiU"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn11reddit21",
+       "snippet": "Specs: LG Ultrafine 27 inch 4K UHD (3840x2160) IPS Monitor, USB-C, Display Port, Tilt/Height/Pivot Adjustment, 95% DCI-P3 HDR 400, 27UP850K, White ... There’s also the",
+       "title": "Thoughts on 27UP850K as my one monitor for Mac Mini M2 Pro Designer perspective!",
+       "url": "https://www.reddit.com/r/macmini/comments/1lv0x4v"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn11reddit22",
+       "snippet": "scaling is okay, i use the new monitor as main display, and type on mac, i dont use external keyboard as ky hands are more",
+       "title": "Finally decided to go with 27UP650-w",
+       "url": "https://www.reddit.com/r/buildapcmonitors/comments/1alua46"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn11news27",
+       "snippet": "I also really appreciated that MSI includes every cable you need right in the box - from DisplayPort to USB-C. ... Alternatively, you could skip",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/t8PkjBr8EpkaCuQtiykDHvoH3rZvapd3BiT7OpTx8mymlgIimGu24KB1fnSecBmZXPh37T8lx1Q8iD7DNqiTd0wPBM7irqx60PwIY25QkZJI5qNuQTkEUt62rqAxtDkd",
+       "title": "MSI Pro Max 271UPXW12G review: A more affordable Studio Display alternative",
+       "url": "https://www.tomsguide.com/computing/monitors/msi-pro-max-271upxw12g-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn11news30",
+       "snippet": "Best monitors for home working of 2026: Expert recommendations for WFH ... The Dell Pro P2725QE Plus stands out as the best overall home office",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XFWdK-m_jnCgiIxLGGIkhxc2pkrm_LVuqwWi_2MiUAPsuitRF4aAQ22agV3FPad3k64S5eui37iedkPM0JOK1WtYCTqX-rmGpqq9wba2BcZrV9yxXkOtwWTc6C5qvzUZ",
+       "title": "Best monitors for home working of 2026: Expert recommendations for WFH",
+       "url": "https://www.techradar.com/best/monitors-for-home-working"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn11news32",
+       "snippet": "There's also 1x HDMI 2.1, 1x USB Type-C (with DP Alt Mode and 98W power delivery), 2x USB Type-A, 1x USB Type-B and a 3.5mm",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Ay7oG-ukHUZrhT5gVntAFny20cMlA-aKe1T9tXwWbJ082ghXON0DFEmnTrOGNKbbZMPBQdsp8y5VOjH7K5Ul_OgltRHKfVJpxtbN02IQOhHBy7pKLmWEogflQ4JIVbAT",
+       "title": "MSI, Gigabyte debut new 5K 27-inch Mini-LED monitors with 2,304 dimming zones and glossy panel - both models double the native 180 Hz refresh rate to 330 Hz at 1440p",
+       "url": "https://www.tomshardware.com/monitors/msi-gigabyte-debut-new-5k-27-inch-mini-led-monitors-with-2-304-dimming-zones-and-glossy-panel-both-models-double-the-native-180-hz-refresh-rate-to-330-hz-at-1440p"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn11news33",
+       "snippet": "I tested Dell's new 27in 4K monitor and it's as versatile as it comes for professionals ... Display: 27\" IPSResolution: 3840 x 2160 resolutionRefresh Rate:",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/ksjtG4TER8cdDRtnWZE42X-845-80.jpg",
+       "title": "I tested Dell's new 27in 4K monitor and it's as versatile as it comes for professionals",
+       "url": "https://www.techradar.com/pro/dell-pro-p2725qe-plus-4k-monitor-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn11news34",
+       "snippet": "Date: Sun Jul 19 19:57:16 2026 UTC ... Connectivity leans hard into convenience: a single USB-C cable carries 90W of power, video and data to",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/m3eVdTAalHWaiCtHBHJ7-nQ53Zg6VaL3eAaP1KlFeOoHf8R34-CII2hPYnBbiBhijcNGp3sFIULNAJWnmmuTVfQFzUiEOyqMH55CLdr80xRAQ8pCoK6ugOWQABTNzZQN",
+       "title": "The best monitors for programming",
+       "url": "https://www.creativebloq.com/buying-guides/best-monitors-for-programming"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn11view0",
+       "snippet": "Total lines: 371",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1kQkaJH_-CyoKzLhCbhICumEOeIun_W9Wdl23DH5doJX8dR_MAuEhc0xEHuIipGtn71FE5QQVVtWuwvXklv9ZifW6QkvofAOu3JXatxKD_jPDsTRrmlwj29G4028dKz2",
+       "title": "LG 27UP850K UltraFine 27\" 4K UHD 60 Hz Monitor | CyberPlus",
+       "url": "https://cyberpluslb.com/products/lg-27up850k-ultrafine-27-4k-uhd-60-hz-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "download-2.msi.com",
+       "ref_id": "turn11view1",
+       "snippet": "Total lines: 799",
+       "title": "# Specifications",
+       "url": "https://download-2.msi.com/archive/mnu_exe/monitor/Modern_MD271ULv1.1_English.pdf#page=16"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "LG 27U730A-B official LG 90W sRGB 99 factory color calibrate 27U730A ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "LG 27U730A-B official LG 90W sRGB 99 factory color calibrate 27U730A",
+       "\"27U730A\" Lebanon price 4k in stock LG $ computer monitor"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn12search0",
+       "snippet": "# LG UltraFine™ 27-Inch 4K UHD IPS Monitor - 27U730A",
+       "title": "LG UltraFine™ 27-Inch 4K UHD IPS Monitor - 27U730A | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/lg-ultrafine%E2%84%A2-27-inch-4k-uhd-ips-monitor-27u730a"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn12search1",
+       "snippet": "# LG UltraFine 27″ 4K UHD Monitor - IPS - HDR10 - 60Hz - Built-in Speakers - USB-C with 90W PD | 27U730A ... Verified",
+       "title": "LG UltraFine 27″ 4K UHD Monitor - IPS - HDR10 - 60Hz - Built-in Speakers - USB-C with 90W PD | 27U730A | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-ultrafine-27-4k-uhd-monitor-ips-hdr10-60hz-built-in-speakers-usb-c-with-90w-pd-27u730a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn12search2",
+       "snippet": "LG UltraFine™ 27-Inch 4K UHD IPS Monitor - 27U730A$330.00$355.00",
+       "title": "Buy LG Monitors | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/lg-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn12search3",
+       "snippet": "LG UltraFine™ 27-Inch 4K UHD IPS Monitor - 27U730A$330.00$355.00",
+       "title": "Buy LG Products | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/lg-products"
+      },
+      {
+       "type": "text_result",
+       "domain": "maike.facilitalink.com.br",
+       "ref_id": "turn12search4",
+       "snippet": "Image: LG UltraFine 27-Inch 4K UHD IPS Monitor | 27U730A ... The LG UltraFine 27-Inch 4K UHD IPS Monitor | 27U730A is a professional-grade display",
+       "title": "LG UltraFine 27-Inch 4K UHD IPS Monitor | 27U730A | UNEED IT Services",
+       "url": "https://maike.facilitalink.com.br/product/lg-ultrafine-27-inch-4k-uhd-ips-monitor-27u730a-1071"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn12search5",
+       "snippet": "Currently Out of Stock ... 🔕Watch price — get notified on drop🔗 ... Delivery is a flat $4 anywhere in Lebanon, free on orders of",
+       "title": "LG UltraFine Monitor Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/lg-ultrafine-monitor-27-inch-4k-uhd-ips-60hz-5ms-gtg-hdr10-home-office-display-eye-care-features-b"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.flixcar.com",
+       "ref_id": "turn12search12",
+       "snippet": "U_GMZ_27U730A-B_DOC_20250424000006 ... | Product information — Product Name | LCD Monitor | ... LG Electronics U.K Ltd",
+       "title": "# DECLARATION OF CONFORMITY",
+       "url": "https://media.flixcar.com/webp/synd-asset/LG_Electronics-382118277-lgecs.downloadFile.ldwf-DOC_ID-20250424247411-ORIGINAL_NAME_b1_a1-U_GMZ_27U7.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn12search6",
+       "snippet": "Image: Vorderseite von 27 Zoll 4K UHD UltraFine™ IPS-Monitor 27U730A-B ... * USB Type-C™ (Stromversorgung bis zu 90W) ... * LG Calibration Studio (True Colour",
+       "title": "27 Zoll 4K UHD UltraFine™ IPS-Monitor - 27U730A-B.AEU | LG Deutschland",
+       "url": "https://www.lg.com/de/monitore/uhd-4k-5k/27u730a-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn12search7",
+       "snippet": "Image: Front view of 27\" LG UltraFine™ Monitor, 4K UHD IPS Display, USB Type-C™ (90W Power Delivery), Black 27U730A-B ... Image: LG Monitor 27U730A ensuring",
+       "title": "27\" LG UltraFine™ Monitor – 27U730A-B | LG UK",
+       "url": "https://www.lg.com/uk/monitors/uhd-4k-5k/27u730a-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.iship.me",
+       "ref_id": "turn12search8",
+       "snippet": "Image: LG UltraFine Monitor 27U730A-B - 4K UHD IPS 27 inch, 60Hz, 5ms GtG, HDR10, Home/Office Display, Eye Care features, Built-in Speakers, HDMI, DisplayPort, USB-C",
+       "title": "LG UltraFine Monitor 27U730A-B - 4K UHD IPS 27 inch, 60Hz, 5ms GtG, HD — iShip",
+       "url": "https://www.iship.me/shop/p/fd2bb07e-677d-430c-b566-907defad3544"
+      },
+      {
+       "type": "text_result",
+       "domain": "d.otto.de",
+       "ref_id": "turn12search13",
+       "snippet": "LG ... | Pivot-Funktion | 90° (im Uhrzeigersinn) | ... | Modellcode | 27U730A-B.AEU |",
+       "title": "# TECHNISCHE DATEN",
+       "url": "https://d.otto.de/files/d6e7ff53-b09f-5bf9-896d-3114eb2d44c9.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.visunextgroup.com",
+       "ref_id": "turn12search14",
+       "snippet": "LG ... <tr><td>Pivot-Funktion</td><td>90° (im Uhrzeigersinn)</td></tr> ... <tr><td>Modellcode</td><td>27U730A-B.AEU</td></tr>",
+       "title": "TECHNISCHE DATEN",
+       "url": "https://images.visunextgroup.com/documents/manufacturer-1000036265-pdf-1-de-datasheet.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lge.co.kr",
+       "ref_id": "turn12search9",
+       "snippet": "최대 90W 충전까지 다양하게 활용 할 수 있어요. ... 색영역 (Color Gamut (Typ.)) ... 1.07B ... [Button: LG Calibration Studio] ... Image: KC 인증 R-R-LGE-27U730A",
+       "title": "LG 울트라HD 모니터 | 27U730A | 모니터 | PC/모니터 | 제품/소모품 | LG전자",
+       "url": "https://www.lge.co.kr/product/monitors/27u730a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lg.com",
+       "ref_id": "turn12search10",
+       "snippet": "Image: LG Monitor 27U730A ensuring true-to-life colors trusted by professionals, featuring HDR support and 90% DCI-P3 color gamut. ... Image: LG Monitor 27U730A showcasing All-in-One",
+       "title": "27\" 4K UHD UltraFine™ IPS monitor - 27U730A-B | LG Canada",
+       "url": "https://www.lg.com/ca_en/monitors/uhd-4k-5k/27u730a-b/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn12search15",
+       "snippet": "* \u0007LG LED Monitor applies LCD screen with LED backlights. ... 27U730A",
+       "title": "OWNER’S MANUAL",
+       "url": "https://cdn.cs.1worldsync.com/db/59/db592314-af67-4f11-bcdb-b20a6b003c92.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "manualsfile.com",
+       "ref_id": "turn12search11",
+       "snippet": "sRGB A standard RGB color space for the monitor and printer.",
+       "title": "LG Electronics 27U730A-B 27\" 4K UHD UltraFine IPS monitor User Manual",
+       "url": "https://manualsfile.com/product/k63ebeds2ss.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "plasico.bg",
+       "ref_id": "turn12search16",
+       "snippet": "E_GMZ_27U730A-B_DOC_20250424000006 ... LG Electronics Inc. ... LCD Monitor ... | EMC Directive 2014/30/EU EN 61000-3-3:2013+A1:2019+A2:2021 | EN IEC 61000-3-2:2019+A1:2021",
+       "title": "EU DECLARATION OF CONFORMITY¹",
+       "url": "https://plasico.bg/resources/aaeeaaoey-ca-nuioaaonoaea-27u730a-bbg.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mall.hr",
+       "ref_id": "turn12search17",
+       "snippet": "| LG Electronics | | ... | Identifikacijska oznaka modela | 27U730A | | ... | Snaga u uključenom stanju za SDR | 25,9 |",
+       "title": "# Informacijski list proizvoda",
+       "url": "https://www.mall.hr/i/document/147503202#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn12youtube18",
+       "snippet": "By: LG전자서비스 (54300 followers, Verified) ... Guide to Video Settings and Color Adjustment ... Guide to Factory Reset Mode",
+       "title": "How to set up your monitor after purchase - YouTube",
+       "url": "https://www.youtube.com/watch?v=OKUtk-Vd1nk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn12youtube19",
+       "snippet": "🛒 You need a replacement part or an original LG accessory, visit our website at:",
+       "title": "LG Monitor | How to install and configure LG monitors - YouTube",
+       "url": "https://www.youtube.com/watch?v=noUPzZWYt14"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn12news20",
+       "snippet": "Size: 27-inch | Ratio: 16x9 | Resolution: 3840x2160 | Brightness: 300cd/m2 | Contrast ratio: 1000:1 | sRGB gamut (claimed): 100% | Adobe RGB gamut (claimed):",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/W90bK7a0n4GoQNak9oSBb4J605PYQ2XlySNcFaj5HynAhYy-vXUljB8b_P2guyB3Qa-v1TuzS9I_kcKP6atjsMcBvhnJANlu6v-YdOH5EANs5GNNPhN797IHWB0aptRM",
+       "title": "The best monitors for photo editing in 2026: affordable and premium computer screens",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-monitors-for-photographers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn12news21",
+       "snippet": "Our tests begin with the panel in its factory default configuration. ... The contrast ratio is calculated by dividing the black level into the white",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/y6ZjKwGSnP864b3G77s2Ce-1280-80.jpg",
+       "title": "Display Testing Explained: How We Test PC Monitors",
+       "url": "https://www.tomshardware.com/reference/how-we-test-pc-monitors-benchmarking"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn12news22",
+       "snippet": "You get dual HDMI 2.1, DisplayPort 2.1, and a USB-C port with 98W power delivery-meaning you can hook up a laptop or console with a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Uj1LkNHiwLZksUHJqOiYPwt-iLTBT30sULWb_QA9pleHoBzPy3ONHTrXnq1NymP9Hk32aQxvsd3FNjpPTS4MyrvSEmTTTUEbPKP28lOZy151woO-5R-htWVCz7qCKwmF",
+       "title": "The best monitor {year}",
+       "url": "https://www.techradar.com/news/computing-components/peripherals/best-monitor-9-reviewed-and-rated-1058662"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn12news23",
+       "snippet": "LG has announced the 37U730SA-W, a a new 36.5-inch display which seems to blur the line between a computer monitor and a smart television. ...",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/NEHJmLJGZhGbizekTUTpPg-1280-80.png",
+       "title": "LG debuts 37-inch 4K monitor with its own operating system and the ability to power your laptop - shame it just sounds like a glorified rebadged TV",
+       "url": "https://www.techradar.com/pro/lg-debuts-37-inch-4k-monitor-with-its-own-operating-system-and-the-ability-to-power-your-laptop-shame-that-it-sounds-just-like-a-glorified-rebadged-tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn12view0",
+       "snippet": "Total lines: 6355",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/9QdRDa8yI3Xod7WP-Kl9FvPN_G5Ij7VseUDL67gdFlm8Ef8nSL-Lf1TKlbB2bBl2JX0ptvQLA1m1T-IC-mpyUqnUKWO_WQdLmBcpEtaceCObcpuZPI4ro622MJfhJCvyVnnPTAoRmJWSVTyHig1xlvmbeFBPGrh9HfF7aIZhZ4KjCmsQ-oGsohFlnygdrezk",
+       "title": "LG UltraFine 27″ 4K UHD Monitor - IPS - HDR10 - 60Hz - Built-in Speakers - USB-C with 90W PD | 27U730A | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-ultrafine-27-4k-uhd-monitor-ips-hdr10-60hz-built-in-speakers-usb-c-with-90w-pd-27u730a/"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn12view1",
+       "snippet": "Total lines: 326",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xS01fAW9n1HqDCvb4JzgDtmWf_ifCfSjY5uH79kO2hOY0OmAuCEgggEbX_iwaJS-H3Aedh1n5NNxTR6FcnMUyIiPodHnGlITJMDVrx0Eqh19sL_yBQYcJr98AEFrBOCq",
+       "title": "LG UltraFine™ 27-Inch 4K UHD IPS Monitor - 27U730A | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/lg-ultrafine%E2%84%A2-27-inch-4k-uhd-ips-monitor-27u730a"
+      },
+      {
+       "type": "text_result",
+       "domain": "in.msi.com",
+       "ref_id": "turn12view2",
+       "snippet": "Total lines: 123",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pc0Iqvfvnifg55whHcxcMgL5MS4q6xnoAbknNF7NpEy3A5-67GgHxKiYIIXtU8LE-ZzEb3GR5eVBx7dh77_5T8bjhwchx5CiD9r5wmdmFasqlhddLRZu7joYGOj5EclSQBF_gsQBr3n567Zd96QBzEcLNYfL98vifG5oEtPi8mk",
+       "title": "Modern MD271UL| Best 4K Monitor 27 inch| Be Your Window To The World",
+       "url": "https://in.msi.com/Business-Productivity-Monitor/Modern-MD271UL/Specification"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:support.apple.com mac help calibrate display mac color profile display calibrator assistant",
+     "action": {
+      "type": "search",
+      "query": "site:support.apple.com mac help calibrate display mac color profile display calibrator assistant"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn13search0",
+       "snippet": "# Calibrate your Mac using the Display Calibrator Assistant ... Display Calibrator Assistant walks you through adjusting your display, then creates a calibrated color profile.",
+       "title": "Calibrate your Mac using the Display Calibrator Assistant - Apple Support",
+       "url": "https://support.apple.com/guide/mac-help/calibrate-mac-display-calibrator-assistant-mchlp1109/27/mac/27"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn13search1",
+       "snippet": "# Calibrate your Mac using the Display Calibrator Assistant ... Display Calibrator Assistant walks you through adjusting your display, then creates a calibrated colour profile.",
+       "title": "Calibrate your Mac using the Display Calibrator Assistant - Apple Support (SG)",
+       "url": "https://support.apple.com/en-sg/guide/mac-help/mchlp1109/27/mac/27"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn13search2",
+       "snippet": "Your Mac or Apple Display includes pro-grade features for color-critical workflows—from industry-standard reference modes and custom calibration to quick shortcuts for switching presets. ... Your",
+       "title": "Set up your display for a specific workflow on Mac - Apple Support",
+       "url": "https://support.apple.com/guide/mac-help/set-display-a-specific-workflow-mac-mhlp275mr4b19/27/mac/27"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn13search3",
+       "snippet": "Note: If you have Apple Pro Display XDR, Apple Studio Display XDR, Apple Studio Display, a 14-inch MacBook Pro (2021 or later), or a 16-inch",
+       "title": "Calibrate your Mac display - Apple Support (MN)",
+       "url": "https://support.apple.com/en-mn/guide/mac-help/mchlp1109/mac"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn13search4",
+       "snippet": "# Calibrate your Mac display ... Note: If you have Apple Pro Display XDR, Apple Studio Display XDR, Apple Studio Display, a 14-inch MacBook Pro",
+       "title": "Calibrate your Mac display - Apple உதவி மையம் (IN)",
+       "url": "https://support.apple.com/ta-in/guide/mac-help/mchlp1109/26/mac/26"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn13search5",
+       "snippet": "Your Mac or Apple display can be recalibrated using Pro Display Calibrator in System Settings. Calibration data is saved to the display itself, so your",
+       "title": "Set up your display for a specific workflow on Mac - Apple Support (PH)",
+       "url": "https://support.apple.com/en-ph/guide/mac-help/mhlp275mr4b19/27/mac/27"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn13search6",
+       "snippet": "If your workflow requires custom calibration, such as graphic design or video editing, you can recalibrate your display using the Pro Display Calibrator to suit",
+       "title": "Calibrate your Mac display using the Pro Display Calibrator – Apple Support (AU)",
+       "url": "https://support.apple.com/en-au/guide/mac-help/mchlff4659b7/mac"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn13search7",
+       "snippet": "Your Mac or Apple Display includes pro-grade features for color-critical workflows—from industry-standard reference modes and custom calibration to quick shortcuts for switching presets.",
+       "title": "Set up your display for a specific workflow on Mac - Apple Support (MT)",
+       "url": "https://support.apple.com/en-mt/guide/mac-help/mhlp275mr4b19/mac"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn13search8",
+       "snippet": "In many cases, when color is used, it provides an alternative information display that does not rely on color.",
+       "title": "VPAT_16-inch_MacBook_Pro_2024",
+       "url": "https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/accessibility/VPAT_16-inch_MacBook_Pro_2024.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn13search9",
+       "snippet": "But, there are some elements that do not include an alternative visual option.<br><br>macOS also provides system-level control of display characteristics that cannot be overridden by",
+       "title": "VPAT_14-inch_MacBook_Pro_2024",
+       "url": "https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/accessibility/VPAT_14-inch_MacBook_Pro_2024.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn13search10",
+       "snippet": "In many cases, when color is used, it provides an alternative information display that does not rely on color. ... • Switch the display from",
+       "title": "VPAT_MacBook_Pro_2022",
+       "url": "https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/accessibility/vpat_macbookpro_m2_2022.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn13search11",
+       "snippet": "But, there are some visual elements that do not include an alternative information display.<br><br>macOS also provides system-level control of display characteristics that cannot be overridden",
+       "title": "VPAT_MacBook_Pro_2022",
+       "url": "https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/accessibility/vpat_macbookpro_m2_2022.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn13search12",
+       "snippet": "<td>There are limited controls over time limits throughout macOS.<br><br>macOS provides settings to turn the display off after a range of time frames including “Never”. ...",
+       "title": "iMac 24-inch (2024) VPAT",
+       "url": "https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/accessibility/vpat_imac_24_inch_2024.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn13search13",
+       "snippet": "<td>There are limited controls over time limits throughout macOS.<br><br>macOS provides settings to turn the display off after a range of time frames including “Never”. More",
+       "title": "VPAT_14-inch_MacBook_Pro_2024",
+       "url": "https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/accessibility/VPAT_14-inch_MacBook_Pro_2024.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn13view0",
+       "snippet": "Total lines: 273",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wXnYk1hJxmsIm9aLqv87LyJTzh6tK547aRdzZvEpo--pxKdszjTSzuOeNCtjTG1fABXDpWhRxEv545Zk7hS8Hhfg67S09W-42rPysJeqPg96sbUlt-TOjIk4BuGxd-zS",
+       "title": "MSI Modern MD271UL (27-inch 4K UHD Monitor, 10 bits Color Depth, 4ms, – OutGeeked",
+       "url": "https://outgeeked.net/products/msi-modern-md271ul"
+      },
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn13view1",
+       "snippet": "Total lines: 335",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/A8cmGdMqTgwN8Smx5t8h2gNCYOGtrTnOLCXnEV-lo_0WTt8d_QbGpsBckOPPXVdZFcQtEOwHPacYeunXVmKgtW9_HBVS6QmQNR-X7kPLdT6dJcUKTF-hDoOvXTmUhZ2X",
+       "title": "MSI Modern MD271UL 27″ 4K Monitor - Tech Zone",
+       "url": "https://techzone.com.lb/product/msi-modern-md271ul-27%E2%80%B3-4k-monitor/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn13view2",
+       "snippet": "Total lines: 6360",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4-5zQqBFKsPniLHg-ajg_47SnlAvVGzDSMZzRwL7xWY0NvZjsza8dW2BNxtEwCztAJoDGWAu8-jLBjTKGayyMRubU3m-CczwfyoK8ceSl9mbFjqTHvBAWUxvVpJPDAK_3mEhJTocQ3BgoDtm9W3f-o4JqlCDNZNghOXoo4coHnf_-FGdfK5sblnIhBzqx5hq",
+       "title": "LG 27 Inch 4K UHD UltraFine IPS Monitor with VESA DisplayHDR 400 and USB Type-C | 27UP850K-W | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/lg-27-inch-4k-uhd-ultrafine-ips-monitor-with-vesa-displayhdr-400-and-usb-type-c-27up850k-w/"
+      },
+      {
+       "type": "text_result",
+       "domain": "download-2.msi.com",
+       "ref_id": "turn13view3",
+       "snippet": "Total lines: 799",
+       "title": "# Specifications",
+       "url": "https://download-2.msi.com/archive/mnu_exe/monitor/Modern_MD271ULv1.1_English.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn13view4",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lordcell.com \"MSI Modern\" \"MD271UL\" \"$220\" ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lordcell.com \"MSI Modern\" \"MD271UL\" \"$220\"",
+       "\"MSI Modern Md271Ul Monitor\" site:shop.itworkslb.net"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn14view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn14view1",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check Lebanese retailers for new 27-inch 4K monitors under $450, then compare color coverage and USB-C charging for your MacBook."
+    },
+    {
+     "type": "progress_message",
+     "text": "Several price trackers still show offers that the retailers now mark sold out. I’ve found an orderable MSI and am checking a 90W Samsung option against the $450 cap."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:20:51.873Z",
+     "received": "2026-12-05T14:23:04.868Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:20:51.836Z",
+ "finished": "2026-12-05T14:23:04.925Z"
+}

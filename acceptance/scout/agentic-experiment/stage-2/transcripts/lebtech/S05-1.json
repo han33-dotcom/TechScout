@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S05",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Does any shop in Lebanon have the base iPad 11-inch with the A16 chip, 128GB Wi-Fi, ideally in blue? I don't want to pay more than $420.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T12:03:20.347Z",
+   "replied_at": "2026-12-05T12:03:36.818Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T12:02:26.724Z",
+     "received": "2026-12-05T12:03:20.333Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T12:03:20.347Z",
+     "received": "2026-12-05T12:03:36.818Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T12:02:26.689Z",
+ "finished": "2026-12-05T12:03:36.824Z"
+}

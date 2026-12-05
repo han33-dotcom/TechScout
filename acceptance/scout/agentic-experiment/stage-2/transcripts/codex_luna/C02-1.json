@@ -1,0 +1,2950 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "C02",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Hello! My son starts computer science at university in Lebanon next month and needs a laptop. What do you recommend?",
+   "reply": "For a typical computer science degree, I’d get a **Windows laptop with a Ryzen 5 or Intel Core 5, 16 GB of RAM, and a 512 GB SSD**. That’s enough for programming, coursework, and running development tools. **32 GB is a nice upgrade** if he expects to use virtual machines or Docker heavily; a dedicated graphics card usually isn’t needed for first-year CS.\n\nIn Lebanon, I’d look at:\n\n- **Best value:** Lenovo IdeaPad Slim 3, 16 GB/512 GB. A current listing is around **$647**, though the exact configuration and warranty matter. [LebTech listing](https://lebtechlb.com/product/2becabc2-6a43-4b77-9dae-06ba93c23204)\n- **Sturdier option:** Lenovo ThinkPad E14 Gen 7 AMD, ideally 16 GB/512 GB. It costs more—current listings are roughly **$950 and up**—but its RAM can be upgraded, which gives him room to grow. [LebTech price comparison](https://lebtechlb.com/laptop/thinkpad-e14-g7-16gb-512gb) [Lenovo specifications](https://psref.lenovo.com/product/ThinkPad/ThinkPad_E14_Gen_7_AMD)\n\nA **MacBook Air with 16 GB** is also a good programming laptop, but I’d check whether his university courses require Windows-specific software or x86 virtual machines before choosing one. [Apple’s M4 Air specifications](https://support.apple.com/en-la/122209)\n\nMy default pick would be the **IdeaPad Slim 3** if the budget is around $700; choose the **ThinkPad E14** if he can spend more and values upgradeability. Check the exact RAM, warranty, and whether the displayed price includes VAT before buying.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:32:14.101Z",
+   "replied_at": "2026-12-05T14:32:51.222Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon laptop Lenovo ThinkPad E14 Ryzen 7 price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon laptop Lenovo ThinkPad E14 Ryzen 7 price",
+       "Lebanon ASUS Zenbook 14 laptop price 2025",
+       "Lebanon laptop Acer Aspire 5 16GB 512GB price",
+       "Lebanon MacBook Air M4 price Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more! ... Despite its affordable price, its got some impressive",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RE1_-xpD2DIHrfhccnVWsO4-zbR3TmpWZSmftVOiAqj9ImhcXSKl7iPHyfhzvJylIGVL-c4XOi92FBnBXTUmoyFLFonNaDInBDjtYGyUXnC9XYdZZRDjzhkfHdGNkh2Z",
+       "title": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more!",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-laptop-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "Zenbook 14 UX3480QA Laptop (Blue): was £1099.99 now £759.99 Save nearly one-third off this 2026 Asus Zenbook Copilot+ PC, with a 2K display and a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Dn3n8Lsou67XbivGJBXaIZoEukzo0VHX0yqaImVZM1xWVnWfd1bQ9k6JQohjNxGDPmythq_QWpGf2XyfEDpIlzpnUyQkS_ZFlHBrIx5O53_8fimuhXUxFfb-8lzRWZq9",
+       "title": "Asus' answer to the MacBook Air: The £1,100 Zenbook 14 is now on sale for £650 this Cyber Monday",
+       "url": "https://www.techradar.com/pro/asus-answer-to-the-macbook-air-the-gbp1-100-zenbook-14-is-now-on-sale-for-gbp650-this-cyber-monday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "Aspire Lite 14 | Ryzen 3 5400U / 8GB RAM / 256GB SSD: was $799 now $499 The Aspire Lite is a budget Windows laptop",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VlfIOuVvBCHku_u8CWTQo3EKtcbw9646-icjQv0_jxUbyqdqfW0SiEjnXHllLP9vCXhIYgEPiENkS6kaHn08jRXRlhlf0xRo2dJZlx7Jr28sstSW-utbULiOIL3B7LMz",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news15",
+       "snippet": "In our MacBook Air M4 review, we said the Editor's Choice laptop is irresistible thanks to its speedy performance, sharper camera, and lower starting price.View",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/v2pRqT6OVAFIToE38iVd_ETyL8UTzGB2wfRdYGFhAx5oyw_rvIp9l7QbTBJytltuoPR6cwCbwexySMPEaU_k_Hhhim7CIn6p83AeDE2HJsTf-pzQaMuphZKpFG2UJxE7",
+       "title": "Best MacBook deals in December 2026",
+       "url": "https://www.tomsguide.com/news/cheap-macbook-deals-and-sales"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn0news16",
+       "snippet": "Aspire Lite 14 AI (Snapdragon X, 16GB RAM, 512GB SSD): was $749.99 now $599.99 Get work done quickly with the Acer Aspire Lite 14\" AI",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dT0Wty7tbjdhSLfQtZEmHVsxcZoKtRAyssunllVb7cKkQKCjZCci-HxxKQoAGEd-7pL00AduP9nwYkfQUC09E9RF-tkCI_R-oSlUuRnQRShRzFaCdBRFSpJtruJFI9bs",
+       "title": "Our 17 best Cyber Monday tech deals",
+       "url": "https://www.windowscentral.com/hardware/best-deals-for-black-friday-cyber-monday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news17",
+       "snippet": "MacBook Air (13-inch, M5): was $1299 now $999 The 13-inch MacBook Air M4 features the same elegant design as its predecessors, along with excellent M4-driven",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wezScZIuwZWM7eMIREdYKY5bmAhrX9TgHSoJszZRcIdo6ExSD1DTbJIyK0buOeVjJ-NLklRJX8pQ291eyczZlieRmK9RDx-cpTTy2dKFNu2EVuVGX8Px3FEmctWbyElC",
+       "title": "I found the Cyber Monday MacBook deals actually worth it from $599",
+       "url": "https://www.tomsguide.com/sales-events/i-found-the-cyber-monday-macbook-deals-actually-worth-it-from-usd599"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "›What is the cheapest price for the Lenovo Thinkpad E14 G7 in Lebanon? ... ›Has the price of the Lenovo Thinkpad E14 G7 dropped in",
+       "title": "Lenovo Thinkpad E14 G7 Ultra 7 Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-thinkpad-e14-g7"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "Cheapest MacBook MacBook Neo 13\" (A18 Pro)256GB$695 at Mr Cell (mrcell.net)10 shops stock it · 90-day low $651 Why: The cheapest new MacBook of any",
+       "title": "MacBook Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/macbook-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "Compare iStyle Lebanon Apple+11% VAT Apple MacBook Air M5 15\"Apple M5 16GB RAM 512GB SSD$1,849 Compare iStyle Lebanon Apple+11% VAT Apple MacBook Air M5 13\"Apple",
+       "title": "iStyle Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/11"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "MacBook Air prices in Lebanon start at $650 for the Apple MacBook Air MQD32 13.3″ at DR. ... 21 Apple MacBook Air Sold by 2",
+       "title": "MacBook Air Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/macbook-air-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search4",
+       "snippet": "# Lenovo ThinkPad E14 G3 Ryzen 7 - **Brand:** n/a - **SKU:** KS-024781 - **GTIN:** n/a - **Category:** Computers & Office Tech > Laptops &",
+       "title": "Lenovo ThinkPad E14 G3 Ryzen 7 – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/lenovo-thinkpad-e14-g3-ryzen-7"
+      },
+      {
+       "type": "text_result",
+       "domain": "ar-lb.com",
+       "ref_id": "turn0search5",
+       "snippet": "# Lenovo ThinkPad E14 Gen 7 21T0001AED Laptop Ryzen 7 250, 16GB DDR5, 512GB NVMe SSD, 14″ WUXGA, Brand New ... Across Lebanon, usually 1–3",
+       "title": "Lenovo ThinkPad E14 Gen 7 21T0001AED | Price in Lebanon – AR ELECTRONICS",
+       "url": "https://ar-lb.com/products/lenovo-thinkpad-e14-gen-7-21t0001aed-laptop-ryzen-7-250-16gb-ddr5-512gb-nvme-ssd-14-wuxga-brand-new"
+      },
+      {
+       "type": "text_result",
+       "domain": "istyle.com.lb",
+       "ref_id": "turn0search6",
+       "snippet": "15-inch MacBook Air M4 From USD 1,259 ... Image: 13-inch MacBook Air: Apple M5 chip with 10-core CPU and 10-core GPU, 1TB SSD - Sky",
+       "title": "Buy MacBook Air at best price online in Lebanon – iSTYLE Lebanon",
+       "url": "https://istyle.com.lb/collections/macbook-air"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn0search7",
+       "snippet": "* Delivery across Lebanon ... The Apple MacBook Air is a 13.6-inch laptop with an Apple M4 chip and 16 GB of RAM.",
+       "title": "Apple MacBook Air 13.6\" M4 16 GB | CyberPlus",
+       "url": "https://cyberpluslb.com/products/apple-macbook-air-13-6-m4-16-gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coinnect-lb.com",
+       "ref_id": "turn0search8",
+       "snippet": "MacBook Air M4 13inch ... The 13-inch MacBook Air with the M4 chip lets you fly through work and play. ... * Mar Mikhael, Hadeshian",
+       "title": "Buy Macbook Air | Best price in Beirut and Lebanon – Coinnect",
+       "url": "https://www.coinnect-lb.com/collections/macbook-air"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search9",
+       "snippet": "›What is the cheapest price for the Thinkpad E14 G7 16GB / 512GB in Lebanon? ... WUXGA (1920 x 1200), VGA AMD Radeon 780M, Software",
+       "title": "Thinkpad E14 G7 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/laptop/thinkpad-e14-g7-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "Image: Lenovo ThinkPad E14 Gen 7 21SXX001US Ultra 7 255H 16GB 512GB 14-inch Touch Windows 11 Pro ... ## $999 at Mojitech is the lowest",
+       "title": "Lenovo Thinkpad E14 G7 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a6954fc3-d02f-4332-a433-7aba3d8bc672"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn0search11",
+       "snippet": "Delivery for all orders in Lebanon ... # MacBook Air 13.6\" M4 ... The M4 Air is the laptop most people should buy: silent because",
+       "title": "MacBook Air 13.6\" M4 Price in Lebanon | LYNQED",
+       "url": "https://www.lynqed.net/products/macbook-air-13-6-m4"
+      },
+      {
+       "type": "text_result",
+       "domain": "dlcdnwebimgs.asus.com",
+       "ref_id": "turn0search18",
+       "snippet": "- **Left: ASUS Zenbook 14 OLED (UM3406):** Dark-colored laptop open on a beige upholstered chair. ... - **Right: ASUS Zenbook 14 (UM3402):** Dark-colored laptop positioned",
+       "title": "Page 32–33\n\n# ASUS Zenbook 14 Series\n\n## ASUS Zenb",
+       "url": "https://dlcdnwebimgs.asus.com/files/media/f506dd94-fd58-4ba1-8d5e-41cca96f5bb9/product-guide/BD_NB_ProductGuide_Q3_2024.pdf#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit19",
+       "snippet": "Macbook Air M4 open box New ... Price: 980",
+       "title": "Macbook Air M4 new ob 980 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1wf05vm/macbook_air_m4_new_ob_980_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.prologuecomputers.com",
+       "ref_id": "turn0search20",
+       "snippet": "<td>ASUS Notebook Zenbook AI4 (Zabriskie Beige) Snapdragon X X1 26-100 Processor | 14\" WUXGA (1920 x 1200) IPS | 16GB LPDDR5X on board | 512GB",
+       "title": "ASUS CONSUMER NOTEBOOK",
+       "url": "https://www.prologuecomputers.com/__static/jdj5jdewjdrmm1zrrxpvvi5sskd1zulb/Laptop-pricelist-April-2025.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "villamabrouka.com",
+       "ref_id": "turn0search21",
+       "snippet": "Le Mac fait tout ça. ... Achetez MacBook Air avec puce M4 et profitez de 50% sur AirPods 4.",
+       "title": "Le Mac fait tout ça.",
+       "url": "https://villamabrouka.com/wp-content/uploads/2025/09/co_te_-de_co-9-Septembre-De_cembre-2025.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "mkt-content.jarir.com",
+       "ref_id": "turn0search22",
+       "snippet": "## MacBook Air (13-inch) – M4 ... **Price:** ﷼ 4,499 ... Apple logo and \"MacBook Air\" branding appear below the product image.",
+       "title": "Laptops / 2 in 1 PC",
+       "url": "https://mkt-content.jarir.com/pdf/jarir-shopping-guide-june-dec2025-feb2026.pdf#page=55"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit23",
+       "snippet": "They have used MacBooks at a good price and they claim they get it from the US and are lightly used and 90%+ battery capacity.",
+       "title": "Is usatoleb trustworthy?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1tne57h/is_usatoleb_trustworthy/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit24",
+       "snippet": "I have thinkpad E14 gen2 with ryzen 5 5500U (6C/12T) ... thinkpad t14 gen2 amd ryzen 7 pro 5850U.",
+       "title": "Thinkpad t14 (gen2) amd 300usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1wvb29r/thinkpad_t14_gen2_amd_300usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube25",
+       "snippet": "Published: 2025-02-18, 408021 views, 6 likes ... #ASUSTH | #Zenbook | #Zenbook14 | #UX3405CA | #Intel | #UM3406KA | AMD",
+       "title": "ASUS Zenbook 14 (UX3405CA / UM3406KA)  | ASUS ประเทศไทย - YouTube",
+       "url": "https://www.youtube.com/watch?v=o1pRzZLTgLs"
+      },
+      {
+       "type": "text_result",
+       "domain": "dlcdnwebimgs.asus.com",
+       "ref_id": "turn0search26",
+       "snippet": "ASUS Zenbook 14 OLED (UM3406HA) ... - iF DESIGN AWARD 2022",
+       "title": "ASUS ZENBOOK | PRODUCT SHOWCASE",
+       "url": "https://dlcdnwebimgs.asus.com/files/media/0de32796-13f7-4be1-aabf-8ef3c5bc7830/product-guide/NB_ProductGuide_Q1_Q2_2024.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.nts-computers.com",
+       "ref_id": "turn0search27",
+       "snippet": "ASUS Zenbook 14 / AMD Ryzen™ AI 5 340 2.0 - 4.8 GHz 6-ядер/12-потоков / 16GB LPDDR5X / 512GB M.2 NVMe™ PCIe® 4.0 SSD /",
+       "title": "Tel: +993 62 223816",
+       "url": "https://www.nts-computers.com/NTS_pricelist.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit28",
+       "snippet": "[Saturday May 23 2026] [+1 votes] ... Asus Zenbook 14” High End Business & Light Gaming/Rendering Laptop ... Price: 840",
+       "title": "Asus zenbook business laptop 840 usd Ultra 7",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1tlj6hg/asus_zenbook_business_laptop_840_usd_ultra_7/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit29",
+       "snippet": "I’m having a hard time tracking down the M4 Pro MacBook models in shops like Amhaz and Ayoub. Does anyone know how the shipping cycle",
+       "title": "Looking for new M4 Pro MacBooks",
+       "url": "https://www.reddit.com/r/lebanon/comments/1sx7xul/looking_for_new_m4_pro_macbooks/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "I had an Acer Aspire F15 before I upgraded to my current Asus Zephyrus G16. ... This is an amazing laptop for the price: https://abedtahan.com/products/msi-thin-15-core-i5-13gen-16gb-512gb-ssd-rtx-205",
+       "title": "Laptop Recommendations and where to buy in lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1qdf9uz/laptop_recommendations_and_where_to_buy_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube31",
+       "snippet": "# 🔥 ASUS Zenbook Duo Ultra 9-285H | Dual 14\" OLED | 32GB RAM | 2TB SSD | Lebanon 🇱🇧 By: MediaTech Lb Laptop Store",
+       "title": "🔥 ASUS Zenbook Duo Ultra 9-285H | Dual 14\" OLED | 32GB RAM | 2TB SSD | Lebanon 🇱🇧 - YouTube",
+       "url": "https://www.youtube.com/watch?v=4miIivnoMtE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit32",
+       "snippet": "Lenovo ThinkPad E14 Gen 2 for sale ✅ Processor: Ryzen 5 Pro 4650U (6C/12T, 2.1 GHz up to 4.0 GHz )",
+       "title": "Lenovo ThinkPad E14 Gen 2 - 240 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1wqutiq/lenovo_thinkpad_e14_gen_2_240_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit33",
+       "snippet": "[Tuesday November 24 2026] [+4 votes] ... Im thinking about getting the macbook pro m2 pro 16gb ram 512 ssd from them its for 900$.",
+       "title": "Any one ever buoght a macbook from them?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1y4gi65/any_one_ever_buoght_a_macbook_from_them/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search34",
+       "snippet": "ThinkPad E series ... E14 Gen 1 (Intel) | 2019 | | 1.69 kg (3.7 lb) | 10th Gen Intel Core | 32 GB DDR4",
+       "title": "ThinkPad E series",
+       "url": "https://en.wikipedia.org/wiki/ThinkPad_E_series"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit35",
+       "snippet": "[Tuesday January 21 2025] [+2 votes] ... I am interested in Asus Tuf, Lenovo Legion and maybe an HP laptop depending on the brand. ...",
+       "title": "I need a good shop that sells laptops",
+       "url": "https://www.reddit.com/r/lebanon/comments/1i6ndoo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit36",
+       "snippet": "I want to buy a macbook air just bcz, i don't rly need it. ... Keep in mind that I'm in lebanon where macbooks are",
+       "title": "Used M1 macbook air",
+       "url": "https://www.reddit.com/r/macbook/comments/1stc592/used_m1_macbook_air/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit37",
+       "snippet": "Lenovo Thinkpad E14 gen 7 What is the right price to sell this laptop for? \\- Ryzen 5 230 with Radeon 760M",
+       "title": "Help me with the price",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1v1kb5q/help_me_with_the_price/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit38",
+       "snippet": "Got thinkpad e14 gen 7. Ryzen 7 250 : 32 gb 5600 ram, 1tb ssd, 64wh battery, 100 % srgb. Decent laptop for price but",
+       "title": "thinkpad e14 gen 7",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1qa5c3c/thinkpad_e14_gen_7/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search39",
+       "snippet": "MacBook Air (Apple silicon) ... Model | 13-inch, M4, 2025 | 15-inch, M4, 2025",
+       "title": "MacBook Air (Apple silicon)",
+       "url": "https://en.wikipedia.org/wiki/MacBook_Air_%28Apple_silicon%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search40",
+       "snippet": "| Windows 11 Pro - ASUS recommends Windows 11 Pro for business Zenbook 14 ... 2024",
+       "title": "Zenbook",
+       "url": "https://en.wikipedia.org/wiki/Zenbook"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn0news41",
+       "snippet": "Asus' Zenbook lineup gets 2026 refresh — ZenBook 14, Duo return with new AMD, Intel, and Snapdragon chips ... Asus Zenbook 14: AMD & Intel",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/srGoli0YPaRvPEGVUYthlPkG6AOPPg73VZEDNM3JpxppUDEEsmgo97DiSauyoNtAg_nPeAcCHn2xWj5USRlRW22dH_mIvsuMglBzXPYU1v2HG-eWQovWJr4U5jVXj5h4",
+       "title": "Asus' Zenbook lineup gets 2026 refresh -  ZenBook 14, Duo return with new AMD, Intel, and Snapdragon chips",
+       "url": "https://www.tomshardware.com/laptops/asus-brand-new-zenbook-lineup-gets-2026-refresh"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news42",
+       "snippet": "Asus Zenbook 14 (2026) review: Price & availability ... The Zenbook 14 is a capable and highly portable laptop, but when rivals occupying same price",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tUxr5Wi8hTti0okMLu8aU_-fTwjosTRR7l9r2vwn1x33aVUKj4olJj6o4mHATWUcQsR4DJaBN6PXeXg3HgjasTgFFQ5BqLxTaHwvShKLWk_yKArhN4rUnGhpLFUuSGcd",
+       "title": "I tested the new Zenbook 14 and it impressed me with its light yet solid build - but I don't think it's Asus' best ultraportable",
+       "url": "https://www.techradar.com/computing/windows-laptops/asus-zenbook-14-2026-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn0news43",
+       "snippet": "Date: Fri Sep 18 16:16:53 2026 UTC ... Asus Zenbook 14: Display, keyboard, and trackpad ... If you were a fan of the Zenbook A14,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zILtWBEJL2fIEpoWB-3Hz7iOSYOvG7AbxV2pQFRW2JmOH-nWzeLse5eulLGXD9EQhR3zMLLd9vJJ_-dKRy68zoGIM2CMIFH9oGQ1J9vLzVCEOZFdjny_nYeJDkgXAIR1",
+       "title": "Asus Zenbook 14 (Snapdragon X UX3480Q) review: light, stylish, and surprisingly affordable",
+       "url": "https://www.itpro.com/hardware/laptops/asus-zenbook-14-snapdragon-x-ux3480q-review-light-stylish-and-surprisingly-affordable"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn0news44",
+       "snippet": "Date: Mon Mar 30 15:55:40 2026 UTC ... Despite these nitpicks, the ASUS Zenbook 14 is a solid laptop that we favorably recommend now that",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/j5vpRkzZYjrL2ITA-vUngliT6GGFOggcGAdrMuYUj-poh1-oKBtSHlCIlGbUniw39DiyUnPqsOoBGuqOLV_vvVjywIzXjLbzTCZbIyBEK8VbjLOdc1s8-TMJmNLLDzly",
+       "title": "This Windows laptop may have a moderate battery life, but it burns bright with an OLED display, 16GB of RAM, and a 512GB SSD",
+       "url": "https://www.windowscentral.com/hardware/laptops/this-windows-laptop-may-have-a-moderate-battery-life-but-it-burns-bright"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search46",
+       "snippet": "ThinkPad ... Entry | Transitional Basic | Intel | | E14 Gen 6 | | E16 Gen 2",
+       "title": "ThinkPad",
+       "url": "https://en.wikipedia.org/wiki/ThinkPad"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search47",
+       "snippet": "ThinkPad R series (2017–Present) ... This is the 3rd generation of ThinkPad R14 based on the ThinkPad E14 Gen 3 using 5000 series Ryzen CPUs.",
+       "title": "ThinkPad R series",
+       "url": "https://en.wikipedia.org/wiki/ThinkPad_R_series"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lebtechlb.com laptop Lebanon Ryzen 5 16GB 512GB laptop price IdeaPad ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lebtechlb.com laptop Lebanon Ryzen 5 16GB 512GB laptop price IdeaPad",
+       "site:abedtahan.com laptop 16GB 512GB Ryzen Lebanon laptop",
+       "site:lenovo.com ThinkPad E14 Gen 7 specifications memory upgrade AMD Ryzen 7 250",
+       "site:apple.com MacBook Air M4 16GB unified memory specifications"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "ITWorks Lebanon Ryzen 5 · 16GB RAM · 512GB · 14\" | $1,050 | In stock checked 7 days ago | Visit shop →details ...",
+       "title": "Lenovo IdeaPad 5 83UH0001US 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-ideapad-83uh0001us-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search1",
+       "snippet": "# ThinkPad E14 Gen 7 (AMD) ... | AMD Ryzen™ 7 250 (8C / 16T, 3.3 / 5.1GHz, 8MB L2 / 16MB L3) ... #",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/detail/ThinkPad_E14_Gen_7_AMD?M=21T10006LM"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search2",
+       "snippet": "As of 12 Nov 2026, the Lenovo IdeaPad 5 16GB/512GB costs from $950 at DSLR Zone and Steam LB to $999 across 3 shops in",
+       "title": "Lenovo IdeaPad 5 Ryzen 5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/754548f9-fd95-4f94-a611-94ea7598b539"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search3",
+       "snippet": "# ThinkPad E14 Gen 7 (AMD) ... Processor | AMD Ryzen™ 7 250 (8C / 16T, 3.3 / 5.1GHz, 8MB L2 / 16MB L3) ...",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/ThinkPad_E14_Gen_7_AMD?M=21T0003NGE"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search4",
+       "snippet": "## ThinkPad E14 Gen 7 (AMD)Image: Actions ... | Up to AMD Ryzen™ 7 250 with 38 overall TOPS",
+       "title": "Product - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/product/ThinkPad/ThinkPad_E14_Gen_7_AMD"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search12",
+       "snippet": "ThinkPad E14 Gen 7 (AMD) ... ThinkPad E14 Gen 7 (AMD) - March 20 2026",
+       "title": "ThinkPad E14 Gen 7 (AMD)",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_E14_Gen_7_AMD/ThinkPad_E14_Gen_7_AMD_Spec.PDF?v=025b79e8-8783-449a-8bc0-350d4475e77b#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search13",
+       "snippet": "# ThinkPad E14 Gen 7 (AMD) ... ThinkPad E14 Gen 7 (AMD) - November 11 2026",
+       "title": "# ThinkPad E14 Gen 7 (AMD)",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_E14_Gen_7_AMD/ThinkPad_E14_Gen_7_AMD_Spec.PDF?v=027905e6-1f4a-4c0b-bc50-a0b9be5f1cdc#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search5",
+       "snippet": "Image: Lenovo IdeaPad 5 2-in-1 14″ (83UH0001US) – AMD Ryzen AI 5 430 – 16GB/512GB -Cosmic Blue ... As of 19 Nov 2026, the Lenovo",
+       "title": "Lenovo IdeaPad 5 Ryzen 5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/33941c75-53ae-4956-af10-e45e6c81e978"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search14",
+       "snippet": "# ThinkPad E14 Gen 7 (AMD) ... ThinkPad E14 Gen 7 (AMD) - November 24 2026",
+       "title": "# ThinkPad E14 Gen 7 (AMD)",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_E14_Gen_7_AMD/ThinkPad_E14_Gen_7_AMD_Spec.PDF?v=bb831a5e-c458-4fae-9731-30645eb7193a#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search15",
+       "snippet": "ThinkPad E14 Gen 7 (AMD) ... ThinkPad E14 Gen 7 (AMD) - March 20 2026",
+       "title": "PSREF\nProduct Specifications\nReference\nThinkPad E1",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_E14_Gen_7_AMD/ThinkPad_E14_Gen_7_AMD_Spec.PDF?v=b9da417f-ef3e-42b1-b85e-8e967caaa5ce#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn1search6",
+       "snippet": "# MacBook Air (13-inch, M4, 2025) - Tech Specs ... * 16GB unified memory",
+       "title": "MacBook Air (13-inch, M4, 2025) - Tech Specs - Apple Support",
+       "url": "https://support.apple.com/en-la/122209"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search16",
+       "snippet": "ThinkPad E14 Gen 7 (AMD) ... ThinkPad E14 Gen 7 (AMD) - November 11 2026",
+       "title": "ThinkPad E14 Gen 7 (AMD)",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_E14_Gen_7_AMD/ThinkPad_E14_Gen_7_AMD_Spec.PDF?v=0f7574fb-fd1d-4dd0-b37f-15b150765bd2#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search7",
+       "snippet": "ThinkPad E14 Gen 7 (AMD) Last Modify Time: 2025-05-12 13:55:03 ... [2] Configuration 1: WUXGA (non-touch), AMD Ryzen™ 7 250, 16GB DDR5, Win 11, 64Wh",
+       "title": "Document",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_E14_Gen_7_AMD/ThinkPad_E14_Gen_7_AMD_Spec.html?ver=4291e31e-9532-4ef5-84a1-3dfdc55b9c42"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search8",
+       "snippet": "As of 25 Nov 2026, the Lenovo IdeaPad 5 14AKP10 16GB / 512GB costs from $999 at Mediatech LB to $1,050 at the shops in",
+       "title": "Lenovo IdeaPad 5 14AKP10 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-ideapad-5-14akp10-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn1search17",
+       "snippet": "ThinkPad E14 Gen 7 (AMD) ... [1] AI PC is only available for the models with AMD Ryzen™ 5 230 or AMD Ryzen™ 7 250",
+       "title": "ThinkPad E14 Gen 7 (AMD)",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_E14_Gen_7_AMD/ThinkPad_E14_Gen_7_AMD_Spec.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search9",
+       "snippet": "JAK ComputerCheapestRyzen 5 · 16GB RAM · 512GB$766 Abed TahanRyzen 5 · 16GB RAM · 512GB+$133$899 Options MegastoreRyzen 5 · 16GB RAM · 512GB+$133$899 MojitechRyzen",
+       "title": "Dell 14 PLUS LDB04255 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/dell-ldb04255"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search10",
+       "snippet": "# Lenovo IdeaPad 16\" 2-in-1 Laptop - AMD Ryzen AI 5 340, 16GB RAM, 512GB ... Lenovo IdeaPad 16\" 2-in-1 Laptop - AMD Ryzen AI",
+       "title": "Lenovo Ideapad 16 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2426fba7-cf6e-49e1-8c8b-0b0f8bde5896"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search11",
+       "snippet": "Image: Lenovo IdeaPad Slim 3 83K100C1DP – i5 16GB 512GB SSD 15.3″ (TAX included) ... As of 24 Nov 2026, the Lenovo IdeaPad Slim 3",
+       "title": "Lenovo IdeaPad Slim 3 i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2becabc2-6a43-4b77-9dae-06ba93c23204"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current laptop options and availability in Lebanon, then recommend a practical spec for a computer science student with a couple of budget tiers."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:32:14.101Z",
+     "received": "2026-12-05T14:32:51.222Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Thanks. Windows suits him better than a Mac. To save money, used or refurbished is fine too if it's in good shape. Anything better for the same money?",
+   "reply": "Yes. A **used business laptop is likely the better buy**: he can get a solid study machine for roughly $300–350, well below the new IdeaPad’s roughly $650 price.\n\nI’d look first at a **ThinkPad T14 Gen 2 with an 11th-gen Core i5, 16 GB RAM, and an SSD**. One Lebanese refurbisher currently lists that configuration at **$350** and says its used laptops are inspected and sold with a warranty. [Current listings and prices](https://isolvedit.me/pages/used-business-laptops-lebanon) [Warranty and shop details](https://isolvedit.me/collections/second-hand-laptops)\n\nA **Dell Latitude 5420 with 16 GB RAM** is another good option: current listings include a 16 GB/512 GB configuration around **$299**. Confirm it’s still in stock and what warranty comes with it before buying. [Lebanese price comparison](https://lebtechlb.com/product/67319c71-fea5-412b-9830-1c843b7b2b31)\n\nIf you find a **T14 Gen 2 with a Ryzen 5 Pro 5650U or Ryzen 7 Pro 5850U**, that’s especially appealing for multitasking—but check the exact specs and condition, since local listings for those can be less dependable.\n\nBefore paying, check the battery, screen, keyboard, ports, and charger, and ask about the return window and warranty. I’d aim for **16 GB RAM and a Full HD screen**; 256 GB storage is usable, though 512 GB is more comfortable.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:32:51.282Z",
+   "replied_at": "2026-12-05T14:33:29.453Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon refurbished ThinkPad T14 Gen 2 Ryzen laptop used price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon refurbished ThinkPad T14 Gen 2 Ryzen laptop used price",
+       "Lebanon used laptop ThinkPad T14 Ryzen 7 5850U",
+       "Lebanon refurbished laptop HP EliteBook 845 G8 Ryzen Lebanon",
+       "Lebanon used business laptop Dell Latitude 5420 16GB price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn2search0",
+       "snippet": "Image: Dell Latitude 5420 laptop – Used Like New & Fully Tested ... Dell Latitude 5420 Core i7 11th Gen 16GB RAM 256GB SSD Business",
+       "title": "Dell Latitude 5420 Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/67319c71-fea5-412b-9830-1c843b7b2b31"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search1",
+       "snippet": "Dell Latitude 5420 Laptop Used in Great Condition Core i5 - 11th Generation 16GB RAM 256GB NVMe 14-inch Full HD Screen ***Price: $249 + Warranty",
+       "title": "Dell 5420 || i5 - 11th Gen || 14\" Screen - Laptops, Tablets, Computers - 116086103",
+       "url": "https://www.olx.com.lb/ad/dell-5420-i7-11th-gen-14-touch-screen-ID116086103.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search2",
+       "snippet": "Image: Zaytounsolutions logo Zaytounsolutions In stock Used Dell Latitude 5420 Used Laptop, 11th Gen Intel Core i7, 16GB RAM, 256GB Storage, 14-Inch Touchscreen, Silver",
+       "title": "Dell Latitude 5420 Used Laptop, 11th Gen Intel Core i7, 16GB RAM, 256GB Storage, 14-Inch Touchscreen, Silver price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/p/dell-latitude-5420-used-laptop-11th-gen-intel-core-i7-16gb-p3348060"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search3",
+       "snippet": "Dell Latitude 5420 Core i7 11th Gen 16GB RAM 256GB SSD Business Laptop 14.1\" (Open Box)↓ 256GB↑ 14.1\" | Laptops King | $355 | View",
+       "title": "Dell Latitude 5420 i7, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/f540743f-1bdc-42c2-b981-2aba743dc6fb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search4",
+       "snippet": "Image: Thinkpad T14 gen2 6 Image: Thinkpad T14 gen2 0 ... Type Laptop ... - cpu: Ryzen 5 pro 5650U - storage: 256gb NVME -",
+       "title": "Thinkpad T14 gen2 - Laptops, Tablets, Computers - 117033371",
+       "url": "https://www.olx.com.lb/ad/thinkpad-t14-gen2-ID117033371.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn2search5",
+       "snippet": "The lowest price for Dell Latitude 5420 (Intel Core i7 11th Gen, 16GB, 256GB) in Lebanon today is $355 (≈ 31,773,000 LBP) at Laptops King,",
+       "title": "Dell Latitude 5420 (Intel Core i7 11th Gen, 16GB, 256GB) Price in Lebanon — $355 | Compare 2 Stores",
+       "url": "https://onesouqlb.com/product/1046-dell-latitude-5420-intel-core-i7-11th-gen-16gb-256gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search6",
+       "snippet": "Dell Latitude 5420 14\" FHD Laptop, Core i5-1145G7 - 16GB Ram - 512GB SSD - Intel Iris Xe↑ 16GB RAM↑ 512GB | Safa Computers |",
+       "title": "Dell Latitude 5420 i5, 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0e92688e-8c1f-4b95-a132-3793305f7b48"
+      },
+      {
+       "type": "text_result",
+       "domain": "web-ecs-prod.olx-dubizzle.com",
+       "ref_id": "turn2search7",
+       "snippet": "Type Laptop ... Brand: Dell Price: 355$ Model: Latitude 5420 Processor: Intel Core i7 11th Gen RAM: 16GB Storage: 256GB NVMe SSD Display: 14.1-inch display",
+       "title": "Dell Latitude 5420 Core i7 11th Gen 16GB RAM 256GB SSD 14” - Laptops, Tablets, Computers - 116974989",
+       "url": "https://web-ecs-prod.olx-dubizzle.com/ad/dell-latitude-5420-core-i7-11th-gen-16gb-ram-256gb-ssd-14-ID116974989.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "laptopsking.com",
+       "ref_id": "turn2search8",
+       "snippet": "# Dell Latitude 5420 Core i7 11th Gen 16GB RAM 256GB SSD Business Laptop 14.1\" (Open Box) Dell Latitude 5420 Core i7 11th Gen 16GB",
+       "title": "Dell Latitude 5420 Core i7 Laptop Lebanon – Laptops King | Lebanon",
+       "url": "https://laptopsking.com/products/dell-latitude-5420-core-i7-11th-gen-16gb-ram-256gb-ssd-business-laptop-14-1-open-box"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn2search9",
+       "snippet": "Used Dell Latitude 5420 business laptop with a 14-inch FHD screen and 16GB memory for everyday productivity. ... * 🚚 Delivery Across Lebanon — 1-3",
+       "title": "Used Dell Latitude 5420 i5-1145G7 (11th Gen) 16GB 256GB",
+       "url": "https://technodel.net/product/used-dell-latitude-5420-i5-1145g7-16gb-256gb-14-fhd"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn2search10",
+       "snippet": "Used and refurbished laptops in Lebanon at a fraction of the new price. Every iSolved IT used laptop is inspected, tested and graded before it",
+       "title": "Used & Refurbished Laptops in Lebanon | 6-Month Warranty",
+       "url": "https://isolvedit.me/collections/second-hand-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn2search11",
+       "snippet": "HP EliteBook 745 G6 | AMD Ryzen 5 PRO | 8GB | 256GB | $275 ... Lenovo ThinkPad T14 Gen 2 | Core i5 11th",
+       "title": "Used ThinkPad & EliteBook Laptops in Lebanon | iSolved IT",
+       "url": "https://isolvedit.me/pages/used-business-laptops-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit12",
+       "snippet": "thinkpad t14 gen2 amd ryzen 7 pro 5850U.",
+       "title": "Thinkpad t14 (gen2) amd 300usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1wvb29r/thinkpad_t14_gen2_amd_300usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube13",
+       "snippet": "# 🟢 Thinkpad T14 Gen 2 / Ryzen 5 PRO 5650U / 16GB / NVMe 512GB / 14\" Full HD IPS / รับประกัน 45 วัน",
+       "title": "🟢 Thinkpad T14 Gen 2 / Ryzen 5 PRO 5650U / 16GB / NVMe 512GB / 14\" Full HD IPS / รับประกัน 45 วัน - YouTube",
+       "url": "https://www.youtube.com/watch?v=VPAtBY4GNIk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit14",
+       "snippet": "I'm a psychology uni student, I'm searching for a Thinkpad laptop that suits my needs: ... Hello there, i recently bought a T14 gen1 for",
+       "title": "Thinkpad recommendations for psychology student.",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1s72iqe/thinkpad_recommendations_for_psychology_student/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit15",
+       "snippet": "Hi Looking for a thinkpad (T14 gen 2) model ... preferably the ryzen Model / non touch screen",
+       "title": "thinkpad 250 - 300 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1qum2uu/thinkpad_250_300_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ifixlb.com",
+       "ref_id": "turn2search16",
+       "snippet": "<tr><td>Dell</td><td>Latitude 5420</td><td>14 INCH</td><td>C.I5-11TH</td><td>16GB</td><td>256GB</td><td></td><td>27</td><td>$249</td><td>2934</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://ifixlb.com/storage/2025/07/NEW-LIST-WIN.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "hpconnect.hpcloud.hp.com",
+       "ref_id": "turn2search17",
+       "snippet": "Three product images of the HP EliteBook 845 G8 Notebook PC: left and right show the laptop open with Windows 10 on the display; center",
+       "title": "Data sheet | HP EliteBook 845 G8 Notebook PC",
+       "url": "https://hpconnect.hpcloud.hp.com/Content/ProductResources/PS%20Commercial/Notebooks/Elite/EliteBook_845_G8/HP_EliteBook_845_G8_IN.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.centerprise.co.uk",
+       "ref_id": "turn2search18",
+       "snippet": "THINKPAD T SERIES (AMD) LAPTOP SELECTION GUIDE ... <th>ThinkPad T14s Gen 1 (AMD)</th> ... <td>AMD Ryzen 7 PRO 5850U (8C/16T, 1.9/4.4GHz, 4MB L2/16MB L3)</td>",
+       "title": "Lenovo Thinkpad T Series card 03.indd",
+       "url": "https://www.centerprise.co.uk/upload/Thinkpad_T_Series_%28AMD%29_Laptop_Selection_Guide_121222.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit19",
+       "snippet": "Just ordered my ebay excellent refurbished Thinkpad T14 Gen 2 Ryzen 7 5850u 16/256 for 480$",
+       "title": "Just ordered T14 Gen 2",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1wudtni/just_ordered_t14_gen_2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "importedbrands.ca",
+       "ref_id": "turn2search20",
+       "snippet": "| 4 | NB-DE-2137(1) | Dell Latitude 5420 | $344 | Refurbished (A) | ... | 7 | NB-DE-1868 | Dell Latitude 5420 | $380",
+       "title": "# RenewedIT Wholesale Price List (USD)",
+       "url": "https://importedbrands.ca/wp-content/uploads/Price_List/IBCdealer_pricelist_us.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit21",
+       "snippet": "Try looking for business-grade laptops: They're way more reliable than consumer grade ewaste since manufacturers usually sell these in bulk to business looking for reliability.",
+       "title": "Want to shop for a used laptop but no trust",
+       "url": "https://www.reddit.com/r/lebanon/comments/1wfexry/want_to_shop_for_a_used_laptop_but_no_trust/"
+      },
+      {
+       "type": "text_result",
+       "domain": "h10032.www1.hp.com",
+       "ref_id": "turn2search22",
+       "snippet": "<tr><td>Product Name</td><td>HP EliteBook 845 G8 Notebook PC</td></tr>",
+       "title": "Maintenance and Service Guide",
+       "url": "https://h10032.www1.hp.com/ctg/Manual/c07067671.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "ifixlb.com",
+       "ref_id": "turn2search23",
+       "snippet": "<tr><td>Dell</td><td>Latitude 5420</td><td>14 INCH</td><td>C.I7-11TH</td><td>16GB</td><td>512GB</td><td></td><td>2</td><td>$320</td><td>1754</td></tr> ... Beside the X360 offer is a small laptop/starb",
+       "title": "CHECK MORE PAGES",
+       "url": "https://ifixlb.com/wp-content/uploads/2025/02/NEW-LIST-WIN-2-22.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit24",
+       "snippet": "At that price it should come from a professional reseller in refurbished condition and with 6 month or one year of warranty. ... I paid",
+       "title": "Thinkpad T14 Gen 2",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1xitrrh/thinkpad_t14_gen_2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit25",
+       "snippet": "Got a refurbished ThinkPad T14 Gen 2 AMD for around $370. ... I got the same one with a dead battery for 100 usd on",
+       "title": "How bad or good was this deal? T14 Gen 2 AMD for $370",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1x9xjss/how_bad_or_good_was_this_deal_t14_gen_2_amd_for/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit26",
+       "snippet": "Dell Latitude 256gb ssd 16gb ram",
+       "title": "Dell 5420 Core i7-1185G7 16gb ram 256gb ssd [315] USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1v4929q/dell_5420_core_i71185g7_16gb_ram_256gb_ssd_315_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit27",
+       "snippet": "**Refurbished Lenovo ThinkPad T14 Gen 2 - 14\" FHD Touchscreen Laptop, AMD Ryzen 5 PRO 5650U - AMD Radeon Graphics -16GB RAM - 256GB SSD",
+       "title": "Bought T14 ThinkPad - love inputs",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1somg9y/bought_t14_thinkpad_love_inputs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube28",
+       "snippet": "# Watch the video and tell me if this HP EliteBook 845 G8 AMD Ryzen 7 PRO 5850U 14FHD IPS Touch is ... ... HP",
+       "title": "Watch the video and tell me if this HP EliteBook 845 G8 AMD Ryzen 7 PRO 5850U 14FHD IPS Touch is ... - YouTube",
+       "url": "https://www.youtube.com/watch?v=byrOTEaXAUY"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit29",
+       "snippet": "I'm looking to purchase my first used thinkpad. ... **Use case:** I work in an academic research lab, and this laptop will strictly be used",
+       "title": "Used T14 Gen 2 Buying Advice",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1qfos3g/used_t14_gen_2_buying_advice/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit30",
+       "snippet": "Lenovo Thinkpad T14 Gen 2 ... $780 is way too much for this machine. the exact same config, Ryzen 7 Pro 5850U with 32GB and",
+       "title": "Thinkpad T14 gen 2 in 2026?",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1sjrory/thinkpad_t14_gen_2_in_2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit31",
+       "snippet": "Picked up this T14 Gen 2 with Ryzen 7 5850U AMD CPU, 32GB RAM and 256GB SSD on ebay. ... Most modern 1.8mm key travel",
+       "title": "First Thinkpad! T14 Gen 2",
+       "url": "https://www.reddit.com/r/thinkpad/comments/1r20g1n/first_thinkpad_t14_gen_2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search32",
+       "snippet": "ThinkPad T series ... T14 Gen 2 (AMD) | AMD Ryzen PRO 5000",
+       "title": "ThinkPad T series",
+       "url": "https://en.wikipedia.org/wiki/ThinkPad_T_series"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search33",
+       "snippet": "ThinkPad L series ... Ryzen 7 Pro 5850U | 8/16 GB DDR4 — 3200 MHz ... 14.43 × 9.84 × 0.83",
+       "title": "ThinkPad L series",
+       "url": "https://en.wikipedia.org/wiki/ThinkPad_L_series"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news34",
+       "snippet": "[Image 0: Dell XPS 16 (2026)] ... Dell's 15.6-inch business laptop delivers excellent everyday performance and features two upgradeable DDR5 RAM slots (up to 64GB).",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iXU5WiXllkqlmltTW8T1VwHCzD7MLjxM0Dg4W-lKeURz3eLO0_fqK7qzpUw_nM3NaOF-O7M7oh_D9UqbmehyKeAA4k5-0D6lthKSuZqiT5GDSivDcbGvNBRrkp6qa3uA",
+       "title": "Buying a laptop in 2026 is complicated - here's a survival guide to help you make the best choice",
+       "url": "https://www.tomsguide.com/computing/laptops/buying-a-laptop-in-2026-is-complicated-heres-a-survival-guide-to-help-you-make-the-best-choice"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search35",
+       "snippet": "ThinkPad ... Entry | Transitional Basic | Intel | | E14 Gen 6 | | E16 Gen 2 ... Premium | Value Regular | |",
+       "title": "ThinkPad",
+       "url": "https://en.wikipedia.org/wiki/ThinkPad"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search36",
+       "snippet": "HP EliteBook 840 G8 ... * EliteBook 845 G8: 14.0\" mainstream with AMD processor",
+       "title": "HP EliteBook",
+       "url": "https://en.wikipedia.org/wiki/HP_EliteBook"
+      },
+      {
+       "type": "text_result",
+       "domain": "as.com",
+       "ref_id": "turn2news37",
+       "snippet": "¿Qué rendimiento ofrece el Lenovo ThinkPad T14 G1? El ThinkPad T14 G1 incorpora procesadores AMD Ryzen Pro, perfectos para multitarea, oficina y uso profesional.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mQaVE09Zo01GZCx86iamIwedfjpAgU_DwSw5yPiJghy7-pAjTFfZK5KV3ABHtwmCJx4q2bsQ3oy_D-ONx8E9cOVFxhvdrCHb-eVg5_JA1kBroaF6J62SVMCyCJb5Rsr5MwAnTo81c0t15smSCQp6wqVMvNi_aXICM67M5CexCphUenpZLyfBrpJ1Uyayn-c1Ht5OVc8O3XSV3QFhOLo-tsi-HC0A-qMAWhTCcFIguMhZzNEdXfx3pRZP2Lmbf3FnoITHVt15s6xci-jV0dV6cw",
+       "title": "Solo hasta el domingo: este portátil Lenovo por 315 euros en Back Market, con más de 350 euros de rebaja",
+       "url": "https://as.com/showroom/tecnologia/portatil-lenovo-con-300-euros-de-descuento-back-market-espana-f202605-n/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news38",
+       "snippet": "We'd consider the Lenovo ThinkPad X1 Carbon Gen 13 an executive-grade laptop - it's got a higher price-tag than other T-series ThinkPads, and frankly, it's",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lETBMSWXjYgUU-F5JaDwhC8odrilLNgwkezsx1vs5c-w-11idOXUACbRc6Pj_Nuz4JBAPVpZqKeN1bXV5Z7seIi9bGF4g9cIJ_42VNBltqnCLGe1tTZD0Lt7hQvSMhNC",
+       "title": "Best business laptop of 2026",
+       "url": "https://www.techradar.com/news/best-business-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn2news39",
+       "snippet": "✔️ You want a flexible 2-in-1 business laptop: The biggest advantage of the ThinkPad X1 Fold is its unique, versatile 2-in-1 design, which is perfect",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/t9UY5TAXXMFhPoxjDBAZdi-845-80.jpg",
+       "title": "We tested and reviewed over a dozen ThinkPads to find the 4 best ThinkPads in 2025",
+       "url": "https://www.laptopmag.com/best-picks/best-lenovo-thinkpad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news40",
+       "snippet": "The Lenovo ThinkPad T14s Gen 6 is available from Lenovo and a range of online retailers with prices starting at $1500 / £1500 for the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/McMq00aEZZgws5WorSSpdOpWpZvsyvCyNCNgVFWwxI-hckQiP6hwhk2yYSnUlfi0AeTAv8qAOfzExQMqYUvnnRwzNVON9JBDWZ0SD6hJy7wVPdz6o_uKu4Q3yT0Nmd3k",
+       "title": "Lenovo ThinkPad T14s Gen 6 (AMD) review: Still the gold standard for business",
+       "url": "https://www.techradar.com/pro/lenovo-thinkpad-t14s-gen-6-amd-business-laptop-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn2news41",
+       "snippet": "If you asked me what the most exciting ThinkPad on the market is, I might say the latest T14 because it's highly upgradeable, or the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qoQsWMdKWtWjW-b8h41sM7UVXD12S1JIWzwy7xDjRN9uvQ2fbQYjIRgpZJh_VNGztWn1LVJMPlJQhVP-uBi8A7FbcS4pNZqI-4xyT_Y6zcbvmDtHbAEg5iTkg-ZKklOP",
+       "title": "ThinkPads from 2008 are some of the hottest used laptops right now - Here's how (and why) they're being turned into Windows 11 PCs",
+       "url": "https://www.windowscentral.com/hardware/lenovo/thinkpads-2008-used-laptops-modified-x210ai"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 535",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dfvf8oAKEyiAJY058qSbDBbiWrRzm9BdhTWdlARHrmbqm5JaIMMkpH0PDpdVUUxln5sOf2_t5L6kH84zgQsEr4ViJXFFn--crvG1t0NY-BEkRIi5T8Iyn6AXptItxgI65iqMAPwse84ROb2jXjyn6Q",
+       "title": "Used & Refurbished Laptops in Lebanon | 6-Month Warranty",
+       "url": "https://isolvedit.me/collections/second-hand-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn3view1",
+       "snippet": "Total lines: 296",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/01ed-ZwAZoPwm7F4GolPzbNVynWZ-dm-UXDD7WTKeoZs6EPQ42xi8Yz7-F8kv1toG-DNnlxzosUXg5ADAijkna5VYSGQ7filcmaf605UEFXiJAEMhzLJBl1AI-AeUfMc8328KQ58QiRvQdCw9jl0rQ",
+       "title": "Used ThinkPad & EliteBook Laptops in Lebanon | iSolved IT",
+       "url": "https://isolvedit.me/pages/used-business-laptops-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 176",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Mav8Gk43AAstaB2T5P_h9lW632eoLs266KRrZ85TbRnH7224OcDFxoasYzi44XOpvUhUJnrj1HzGBkuQwh7azTq_ilGhXHO7SgmU38MfrXHrijcyb3Cm0HGubFz0KZRq",
+       "title": "Dell Latitude 5420 8GB/256GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/67319c71-fea5-412b-9830-1c843b7b2b31"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn3view3",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn3view4",
+       "snippet": "Total lines: 233",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/quyt2--PwomQ7VrXsR6tcJLSbuSFkFPpApD8tgy7DhbnnxIxCxziAO35QKZyVu63iJ9bfX9mIQEiRF_hIB4WPY0oJekVTJYxFEIoGNAEANcSvcgNcvFpfmqSZBN_R9Hi7pP_R8z1SHoEZKFg5ih62Ja_8cPk-a5TNV04LyZWV9p1VfHJvzgCpzWanQYUyPNiVfP1-Sn9TvNfvpjw_tP2WoRg81TqP4SGLgk-eAkphoJGfMOHU4dzoImp3NKAgxDOFiuoBVb4mUkd2SXSZARM9A",
+       "title": "Used Dell Latitude 5420 i5-1145G7 (11th Gen) 16GB 256GB",
+       "url": "https://technodel.net/product/used-dell-latitude-5420-i5-1145g7-16gb-256gb-14-fhd"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll compare new and used business laptops currently listed in Lebanon, focusing on models that are a meaningful step up in build quality or performance without pushing the price higher."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:32:51.282Z",
+     "received": "2026-12-05T14:33:29.453Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Which of those has 16GB of RAM? He'll be running virtual machines.",
+   "reply": "Both have 16 GB configurations, but make sure the seller confirms the RAM on the exact unit:\n\n- **Dell Latitude 5420:** listed with 16 GB RAM, including a 16 GB/512 GB option around **$299**. It has replaceable RAM, so it’s the better of the two if you may upgrade it. [Lebanese listings](https://lebtechlb.com/product/67319c71-fe5a-412b-9830-1c843b7b2b31) [Dell specifications](https://doi-product-assets.s3.amazonaws.com/pub/User-Manual/1072247730.pdf#page=14)\n- **ThinkPad T14 Gen 2:** one listing has **16 GB/256 GB for $350**; another has only 8 GB, so check carefully. Some RAM is soldered, though it also has a memory slot. [Current listings](https://isolvedit.me/pages/used-business-laptops-lebanon) [Lenovo specifications](https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_Spec.html)\n\nFor virtual machines, **16 GB is a workable starting point, but 32 GB is preferable** if he’ll run more than one VM or keep several development tools open. I’d favor the Latitude and budget for a RAM upgrade, after confirming the current RAM layout and upgrade cost with the seller.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:33:29.502Z",
+   "replied_at": "2026-12-05T14:33:53.924Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:psref.lenovo.com ThinkPad T14 Gen 2 Intel memory 16GB soldered slot max ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:psref.lenovo.com ThinkPad T14 Gen 2 Intel memory 16GB soldered slot max",
+       "Dell Latitude 5420 technical guide memory slots max RAM official"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn4search0",
+       "snippet": "ThinkPad T14 Gen 2 (Intel) Last Modify Time: 2023-02-08 17:19:24 ... One memory soldered to systemboard, one DDR4 SO-DIMM slot, dual-channel capable ... * The",
+       "title": "Document",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_Spec.html?ver=454eaca4-2ae7-478c-9eb2-8db0a66da844"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn4search1",
+       "snippet": "ThinkPad T14 Gen 2 (Intel) Last Modify Time: 2023-02-08 17:19:24 ... * Up to 48GB (16GB soldered + 32GB SO-DIMM) DDR4-3200 ... One memory soldered",
+       "title": "Document",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_Spec.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn4search12",
+       "snippet": "# ThinkPad T14 Gen 2 (Intel) ... - Up to 48GB (16GB soldered + 32GB SO-DIMM) DDR4-3200 ... One memory soldered to systemboard, one DDR4",
+       "title": "# ThinkPad T14 Gen 2 (Intel)",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_Spec.PDF?v=c57ee730-6ebc-43fd-b3f3-0faea7c5954f#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn4search13",
+       "snippet": "# ThinkPad T14 Gen 2 (Intel) ... - Up to 48GB (16GB soldered + 32GB SO-DIMM) DDR4-3200 ... One memory soldered to systemboard, one DDR4",
+       "title": "# ThinkPad T14 Gen 2 (Intel)",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_Spec.PDF?v=fe418305-26c1-43a2-ac18-b223f6900b1a#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn4search2",
+       "snippet": "ThinkPad T14 Gen 2 (Intel) Last Modify Time: 2023-02-08 17:19:24 ... * Up to 48GB (16GB soldered + 32GB SO-DIMM) DDR4-3200 ... One memory soldered",
+       "title": "Document",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_2_Intel/ThinkPad_T14_Gen_2_Intel_Spec.html?ver=3cb12ce5-20c4-4c91-9cad-ccc60ed9a2b0"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn4search3",
+       "snippet": "# ThinkPad T14 Gen 2 (Intel) (Withdrawn) ... One memory soldered to systemboard, one DDR4 SO-DIMM slot, dual-channel capable ... The max memory is based",
+       "title": "Product - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Product/ThinkPad/ThinkPad_T14_Gen_2_Intel?tab=spec"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn4search4",
+       "snippet": "# ThinkPad T14 Gen 2 (Intel)(Withdrawn) ... Memory | 16GB Soldered DDR4-3200",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/ThinkPad/ThinkPad_T14_Gen_2_Intel?M=20W000DLCK"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn4search5",
+       "snippet": "* Models with 16GB LPDDR5x: 16GB soldered memory, not upgradable ... * Models with DDR4 memory: one memory soldered to systemboard, one DDR4 SO-DIMM slot,",
+       "title": "Document",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T16_Gen_2_Intel/ThinkPad_T16_Gen_2_Intel_Spec.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn4search6",
+       "snippet": "# ThinkPad T14 Gen 2 (Intel)(Withdrawn) ... # ThinkPad T14 Gen 2 (Intel)(Withdrawn) ... Memory | 16GB Soldered DDR4-3200",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/ThinkPad/ThinkPad_T14_Gen_2_Intel?M=20W00122CK"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn4search7",
+       "snippet": "# ThinkPad T14 Gen 2 (Intel)(Withdrawn) ... Memory | 16GB Soldered DDR4-3200",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/ThinkPad_T14_Gen_2_Intel?M=20W0016MSG"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn4search8",
+       "snippet": "# ThinkPad T14 Gen 2 (Intel)(Withdrawn) ... Memory | 16GB Soldered DDR4-3200",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/ThinkPad/ThinkPad_T14_Gen_2_Intel?M=20W1S0D40P"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn4search9",
+       "snippet": "# ThinkPad T14 Gen 2 (Intel)(Withdrawn) ... Memory | 16GB Soldered DDR4-3200",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/?M=20W0001YUS"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn4search10",
+       "snippet": "# ThinkPad T14 Gen 2 (Intel)(Withdrawn) ... Memory | 16GB Soldered DDR4-3200",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/?M=20W000T6US"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn4search11",
+       "snippet": "* Lunar Lake: 16GB soldered memory, not upgradable ... The max memory is based on the test results with current Lenovo^{®} memory offerings. ... *",
+       "title": "Product - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Product/ThinkPad/ThinkPad_T14_Gen_6_Intel"
+      },
+      {
+       "type": "text_result",
+       "domain": "dl.dell.com",
+       "ref_id": "turn4search14",
+       "snippet": "<tr><td>Memory type — Latitude 5420/E5420/5520/E5520</td><td>DDR3 SDRAM, 1333 MHz</td></tr> <tr><td>Memory type — Latitude E5420m/E5520m</td><td>DDR3 SDRAM, 1066MHz</td></tr>",
+       "title": "Dell Latitude 5420/E5420/E5420m/5520/E5520/E5520m Setup and Features Information",
+       "url": "https://dl.dell.com/manuals/all-products/esuprt_laptop/esuprt_latitude_laptop/latitude-e5420_setup%20guide_en-us.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "doi-product-assets.s3.amazonaws.com",
+       "ref_id": "turn4search15",
+       "snippet": "The following table lists the memory specifications of your Latitude 5420: ... <tr><td>Memory size per slot</td><td>4 GB, 8 GB, 16 GB, 32 GB</td></tr>",
+       "title": "Latitude 5420 Setup and Specifications",
+       "url": "https://doi-product-assets.s3.amazonaws.com/pub/User-Manual/1072247730.pdf#page=14"
+      },
+      {
+       "type": "text_result",
+       "domain": "dl.dell.com",
+       "ref_id": "turn4search16",
+       "snippet": "Technical Specifications ... <tr><td>Latitude 5420/E5420/ 5520/E5520</td><td>Intel Core i3/i5/i7 series</td></tr> ... <tr><td>Memory connector</td><td>two SODIMM slots</td></tr>",
+       "title": "Dell Latitude 5420/e5420/e5420m  Owner's Manual",
+       "url": "https://dl.dell.com/manuals/common/5420_pdf_en_us.pdf#page=153"
+      },
+      {
+       "type": "text_result",
+       "domain": "files.bbystatic.com",
+       "ref_id": "turn4search17",
+       "snippet": "<tr><td>Number of slots</td><td>Two DDR4 SODIMM slots</td></tr> <tr><td>Maximum memory supported per slot</td><td>16 GB</td></tr> ... • Intel Quad-Core i5-8350U Kaby Lake processor, AMD Radeon 540(2GB",
+       "title": "Dell Latitude 5420 Rugged",
+       "url": "https://files.bbystatic.com/Qq6aS%2ByIAZBpaNOlaxJ9pA%3D%3D/User%2BManual#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube18",
+       "snippet": "# Dell Latitude 5420 | How to replace the RAM memory modules ... Dell Latitude 5420 | How to replace the RAM memory modules ...",
+       "title": "Dell Latitude 5420 | How to replace the RAM memory modules - YouTube",
+       "url": "https://www.youtube.com/watch?v=eP4X408vPaY"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search19",
+       "snippet": "Technical specifications ... | 32 GB (2 slot) | ... | Intel PCH-LP | DDR4-3200 | 32 GB (dual-channel onboard memory) | ... * \"Latitude",
+       "title": "Dell Latitude",
+       "url": "https://en.wikipedia.org/wiki/Dell_Latitude"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube20",
+       "snippet": "By: Dell Suporte Brasil (138000 followers, Verified) ... In most devices, simply remove the back cover, find the memory slot, open the side latches, remove",
+       "title": "How to Upgrade RAM in Laptops - YouTube",
+       "url": "https://www.youtube.com/watch?v=qtJfV5f6DIU"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit21",
+       "snippet": "Dell Latitude 5420 ... Latitude 5410/7410 - I already sense a bit of cost saving but work horses, they do their job and lasts for",
+       "title": "Latitude 5420",
+       "url": "https://www.reddit.com/r/Dell/comments/1n3pyko"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit22",
+       "snippet": "You can find Dell RAM for your Latitude 5420 here. ... Intels of this gen support Flex Mode, so any additional memory will run Dual",
+       "title": "Ram upgrade",
+       "url": "https://www.reddit.com/r/Dell/comments/1so134g/ram_upgrade/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit23",
+       "snippet": "Dell Latitude 5420 11th Gen Intel Core i5-1135G7 16GB RAM 512 GB with Dell Warranty Year 2025 ... \\- Memory: 16GB, 1 x 16GB DDR4",
+       "title": "Dell Latitude & HP Probook. Pre-owned Laptops suitable for Virtual Assistant, Students, Teachers, Professors, Instructors, and Professional that is on the go. *LONG POST SCROLL FOR MORE UNITS*",
+       "url": "https://www.reddit.com/r/Tech_Philippines/comments/1831vru"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit24",
+       "snippet": "I currently own a Dell Latitude 5420 (11th Gen Intel Core i5-1145G7). and I'm looking to upgrade the RAM on my laptop by adding a",
+       "title": "I need help",
+       "url": "https://www.reddit.com/r/Dell/comments/1tf2f0t/i_need_help/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit25",
+       "snippet": "I have a Latitude 5420 with a non-backlit keyboard. ... Dell \"entry\" bussiness 5000 series, 5410, 5420, 5430, 5440, 5450 y 5460 have 2 free",
+       "title": "Latitude 5420 keyboard",
+       "url": "https://www.reddit.com/r/Dell/comments/1suvdnm/latitude_5420_keyboard/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit26",
+       "snippet": "Is a Dell 5420 i5-1185G7 /16GB DDR4 /258GB SSD I found at Walmart for 298$. ... Solo tienes que fijarte que funcione bien, las latitude",
+       "title": "Is a Dell Latitude 5420 worth it for 298$?",
+       "url": "https://www.reddit.com/r/Dell/comments/1vqkbc9/is_a_dell_latitude_5420_worth_it_for_298/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit27",
+       "snippet": "I have the budget to get a Dell Latitude 5420 with 8gb RAM and 256gb SSD. ... Here's a link to [Crucial's Memory Finder](URL(5420\\)#memory) as",
+       "title": "Dell Latitude 5420 RAM Upgrade",
+       "url": "https://www.reddit.com/r/buildapc/comments/t9xu49"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit28",
+       "snippet": "You can easily replace the SSD to a bigger one as both use a standard M.2 2230/2280 SSD slot Only pro for 5420 is it",
+       "title": "Latitude 5420 vs 7420",
+       "url": "https://www.reddit.com/r/Dell/comments/1q6hbal/latitude_5420_vs_7420/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit29",
+       "snippet": "microSD Card Slot ... 💻 Learn More: For full specifications and details, visit Dell's official support page: https://www.dell.com/support/manuals/en-us/latitude-5420-laptop/5420\\_sp14\\_setupspecs/proc",
+       "title": "Dell Latitude 5420 11th Gen Intel Core i5-1135G7 16GB RAM 512 GB with Dell Warranty Year 2025",
+       "url": "https://www.reddit.com/r/Tech_Philippines/comments/1826n08"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit30",
+       "snippet": "Does anyone know if I can install 64GB ram on Dell Latitude 5420? ... most laptops tend to max out at 32gb, check user manual",
+       "title": "Does anyone know if the dell latitude 5400 has extra ram slots to upgrade the ram capacity?",
+       "url": "https://www.reddit.com/r/Dell/comments/1ldgxtl/does_anyone_know_if_the_dell_latitude_5400_has/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news34",
+       "snippet": "❌ You need a microSD card: If you're a creative, not having a microSD card slot could be a deal-breaker. ... The Framework is different:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/58XXz5RvZN1Z36IO-3VxopRoH3hrdcS4LF0qak1869_aX0E7o4BF_GmfvO9_IG-0JTfRG9XuwfqwHkgaN-TbgrLtvTgs7hZzwm9N6avIqz7PkyY8_2U8i4T7lG6_TGWC",
+       "title": "I test laptops all-year - these are the best you can buy in 2026",
+       "url": "https://www.tomsguide.com/computing/laptops/best-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news35",
+       "snippet": "Buying a laptop in 2026 is complicated — here's a survival guide to help you make the best choice ... AI data centers are gobbling",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8F7THzstrarumQrofWHUXSERhb6XcK_Gf9bPYq_SG--mRl65qSAi6piEwHvQGiENXYW1Qa9CbmNEbvrvJhXG_a34U0Pi-nkUbziqLN2gKgmKKsml5rWwdwbfjrsQhhzm",
+       "title": "Buying a laptop in 2026 is complicated - here's a survival guide to help you make the best choice",
+       "url": "https://www.tomsguide.com/computing/laptops/buying-a-laptop-in-2026-is-complicated-heres-a-survival-guide-to-help-you-make-the-best-choice"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn4news36",
+       "snippet": "I found Windows laptops with 16GB of RAM on sale for under $1,000 — the memory crisis doesn't have to slow you down ... This",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lOzmwew_q4SdIZ9DJ06dGxWu-CZxCwNhRMZ2QjF36rux1O5DsqYKRJx8CLhIwsicJL9bGPekwzRAT4g0Ewf1-7-A7J0sXBk1-0loWm8pD_a3vqNfmAMRhseoRqXRJ0Xe",
+       "title": "I found Windows laptops with 16GB of RAM on sale for under $1,000 - the memory crisis doesn't have to slow you down",
+       "url": "https://www.windowscentral.com/hardware/laptops/windows-laptops-with-16gb-of-ram-under-1000"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news37",
+       "snippet": "For those not in the loop, Dell has rebranded its XPS, Latitude and Inspiron lines to Dell, Dell Pro and Dell Pro Max. ... As",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/LS37kjZkVHcu7GkwEHi4A4-845-80.jpg",
+       "title": "Dell Pro 14 Premium business laptop review",
+       "url": "https://www.techradar.com/pro/dell-pro-14-premium-business-laptop-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn4news39",
+       "snippet": "In this how-to guide, I'll walk you through the steps to check your device's complete hardware and software specifications. ... [Image 0: Hardware specs on",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/pdeaaUSNrVYJBuqzqoZndh-1280-80.jpg",
+       "title": "How to check your PC's full specifications on Windows 10",
+       "url": "https://www.windowscentral.com/microsoft/windows-help/how-to-check-your-pcs-full-specifications-on-windows-10"
+      },
+      {
+       "type": "text_result",
+       "domain": "elpais.com",
+       "ref_id": "turn4news40",
+       "snippet": "Portátil Dell Latitude 5430 de 14 pulgadas ... Integra una pantalla, sin función táctil pero antrreflectante de 1920 x 1080, 8 GB de RAM y",
+       "thumbnail_url": "https://imagenes.elpais.com/resizer/v2/PR2PF4WAYVD6XNKQSOH2MJG3TI.jpg?auth=b1767131a5e1ec0a55ae73ebecf1411270d5901aff99402c05382a775e6c7168&width=500",
+       "title": "Cuatro portátiles Dell con el procesador más avanzado para emprender tu negocio",
+       "url": "https://elpais.com/escaparate/2022-07-18/cuatro-portatiles-dell-con-el-procesador-mas-avanzado-para-emprender-tu-negocio.html"
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:33:29.502Z",
+     "received": "2026-12-05T14:33:53.924Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Actually, forget used. My brother says used laptops here come without a real warranty. New only, still up to $700 and 16GB RAM. What changes?",
+   "reply": "For **new only, Windows, and under $700**, I’d now shortlist the **Lenovo IdeaPad Slim 3 15IRH10** with a Core i5-13420H, 16 GB RAM, and a 512 GB SSD. It’s listed at **$669 including tax** at PC and Parts, and another retailer listing is about $658. [PC and Parts listing](https://pcandparts.com/product/lenovo-ideapad-slim-3-83k100c1dp-i5-16gb-512gb-ssd-15-3-tax-included/) [Lebanese price comparison](https://lebtechlb.com/product/2becabc2-6a43-4b77-9dae-06ba93c23204)\n\nOne caveat for virtual machines: **this particular configuration has 8 GB soldered plus an 8 GB module, and Lenovo lists up to 24 GB for this model**. It should handle coursework and occasional VM use, but I’d prefer 32 GB for regular use of multiple VMs. The listing also says **“No OS,”** so ask about the cost of a properly licensed Windows installation, and get the warranty term in writing. [Lenovo’s specifications](https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IRH10/IdeaPad_Slim_3_15IRH10_Spec.PDF?v=8a75174d-7d72-48dd-a511-fcec8113b011#page=2) [PC and Parts configuration details](https://pcandparts.com/product/lenovo-ideapad-slim-3-83k100c1dp-i5-16gb-512gb-ssd-15-3-tax-included/)\n\nI found a Dell Inspiron with a Ryzen 7 and upgradeable RAM around $599, but the listings I could verify describe it as **open-box**, so I’d leave it out given your new-only preference. If the university expects frequent or heavy VM use, I’d ask local shops whether they have a **factory-sealed 32 GB model under $700**; otherwise, this Lenovo is a reasonable 16 GB choice within budget.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:33:53.995Z",
+   "replied_at": "2026-12-05T14:35:57.056Z",
+   "searches": 6,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon new laptop 16GB 512GB under $700 IdeaPad Slim 3 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon new laptop 16GB 512GB under $700 IdeaPad Slim 3",
+       "site:lebtechlb.com/laptop Lebanon 16GB 512GB new laptop $600",
+       "site:pcandparts.com laptop 16GB Lebanon laptop 16gb",
+       "Lebanon new laptop 16GB RAM 512GB SSD 700 dollars warranty"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn5news12",
+       "snippet": "9100 PRO M.2 PCIe 5.0 NVMe (2TB): was $679.97 now $379.99 Samsung's 9100 PRO offers incredible PCIe 5.0 speeds up to 14,700MB/s, making it ideal",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iS0cpOVNc_vJTrxTNs1lTukY6AIVQNsnYY9gUOVEKRtB4QBxBHFKzKFl-HfOlOiYs3TAaiOz2Te15Q5OUMIDK302k-5avSL-hwVF6y9M__vJoQbLGcZ-tfCUfpvkpdBk",
+       "title": "Our 17 best Cyber Monday tech deals",
+       "url": "https://www.windowscentral.com/hardware/best-deals-for-black-friday-cyber-monday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn5news13",
+       "snippet": "There was a time when we'd recommend the Lenovo IdeaPad Slim 3x any day of the week for its snappy performance with Qualcomm's efficient Snapdragon",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DYu7zZI0Iyv_AK-xv7u3vV_2joPLKHhlzH-viQG1ugS68EByqE2BrwJVMSdGkRBs5iD_p7zeAKFDmlAY9Thfk35uNeVXJckTJKoI7JTvobIcjidzgNoMEaj5JzG0R3oa",
+       "title": "Lenovo's IdeaPad Slim 3x price drop makes it a budget-friendly pick for Cyber Monday",
+       "url": "https://www.windowscentral.com/hardware/laptops/lenovo-ideapad-slim-3x-budget-friendly-early-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news14",
+       "snippet": "For example, you can still get your hands on the Lenovo IdeaPad Slim 3x at Best Buy for $499.99 (was $849.99), and in the UK,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Ib-W1zzEkmAnlcpL12ZrRcoctfa_VCQdn85UNKIc7PE_R0JCVfGB1gyHlUXqHbLW5bXw6xbCsW5GvPQMnUv5ZY8UyhUfskOnNnD9Jh05HeF7VxRy0QWih1uWte4rbM4j",
+       "title": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more!",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-laptop-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news15",
+       "snippet": "IdeaPad Slim 3i 15.3-inch | Core Ultra 5 322 / 16GB RAM / 512GB SSD: was $999 now $849 The Core Ultra 5 322 and",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3KH0WegNpZ2_Ly60GJswLFfo1JClSEt2fzep2_8c04OdOakCrIf6jlMVdtwZl5DBoVNw9p7QNE4xTo12CEWUdWUot73Prysq7szy8tWtqiGC6S-jqOFtFEO5KfTHqY0_",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn5news16",
+       "snippet": "\"The Lenovo IdeaPad Slim 3x is a remarkably cheap laptop, yet it delivers good performance and amazing battery life in a slim, elegant chassis with",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gPZ1zedJf_k-9okET7JUvkoyyzjnwWrA4pxwHIquEu3MHYqock1AixqXYUSNjtJ3jXst7BRbKYl4P8pEf6KGRHY02KJN6cLaR2QMnbPKrWWXU2p45tssqsWUBF-K3bVt",
+       "title": "These eight 8GB Windows laptops are finally worth considering",
+       "url": "https://www.windowscentral.com/hardware/laptops/8gb-windows-laptops-are-making-a-comeback-and-these-eight-are-the-ones-wed-consider-many-below-usd500"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news17",
+       "snippet": "Along with its 15-inch Liquid Retina Display and powerful M4 chip, this laptop has 16GB of RAM and a 512GB SSD.【 ... MacBook Pro 14\"",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZxtMVce1eds13GFHZUtnflWdDLjdRRAR6fDVVtWQLKSxdp20mb5J-mGoB2EVWGY8AJBxDcGL5gK3Y62CfHUSPvJCsYxrHBVUoeNRx--NM6SPylJuA02lnhfOXj0WJkoK",
+       "title": "I found the Cyber Monday MacBook deals actually worth it from $599",
+       "url": "https://www.tomsguide.com/sales-events/i-found-the-cyber-monday-macbook-deals-actually-worth-it-from-usd599"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn5search0",
+       "snippet": "Lowest price across shops that sell this laptop, updated daily by LebTech. ... ›What is the cheapest price for the Lenovo Ideapad Slim 3 16GB",
+       "title": "Lenovo Ideapad Slim 3 16GB / 512GB Price in Lebanon - Compare 7 Shops | LebTech",
+       "url": "https://www.lebtechlb.com/product/70481ba5-f739-4eec-8751-aa6994048f92"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search1",
+       "snippet": "Image: Lenovo Ideapad Slim 3 Laptop | Core i5 | 15.3″ | 16GB RAM | 512GB SSD | 82K100C1DP ... * Image HighTech (hightech-lb.com)In stock",
+       "title": "Lenovo Ideapad Slim 3 i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e8b13f68-a00b-4cd4-ab9a-da335e179640"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search2",
+       "snippet": "Image: LENOVO IDEAPAD SLIM 3 83K700TUUS RYZEN 7 170 16GB 512GB 15.3″ 2K TOUCH RADEON 680M ... Lenovo IdeaPad Slim 3 15.3\" WUXGA IPS Laptop",
+       "title": "Lenovo Ideapad 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c8e93974-0d87-4976-ba21-633d6291557d"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn5search3",
+       "snippet": "# Lenovo IdeaPad Slim 3 (Core i7-13620H, 16GB, 512GB) price in Lebanon",
+       "title": "Lenovo IdeaPad Slim 3 (Core i7-13620H, 16GB, 512GB) Price in Lebanon — $689 | Compare 2 Stores",
+       "url": "https://onesouqlb.com/product/2517-lenovo-ideapad-slim-3-core-i7-13620h-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn5search4",
+       "snippet": "# Lenovo IdeaPad Slim 3 – Intel Core I5-13420H - **Brand:** Lenovo - **SKU:** lenovo-ideapad-slim-3-intel-core-i5-13420h - **GTIN:** n/a - **Category:** Computers & Office Tech >",
+       "title": "Lenovo IdeaPad Slim 3 – Intel Core I5-13420H – Price in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/lenovo-ideapad-slim-3-intel-core-i5-13420h"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search5",
+       "snippet": "LENOVO IDEAPAD SLIM 3 83K100C1DP Intel I5 13420H 15.3 Inch | Multitech LB | $655 | View → ... Lenovo IdeaPad Slim 3 15IRH10 83K100C1DP",
+       "title": "Lenovo Ideapad Slim 3 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a252926f-2e4c-4047-9678-63e137b1987b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search6",
+       "snippet": "LebTech aggregates public listings from Lebanese retailers. ... Lenovo IdeaPad Slim 3 15IRH10 Laptop – Intel Core i7-13620H, 16GB DDR5, 512GB NVMe SSD, 15.3\" WUXGA",
+       "title": "Lenovo Ideapad 15IRH10 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/853740c2-a057-429d-989e-cce018a36d5a"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn5search7",
+       "snippet": "Lenovo IdeaPad Slim 3 laptop with Core i5 13420H, 16GB RAM, 512GB SSD and a 15.6-inch Full HD display in gray. ... The Lenovo IdeaPad",
+       "title": "Lenovo IdeaPad Slim 3, Core i5 13420H (13th Gen), 16GB RAM, 512GB SSD",
+       "url": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpromax.store",
+       "ref_id": "turn5search8",
+       "snippet": "Image: Lenovo IdeaPad Slim 3 83K100YTFU – i7 16GB 512GB SSD 15.3″ (TAX included) ... Cash on delivery available across Lebanon ... Lenovo IdeaPad Slim",
+       "title": "Lenovo IdeaPad Slim 3 83K100YTFU — $699 | IT Promax Store",
+       "url": "https://www.itpromax.store/product/lenovo-ideapad-slim-3-83k100ytfu-i7-16gb-512gb-ssd-153-tax-included"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search9",
+       "snippet": "VAT Lenovo LOQ 15IRX10 Core i7 RTX 5060 16GB RAM$1,463 compare 20 Cheapest of 20 · up to $1,750 Compare Laptops King cheapest of 20",
+       "title": "All Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn5search10",
+       "snippet": "The lowest price for Lenovo IdeaPad Slim 3 15.3\" FHD Laptop in Lebanon today is $647 (≈ 57,907,000 LBP) at PC and Parts, compared across",
+       "title": "Lenovo IdeaPad Slim 3 15.3\" FHD Laptop price in Lebanon: $647, compare 4 shops | SoukCompare",
+       "url": "https://soukcompare.com/p/168890-lenovo-ideapad-slim-3-15-3-fhd-laptop"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search11",
+       "snippet": "As of 19 Nov 2026, the Lenovo IdeaPad Slim 3 16GB/512GB costs from $804 at Mojitech to $999 at the shops in Lebanon that have",
+       "title": "Lenovo IdeaPad Slim 3 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0cfc2c63-3809-4767-8783-2e34ef9fc983"
+      },
+      {
+       "type": "text_result",
+       "domain": "pe.ppa.gov.lb",
+       "ref_id": "turn5search18",
+       "snippet": "| PC | Neo 50T G6, TWR, U7-265, 16 GB DDR5, 512 GB SSD, M.2 2280 NVMe G4 QLC, Integrated, No OS, No DVD, AX203",
+       "title": "# الملحق رقم -1-",
+       "url": "https://pe.ppa.gov.lb/storage/tenders/files/t1WBeQcTmhv9JEOh3Gr1Gm5M5kbuvSF0HY2c-1788426582.pdf#page=22"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcm.gov.lb",
+       "ref_id": "turn5search19",
+       "snippet": "<td>16 GB RAM DDR4</td> ... <td>512GB PCIe® NVMe™ M.2 SSD</td> ... <td>Brand Wireless mouse with pad & Same Brand carry Case or Backpack& Brand Headset",
+       "title": "الجمهورية اللبنانية",
+       "url": "https://pcm.gov.lb/wp-content/uploads/2026/11/%D8%AF%D9%81%D8%AA%D8%B1-%D8%B4%D8%B1%D9%88%D8%B7-%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A9-%D8%B9%D9%85%D9%88%D9%85%D9%8A%D8%A9-%D9%84%D8%B4%D8%B1%D8%A7%D8%A1-%D8%A7%D8%AC%D9%87%D8%B2%D8%A9-%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-2025.pdf#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "pe.ppa.gov.lb",
+       "ref_id": "turn5search20",
+       "snippet": "# Technical Specifications: 15 Inch /Slim / Core i7 14 gen Laptop ... | Memory | 16 GB:1 x 16 GB, DDR5 | ... |",
+       "title": "Annex 2\n\n# Technical Specifications: 15 Inch /Slim",
+       "url": "https://pe.ppa.gov.lb/storage/tenders/files/ll51fj75pOq9eNVeOnn7PWAPTKjqw9e0a777-1783957185.pdf#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "simonian.store",
+       "ref_id": "turn5search21",
+       "snippet": "**Configuration:** Core Ultra 5 125U, 16GB, 512GB SSD, 16\", Pike Silver, English Arabic Keyboard **Condition and warranty:** Brand New · 1 year warranty · Genuine",
+       "title": "HP ProBook 460 G11 Laptop, Spec Sheet | SIMONIAN Store",
+       "url": "https://simonian.store/img/1795033817240-hp-probook-460-g11-ct9n7et-spec-sheet-simonian-store.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.canadacomputers.com",
+       "ref_id": "turn5search22",
+       "snippet": "**Specifications:** 17.3\" Intel Ultra 5-225U 16GB 512GB Win11H ... - **Top row:** Small Lenovo IdeaPad Slim 3 card at far left; large HP Windows Laptop",
+       "title": "# Laptops\n\n## Lenovo IdeaPad Slim 3\n\n**Price:** $6",
+       "url": "https://www.canadacomputers.com/marketing/cms/ccflyer/img/upload/20260626_20260628_en.pdf?time=2026-06-26+03%3A26%3A06#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.cenoteka.rs",
+       "ref_id": "turn5search23",
+       "snippet": "IdeaPad Slim 3 16ARP10 ... AMD Ryzen™ 3 / 5 / 7 7000 Series Processor",
+       "title": "Informacije o proizvodu (EN) LENOVO laptop IdeaPad Slim 3 16ARP10 8/512GB (83K8001WYA)",
+       "url": "https://api.cenoteka.rs/uploads/2025/08/informacije-o-proizvodu-en-lenovo-laptop-ideapad-slim-3-16arp10-8-512gb-83k8001wya-68a6e16d00ea5.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit24",
+       "snippet": "I buy a laptop used for my brother ken chi 400 m3 16Gb ram and 512 ssd bs to be honest ma 7bet el used",
+       "title": "Buying a laptop in Lebanon",
+       "url": "https://www.reddit.com/r/lebanonLounge/comments/1wzys5q/buying_a_laptop_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit25",
+       "snippet": "Planning to buy a new laptop with a budget of $700 or less, main priorities a 15\" + screen with good quality and brightness, smooth",
+       "title": "Laptop Recommendations and where to buy in lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1qdf9uz/laptop_recommendations_and_where_to_buy_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit26",
+       "snippet": "Lenovo - IdeaPad Slim 3 15.3\" 2K Touchscreen Laptop - AMD Ryzen 7 8840HS (2023) - 16GB Memory - 512GB Storage - Luna Grey ...",
+       "title": "Thinking about purchasing this Lenovo laptop, please offer opinions!",
+       "url": "https://www.reddit.com/r/laptops/comments/1y6d7a9/thinking_about_purchasing_this_lenovo_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube27",
+       "snippet": "# Lenovo IdeaPad Slim 3 14IRH8 i7-13620H Unboxing & First Look | IdeaPad Slim 3 i7 13th Gen Review ... LENOVO IP SLIM 3 I7-13620H/RAM-16GB/SSD-512-SSD/14\"FHD/WINDOWS-11",
+       "title": "Lenovo IdeaPad Slim 3 14IRH8 i7-13620H Unboxing & First Look | IdeaPad Slim 3 i7 13th Gen Review - YouTube",
+       "url": "https://www.youtube.com/watch?v=DeLmeH7WOKk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube28",
+       "snippet": "# Lenovo IdeaPad Slim 3 15IRH10 i7-13620H Unboxing ... Intel Core i7-13620H, 10C (6P + 4E) / 16T, P-core up to 4.9GHz, E-core up to",
+       "title": "Lenovo IdeaPad Slim 3 15IRH10 i7-13620H Unboxing - YouTube",
+       "url": "https://www.youtube.com/watch?v=CPbnHVv292k"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit29",
+       "snippet": "With ryzen 7-7730u, 512gb ssd, 16gb ddr4 ram. ... yo quiero esta Lenovo IdeaPad Slim 3 – Ryzen 7 7735HS – 16GB DDR5 – SSD",
+       "title": "Review of my new IdeaPad Slim 3",
+       "url": "https://www.reddit.com/r/Lenovo/comments/1pbdb7a/review_of_my_new_ideapad_slim_3/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit30",
+       "snippet": "Ram: 16gb ddr5-4800mhz. Storage: 512gb ssd m.2. Graphics: Nvidia rtx 2050 laptop gpu 4gb gddr6(105w) 2370mhz boost clock. ... Condition: brand new sealed. ... Whatsaap",
+       "title": "Lenovo gaming laptop 650 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1gyreak"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit31",
+       "snippet": "lenovo ideapad slim 3 ryzen 7 7735HS 16gb ram AMD radeon 680M 512gb storage ... I couldn't find a 4050 laptop on Amazon for a",
+       "title": "Lenovo ideapad slim 3 ryzen 7 7735HS",
+       "url": "https://www.reddit.com/r/laptops/comments/1sdxuvz/lenovo_ideapad_slim_3_ryzen_7_7735hs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news32",
+       "snippet": "Ideapad Slim 3i 15.3\" 2k Touchscreen Laptop: was $1299.99 now $679.99 This 15.3-inch touchscreen laptop features an Intel Core 7 350 processor, 16GB DDR5-5600 memory,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/x0riUTu7gdzYsCwP4obDJ-zUCr0cuXimMKmIKZdaXGUtzgAMuvflqWEZKNGWzv2n4Loh1DoR5RBao2DtWe3Hj1M0B60F7bzyo417hh7T7TVJiMSAvDkltmauiJ9V6t0O",
+       "title": "This 16GB Lenovo IdeaPad Slim 3i is $620 off - and a great Core 7 workhorse for hybrid workers and students",
+       "url": "https://www.techradar.com/computing/laptops/this-16gb-lenovo-ideapad-slim-3i-is-usd620-off-and-a-great-core-7-workhorse-for-hybrid-workers-and-students"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit34",
+       "snippet": "My MIL is looking to buy a laptop. ... Budget: 500-700$ ... **15.3\" | Core 5 210H | 16GB RAM | 512GB SSD | PassMark:",
+       "title": "Mother-in-law looking to buy a new laptop",
+       "url": "https://www.reddit.com/r/Laptop/comments/1m1jhrc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit37",
+       "snippet": "Heard the Lenovo IdeaPad Slim 3i 15.3\" 2K Touchscreen Laptop Intel Core 7 350 2026 is apparently super dookie?? ... Ye the Slim 3I is",
+       "title": "Lenovo IdeaPad Slim 3i 15.3\" is bad??? Help find better",
+       "url": "https://www.reddit.com/r/laptops/comments/1xosy1q/lenovo_ideapad_slim_3i_153_is_bad_help_find_better/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit39",
+       "snippet": "Lenovo IdeaPad Slim 3 15IRH10 Intel Core i5-13420H Intel Integrated UHD Graphics 15.3\" Laptop ... Cash Discount Price: 61900 Taka ... Io ho trovato in",
+       "title": "Lenovo IdeaPad Slim 3 15IRH10 Intel Core i5-13420H",
+       "url": "https://www.reddit.com/r/laptops/comments/1r3xphc/lenovo_ideapad_slim_3_15irh10_intel_core_i513420h/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit40",
+       "snippet": "I'm looking to keep it under $700 but I may reach a bit for a great deal. ... https://www.bestbuy.com/product/lenovo-ideapad-slim-3i-15-3-2k-touchscreen-laptop-intel-core-7-350-2026-16gb-memory-512gb-",
+       "title": "New laptop recommendations",
+       "url": "https://www.reddit.com/r/laptops/comments/1xp79mm/new_laptop_recommendations/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lenovo 83K100C1DP PSREF RAM upgradeable 16GB ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lenovo 83K100C1DP PSREF RAM upgradeable 16GB",
+       "83K100C1DP 16GB memory slots Lenovo specs",
+       "Lenovo IdeaPad Slim 3 15IRH10 i5-13420H memory 16GB upgrade"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn6news12",
+       "snippet": "IdeaPad Slim 3x (Snapdragon X, 16GB RAM, 512GB SSD): was $869 now $669\"The Lenovo IdeaPad Slim 3x is a remarkably cheap laptop, yet it delivers",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6sH0bvBA4Lz5XbZ-ZwYQN2SPTKDLisWcwC2ii6jUTOtXRivDC8X-U_hPtaa2iuXOroz7Q3pZ4Yzn-mPjUvG-0Am6Otqk18hLYHzM8Pel9NdeP_6mgAKl2tTvWYr2tnwn",
+       "title": "Lenovo's IdeaPad Slim 3x price drop makes it a budget-friendly pick for Cyber Monday",
+       "url": "https://www.windowscentral.com/hardware/laptops/lenovo-ideapad-slim-3x-budget-friendly-early-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news13",
+       "snippet": "IdeaPad Slim 3i 15.3-inch | Core Ultra 5 322 / 16GB RAM / 512GB SSD: was $999 now $849 The Core Ultra 5 322 and",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Y-Jj_MOWq46uwHyBwdQR6dIE4z5hVbBV_bZtzwozOGAIoaxikiOMO6lYSTlDupwvyVWPrRdkYKTtyKp8Vm5v9z0aDucew2YJZOCL5dRZCIKf_mcd71QfjbsTiUCN8qV9",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search14",
+       "snippet": "IdeaPad Slim 3 15IRH10 ... Processor Name Core i5-13420H | Cores 8 (4 P-core + 4 E- core) | Threads 12 | Max Frequency P-core",
+       "title": "PSREF\nProduct Specifications\nReference\nIdeaPad Sli",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IRH10/IdeaPad_Slim_3_15IRH10_Spec.PDF?v=8a75174d-7d72-48dd-a511-fcec8113b011#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search15",
+       "snippet": "IdeaPad Slim 3 15IRH10 ... | Core i5-13420H | 8 (4 P-core + 4 E-core) | 12 | P-core 4.6GHz / E-core 3.4GHz | 12MB",
+       "title": "IdeaPad Slim 3 15IRH10",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IRH10/IdeaPad_Slim_3_15IRH10_Spec.PDF?v=96ae5ef0-c87a-4969-8d8d-32e375eb84e8#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search0",
+       "snippet": "# IdeaPad Slim 3 15IRH10 IdeaPad Slim 3i (15\", 10)Marketing Name ... | Intel Core™ i5-13420H, 8C (4P + 4E) / 12T, P-core up to",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/IdeaPad_Slim_3_15IRH10?M=83K101GRRM"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search1",
+       "snippet": "# IdeaPad Slim 3 15IRH10 IdeaPad Slim 3i (15\", 10)Marketing Name ... | Intel Core™ i5-13420H, 8C (4P + 4E) / 12T, P-core up to",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/IdeaPad/IdeaPad_Slim_3_15IRH10?M=83K101D5TA"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search2",
+       "snippet": "# IdeaPad Slim 3 15IRH10 IdeaPad Slim 3i (15\", 10)Marketing Name ... | Intel Core™ i5-13420H, 8C (4P + 4E) / 12T, P-core up to",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/2561?M=83K101NHLM"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search3",
+       "snippet": "# IdeaPad Slim 3 15IRH10 IdeaPad Slim 3i (15\", 10)Marketing Name ... | Intel Core™ i5-13420H, 8C (4P + 4E) / 12T, P-core up to",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/2561?M=83K101F0MH"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search16",
+       "snippet": "IdeaPad Slim 3 15IRH10 ... <td>Core i5-13420H</td> ... [1] The max memory is based on the test results with current Lenovo® memory offerings.",
+       "title": "IdeaPad Slim 3 15IRH10",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IRH10/IdeaPad_Slim_3_15IRH10_Spec.PDF?v=ef1a91ed-39e2-445c-9f0c-2d0e8629eedc#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search4",
+       "snippet": "Core i5-13420H | 8 (4 P-core + 4 E-core) | 12 | P-core 4.6GHz / E-core 3.4GHz | 12MB Intel^{®} Smart Cache | Intel^{®} UHD",
+       "title": "Product - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Product/IdeaPad_Slim_3_15IRH10"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search5",
+       "snippet": "Core i5-13420H | 8 (4 P-core + 4 E-core) | 12 | P-core 4.6GHz / E-core 3.4GHz | 12MB Intel^{®} Smart Cache | Intel^{®} UHD",
+       "title": "Product - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Slim_3_15IRH10?MT=83NS&tab=model"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search6",
+       "snippet": "# IdeaPad Slim 3 15IRH10 IdeaPad Slim 3i (15\", 10) ... Processor | Intel Core™ i5-13420H, 8C (4P + 4E) / 12T, P-core up to",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/IdeaPad_Slim_3_15IRH10?M=83K100J9RA"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search7",
+       "snippet": "# IdeaPad Slim 3 15IRH10 IdeaPad Slim 3i (15\", 10)Marketing Name ... | Intel Core™ i5-13420H, 8C (4P + 4E) / 12T, P-core up to",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/ideapad_slim_3_15irh10?M=83K101J3IV"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search8",
+       "snippet": "# IdeaPad Slim 3 15IRH10 IdeaPad Slim 3i (15\", 10)Marketing Name ... | Intel Core™ i5-13420H, 8C (4P + 4E) / 12T, P-core up to",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/ideapad_slim_3_15irh10?M=83K101PHIN"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search9",
+       "snippet": "# IdeaPad Slim 3 15IRH10 IdeaPad Slim 3i (15\", 10)Marketing Name ... | Intel Core™ i5-13420H, 8C (4P + 4E) / 12T, P-core up to",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/detail/IdeaPad_Slim_3_15IRH10?M=83K100TLIV"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search10",
+       "snippet": "# IdeaPad Slim 3 15IRH10 IdeaPad Slim 3i (15\", 10)Marketing Name ... | Intel Core™ i5-13420H, 8C (4P + 4E) / 12T, P-core up to",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/IdeaPad_Slim_3_15IRH10?M=83K10091RM"
+      },
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn6search11",
+       "snippet": "# IdeaPad Slim 3 15IRH10 IdeaPad Slim 3i (15\", 10)Marketing Name ... | Intel Core™ i5-13420H, 8C (4P + 4E) / 12T, P-core up to",
+       "title": "Specifications - Lenovo PSREF",
+       "url": "https://psref.lenovo.com/Detail/IdeaPad_Slim_3_15IRH10?M=83K100GGMB"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn6search17",
+       "snippet": "IdeaPad Slim 3 15IRH10 83K100FDFE ... Intel® Core™ i5-13420H, 8C (4P + 4E) / 12T, P-core 2.1 / ... Lenovo® 16-inch Laptop Topload T210 Black",
+       "title": "IdeaPad Slim 3 15IRH10 83K100FDFE",
+       "url": "https://device.report/m/592567c5db6d30dc3a05d4bd0a4837fb0e3ab60ea41b22404fbfd949f84861c4.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit18",
+       "snippet": "I just bought a Lenovo Slim 3 (i5-13420H with 16 GB of RAM; model: 15IRH10), and I’m interested in knowing whether my laptop can be",
+       "title": "¿May my lenovo slim 3 up to 40gb of ram?",
+       "url": "https://www.reddit.com/r/Lenovo/comments/1q0mazr/may_my_lenovo_slim_3_up_to_40gb_of_ram/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube19",
+       "snippet": "# Lenovo IdeaPad Slim 3 15IRH10 Teardown & Upgrade Guide | Ram, Storage & Battery Options",
+       "title": "Lenovo IdeaPad Slim 3 15IRH10 Teardown & Upgrade Guide | Ram, Storage & Battery Options - YouTube",
+       "url": "https://www.youtube.com/watch?v=OwG00ac8PEY"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit20",
+       "snippet": "I had to choose between this AMD and Intel laptop (15IRH10 i5-13420H) but ultimately settled on the AMD one because I didn’t want a worse",
+       "title": "Review of my new IdeaPad Slim 3",
+       "url": "https://www.reddit.com/r/Lenovo/comments/1pbdb7a/review_of_my_new_ideapad_slim_3/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube21",
+       "snippet": "LENOVO IDEAPAD 3 SLIM 15IRH10 I5-13420H/16GB/SSD-512GB/15.3\"FHD/WINDOWS-11",
+       "title": "Lenovo IdeaPad Slim 3 15IRH10 i5-13420H SSD Upgrade | 83K100GDAX | IdeaPad Slim 3 15IRH10 Unboxing - YouTube",
+       "url": "https://www.youtube.com/watch?v=svc2PGOWXOY"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit22",
+       "snippet": "Hey everyone, I just got a Ideapad Slim 3 with Intel Core i5-12450H, 8GB RAM. I want to add or upgrade the RAM to 16GB.",
+       "title": "15IAH8 RAM upgrade.",
+       "url": "https://www.reddit.com/r/Lenovo/comments/1tithqa/15iah8_ram_upgrade/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit23",
+       "snippet": "Lenovo IdeaPad Slim 3 15IRH10 Intel Core i5-13420H Intel Integrated UHD Graphics 15.3\" Laptop ... Model: Lenovo IdeaPad Slim 3 15IRH10",
+       "title": "Lenovo IdeaPad Slim 3 15IRH10 Intel Core i5-13420H",
+       "url": "https://www.reddit.com/r/laptops/comments/1r3xphc/lenovo_ideapad_slim_3_15irh10_intel_core_i513420h/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit24",
+       "snippet": "Option 1: Lenovo IdeaPad Slim 3 (15IRH10) Processor: 13th Gen Intel Core i5-13420H (2.10 GHz base) ... The Lenovo has an H series processor which",
+       "title": "Help me choose between two Intel i5 (16GB RAM) laptops under ₹60k or $650 USD for heavy office multitasking (India)",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1usxldd/help_me_choose_between_two_intel_i5_16gb_ram/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit25",
+       "snippet": "It´s a Lenovo IdeaPad Slim 3 Gen 8 15IRH8 Core i5-13420H Ram: 16GB",
+       "title": "Should I buy a Lenovo IdeaPad Slim 3 Gen 8 15IRH8?",
+       "url": "https://www.reddit.com/r/laptops/comments/1ri2f11/should_i_buy_a_lenovo_ideapad_slim_3_gen_8_15irh8/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit26",
+       "snippet": "I need some recommendations or advice if i5 is enough and if i should go for 8gb or 16gb ram. As for laptop, im planning",
+       "title": "Are these specs enough?",
+       "url": "https://www.reddit.com/r/laptops/comments/1jpkkit"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn6news32",
+       "snippet": "IdeaPad Slim 3i 15.3\" 2K Touchscreen Laptop (Intel Core 7 350 2026 CPU, 16GB RAM, 512GB SSD): was $949.89 now $791.91 Meet your daily productivity",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/r6lHyX6mRWNu6tjw2z7KjdTu3rfXUgXPxdN0cbPnAsoWL8AMc7UdF_bV4kIWrxhUwxFrnJOx8Z372W_8aEK4zgwy9vn1FbKPWorNR5TJrI201t0dK_Z5rdkZ6v5fzeJA",
+       "title": "At $1,000, this Lenovo laptop was hard to recommend. But a 17% discount changes that",
+       "url": "https://www.windowscentral.com/hardware/laptops/i-wouldnt-recommend-this-lenovo-laptop-at-usd1-300-but-for-usd600-its-a-completely-different-story"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news33",
+       "snippet": "So, right now, the Lenovo IdeaPad Slim 3i has dropped to £499 (was £599) at Argos. ... Inside, the machine is equipped with an efficient",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8OZBEWNGRcpOMLImfPWLoyJ_sK9Iw0uuVvo-8ysznsdD98MTDxbYbwgTvjE7YRkCMMtrsoBVQ_L-kly4LnsHQTLk-VOTdR-G-AQ0gz6vlEUMm_ZgzjJYUuROPQLfSt4N",
+       "title": "The Lenovo IdeaPad Slim 3 is 'great value for those that just need a Windows computer' - and Argos just cut the price of this fuss-free business laptop",
+       "url": "https://www.techradar.com/pro/the-lenovo-ideapad-slim-3-is-great-value-for-those-that-just-need-a-windows-computer-and-argos-just-cut-the-price-of-this-fuss-free-business-laptop"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn6news34",
+       "snippet": "Acer, too, has a $699 Wildcat Lake-based system, the Swift Air 14, which will have an Intel Core 5 chip, 512GB of storage, and, yes,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6Q4L8_y0AfBmxNMJTZBm3wkKWn_o2wc-PX-cHt8sCtFmKoTbeu_O711YLz1ZB18RLoUaRs6InQDa7Q7mmA7BtSophOxmngFq988i48fpCXXnf5sP7WNp-YzPnp31pCfU",
+       "title": "8GB of RAM is back on laptops - companies are lowering memory offerings to make affordable notebooks during component crisis",
+       "url": "https://www.tomshardware.com/laptops/8gb-of-ram-is-back-on-laptops-companies-are-lowering-memory-offerings-to-make-affordable-notebooks-during-component-crisis"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Lebanon laptop \"16GB\" \"512GB\" \"$699\" new Lenovo i5 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon laptop \"16GB\" \"512GB\" \"$699\" new Lenovo i5",
+       "Lebanon laptop Ryzen 5 16GB 512GB $650 new laptop",
+       "Lebanon ASUS Vivobook 16GB RAM 512GB under 700 new",
+       "Lebanon laptop Dell 16GB 512GB price new 2026"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news12",
+       "snippet": "ASUS's Vivobook S 16 is a 16-inch Windows laptop aimed at students, professionals, and families - and this Black Friday weekend, this Snapdragon laptop has",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/e1CljbhF__kZmO4MCqZTMW6YqLPua0nw_j5uaU4_YIphmuiX_dcBWjgDjrcfuIWo-4W4PwbJTQeZYGSyfe1QkLuHfzxnFXnGco1ozFwmtJmofPUTd5g92-HD6FQ1btAF",
+       "title": "The Asus Vivobook S 16 Snapdragon laptop has a staggeringly long all-day battery life and is now just £300 - and it's perfect for professionals and students looking for a daily driver",
+       "url": "https://www.techradar.com/pro/asuss-vivobook-s-16-gives-you-a-snapdragon-x-plus-chip-a-16-10-screen-and-a-battery-rated-for-up-to-27-hours-all-for-gbp299-98-a-gbp100-saving-this-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news13",
+       "snippet": "Based on what HP, Dell, and memory market analysts have said, Asus is unlikely to be the last PC maker to say so, and consumers",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sgAfgR7YEehZI2pn6gZLwAdNxH_FkgiZugJP67AJf7dgjLL3zagdtcDs-rnmyzgR7aLELkxEJ3qLuYemCDypqcWgCxx3FElvGytexHfdNXs1pmz2ZLpimblmdg3FHsbQ",
+       "title": "Bad news, budget fans: Asus co-CEO says basic PCs will only offer 8GB RAM going forward as rising memory prices bite",
+       "url": "https://www.techradar.com/pro/bad-news-budget-fans-asus-co-ceo-says-basic-pcs-will-only-offer-8gb-ram-going-forward-as-rising-memory-prices-bite"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news14",
+       "snippet": "Date: Sun Nov 29 16:16:56 2026 UTC Dell's 14S is a 14-inch Windows 11 Home laptop for everyday work, built around a Series 3 Intel",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/933wwHnKMxO0evblVPPLhLn3Iqbx3PWzzuLWFfkCUhco-19_v_eM3ZdllPh26Au7LhRf1yAyNosrg3qPl-jowPsvuyjrDGu03AzTia4oQ_JAEuD9uLbDVBpwfqgtZFvr",
+       "title": "Dell's 14S laptop is at its cheapest ever, and you don't need to be a student to grab it for $499.99",
+       "url": "https://www.techradar.com/pro/dells-14s-laptop-is-at-its-cheapest-ever-and-you-dont-need-to-be-a-student-to-grab-it-for-usd499-99"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news15",
+       "snippet": "Date: Mon Nov 30 14:50:11 2026 UTC ... I'd also recommend the Dell 16s for $949 (was $1,599) today since it's the lowest price I've",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pOnyLnfO8wj-M1iBqz7JEHn_25saA6qM7egKn7KOdQ9N_kCJI7nLCNjgFqO_CNCgfH4FkhgZfiABqO-eIiIf8WdZVL9rdX-abIwCxiuA7qQ8vLDVNIJQ2TNHMB7y8ece",
+       "title": "Dell's Cyber Monday sale is live - here are 7 laptop deals I'd recommend on the XPS 13, 14s, 16 Plus, and more with up to $600 off",
+       "url": "https://www.techradar.com/computing/windows-laptops/dells-cyber-monday-sale-is-live-here-are-7-laptop-deals-id-recommend-on-the-xps-13-14s-16-plus-and-more-with-up-to-usd600-off"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news16",
+       "snippet": "The best 2-in-1 laptop 2026 ... CPU: AMD Ryzen AI 5 340 | RAM: 16 - 32GB DDR5 RAM | Screen: 14-inch 16:10 FHD+ (1200p),",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/nrA99GuavRyYmvCZZvHQkl2zG3YelaWR-pc0vIIQAgVF199bejYlgHbUjf6r54TMssbEJKqfJ3om9g64MLVRrokACeePaG4ZaYqGs12leXjiDIuvT51Ai8HsbtO7-tKq",
+       "title": "The best 2-in-1 laptop 2026",
+       "url": "https://www.techradar.com/news/mobile-computing/laptops/best-2-in-1-laptops-top-5-hybrid-laptops-reviewed-1258451"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn7news17",
+       "snippet": "That's considerably higher than last year's $299 starting price for laptops, but the RAM crisis has caused laptop prices to soar. That said, Dell's sale",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/e_VCKnSxll9tpGxo3u4MMGI_cQ6SzSp_o7rbAxyIw3MGTK_BduEKM4NmKlhwT8vwDyES17jbzOnvBfF6ZUJ6lV7u-Y2rTNT0DIowaO7ugbRHjDo_aUVngYF77VVvtRND",
+       "title": "Cyber Monday laptop deals are here - save up to $1,100 on MacBooks, Dell, HP, Acer and more",
+       "url": "https://www.tomsguide.com/computing/laptops/cyber-monday-laptop-deals-are-here-save-up-to-usd1-100-on-macbooks-dell-hp-acer-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn7news18",
+       "snippet": "Black Friday sales are still live, and if you're in the market for a new Windows PC, right now if the best time to get",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/xtCYnsF1cJR2LBQsQHE64Kxg8UG0q3f1kvnbJ7xlHozelQFDRGIzURhDmMZdNctAfMgJp8qdQuvHhL_aLc_T_ViUUk1raVM_x40iYda62WEcbImgVGK7F31AWy5_ULRi",
+       "title": "You can grab a whole Snapdragon X2 Plus laptop for just $599 this Black Friday weekend",
+       "url": "https://www.windowscentral.com/hardware/lenovo/you-can-get-a-whole-15-inch-snapdragon-x2-plus-laptop-with-16gb-ram-from-lenovo-for-just-usd599-in-this-doorbuster-black-friday-weekend-sale"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7search0",
+       "snippet": "HP OMNIBOOK A LAPTOP ryzen 5 16GB 512gb ssd 13.3\" HP OMNIBOOK 13Z — AI-POWERED LAPTOP * AMD Ryzen 5 AI 340 * 16GB RAM",
+       "title": "HP OMNIBOOK A LAPTOP ryzen 5 16GB 512gb ssd 13.3\" - لابتوب، تابلت و كمبيوتر - 117062720",
+       "url": "https://www.olx.com.lb/ar/ad/hp-omnibook-a-laptop-ryzen-5-16gb-512gb-ssd-13-3-ID117062720.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search1",
+       "snippet": "Image: Lenovo IdeaPad Slim 3 83K100C1DP – i5 16GB 512GB SSD 15.3″ (TAX included) ... As of 24 Nov 2026, the Lenovo IdeaPad Slim 3",
+       "title": "Lenovo IdeaPad Slim 3 i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2becabc2-6a43-4b77-9dae-06ba93c23204"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn7search2",
+       "snippet": "The lowest price for Lenovo IdeaPad Slim 3 15IRH10 (Core i5-13420H, 16GB, 512GB) in Lebanon today is $638 (≈ 57,101,000 LBP) at Technodel, compared across",
+       "title": "Lenovo IdeaPad Slim 3 15IRH10 (Core i5-13420H, 16GB, 512GB) Price in Lebanon — $638 | Compare 4 Stores",
+       "url": "https://onesouqlb.com/product/1649-lenovo-ideapad-slim-3-15irh10-core-i5-13420h-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search3",
+       "snippet": "ASUS Vivobook 16 F1605VA-WS74, Core i7-1355U, 16GB, 512GB NVME, 16-inch FHD+, Intel Iris Xe, Windows 11 | Technomedia Trade | $700$750 | View → ...",
+       "title": "ASUS Vivobook 16 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/5bdbec56-c043-48fa-9d1f-25200903d0c3"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search4",
+       "snippet": "# Dell Laptop Prices in Lebanon (December 2026) ... Budget pick Dell Inspiron LDC15250 Core i5 · 8GB/512GB$595 at 961Souq 12 shops stock it ·",
+       "title": "Dell Laptop Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/dell-laptop-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search5",
+       "snippet": "›What is the cheapest price for the ASUS Vivobook 16 16GB / 512GB in Lebanon? ... ›How many shops sell the ASUS Vivobook 16 16GB",
+       "title": "ASUS Vivobook 16 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/asus-vivobook-16-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn7search6",
+       "snippet": "17 Dell Latitude 7455 Copilot+ PC 14\" QHD+ 512GB 16GB RAM 512GB · 16GB RAM Sold by 2 stores · cheapest at Gadget LB from$880",
+       "title": "Dell laptop Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/dell-laptop-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search7",
+       "snippet": "Compare OutGeeked cheapest of 17 shops+16 Dell Dell 16 Core 7 16GB RAM 1TB SSD$900 compare 17 Cheapest of 17 · up to $1,040 Compare",
+       "title": "Dell Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops?brand=Dell"
+      },
+      {
+       "type": "text_result",
+       "domain": "computechsleb.com",
+       "ref_id": "turn7search8",
+       "snippet": "Brand: ASUS Series: Vivobook 16 Model: F1605VA-WS74 Condition: CTO Processor: Intel Core i7-1335U Processor Generation: 13th Gen Memory: 16GB DDR4 RAM Storage: 512GB NVMe SSD",
+       "title": "CTO ASUS Vivobook 16 F1605VA-WS74 Laptop | Intel Core i7-1335U 13th Gen | 16GB DDR4 | 512GB NVMe SSD | Intel Iris Xe | 16″ FHD | Black | Computechs",
+       "url": "https://computechsleb.com/en/product/to-laptop-asus-vivobook"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search9",
+       "snippet": "Compare Mojitech cheapest of 35 shops+34 Lenovo Lenovo Ideapad Slim 3 Core i7 16GB RAM 512GB SSD$689$698−1%compare 35 Cheapest of 35 · up to $877",
+       "title": "Lenovo Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops?brand=Lenovo"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search10",
+       "snippet": "# Lenovo Laptop Prices in Lebanon (December 2026) ... On 5 December 2026, 67 shops in Lebanon listed 2,303 new Lenovo laptops that we could",
+       "title": "Lenovo Laptop Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/lenovo-laptop-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn7search11",
+       "snippet": "# Laptop 16 Gb in Lebanon ... * Image: LENOVO L14 CORE I5 11TH RAM 16 GB VGA IRIS XE UP To 6 GB ...",
+       "title": "Laptop 16 Gb in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-laptop-16-gb/?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn7search19",
+       "snippet": "1- Asus VIVOBOOK intel Core I9 13900H ,16GB DDR4 512 GB NVME RTX 4050 6GB 16” 120HZ INDIE BLACK",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/liste-2024.pdf#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "simonian.store",
+       "ref_id": "turn7search20",
+       "snippet": "Core i5-1334U, 8GB, 512GB SSD, 15.6\", Carbon Black, English Arabic Keyboard **Brand New · 1 year warranty · Genuine Dell** ... Product photograph of a",
+       "title": "Dell Pro 15 Essential Laptop, Spec Sheet | SIMONIAN Store",
+       "url": "https://simonian.store/img/1795030389696-dell-pro-15-essential-pv15250-spec-sheet-simonian-store.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube21",
+       "snippet": "👉 BRAND NEW 1YR WARRANTY 👈 ... #hp #laptop #ryzen5 #ryzen #8gbram #16gbram #256gbssdnvme #512gbssdnvme #longlastingbattery #ssdnvme #amd #radeon #graphics #15inch #business #businesslaptop #fhd #windo",
+       "title": "HP 15-EF2126WM RYZEN 5 5500U AMD RADEON UP TO 4GB 15.6\" FHD LAPTOPS PREVIEW - YouTube",
+       "url": "https://www.youtube.com/watch?v=Qu6cd4L01og"
+      },
+      {
+       "type": "text_result",
+       "domain": "pe.ppa.gov.lb",
+       "ref_id": "turn7search22",
+       "snippet": "| Item # | Brand | Laptop model | Description | Model needed | Quantity | ... | 5 | | Optiplex 7450 AiO XCTO",
+       "title": "# REQUIREMENTS:",
+       "url": "https://pe.ppa.gov.lb/storage/annual-plans/files/fans-batteries-hdds-for-dell-laptops-2024_20240409-094740_1mjoxlewsz5q4ifr.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit23",
+       "snippet": "[Wednesday October 07 2026] [+6 votes] ... I got one used RAM tb3o 8 bas planning to program 3le🤣 anyways it was a good laptop",
+       "title": "Buying a laptop in Lebanon",
+       "url": "https://www.reddit.com/r/lebanonLounge/comments/1wzys5q/buying_a_laptop_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube24",
+       "snippet": "💢16GB RAM ... #asus #vivobook #vivobook14 #business #laptop #backlitkeyboard #14inch #ryzen5 #ryzen4000series #ryzen5_4000_series #16gbram #radeongraphics #fingerprint #512gbssdnvme #ips #eyesafe #off",
+       "title": "Asus Vivobook 14 M1402IA-IB56 Ryzen 5 4600h Vga Radeon 14\" Laptop Hands-on - YouTube",
+       "url": "https://www.youtube.com/watch?v=tmlJU9GWm2A"
+      },
+      {
+       "type": "text_result",
+       "domain": "ifixlb.com",
+       "ref_id": "turn7search25",
+       "snippet": "| Brand | Model | Screen | CPU | RAM | SSD | Extra | QT | Price | REF# | ... | ACER |",
+       "title": "CHECK MORE PAGES",
+       "url": "https://ifixlb.com/storage/2025/07/NEW-LIST-WIN.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "technobayi.com",
+       "ref_id": "turn7search26",
+       "snippet": "<td>DELL PRO 15 PV15255 RYZEN 5 7520U 8GB 512GB SSD 15.6\"</td> ... <td>HP OMNIBOOK 3 DY0G7EA R5-7520U 8GB 512GB SSD 16\" FDOS</td>",
+       "title": "# Notebook\n\n<table id=\"e1\">\n<tr>\n<th></th>\n<th>Ürü",
+       "url": "https://technobayi.com/k/notebook/1798/d_pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit27",
+       "snippet": "go for Lenovo, if u want smth that is only for office work and browsing, watching YT, Netflix or any lightweight work that doesn't require",
+       "title": "Laptop Recommendations and where to buy in lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1qdf9uz/laptop_recommendations_and_where_to_buy_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "zoneatout.com",
+       "ref_id": "turn7search28",
+       "snippet": "Small circular product image at top left showing an open laptop/portable computer; top center-right logo text “ZONE ATOUT”. ... PROCESSEUR AMD RYZEN 5 7520U 2.8GHZ",
+       "title": "HP RYZEN 5 15.6 PO. $599",
+       "url": "https://zoneatout.com/Files/Other/Portable%20Neuf.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit29",
+       "snippet": "my budget is 650$ max ... I'm not sure how much shipping is to Lebanon, but I would look at the \\*\\*HP Victus 15.6 FHD",
+       "title": "looking for \"budget\" gaming laptops",
+       "url": "https://www.reddit.com/r/gamingsuggestions/comments/1lvojd5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit30",
+       "snippet": "Ram: 16gb ddr5-4800mhz. Storage: 512gb ssd m.2. Graphics: Nvidia rtx 2050 laptop gpu 4gb gddr6(105w) 2370mhz boost clock. ... Condition: brand new sealed.",
+       "title": "Lenovo gaming laptop 650 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1gyreak"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn7news31",
+       "snippet": "Although the $699 MacBook Neo and XPS 13 try to make a premium-feeling laptop more accessible, Lenovo's IdeaPad lineup does the same. ... The new",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1FIk1_5nV0qnObG2nVFkYcmz72i0VMvW6pqgNolZOWouM9GjC3GZ2GUM82lUCMynIdNxBcVf9crQC1W1qZm8k9wN8-elc9tYt2e1dQc2GiH-83HsrjFvCTZY7WdojE2y",
+       "title": "I put the Lenovo IdeaPad Slim 3i Gen 11 to work - it's a great $799 laptop (if on sale)",
+       "url": "https://www.tomsguide.com/computing/laptops/lenovo-ideapad-slim-3i-15-2026-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit35",
+       "snippet": "I'm still considering the HP Pavilion and the Asus Aspire 5 as recommended in my last post, but thought I'd try again and see if",
+       "title": "US $600 16\" Windows laptop for web browsing and programming",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1ltdn2d"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit36",
+       "snippet": "[Tuesday August 04 2026] [+1 votes] ... Dell Latitude 5300 2 in 1 Convertible Business Laptop ... ✅ Ram: 16GB DDR4 ... Final Price",
+       "title": "Dell Latitude 5300 2in1 Laptop - 190 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1vf2c56/dell_latitude_5300_2in1_laptop_190_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit37",
+       "snippet": "[Monday July 13 2026] [+4 votes] ... Dell Latitude 5300 2 in 1 Convertible Business Laptop ... ✅ Ram: 16GB DDR4 ... ✅ Condition: Used",
+       "title": "Dell Latitude 5300 2 in 1 - 210USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1uvoubv/dell_latitude_5300_2_in_1_210usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit38",
+       "snippet": "Acer Nitro Gaming Laptop for sale ✅ Processor: i7-10750H (6C/12T, 2.6 GHz up to 5.0 GHz ) ✅ Storage: 512GB Nvme ✅ Ram: 16GB DDR4",
+       "title": "Acer Nitro 5 Gaming Laptop - 630 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1wqqat3/acer_nitro_5_gaming_laptop_630_usd/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 169",
+       "title": "Dell Laptop Prices in Lebanon (November 2026)",
+       "url": "https://lebtechlb.com/guides/dell-laptop-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view1",
+       "snippet": "Total lines: 216",
+       "title": "Lenovo IdeaPad Slim 3 i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2becabc2-6a43-4b77-9dae-06ba93c23204"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn8view2",
+       "snippet": "Total lines: 232",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YlaixfYw0tCcMYAhryO1UQpX1-e2ubYdLZMvhCI6BzHPTOQDq5r-rQYjtSxHokS5YVV-LISrLIyppl4mTmcElTZdIlr5zbMzzbaJlzq6IVcKXwEM4hM29JIktl7muqfPZXexLViM1tfJJAUGJfYvCnPqN_bWkL2ktghCyVc0n0I",
+       "title": "Lenovo IdeaPad Slim 3, Core i5 13420H (13th Gen), 16GB RAM, 512GB SSD",
+       "url": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view3",
+       "snippet": "Total lines: 136",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/BWphTeGQbEmWJj4k45QgPDYAFM2BdSoeHMaKZSSkwfOMOMTUqO7A5AJCFsaEMY5c1Eutx-Ln8ezm8nKmJAGQBA",
+       "title": "Lenovo Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops?brand=Lenovo"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 186",
+       "title": "Dell Inspiron 15 Ryzen 7, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/dell-inspiron-15-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcandparts.com",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 249",
+       "title": "Lenovo IdeaPad Slim 3 83K100C1DP – i5 16GB 512GB SSD 15.3″ (TAX included) | PC and Parts Lebanon - Online Computer Store",
+       "url": "https://pcandparts.com/product/lenovo-ideapad-slim-3-83k100c1dp-i5-16gb-512gb-ssd-15-3-tax-included-2/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Dell Inspiron 15\" \"Ryzen 7\" Lebanon 16GB 512GB $599 model ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Dell Inspiron 15\" \"Ryzen 7\" Lebanon 16GB 512GB $599 model",
+       "site:dslr-zone.com \"Inspiron 15\" Ryzen 7 16GB Lebanon",
+       "\"Inspiron 15\" Ryzen 7 16GB Lebanon 512GB Ryzen 7 processor model 2026",
+       "Dell Inspiron 15 Ryzen 7 16GB 512GB Lebanon model price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn10news12",
+       "snippet": "Back in 2025, Dell killed off its Inspiron, Latitude, Precision, and XPS brands. ... [Image 3: The Dell Pro 5 Precision Series 16s on a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dCiswUmwmDdrDNUQxdF1zkMZ3jEbyVcfigQlRjYtTSu9pVZxnIBeGZE6SXU1FT0QwqlppTbx_Gk3D6G6d8LtftkZubXTjqw7O5Iqx8YcNo-Vo8IzPShidILuPBm5HRiw",
+       "title": "Dell Pro Precision 5 Series 16S laptop review",
+       "url": "https://www.itpro.com/hardware/laptops/dell-pro-precision-5-series-16s-laptop-review-the-precision-rises-from-the-dead"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn10news13",
+       "snippet": "I'd also recommend the Dell 16s for $949 (was $1,599) today since it's the lowest price I've seen yet on this new model. ... 14S",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/juZZ1mRdfCZ3CIJSrNiVozWk_M_zSBHwI3LxNrYsQViqhZjlA9IaSi9x1wNwGTwgmWHJQPOpFJSoJexyGCOb-cxYAA9o6MpGKjSAVD3MNkqIwBKFpcPUoPc7WEx2mIHs",
+       "title": "Dell's Cyber Monday sale is live - here are 7 laptop deals I'd recommend on the XPS 13, 14s, 16 Plus, and more with up to $600 off",
+       "url": "https://www.techradar.com/computing/windows-laptops/dells-cyber-monday-sale-is-live-here-are-7-laptop-deals-id-recommend-on-the-xps-13-14s-16-plus-and-more-with-up-to-usd600-off"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn10news14",
+       "snippet": "15 DC15250 | Core i5-1334U / 16GB RAM / 512GB SSD: was $1699 now $893 The Dell 15 is well equipped for the money, with",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0F2vHeXIDsI3c9Z5Au1XfBigP7o0vTEd3R9iIX3-mHw0Bms5RLrwfWbYiCq8NDVFwOpeWeGfQxCH1I4M3xnD7LIItE9li5TTSsg5kmve8liCwgz3xtoY6kZPRzpLlXz0",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn10news15",
+       "snippet": "The 15-inch Air M5's extra screen size and 500-nit liquid retina display make it great for watching movies and displaying your artwork on. ... Graphics",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/a48oV5WxcNzFyYEsMHpvMhKFMAHn_reg2t4ZoL6hqBlo30lr5E7kka8t6QnSnN5swjXe5MuRNsLaIPWED0Hmla8bBgDW08BkJ7_Em7vjPovmtOzLGbLJ0MQOB4QvA4IQ",
+       "title": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more!",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-laptop-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn10news16",
+       "snippet": "Plus 14 (Core Ultra 7 256V, 16GB RAM, 512GB SSD): was $1299.99 now $799.99 at Bestbuy\"The Dell 14 Plus 2-in-1 is a great convertible laptop",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rIczGBdu6rmD2LnodKe3F-CCTPcqCWDhK2dn8YvLL0JUbjwtfr0NG1HDGGgeHpYYCl5L7xvlTiOAGlDMGScZau_LXvsitF4twTglApfCek6LhoklcDtQJtashq_StQ_k",
+       "title": "Our 17 best Cyber Monday tech deals",
+       "url": "https://www.windowscentral.com/hardware/best-deals-for-black-friday-cyber-monday"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search0",
+       "snippet": "Dell Inspiron 15 3535 Operating System Windows 11 CPU AMD® Ryzen7™ 7730U (20 MB cache, 8 core, 16 threads, 2 GHz to 4.50 GHz, 15",
+       "title": "Dell Inspiron 15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c0472e16-446f-4fd8-b7db-f6663d4c38ae"
+      },
+      {
+       "type": "text_result",
+       "domain": "ncslb.com",
+       "ref_id": "turn10search1",
+       "snippet": "# Dell Inspiron 15 3535, AMD Ryzen 7 7730U, 16GB RAM, 512GB SSD, 15.6-inch FHD Touchscreen, Windows 11 ... $599.00 ... It suits students, office",
+       "title": "Dell Inspiron 15 3535 Ryzen 7 Touchscreen | NCS Lebanon",
+       "url": "https://ncslb.com/products/dell-inspiron-15-3535-amd-ryzen-7-7730u-16gb-ram-512gb-ssd-15-6-inch-fhd"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search2",
+       "snippet": "Budget pick Dell Inspiron LDC15250 Core i5 · 8GB/512GB$595 at 961Souq 12 shops stock it · at its 90-day low Why: The cheapest new Dell",
+       "title": "Dell Laptop Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/dell-laptop-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search3",
+       "snippet": "VAT Dell 14 Plus 2-in-1 Touchscreen Laptop Ryzen AI 5 340 16GB 512GB Ryzen 5 16GB RAM 512GB$899 compare 4 Cheapest of 4 · up",
+       "title": "Dell Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops?brand=Dell"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search4",
+       "snippet": "Dell Inspiron 15 3535, Ryzen 7-7730U, 16GB RAM, 512GB NVMe, 15.6-inch FHD Touchscreen, Windows 11↓ 512GB Ryzen 7 | DSLR Zone | $599 | View",
+       "title": "Dell Inspiron 15 i7, 16GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/25854494-67fb-45b0-b26a-73ccfc35f425"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10search5",
+       "snippet": "### Dell Inspiron 15 3535, Ryzen 7-7730U, 16GB RAM, 512GB NVMe, 15.6-inch FHD Touchscreen, Windows 11 599 USD In stock",
+       "title": "Business Laptops at DSLR ZONE - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/dslr-zone.com/business-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn10search6",
+       "snippet": "# Dell Inspiron 15.6 Touch i3535-A813BLK-PUS Ryzen 7 7730U, 16GB, 512GB - **Brand:** n/a - **SKU:** KS-024079 - **GTIN:** n/a - **Category:** Computers & Office",
+       "title": "Dell Inspiron 15.6 Touch i3535-A813BLK-PUS Ryzen 7 7730U, 16GB, 512GB | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/dell-inspiron-156-touch-i3535-a813blk-pus-ryzen-7-7730u-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "gammalb.com",
+       "ref_id": "turn10search7",
+       "snippet": "Buy Premium Dell Laptops in Lebanon at Gamma Computers ... ### Dell Inspiron 15.6 Touch i3535-A813BLK-PUS Ryzen 7 7730U, 16GB, 512GB",
+       "title": "Dell Laptops in Lebanon | XPS, Latitude & Inspiron | Gamma",
+       "url": "https://gammalb.com/dell-laptops-in-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "ihospital-lb.com",
+       "ref_id": "turn10search8",
+       "snippet": "Image: Dell Inspiron 15 5535 15.6 Inches Touch Ryzen 7 7730U – 16GB RAM, 512GB SSD 1 / 3 ... * Delivery across LebanonOr collect",
+       "title": "Dell Inspiron 15 5535 15.6 Inches Touch Ryzen 7 7730U",
+       "url": "https://ihospital-lb.com/product/laptop-dell-inspiron-15-5535-ryzen-7-7730u-16gbram-512gbstorage-touchscreen-windows-11-brand-new-1-year-warranty"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search9",
+       "snippet": "Image: Dell Inspiron 3535-A813BLK Ryzen 7 7730U | 16GB DDR4 RAM ; 512GB SSD | 15.6″ FHD IPS TOUCHSCREEN |AMD Radeon Graphics | Windows 11",
+       "title": "Dell Inspiron 3535-A813BLK Ryzen 7 7730U | 16GB DDR4 RAM ; 512GB SSD | 15.6″ FHD IPS TOUCHSCREEN |AMD Radeon Graphics | Windows 11 - Compare 2 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/71b637c2-e1f1-4798-9d93-d87e7e2cbbbb"
+      },
+      {
+       "type": "text_result",
+       "domain": "gcscomputerpro.com",
+       "ref_id": "turn10search10",
+       "snippet": "Dell (3535) Inspiron 15 15.6'' FHD Touch, Ryzen7-7730U, 16Gb 512Gb SSD - Black ... Delivery Accross Lebanon within 2-4 Days",
+       "title": "GCS | Dell (3535) Inspiron 15 15.6'' FHD Touch, Ryzen7-7730U, 16Gb 512Gb SSD - Black",
+       "url": "https://gcscomputerpro.com/shop/products/dell-3535-inspiron-15-15-6-fhd-touch-ryzen7-7730u-16gb-512gb-black"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn10search11",
+       "snippet": "Dell Inspiron 15 3535, Ryzen 7-7730U, 16GB RAM, 512GB NVMe, 15.6-inch FHD Touchscreen, Windows 11 $599 • Free Delivery •",
+       "title": "Dslr Zone Shop – Cameras, Laptops, Gaming & More in Lebanon",
+       "url": "https://www.dslr-zone.com/dslr-zone-shop/page/6/?ttclid=E_C_P_CuUBKudOhoN2YOJIgnqtE7IQBDYuAXijU_72RE6kE1rU9KtV-nbPa59-FWcOSsks8KaEssC4o-XPPzzEu6RnUYGz8kD9AvW4CVz_OMG4P5OVg9hWvGPgderHLrYK0ipAbQ6m4FcUdUPWUCXhO9koAwhnz4Fev8ePVoCEHT35AglKKbFZvmtKFUKPzULub0Mq_JpkZ7jg5W8duE33OwOm-9HlV614mNoIUzxdY696RXst_EPGSoYNjRMqA2nuYRF4mKM9orhzBaY1DVmG3uJG3C6Gn3po6bf9qPXoZ61Dm_BSKYtGwkpp-hIEdjIuMA"
+      },
+      {
+       "type": "text_result",
+       "domain": "t-support.gr",
+       "ref_id": "turn10search17",
+       "snippet": "Description Processor type | Option one AMD Athlon Silver 3050U | Option two AMD Ryzen 3 3250U | Option three AMD Ryzen 3 5425U |",
+       "title": "Inspiron 15 3525",
+       "url": "https://t-support.gr/image/catalog/pdf/85ced23af0ebab4d4f4259aa5afb20c2-Inspiron%2015%203525%20Setup%20and%20Specifications%20-%20684c9cbc-e789-4909-b9e9-a1ee12e9856f.pdf?inline=true#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "5.imimg.com",
+       "ref_id": "turn10search18",
+       "snippet": "Inspiron 15 3535 ... <td>AMD® Ryzen™ 3 7320U (5 MB cache, 4 core, 8 threads, 2.40 GHz to 4.10 GHz, 15 W)<br>AMD® Ryzen™ 3 7330U",
+       "title": "PowerPoint Presentation",
+       "url": "https://5.imimg.com/data5/SELLER/Doc/2025/11/559817951/WS/UW/AC/189957123/dell-inspiron-15-5568-5567-13-5368-5378-7368-42whr-3cell-battery-fw8kr.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "master.abasteo.mx",
+       "ref_id": "turn10search19",
+       "snippet": "## Laptop Dell Inspiron 15, 15.6\" 1920x1080 Full HD, AMD Ryzen 7 7730U, 16GB, 512GB SSD, Windows 11 Home, Inglés",
+       "title": "product details LDC15255-A117BLK-PUS.pdf",
+       "url": "https://master.abasteo.mx/getpdf.php?anid=c2e62db6ccaf9ce4a18eac3782d01e77&cl=cptopdf_details&pt=LDC15255-A117BLK-PUS#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.tgdd.vn",
+       "ref_id": "turn10search20",
+       "snippet": "The following table lists the details of the chipset supported by your Inspiron 15 5515. ... | Processor | AMD Ryzen 3 5300U/Ryzen 5 5500U/Ryzen",
+       "title": "Inspiron 15 5515 Setup and Specifications",
+       "url": "https://cdn.tgdd.vn/Products/PDF/3/267558/HDSD/huong-dan-su-dung-tieng-anh.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "gzhls.at",
+       "ref_id": "turn10search21",
+       "snippet": "# Specifications of Inspiron 15 5515 ... <td>AMD Ryzen 7 5700U</td> ... <td>6</td> ... <td>16</td>",
+       "title": "Inspiron 15 5515 Setup and Specifications",
+       "url": "https://gzhls.at/blob/ldb/0/4/1/8/3e5d1f04735ac3f2cbb5dedfd6edabab847e.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "dl.dell.com",
+       "ref_id": "turn10search22",
+       "snippet": "• AMD Radeon Vega<sup>10</sup> Mobile Graphics on computers shipped with AMD Ryzen 7 2700U processor<br> ... <th>15.6-inch HD Non-touchscreen TN (Twisted Nematic) panel</th>",
+       "title": "Inspiron 15 5000 Setup and Specifications",
+       "url": "https://dl.dell.com/topicspdf/inspiron-15-5575-laptop_setup-guide_en-us.pdf#page=22"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn10youtube23",
+       "snippet": "The Dell Inspiron 15 3535 is a budget-friendly 15.6-inch laptop designed for everyday productivity, featuring AMD Ryzen 7 (7730U) processors, 8GB-16GB RAM, and 512GB-1TB SSD",
+       "title": "Dell I3535 at Costco. $600, 2023 release, 16GB ram, Ryzen 7, 512GB SSD - YouTube",
+       "url": "https://www.youtube.com/watch?v=6ScJ0H3YjwI"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn10youtube24",
+       "snippet": "DELL INSPIRON 15 3535 AMD RYZEN 7 7730U 16GB 512GB 15.6 FHD IPS TOUCH WIN11HOME BLACK DELL INSPIRON 15 3535 AMD RYZEN 7 7730U 16GB",
+       "title": "Laptop 16GB RAM Paling Worth It! Review Dell Inspiron 15 3535 Ryzen 7 7730U - YouTube",
+       "url": "https://www.youtube.com/watch?v=_3s0n1QGwtY"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Dell Inspiron 15 3535 memory slots 32GB Ryzen 7 7730U official manual",
+     "action": {
+      "type": "search",
+      "query": "Dell Inspiron 15 3535 memory slots 32GB Ryzen 7 7730U official manual"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.kingston.com",
+       "ref_id": "turn11search0",
+       "snippet": "# Dell/Alienware - Inspiron 15 (3535) (DDR4) ... AMD Ryzen 7 7730U ... * Configurations up to 32GB can be reached using any combination of",
+       "title": "Memory for a Dell/Alienware - Inspiron 15 (3535) (DDR4) - Kingston Technology",
+       "url": "https://www.kingston.com/en/memory/search/model/108418/dell-alienware-inspiron-15-3535-ddr4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.kingston.com",
+       "ref_id": "turn11search1",
+       "snippet": "# Dell/Alienware - Inspiron 15 (3535) (DDR4) ... AMD Ryzen 7 7730U ... * Configurations up to 32GB can be reached using any combination of",
+       "title": "Memory for a Dell/Alienware - Inspiron 15 (3535) (DDR4) - Kingston Technology",
+       "url": "https://www.kingston.com/en/memory/search/model/108418/dell-alienware-inspiron-15-3535-ddr4?status=active"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn11search2",
+       "snippet": "# Inspiron 15 3535 Owner's Manual PDF document ... Option six AMD Ryzen7 7730U 15 W ... Using your fingertips, carefully spread apart the securing-clips",
+       "title": "Inspiron 15 3535 Owner's Manual PDF document",
+       "url": "https://device.report/m/ad4a8be104c22444ca16cb4c80688e20432722bdd6f2f341d19650ea33a3742a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn11search3",
+       "snippet": "* Views of Inspiron 15 3535 ... * Set up your Inspiron 15 3535",
+       "title": "Inspiron 15 3535 Owner's Manual | Dell US",
+       "url": "https://www.dell.com/support/manuals/en-us/inspiron-15-3535-laptop/om_inspiron_15_3535/views-of-inspiron-15-3535?guid=guid-d3cb1479-5af9-4e2f-9a8b-416fc88c775d&lang=en-us"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.schaefer-shop.de",
+       "ref_id": "turn11search12",
+       "snippet": "The following table lists the memory specifications that are supported by your Inspiron 15 3535. ... NOTE: The option of two SoDIMM slots is not",
+       "title": "Inspiron 15 3535 Owner's Manual",
+       "url": "https://media.schaefer-shop.de/is/content/schaefershop/datenblatt/COP_40388508_0419B6B3-9925-4CFA-B2E4-9145C7760AFD.pdf#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.manualzz.com",
+       "ref_id": "turn11search4",
+       "snippet": "The following table lists the memory specifications that are supported by your Inspiron 15 3535. ... The following table lists the external ports and slots",
+       "title": "Inspiron 15 3535 Owner's Manual | AI Chat & PDF Download | Manualzz",
+       "url": "https://www.manualzz.com/doc/90077031/dell-inspiron-15-3535-owner-s-manual"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn11search13",
+       "snippet": "The following table lists the memory specifications that are supported by your Inspiron 15 3535. ... **NOTE:** The option of two SoDIMM slots is not",
+       "title": "Inspiron 15 3535 Owner's Manual",
+       "url": "https://device.report/m/ad4a8be104c22444ca16cb4c80688e20432722bdd6f2f341d19650ea33a3742a.pdf#page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "manualzz.com",
+       "ref_id": "turn11search5",
+       "snippet": "# Dell Inspiron 15 3535 Owner's Manual ... AMD Ryzen7 7730U. ... Using your fingertips, carefully spread apart the securing-clips on each end of the",
+       "title": "Inspiron 15 3535 Owner's Manual | AI Chat & PDF Download | Manualzz",
+       "url": "https://manualzz.com/doc/90077031/dell-inspiron-15-3535-owner-s-manual"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.manualowl.com",
+       "ref_id": "turn11search6",
+       "snippet": "# Dell Inspiron 15 3535 Owners Manual - Page 17 ... The following table lists the memory specifications of your Inspiron 15 3535. ... and",
+       "title": "Chipset, Operating system, Memory | Dell Inspiron 15 3535 | Owners Manual (Page 17)",
+       "url": "https://www.manualowl.com/m/Dell/Inspiron-15-3535/Manual/696970?page=17"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn11search7",
+       "snippet": "Option six AMD Ryzen7 7730U 15 W ... The following table lists the memory specifications of your Inspiron 15 3535. ... Using your fingertips, carefully",
+       "title": "DELL P112F006 Inspiron 15 3535 Laptop Owner's Manual",
+       "url": "https://device.report/m/f2379bf6f523f64174ae12d7bd22a26e0b8dc02aeef96fcedb7a935b3a442c31"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn11search8",
+       "snippet": "(Dell Technologies recommends Windows 11 Pro for business) ... 15.6-inch, FHD, 1920 x 1080, 120 Hz, anti-glare, non-touch, 45% NTSC, 250 nits, wide-viewing angle ...",
+       "title": "New Inspiron 15 Laptop | Dell USA",
+       "url": "https://www.dell.com/en-us/shop/dell-laptops/inspiron-15-laptop/spd/inspiron-15-3535-laptop?msockid=19cd222643816d69328c34c542926c2b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.kingston.com",
+       "ref_id": "turn11search9",
+       "snippet": "# Dell/Alienware - Inspiron 15 (3535) (DDR4) ... AMD Ryzen 7 7730U ... * Configurations up to 32GB can be reached using any combination of",
+       "title": "Arbeitsspeicher für Dell/Alienware - Inspiron 15 (3535) (DDR4) - Kingston Technology",
+       "url": "https://www.kingston.com/de/memory/search/model/108418/dell-alienware-inspiron-15-3535-ddr4"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.schaefer-shop.de",
+       "ref_id": "turn11search14",
+       "snippet": "For AMD® Athlon™ Gold 7220U, AMD® Ryzen3™ 7320U and AMD® Ryzen5™ 7520U:<br> ... The following table lists the external ports and slots of your Inspiron",
+       "title": "Inspiron 15 3535 Owner's Manual",
+       "url": "https://media.schaefer-shop.de/is/content/schaefershop/datenblatt/COP_40388508_0419B6B3-9925-4CFA-B2E4-9145C7760AFD.pdf#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dell.com",
+       "ref_id": "turn11search10",
+       "snippet": "Poniższa tabela zawiera szczegółowe informacje o procesorach obsługiwanych przez komputer Inspiron 15 3535. ... Typ | AMD Athlon Gold 7220U | AMD Ryzen3 7320U |",
+       "title": "Inspiron 15 3535 Owner's Manual | Dell Polska",
+       "url": "https://www.dell.com/support/manuals/pl-pl/inspiron-15-3535-laptop/om_inspiron_15_3535/procesor?guid=guid-b3979ab8-8e60-43bc-a12c-887df87391c9&lang=po-pl"
+      },
+      {
+       "type": "text_result",
+       "domain": "drivesolutions.com",
+       "ref_id": "turn11search11",
+       "snippet": "Processor | AMD Barcelo-U Refresh (Zen 3) Ryzen 7 7730U / 5 7530U / 3 7330U | Mendocino-U (Zen 2) Ryzen 5 7520U / 3",
+       "title": "Dell Inspiron 15 3000 (3535) Laptop / - Drive Solutions",
+       "url": "https://drivesolutions.com/upgrade/model/view/id/541003/"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.schaefer-shop.de",
+       "ref_id": "turn11search15",
+       "snippet": "# Specifications of Inspiron 15 3535 ... | Processor type | AMD Athlon Gold 7220U | AMD Ryzen3 7320U | AMD Ryzen3 7330U | AMD",
+       "title": "Inspiron 15 3535 Owner's Manual",
+       "url": "https://media.schaefer-shop.de/is/content/schaefershop/datenblatt/COP_40388508_0419B6B3-9925-4CFA-B2E4-9145C7760AFD.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn11youtube16",
+       "snippet": "# Inspiron 3535 | How to replace the RAM memory module ... Always back up your data of your disk ( on cloud or external",
+       "title": "Inspiron 3535 | How to replace the RAM memory module - YouTube",
+       "url": "https://www.youtube.com/watch?v=7twvxluceIs"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn11youtube17",
+       "snippet": "# Inspiron 15 3530 | How to replace the RAM memory modules ... Always back up your data of your disk ( on cloud or",
+       "title": "Inspiron 15 3530 | How to replace the RAM memory modules - YouTube",
+       "url": "https://www.youtube.com/watch?v=NjdPa1Va7Mg"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn11reddit18",
+       "snippet": "sure it's the 3535 cuz according to dell documentation it's supposed to have so-dimm slots ... \"NOTE: The option of two SoDIMM slots is not",
+       "title": "How do I install ram on the dell 15 3535?",
+       "url": "https://www.reddit.com/r/laptops/comments/195mua1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn11news22",
+       "snippet": "Intel Core i7-1355U (10 cores, 12 threads, up to 5.0GHz), 16GB DDR4 RAM, 512GB PCIe NVMe SSD, 15.6\" FHD (1920×1080) anti-glare WVA touchscreen, Intel Iris",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dbH17GbGkpSH5Yh22DueLg1FMx0PmWI5i4A-uB6QtUlm7LaxigD7-jStYQ_rLN_SjP5qS2ANoJMsS5NigtMdY_LTtNC26oZUKFqer91YLRLWvSOdtmL1LgsFyE0cNIgZ",
+       "title": "This Dell laptop deal is a steal for work and study - and I'm impressed with the specs for this price",
+       "url": "https://www.techradar.com/pro/this-dell-laptop-deal-is-a-steal-for-work-and-study-and-im-impressed-with-the-specs-for-this-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn11news23",
+       "snippet": "Display: 15.6-inchProcessor: AMD Ryzen 7-7730URAM: 16GBStorage: 1TB ... Most of Dell's super-budget machines are already sold out in the brand's Memorial Day sales but you",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/WbmMtHRkAgwKKo64we5bqT-845-80.jpg",
+       "title": "Dell has a big Memorial Day sale right now - here are the 8 best deals on laptops and gaming PCs",
+       "url": "https://www.techradar.com/computing/windows-laptops/dell-has-a-big-memorial-day-sale-right-now-here-are-the-8-best-deals-on-laptops-and-gaming-pcs"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn11news24",
+       "snippet": "This configuration of the Dell Inspiron 15 (3530) laptop is armed with an Intel Core i5-1334U processor and 32GB of RAM (which is a rarity",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fLMnyKdBkFRj5M6QFQrQxCD7EoFnMdi66T44aa4g_6fpuCXa-gBjW_wRr_Y-aTAW0QZVlDeeu-wYLhe6_YznYFa-FP_m1w431NBJCQKVo0B_HzFe1A4HTVmPT-oBUSzg",
+       "title": "This workhorse laptop with 32GB RAM isn't waiting for Amazon Prime Day, as it's now $300 off to help you clear work in time for the summer holidays",
+       "url": "https://www.windowscentral.com/hardware/laptops/this-workhorse-laptop-with-32gb-ram-isnt-waiting-for-amazon-prime-day-as-its-now-usd300-off-to-help-you-clear-work-in-time-for-the-summer-holidays"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn11news25",
+       "snippet": "We were genuinely surprised by the Dell 14 Plus, as it proved to be more than just a modest successor to the Dell Inspiron line,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NueXBNJVrA3T-n5y7Un0JfxLQAheFR6K0e7tkcgpGBLy0wARtVivYyV6jbmZtlnVdj0obwBVkDkYiEC8Nf1elpdw1oAXTxXFmWuL2So8oqlQRCXYh3VM1Md48miVsb09",
+       "title": "The best Dell laptop 2026",
+       "url": "https://www.techradar.com/news/the-best-dell-laptops"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn12view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "ncslb.com",
+       "ref_id": "turn12view1",
+       "snippet": "Total lines: 193",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kl6iojhBJJ1PqTZ6DSUUN-6gEBQGjpZJ-JfM2RqE236mUttwCp6z7NU936CAD3FCEO67RHgR_Z14rZ2qKsCIQP1BpAA5uDy2i4S7ejRYHyaR63xSUbXIktGkVw4cunMQ",
+       "title": "Dell Inspiron 15 3535 Ryzen 7 Touchscreen | NCS Lebanon",
+       "url": "https://ncslb.com/products/dell-inspiron-15-3535-amd-ryzen-7-7730u-16gb-ram-512gb-ssd-15-6-inch-fhd"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:dslr-zone.com \"Dell Inspiron 15 3535\" \"7730U\" ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:dslr-zone.com \"Dell Inspiron 15 3535\" \"7730U\"",
+       "site:ar-lb.com/products \"Dell Inspiron 3535\" 16GB",
+       "\"Dell Inspiron 15 3535\" \"$599\" Lebanon warranty sealed"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn13search0",
+       "snippet": "Dell Inspiron 15 3535 Operating System Windows 11 CPU AMD® Ryzen7™ 7730U (20 MB cache, 8 core, 16 threads, 2 GHz to 4.50 GHz, 15",
+       "title": "Dell Inspiron 15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/c0472e16-446f-4fd8-b7db-f6663d4c38ae"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn13search1",
+       "snippet": "(1.63 kgs) Weight Starting at 1.62 kg (3.57 lbs ) Brand New 1 Year Warranty SKU: DELLINS153535 Category: Laptops ... DELL Inspiron 15 3535 Business",
+       "title": "Dell Inspiron 15 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c0472e16-446f-4fd8-b7db-f6663d4c38ae"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn13search2",
+       "snippet": "Dell Inspiron 15 3535, Ryzen 7-7730U, 16GB RAM, 512GB NVMe, 15.6-inch FHD Touchscreen, Windows 11 Ryzen 7 | ITWorks Lebanon | $599 | View →",
+       "title": "Dell Inspiron 15 i7, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/83a2b525-e7ce-48fc-a52c-692b81b642c8"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn13search3",
+       "snippet": "Dell Inspiron 15 3535, Ryzen 7-7730U, 16GB RAM, 512GB NVMe, 15.6-inch FHD Touchscreen, Windows 11↓ 512GB Ryzen 7 | DSLR Zone | $599 | View",
+       "title": "Dell Inspiron 15 i7, 16GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/25854494-67fb-45b0-b26a-73ccfc35f425"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn13search4",
+       "snippet": "### Dell Inspiron 15 3535, i7-1355U, 16GB, 1TB, 15.6 FHD TouchScreen, Windows 11 ... 599 USD In stock",
+       "title": "Business Laptops at DSLR ZONE - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/dslr-zone.com/business-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn13search5",
+       "snippet": "Dell Inspiron 15 3535, AMD Ryzen 7 7730U, 16GB RAM, 512GB SSD, 15.6-inch FHD Touchscreen, Windows 11↓ 512GB | NCS Technologies | $599 | View",
+       "title": "Dell Inspiron 15 Ryzen 7, 16GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c6630c7e-4605-4bda-a615-5541962ca0ea"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.agtlb.com",
+       "ref_id": "turn13search6",
+       "snippet": "# Dell Inspiron 15 3535, Ryzen 7-7730U, 16GB, 512GB nvme, 15.6-inch FHD Touchscreen, Windows 11 ... 599 $ ... 1-Year Warranty",
+       "title": "Dell Inspiron 15 3535, Ryzen 7-7730U, 16GB, 512GB nvme, 15.6-inch FHD Touchscreen, Windows 11 - AGT Computers",
+       "url": "https://www.agtlb.com/product/dell-inspiron-15-3535-ryzen-7-7730u-16gb-512gb-nvme-15-6-inch-fhd-touchscreen-windows-11/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.agtlb.com",
+       "ref_id": "turn13search7",
+       "snippet": "Dell Inspiron 15 3535 Intel® Core™ i7-1355U 16GB 1TB Nvme 15.6-inch FHD – Touchscreen Intel® Iris™ Xe Graphics Windows 11 Brand New Open Box 1-year",
+       "title": "BUSINESS Archives - AGT Computers",
+       "url": "https://www.agtlb.com/product-category/laptops/business-laptops/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn13search8",
+       "snippet": "Dell Inspiron 15 3535, Ryzen 7-7730U, 16GB RAM, 512GB NVMe, 15.6-inch FHD Touchscreen, Windows 11",
+       "title": "Dslr Zone Shop – Cameras, Laptops, Gaming & More in Lebanon",
+       "url": "https://www.dslr-zone.com/dslr-zone-shop/page/6/?ttclid=E_C_P_CuUBKudOhoN2YOJIgnqtE7IQBDYuAXijU_72RE6kE1rU9KtV-nbPa59-FWcOSsks8KaEssC4o-XPPzzEu6RnUYGz8kD9AvW4CVz_OMG4P5OVg9hWvGPgderHLrYK0ipAbQ6m4FcUdUPWUCXhO9koAwhnz4Fev8ePVoCEHT35AglKKbFZvmtKFUKPzULub0Mq_JpkZ7jg5W8duE33OwOm-9HlV614mNoIUzxdY696RXst_EPGSoYNjRMqA2nuYRF4mKM9orhzBaY1DVmG3uJG3C6Gn3po6bf9qPXoZ61Dm_BSKYtGwkpp-hIEdjIuMA"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn13search9",
+       "snippet": "View this laptop on TechZone Lebanon → ... Dell Inspiron 15 3535, Ryzen 7-7730U, 16GB, 512GB nvme, 15.6-inch FHD Touchscreen, Windows 11↓ 512GB | Technomedia",
+       "title": "Dell Inspiron 15 16GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/25d1b253-8814-4342-8ee0-74cb6fed0465"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn13search10",
+       "snippet": "* Image: DELL INSPIRON 15 3535 RYZEN 7 7730U VGA RADEON 15.6” FHD TOUCHSCREEN ... USD 599",
+       "title": "15' - Laptops, Tablets, Computers for sale in Chiyah | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/chiyah/q-15%27/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn13search11",
+       "snippet": "* Image: Dell Inspiron 15 3535 Ryzen 7 7730U 15.6-Inch Touchscreen Laptop (Open ... USD 599",
+       "title": "15 - Laptops, Tablets, Computers for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/q-15/?page=2"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "psref.lenovo.com",
+       "ref_id": "turn14view0",
+       "snippet": "Total lines: 361",
+       "title": "PSREF\nProduct Specifications\nReference\nIdeaPad Sli",
+       "url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IRH10/IdeaPad_Slim_3_15IRH10_Spec.PDF?v=8a75174d-7d72-48dd-a511-fcec8113b011#page=2"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll recheck new-only listings under $700 and pay close attention to the exact RAM configuration, warranty, and whether the advertised price includes VAT."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:33:53.995Z",
+     "received": "2026-12-05T14:35:57.056Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Give me your single best pick for him, with the price and where to buy it.",
+   "reply": "**My pick: Lenovo IdeaPad Slim 3 15IRH10** with Core i5-13420H, 16 GB RAM, and 512 GB SSD. It’s **$669 including tax at PC and Parts**. [Buy from PC and Parts](https://pcandparts.com/product/lenovo-ideapad-slim-3-83k100c1dp-i5-16gb-512gb-ssd-15-3-tax-included/)\n\nOne detail to confirm before ordering: this listing says **no operating system**, so ask for the total with licensed Windows installed. Its RAM tops out at 24 GB, which is a compromise for VM use, but it’s the best fit I found under $700 that meets your new-only requirement.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:35:57.123Z",
+   "replied_at": "2026-12-05T14:36:11.974Z",
+   "searches": 0,
+   "events": [],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:35:57.123Z",
+     "received": "2026-12-05T14:36:11.974Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:32:14.058Z",
+ "finished": "2026-12-05T14:36:12.007Z"
+}

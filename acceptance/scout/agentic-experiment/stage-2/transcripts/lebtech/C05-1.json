@@ -1,0 +1,178 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "C05",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Hi, I need a tablet in Lebanon for taking handwritten notes at uni. Something with a pen. What do you suggest?",
+   "reply": "Here are some tablets that come with a stylus for handwritten notes. What’s your budget?\n[Under $300]\n[$300-600]\n[$600+]\nBrowse all tablets → https://lebtechlb.com/tablets",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:03:05.327Z",
+   "replied_at": "2026-12-05T16:03:18.553Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 1
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:03:05.327Z",
+     "received": "2026-12-05T16:03:18.553Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Up to $500 at first. I'd like the pen to come in the box. Budget up to $500. What can you find?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:03:35.466Z",
+   "replied_at": "2026-12-05T16:03:49.847Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:03:18.606Z",
+     "received": "2026-12-05T16:03:35.437Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:03:35.466Z",
+     "received": "2026-12-05T16:03:49.847Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "What about a basic iPad with an Apple Pencil? What would that cost in Lebanon?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:04:08.542Z",
+   "replied_at": "2026-12-05T16:04:22.139Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:03:49.873Z",
+     "received": "2026-12-05T16:04:08.527Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:04:08.542Z",
+     "received": "2026-12-05T16:04:22.139Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Forget the iPad. Pen in the box, and keep it under $400 please.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:04:37.425Z",
+   "replied_at": "2026-12-05T16:04:50.914Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:04:22.164Z",
+     "received": "2026-12-05T16:04:37.406Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:04:37.425Z",
+     "received": "2026-12-05T16:04:50.914Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Okay, which single tablet should I buy? Give me the price and the shop link.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:05:04.518Z",
+   "replied_at": "2026-12-05T16:05:18.166Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:04:50.939Z",
+     "received": "2026-12-05T16:05:04.496Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:05:04.518Z",
+     "received": "2026-12-05T16:05:18.166Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [
+  "turn 2: sent again in the same conversation after error",
+  "turn 3: sent again in the same conversation after error",
+  "turn 4: sent again in the same conversation after error",
+  "turn 5: sent again in the same conversation after error"
+ ],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T16:03:05.291Z",
+ "finished": "2026-12-05T16:05:18.173Z"
+}

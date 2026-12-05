@@ -1,0 +1,516 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "S16",
+ "run": 1,
+ "language": "arabizi",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Fik tla'ili smart TV 55 inch 4K b lebnen, taht el 500$?",
+   "reply": "Eh, la2etlak haydol b Lebnen, kellon **55 inch, 4K w Smart TV** ta7t el $500:\n\n- **TCL 55P6L — $377** 3and Afif Itani. Fiha **Google TV**, fa option mni7a iza baddak apps metel YouTube w Netflix. [Shouf el se3er w el ma7allet](https://lebtechlb.com/product/45931454-cc5a-42dc-bd11-b397f0bf57c2).\n- **Samsung U8000H — $394** 3and Mojitech, 7asab mo2aranet el as3ar. Crystal UHD w Smart TV; option iza btfaḍḍel Samsung. [Shouf el listing](https://lebtechlb.com/tvs).\n- **Samsung U8000F — $369** 3and Beytech, 7asab آخر se3er la2eito men nos Teshreen el tene. Hayde kamen Crystal UHD w بتستعمل Tizen. [Shouf el se3er w el ma7allet](https://soukcompare.com/p/154127-samsung-ua55u8000f-tv-led-55-4k-uhd-smart).\n\n**Ana bmayyel lal TCL 55P6L** iza baddak Google TV w se3er mni7. 2abl ma teshtere, 2akked ma3 el ma7al el stock, el kafele, w iza el se3er byeshmal VAT w delivery—khsousan la2anno el as3ar momken تتغيّر.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:27:22.877Z",
+   "replied_at": "2026-12-05T14:27:50.867Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon 55 inch 4k smart tv price TCL Hisense 55 2026 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon 55 inch 4k smart tv price TCL Hisense 55 2026",
+       "site:ayoubcomputers.com 55 4k smart tv Lebanon",
+       "site:khouryhome.com 55 4k smart tv price Lebanon",
+       "Lebanon 55 inch 4k google tv under 500 price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "S90H 55-inch 4K OLED TV (2026): was $1597.99 now $1197.99 A more affordable OLED for bright rooms, the Samsung S90H's glare-free screen eliminates reflections better",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JVzEdgkF1-rQywuIJCoxBvoxHey0d6pjwm5aEDRq7u9Kbt74aU92miAZiFitJvPf614qqRlcRIAWUVY0EyqqkfM9NsNzcrEGhopWgQkM-xZRcrdTC6kEwHBaTLeeC1i0",
+       "title": "These 4 TVs are some of the best I've tested in 2026 - and they all have a deal on Cyber Monday",
+       "url": "https://www.techradar.com/televisions/these-4-tvs-are-among-the-best-ive-tested-in-2026-and-have-great-cyber-monday-deals-dont-miss-your-chance-to-save-on-lg-and-samsung-oled"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "❌You're on a budget: The QN90F comes with a fairly steep price tag, and you'll save money by opting for a Hisense or TCL alternative.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fwuQ_aWV48zbDmpUzeGoOFvcRjQVd9jkJAVRHpsv2qhsfn_AGWigH4FQBALGUsh5P9PdZERBuYRpVdr62J-hxyTR1IzSKa-c3nJSdlNcXBTiZf6J28ByNWek6h3uUoOU",
+       "title": "The best TVs for sport for all budgets",
+       "url": "https://www.techradar.com/best/tvs-for-sport"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "Screen size: 55-, 65-, 75-, 85-, 98-inch | Resolution: 4K | Panel type: SQD mini-LED | Smart TV: Google TV | HDR: Dolby Vision, HDR10+,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/B3IN_2hjoHsXUmnRxc8Ww3wpIaADgHJIA8FeRpF3yKtBNtT1cTy9yaORmDqvsAdSKIEve0R51WA4iLSQ7hQBR-k-Qcgk-W80f7EoO19HGt_OlaP3yh90BEUwQ_cMvVqz",
+       "title": "The best gaming TV {year}",
+       "url": "https://www.techradar.com/best/the-best-gaming-tv-in-australia-year-tvs-for-ps5-and-xbox-series-x"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news15",
+       "snippet": "55\" U7 Mini-LED ULED 4K UHD Google TV: was $1297.99 now $597.99 This 4K Google TV is a brilliant pick for gaming, as it boasts",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Pubm4ORkfPOIN_Ew60e0sUbHZ0LEO_VgRy4pyNXNCbBeeHKS87Ns8femGG9cVOK4hscU5Be5ccBODfRUT9CyK6Qu1OKtGV9UA84bRoqmaLF70SOl1B5HMELjcbxmFmg9",
+       "title": "We found the 70+ biggest Cyber Monday 2026 deals for Android users - cheap phones, discounted accessories, Chromebooks, and more to buy before the sales end today",
+       "url": "https://www.androidcentral.com/phones/black-friday-2026-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news16",
+       "snippet": "Resolution: 3,840 x 2,160 | HDR: Dolby Vision, HDR10, HLG | Refresh rate: 120Hz | TV software: Google TV | HDMI ports: 4x HDMI 2.1,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/P2LsYZIaqfJ0thMyw3vRIN36mh9vgkJlXb-xWenEsXC82B0ipRJsvdQ0XzrBSSAOLMuHIq55sgBam11OvhcRrAzU_vMNS9aQ5RxI1CIdltdQYtNVLB6QU5GRGXoCrN6t",
+       "title": "These are the 3 best 43-inch TVs we've tested for when you're tight on space",
+       "url": "https://www.tomsguide.com/best-picks/best-43-inch-tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn0news17",
+       "snippet": "It's also a great gaming TV, with 4K/144Hz, VRR and ALLM support, while its built-in speakers sound better than most at this price. ... [Image",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3u2buM2JA9iqOHtOUX4q-od3oIqUmp1z21Jr--NidDYG2971UckUkF0dKz4VznMwJHLZpjC-Rfmv2C6oER0ALJlns_JwD7rAAM5OlaXwQOUJNxRHTsNCcriSNRT4bL4M",
+       "title": "I've tested TVs for 20 years - these five 65-inch models are my top Cyber Monday picks, with prices from just £699",
+       "url": "https://www.whathifi.com/tv-home-cinema/televisions/ive-tested-tvs-for-20-years-these-five-65-inch-models-are-my-top-cyber-monday-picks-with-prices-from-just-gbp699"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Compare Mojitech cheapest of 26 shops+25 Samsung Samsung 50″ Crystal UHD U8000H 4K Vision AI Smart | UA50U8000HUXTW 50\"$340 compare 26 Cheapest of 26 ·",
+       "title": "All TVs in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/tvs"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search1",
+       "snippet": "In stock, ready to ship · Ships across Lebanon in 3 days ### TCL 55P6L 55-inch 4K HDR Google TV",
+       "title": "4K LED Television – Shop online in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/c/4k-led-television"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "Hisense 65\" 4K UHD A6500N Series DLED Certified Google TV | 65A6500N↑ 65\" | Technodel | $500 | View → ... ## Similar tvs around",
+       "title": "Hisense A6500n 55\" Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/016d5b72-1268-4a54-863c-5e227261b14c"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "# TCL 55″ LED UHD 4K Smart Google TV | 55P6L As of 4 Nov 2026, the TCL P6l 55\" costs from $387 at Afif",
+       "title": "TCL P6l 55\" Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6ae05e50-33b1-4ca8-a7db-7822d262a80a"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "Image: TCL 55″ 4K UHD Smart Google TV | 55P6L | 2-Year Warranty ... As of 30 Nov 2026, the TCL P6l 55\" costs from",
+       "title": "TCL P6l 55\" - Compare 9 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/45931454-cc5a-42dc-bd11-b397f0bf57c2"
+      },
+      {
+       "type": "text_result",
+       "domain": "antoinekhabbaz.com",
+       "ref_id": "turn0search5",
+       "snippet": "Image: JVC LT-55NQ7225 55-inch QLED 4K TV | Lebanon ... The JVC LT-55NQ7225 combines a 55-inch QLED screen, 4K UHD resolution and Google Smart TV",
+       "title": "JVC LT-55NQ7225 55-inch QLED 4K TV | Lebanon",
+       "url": "https://antoinekhabbaz.com/tv-video/1128-jvc-55-qled-google-smart-tv-frameless-4k-uhd.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search6",
+       "snippet": "TCL, 55 inch UHD 4K Smart TV (2026) - 55P6L ... # TCL, 55 inch UHD 4K Smart TV (2026) - 55P6L",
+       "title": "TCL, 55 inch UHD 4K Smart TV (2026) - 55P6L price in Lebanon - Youneselectric",
+       "url": "https://www.bromlebnen.com/tcl/tcl-55-inch-uhd-4k-smart-tv-2026-55p6l-p619457"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search7",
+       "snippet": "# 55-inch TV price in Lebanon (December 2026) ... 21 TCL SQD MINI LED 55\" 4K SMART Sold by 2 stores · cheapest at Abed",
+       "title": "55-inch TV Price in Lebanon (Dec 2026) — All Models Compared",
+       "url": "https://onesouqlb.com/guides/55-inch-tv-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn0search8",
+       "snippet": "Image: Haier 55\" QLED 4K Google TV 120Hz 1 / 3 ... ≈ 35,710,500 LBP Cash on delivery Delivery across Lebanon within 3 days ...",
+       "title": "Haier 55 inch 4K QLED Google TV Price Lebanon | IT Promax",
+       "url": "https://itpromax.store/en/p/haier-55-qled-4k-google-tv-120hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search9",
+       "snippet": "In stock, ready to ship · Ships across Lebanon in 3 days ... ### TCL 55T6D 55-inch QLED 4K Google TV",
+       "title": "QLED Television – Shop online in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/c/qled-television"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "TCL 55P6L LED 4K UHD Smart Google TV price comparison in Lebanon (November 25, 2026)",
+       "title": "TCL 55P6L LED 4K UHD Smart Google TV Price in Lebanon — $377",
+       "url": "https://onesouqlb.com/product/120922-tcl-55p6l-led-4k-uhd-smart-google-tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search11",
+       "snippet": "16 Samsung QLED Q6F 4K Smart TV 55\" يبيعه متجرين · الأرخص عند LordCell · فرق يصل إلى ‎$120 بين المتاجر · انخفض 20% مؤخرًا",
+       "title": "سعر تلفزيون 55 بوصة في لبنان (كانون الأول 2026)",
+       "url": "https://onesouqlb.com/ar/guides/55-inch-tv-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "masdarleb.com",
+       "ref_id": "turn0search18",
+       "snippet": "<tr><th>المنتج</th><td>Samsung Micro RGB R85H 65&amp;#8243; 4K Vision AI Smart TV 2026 (MRA65R85HAUXTW</td></tr> ... Generated 2026-11-07 14:35:35 · Masdar Lebanon",
+       "title": "Document",
+       "url": "https://masdarleb.com/products/13249/pdf/spec?lang=ar#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "mkt-content.jarir.com",
+       "ref_id": "turn0search19",
+       "snippet": "4K LED ... Hisense 55” Smart TV ... صورة تلفزيون Hisense 55\" QLED TV مع ملصق 2025، يظهر على الشاشة لاعبو كرة قدم، وأسفل الصورة",
+       "title": "التلفزيونات الذكية",
+       "url": "https://mkt-content.jarir.com/pdf/jarir-shopping-guide-march-may-2026.pdf#page=32"
+      },
+      {
+       "type": "text_result",
+       "domain": "gdx-assets.costco.com",
+       "ref_id": "turn0search20",
+       "snippet": "**Model name:** 55QD75SFC ... | | Screen Resolution | 4K UHD | ... | **SMART TV** | | | ... ©2026 Hisense USA, All rights",
+       "title": "# Hisense\n## QD7 Series Hi-QLED Fire TV\n### Techni",
+       "url": "https://gdx-assets.costco.com/adobe/assets/urn%3Aaaid%3Aaem%3Ada96ed38-8628-438e-8d1a-9fe9f94e2f1b/original/as/4201013692-Specifications.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube21",
+       "snippet": "55″ QD-Mini LED TV, 4K (3840×2160), 144Hz, DCI-P3 94%, 178° Viewing Angle, MEMC 4K 120Hz ... Google TV, Quad A73, Mali-G52, 3GB RAM, 32GB Storage",
+       "title": "Xiaomi TV S Pro Mini LED 55″ 2026 - YouTube",
+       "url": "https://www.youtube.com/watch?v=30DNJJH1u4c"
+      },
+      {
+       "type": "text_result",
+       "domain": "framestrapimaster.blob.core.windows.net",
+       "ref_id": "turn0search22",
+       "snippet": "Product description: Skyworth Led TV50SUC8300 Smart 4k ... **Price: 6,190,000 L.L** ... Product description: Tcl Led TV 55\" UHD 55P615 Smart",
+       "title": "# Television Offers – MyCLUB Cashback",
+       "url": "https://framestrapimaster.blob.core.windows.net/assets/images/29102021_leb_savingsleaflet_pdf_f05fa32687.pdf#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.ctfassets.net",
+       "ref_id": "turn0search23",
+       "snippet": "| 3 | Right | Arrow QLED Smart 4K Google TV | 55\" | 1449 | **1099** | ... - **Geepas 55\":** Android TV, 4K",
+       "title": "# Othaim Electronics – Television Offers",
+       "url": "https://assets.ctfassets.net/l7jj78cw6vpe/6Ncp2ahLdlCPq7OojcsZFK/49c15771d08f0dfa3f392b37a5057c81/001-Cover.pdf#page=47"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.milloo.me",
+       "ref_id": "turn0search24",
+       "snippet": "Middle-right product panel: Hisense 65” QLED UHD 4K SMART VIDAA with beach image on TV screen, feature icons stacked vertically, app/service badges on the TV",
+       "title": "TECH TO SCHOOL",
+       "url": "https://assets.milloo.me/IT/catalogues/b51f63c0ec7ab23c35043581f1fd4b884887e4dce6b5eaef69ff103e5143ee3d/3c9a3244db1b30eb825aac5facdb5a24f7f39bb841e37b91d964d11be1a5521c/catalogue.pdf#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "My friend got this today TCL LED 65″ 4K SMART GOOGLE TV , as its on sale for 500$ ... I have the C835 55",
+       "title": "Best TVs in Lebanon: $500-$1400 Range",
+       "url": "https://www.reddit.com/r/lebanon/comments/18mserw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn0news26",
+       "snippet": "Best 55-inch TVs 2026: 4K HDR OLED, Mini LED and LCD sets, tried and tested ... 5th November 2025We have completely overhauled our recommendations: the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SzARuFqVso53g-SPiJKtyP5WMEclvqat78EirIxmryCMpr6pFD__3D-TZtunPqUsPgEeQMdUmsifhiRKBgD5GYvb4ZTydKe0xwvVne2IppEI9ZWiubSvAz8egJS80vmq",
+       "title": "Best 55-inch TVs 2026: 4K HDR OLED, Mini LED and LCD sets, tried and tested",
+       "url": "https://www.whathifi.com/best-buys/best-55-inch-tvs-great-value-4k-smart-tvs"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news27",
+       "snippet": "The best 55-inch 4K TVs for all budgets, all tested by our experts ... If you're on the hunt for a bargain 55-inch TV that",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/g2Hnjk0GvQ6f8b75w1vXX2X34WHPqQf_UKT-WjpcxzW8rOnpyK-hmCbmEf6AW1BBUl0Zql8hCngr6BY_SMuK27o5PYqUIzieYPGzJOZgYvr2omRdMRsV4TMEueNg07J-",
+       "title": "The best 55-inch 4K TVs for all budgets, all tested by our experts",
+       "url": "https://www.techradar.com/best/55-inch-4k-tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news28",
+       "snippet": "Amazon Ember 4-Series review: Price & availability ... In 4K Blu-rays, I noticed a few issues with motion handling and color accuracy; however, when I",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mQkzWZwuCCD4jI9km_FBJTShkhRpfMheSEBZhlXRdLC4K1BgN7eVd9ZObdqRIPqozS5fdSfwSOmgDeR6MwUxN3ozC61qZ5F0BqygKQt2M4lc4G1R0tXA_f8EhekMorA2",
+       "title": "I tested the ultra-affordable Amazon Ember 4-Series TV and I wasn't disappointed - here's how it stacks up",
+       "url": "https://www.tomsguide.com/tvs/amazon-ember-4-series-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news29",
+       "snippet": "The 55-inch TCL QM6K is loaded with features and supports every single HDR format. ... The TCL QM6K may not be the final word in",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/x-QCB8NOimq6S0xgdRIlUh3j9gvGgwLTPwTVcNFkSBAGKZpur9FliAwYOMSSrd4nFf4HeJygpuLOul9OOESj1bKJW1cmxHEYzs9vX89V86nNEb905D5vop-or733nP7B",
+       "title": "The best TVs under $500 in 2025",
+       "url": "https://www.tomsguide.com/best-picks/best-tvs-under-dollar500"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "I have seen a lot of smart tvs ads online and all of them say that we can watch netflix, youtube, etc.. ... Wen 1000$",
+       "title": "Smart tvs",
+       "url": "https://www.reddit.com/r/lebanon/comments/1meqxyi"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit33",
+       "snippet": "abed tahan is making offers on TCL for cheap, good brand, got my mother one in 2016 and still works flawless, check abed tahan facebook",
+       "title": "Decent off-brand smart TV's in the 150-200$ budget",
+       "url": "https://www.reddit.com/r/lebanon/comments/183sstx"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube34",
+       "snippet": "# TV Recommendations - September 2026 ... In this new episode of our TV recommendations series, we've discussed TV models that we think offer the",
+       "title": "TV Recommendations - September 2026 - YouTube",
+       "url": "https://www.youtube.com/watch?v=GxkYcIq6DEs"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit35",
+       "snippet": "Trying to finish my living room upgrade and I’m pretty much settled on the 55” Hisense QD7. ... * Rtings - TV Yearly Price Cycle",
+       "title": "Should I buy the Hisense 55” QD7?",
+       "url": "https://www.reddit.com/r/4kTV/comments/1vh2rq8/should_i_buy_the_hisense_55_qd7/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit36",
+       "snippet": "| **TCL QLED 4K TV** | | | ... | Xiaomi Smart TV X Series (55”) | 55\" | USD 521 | ... **Hisense** ...",
+       "title": "Help me choose a TV!",
+       "url": "https://www.reddit.com/r/Televisions/comments/1wht3bt/help_me_choose_a_tv/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit37",
+       "snippet": "I'm looking for a budget 55\" Mini LED TV, and everything seems to be pointing to a choice between the QM7K ($750) and U7SG ($650).",
+       "title": "TLC QM7K 55\" ($750) vs. Hisense U7 ($650) vs. wait for a better sale",
+       "url": "https://www.reddit.com/r/4kTV/comments/1vfsgww/tlc_qm7k_55_750_vs_hisense_u7_650_vs_wait_for_a/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"55P6L\" \"$\" site:com.lb ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"55P6L\" \"$\" site:com.lb",
+       "\"55P6L\" \"377\" TCL Lebanon",
+       "\"55\" \"QLED\" \"TCL\" \"$\" Lebanon 55S5K",
+       "\"UA55U8000FUXTW\" price Lebanon 55"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "# Samsung TV 55 Inch Smart TV, Crystal, 4K -UA55U8000FUXTW ... ## The lowest price in Lebanon is $369, at Beytech",
+       "title": "Samsung U8000F 55\" Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/cd3f89d6-655a-44fb-b147-8bab38e27fb0"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "Listed as: Samsung 55\" Crystal UHD U8000F 4K Tizen OS Smart TV | UA55U8000FUXTW ... ## The lowest price in Lebanon is $360, at Sawli",
+       "title": "Samsung U8000F 55\" - Compare 18 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/fd88cea6-3f28-4480-911b-b33c016b18b6"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search2",
+       "snippet": "As of 30 Nov 2026, the TCL P6l 55\" costs from $377 at Afif Itani & Sons to $445 across 9 shops in Lebanon.",
+       "title": "TCL P6l 55\" - Compare 9 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/45931454-cc5a-42dc-bd11-b397f0bf57c2"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn1search3",
+       "snippet": "The lowest price for SAMSUNG UA55U8000F TV LED 55 4K UHD Smart in Lebanon today is $369 (≈ 33,026,000 LBP) at Beytech, compared across 6",
+       "title": "SAMSUNG UA55U8000F TV LED 55 4K UHD Smart price in Lebanon: $369, compare 6 shops | SoukCompare",
+       "url": "https://soukcompare.com/p/154127-samsung-ua55u8000f-tv-led-55-4k-uhd-smart"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "The lowest price for TCL 55P6L LED 4K UHD Smart Google TV in Lebanon today is $377 (≈ 33,742,000 LBP) at Afif Itani, compared across",
+       "title": "TCL 55P6L LED 4K UHD Smart Google TV Price in Lebanon — $377",
+       "url": "https://onesouqlb.com/product/120922-tcl-55p6l-led-4k-uhd-smart-google-tv"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search5",
+       "snippet": "Compare Mojitech cheapest of 26 shops+25 Samsung Samsung 50″ Crystal UHD U8000H 4K Vision AI Smart | UA50U8000HUXTW 50\"$340 compare 26 Cheapest of 26 ·",
+       "title": "All TVs in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/tvs"
+      },
+      {
+       "type": "text_result",
+       "domain": "soukcompare.com",
+       "ref_id": "turn1search6",
+       "snippet": "Samsung UA55U8000FUXTW 55″ Crystal UHD U8000F 4K Smart TV (2025)",
+       "title": "سعر SAMSUNG UA55U8000F TV LED 55 4K UHD Smart في لبنان: $369، قارن 6 متاجر | SoukCompare",
+       "url": "https://soukcompare.com/ar/p/154127-samsung-ua55u8000f-tv-led-55-4k-uhd-smart"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search7",
+       "snippet": "The lowest price for Samsung Crystal UHD U8000H 55\" in Lebanon today is $359 (≈ 32,131,000 LBP) at Ayoub Computers, compared across 6 Lebanese stores",
+       "title": "Samsung Crystal UHD U8000H 55\" Price in Lebanon — $359",
+       "url": "https://onesouqlb.com/product/1619-samsung-crystal-uhd-u8000h-55"
+      },
+      {
+       "type": "text_result",
+       "domain": "vormod.com",
+       "ref_id": "turn1search8",
+       "snippet": "Delivery across Lebanon. ... SKU: UA55U8000FUXTW Categories: Large Home Appliances, Televisions Tags: #tv, #vormodblackfridaydeal, samsung Brand: Samsung ... # Samsung 55″ Crystal UHD U8000F 4K",
+       "title": "Samsung 55-Inch Crystal UHD U8000F 4K Smart TV - Vormod Lebanon",
+       "url": "https://vormod.com/product/samsung-55-inch-crystal-uhd-u8000f-4k-smart-tv/"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search9",
+       "snippet": "13 TCL 55P6L LED 4K UHD Smart Google TV Sold by 2 stores · cheapest at Afif Itani · −3% recently from$377 ... TCL TV",
+       "title": "TCL TV Price in Lebanon (Dec 2026) — All Models Compared",
+       "url": "https://onesouqlb.com/guides/tcl-tv-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn1search10",
+       "snippet": "UA55U8000FUXTW",
+       "title": "55\" Crystal UHD U8000F 4K Smart TV (2025) | Samsung Lebanon",
+       "url": "https://www.samsung.com/lb/tvs/uhd-4k-tv/u8000f-55-inch-crystal-uhd-4k-smart-tv-ua55u8000fuxtw/"
+      },
+      {
+       "type": "text_result",
+       "domain": "najemstarcall.com",
+       "ref_id": "turn1search11",
+       "snippet": "Image: 55 inch Samsung Crystal UHD U8000F 4K Smart TV | UA55U8000FUXTW 7",
+       "title": "Samsung 55 inch Crystal UHD U8000F 4K Smart TV | Official | Lebanon",
+       "url": "https://najemstarcall.com/product/55-inch-samsung-crystal-uhd-u8000f-4k-smart-tv/"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search12",
+       "snippet": "| UA65U8000FUXTW And/or UA55U8000FUXTW | Free 6 months subscription on Watch IT.",
+       "title": "# Terms and Conditions | الشروط والأحكام",
+       "url": "https://images.samsung.com/is/content/samsung/assets/levant/terms-and-conditions/deals/11052026-World-cup-TCs-v2.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search13",
+       "snippet": "| UA65U8000FUXTW And/or UA55U8000FUXTW | Free 6 months Watch IT subscription |",
+       "title": "# Terms and Conditions | الشروط والأحكام",
+       "url": "https://images.samsung.com/is/content/samsung/assets/levant/terms-and-conditions/deals/05062026StreamPassTCs.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search14",
+       "snippet": "| UA65U8000FUXTW And/or UA55U8000FUXTW | Free 6 months subscription on Watch IT and World Cup TOD pass.",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/levant/terms-and-conditions/deals/World-Cup-terms-and-conditions-all-promotions-selv.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search15",
+       "snippet": "| UA65U8000FUXTW And/or UA55U8000FUXTW | Free 6 months subscription on Watch IT and World Cup TOD pass.",
+       "title": "## Product Subscription Offers",
+       "url": "https://images.samsung.com/is/content/samsung/assets/levant_ar/terms-and-conditions/deals/World-Cup-terms-and-conditions-all-promotions-selv.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search16",
+       "snippet": "UA55U8000FUXTW",
+       "title": "• These Terms and Conditions for Samsung Promotion",
+       "url": "https://images.samsung.com/is/content/samsung/assets/levant_ar/terms-and-conditions/deals/JOSamsungWeekTermsandConditionsv1.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search17",
+       "snippet": "| UA55U8000FUXTW And/or UA50U8000FUXTW | Free three (3) months Shahid subscription + double Samsung Reward points and 50% extra on redeemed points with a maximum",
+       "title": "## Offer Package – Samsung Promotion",
+       "url": "https://images.samsung.com/is/content/samsung/assets/levant/terms-and-conditions/deals/JOSamsungWeekTermsandConditionsv1.pdf#page=2"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح فتّش على موديلات 55 إنش 4K متوفّرة بلبنان تحت الـ500$، وقارن الأسعار والمواصفات الأساسية."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:27:22.877Z",
+     "received": "2026-12-05T14:27:50.867Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:27:22.841Z",
+ "finished": "2026-12-05T14:27:51.238Z"
+}

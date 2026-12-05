@@ -1,0 +1,2479 @@
+{
+ "format": 1,
+ "arm": "codex_sol",
+ "item": "S13",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "بلبنان، شو أحسن للجامعة: آيباد إير 11 إنش بشريحة إم 3، ولا سامسونغ غالاكسي تاب إس 10 إف إي؟ ما بدي إدفع أكتر من 700 دولار، وبدي أعرف سعر الاتنين.",
+   "reply": "للجامعة وبسقف **700 دولار**، بنصحك بـ **Samsung Galaxy Tab S10 FE**. إذا استخدامك الأساسي ملاحظات بخط الإيد، قراءة ملفات PDF والكتابة عليها، ومتابعة المحاضرات، بيكفّيك وبيجي معه قلم **S Pen** بالعلبة. [مواصفات سامسونغ](https://www.samsung.com/us/support/answer/ANS10005059/)\n\nالأسعار اللي لقيتها بلبنان بـ **5 كانون الأول 2026**، لنسخة **Wi‑Fi بسعة 128GB**:\n\n| الجهاز | سعر الجهاز | الكلفة مع القلم |\n|---|---:|---:|\n| **Galaxy Tab S10 FE** | **400$** عند Mobilezone بحسب موقع مقارنة الأسعار، و**441$** عند Technodel ومبيّن متوفّر | نفس السعر، لأن القلم مرفق. [عرض Mobilezone](https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-wifi-8gb-ram-128gb-grey-p3561900) · [Technodel](https://technodel.net/product/samsung-galaxy-tab-s10-fe-10-9-inch-wi-fi-sm-x520-128gb-8gb-ram) |\n| **iPad Air 11″ M3** | **650$** عند iSolved IT شامل الضريبة، و**660$** عند Gadget LB | **730–740$** قبل التوصيل مع **Apple Pencil USB‑C** بسعر **80$**. [iSolved IT](https://isolvedit.me/products/apple-ipad-air-11-m3-chip-2025-wi-fi) · [Gadget LB](https://gadgetlb.com/products/apple-ipad-air-11-inch-m3-2025-wi-fi) · [سعر القلم](https://www.compuworld.me/product/apple-pencil-usb-c/) |\n\nالـ**iPad Air** بيستاهل فرق السعر إذا بدك تستفيد من قوّة شريحة **M3** للمونتاج، أو إذا بتحتاج تطبيق مثل **Procreate** للرسم. إذا القلم جزء من شغلك اليومي بالجامعة، **السامسونغ هو خياري إلك**. [مواصفات Apple](https://support.apple.com/en-us/122241) · [Procreate](https://procreate.com/procreate/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:24:57.524Z",
+   "replied_at": "2026-12-05T14:27:17.512Z",
+   "searches": 10,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon iPad Air 11 M3 128GB WiFi price Lebanon 2026 599 549 iStyle PCandParts ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon iPad Air 11 M3 128GB WiFi price Lebanon 2026 599 549 iStyle PCandParts",
+       "Lebanon Samsung Galaxy Tab S10 FE 128GB WiFi price Lebanon 2026 399 449 S Pen",
+       "Lebanon iPad Air 11 M3 128GB Samsung Galaxy Tab S10 FE 128GB price Lebanon ayoub computers abed tahan phonefinity",
+       "Lebanon Apple Pencil USB C price iPad Air M3 11 128gb Samsung Tab S10 FE wifi Lebanon December 2026"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news12",
+       "snippet": "11\" iPad (WiFi/128GB): was $449 now $379 The 2025 iPad features a larger 11-inch (2360 x 1640) screen, A16 CPU, 12MP rear/front cameras, USB-C connectivity,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/is9CS0g3uSIx_e3hQ8lsbkP4c5lvYETajOdlCWzhmSRK6IKkZBZ8HaBJjNKQYA9GfjINMtAEPc77fg1aEJxxHYYcjXpNyfIKmB7QZ-spLniv1Vj3NKqC1kYWSVJYFsQf",
+       "title": "Best iPad deals for December 2026",
+       "url": "https://www.tomsguide.com/news/ipad-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "In our review, we called it 'the closest thing to an iPad Air in Android form,' and while Apple's tablet offers a nicer display than",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/D3M9vcOD9Jcm6wI7CJ9Ut_MwPl1xh73B46apkYSUdykQmprLoVJECB1pIlsjgSDGVMrkWrnCcTKOEHJMFgwVLjRKDZc2eq4JTlsNHmlk48gW_Q4FBewlOBFSb3Ojsjlb",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news14",
+       "snippet": "AirPods Pro 3 are sold out at Amazon and back to full price at Best Buy, but they're still available for $199 at Walmart. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7OSH6aULJIdrsWEf9gfXICIKXY2BztpxOgLOpd3qFHlw1zshXSCt787p84bjW2yrskW1z_hN-B50k-ML-zQL3O5uuA4g5t78G904XdXadsSIC4gzGLr1ltZSuMjT8wEi",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news15",
+       "snippet": "iPad Air 11-inch (M3, 2025): was $749 now $599 Amazon has the newest iPad Air with the M3 chipset on sale for $599 right now.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uPRqIQ0slJ9TjDy-tRhpAaSv1zx1c3p1dCOQvjYcy-sZMPUsQHHpOO4iNXK2QGoJrGaQr35GT7ey-TpBEJt7PDSCgj0n9BBdl1w-ersOVoTY1GBixrsRQrRvxYMCI3xB",
+       "title": "Cyber Monday Apple deals end soon - AirPods Max 2 for $399, Apple Watches from $299, and more",
+       "url": "https://www.techradar.com/seasonal-sales/i-review-apple-tech-for-a-living-and-these-are-the-cyber-monday-deals-id-snap-up-before-midnight-starting-with-airpods-max-2-for-usd399"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news16",
+       "snippet": "Galaxy Tab S10 Lite: was $399 now $329 This mid-range Samsung tablet is a great deal at this price since you get an 11\" touchscreen,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/x1QB-gBUbEbRMAptVii4E-aNmWT-PlFhQxuLoZWjytJL-jnwkQUwn2PBLK8VIpZ5x9AbhMTpiZX6A2gEAzjdDUn3ziBDrwpY235UOeTSqxBuP5F1piwc-F4MEkVAhdej",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news17",
+       "snippet": "You can also turn it into a form of laptop with the addition of impressive Magic Keyboard, or you can use it as a big",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FxmNBY5_Ud3EziQ8nAoEOHBlTqbhkOxj6Js2tNo3qRSDwUF_3KXCfGLS_hKATyUj0ooKXVqb3ZW1ncHjHQVy-Fol5RZeVXG1Y0e7XaXeB3aH9F_XWhBXKSn6tvuYDnIL",
+       "title": "The best tablet 2026",
+       "url": "https://www.techradar.com/news/best-tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "As of 10 Nov 2026, the Apple iPad Air 11 M3 128GB costs from $660 at Gadget LB and Lord Cell to $725 at the",
+       "title": "Apple iPad Air 11 M3 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d5af6003-de43-4eec-8195-c874044f275f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "11-inch iPad Air Wi-Fi 128GB - Blue (M3)Cheapest you're viewing this | iStyle Lebanon | $649+VAT ≈ $720 | - ... Compare Apple Apple iPad",
+       "title": "Apple Ipad Air 11 M3 128GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/f7fa0479-e7a8-4b9b-ba01-999f3c08da0a"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "Compare Out of stock iStyle Lebanon Apple+11% VAT iPad Wi-Fi 128GB - Pink (A16)128GB Pink$609 Compare Out of stock iStyle Lebanon Apple+11% VAT 11-inch iPad",
+       "title": "iStyle Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/11?cat=tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search3",
+       "snippet": "Samsung Galaxy Tab S10 FE 10.9\" Tablet, 8GB RAM, 128GB, Wi-Fi, Gray ... The Samsung Galaxy Tab S10 FE 10.9\" with 8GB RAM and 128GB",
+       "title": "Samsung Galaxy Tab S10 FE 10.9\" Tablet, 8GB RAM, 128GB, Wi-Fi, Gray price in Lebanon - Abedtahan",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-tablet-8gb-ram-128gb-wi-fi-p2321552"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search4",
+       "snippet": "Apple Pencil (USB-C) supports Apple Pencil hover when used with iPad Pro 13-inch (M5), iPad Pro 11-inch (M5), iPad Pro 13-inch (M4), iPad Pro 11-inch",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 11 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-pencil-usb-c-p1465304"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search5",
+       "snippet": "45% Apple Pencil من $80 ~~$145~~ 11 متجرًا · CompuWorld Lebanon 19% Samsung Galaxy Tab S10 Lite 256GB من $355 ~~$439~~ 7 متاجر · Beytech",
+       "title": "أسعار أجهزة التابلت في لبنان (كانون الأول 2026) — 900 منتج",
+       "url": "https://onesouqlb.com/ar/category/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "istyle.com.lb",
+       "ref_id": "turn0search6",
+       "snippet": "### 11-inch iPad Air Wi-Fi 256GB - Blue (M3) ... ### 11-inch iPad Air Wi-Fi 128GB - Blue (M3) ... Step 1: Buy a product",
+       "title": "Buy 11-inch iPad Air M3 at best price online in Lebanon – iSTYLE Lebanon",
+       "url": "https://istyle.com.lb/collections/apl-ps-11-inch-ipad-air-m3"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn0search7",
+       "snippet": "# Apple iPad Air 11-Inch M3 128GB, Wi-Fi ... * Wi-Fi 6E (802.11ax) | Bluetooth 5.3 ... * Delivering at your doorstep all over Lebanon",
+       "title": "Apple iPad Air 11-Inch M3 128GB, Wi-Fi Best Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m3-128gb-wi-fi"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "# iPad Prices in Lebanon (December 2026): Every Model ... 10. iPad Air 11 (M3)128GB$650 iSolvedIT 5 shops 3 for this config At its 90-day",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search9",
+       "snippet": "# Apple iPad Air 11-inch (M3, 2025) Wi-Fi - Starlight / 128GB ... Price last read | 27 Nov 2026, 22:54 UTC",
+       "title": "Apple iPad Air 11-inch (M3, 2025) Wi-Fi price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-air-11-inch-m3-2025-wi-fi-p2353145"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "128GB 8GB RAM$170 compare 16 Cheapest of 16 · up to $220】Compare Beytech cheapest of 15 shops+14 Samsung Samsung Galaxy Tab A11 Plus 256GB 6GB",
+       "title": "All Tablets in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search11",
+       "snippet": "### Apple iPad Air 11-inch (M4, 2026) Wi-Fi - Space Gray / 128GB",
+       "title": "Tablets at Gadgetlb - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/gadgetlb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "llu.edu",
+       "ref_id": "turn0search18",
+       "snippet": "iPad Air 11” Wi‑Fi M3 Chip ... 128GB $549 ... 128GB $599",
+       "title": "11161 Anderson Street, Suite 110",
+       "url": "https://llu.edu/sites/llu.edu/files/2025-03/all-product-price-sheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn0search19",
+       "snippet": "<tr><td>IPAD AIR 11&quot; (M3) WIFI+CELL 128GB</td><td>3399</td><td>1.25%</td><td>609</td><td>326</td><td>232</td><td>185</td><td>156</td><td>137</td></tr> ... <tr><td>IPAD AIR 11&quot; (M3) WIFI+CELL",
+       "title": "APPLE\n\nAEON\n\n<table id=\"e1\">\n<tr>\n<th>Model</th>\n<",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_11a328cb86064505a8f495dd3ae710b1.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "mkt-content.jarir.com",
+       "ref_id": "turn0search20",
+       "snippet": "## iPad Air 11 M3 ... **Left product: iPad Air 11 M3 | 5G** - Storage: 128 GB ... Samsung Galaxy Tab S10 FE shown",
+       "title": "# Summer Offers",
+       "url": "https://mkt-content.jarir.com/pdf/jarir-special-offers-IT-flyer-ksa-june24-july07-2025.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn0search21",
+       "snippet": "| MC9W4LL/A | 11-inch iPad Air Wi-Fi 128GB - Space Gray (M3) | $599.95 | $499.95 | ... | MVV93LL/A | 11-INCH IPAD PRO M4",
+       "title": "<table id=\"e1\">",
+       "url": "https://img1.wsimg.com/blobby/go/1d8cd23a-5c89-4346-8aed-ff8e32f4645c/On%20Sale-1eb747a.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search22",
+       "snippet": "Storage | 128 GB, 256 GB, 512 GB, 1 TB ... Wide-color (P3), true tone, fully laminated display, with support for Apple Pencil Pro and",
+       "title": "IPad Air (M3)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Air_%28M3%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "patana.fireflycloud.asia",
+       "ref_id": "turn0search23",
+       "snippet": "| Storage | WiFi – Nomal Price | WiFi – Education Price | WiFi + Cellular – Nomal Price | WiFi + Cellular – Education",
+       "title": "ENG Pricelist Apple June 2026.",
+       "url": "https://patana.fireflycloud.asia/resource.aspx?id=3958775#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dukestores.duke.edu",
+       "ref_id": "turn0search24",
+       "snippet": "## iPad Air® 11” Wi-Fi M3 ... - Wi-Fi 6E simultaneous dual band/Bluetooth 5.3 ... <th colspan=\"2\">128GB – $549</th> ... **AppleCare+ for iPad Air 11-inch:**",
+       "title": "# Authorized Apple Educational Discount Price List*",
+       "url": "https://www.dukestores.duke.edu/wp-content/uploads/2025/04/ApplePriceSheet_iPadAir-11M3_iPadAir-13M3_wifi_04072025.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news25",
+       "snippet": "[Image 1: The Samsung Galaxy Tab S10 FE sat at an angle on a table behind the S Pen and in front of a pink",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/afU8B-FIGXubi7eFEqbNP4IrDEjRhq-Fk1yUCi87G3k4mkInVJvzcVuTy_PsMqXrxYXAAGrIxtzhN0QQ282IBSqDx6c7fGr9BAPOC_lhsBfX5-TAFXsdDw5cWUzx3uQN",
+       "title": "Is last year's Samsung Galaxy Tab S10 FE still worth buying? I multi-screened movies, maxed out gaming graphics, and dunked it in a tank to find out",
+       "url": "https://www.techradar.com/tablets/samsung-galaxy-tab-s10-fe-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "apnews.com",
+       "ref_id": "turn0news26",
+       "snippet": "Date: Wed Mar 4 16:41:01 2026 UTC ... NEW YORK (AP) - Apple CEO Tim Cook promised a \"big week\" of product announcements has seen",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/x1G6hubvrLR6tWHn1As93g6JIzKuob1Z1q-VtQZaIKFslauI8lgOVBtkr2Al5fhbYifciR2ZASvUgzhobxEWglWjBE2o0edeJLNBiD0rJ-E1J0s_83XhTtcaLmR2RSuAdn-T9nEOSyl55GW6Gh9fH0wU0s6LWNvzqWdJCgJddCp2o2khCzrAIm6xJLgzMUbj8ajlt0RDV7hJ-VFgdWJ9EPy8UmZau95GhRhpezkzSB05uktt_XWyuFnPz7_WPlSrTBqTLGiJk6kFEqPFPdVlDwGe55zFo2zRA3UJgHzIbBNbwRh7Uk5j4Shj_TcJHK1LFXeB7EpUVW3eTlOGYfPZHw",
+       "title": "Apple's 'big week' launches a pair of $599 devices aimed at budget buyers",
+       "url": "https://apnews.com/article/e52b1d9b4df4c0bc6b40b11dc155450b"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news27",
+       "snippet": "The 2026 iPad Air is now powered by Apple's M4 processor. ... The base model 11-inch iPad Air costs $599 and comes with 128GB of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/yt9EVJst2hjjPnfNIRPb3YXepm0rDHqRyPbX2Th05ErIKMmtKsrZfFUT6mnhkVGjo9mcPSmDYTJnusaUD8hpd3qeP493l5nFtoLkXFzIxEdC1_uyyJs7vEBXG2mkhUoA",
+       "title": "Apple iPad Air M4 review: Small tweaks to the gold standard",
+       "url": "https://www.tomsguide.com/computing/ipads/apple-ipad-air-m4-review-small-tweaks-to-the-gold-standard"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search29",
+       "snippet": "This model did not immediately replace the 9th-generation iPad; Apple continued to sell the older model at the same price, while the price for the",
+       "title": "IPad",
+       "url": "https://en.wikipedia.org/wiki/IPad"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search30",
+       "snippet": "Tab S10 FE/S10 FE+/Lite: 128GB/256GB UFS 3.1 ... In-box, the Galaxy S10+ and S10 Ultra comes with One UI 6.1.1 (Android 14) pre-installed, while the",
+       "title": "Samsung Galaxy Tab S10",
+       "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_S10"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Tab S10 FE\" \"128GB\" Lebanon X520 Samsung price USD buy site:.lb ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Tab S10 FE\" \"128GB\" Lebanon X520 Samsung price USD buy site:.lb",
+       "\"Tab S10 FE\" \"128GB\" \"Lebanon\" X520 price Buy Gadget Lebanon Beytech Mobileleb abedtahan",
+       "\"Galaxy Tab S10 FE\" Lebanon X520 Samsung tablet online $ price 128",
+       "iSolvedIT Apple iPad Air 11 M3 128GB $650 Gadget LB Lord Cell Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news12",
+       "snippet": "Galaxy Tab S10 FE (128GB): was $549.99 now $349.99 The Galaxy Tab S10 FE is also on sale at both Amazon and Samsung for Cyber",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/MkmPQ2o1pf6hetJ1umi8Xj3uHcUL_eXfCZ7aqI3pAbINkAYKsA-3z9TVBo3JdVIgydF5et6ch2vdrCSG4UnfVj5f56Dte7HKBBkg9V_FNkMsI_xtKb-DuiDAhnoDNdxZ",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news13",
+       "snippet": "Galaxy Tab S10 Lite: was $399 now $329 This mid-range Samsung tablet is a great deal at this price since you get an 11\" touchscreen,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fueWMPvSQVQTxcHf7soFIlKrrsaTgz76FxjHdMY38Talcufi01qn7NdYBLxiVBhj-E2K5PrHb4Y6GMSAjPm2FY3fYq7LPTlaaStENunUyvC5F8MuvMk5YsYJTOFTJ0fV",
+       "title": "Best Samsung deals in December 2026 - here's the best deals on Samsung TVs, Galaxy phones and more",
+       "url": "https://www.tomsguide.com/sales-events/best-samsung-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news14",
+       "snippet": "Samsung Galaxy Tab S10 FE Plus ... Weight: 668g | Dimensions: 300.6 x 194.7 x 6 mm | OS: One UI 7 / Android 15",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/T4jJMRKmUvNz0uVnwTvREb7ejVym-BttWYdIKOVs-NnOe3yQmgmt5r2C8t8chh1WocRVlIi6n0gz_7Jj54V1w5iTUb_sd28bdkFt3pBOQmDriwDmNkJt2G-tjA5HKqUx",
+       "title": "The best Android tablets 2026",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/15-best-android-tablets-in-the-world-905504"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news15",
+       "snippet": "Weight: 692g | Dimensions: 208.5 x 326.3 x 5.1mm | OS: One UI 8.5 on Android 16 | Screen size: 14.6 inches | Resolution: 1848",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/u3vPS8H4cQtqaLfUxVhvJ0Tk7KHowHv-N83nsHlGiJBBeh7NDv3qJv845YfpQOEteBpsaUByq3p_zpigw8U7Z-HfIPLD-kZ4zxoC7dn5x3TmZYtfrGzVOKuQ73DJ7Z-I",
+       "title": "The best tablet 2026",
+       "url": "https://www.techradar.com/news/best-tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search0",
+       "snippet": "As of 10 Nov 2026, the Apple iPad Air 11 M3 128GB costs from $660 at Gadget LB and Lord Cell to $725 at the",
+       "title": "Apple iPad Air 11 M3 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d5af6003-de43-4eec-8195-c874044f275f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search1",
+       "snippet": "Image: Gadgetlb logo Gadgetlb In stock Apple iPad Air 11-inch (M3, 2025) Wi-Fi - Blue / 128GB ... Image: Lordcell logo Lordcell In stock Apple",
+       "title": "Apple iPad Air 11-inch (M3, 2025) Wi-Fi price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/compare/apple/apple-ipad-air-11-inch-m3-2025-wi-fi-g100508"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search2",
+       "snippet": "Image: Gadgetlb logo Gadgetlb In stock Apple iPad Air 11-inch (M3, 2025) Wi-Fi - Blue / 128GB ... Image: Lordcell logo Lordcell In stock Apple",
+       "title": "Apple iPad Air 11-inch (M3, 2025) Wi-Fi price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-air-11-inch-m3-2025-wi-fi-p2353145"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search3",
+       "snippet": "Cheapest iPad iPad 9$240 at Omar Cell 6 shops stock it · at its 90-day low Why: The cheapest new iPad of any model that",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn2search4",
+       "snippet": "* Image: Apple iPad 11-inch A16 (2025) Blue – front and back view, iSolved IT Lebanon Image: Apple iPad 11-inch A16 (2025) Silver – front",
+       "title": "Apple iPad in Lebanon | iSolved IT",
+       "url": "https://isolvedit.me/collections/apple-ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn2search5",
+       "snippet": "11-inch iPad Air Wi-Fi 128GB - Blue (M3)Cheapest you're viewing this | iStyle Lebanon | $649+VAT ≈ $720 | - ... Apple iPad Air 7",
+       "title": "Apple Ipad Air 11 M3 128GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/f7fa0479-e7a8-4b9b-ba01-999f3c08da0a"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn2search6",
+       "snippet": "🎮 FOR GAMERS🎁 RTX 3050 · 144Hz screen HP Victus 15 Gaming Laptop – Core i5-13420H, RTX 3050 6GB, 8GB DDR4 RAM, 512GB SSD, 15.6\"",
+       "title": "iSolvedIT — Laptops, Computers, Monitors & UPS in Lebanon",
+       "url": "https://isolvedit.me/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search7",
+       "snippet": "iSolvedIT has the lowest listed price in Lebanon on 1 product that two or more shops sell. Compare iSolvedIT cheapest of 3 shops+2 Apple Apple",
+       "title": "iSolvedIT - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/53?cat=component&page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search8",
+       "snippet": "As of 27 Nov 2026, the Apple iPad 11 A16 128GB Wi-Fi costs from $418 at 961Tech to $499 at the shops in Lebanon that",
+       "title": "Apple iPad 11 A16 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d1e03c9d-e48e-4d5b-a4b6-a8bc69a79892"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search9",
+       "snippet": "Apple Ipad Air 11 Inch WiFi 128GB Blue Cheapest | TechZone Lebanon | $650 | View → Apple MUWD3LL/A Apple Ipad Air 11 Inch WiFi",
+       "title": "Apple Ipad Air 11 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/27d5aaed-8f72-4c57-bd1c-270357e96c62"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search10",
+       "snippet": "from 355 USD at 2 stores Updated 2 days ago View at Lordcell↗ ... ### Apple iPad Air 11-inch (M3, 2025) Wi-Fi - Blue /",
+       "title": "Tablets at Lordcell - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/lordcell.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2search11",
+       "snippet": "Samsung Galaxy Tab S10 FE 10.9\" Tablet, 8GB RAM, 128GB, Wi-Fi, Gray ... It is a smart choice for students and families in Lebanon. ...",
+       "title": "Samsung Galaxy Tab S10 FE 10.9\" Tablet, 8GB RAM, 128GB, Wi-Fi, Gray price in Lebanon - Abedtahan",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-tablet-8gb-ram-128gb-wi-fi-p2321552"
+      },
+      {
+       "type": "text_result",
+       "domain": "llu.edu",
+       "ref_id": "turn2search16",
+       "snippet": "128GB $329 ... M3 Chip ... iPad Air 11” Wi‑Fi + Cell ... Apple Pencil Pro Gen 2 $119",
+       "title": "11161 Anderson Street, Suite 110",
+       "url": "https://llu.edu/sites/llu.edu/files/2025-03/all-product-price-sheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "calnetinfo.att.com",
+       "ref_id": "turn2search17",
+       "snippet": "Apple | iPad Air 11-inch (M3) 2025 128GB - Space Gray | 6939E | $ 7 49.99 | $ 649.99",
+       "title": "CALNET 19.1 Business",
+       "url": "https://calnetinfo.att.com/Uploads/Link/CALNET_19.1_Equipment_04012025p.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn2search18",
+       "snippet": "| MCFW4LL/A | 11-inch iPad Air M3 Wi-Fi + Cellular 128GB - Blue | $749.95 | $649.95 | ... | MW0W3LL/A | 13-inch MacBook Air:",
+       "title": "<table id=\"e1\">",
+       "url": "https://img1.wsimg.com/blobby/go/1d8cd23a-5c89-4346-8aed-ff8e32f4645c/On%20Sale-1eb747a.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dukestores.duke.edu",
+       "ref_id": "turn2search19",
+       "snippet": "Authorized Apple Educational Discount Price List* ... # iPad Air® 11” Wi‑Fi M3 ... **128GB–256GB M3 Chip**",
+       "title": "Authorized Apple Educational Discount Price List*",
+       "url": "https://www.dukestores.duke.edu/wp-content/uploads/2025/11/ApplePriceSheet_iPadAir11M3_iPadAir13M3_wifi_11032025.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.rewardsproducts.com",
+       "ref_id": "turn2search20",
+       "snippet": "10.9\" Galaxy Tab S10 FE, 128GB, Silver Model: SM-X520NZSAXAR Brand: Samsung",
+       "title": "10.9\" Galaxy Tab S10 FE, 128GB, Silver",
+       "url": "https://www.rewardsproducts.com/catalog/pdf_datasheet.php?products_id=152239#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn2search21",
+       "snippet": "<tr><td>Galaxy Tab S10 FE_8GB_128GB</td><td>SM-X520NLBRTUR</td><td>10</td><td>kategori 1</td><td>19.999</td><td>16.999,15</td><td>15%</td><td>15999,2</td><td>20%</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/tr/terms-and-conditions/4851_D2C_Tablets_BMSM_V3.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit22",
+       "snippet": "Heres a Samsung Galaxy Tab S10 FE 128GB 10.9\" Screen with S Pen | Brand New Android Tablet International version (X520) 8GB 128GB for $380",
+       "title": "I was reading a write up on tablet recommendations",
+       "url": "https://www.reddit.com/r/tablets/comments/1xe0ezx/i_was_reading_a_write_up_on_tablet_recommendations/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news23",
+       "snippet": "Galaxy Tab S10 FE (128GB): was $549.99 now $349.99 The Galaxy Tab S10 FE is also on sale at both Amazon and Samsung for Black",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/br-qLz89OGIBu63qm2a28ldWQJpgaHmRgTtNxlvgJi2TCD74SDEHLK2-i5-HM8_2LAylU7Vnwe-m9GKgAslsWBhkEqfEU_FaIUg6abgrog_EOD34qroQWeUygWVZPAqm",
+       "title": "Black Friday tablet deals: save big on iPads, Galaxy Tabs, Amazon Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/black-friday-tablet-deals-34-hand-picked-offers-on-ipads-samsung-galaxy-tabs-amazon-alexa-tablets-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news24",
+       "snippet": "All told, the Samsung Galaxy Tab S10 FE is an impressive tablet for the price. ... The Tab S10 FE's base spec offers 8GB of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5kgNyXQsIax5QhGcb3IyMwTX5np_gr6OZSqZirb0pwrLM1OsIxRRaDyx1mPhtHVsz-XFcPOnUzX91Q_4PI2QzodaJmmlxr6-8H2HdyYAiY9chLcFnWnf6oEwy1am6UlV",
+       "title": "Is last year's Samsung Galaxy Tab S10 FE still worth buying? I multi-screened movies, maxed out gaming graphics, and dunked it in a tank to find out",
+       "url": "https://www.techradar.com/tablets/samsung-galaxy-tab-s10-fe-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news25",
+       "snippet": "128GB, 256GB, 512GB, 1TB ... Despite the bump in specs, Apple has kept the price of the iPad Air M4 the same for another year.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4kqzbkk-Idqoeb_Dhqc6OV9QaEH7i7ynl0tKF5hnv_zbHoTax653C7iSjAX49Znk3PgMTzGh883ZC_dXsiAyW3XjXtf5yi5nUEY3aDYVv0w05FZjwizXUtYuFWFSCtMf",
+       "title": "iPad Air M4 vs iPad Air M3: What's different?",
+       "url": "https://www.tomsguide.com/computing/ipads/ipad-air-m4-vs-ipad-air-m3-whats-different"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn2news26",
+       "snippet": "Overall, they loved the iPad Air M3 and its useful Apple Intelligence functions so much that they gave it their Editor's Choice Award. ... Key",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/NVJVjRCnAFw3mXchPV8ys4-845-80.jpg",
+       "title": "Save up to $65 on the latest M3-powered iPad Air series",
+       "url": "https://www.laptopmag.com/deals/tablets/ipad-air/save-up-to-usd65-on-the-latest-m3-powered-ipad-air-series"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn2news27",
+       "snippet": "[Image 13: The Apple iPad Air M3 with the Photos app and Clean Up tool] ... Weight: 462g (1.02lb) | Dimensions: 247.6 x 178.5 x",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WhWMAppww_P_seCktMKRziDkbvq9kLXsQJGuJ0VB5zOHy3I9OM6rPTNS-qCcE_TIvVuxpt9vEs0PbVEtT0Mpf5gXyy1w6RmgUNFj2tEcj7YxscbDTBwHgVoIAFvYHdar",
+       "title": "iPad generations: which Apple tablet should you buy",
+       "url": "https://www.digitalcameraworld.com/buying-guides/ipad-generations"
+      },
+      {
+       "type": "text_result",
+       "domain": "de.wikipedia.org",
+       "ref_id": "turn2search28",
+       "snippet": "| 6/8 GB | 128/256 GB Samsung Galaxy Tab S10 FE | SM-X520 (Wi-Fi)",
+       "title": "Samsung Galaxy",
+       "url": "https://de.wikipedia.org/wiki/Samsung_Galaxy"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube29",
+       "snippet": "# Samsung Galaxy Tab S10 FE SM-X520 128 GB 10.9\" Tablet REVIEW",
+       "title": "Samsung Galaxy Tab S10 FE SM-X520 128 GB 10.9\" Tablet REVIEW - YouTube",
+       "url": "https://www.youtube.com/watch?v=Nxb2S6oMStQ"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:support.apple.com iPad Air 11 inch M3 technical specifications Apple pencil 128GB ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:support.apple.com iPad Air 11 inch M3 technical specifications Apple pencil 128GB",
+       "site:samsung.com levant galaxy tab s10 fe wi-fi 128gb s pen in box 90 Hz microSD IP68",
+       "Apple Pencil USB-C $80 Lebanon CompuWorld price Apple Pencil USB C Gadget LB"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news12",
+       "snippet": "AirPods Pro 3 are sold out at Amazon and back to full price at Best Buy, but they're still available for $199 at Walmart. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CnzrwqtJNNkODU229A1zeMmCyRtT_1LfoGwyflQ-Ij4ceWM-O13c4Xjvbr_DZ5xHOGKUwjDwId6VhKbcWmJICFRrKwO9DVUNgxyj38Qiq7_D29Fpwl64X3w6itQ4OAZY",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search0",
+       "snippet": "Prices run from $80.00 at Compuworld to $120.99, a gap of 51% between the cheapest and dearest offer. ... Image: Gadgetlb logo Gadgetlb In stock",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 12 stores",
+       "url": "https://www.bromlebnen.com/compare/apple/apple-pencil-usb-c-g1096"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn1search1",
+       "snippet": "### Apple Pencil Price in Lebanon ... Get the Apple Pencil (USB-C) at CompuWorld at a competitive price, with fast delivery across Beirut and all",
+       "title": "Apple Pencil USB-C Price in Lebanon | CompuWorld",
+       "url": "https://www.compuworld.me/product/apple-pencil-usb-c/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search2",
+       "snippet": "80 USD In stock Price updated 2 days ago ... Get the Apple Pencil (USB-C) at CompuWorld at a competitive price, with fast delivery across",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 12 stores",
+       "url": "https://www.bromlebnen.com/p/apple-pencil-usb-c-p3559487"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn1search3",
+       "snippet": "* 128GB ... Magnetic connector for Apple Pencil ... Testing conducted by Apple in January and February 2025 using preproduction iPad Air 11‑inch (M3) and",
+       "title": "iPad Air 11-inch (M3) - Tech Specs - Apple Support",
+       "url": "https://support.apple.com/en-us/122241"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search4",
+       "snippet": "Image: Phonefinity logo Phonefinity In stock Apple Pencil (USB-C) ... Image: Gadgetlb logo Gadgetlb In stock Apple Pencil (USB-C)",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 11 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-pencil-usb-c-p432423"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search5",
+       "snippet": "# Apple Pencil USB-C 3 Lebanese online stores list Apple Pencil USB-C right now.",
+       "title": "Apple Pencil USB-C price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/compare/apple/apple-pencil-usb-c-g1098"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search6",
+       "snippet": "The lowest price for Apple Pencil USB-C in Lebanon today is $85 (≈ 7,608,000 LBP) at Ayoub Computers, compared across 5 Lebanese stores with prices",
+       "title": "Apple Pencil USB-C Price in Lebanon — $85 | One Souq",
+       "url": "https://onesouqlb.com/product/1355-apple-pencil-usb-c"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search7",
+       "snippet": "Apple Pencil (USB-C), Lebanon ... 7 stores have it in stock: AS Store, Technodel, Gadget LB, SPEX, 961 Souq, iSTYLE (Apple reseller). ... Over the",
+       "title": "Apple Pencil Price in Lebanon — $90 | Compare 9 Stores | One Souq",
+       "url": "https://onesouqlb.com/product/9955-apple-pencil"
+      },
+      {
+       "type": "text_result",
+       "domain": "gtechlb.com",
+       "ref_id": "turn1search8",
+       "snippet": "Apple Pencil (USB-C) Image: Apple Pencil (USB-C)",
+       "title": "Apple Pencil (USB-C) | G-TECH Lebanon",
+       "url": "https://gtechlb.com/products/apple-pencil-usb-c"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search9",
+       "snippet": "55% Apple Pencil Tips 4 Pack from $27 ~~$60~~ 16 stores · Ayoub Computers 33% Apple Pencil Pro from $114 ~~$170~~ 15 stores · Classic",
+       "title": "ADKOM (Apple reseller) Lebanon Prices Today vs Other Stores",
+       "url": "https://onesouqlb.com/store/68-adkom-apple-reseller"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search10",
+       "snippet": "99 USD In stock Price updated 2 days ago ... Image: Gadgetlb logo Gadgetlb In stock Apple Pencil (2nd Generation) ... 80 USD Updated 2",
+       "title": "Apple Pencil (2nd Generation) price in Lebanon - compare 11 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-pencil-2nd-generation-p2353029"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn1search11",
+       "snippet": "Home›Accessories›Apple Accessories›Apple Pencil (USB-C) Image: Apple Pencil (USB-C) ... Yes — it is available at Technodel with delivery across all of Lebanon: same-day to Beirut,",
+       "title": "Apple Pencil (USB-C) Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/apple-pencil-usb-c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.apple.com",
+       "ref_id": "turn1search13",
+       "snippet": "The two price columns (Consumer (MSRP) and 23003) contain identical values. ... | None Specified | MWML3AM/A | USB-C to Apple Pencil Adapter | 9.00",
+       "title": "NASPO PSS - Apple Branded_202609.xlsx",
+       "url": "https://www.apple.com/education/purchase/contracts/docs/NASPO_PSS_Apple_Branded.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search14",
+       "snippet": "| Galaxy Tab S10 FE WiFi | SM-X520NZSREUE | 8+128GB | Silver | EF-DX720BBGGDE | ... | Galaxy Tab A9+ Wi-Fi 128GB | SM-X210NZSEEUE |",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/at/downloads/terms/2025/Teilnahmebedingungen_Tablet_KBD_Cover_Promotion_2025.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn1search15",
+       "snippet": "<tr><td>SM-X520NZAAXAR</td><td>Samsung</td><td>Galaxy Tab S10 FE 8+128GB (Wi-Fi) Gray</td><td></td><td>$499.99</td><td>365</td><td>1.71</td><td>887276992266</td></tr> ... <tr><td>SM-X820NZAAXAR</td><t",
+       "title": "SAMSUNG\n\nSAMSUNG Galaxy Tablet MSRP Price List - E",
+       "url": "https://image-us.samsung.com/SamsungUS/business/solutions/industries/government/msrp-price-sheets/01152026/Samsung_Galaxy_Tablet_MSRP_Price_File_%28December_2025%29.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "resources.finalsite.net",
+       "ref_id": "turn1search16",
+       "snippet": "Apple Pencil 1st Generation product image: White stylus shown horizontally, with separate images of the removable cap, pencil tip, and USB-C adapter/accessory components below it.",
+       "title": "# iPAD ACCESSORIES",
+       "url": "https://resources.finalsite.net/images/v1770149815/conejousdorg/conejousdorg/conejousdorg/jmasmrc0440ap7zskgy7/MITechCatalogPY26-27.pdf#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search17",
+       "snippet": "<tr><td>Tab-S10 FE + WIFI (8/128GB)</td><td>SM-X620ידBA</td><td>28000</td><td>72799</td><td>7000</td></tr> ... <tr><td>Galaxy Tab A11+ WIFI (128GB)</td><td>SM-X230NZAA</td><td>11500</td><td>29899</td>",
+       "title": "<table id=\"e1\">",
+       "url": "https://images.samsung.com/is/content/samsung/assets/in/tnc/tabs-hdfc-master-bcb-1-10may26.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn1search18",
+       "snippet": "• Storage 6GB + 128GB<br> ... • Bright & Clear 90Hz Display<br> ... - **Galaxy Tab S10 FE SM-X520:** Grey tablet shown from front and",
+       "title": "ZAS26076446 Samsung Store Birthday Showcase FA New Single Pages.indd",
+       "url": "https://images.samsung.com/is/content/samsung/assets/za/samsung-experience-store/about/Samsung-Store-Birthday-Celebration/Samsung-Store-Birthday-Showcase.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news19",
+       "snippet": "Pencil (USB-C): was $79 now $69 If you want a cheaper stylus that covers the basics, than the Apple Pencil USB-C is the one for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3U9ZIrWYa9aUyD8GGkVdNV_ukKnunkJ_rq1vyQjiu9MgMPu6LR8Ev-Bg1Qzui_VL0F3CHFDuNTvwJEjpjugby-1XokNm_gMCmJWu7D0OrSwB-TZMLqN1Ze4-LIQJ8F9T",
+       "title": "Apple's new devices are up for preorder, but these 21 deals are available now",
+       "url": "https://www.tomsguide.com/sales-events/apples-new-devices-are-up-for-preorder-but-these-21-deals-are-available-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news20",
+       "snippet": "Pencil (USB-C): was $79 now $69 If you want a cheaper stylus that covers the basics, than the Apple Pencil USB-C is the one for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NB0VBQQnxopoqT20i_SZigPkX11qSkSVvfvEQhiDLdq555uPfO1ohR7GllaafP8dk74gPW34kV7yNFwe4AbPsVWEfMDxPIO-vi6TFqOTr4hRth2Pth5CCRMStgI952Ud",
+       "title": "17 best Apple deals to shop before October Prime Day - AirPods, iPads, MacBooks and more from $14",
+       "url": "https://www.tomsguide.com/sales-events/17-best-apple-deals-to-shop-before-october-prime-day-airpods-ipads-macbooks-and-more-from-usd14"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news21",
+       "snippet": "Pencil (USB-C): was $79 now $69 If you want a stylus that covers the basics, than the Apple Pencil USB-C is the one for you.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zG0voE-DZvre0IxbWc_tw-yXGj0Z3llT8ErQ5O9I5f6CBGFKoVS2r6yk-3VzXbVukqb4g1fQW_gjok-U1ChvGnVSVAmbKkbWDSrDAKhbsber3VXJaz3Dc_79hyb28epd",
+       "title": "Huge Apple sale at Amazon takes up to $500 off MacBooks, AirPods and more",
+       "url": "https://www.tomsguide.com/sales-events/huge-apple-sale-amazon-takes-up-to-usd500-off-macbooks-airpods-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "de.wikipedia.org",
+       "ref_id": "turn1search22",
+       "snippet": "## Apple Pencil (USB-C)",
+       "title": "Apple Pencil",
+       "url": "https://de.wikipedia.org/wiki/Apple_Pencil"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn1news23",
+       "snippet": "Not because it matches the Apple Pencil on pressure sensitivity (no third-party stylus does), but because it's provides a flexible paper-like feel at a reasonable",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qFlGo5ypvKe0vt69sOl8I4LHd1DDi65zUkwIRN0eLJ3vxDbCKs570ey0ty6VONeWlqlEfPekblPxAqM_om26qnJ53B4ot4MngYYg8SE5HaHA0pBg5RMsJ20Z7ZMX_-ik",
+       "title": "The best Apple Pencil alternatives: top features, excellent value",
+       "url": "https://www.creativebloq.com/buying-guides/best-apple-pencil-alternatives"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news24",
+       "snippet": "At a list price of $36.99 / £31.44, you can pick up the ESR Geo Digital Pencil for less than half the price of the",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/gDgfTaKfM63WfMfK82DLNb-1280-80.jpg",
+       "title": "I tried out two budget Apple Pencil alternatives with my iPad, and now I'm wishing I'd done this sooner",
+       "url": "https://www.techradar.com/tablets/tablet-apps-accessories/i-tried-out-two-budget-apple-pencil-alternatives-with-my-ipad-and-now-im-wishing-id-done-this-sooner"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 152",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0tlvuOEFhSHYzb8sjVYadYbbsNZ68afL1wt28CdlON9H2ULJYgRet6VdoplSqoK2_FkcEGr3a-7QjTOook_Qhr8gCwG0OyINjJdljU9nnFp8qaprkGuMhQq_u-2yMGV6K1suLiIY3Blx1li0TnSpdXl9DM61doxtHPWb-WxD-G8",
+       "title": "Apple iPad Air 11 M3 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d5af6003-de43-4eec-8195-c874044f275f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 641",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FuUle9zStwI2q0KzqG3ZwXnWBO8DlMwWY2vYN1Xs8_9maeGVPoN0rLbrHZlruCohWkPq2Vfqpf3W_2KNcjg-WQ",
+       "title": "SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray price in Lebanon - Abedtahan",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-tablet-8gb-ram-128gb-wi-fi-p2321552"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 2566",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_9KBXvx9947r7wGMgVCWhW-nYraDp-9goLPjTnm2siqbPf8yMPa-xzbR4AMvsKcspA_f2cnqQfu4mGOOU8Y4hGw24q08X2F39xg7uczUUWQ0-n8qYqkog_u54WqaOELeWT7F-z8iVew6DXMKCU1yJbPjPTiNPbES__opEcwQESMLJkSJRiAetowtrOYdQpcRv0tSgK14uV5iXriBAAOrsw",
+       "title": "Apple iPad Air 11-Inch M3 128GB, Wi-Fi Best Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m3-128gb-wi-fi"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1view3",
+       "snippet": "Total lines: 673",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NA8m-JAId26qTIVRMiVZy7T6H7ms-OUfl3IzCNDfbk52Yu1ZGg4i6VVbBWZ3c4dxPHH6b6ETLPry6z9kB5sMiA",
+       "title": "Apple iPad Air 11-inch (M3, 2025) Wi-Fi price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-air-11-inch-m3-2025-wi-fi-p2353145"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Samsung Galaxy Tab S10 FE \"Lebanon\" Samsung tablets SM-X520 OR SM-X526 \"S10 FE\" -lite -ultra -plus ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Samsung Galaxy Tab S10 FE \"Lebanon\" Samsung tablets SM-X520 OR SM-X526 \"S10 FE\" -lite -ultra -plus",
+       "\"Galaxy Tab S10 FE\" \"128GB\" \"Lebanon\" buy -lite -plus site:gadgetlb.com OR site:lordcell.com OR site:961souq.com OR site:mojitech.net OR site:ayoubcomputers.com OR site:abedtahan.com OR site:beytech.com.lb OR site:mobileleb.com",
+       "\"S10 FE\" Samsung \"Lebanon\" price site:lebtechlb.com OR site:bromlebnen.com OR site:onesouqlb.com",
+       "\"Galaxy Tab S10 FE\" Samsung \"Lebanon\" $ tablet in stock Beirut SM-X520 OR SM-X526"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search0",
+       "snippet": "Abedtahan lists SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray at $432.00, in stock. ... SKU | SM-X520 128GB GRAY#",
+       "title": "SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray price in Lebanon - Abedtahan",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray-p2321552"
+      },
+      {
+       "type": "text_result",
+       "domain": "beytech.com.lb",
+       "ref_id": "turn3search1",
+       "snippet": "* Delivery all over lebanon ... Image: Samsung SM-X520 Galaxy Tab S10 FE 10 9'' (12/256GB) Image: Samsung SM-X520 Galaxy Tab S10 FE 10 9''",
+       "title": "Samsung SM-X520 Galaxy Tab S10 FE 10 9'' (12/256GB) | Beytech",
+       "url": "https://beytech.com.lb/product/samsung-sm-x520-galaxy-tab-s10-fe-10-9-12-256gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search2",
+       "snippet": "Samsung Galaxy Tab S10 FE 10.9\" Tablet, 8GB RAM, 128GB, Wi-Fi, Gray ... 432 USD In stock Price updated 16 hours ago ... Model: Galaxy",
+       "title": "Samsung Galaxy Tab S10 FE 10.9\" Tablet, 8GB RAM, 128GB, Wi-Fi, Gray price in Lebanon - Abedtahan",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-tablet-8gb-ram-128gb-wi-fi-p2321552"
+      },
+      {
+       "type": "text_result",
+       "domain": "beytech.com.lb",
+       "ref_id": "turn3search3",
+       "snippet": "Samsung SM-X520 Galaxy Tab S10 FE 10 9” (12/256GB) ... Samsung SM-X620 Galaxy Tab S10 FE+ 13 1” (12/256GB)",
+       "title": "Tablets | Shop Now Beytech Lebanon",
+       "url": "https://beytech.com.lb/product-tag/tablets/page/2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search4",
+       "snippet": "Compare Out of stock Beytech Samsung Samsung TAB A9 8 7″ X110/X115 64GB 4GB RAM 7\"$85 Compare Out of stock Beytech Samsung Samsung TAB A9+",
+       "title": "Beytech - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/15?cat=tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search5",
+       "snippet": "Samsung SM-X520 Galaxy Tab S10 FE 10 9” (12/256GB)↑ 256GB↓ 9\" | Beytech | $485 | View → ... Samsung Galaxy Tab S10 FE WiFi",
+       "title": "Samsung Galaxy Tab S10 Fe 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1b2710cf-5005-4e3a-ae9f-0a6e8a00ad47"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search6",
+       "snippet": "### Samsung Galaxy Tab S10 FE 10.9\" WiFi - 8GB RAM - 128GB - Grey",
+       "title": "Tablets at Mobilezone LEB - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/mobilezone-leb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn3search7",
+       "snippet": "Samsung SM-X520 Galaxy Tab S10 FE 10 9” (12/256GB) | Beytech | $485 | View → ... Samsung Galaxy Tab S10 FE WiFi (SM-X520N) |",
+       "title": "Samsung Galaxy Tab S10 Fe 256GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/13d3224a-1bbc-498c-b0c4-10895ce8c3bb"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn3search8",
+       "snippet": "18 Samsung Galaxy Tab S10 Lite 128GB 128GB · 6GB RAM Sold by 6 stores · cheapest at CompuWorld Lebanon · up to $24 difference",
+       "title": "Samsung Galaxy Tab Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/samsung-galaxy-tab-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search9",
+       "snippet": "Samsung SM-X520 Galaxy Tab S10 FE 10 9” (12/256GB)↓ 9\" | Beytech | $485 | View → ... Samsung Galaxy Tab S10 FE WiFi (SM-X520N)",
+       "title": "Samsung Galaxy Tab S10 Fe 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/7e314cd8-67f2-4be8-96b9-f11bc1f92543"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search10",
+       "snippet": "## The lowest price in Lebanon is $545, at M2 Megastore ... Samsung Galaxy Tab S10 FE+ 13.1\" 8GB/128GB, Wi-Fi, X620↓ 8GB RAM↓ 128GB |",
+       "title": "Samsung Galaxy Tab S10 Fe Plus 12GB/256GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/f5d0164f-2504-4b1d-b3a7-75018c35278c"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn3search11",
+       "snippet": "Home›Tablets›Samsung Tablets›Samsung Galaxy Tab S10 FE 10.9\" Wi-Fi (SM-X520) 128GB 8GB RAM ... Samsung Galaxy Tab S10 FE 10.9-inch Wi-Fi tablet with 128GB storage and",
+       "title": "Samsung Galaxy Tab S10 FE 10.9\" Wi-Fi (SM-X520) 128GB 8GB RAM",
+       "url": "https://technodel.net/product/samsung-galaxy-tab-s10-fe-10-9-inch-wi-fi-sm-x520-128gb-8gb-ram"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "iPad Air 11-inch M3 tech specs support.apple.com Apple 460 grams ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "iPad Air 11-inch M3 tech specs support.apple.com Apple 460 grams",
+       "Galaxy Tab S10 FE 128 10.9 Wi-Fi official Samsung Samsung Notes S Pen included microSD 90Hz site:samsung.com",
+       "Samsung Galaxy Tab S10 FE Wifi BMS Samsung Lebanon 490 X520 online"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news12",
+       "snippet": "Weight: 460g | Dimensions: 247.6mm x 178.5mm x 6.1mm | OS: iPadOS 26 | Screen size: 11-inch | Resolution: 2360 x 1640 | CPU: Apple",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fX5tFmH-Regslqnznjed1_KgCKH7Gu2h-otRtd7gVOl7UkSCLzm8lC1L3BVSP1GvHpKAH67pVvp6aEtcJ7b9ccJQ-rFsdxkHsBMGNjtLPdLuNnkjPthLnBi0s7qz5HBJ",
+       "title": "The best tablet in Australia for 2026",
+       "url": "https://www.techradar.com/best/the-best-tablet-in-australia-for-2023-the-top-tablets-you-can-buy-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news13",
+       "snippet": "11\" iPad Air (WiFi/128GB): was $749 now $599 The 2026 iPad Air packs Apple's M4 processor, which Apple states is up to 30 percent faster",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kxSMb3fwmdrVUzqF8Afr53FC5WhdEfEsmE91wiY1NeuhWb1aD3ynPXII1_4VGJGN9iOu3X8DVZmtEFENvKNsaOOF8dglcLsWlnOVamsK6DC8bFf2phfhXsXESWraaMjd",
+       "title": "Best iPad deals for December 2026",
+       "url": "https://www.tomsguide.com/news/ipad-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news14",
+       "snippet": "In our review, we called it 'the closest thing to an iPad Air in Android form,' and while Apple's tablet offers a nicer display than",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HMZaqtcfDi19HF1_maaO1pkryTiiMHZK63IVRENw1hVYTJc_eYmj2TFkaElFPloQqdy6mpHkMcMg2sRU4KXEMv-djBPhUCGuw73hS0sNEuo6Prp4Xgay7QhG5wViqIvD",
+       "title": "Cyber Monday tablet deals: last-minute savings on iPads, Galaxy Tabs, Alexa Tablets, and more",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-tablet-deals-last-minute-discounts-on-apple-ipads-samsung-galaxy-tabs-and-amazon-alexa-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news15",
+       "snippet": "iPad (11-inch/A16/128GB): was $449 now $399 The iPad (11th Gen) remains the best Apple tablet for most people. ... 11\" iPad Air (WiFi/128GB): was $749",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/EAoieGVQvi2Fw3xpglEcet5EJYAQYsV3UhOTz9pmC24RRUasY9Yz01O5CP54BMIagApysPhQKIWAX5ezjV-EL29V0lfZ1fxbQUUMucfMKxXFjYVhDn1rH5NSH0PJoifn",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn4news16",
+       "snippet": "Apple iPad Air 13-inch (2026) ... Weight: 444g | Dimensions: 249.7 x 177.5 x 5.3mm | OS: iPadOS 26 | Screen size: 11 inches |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4AsD1hjYivBzrbZjHQ9RDSFd6m2IkOuu3oDwZ8jVmWZY9PrVs9dqQVNsW7FBIjqNbxNuKEVHX_e_1_q4fKoXIhanCkXxGhV1q_0_rVCqFh2N8hQeisOpgvo9TMVzcwQP",
+       "title": "The best iPad {year}",
+       "url": "https://www.techradar.com/news/mobile-computing/tablets/best-ipad-2016-how-to-choose-the-right-one-for-you-1322489"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn4news17",
+       "snippet": "The Apple iPad 11 is the best cheap tablet we recommend right now, with a vivid Liquid Retina display, long battery life and fast performance",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/C4-R86pb67BFm_YG2uNJglNF712ey3vMaU-UJHGzqGhM40ZLzdRCPS0vk9IJjdPRkHL0rGw1deCFGXlLgeQjlunn2NCWdFXbJcxrCQfc8Ew55NoVTehtI-W2NtWvP2LU",
+       "title": "These are the 4 best cheap tablets we tested that are fast, reliable and under $500",
+       "url": "https://www.tomsguide.com/best-picks/best-cheap-tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search0",
+       "snippet": "# iPad Air 11-inch (M3) - Tech Specs ... * Weight: 1.01 pounds (460 grams) ... For a complete list of Apple apps available on",
+       "title": "iPad Air 11-inch (M3) - Tech Specs - Apple Support",
+       "url": "https://support.apple.com/en-us/122241"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn4search1",
+       "snippet": "# Samsung Galaxy Tab S10 FE WiFi (SM-X520N) ... $490 ... BMS Samsung is an official partner of Samsung in Lebanon.",
+       "title": "Galaxy Tab S10 FE WiFi SM-X520N | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/collections/bms-lbn-e-shop/products/sm-x520n"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search2",
+       "snippet": "﻿ iPad Air 11‑inch (M3) - Tech Specs - Apple Support (IE) Image ... * Weight: 460 grams (1.01 pounds)",
+       "title": "iPad Air 11‑inch (M3) - Tech Specs - Apple Support (IE)",
+       "url": "https://support.apple.com/en-ie/122241"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search3",
+       "snippet": "Samsung Galaxy Tab S10 FE WiFi (SM-X520N) | BMS Samsung Lebanon | $490 | View →",
+       "title": "Samsung Galaxy Tab S10 Fe 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1b2710cf-5005-4e3a-ae9f-0a6e8a00ad47"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn4search4",
+       "snippet": "Samsung Galaxy Tab S10 FE WiFi (SM-X520N) | BMS Samsung Lebanon | $490 | View →",
+       "title": "Samsung Galaxy Tab S10 Fe 12GB/256GB in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/32f46b15-e96e-48e7-90e8-1a5338e971eb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.bmsmena.com",
+       "ref_id": "turn4search5",
+       "snippet": "* Image: Samsung Galaxy Tab S10 FE WiFi (SM-X520N) ... $490 ... BMS Samsung is an official partner of Samsung in Lebanon.",
+       "title": "Galaxy Tab S10 FE WiFi SM-X520N | BMS Samsung Lebanon",
+       "url": "https://lb.bmsmena.com/ar/products/sm-x520n"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn4search6",
+       "snippet": "Samsung Galaxy Tab S10 FE WiFi (SM-X520N) | BMS Samsung Lebanon | $490 | View →",
+       "title": "Samsung Galaxy Tab S10 Fe 256GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/13d3224a-1bbc-498c-b0c4-10895ce8c3bb"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.bechtle.com",
+       "ref_id": "turn4search18",
+       "snippet": "Weight: 460 grams (1.01 pounds) ... iPad Air 11‑inch ... Apple M3 chip",
+       "title": "iPad Air 11‑inch (M3) - Tech Specs – Apple Support (UK)",
+       "url": "https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/c016f311d2f94f01b945e7bf1da1be1b/apple-ipad-air-11-1-tb-kek-adatlap-1#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search7",
+       "snippet": "Testing conducted by Apple in January and February 2025 using preproduction iPad Air 11‑inch (M3) and iPad Air 13‑inch (M3) units. ... Apple Invites, Apple",
+       "title": "iPad Air 11-inch (M3) - Tech Specs - Apple Support",
+       "url": "https://support.apple.com/en-mide/122241"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search8",
+       "snippet": "Samsung Galaxy Tab S10 FE WiFi (SM-X520N) | BMS Samsung Lebanon | $490 | View →",
+       "title": "Samsung Galaxy Tab S10 Fe 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/7e314cd8-67f2-4be8-96b9-f11bc1f92543"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn4search9",
+       "snippet": "Samsung Galaxy Tab S10 FE WiFi (SM-X520N)",
+       "title": "Samsung Galaxy Tab S10 FE WiFi (SM-X520N) | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/samsung-galaxy-tab-s10-fe-wifi-sm-x520n-782006"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4search10",
+       "snippet": "Samsung Galaxy Tab S10 FE WiFi (SM-X520N) | BMS Samsung Lebanon | $490 | View →",
+       "title": "Galaxy Tab S10 FE+ (13.1\") Gray 128GB | Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2ca75b19-b0dc-4e95-8e14-71ebdbbf2dc1"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn4search11",
+       "snippet": "# iPad Air 11\" (M3) - Specifiche tecniche ... * Peso: 460 g ... Apple M3",
+       "title": "iPad Air 11\" (M3) - Specifiche tecniche - Supporto Apple (IT)",
+       "url": "https://support.apple.com/it-it/122241"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.bechtle.com",
+       "ref_id": "turn4search19",
+       "snippet": "Gewicht: 460 g ... iPad Air 11-inch ... Apple M3 Chip",
+       "title": "11\" iPad Air (M3) - Technische Daten - Apple Support (DE)",
+       "url": "https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/4b215d626edd4eedadb21ff448a2e757/apple-ipad-air-11-m3-128-gb-blau-datenblatt-1#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn4search20",
+       "snippet": "## Technical Specifications ... USB-C port with support for: ... - USB 3 (up to 10Gb/s) ... - Up to 4K AirPlay for mirroring, photos",
+       "title": "iPad Air 11‑inch (M3) - Tech Specs – Apple Support (UK)",
+       "url": "https://manuals.plus/m/f5e35f4d62d7faf5b101d62362e3da71d99afc51d762b5c5807c6b55e1663162.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.my-samsung.com",
+       "ref_id": "turn4search21",
+       "snippet": "| Galaxy Tab S10 FE WiFi | SM-X520NZAREUE | 8+128GB | Gray | EF-DX720BBGGDE |",
+       "title": "<visual_element id=\"e1\">",
+       "url": "https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_87959.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn4search22",
+       "snippet": "# iPad Air 11-inch (M3) - Tech Specs",
+       "title": "iPad Air 11‑inch (M3) - Tech Specs – Apple Support (UK)",
+       "url": "https://manuals.plus/m/e69867601bdc5bb06d3ef2a5bde2b4b6c62c459fed84f24a5be09ac93768a576.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "media.bechtle.com",
+       "ref_id": "turn4search23",
+       "snippet": "**Apple Intelligence³** Built into your iPad, Apple Intelligence is the personal intelligence system that helps you write, express yourself and get things done effortlessly.",
+       "title": "iPad Air 11‑inch (M3) - Tech Specs – Apple Support (UK)",
+       "url": "https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/c016f311d2f94f01b945e7bf1da1be1b/apple-ipad-air-11-1-tb-kek-adatlap-1#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search24",
+       "snippet": "* Officially referred to by Apple as the iPad Air 11-inch (M3) and the iPad Air 13-inch (M3) ... * \"iPad Air 11-inch (M2) -",
+       "title": "IPad Air (M3)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Air_%28M3%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search25",
+       "snippet": "Introduced in 2010, Apple has released a variety of iPad models since its launch, including the smaller iPad Mini, the lighter and thinner iPad Air,",
+       "title": "List of iPad models",
+       "url": "https://en.wikipedia.org/wiki/List_of_iPad_models"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube26",
+       "snippet": "# iPad Air 11 M3 Unboxing | Hands-On, Antutu, Design, Unbox, Camera Test ... Design: Slim at 6.1mm, 460g, with glass front and aluminum frame;",
+       "title": "iPad Air 11 M3 Unboxing | Hands-On, Antutu, Design, Unbox, Camera Test - YouTube",
+       "url": "https://www.youtube.com/watch?v=NItrh3YGBA4"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search27",
+       "snippet": "It is the first iPad Air to be available in two display size options: 11 in (280 mm) and 13 in (330 mm). ... It",
+       "title": "IPad",
+       "url": "https://en.wikipedia.org/wiki/IPad"
+      },
+      {
+       "type": "text_result",
+       "domain": "ru.wikipedia.org",
+       "ref_id": "turn4search28",
+       "snippet": "iPad Air M3 ... Бренд | Apple Inc. ... Начальная цена | 11-дюймовая модель:",
+       "title": "IPad Air (7-го поколения)",
+       "url": "https://ru.wikipedia.org/wiki/IPad_Air_%287-%D0%B3%D0%BE_%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search29",
+       "snippet": "Wide-color (P3), true tone, fully laminated display, with support for Apple Pencil Pro and Apple Pencil (USB-C) ... * Officially referred to by Apple as",
+       "title": "IPad Air (M2)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Air_%28M2%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn4search30",
+       "snippet": "Wide-color (P3), true tone, fully laminated display, with support for Apple Pencil Pro and Apple Pencil (USB-C) ... The iPad Air (M4) continues to be",
+       "title": "IPad Air (M4)",
+       "url": "https://en.wikipedia.org/wiki/IPad_Air_%28M4%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit32",
+       "snippet": "I wanted to post thoughts on M3 Ipad Air 128 storage which was on sale. ... I love my 11 inch M3. ... if you",
+       "title": "Thoughts on 11 inch M3 model  in 2026",
+       "url": "https://www.reddit.com/r/IpadAir/comments/1qwab6z/thoughts_on_11_inch_m3_model_in_2026/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn4youtube35",
+       "snippet": "Apple has just revealed an updated M3 iPad Air alongside a refreshed base iPad (A16)! ... 11\" iPad Air 4/5/M2, iPad Pro 11\" 1-4th :",
+       "title": "M3 iPad Air & New Base iPad Announced – What’s New? - YouTube",
+       "url": "https://www.youtube.com/watch?v=NXwSa0bdDUE"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn4reddit38",
+       "snippet": "Apple has an iPad compare page you can find by internet searching “iPad compare Apple” ... I’m a big Apple fan and like writing up",
+       "title": "iPad Air vs iPad Pro?",
+       "url": "https://www.reddit.com/r/AppleWhatShouldIBuy/comments/1ko9mn0"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'View at Abedtahan'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "View at Abedtahan"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 641",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Lt7PawKzZFW9prwkJ8Riv3a7LpyUHMuAx12g0m0wEb0yX25sKFeEYIBDimO-G_wPP6H2kj7EVboKF6PRKyLQdg",
+       "title": "SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray price in Lebanon - Abedtahan",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-tablet-8gb-ram-128gb-wi-fi-p2321552"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 226",
+       "title": "Samsung Galaxy Tab S10 FE 10.9\" Wi-Fi (SM-X520) 128GB 8GB RAM",
+       "url": "https://technodel.net/product/samsung-galaxy-tab-s10-fe-10-9-inch-wi-fi-sm-x520-128gb-8gb-ram"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn5view2",
+       "snippet": "Total lines: 781",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/zci2raS7ttxxP6S171Joo4LlDtiWxQU8IGiSGp4dH8ejOuWQ5Kku-OErgY4VWJ9fgzDuCECXdHKy3FMH0UcFhA",
+       "title": "Tablets at Mobilezone LEB - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/mobilezone-leb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn5view3",
+       "snippet": "Total lines: 340",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5GY6DJ2eWu0IfcgiWK7gBUjviC1mCC532Y-RsfJ-3aiYgi7eCfzg4rCUF1rF7nNUp3j6yH65WWrn73bRKLBwAKGyTzk7LgdIDd8fozDhdxPFEDJh3_87XG7VwY_TxJYJ8zzIluFbCvVDJ-pij0LmRw",
+       "title": "Apple iPad in Lebanon | iSolved IT",
+       "url": "https://isolvedit.me/collections/apple-ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn5view4",
+       "snippet": "Total lines: 227",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/fSoVSgzEEK4zA5Vsv0Cd1nhocm2xHeMKyCTqnXLSM5ZGg6nIaquvv-o4zYJaPAdD5yqxvXXgPvFKYvVUIocxBjkh7IrCwFBLxPR_UWZIjfWxoMlBHY6-w2KKfhHQwgoqLz7RTX3DBD2YKkrFNperTR7_JVDJPQuIrAL6HaF6APef80QlHvrpJg_ecBCut6QR3P0X9uOpjzR8-juYbEWrkNUSTTQFxzY6-vnhH-NTQSc",
+       "title": "Apple Pencil (USB-C) Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/apple-pencil-usb-c"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5view5",
+       "snippet": "Total lines: 152",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/T6lm8CbDLdsadaNOwV6iHFW9YRUV50nrYs9ekxuY9ECFVdfKXH9E0Ox6McHzrj1lvvzpweSj8foCPEoFloeP6ANI1eBwMqIqUtyqEJHWl3ytE4za50cpZrPXXalUnOdH3M7YHuLX4lmMcXsxdN2AjPc4TveeYsr41LbD5MQTCVY",
+       "title": "Apple iPad Air 11 M3 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d5af6003-de43-4eec-8195-c874044f275f"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Samsung Galaxy Tab S10 FE S Pen included 90Hz microSD site:samsung.com/us/tablets ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Samsung Galaxy Tab S10 FE S Pen included 90Hz microSD site:samsung.com/us/tablets",
+       "Galaxy Tab S10 FE 10.9 Samsung Levant S Pen included Samsung Notes site:samsung.com/levant",
+       "\"Apple iPad Air\" \"M3\" \"Pixels & Bytes\" 600 Lebanon ipad",
+       "\"Apple Pencil (USB-C)\" Lebanon $80 $85 store buy Apple"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn7news12",
+       "snippet": "AirPods Pro 3 are sold out at Amazon and back to full price at Best Buy, but they're still available for $199 at Walmart. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_jCgkmVU2yeYsMKWW1UvwGinUhGUZbkIBQevkD-LTrdo9jJT4BqB9YzIe9Wsy2ejr26zCSTYSf2Mla20_ByFnAYwRVhMLkvQn9vZySpf_GabfTNRTwzCclfnQ18Ezvq_",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search0",
+       "snippet": "As of 10 Nov 2026, the Apple iPad Air 11 M3 128GB costs from $660 at Gadget LB and Lord Cell to $725 at the",
+       "title": "Apple iPad Air 11 M3 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d5af6003-de43-4eec-8195-c874044f275f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search1",
+       "snippet": "12 Lebanese online stores list Apple Pencil (USB-C) right now. ... 80 USD Lowest here Updated 2 days ago View at store↗ ... 85 USD",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 12 stores",
+       "url": "https://www.bromlebnen.com/compare/apple/apple-pencil-usb-c-g1096"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search2",
+       "snippet": "Lowest price: 80 USD at Compuworld, 12 stores compared. ... 80 USD Lowest here Updated 2 days ago View at store↗ ... 85 USD Updated",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 12 stores",
+       "url": "https://www.bromlebnen.com/p/apple-pencil-usb-c-p3514362"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn7search3",
+       "snippet": "The lowest price for Apple Pencil USB-C in Lebanon today is $85 (≈ 7,608,000 LBP) at Ayoub Computers, compared across 5 Lebanese stores with prices",
+       "title": "Apple Pencil USB-C Price in Lebanon — $85 | One Souq",
+       "url": "https://onesouqlb.com/product/1355-apple-pencil-usb-c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search4",
+       "snippet": "Apple Pencil Price in Lebanon ... Get the Apple Pencil (USB-C) at CompuWorld at a competitive price, with fast delivery across Beirut and all Lebanese",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 12 stores",
+       "url": "https://www.bromlebnen.com/p/apple-pencil-usb-c-p3559487"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search5",
+       "snippet": "85 USD Lowest here Updated yesterday View at store↗ ... Image: Phonefinity logo Phonefinity In stock Apple Pencil (USB-C)",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 11 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-pencil-usb-c-p2344295"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search6",
+       "snippet": "3 Lebanese online stores list Apple Pencil USB-C right now. ... 85 USD Lowest here Updated yesterday View at store↗ ... You buy on the",
+       "title": "Apple Pencil USB-C price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/compare/apple/apple-pencil-usb-c-g1098"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search7",
+       "snippet": "## Apple Pencil (USB-C) at 11 stores ... 85 USD Lowest here Updated yesterday View at store↗ ... Image: Phonefinity logo Phonefinity In stock Apple",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 11 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-pencil-usb-c-p3284"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn7search8",
+       "snippet": "# Samsung Galaxy Tab S10 FE and S10 FE+ key features The Galaxy Tab S10 FE and Tab S10 FE+ offer exclusive Galaxy ecosystem features",
+       "title": "Samsung Galaxy Tab S10 FE and S10 FE+ key features",
+       "url": "https://www.samsung.com/us/support/answer/ANS10005059/"
+      },
+      {
+       "type": "text_result",
+       "domain": "gtechlb.com",
+       "ref_id": "turn7search9",
+       "snippet": "Apple Pencil (USB-C) Image: Apple Pencil (USB-C) ... Delivery across Lebanon: $5 flat per order.",
+       "title": "Apple Pencil (USB-C) | G-TECH Lebanon",
+       "url": "https://gtechlb.com/products/apple-pencil-usb-c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search10",
+       "snippet": "# Apple Pencil (USB-C) ... Lowest price: 85 USD at Talaco, 11 stores compared. ... Price at the store | 120.99 USD",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 11 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-pencil-usb-c-p215398"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search11",
+       "snippet": "## Apple Pencil (USB-C) at 11 stores ... Image: Talaco logo Talaco In stock Apple Pencil (USB-C) 85 USD Lowest here Updated yesterday View at",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 11 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-pencil-usb-c-p680879"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.samsung.com",
+       "ref_id": "turn7search13",
+       "snippet": "| SM-X520NZAAXAR | Samsung | Galaxy Tab S10 FE 8+128GB (Wi-Fi) Gray | | $549.99 | 365 | 1.71 | 887276992266 | ... | SM-X820NZAAXAR",
+       "title": "SAMSUNG\n\n# SAMSUNG Galaxy Tablet MSRP Price List -",
+       "url": "https://images.samsung.com/is/content/samsung/assets/us/business/solutions/industries/government/msrp-price-sheets/Samsung-Galaxy-Tablet-MSRP-Price-File-November-2026.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn7search14",
+       "snippet": "<tr><td>SM-X820NZAAXAR</td><td>Samsung</td><td>Galaxy Tab S10+ 12+256GB (Wi-Fi) Moonstone Gray</td><td></td><td>$999.99</td><td>365</td><td>1.90</td><td>887276861999</td></tr> ... <tr><td>EF-DX720UBEG",
+       "title": "SAMSUNG\n\nSAMSUNG Galaxy Tablet MSRP Price List - E",
+       "url": "https://image-us.samsung.com/SamsungUS/business/solutions/industries/government/msrp-price-sheets/01152026/Samsung_Galaxy_Tablet_MSRP_Price_File_%28December_2025%29.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn7search15",
+       "snippet": "<tr><td>SM-X820NZAAXAR</td><td>Samsung</td><td>Galaxy Tab S10+ 12+256GB (Wi-Fi) Moonstone Gray</td><td></td><td>$999.99</td><td>365</td><td>1.90</td><td>887276861999</td></tr> ... <tr><td>EF-DX720UBEG",
+       "title": "# SAMSUNG\n\n## SAMSUNG Galaxy Tablet MSRP Price Lis",
+       "url": "https://image-us.samsung.com/SamsungUS/business/solutions/industries/government/msrp-price-sheets/04292026/Samsung_Galaxy_Tablet_MSRP_Price_File_%28April_2026%29.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn7search16",
+       "snippet": "| Other | S Pen (included), Standalone DeX | ... ²Measured diagonally, the Galaxy Tab S9 FE screen size is 10.9\" in the full rectangle",
+       "title": "SAMSUNG\n\n<visual_element id=\"e1\">\nTwo gray tablets",
+       "url": "https://image-us.samsung.com/SamsungUS/home/my-assets/101223/NCM337300_Tab-S9-FE-5G-B2B-Spec-Sheet_4Lc.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn7search17",
+       "snippet": "Galaxy Tab S9 FE ... <tr><td><strong>Display</strong></td><td>10.9\", WUXGA+ (2304 x 1440), LCD</td></tr> ... <tr><td><strong>Other</strong></td><td>S Pen (included), Standalone DeX</td></tr> ... Produ",
+       "title": "SAMSUNG\n\nGalaxy Tab S9 FE\n\n<table id=\"e1\">\n<tr><td",
+       "url": "https://image-us.samsung.com/SamsungUS/home/my-assets/101223/NCM337300_Tab-S9-FE-WiFi-B2B-Spec-Sheet_4Lc.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "image-us.samsung.com",
+       "ref_id": "turn7search18",
+       "snippet": "<td>Note10_S Pen</td> ... <td>Tab S7 FE S Pen</td> ... *Note* ME team manages HHP / Tablet Pens (Daniel Park park.d@partner.sea.samsung.com ) NC team manages PC",
+       "title": "S Pen Compatibility Overview",
+       "url": "https://image-us.samsung.com/SamsungUS/support/policy/2023_S_Pen_Comparison_Compatibility.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn7news19",
+       "snippet": "20W USB-C Compact Power Adapter: was $19 now $14 This is one of those essentials everyone needs, so you might as well buy one while",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bnZI2m4UxiTzgOMqqf7JlvtlkJs9OTy6w8iELg85_FTqA4GFPGfH28Iaic-BZMH3D_2Gd-jiXdrq8jLytvOajtN8Ra8y-o44gEuvwJGKc4yIHd4f3IqgdYANDyxN0AtD",
+       "title": "Apple's new devices are up for preorder, but these 21 deals are available now",
+       "url": "https://www.tomsguide.com/sales-events/apples-new-devices-are-up-for-preorder-but-these-21-deals-are-available-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn7news20",
+       "snippet": "20W USB-C Compact Power Adapter: was $19 now $14 This is one of those essentials everyone needs, so you might as well buy one while",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-OcNoQlzT9JSUNL4qRNZ7QkMUb1yORC9aSyy3Z_dyQOxdzuhIeG4rzYOtDlHhCBQGS_kUhWvpGfRxIyLMCtykOMJke-Ww-qNVJoP_IdkIAJvmyIjGNOse_r2KBc53CBi",
+       "title": "17 best Apple deals to shop before October Prime Day - AirPods, iPads, MacBooks and more from $14",
+       "url": "https://www.tomsguide.com/sales-events/17-best-apple-deals-to-shop-before-october-prime-day-airpods-ipads-macbooks-and-more-from-usd14"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn7news21",
+       "snippet": "To separate the genuine bargains from routine sticker cuts, we combed through price histories across Amazon, Best Buy, and Walmart. ... Pencil (USB-C): was $79",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6I81mIVDOyxQtO3THm0lzIblQ5aqCa4iXHIjYl8W_z4v7Mjh12oKs15eO5AWQUxhvnHbkYfaciny2D22mDcjECTVd-jcKOcfLZsuRH9BBOt_WEiZmhvw5LxOACgE3AQs",
+       "title": "19 early Black Friday Apple deals to shop now - MacBook Air M5 hits all-time low, AirPods drop to $89, and more",
+       "url": "https://www.tomsguide.com/sales-events/19-early-black-friday-apple-deals-to-shop-now-macbook-air-m5-hits-all-time-low-airpods-drop-to-usd89-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn7news22",
+       "snippet": "20W USB-C Compact Power Adapter: was $19 now $14 This is one of those essentials everyone needs, so you might as well buy one while",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DWxFoM6mfciPSIJcJekBke48sOT_QugZqk1OLAVP79ocLiuvT-j5xOuOAfPlmcM5F_FebKFn-F46GqHGCFTcpGdyYNk4GZwv7nyQEY4BoUfzJLTs21x9Xa5hWTbZaLCD",
+       "title": "Don't have iPhone Duo money? These are the best Apple deals to upgrade your tech on a budget",
+       "url": "https://www.tomsguide.com/sales-events/dont-have-iphone-duo-money-these-are-the-best-apple-deals-to-upgrade-your-tech-on-a-budget"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news23",
+       "snippet": "This led me down a rabbit hole of cheap Apple Pencil alternatives, and after sifting through a lot of options that didn't exactly fill me",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/gDgfTaKfM63WfMfK82DLNb-1280-80.jpg",
+       "title": "I tried out two budget Apple Pencil alternatives with my iPad, and now I'm wishing I'd done this sooner",
+       "url": "https://www.techradar.com/tablets/tablet-apps-accessories/i-tried-out-two-budget-apple-pencil-alternatives-with-my-ipad-and-now-im-wishing-id-done-this-sooner"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn7search24",
+       "snippet": "On March 18, 2019, Apple released the fifth-generation iPad Mini with support for the Apple Pencil alongside the third-generation iPad Air. ... | 400 nits",
+       "title": "IPad Mini",
+       "url": "https://en.wikipedia.org/wiki/IPad_Mini"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube27",
+       "snippet": "The new Apple Pencil comes in at a reduced price of $79, but also offers less features, but has some features that the Apple Pencil",
+       "title": "Apple Pencil (USB-C) Unboxing & Everything You Need To Know - YouTube",
+       "url": "https://www.youtube.com/watch?v=_7-xM008Gu8"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 227",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sesa5dWk5IfzgSaKFcuchiegS5P_JiTGMNwLpNTfakQBvdfmy4d-Xgf3iOx4W3bfWCr1aR_9-dHY9KNupaFnV-wlYQLjFBvYkibKERDR8NPJTFzC8SDTYhx6f22iFJr0FxHwVhRBCcdTPRPosKBH7zLk_x0nxTuFks0zlSQJHOR92Oq3v8yVwiueRCkTkuat1TMIdQZO1mqByU9BSmuYF7diZbr3coYVqTwfHiLLO7g",
+       "title": "Apple Pencil (USB-C) Price in Lebanon | Technodel",
+       "url": "https://technodel.net/product/apple-pencil-usb-c"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn7view1",
+       "snippet": "Total lines: 226",
+       "title": "Samsung Galaxy Tab S10 FE 10.9\" Wi-Fi (SM-X520) 128GB 8GB RAM",
+       "url": "https://technodel.net/product/samsung-galaxy-tab-s10-fe-10-9-inch-wi-fi-sm-x520-128gb-8gb-ram"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 1652",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KK_tiZi6aSKf6rgGNUgqBy0JTCGCrhzQUVxxkN959GbIy9FIVlM1v-XSMi4yvlsUOxLsLTwllvfv0YZBpOQ7uE6mq5bi8Os0W3JoONn-KOqDK29k3cvU_5fUjL2I4KHW",
+       "title": "SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray – Abed Tahan",
+       "url": "https://www.bromlebnen.com/go/abedtahan.com/2321552"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn6view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn6view2",
+       "snippet": "Total lines: 460",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5CEhUgJuCdCR9X_gm3M7TIua_fPi98UY04pjJKp2dbTSnuto0AHeNAxTIE-FWuXUtPb4iQdxezaf4kFhY_hhfi609CncThGpkTVKZZ8TAiE3KhpdVP-GK8KVWtzuvE7HA2aynZsKMnAfssNuIL_hNSyyHa8nLx2twytYqGBJs9Y",
+       "title": "Apple iPad Air 11\" M3 (2025) – 128GB Wi-Fi Price in Lebanon",
+       "url": "https://isolvedit.me/products/apple-ipad-air-11-m3-chip-2025-wi-fi"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn6view3",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn6view4",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Samsung Galaxy Tab S10 FE 10.9\" \"Mobilezone\" Lebanon 400 grey tablet ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Samsung Galaxy Tab S10 FE 10.9\" \"Mobilezone\" Lebanon 400 grey tablet",
+       "\"iPad Air\" M3 site:pixelsandbytes.com OR site:pixelsandbytes.com.lb OR site:pixelsandbyteslb.com 128 price",
+       "\"Apple\" \"iPad Air\" \"M3\" 128GB 11 $600 Lebanon pixels bytes Goldcall Gadget LB Technodel",
+       "\"Apple Pencil\" \"USB-C\" site:compuworld.me OR site:ayoubcomputers.com OR site:talaco.net 85 80"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search0",
+       "snippet": "As of 10 Nov 2026, the Apple iPad Air 11 M3 128GB costs from $660 at Gadget LB and Lord Cell to $725 at the",
+       "title": "Apple iPad Air 11 M3 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d5af6003-de43-4eec-8195-c874044f275f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search1",
+       "snippet": "Prices are read from Mobilezone LEB's own site and compared with every other Lebanese store on BromLebnen, so the full Mobilezone LEB listing and each",
+       "title": "Tablets at Mobilezone LEB - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/mobilezone-leb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn8search2",
+       "snippet": "* Image: Apple iPad Air M3 11inch - view 3 * Image: Apple iPad Air M3 11inch - view 4 ... ~~ ~~ $600.00 ...",
+       "title": "Apple iPad Air M3 11inch | LYNQED Lebanon",
+       "url": "https://www.lynqed.net/products/apple-ipad-air-m3-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn8search3",
+       "snippet": "Home›Tablets›Apple iPad›Apple iPad Air M3 Chip 11″ Wi-Fi – (2025) ... # Apple iPad Air M3 Chip 11″ Wi-Fi – (2025) ... Yes — it",
+       "title": "Apple iPad Air M3 Chip 11″ Wi-Fi – (2025) Price in Lebanon",
+       "url": "https://technodel.net/product/apple-ipad-air-m3-chip"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search4",
+       "snippet": "Apple iPad Air 11-inch (M3, 2025) Wi-Fi # Apple iPad Air 11-inch (M3, 2025) Wi-Fi - Starlight / 128GB ... Opens the product page on",
+       "title": "Apple iPad Air 11-inch (M3, 2025) Wi-Fi price in Lebanon - compare 2 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-ipad-air-11-inch-m3-2025-wi-fi-p2344371"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn8search5",
+       "snippet": "11-inch iPad Air Wi-Fi 128GB - Blue (M3)Cheapest you're viewing this | iStyle Lebanon | $649+VAT ≈ $720 | - ... Apple iPad Air 7",
+       "title": "Apple Ipad Air 11 M3 128GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/f7fa0479-e7a8-4b9b-ba01-999f3c08da0a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn8search6",
+       "snippet": "### Apple iPad Air 11-inch (M3, 2025) Wi-Fi - Purple / 128GB ... from 660 USD at 2 stores Updated 2 days ago View at",
+       "title": "Tablets at Gadgetlb - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/gadgetlb.com/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn8search7",
+       "snippet": "Apple iPad at Technodel: 16 in stock today, from $265 to $1,848. ... Apple Apple iPad Air MH304 | M4 | 11\" | Wi-Fi |",
+       "title": "Apple iPad in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/tablets/apple"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search8",
+       "snippet": "10. iPad Air 11 (M3)128GB$650 iSolvedIT 5 shops 3 for this config At its 90-day low ... 16. iPad Air 13 (M3)128GB$809 Abed Tahan 3",
+       "title": "iPad Prices in Lebanon (December 2026): Every Model",
+       "url": "https://lebtechlb.com/guides/ipad-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8search9",
+       "snippet": "Compare Out of stock iStyle Lebanon Apple+11% VAT iPad Wi-Fi 128GB - Pink (A16)128GB Pink$609 Compare Out of stock iStyle Lebanon Apple+11% VAT 11-inch iPad",
+       "title": "iStyle Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/11?cat=tablet"
+      },
+      {
+       "type": "text_result",
+       "domain": "klshishop.com",
+       "ref_id": "turn8search10",
+       "snippet": "Apple iPad Air M3 Chip 11 Inch ... # Apple iPad Air M3 Chip 11 Inch ... * Storage: 128 GB / 256 GB /",
+       "title": "iPad Air M3 Chip 11 Inch Apple Tablet | Klshi Shop",
+       "url": "https://klshishop.com/en/p/apple-ipad-air-m3-chip-11-inch"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn8search11",
+       "snippet": "* Image: Apple iPad Air M3 11\" ... # Apple iPad Air M3 11\" ... Storage: 128 GB",
+       "title": "Apple iPad Air M3 11\" | CyberPlus",
+       "url": "https://cyberpluslb.com/products/apple-ipad-air-m3-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.business.att.com",
+       "ref_id": "turn8search12",
+       "snippet": "| 6947E | Apple | iPad Air 11-inch (M3) 2025 512GB - Space Gray | | $999.99 | $899.99 | $799.99 | ... | 6955E",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.business.att.com/media/pdf/legal/att-business-equipment-list.pdf#page=23"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dukestores.duke.edu",
+       "ref_id": "turn8search13",
+       "snippet": "Authorized Apple Educational Discount Price List* ... # iPad Air® 11” Wi‑Fi M3 ... **128GB–256GB M3 Chip**",
+       "title": "Authorized Apple Educational Discount Price List*",
+       "url": "https://www.dukestores.duke.edu/wp-content/uploads/2025/11/ApplePriceSheet_iPadAir11M3_iPadAir13M3_wifi_11032025.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "img1.wsimg.com",
+       "ref_id": "turn8search14",
+       "snippet": "| MCFW4LL/A | 11-inch iPad Air M3 Wi-Fi + Cellular 128GB - Blue | $749.95 | $649.95 | ... | MW0W3LL/A | 13-inch MacBook Air:",
+       "title": "<table id=\"e1\">",
+       "url": "https://img1.wsimg.com/blobby/go/1d8cd23a-5c89-4346-8aed-ff8e32f4645c/On%20Sale-1eb747a.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.business.att.com",
+       "ref_id": "turn8search15",
+       "snippet": "<tr><td>6939E</td><td>Apple</td><td>iPad Air 11-inch (M3) 2025 128GB - Space Gray</td><td>**</td><td>$ 749.99</td><td>$ 649.99</td><td>$ 549.99</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://www.business.att.com/content/dam/businesscenter/pdf/legal/att-business-equipment-list.pdf#page=21"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dukestores.duke.edu",
+       "ref_id": "turn8search16",
+       "snippet": "## iPad Air® 11” Wi-Fi M3 ... ### 128GB - 256GB M3 Chip ... **AppleCare+ for iPad Air 11-inch:** Add AppleCare+® to your purchase for",
+       "title": "# Authorized Apple Educational Discount Price List*",
+       "url": "https://www.dukestores.duke.edu/wp-content/uploads/2025/04/ApplePriceSheet_iPadAir-11M3_iPadAir-13M3_wifi_04072025.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "calnetinfo.att.com",
+       "ref_id": "turn8search17",
+       "snippet": "Apple | iPad Air 11-inch (M3) 2025 128GB - Space Gray | 6939E | $ 7 49.99 | $ 649.99",
+       "title": "CALNET 19.1 Business",
+       "url": "https://calnetinfo.att.com/Uploads/Link/CALNET_19.1_Equipment_04012025p.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news18",
+       "snippet": "128GB, 256GB, 512GB, 1TB ... Despite the bump in specs, Apple has kept the price of the iPad Air M4 the same for another year.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6ZKn5xLGh-cRfgocVjPvuykcNu4EEz7EgMBwm2k0l9OxgWI0UXBgTghI6Faqxg-r21YMnmjn5zCxwQPLno_AeM7RIll0ZvK_qYFUGaggw4gHxM9LG34uKl5hKp-505uM",
+       "title": "iPad Air M4 vs iPad Air M3: What's different?",
+       "url": "https://www.tomsguide.com/computing/ipads/ipad-air-m4-vs-ipad-air-m3-whats-different"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news19",
+       "snippet": "The retailer has the 2025 11-inch iPad Air M3 with Wi-Fi and Cellular on sale for only $599 (originally $749), which is the lowest price",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/H0c8dbnCh7D6x2wd6ncVc3yBotL8PTHVhRDClClkdU5qdQL9EVNfhNq-4n05IwbE3izdDmykLLxykaq_XMsZEkFRhNHi0igMj6M0k6j_ywCOpyqRtPnfAkdpBbb2xhaB",
+       "title": "Save your money and don't buy the iPad Air M4 -get the iPad Air M3 for a record-low price at Amazon",
+       "url": "https://www.techradar.com/tablets/ipad/save-your-money-and-dont-buy-the-ipad-air-m4-get-the-ipad-air-m3-for-a-record-low-price-at-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn8news20",
+       "snippet": "The 13-inch Liquid Retina display remains excellent, offering 600 nits brightness, P3 wide color gamut, and True Tone technology. ... Overall, for photographers and videographers",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/9zxvYzOm9x9Rfoi1eu1sg3FONiL224k2BW1-ckXS1LbrV3YOZz3E3AwYc8LK9G2apSOW50S6AKRvtMASFtAtU9ICxB6Rg5TutkGQCZeL2TgL_jB_1AySobMfdGlZT0de",
+       "title": "iPad generations: which Apple tablet should you buy",
+       "url": "https://www.digitalcameraworld.com/buying-guides/ipad-generations"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn8news21",
+       "snippet": "The 2025 iPad Air packs Apple's M3 processor, an 11-inch LED (2360 x 1640) display, 128GB of storage, a 12MP rear camera, and a 12MP",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/3Uq2kCcUQMjinFQYwWvjg5-1280-80.jpg",
+       "title": "M3 iPad Air 11-inch drops to $449 on Amazon",
+       "url": "https://www.tomsguide.com/computing/ipads/m3-ipad-air-11-inch-drops-to-usd449-on-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn8news22",
+       "snippet": "In another standout deal, PC Richard & Son offers the laptop-sized, 13-inch iPad Air M3 for $734 ($65 off), Amazon's current price by $1. ...",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/NVJVjRCnAFw3mXchPV8ys4-845-80.jpg",
+       "title": "Save up to $65 on the latest M3-powered iPad Air series",
+       "url": "https://www.laptopmag.com/deals/tablets/ipad-air/save-up-to-usd65-on-the-latest-m3-powered-ipad-air-series"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn8news23",
+       "snippet": "The 11-inch iPad Air starts at $599 / £599 / AU$999, while the 13-inch iPad Air starts at $799 / £799 / AU$1,249, both with",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YdjguwG0csfgivYWR65Q2U2rMGRNWutdqJKZYjGmOYX-BTRSTTJOwh8BizP21n5wD-4oiACT3r5loOcNaCFnGPa_EJudBlq3ngqC17lT0QjU5Nvi9kehlTElEeu47a-J",
+       "title": "I tested the iPad Air with M4, and Apple just stretched the value proposition even further",
+       "url": "https://www.techradar.com/tablets/ipad/embargoed-i-tested-the-ipad-air-with-m4-and-apple-just-stretched-the-value-of-the-air-even-further"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'$432 USD'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "$432 USD"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 595",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mMD8zM8VBeQlaFUvyKzVnwQRGGi0vI45ytbyU80dFwLwZqgR0P9Dbeb6-m3DiK16fGeYe69YKVYhXs4cC4eR4w",
+       "title": "Samsung Galaxy Tab S10 FE 10.9\" WiFi - 8GB RAM - 128GB - Grey price in Lebanon - Mobilezone LEB",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-wifi-8gb-ram-128gb-grey-p3561900"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 1652",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TpHFKIwzF5CrHwl4i0dQmM-w4amR1O6iodzp4uv3SIV6o8UTpunxFercjGT2LmFoU_ntJJEWAOvaQVL-BnfQKEEpaqqZi_H6x0_KYcEu_wbprHK5Pb-u54rMViJXI3-P",
+       "title": "SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray – Abed Tahan",
+       "url": "https://www.bromlebnen.com/go/abedtahan.com/2321552"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn9view2",
+       "snippet": "Total lines: 460",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HzknZRQarxEU6_7ED9s4XG-mkFQ-6lc2nrVQOqScYDQC51i6l_adFZaCvTbMQYKLa2O0B29kmRdP87Y9PvX6abCfENc8r3OVaUg5K8o_YDR4mEx6KByJEO50QiaPGAHgE3Daz1g5kSg8x52Dj2KLSnyiatfidJwYmZ0dGW0rMdA",
+       "title": "Apple iPad Air 11\" M3 (2025) – 128GB Wi-Fi Price in Lebanon",
+       "url": "https://isolvedit.me/products/apple-ipad-air-11-m3-chip-2025-wi-fi"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn9view3",
+       "snippet": "Total lines: 647",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Uh8imqkiw_5PVP75_SX84dtsTiagktgNj51dh8FdjlH4Gl7WekxUAJrMYuANrs1-x30Pl7CHvpdWu_UyLpqv3A",
+       "title": "Apple Pencil (USB-C) price in Lebanon - compare 12 stores",
+       "url": "https://www.bromlebnen.com/p/apple-pencil-usb-c-p3559487"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn9view4",
+       "snippet": "Total lines: 597",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ODqpw7CldZ6jN7ZBIm7PenReiK8eIPLbB0M3thBN7FLrWffRyoWhRZl1__kRCdUZEVxIKLKzMFPiJ9Bf93XXkLXRE6ATQK5j23GH2T54WTURmG50RSGLDc9fOG74vjmt",
+       "title": "Samsung Galaxy Tab S10 FE and S10 FE+ key features",
+       "url": "https://www.samsung.com/us/support/answer/ANS10005059/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10view0",
+       "snippet": "Total lines: 1652",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8p2eyLqecIKnaSEcOZ9V9sweGMKNNsO9GxAIPmtAbF4OLoOpDhGFiOK-7e8CfVHNZloBcIdQb5CkXcergMqazfaVrPMq6uix2aWRGEC35Rcwak8jQlfVRj0gmZn41IHE",
+       "title": "SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray – Abed Tahan",
+       "url": "https://www.bromlebnen.com/go/abedtahan.com/2321552"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn10view1",
+       "snippet": "Total lines: 460",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/4mnBpAaTK1EFCKbMMbqKgtqMkLiCn3v3yasYGVf14Bpv8KMYZ4X_VvtNxJfbFtCglD9yYjIXwtDAusmefKEdm5t6xzV0RiiQasY3wzvZ6nziqQvvAQ4DfSitT3ORSlyOZDyB0xhemSML5ijAJwdQyofpP48yjyqV87DykgmCzFI",
+       "title": "Apple iPad Air 11\" M3 (2025) – 128GB Wi-Fi Price in Lebanon",
+       "url": "https://isolvedit.me/products/apple-ipad-air-11-m3-chip-2025-wi-fi"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10view2",
+       "snippet": "Total lines: 595",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YEsPT-SFZDO3tJXUuG5PeK2ne2W0Q3seGo3fA3Uki-JE9tcmylqf3K-ktpr1mm5clU6dXNoISkpqBWADITVzog",
+       "title": "Samsung Galaxy Tab S10 FE 10.9\" WiFi - 8GB RAM - 128GB - Grey price in Lebanon - Mobilezone LEB",
+       "url": "https://www.bromlebnen.com/samsung/samsung-galaxy-tab-s10-fe-10-9-wifi-8gb-ram-128gb-grey-p3561900"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn10view3",
+       "snippet": "Total lines: 208",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/AKZzchx6fVKAiZTVvXOWSTrOw5Qqzhhr6u5nYwtmWfly_cK94OL192khmtQl38VztIywZOPAnui5SalT1kJQERGDmZmvS3nYCobNPhL5bP1VrRevl-Y0Lj5PBHiLivk1_yNk6aiKyhrG7eecnPBQM1QHix7ksQPAAjEVfRTpygTWZhTsO88S1N5pub-pwcSE",
+       "title": "Apple iPad Air M3 11inch | LYNQED Lebanon",
+       "url": "https://www.lynqed.net/products/apple-ipad-air-m3-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn10view4",
+       "snippet": "Total lines: 386",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Q7gjpDJyT-pVBMjXBqO-mTgy4CR-jfnCikO-EaH8mDrwRGXk2P3eRT-j64VmCvs_GGuf56Bk1hWQEiTxEjAdaPVCAvowgPxHxnhnqEo9KGELBGQny15P4p91RZM77iuMQM-glzKaUsMM5QnSCAgGCA",
+       "title": "Apple iPad Air M3 11\" | CyberPlus",
+       "url": "https://cyberpluslb.com/products/apple-ipad-air-m3-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10view5",
+       "snippet": "Total lines: 216",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/9gKeC2Ordb8lkYA9Tb5FRKwuHZEAUlO5Z7w2YugGgSolVTqokBP0fnoR_kxczJxPOQl2_pQMp7jogU9NYUQU3jsbQouVTRZ2FhOtluxdERkYndJNqCkuL8M9YV4p_4OJ8cHl6DPUprRilCNxoLchuA",
+       "title": "Apple Pencil USB-C Price in Lebanon | CompuWorld",
+       "url": "https://www.bromlebnen.com/go/compuworld.me/3559487"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn10view6",
+       "snippet": "Total lines: 411",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZuyR1ABbXDrQ0R3wMkpHCH5lpogVNwu7R3YM7lliD7phgQl6C3AAnP7sUN4Hi_Ru_WkLYt4bQ4amqUBilvPkRF3aga9BPsi6aHpXgX7N3v87J2Dogr985ih6HnQ5TJs4",
+       "title": "Galaxy Tab S10 FE 128GB | Gray Tablet (Wi-Fi) | Samsung US",
+       "url": "https://www.samsung.com/us/tablets/galaxy-tab-s10-fe/buy/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Pixels & Bytes\" Lebanon electronics iPad store ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Pixels & Bytes\" Lebanon electronics iPad store",
+       "site:mobilezone-leb.com \"Galaxy Tab S10 FE\" gray 128",
+       "site:samsung.com \"S Pen included\" \"Galaxy Tab S10 FE\"",
+       "site:ayoubcomputers.com Apple Pencil USB-C MUWA3AM"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn11search0",
+       "snippet": "Use the S Pen to write an equation in Samsung Notes on your Galaxy Tab S10 FE or Tab S10 FE+. ... With IP68-certified water",
+       "title": "Samsung Galaxy Tab S10 FE and S10 FE+ key features",
+       "url": "https://www.samsung.com/us/support/answer/ANS10005059/"
+      },
+      {
+       "type": "text_result",
+       "domain": "pixels-bytes.com",
+       "ref_id": "turn11search1",
+       "snippet": "Apple Products ... Used Electronics ... Amaran PT1c RGB LED Pixel Tube Light (1') ... Store Pixels & Bytes ... Kaslik , Lebanon",
+       "title": "Pixels & Bytes | Electronics & Accessories Store in Lebanon",
+       "url": "https://pixels-bytes.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search2",
+       "snippet": "Image: Apple iPad Pro 13″ M4 Chip ... * Image Pixels & Bytes viewing In stock · checked today+$20 · 2%$1,140 Go to shop →",
+       "title": "Apple Ipad Pro 13 M4 256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/647d0084-77bd-40d7-a83d-b126b290886e"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search3",
+       "snippet": "Image: Apple IPad Air 6 13″ M2 (2024) – Wifi ... * Image Pixels & Bytes viewing In stock · checked today+$145 · 23%$770 Go",
+       "title": "Apple Ipad Air 13 M2 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6eb2e8c2-85eb-402f-a0af-17f0c381739f"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search4",
+       "snippet": "* Image Pixels & Bytes viewing In stock · checked today+$35 · 2%$1,699 Go to shop → ... ## The lowest price in Lebanon is",
+       "title": "Apple Ipad Pro 11 M4 1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/c33cf28e-3c5e-401b-94b0-6bf4286ef7fc"
+      },
+      {
+       "type": "text_result",
+       "domain": "paijes.com",
+       "ref_id": "turn11search5",
+       "snippet": "Pixels & Bytes is an electronics store in Keserwan Jbeil, Lebanon.",
+       "title": "Pixels & Bytes, JOUNIEH — Electronics in Keserwan Jbeil | Paijes",
+       "url": "https://paijes.com/keserwan-jbeil/electronics/pixels-and-bytes"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn11search6",
+       "snippet": "| Galaxy Tab S11 Ultra | Galaxy Tab S11 | Galaxy Tab S10 Lite | Galaxy Tab A11+ | Galaxy Tab S10+ | Galaxy Tab",
+       "title": "Compare Tablets | Galaxy Tab  | Samsung US",
+       "url": "https://www.samsung.com/us/tablets/compare/?msockid=0365d6c6846f6b2f1bd4c018852f6abf"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn11search7",
+       "snippet": "* ***Galaxy Tab S10 FE, Tab S10 FE+ and the included S Pen are rated IP68 under IEC standard 60529.",
+       "title": "Samsung Galaxy Tab Ranges Explained | Samsung LEVANT",
+       "url": "https://www.samsung.com/levant/mobile-phone-buying-guide/samsung-tablets-series-explained/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn11search8",
+       "snippet": "S Pen | S Pen included | S Pen included | S Pen included | S Pen included | S Pen included | S Pen",
+       "title": "Compare Tablets | Galaxy Tab  | Samsung US",
+       "url": "https://www.samsung.com/us/tablets/compare/?device-1=samsung-galaxy-tab-s10-fe&device-2=samsung-galaxy-tab-s10-fe-plus&device-3=samsung-galaxy-tab-s10-ultra"
+      },
+      {
+       "type": "text_result",
+       "domain": "r1.community.samsung.com",
+       "ref_id": "turn11search9",
+       "snippet": "# Galaxy Tab s10 FE Unboxing 🤩 ... ❤️ S PEN included",
+       "title": "Galaxy Tab s10 FE Unboxing 🤩 - Samsung Members",
+       "url": "https://r1.community.samsung.com/t5/tablets/galaxy-tab-s10-fe-unboxing/td-p/33089663"
+      },
+      {
+       "type": "text_result",
+       "domain": "pixels-bytes.com",
+       "ref_id": "turn11search10",
+       "snippet": "Image: Apple Pencil (1st Gen) with USB-C to Apple Pencil Adapter ... This stylus connects to your iPad via Bluetooth, giving digital artists the ability",
+       "title": "Apple Pencil (1st Gen) with USB-C to Apple Pencil Adapter – Pixels & Bytes",
+       "url": "https://pixels-bytes.com/products/apple-pencil-1st-gen-with-usb-c-to-apple-pencil-adapter"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search11",
+       "snippet": "Apple iPad Air M3 11 Inch↑ 256GB | Kaystore | $708 | View → ... 11-inch iPad Air Wi-Fi 256GB - Starlight (M3)↑ 256GB |",
+       "title": "Apple iPad Air 11 M3 128GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d5af6003-de43-4eec-8195-c874044f275f"
+      },
+      {
+       "type": "text_result",
+       "domain": "data.brreg.no",
+       "ref_id": "turn11search12",
+       "snippet": "## Pixels & Bytes AS ... Øverst og nederst er det store, overlappende geometriske figurer med avrundede hjørner, tegnet med tynne hvite linjer.",
+       "title": "# Årsregnskap 2024",
+       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/917814597/2024#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "data.brreg.no",
+       "ref_id": "turn11search13",
+       "snippet": "## Pixels & Bytes AS ... Øverst og nederst er det store, overlappende geometriske figurer med avrundede hjørner, hovedsakelig sekskantlignende former.",
+       "title": "# Årsregnskap 2025",
+       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/917814597/2025#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "sensee.io",
+       "ref_id": "turn11search14",
+       "snippet": "Managing Partner of Pixels & Bytes – a technology consulting and incubation ... took Pixels & Bytes IoT consulting from $150k to $1.1mn in ARR.",
+       "title": "Seed Investment Presentation",
+       "url": "https://sensee.io/wp-content/uploads/2019/11/Sensee_Investor_Deck_Seed_November2019.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "data.brreg.no",
+       "ref_id": "turn11search15",
+       "snippet": "Pixels & Bytes AS ... | Fremførbart underskudd | -1 061 045 | 0 |",
+       "title": "Pixels & Bytes AS",
+       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/917814597/2023#page=11"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:pixels-bytes.com \"iPad Air\" \"M3\" ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:pixels-bytes.com \"iPad Air\" \"M3\"",
+       "\"Samsung Galaxy Tab S10 FE 10.9\" \"Mobilezone LEB\" site:mobilezone-leb.com",
+       "\"iPad Air 11\" \"M3\" Lebanon $600 \"Add to cart\" 128GB",
+       "\"Galaxy Tab S10 FE\" site:beytech.com.lb OR site:mobilezone-leb.com OR site:abedtahan.com 128GB"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn12search0",
+       "snippet": "# Apple iPad Air 11-Inch M3 128GB, Wi-Fi ... ADD TO CART ... * Delivering at your doorstep all over Lebanon within 1 to 3",
+       "title": "Apple iPad Air 11-Inch M3 128GB, Wi-Fi Best Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m3-128gb-wi-fi"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn12search1",
+       "snippet": "* Image: Apple iPad 11-inch A16 (2025) Blue – front and back view, iSolved IT Lebanon Image: Apple iPad 11-inch A16 (2025) Silver – front",
+       "title": "Apple iPad in Lebanon | iSolved IT",
+       "url": "https://isolvedit.me/collections/apple-ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.shopmyexchange.com",
+       "ref_id": "turn12search2",
+       "snippet": "Wi-Fi 128GB with M3 Chip ... [Button: Add to Cart]Image Free 15 Days Returns Image: Exchange Plus Exchange Plus Partner ... The 11-inch iPad Air",
+       "url": "https://www.shopmyexchange.com/product/4419923"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn12search3",
+       "snippet": "The lowest price for Apple iPad Air 11-inch M4 128GB in Lebanon today is $660 (≈ 59,070,000 LBP) at Gadget LB, compared across 3 Lebanese",
+       "title": "Apple iPad Air 11-inch M4 128GB Price in Lebanon — $660",
+       "url": "https://onesouqlb.com/product/792-apple-ipad-air-11-inch-m4-128gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn12search4",
+       "snippet": "Apple Apple iPad Air MH304 | M4 | 11\" | Wi-Fi | 128GB | Space Gray Tablets$750 Add to Cart ... Apple iPad Air 13\"",
+       "title": "Apple iPad in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/tablets/apple"
+      },
+      {
+       "type": "text_result",
+       "domain": "combuy.co",
+       "ref_id": "turn12search5",
+       "snippet": "Apple iPad Air 11-inch (M3), Wi-Fi, 128GB + Logitech Combo Touch Keyboard Case for iPad Air 11-inch (M2 / M3) + Apple Pencil Pro for",
+       "title": "Apple iPad Air 11-inch (M3), Wi-Fi, 128GB – ComBuy",
+       "url": "https://combuy.co/products/ipad-air-m3"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn12search6",
+       "snippet": "[Input][Input][Button: Add to cart] ... Sold Out Apple iPad Air 11\" M3 Chip (2025) - Wi-Fi Call for Price!",
+       "title": "iPad Air | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/ipad-air"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn12search7",
+       "snippet": "[Input][Input][Input] Add to cart [Input][Input] ... * Image: Apple iPad 11-inch A16 (2025) Blue – front and back view, iSolved IT Lebanon Image: Apple iPad",
+       "title": "Apple in Lebanon | MacBook, iPad, AirPods | iSolved IT – Page 2",
+       "url": "https://isolvedit.me/collections/apple?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "demo-web.mypick.dev",
+       "ref_id": "turn12search8",
+       "snippet": "Apple iPad Air 11-inch M3 128GB Wi-Fi - Blue ... Add to Cart",
+       "title": "Apple iPad Air 11-inch M3 128GB Wi-Fi - Blue",
+       "url": "https://demo-web.mypick.dev/us-en/p/apple-ipad-air-11-inch-m3-128gb-wi-fi-blue"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn12search9",
+       "snippet": "Add to cart ... Apple, Tablets Apple iPad Air 11-inch M4 128GB Wi-Fi (2026)Chip: Apple M4 Display: 11″ Liquid Retina Storage: 128GB Connectivity: Wi-Fi Works",
+       "title": "Shop - CompuWorld",
+       "url": "https://www.compuworld.me/shop-2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bestbuy.com",
+       "ref_id": "turn12search10",
+       "snippet": "Add to cart ... * Apple - Geek Squad Certified Refurbished 11-inch iPad Air M3 chip Built for Apple Intelligence Wi-Fi 128GB - Purple",
+       "title": "ipad air 11 m3 - Best Buy",
+       "url": "https://www.bestbuy.com/site/searchpage.jsp?id=pcat17071&st=ipad+air+11+m3"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn12search11",
+       "snippet": "The lowest price for Apple iPad Air 11 Inch M4 Wi 128GB in Lebanon today is $705 (≈ 63,098,000 LBP) at Mobileleb, compared across 2",
+       "title": "Apple iPad Air 11 Inch M4 Wi 128GB Price in Lebanon — $705",
+       "url": "https://onesouqlb.com/product/296575-apple-ipad-air-11-inch-m4-wi-128gb"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'$80.00'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "$80.00"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn13view0",
+       "snippet": "Total lines: 1652",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/djfmbGHIRtvVQoHNuaWlhDyvanHUeGw3gUjDXDeNRmDgxv0LgnQKtHGjqXH1OuCGiM5XRrJ6PaaYzg4frr6MilKkxzj3rJTBtspk3xQqAvewB0Hh5cuD08iTmKrlXsQE",
+       "title": "SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray – Abed Tahan",
+       "url": "https://www.bromlebnen.com/go/abedtahan.com/2321552"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn13view1",
+       "snippet": "Total lines: 208",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/N9jcc3uqq4-wdSAVvV7Mi4b_GfH3cB4Sa5VZyT_1QqBz5_a6_V3VstNzMRckQlVg-5t3iQwBIrv0Aq83OhIuW9stJ-IWTHIk78YmWXvZeMwvn0uN-OJY-lZcIG_kHX-Nx95CEWd6snA7R0opag83INNCzg0HKpMEey5tHEo6BzDPOwmGB4pVO80KzizAYsi6",
+       "title": "Apple iPad Air M3 11inch | LYNQED Lebanon",
+       "url": "https://www.lynqed.net/products/apple-ipad-air-m3-11"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn13view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn13view3",
+       "snippet": "Total lines: 216",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QlGTF6bN7C5N2hmwHgfZ3dhr1CKXu1dy2OvkNjs-CGHghGKqaERpj1lamk_b5hqVa4I0QIfnC8DUjnCYOJ12Kn8zfodjJ-A6RE3NxLXBwjiQvV6lnauGKN9xPwnjXj_m4PA7NdY_1EbmCaX8NE8feA",
+       "title": "Apple Pencil USB-C Price in Lebanon | CompuWorld",
+       "url": "https://www.bromlebnen.com/go/compuworld.me/3559487"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn13view4",
+       "snippet": "Total lines: 386",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/VkPjlwKdGnkNUW3o9FRiU_9LAC8wl4B1q_aiFNixhbaWba-tq7ANPoMGbqLtbgdWE0bNO-c_sbq5I3JS3HMMTNLj86zKOaKGHK14HNzvk_EA0j66vVn84qHJidyPR_P6u0u8lmqVbNX9kNmQlJJMWQ",
+       "title": "Apple iPad Air M3 11\" | CyberPlus",
+       "url": "https://cyberpluslb.com/products/apple-ipad-air-m3-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn13view5",
+       "snippet": "Total lines: 422",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/T8evU6jLcZwUVUCKuaGjHajU33xk8GU4zAL42xVGnNeKDBSJ3he7Uzvkahj0W9XXA405eaErKISdawdzffY-bRHeB2xzONVgT1frkMygk0pf7AtOge0BZCy8qRwFQHf6",
+       "title": "Galaxy Tab S10 FE 128GB | Gray Tablet (Wi-Fi) | Samsung US",
+       "url": "https://www.samsung.com/us/tablets/galaxy-tab-s10-fe/buy/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "https://www.lynqed.net/products/apple-ipad-air-m3-11.js",
+     "action": {
+      "type": "open_page",
+      "url": "https://www.lynqed.net/products/apple-ipad-air-m3-11.js"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "ref_id": "turn14view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn14view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn14view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobilezone-leb.com",
+       "ref_id": "turn14view3",
+       "snippet": "Total lines: 1",
+       "title": "Mobile Zone | Premium Mobile Accessories",
+       "url": "https://mobilezone-leb.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn14view4",
+       "snippet": "Total lines: 386",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QWrNwVgZoEAJ5CjCMFcrC5Bu8f9NX3XoVE353xQCZ2qPxLam-xZ9ASY3mtwBnsN1-7kOdUfzIgl1ACVWfeudwTrJXD-9HRonXXJ6aHaItyUsNvuV3x2lZcRKyCu02hqRr3t3WhjWjlX0aIr5XbKsBQ",
+       "title": "Apple iPad Air M3 11\" | CyberPlus",
+       "url": "https://cyberpluslb.com/products/apple-ipad-air-m3-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn14view5",
+       "snippet": "Total lines: 152",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/f3V1llTBEJa4u7SUAwA-Lo_frha1uWkITJpLWwUH9vPvALi_UglG8Jk_wtrlO9SX8sw71AVzLJRzEPWGzha07F7heKDaFxXr40h4wlFssWMF15fyTN5f3eukTvPVNTPLXiqzRFxgX-Nz4UkuPR3y0t8T14mR8TJEuKTaLAkpGSk",
+       "title": "Apple iPad Air 11 M3 128GB Wi-Fi Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/d5af6003-de43-4eec-8195-c874044f275f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn14view6",
+       "snippet": "Total lines: 357",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/glpdOliGYfCWf7eVC5ed8AFf5wOVp5xMb-KILIrMUA39xHXyTiY2OH_2T6clUH2O77dfxDoQ3AHxgJxVpDunJaG6qv7CQTo7iemvHdEy2LQFGoFejli0YTRSQrJOH_5p0WF5T5DLrZ56oOQuCVnmS8FnKKdAmbODmMZmWyyujUAcXg3J0M8lKokvt3ST0L1bH_YGAo52c91Cb6uyxF_CcQ",
+       "title": "Samsung Galaxy Tab Ranges Explained | Samsung LEVANT",
+       "url": "https://www.samsung.com/levant/mobile-phone-buying-guide/samsung-tablets-series-explained/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lynqed.net/products/apple-ipad-air-m3-11 600 in stock buy Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lynqed.net/products/apple-ipad-air-m3-11 600 in stock buy Lebanon",
+       "site:procreate.com ipad Procreate iPad only",
+       "site:gadgetlb.com \"Apple iPad Air 11-inch\" \"M3\" $660 Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn15search0",
+       "snippet": "* Image: Apple iPad Air M3 11inch - view 4 ... * Image: Apple iPad Air M3 11inch - view 4 ... $600.00",
+       "title": "Apple iPad Air M3 11inch | LYNQED Lebanon",
+       "url": "https://www.lynqed.net/products/apple-ipad-air-m3-11"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn15search1",
+       "snippet": "### Apple iPad Air 11-inch (M3, 2025) Wi-Fi From $660.00 ... Delivery across Lebanon within 1–4 business days.",
+       "title": "Products – Page 6 – Gadget LB",
+       "url": "https://gadgetlb.com/collections/all?page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.procreate.com",
+       "ref_id": "turn15search2",
+       "snippet": "The current version of Procreate for iPad is 5.4.15. ... Check Apple's Support website to see if your iPad can run a suitable version of",
+       "title": "Procreate FAQ — Procreate for iPad Help Center",
+       "url": "https://help.procreate.com/articles/dbgjal-procreate-faq"
+      },
+      {
+       "type": "text_result",
+       "domain": "procreate.com",
+       "ref_id": "turn15search3",
+       "snippet": "# Procreate for iPad ... Start creating today with the #1 drawing app for iPad. Loved by millions of creatives and packed with powerful and",
+       "title": "Procreate for iPad — Sketch. Paint. Create.",
+       "url": "https://procreate.com/procreate/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn15search4",
+       "snippet": "### support@lynqed.net Send us an email (support@lynqed.net)",
+       "title": "Contact LYNQED | WhatsApp, Email and Opening Hours",
+       "url": "https://www.lynqed.net/pages/contact"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn15search5",
+       "snippet": "12 products Free delivery in Lebanon VAT included in every price ... Every accessory on LYNQED, matched to the exact device you own. ... *",
+       "title": "Tablets | LYNQED Lebanon",
+       "url": "https://www.lynqed.net/collections/tablets"
+      },
+      {
+       "type": "text_result",
+       "domain": "folio.procreate.com",
+       "ref_id": "turn15search6",
+       "snippet": "You have found the support forums for the app Procreate, which is available for iPhone and iPad only.",
+       "title": "Software Download for Android",
+       "url": "https://folio.procreate.com/help-support/47424"
+      },
+      {
+       "type": "text_result",
+       "domain": "procreate.com",
+       "ref_id": "turn15search7",
+       "snippet": "Procreate Dreams is an award-winning animation app, packed with powerful tools that anyone can use. Image: Apple Design Awards 2024 Winner ... Is my iPad",
+       "title": "Procreate Dreams",
+       "url": "https://procreate.com/dreams/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn15search8",
+       "snippet": "Image iPad Pro 11 (M5)234 accessories Image iPad Pro 13 (M5)234 accessories Image iPad Pro 11 (M4)234 accessories Image iPad Pro 13 (M4)233 accessories Image",
+       "title": "LYNQED Lebanon | Phone Accessories, Gaming & Tech Gear",
+       "url": "https://www.lynqed.net/"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.procreate.com",
+       "ref_id": "turn15search9",
+       "snippet": "The new iPad must be logged into an Apple ID that has purchased the Procreate app or has access via Family Sharing . ... See",
+       "title": "How do I move my Procreate artworks onto a new iPad? — Procreate for iPad Help Center",
+       "url": "https://help.procreate.com/articles/dxmjwz-move-procreate-artworks-onto-a-new-ipad"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.procreate.com",
+       "ref_id": "turn15search10",
+       "snippet": "Procreateが公式にサポート しているすべてのiPadが3Dペイントに使用できます。",
+       "title": "どのiPadが3Dペイントと互換性がありますか? — iPad 用の Procreate ヘルプセンター",
+       "url": "https://help.procreate.com/jp/articles/J24zu-ipads-compatible-with-3d-painting"
+      },
+      {
+       "type": "text_result",
+       "domain": "help.procreate.com",
+       "ref_id": "turn15search11",
+       "snippet": "Apple Pencil, once connected to your iPad, should work immediately in Procreate.",
+       "title": "Apple Pencil, Pressure and Smoothing — Procreate for iPad Help Center",
+       "url": "https://help.procreate.com/articles/tIdR13-apple-pencil-pressure-and-smoothing"
+      },
+      {
+       "type": "text_result",
+       "domain": "isolvedit.me",
+       "ref_id": "turn15view0",
+       "snippet": "Total lines: 460",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bKjG5HLOpO5bzrTp2CFYvBG_lkDHouoiMABhi0PZ6-UvmpeAwTosIlZVgEPQwNKPg0EhaO6dhCZEUVSHAxnJqRN0NNEnAy_B1o9rpdh2s0mOPEr_iHxC8EYAsr2idtCNsqp7w-sSuQJu0tjeT3x5KoB2W_fsqsr5I7CSJ2X2YHM",
+       "title": "Apple iPad Air 11\" M3 (2025) – 128GB Wi-Fi Price in Lebanon",
+       "url": "https://isolvedit.me/products/apple-ipad-air-11-m3-chip-2025-wi-fi"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn15view1",
+       "snippet": "Total lines: 216",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wpTdJfrJXBwIOEHIMsO7Njcajd-YGB76EsVQDRB0uCqGlcifDAopgJtnvSObhAtuYiD_T401hju0GgCH-kWEm4t7gU-T1bYiSJaOkLM-COKuCdkui_cqLAWjZWQnEem7jKZf7JCH4S3_MpazkvXJdw",
+       "title": "Apple Pencil USB-C Price in Lebanon | CompuWorld",
+       "url": "https://www.bromlebnen.com/go/compuworld.me/3559487"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.samsung.com",
+       "ref_id": "turn15view2",
+       "snippet": "Total lines: 597",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tntis_il7lnwe4gqZDlutGTBSXMhaloA20InGwLMyPTb4KjMK4RgrtVQiNL-TyI8uUv3pj5j7k3rXL9pzF1ZvHs88Cv0-Qf7D-19_X21A1W7uNeLRVoYp7y4hcNIHY6d",
+       "title": "Samsung Galaxy Tab S10 FE and S10 FE+ key features",
+       "url": "https://www.samsung.com/us/support/answer/ANS10005059/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'Apple iPad Air 11-inch (M3, 2025) Wi-Fi'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "Apple iPad Air 11-inch (M3, 2025) Wi-Fi"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn16view0",
+       "snippet": "Total lines: 383",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dznFNc6bhiE4CsrG5xbvpZ6yHbzTi5QZkVf-h6zfeRbNB3NnTpmECwWia2KQRlgMuDwWMYL1cHkSceCLeZZi9T_W4O0ZWjdqtU-JyEZegaLm1z4daqwJco1MrAQ0q8SkoQ2Qqp8QESUL34d5fP3SxReiF4KSOjvSpqgatlfgNl8",
+       "title": "Products – Page 6 – Gadget LB",
+       "url": "https://gadgetlb.com/collections/all?page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn16view1",
+       "snippet": "Total lines: 358",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ilM-_nPBlwg_bZV9HwPslXYPg9uK7-lRcPR3QPsYUmJkXx9QSxxXGVZlyxKAqce4mdkGHM3ttXO4QBzVb435h0HxFoX03FGHdWFUOjDK3uzqGWhctTcOc4WtBFGpWLOGHtmBNnuK0ye6P4ggjiqX1wRmZzxLDh-BMyqGkkCh9cI",
+       "title": "Tablets | LYNQED Lebanon",
+       "url": "https://www.lynqed.net/collections/tablets"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn17view0",
+       "snippet": "Total lines: 287",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gIt3YpbdNrB-Zv9_zxxEjB23Fja83s9V8dV3k0GpG7hThsZp40fsVn_QArF7aCepUJcg4Y3QgjJ2VRpprK1jKushsGBXKLMfy8OLuuolLk_tYJPipNzmDf0tbrPBcTsXS1r6B-UnYakbVFdpz3IzTQ",
+       "title": "Apple iPad Air 11-inch (M3, 2025) Wi-Fi | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/apple-ipad-air-11-inch-m3-2025-wi-fi"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح شيّك أسعار الجهازين بلبنان، وقارن الكلفة مع القلم والمواصفات اللي بتفرق بالدراسة."
+    },
+    {
+     "type": "progress_message",
+     "text": "لقيت فرق واضح بالكلفة مع القلم. عم طابق الأسعار مع صفحات المحلات نفسها لأن بعض عروض المقارنة بعدها ظاهرة حتى لما التوفّر بيتغيّر."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:24:57.524Z",
+     "received": "2026-12-05T14:27:17.512Z",
+     "status": "ok",
+     "model": "gpt-6.2-sol",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:24:57.488Z",
+ "finished": "2026-12-05T14:27:17.556Z"
+}

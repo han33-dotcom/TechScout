@@ -1,0 +1,174 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "C04",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Hey, I want wireless noise cancelling headphones, the over-ear kind, in Lebanon, under $150. What's good?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T14:38:55.979Z",
+   "replied_at": "2026-12-05T14:39:09.925Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:38:28.366Z",
+     "received": "2026-12-05T14:38:55.958Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T14:38:55.979Z",
+     "received": "2026-12-05T14:39:09.925Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Nothing? Under $150, new, over-ear with active noise cancelling. Please try again.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T14:39:23.602Z",
+   "replied_at": "2026-12-05T14:39:37.255Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:39:09.951Z",
+     "received": "2026-12-05T14:39:23.585Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T14:39:23.602Z",
+     "received": "2026-12-05T14:39:37.255Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Just so you know, no JBL. What else is there under $150?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T14:39:50.885Z",
+   "replied_at": "2026-12-05T14:40:04.434Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:39:37.275Z",
+     "received": "2026-12-05T14:39:50.869Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T14:39:50.885Z",
+     "received": "2026-12-05T14:40:04.434Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "My max is now $120, still no JBL. What fits?",
+   "reply": "Volt is on a quick maintenance break ☕ Back soon, fully charged!",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:40:04.454Z",
+   "replied_at": "2026-12-05T14:40:07.843Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:40:04.454Z",
+     "received": "2026-12-05T14:40:07.843Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Which one would you buy in my place? One pick, with the price and the link.",
+   "reply": "Volt is on a quick maintenance break ☕ Back soon, fully charged!",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:40:07.872Z",
+   "replied_at": "2026-12-05T14:40:11.302Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:40:07.872Z",
+     "received": "2026-12-05T14:40:11.302Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [
+  "turn 2: no earlier message was answered, so this one opens a new conversation",
+  "turn 3: no earlier message was answered, so this one opens a new conversation",
+  "turn 4: no earlier message was answered, so this one opens a new conversation"
+ ],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T14:38:28.328Z",
+ "finished": "2026-12-05T14:40:11.330Z"
+}

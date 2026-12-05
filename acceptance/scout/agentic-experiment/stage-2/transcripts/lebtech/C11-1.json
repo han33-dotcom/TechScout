@@ -1,0 +1,174 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "C11",
+ "run": 1,
+ "language": "arabizi",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Marhaba, baddi Samsung Galaxy S24 b lebnen. Adesh hakko halla?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:19:01.547Z",
+   "replied_at": "2026-12-05T16:19:15.216Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:18:39.293Z",
+     "received": "2026-12-05T16:19:01.527Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:19:01.547Z",
+     "received": "2026-12-05T16:19:15.216Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Ma fi shi? Mesh mshkle mestaamal, bas bi halet mniha. Max 600$.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:19:28.746Z",
+   "replied_at": "2026-12-05T16:19:42.412Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:19:15.239Z",
+     "received": "2026-12-05T16:19:28.729Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:19:28.746Z",
+     "received": "2026-12-05T16:19:42.412Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "W eza S25 badal el S24? Adesh hakko, jdid aw mestaamal?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:19:56.056Z",
+   "replied_at": "2026-12-05T16:20:09.797Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:19:42.437Z",
+     "received": "2026-12-05T16:19:56.041Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:19:56.056Z",
+     "received": "2026-12-05T16:20:09.797Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Sar el max 550$, S24 aw S25, jdid aw mestaamal. Shu fi?",
+   "reply": "Volt is on a quick maintenance break ☕ Back soon, fully charged!",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:20:09.821Z",
+   "replied_at": "2026-12-05T16:20:13.286Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:20:09.821Z",
+     "received": "2026-12-05T16:20:13.286Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Yalla, khtarli wahad w aatini el se'r w el link.",
+   "reply": "Volt is on a quick maintenance break ☕ Back soon, fully charged!",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:20:13.322Z",
+   "replied_at": "2026-12-05T16:20:16.791Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:20:13.322Z",
+     "received": "2026-12-05T16:20:16.791Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [
+  "turn 2: no earlier message was answered, so this one opens a new conversation",
+  "turn 3: no earlier message was answered, so this one opens a new conversation",
+  "turn 4: no earlier message was answered, so this one opens a new conversation"
+ ],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T16:18:39.251Z",
+ "finished": "2026-12-05T16:20:16.804Z"
+}

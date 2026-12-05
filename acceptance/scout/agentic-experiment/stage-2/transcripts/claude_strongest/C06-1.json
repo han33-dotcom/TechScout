@@ -1,0 +1,720 @@
+{
+ "format": 1,
+ "arm": "claude_strongest",
+ "item": "C06",
+ "run": 1,
+ "language": "en",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Is there any 32 inch 4K OLED monitor in Lebanon for under $450, brand new? I edit photos and watch movies on it.",
+   "reply": "**No. The cheapest brand-new 32\" 4K OLED I found in Lebanon is about $800, nearly double your budget.**\n\n| Model | Price | Where |\n|---|---|---|\n| MSI MPG 321URXW (QD-OLED, 240Hz) | $796–809, tax included | LebTech (cheapest of 12 shops), PC and Parts |\n| Samsung Odyssey OLED G8 | $900 | 961Souq |\n| Asus ROG Strix OLED XG32UCWG | $950–996 | 961Souq, PC and Parts |\n| MSI MPG 322URX | $989–1,044 | PC and Parts, Ayoub Computers, 961Souq |\n\nEven in the US, the lowest sale price that turned up was about $550 (Alienware AW3226Q at Dell), so $450 is not realistic anywhere yet. I checked the main online shops, not every store, and some listings showed no price.\n\n**What $450 does buy, new and in stock:**\n- **AOC U32V11N, $325 at PC and Parts:** this is the one I'd pick. It is a 31.5\" 4K VA panel with 3500:1 contrast, which helps for movies in a dim room, and AOC claims 99% sRGB and 93% DCI-P3.\n- **ViewSonic VX3211-4K-mhd, $407 at PC and Parts:** it costs more, and I found nothing in the listing that justifies the extra over the AOC.\n\nThe AOC's trade-offs are 60Hz, about 300 nits (so HDR will be weak), and the usual VA colour shift when you view it off-centre. For photo editing, that means sitting square to it and ideally calibrating it. I found no 32\" 4K IPS in stock under $450; the usual candidates were out of stock.\n\nIf OLED matters more than the budget, the MSI MPG 321URXW at about $800 is the entry point.\n\nSources:\n- [PC and Parts – 4K monitors](https://pcandparts.com/size/3840-x-2160/)\n- [PC and Parts – 32\" monitors](https://pcandparts.com/dimension/32/)\n- [LebTech – monitors](https://lebtechlb.com/monitors)\n- [961Souq – Samsung Odyssey OLED G8](https://961souq.com/products/samsung-32-odyssey-oled-g8-4k-uhd-gaming-monitor)\n- [961Souq – Asus XG32UCWG](https://www.961souq.com/products/asus-rog-strix-oled-xg32ucwg-32-4k-165hz-fhd-330hz-gaming-monitor)\n- [961Souq – MSI MPG 322URX](https://www.961souq.com/products/msi-mpg-322urx-qd-oled-32-4k-uhd-240hz-gaming-monitor)\n- [Ayoub Computers – MSI MPG 322URX](https://ayoubcomputers.com/msi-mpg-qd-oled-32-4k-240hz-0-03ms-gaming-monitor-322urx/)\n- [Lebanon Stores – monitors](https://www.lebanonstores.com/shop-1/monitors-arms/monitors)\n- [Dell – Alienware 32 4K QD-OLED](https://www.dell.com/en-us/shop/computer-monitors/apd/alienware-32-4k-qd-oled-gaming-monitor/aw3225qf_monitor/-)\n- [AOC – U32V11N specs](https://www.aoc.com/au/monitors/u32v11n)\n- [Gizmochina – AOC U32V11N launch](https://www.gizmochina.com/2025/08/09/aoc-u32v11n-monitor-launched-specs-price/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:03:05.318Z",
+   "replied_at": "2026-12-05T16:04:16.879Z",
+   "searches": 6,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "32 inch 4K OLED monitor price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "cheapest 32 inch 4K QD-OLED monitor price December 2026",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "32\" 4K OLED monitor Lebanon buy pcandparts OR ayoubcomputers OR mojitech OR 961souq",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"32 inch 4K OLED monitor price Lebanon\"\n\nLinks: [{\"title\":\"The Best 4K Gaming Monitors: OLED Leads, LCD Fights Back - TechSpot\",\"url\":\"https://www.techspot.com/bestof/4k-gaming-monitors-26/\"},{\"title\":\"Best Cyber Monday gaming monitor deals live — huge discounts on OLED panels, gaming, 4K, productivity screens, and more\",\"url\":\"https://www.tomshardware.com/live/news/best-cyber-monday-2026-monitor-deals\"},{\"title\":\"Alienware 32 4K QD-OLED Gaming Monitor - AW3225QF\",\"url\":\"https://www.dell.com/en-us/shop/computer-monitors/apd/alienware-32-4k-qd-oled-gaming-monitor/aw3225qf_monitor/-\"},{\"title\":\"OLED Monitors In 2026: Current Market Status - Display Ninja\",\"url\":\"https://www.displayninja.com/best-oled-monitor/\"},{\"title\":\"32 inch 4k oled\",\"url\":\"https://www.newegg.com/p/pl?d=32+inch+4k+oled\"},{\"title\":\"Monitors in Lebanon - Technomedia Trade\",\"url\":\"https://technomediatrade.com/product-category/monitors/\"},{\"title\":\"Get a perfect Alienware 4K OLED 32\\\" display with RGB subpixels for $150 off Beloud\",\"url\":\"https://www.beloud.com/news/149669164\"},{\"title\":\"Monitors in Lebanon Store\",\"url\":\"https://www.lebanonstores.com/shop-1/monitors-arms/monitors\"},{\"title\":\"3840 x 2160\",\"url\":\"https://pcandparts.com/size/3840-x-2160/\"}]\n\nLebanon-specific pricing is sparse in these results, and the one local price I found is probably out of date.\n\n- **Lebanon retailers:** Lebanon Stores lists the MSI MAG 321UPX 31.5-inch 4K QD-OLED at $712.00 and the ASUS ROG Strix OLED XG32UQDMS 31.5-inch 4K QD-OLED at $890.00. The listing is about 178 days old, so these prices may have changed. Technomedia Trade stocks several 32-inch 4K QD-OLED and W-OLED models, including the ASUS ROG Strix OLED XG32UCWG, but its listings show no prices.\n- **US pricing for reference:** Dell lists the Alienware AW3226Q at $549.99, a $150 reduction from its regular price. Tom's Hardware reports the ASUS ROG Strix XG32UCWG at $599 in its Cyber Monday roundup, and a 36% Woot discount on the Samsung Odyssey OLED G8 that puts it at $699.99.\n- **Caveat:** Lebanese prices are typically higher than US prices once import costs and local markup are added. I found no current local price for the ASUS, Alienware, or Samsung models, so checking the retailers directly is the best next step.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"cheapest 32 inch 4K QD-OLED monitor price December 2026\"\n\nLinks: [{\"title\":\"Best 32-Inch 4K Gaming Monitors 2026: OLED vs IPS\",\"url\":\"https://www.newegg.com/insider/best-32-inch-4k-gaming-monitors-2026-oled-vs-qd-oled-vs-ips-which-should-you-buy\"},{\"title\":\"4k oled monitor 32 inch\",\"url\":\"https://www.newegg.com/p/pl?d=4k+oled+monitor+32+inch\"},{\"title\":\"Take the plunge into 4K gaming with this curved, 32-inch OLED for only $630\",\"url\":\"https://www.pcgamer.com/hardware/gaming-monitors/take-the-plunge-into-4k-gaming-with-this-curved-32-inch-oled-for-only-usd630/\"},{\"title\":\"Dell 32 Plus 4K QD-OLED review: Undercuts its peers on price and ports\",\"url\":\"https://www.pcworld.com/article/2827524/dell-32-plus-4k-qd-oled-review.html\"},{\"title\":\"Dell S 32 Inch 4K QD-OLED Computer Monitor - S3225QC\",\"url\":\"https://www.dell.com/en-us/shop/monitors/apd/dell-s-32-4k-usb-c-monitor-s3225qc/s3225qc_monitor/-\"},{\"title\":\"Dell UltraSharp 32 4K QD-OLED 120Hz Monitor\",\"url\":\"https://www.dell.com/en-us/shop/monitors/apd/dell-ultrasharp-32-4k-qd-oled-monitor-u3226q/u3226q/-\"},{\"title\":\"Best 32-Inch 4K OLED Monitors (2026): QD-OLED vs WOLED Ranked\",\"url\":\"https://www.bitdoze.com/best-32-inch-oled-monitors-guide/\"},{\"title\":\"New on Yahoo\",\"url\":\"https://tech.yahoo.com/general/articles/4k-alienware-monitor-overcomes-limits-230056693.html\"},{\"title\":\"this is the only ps5 monitor deal you need to consider this prime day and its not even at amazon\",\"url\":\"https://www.techradar.com/gaming/this-is-the-only-ps5-monitor-deal-you-need-to-consider-this-prime-day-and-its-not-even-at-amazon\"}]\n\nThe search didn't turn up any December 2026 pricing, and most of these results are from the past few months or older, so treat the numbers as approximate.\n\n- **Dell S3225QC:** Dell's own page lists it at $799.99, the lowest direct list price I found. A review cites a $849.99 MSRP, and it lists a Newegg price of $472.99, which looks like an outlier and is worth verifying.\n- **MSI MAG 321CUP:** One guide calls it the cheapest way into a 32-inch 4K QD-OLED, with a street price of ~$800–900.\n- **MSI MAG 321UP:** Newegg lists it at $899.99, which it calls the more affordable MSI QD-OLED option.\n- **Acer Predator X32 (OLED, not QD-OLED):** A PC Gamer article reports it at $630 from Amazon, but that was a deal from about four months ago.\n\nOverall, the cheapest 4K QD-OLED 32-inch monitors I found sit roughly in the $800–900 range at list or street price, with occasional sales dropping lower. I couldn't confirm any price as of December 2026, so check current retailer listings before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"32\" 4K OLED monitor Lebanon buy pcandparts OR ayoubcomputers OR mojitech OR 961souq\"\n\nLinks: [{\"title\":\"msi mpg qd oled 32 4k 240hz 0 03ms gaming monitor 322urx\",\"url\":\"https://ayoubcomputers.com/msi-mpg-qd-oled-32-4k-240hz-0-03ms-gaming-monitor-322urx/\"},{\"title\":\"www.samsung.com\",\"url\":\"https://www.samsung.com/lb/monitors/oled/\"},{\"title\":\"msi mpg qd oled 32 4k 240hz 0 03ms gaming monitor mpg 321urxw\",\"url\":\"https://ayoubcomputers.com/msi-mpg-qd-oled-32-4k-240hz-0-03ms-gaming-monitor-mpg-321urxw/\"},{\"title\":\"ADD TO WISHLIST\",\"url\":\"https://www.lg.com/ae/consumer-monitors/lg-32gs95ue-b\"},{\"title\":\"ADD TO WISHLIST\",\"url\":\"https://lg.com/ae/business/monitors/lg-32gs95ue-b\"},{\"title\":\"32\\\" G80SD UHD OLED Gaming Monitor with Smart features 240Hz Refresh Rate\",\"url\":\"https://www.samsung.com/ae/business/monitors/gaming/odyssey-oled-g8-g80sd-32-inch-240hz-oled-uhd-ls32dg802smxue\"},{\"title\":\"32\\\" Smart Monitor M9 M90SF 4K OLED Samsung Vision AI\",\"url\":\"https://www.samsung.com/sa_en/monitors/smart/smart-monitor-m9-32-inch-smart-tv-apps-4k-oled-ls32fm900smxue\"},{\"title\":\"odyssey oled g8 g81sf 32 inch 240hz oled uhd ls32fg810smxue\",\"url\":\"https://www.samsung.com/ae/monitors/gaming/odyssey-oled-g8-g81sf-32-inch-240hz-oled-uhd-ls32fg810smxue\"},{\"title\":\"إضافة إلى قائمة الأمنيات\",\"url\":\"https://www.lg.com/ae_ar/consumer-monitors/lg-32gs95ue-b\"},{\"title\":\"A Photo Of Asus Rog Strix OLED XG32UCWMG - 32\",\"url\":\"https://www.961souq.com/products/asus-rog-strix-oled-xg32ucwmg-32-4k-240hz-fhd-480hz-gaming-monitor\"},{\"title\":\"LG 32'' UltraGear™ Dual-Mode OLED gaming monitor, 2024\",\"url\":\"https://lg.com/ae/consumer-monitors/lg-32gs95uv-b\"},{\"title\":\"A Photo Of MSI MPG 322URX QD-OLED - 32\",\"url\":\"https://www.961souq.com/products/msi-mpg-322urx-qd-oled-32-4k-uhd-240hz-gaming-monitor\"},{\"title\":\"A Photo Of AOC U32G3X - 32\",\"url\":\"https://www.961souq.com/products/aoc-u32g3x-gaming-monitor-32-4k-uhd-144hz-ips\"},{\"title\":\"odyssey oled g8 g81sf 32 inch 240hz oled uhd ls32fg810smxue\",\"url\":\"https://ushl.samsung.com/ae/monitors/gaming/odyssey-oled-g8-g81sf-32-inch-240hz-oled-uhd-ls32fg810smxue\"},{\"title\":\"ADD TO WISHLIST\",\"url\":\"https://lg.com/ae/consumer-monitors/lg-32ep950-b\"},{\"title\":\"A Photo Of Asus Rog Strix Oled XG32UCWG - 32\",\"url\":\"https://www.961souq.com/products/asus-rog-strix-oled-xg32ucwg-32-4k-165hz-fhd-330hz-gaming-monitor\"},{\"title\":\"ADD TO WISHLIST\",\"url\":\"https://www.lg.com/ae/consumer-monitors/lg-32gx850a-b\"},{\"title\":\"ADD TO WISHLIST\",\"url\":\"https://www.lg.com/ae/consumer-monitors/lg-32gx870a-b\"},{\"title\":\"A Photo Of Samsung 32\",\"url\":\"https://www.961souq.com/products/samsung-32-odyssey-g7-g70d-uhd-144hz-gaming-monitor-ls32dg702e\"}]\n\nI ran one search, and it turned up 32\" 4K OLED monitors listed by two Lebanese retailers, Ayoub Computers and 961Souq. PC&Parts and Mojitech didn't appear in the results.\n\n**Ayoub Computers**\n- MSI MPG 322URX, a 32\" 4K QD-OLED at 240Hz, listed at $998. Free delivery and returns are noted for Lebanon.\n- MSI MPG 321URXW, a second 32\" 4K 240Hz QD-OLED model, with free shipping listed. The result shows no price.\n\n**961Souq**\n- Asus ROG Strix OLED XG32UCWMG, a 32\" 4K 240Hz WOLED, listed at $989. The store says it ships across Lebanon, with Beirut delivery handled in-house and other areas through Wakilni.\n- Asus ROG Strix OLED XG32UCWG, a 32\" 4K 165Hz WOLED, listed at $950.\n- MSI MPG 322URX QD-OLED, listed at $1,044 excluding VAT, with many units in stock.\n\n**Manufacturer pages (not Lebanese retailers)**\n- Samsung's Lebanon OLED monitor page exists but the results show no models or prices. The Samsung UAE listings for the Odyssey OLED G8 and G80SD are 32\" 4K OLEDs, but they show no usable prices.\n- LG's 32GS95UE-B and 32GX870A-B are 32\" 4K OLEDs listed on LG UAE pages, which show no prices.\n\nPrices are in USD from the listings, and some may be out of date. Confirm stock and VAT treatment directly with the retailer before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.lebanonstores.com/shop-1/monitors-arms/monitors",
+      "prompt": "List every OLED monitor (any size) with its exact price and stock status. Also list any 32 inch 4K monitors under $450 with panel type and price."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/size/3840-x-2160/",
+      "prompt": "List every OLED monitor with exact price and stock status. Also list 32 inch (or 31.5 inch) 4K non-OLED monitors under $450 with panel type (IPS/VA/mini-LED), and price."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.961souq.com/products/asus-rog-strix-oled-xg32ucwg-32-4k-165hz-fhd-330hz-gaming-monitor",
+      "prompt": "What is the current price, whether VAT is included, and stock availability?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Lebanon 32 inch 4K OLED monitor cheapest MSI MAG 321UP OR 321CUP OR Gigabyte MO32U OR AOC price $ Beirut",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The content you provided doesn't include the price, whether VAT is included, or stock availability. It shows only the page header and navigation menus, and it's cut off before any product details. The only product information visible is the title: \"Asus Rog Strix Oled XG32UCWG - 32\"- 4K 165Hz - Gaming Mon...\". To get these details, you could check the full product page on 961souq.com or send the rest of the page content.\n\n[WebFetch note: this page's text is 158834 characters long and the answer above covers only characters 0 to 100000; the final 58834 were not read — to read on, call WebFetch again with the same url and offset: 100000.]"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**OLED monitors**\n\n| Product | Panel | Price | Stock status |\n|---|---|---|---|\n| ARZOPA A3C Pro 13.3\" FHD Portable Monitor | OLED | $99.99 | Not marked \"Out of stock\" (shows \"Add To Cart\") |\n| MSI MPG 271QR QD-OLED X50 26.5\" WQHD 500Hz | QD-OLED | $840.00 | Not marked \"Out of stock\" (shows \"Add To Cart\") |\n\nThe page doesn't state exact inventory counts, so \"Add To Cart\" without an \"Out of stock\" label is the only availability signal.\n\n**32-inch 4K monitors under $450**\n\nNone are listed. The only 32-inch 4K monitor on the page is the ASUS ROG Strix XG32UCG, which is $599.99 (Fast IPS panel) and marked \"Out of stock.\"\n\n[WebFetch note: this page's text is 101951 characters long and the answer above covers only characters 0 to 100000; the final 1951 were not read — to read on, call WebFetch again with the same url and offset: 100000.]"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Lebanon 32 inch 4K OLED monitor cheapest MSI MAG 321UP OR 321CUP OR Gigabyte MO32U OR AOC price $ Beirut\"\n\nLinks: [{\"title\":\"Monitors Archives\",\"url\":\"https://ezonelb.com/product-category/screens/\"},{\"title\":\"All Monitors in Lebanon\",\"url\":\"https://lebtechlb.com/monitors\"},{\"title\":\"Monitors in Lebanon - Technomedia Trade\",\"url\":\"https://technomediatrade.com/product-category/monitors/\"},{\"title\":\"Monitors in Lebanon Store\",\"url\":\"https://www.lebanonstores.com/shop-1/monitors-arms/monitors\"},{\"title\":\"Samsung 32” Odyssey OLED G8 4K UHD Gaming Monitor\",\"url\":\"https://961souq.com/products/samsung-32-odyssey-oled-g8-4k-uhd-gaming-monitor\"},{\"title\":\"msi MAG 321UPX QD-OLED, 32\\\" 4K UHD Quantum Dot Lebanon\",\"url\":\"https://www.ubuy.com.lb/en/productuk/MI769Z2O0-msi-mag-321upx-qd-oled\"},{\"title\":\"Samsung & LG Largest selection of Displays\",\"url\":\"https://pcandparts.com/product-category/monitor/\"},{\"title\":\"Monitors & Arms - Lebanon Store\",\"url\":\"https://www.lebanonstores.com/shop-1/monitors-arms\"},{\"title\":\"32\\\"\",\"url\":\"https://pcandparts.com/dimension/32/\"},{\"title\":\"3840 x 2160\",\"url\":\"https://pcandparts.com/size/3840-x-2160/\"}]\n\nThe search turned up no listings for the Gigabyte MO32U or the MSI MAG 321CUP, and the MAG 321UPX was priced high. The cheapest 32-inch 4K OLED I found in Lebanon was a Samsung.\n\n- **Samsung Odyssey OLED G8 (4K QD-OLED):** A 961souq listing shows $900.00, marked down from $1,350, and its structured data lists shipping to Lebanon (Samsung 32” Odyssey OLED G8 4K UHD Gaming Monitor). This is the lowest price I found for a 4K OLED of this size.\n- **MSI MPG 321URXW (4K QD-OLED, 240Hz):** LebTech Monitors lists it at $796, tax included. This is a different model from the 321UP variants you named, but it is the cheapest MSI 4K OLED I found.\n- **MSI MAG 321UPX (4K QD-OLED, 240Hz):** Ubuy Lebanon lists it at USD 1975, with 5-9 business days delivery to Beirut. Lebanon Stores and PC & Parts list it too, but without a price in the results.\n- **Other 4K OLEDs:** Technomedia Trade lists several 32-inch 4K OLEDs, including the Alienware AW3225QF and ASUS ROG Strix OLED XG32UCWG, but the results show no prices for them. The Beirut-based Expert Zone's monitor page had no 4K OLED listings in its snippet.\n\nPrices come from retailer pages with different dates and tax treatment, so check them before buying. The listing snippets don't show whether the Samsung price includes the \"Taxes\" line or import fees.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**OLED monitors on the page (13 total)**\n\n| Monitor | Price | Stock status |\n|---|---|---|\n| Asus ROG Strix OLED XG32UCWG 32″ 4K Dual mode Gaming | $996.00 | In stock |\n| MSI MPG 322URX QD-OLED 32″ 4K 240Hz 0.03ms (TAX included) | $989.00 | In stock |\n| MSI MPG 321URXW QD-OLED 32″ 4K 240Hz 0.03ms (TAX included) | $809.00 | In stock |\n| Samsung 32FG810 32″ Odyssey OLED G8 G81SF 4K 240Hz | Request Price | Inquire (no stock status shown) |\n| Asus ROG Strix OLED XG32UCWMG 32″ 4K Dual mode Gaming (TAX included) | None shown | Out of stock |\n| Asus ROG Strix OLED XG27UCDMG 27″ 4K 240Hz 0.03ms (TAX included) | None shown | Out of stock |\n| Asus ROG Swift OLED PG27UCDM 27″ 4K 240Hz 0.03ms (TAX included) | None shown | Out of stock |\n| MSI MPG 322URX QD-OLED X24 32″ 4K 240Hz 0.03ms (TAX included) | None shown | Out of stock |\n| MSI MAG 321UPX QD-OLED 32″ 4K 240Hz 0.03ms (TAX included) | None shown | Out of stock |\n| MSI MAG 272UP QD-OLED X24 27″ 4K 240Hz 0.03ms (TAX included) | None shown | Out of stock |\n| MSI MPG 272URX QD-OLED 27″ 4K 240Hz Gaming (TAX included) | None shown | Out of stock |\n| Samsung 27FG810 27″ Odyssey OLED G8 G81SF 4K 240Hz Silver | None shown | Out of stock |\n| Alienware AW3225QF 32″ 4K QD-OLED Gaming (TAX included) | None shown | Out of stock |\n\n**32″/31.5″ 4K non-OLED monitors under $450**\n\n| Monitor | Price | Stock status | Panel type |\n|---|---|---|---|\n| AOC U32V11N 31.5″ 4K Monitor | $325.00 | In stock | Not listed |\n| ViewSonic VX3211-4K-mhd 32″ | $407.00 | In stock | Not listed |\n\nNeither listing states whether the panel is IPS, VA, or mini-LED, so I can't confirm the panel type for either. No other 32″/31.5″ 4K non-OLED monitors under $450 have a listed price. The AOC U32V5N and Lenovo C32u-40 are out of stock with no price shown."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/dimension/32/",
+      "prompt": "List all 4K (3840x2160) 32 inch / 31.5 inch monitors priced under $500 with exact price, stock status, and panel type (IPS, VA, mini-LED) if shown. Flag any that mention sRGB/DCI-P3 coverage, HDR, or are aimed at photo editing/creators (e.g. BenQ PD, ASUS ProArt, Dell UltraSharp, LG UltraFine)."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lebtechlb.com/monitors",
+      "prompt": "List every OLED monitor with exact price and stock. Then list 32 inch 4K monitors under $500 with price, panel type and stock. Also any 27 inch OLED monitors under $500."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "AOC U32V11N panel type IPS sRGB coverage specs",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Lebanon 27 inch QHD OLED monitor price $ 961souq OR pcandparts OR ayoubcomputers OR lebtechlb",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"AOC U32V11N panel type IPS sRGB coverage specs\"\n\nLinks: [{\"title\":\"www.gizmochina.com\",\"url\":\"https://www.gizmochina.com/?p=700853\"},{\"title\":\"aoc u32v11n monitor launched specs price\",\"url\":\"https://www.gizmochina.com/2025/08/09/aoc-u32v11n-monitor-launched-specs-price/\"},{\"title\":\"www.aoc.com\",\"url\":\"https://www.aoc.com/ae/monitors/u32v11n\"},{\"title\":\"www.aoc.com\",\"url\":\"https://www.aoc.com/in/monitors/u32v11n\"},{\"title\":\"aoc.com\",\"url\":\"https://aoc.com/nz/monitors/u32v11n\"},{\"title\":\"www.aoc.com\",\"url\":\"https://www.aoc.com/au/monitors/u32v11n\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.com/Guenstiger-32-Zoll-4K-Monitor-mit-hohem-Kontrast-AOC-praesentiert-U32V11N.1084171.0.html\"},{\"title\":\"WHAT'S NEW\",\"url\":\"https://saas.aoc.com/product/U32V11N\"},{\"title\":\"content.etilize.com\",\"url\":\"https://content.etilize.com/Manufacturer-Brochure/1086787796.pdf\"},{\"title\":\"www.aoc.com\",\"url\":\"https://www.aoc.com/hk/monitors/u32v11n\"},{\"title\":\"aoc.com\",\"url\":\"https://aoc.com/uk/monitors/U32U3CV\"},{\"title\":\"aoc.com\",\"url\":\"https://aoc.com/is/monitors/u32u3cv\"},{\"title\":\"www.aoc.com\",\"url\":\"https://www.aoc.com/kg/monitors/u32u3cv\"},{\"title\":\"AOC Graphic Pro U32U3CV monitor review: Recalibrate your expectations\",\"url\":\"https://www.itpro.com/hardware/monitors/aoc-graphic-pro-u32u3cv-monitor-review-recalibrate-your-expectations\"}]\n\nThe U32V11N is a **VA panel, not IPS**. Multiple AOC regional spec pages list it as VA, including Panel type VA on the Australian page. The IPS mix-up may come from AOC's similarly named U32U3CV, which uses a Nano IPS panel.\n\nOn color, AOC's launch coverage puts the U32V11N at 99% sRGB and 93% DCI-P3. One report says it covers 99% of the sRGB and 93% of the DCI-P3 color gamut, and a German report repeats AOC's claim of 99 percent sRGB and 93 percent DCI-P3. The official specs are less consistent, though. AOC's brochure lists NTSC 110% (CIE1976) / sRGB 124% (CIE1931) / DCI-P3 101% (CIE1976). Those figures use different measurement methods, so they aren't directly comparable to the 99% sRGB claim.\n\nOther specs reported across sources: 3840×2160 resolution at 60Hz, 300 cd/m² brightness, 3500:1 contrast, 4ms GtG, and 10-bit color.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Lebanon 27 inch QHD OLED monitor price $ 961souq OR pcandparts OR ayoubcomputers OR lebtechlb\"\n\nLinks: [{\"title\":\"Monitors in Lebanon\",\"url\":\"https://abedtahan.com/collections/monitors\"},{\"title\":\"LG Monitors Best and Lowest Prices in Lebanon\",\"url\":\"https://mobileleb.com/collections/lg-monitors\"},{\"title\":\"Monitors in Lebanon - Technomedia Trade\",\"url\":\"https://technomediatrade.com/product-category/monitors/\"},{\"title\":\"Computer Screens & Monitors in Lebanon\",\"url\":\"https://gammalb.com/computer-screens-monitors-in-lebanon/\"},{\"title\":\"XG27AQDMES-P Monitor in Lebanon\",\"url\":\"https://technomediatrade.com/product/xg27aqdmes-p-monitor-240hz-oled-lebanon/\"},{\"title\":\"Monitors\",\"url\":\"https://961souq.com/collections/monitors\"},{\"title\":\"All Monitors in Lebanon\",\"url\":\"https://lebtechlb.com/monitors\"},{\"title\":\"27\\\"\",\"url\":\"https://pcandparts.com/dimension/27/\"},{\"title\":\"Monitors in Lebanon Store\",\"url\":\"https://www.lebanonstores.com/shop-1/accessories/monitors\"},{\"title\":\"Monitors & Arms - Lebanon Store\",\"url\":\"https://www.lebanonstores.com/shop-1/monitors-arms\"}]\n\nI found QHD OLED listings in Lebanon, but few have current prices, and I found nothing from ayoubcomputers.\n\n- **Technomedia Trade** has the clearest prices. The ASUS ROG Strix XG27AQDNG, a 27-inch QHD 360Hz QD-OLED, is listed at $950. A related ASUS QD-OLED model is listed at $1,050, and the MSI MPG 271QR is listed at $800 – $900.\n- **961souq** has Samsung's Odyssey OLED G5 (G50SF) QHD QD-OLED, but the listing shows Sold Out next to prices of $125 and $150, so the actual price is unclear.\n- **pcandparts** lists QHD OLED monitors, including the Samsung 27FG602 27\" G60SD QHD OLED 360Hz Gaming Monitor (TAX included), but the snippet shows no prices.\n- **lebtechlb** has a general monitor page with 27-inch models from $150 up to about $277, but the snippet shows no OLED models.\n\nSeveral OLED listings appear to be sold out, and the page snippets don't always show dates, so check stock and current prices on each store's site before buying. The prices are in US dollars.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**OLED monitors (page 1 of 48 only)**\n\nThe page lists four QD-OLED monitors. Each price is the cheapest of the shops carrying it, and the page doesn't show per-shop stock levels.\n\n- MSI MPG 321URXW QD-OLED, 32\" 4K, 240Hz: $808 (cheapest of 12 shops, up to $965)\n- MSI MPG 341CQPX QD-OLED, 34\" curved UWQHD, 240Hz: $877 (cheapest of 10 shops, up to $1,199)\n- Alienware AW3423DWF QD-OLED, 34\" curved, 165Hz: $924 (cheapest of 12 shops, up to $1,259)\n- MSI MPG 341CQR QD-OLED X36, 34\" curved UWQHD: $1,137 (cheapest of 11 shops, up to $1,375)\n\n**32\" 4K monitors under $500**\n\n- MSI MAG 321CUPDF, 32\" 4K UHD, 320Hz curved gaming monitor: $479 (cheapest of 9 shops, up to $659). The page doesn't state the panel type, and stock isn't shown.\n\nThe only 32\" 4K monitor on page 1 that is in OLED form, the MSI MPG 321URXW, costs $808, so it falls outside this range.\n\n**27\" OLED monitors under $500**\n\nNone appear on page 1. The 27\" models shown are IPS, VA, or unspecified panel types.\n\nThis covers only the first of 48 pages, so there may be more matches on later pages."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**In-stock 4K 31.5\"/32\" monitors under $500 (per the listing):**\n\n| Model | Price | Stock | Panel type | Flags |\n|---|---|---|---|---|\n| ViewSonic VX3211-4K-mhd 32\" | $407 | In stock* | Not shown | None |\n| AOC U32V11N 31.5\" 4K Monitor | $325 | In stock* | Not shown | None |\n| MSI MAG 322URDF E16 Dual Mode (FHD 320Hz / 4K UHD 160Hz) | $499 | In stock* | Not shown | Dual-mode; title says \"TAX included\" |\n| MSI MAG 321CUPDF 32\" 4K UHD 320Hz Curved Gaming | $484 | In stock* | Not shown | Curved |\n\n*The page labels out-of-stock items \"Out of stock,\" and these four have no such label, so I've inferred they are in stock.\n\n**Flags:** None of these four mention sRGB, DCI-P3, HDR, or photo/creator positioning.\n\n**Excluded:**\n- **Request Price (no exact price):** Samsung 32FM801 (4K), Samsung 32FG810 OLED (4K)\n- **Out of stock, no price shown:** MSI MAG 321UPX, Samsung 32D706, Samsung 32DM801, Samsung 32CM801, AOC U32V5N, LG 32UN880K-B, LG 32G810SA-W (listed as \"IPS\"), LG 32UR500K (listed as \"HDR10\"), ASUS ProArt PA329CRV (listed as \"DCI-P3\" and aimed at professionals), BenQ EW3270U, Alienware AW3225QF, and others\n- **Priced above $500:** ASUS ROG Strix XG32UCG ($587), MSI MPG 321URXW ($809), AOC U32G3X ($765), MSI MPG 322URX ($989), ASUS ROG Strix OLED XG32UCWG ($996)\n\n**Panel types:** The page doesn't show panel type for any in-stock model under $500. Mini-LED isn't mentioned anywhere in the listing."
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:03:05.318Z",
+     "received": "2026-12-05T16:04:16.879Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Are you sure that one is OLED and not an IPS or VA panel? Please double-check the panel type and the price.",
+   "reply": "Yes: the MSI MPG 321URXW is a genuine QD-OLED panel, not IPS or VA, and it costs about $808–809 new in Lebanon. I'm assuming you meant the MSI; the $325 AOC U32V11N I suggested as the budget option is VA, not OLED.\n\n**Panel type**\n- \"QD-OLED\" is part of the official model name, and MSI's US store describes it as a 4K QD-OLED panel at 240Hz with 0.03ms response.\n- Best Buy and Micro Center also list it as QD-OLED, and the LebTech price comparison lists its panel as OLED.\n- I could not open MSI's own specification page (it blocked the request), so this rests on MSI's store listing and the retailers rather than the spec sheet itself.\n\n**Price**\n\n| Shop | Price | Status |\n|---|---|---|\n| Mojitech | $808 | In stock |\n| PC and Parts | $809, tax included | In stock, \"NEW – Sealed\", six-month warranty |\n| OutGeeked | $809 | In stock |\n| Other shops (8) | $925–965 | In stock |\n\nOne correction to my earlier answer: I quoted $796 at LebTech, but the page itself shows $808 as the lowest price, so the real floor is $808.\n\nThe warranty at PC and Parts is only six months, which is short for an OLED, so ask the shop whether burn-in is covered before buying.\n\nSo the answer to your original question stands: nothing OLED at 32\" 4K comes close to $450.\n\nSources:\n- [PC and Parts – MSI MPG 321URXW](https://pcandparts.com/product/msi-mpg-321urxw-qd-oled-32-4k-240hz-0-03ms-tax-included/)\n- [LebTech – MSI MPG 321URXW price comparison](https://lebtechlb.com/product/e9161ec7-c25c-4d7b-a98b-13b7d8eb0cbe)\n- [MSI US store – MPG 321URXW QD-OLED](https://us-store.msi.com/MPG-321URXW-QD-OLED)\n- [Best Buy – MSI MPG 321URXW](https://www.bestbuy.com/product/msi-mpg-321urxw-qd-oled-32-quantum-dot-oled-uhd-240hz-0-03ms-gaming-monitor-with-hdr400-displayport-hdmi-usb-metallic-white/J3P7TX9HTV/sku/6613925)\n- [Micro Center – MSI MPG 321URXW](https://www.microcenter.com/product/692383/msi-mpg-321urxw-qd-oled-315-4k-uhd-(3840-x-2160)-240hz-gaming-monitor)\n- [AOC – U32V11N specs](https://www.aoc.com/au/monitors/u32v11n)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:04:16.928Z",
+   "replied_at": "2026-12-05T16:05:18.698Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.msi.com/Monitor/MPG-321URXW-QD-OLED/Specification",
+      "prompt": "What is the panel type, screen size, resolution, refresh rate of this monitor? Quote the spec lines exactly."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://ayoubcomputers.com/msi-mpg-qd-oled-32-4k-240hz-0-03ms-gaming-monitor-mpg-321urxw/",
+      "prompt": "What is the exact product name, panel type, price (and whether VAT/tax is included), condition (new?), warranty, and stock availability?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "MSI MPG 321URXW QD-OLED 32\" 4K 240Hz price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "pcandparts MSI MPG 321URXW QD-OLED 32″ 4K 240Hz 0.03ms",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"MSI MPG 321URXW QD-OLED 32\" 4K 240Hz price Lebanon\"\n\nLinks: [{\"title\":\"MSI MPG 321URXW QD-OLED 31.5\\\" 4K UHD (3840 x 2160) 240Hz Gaming Monitor; NVIDIA G-Sync Compatible; HDR; DisplayPort - Micro Center\",\"url\":\"https://www.microcenter.com/product/692383/msi-mpg-321urxw-qd-oled-315-4k-uhd-(3840-x-2160)-240hz-gaming-monitor\"},{\"title\":\"MSI MPG 321URXW QD OLED 32\\\" Quantum Dot OLED UHD 240Hz 0.03ms Gaming Monitor with HDR400 (DisplayPort, HDMI, USB) Metallic White MPG 321URXW QD-OLED - Best Buy\",\"url\":\"https://www.bestbuy.com/product/msi-mpg-321urxw-qd-oled-32-quantum-dot-oled-uhd-240hz-0-03ms-gaming-monitor-with-hdr400-displayport-hdmi-usb-metallic-white/J3P7TX9HTV/sku/6613925\"},{\"title\":\"Price history for MSI MPG 321URX QD-OLED\",\"url\":\"https://pangoly.com/en/price-history/msi-mpg-321urx-qd-oled\"},{\"title\":\"MSI MPG 321URXW QD-OLED Monitor - Specs, Compare Prices\",\"url\":\"https://pangoly.com/en/product/msi-mpg-321urxw-qd-oled\"},{\"title\":\"MSI MPG QD-OLED 32\\\" 4K 240Hz 0.03ms Gaming Monitor\",\"url\":\"https://abedtahan.com/products/msi-mpg-qd-oled-32-4k-240hz-0-03ms-gaming-monitor\"},{\"title\":\"MSI MPG 321URXW QD-OLED 32 Inch UHD 3840x2160 Gaming Monitor 240Hz Refresh 0.03ms Response HDR True Black 400 ClearMR 13000 HDMI 2.1 G-Sync OLED Care 2.0 , Adjustable Hight & Tilt\",\"url\":\"https://martixstores.com/products/msi-mpg-321urxw-qd-oled-32-inch-uhd-3840x2160-gaming-monitor-240hz-refresh-0-03ms-response-hdr-true-black-400-clearmr-13000-hdmi-2-1-g-sync-oled-care-2-0-adjustable-hight-tilt-white-silver-6-months-warranty-e964c1\"},{\"title\":\"MSI Gaming Monitors in Lebanon\",\"url\":\"https://outgeeked.net/collections/msi-gaming-monitors\"},{\"title\":\"MSI MPG 321URXW QD-OLED 32″ UHD Gaming Monitor\",\"url\":\"https://www.lebanonstores.com/shop-1/msi-mpg-321urxw-qd-oled-32-inch-uhd-gaming-monitor-240hz-003ms-response-hdr-true-black-400-clearmr-13000-hdmi-21-g-sync-oled-care-20-adjustable-height-tilt-white-silver\"},{\"title\":\"• S$1,423.43\",\"url\":\"https://www.newegg.com/global/sg-en/msi-mpg-321urxw-qd-oled-32-uhd-240-hz-metallic-white-rgb/p/N82E16824475454\"}]\n\nFour Lebanese retailers list this monitor in USD, with prices ranging from about $809 to $879. These are listing prices I could not verify as current.\n\n- **Outgeeked:** lists the 32\" model at $809 USD and says it accepts cash on delivery across Lebanon. Every monitor is a genuine MSI product, according to the store.\n- **Martix Stores (Expert Zone):** shows $810 USD, with a 6-month warranty and delivery across Lebanon.\n- **Lebanon Stores:** lists $845 USD.\n- **Abed Tahan:** lists $879 USD. Its delivery terms are free on orders above $350, and $5 inside Beirut, $8 outside Beirut.\n\nFor comparison, US retailers list this model at $899.99. Best Buy's listing shows that price against a $999.99 reference price, and Pangoly shows a $778.99 low price across sellers. Local prices may also differ from these figures once local taxes, duties, or currency conversion are included, so confirm the total with the seller before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"pcandparts MSI MPG 321URXW QD-OLED 32″ 4K 240Hz 0.03ms\"\n\nLinks: [{\"title\":\"New on Yahoo\",\"url\":\"https://tech.yahoo.com/general/articles/msi-mpg321urx-review-163325689.html\"},{\"title\":\"MPG 321URX QD-OLED\",\"url\":\"https://us.msi.com/Monitor/MPG-321URX-QD-OLED/Overview\"},{\"title\":\"MPG 321URXW QD OLED\",\"url\":\"https://us-store.msi.com/MPG-321URXW-QD-OLED\"},{\"title\":\"MPG 321URX QD-OLED\",\"url\":\"https://www.msi.com/Monitor/MPG-321URX-QD-OLED/Overview\"},{\"title\":\"MSI MPG321URX\",\"url\":\"https://pcgamer.com/hardware/gaming-monitors/msi-mpg321urx-review\"},{\"title\":\"www.newegg.com\",\"url\":\"https://www.newegg.com/p/N82E16824475454\"},{\"title\":\"MSI MPG 321URXW QD-OLED 32\\\" 4K 240 Hz Gaming Monitor (White)\",\"url\":\"https://www.bhphotovideo.com/c/product/1892976-REG/msi_mpg321urxwqdoled_32_qd_oled_4k_uhd.html\"},{\"title\":\"MSI MPG 321URXW 4K Ultra HD 32\\\" QD-OLED Gaming Monitor - White\",\"url\":\"https://www.currys.co.uk/product/10275665.html\"},{\"title\":\"Titan 18 HX Dragon Edition Draco Epic | 40th Anniversary Special Edition\",\"url\":\"https://us-store.msi.com/Sale/promotions/MPG-321-URX-QD-OLED\"},{\"title\":\"Titan 18 HX Dragon Edition Draco Epic | 40th Anniversary Special Edition\",\"url\":\"https://us-store.msi.com/MPG-321-URX-QD-OLED\"},{\"title\":\"Last Call for Back-to-School Deals — Save 5% Instantly on Build-to-Order Systems + All Desktops\",\"url\":\"https://us-store.msi.com/Monitors/MPG-321-URX-QD-OLED\"},{\"title\":\"MSI MPG 321URX QD-OLED 32\\\" 4K 240 Hz Gaming Monitor (Black)\",\"url\":\"https://www.bhphotovideo.com/c/product/803148179-USE/msi_mpg_321urx_qd_oled_32.html/specs\"},{\"title\":\"MSI MPG 322URX QD-OLED 31.5\\\" 4K HDR 240 Hz Gaming Monitor\",\"url\":\"https://www.bhphotovideo.com/c/product/1885817-REG/msi_mpg_322urx_qd_oled_32.html\"},{\"title\":\"www.newegg.com\",\"url\":\"https://www.newegg.com/global/uk-en/msi-mpg-321urxw-qd-oled-32-uhd-240-hz-metallic-white-rgb/p/N82E16824475454\"},{\"title\":\"Best Back to School Deals Here — Save Up to 30% on Select Products\",\"url\":\"https://us-store.msi.com/MPG-Series-Monitor/MPG-321-URX-QD-OLED\"},{\"title\":\"• $1,499.99\",\"url\":\"https://www.newegg.ca/msi-mpg-321urxw-qd-oled-32-uhd-240-hz-metallic-white-rgb/p/N82E16824475454\"},{\"title\":\"Generating Print Page\",\"url\":\"https://www.pbtech.co.nz/product/MONMSI432242/MSI-MPG-321URXW-QD-OLED-32-4K-240Hz-OLED-Gaming-Mo\"}]\n\nI didn't find a pcandparts listing in the results, so I can't confirm their price, stock, or availability. The results do cover the MSI MPG 321URXW itself.\n\n- **Specs:** MSI's US store describes a 4K UHD QD-OLED panel with a 240Hz refresh rate and a 0.03ms GtG response time. The panel is listed at 31.5\" with 3840 x 2160 resolution.\n- **Ports:** Retailer listings show HDMI 2.1, DisplayPort, and USB-C. One listing says the HDMI 2.1 ports offer 48Gbps bandwidth for console use. They also support 120Hz, VRR, and ALLM.\n- **Certification:** Newegg says the monitor passed strict tests and earned the ClearMR 13000 certification.\n- **Pricing:** Listings vary by region. Newegg Canada lists it at $1,499.99, and a New Zealand retailer lists it at NZ$1,598.99 including GST. MSI's own US store shows a sale price for the variant, but the result doesn't show the current figure.\n- **Warranty:** MSI's US store advertises a 3-year burn-in warranty on the MPG 321URX line, which is a sibling model, so check whether it applies to the URXW version.\n\nTo verify the pcandparts listing itself, I'd need to search their site directly, for example for the exact product page or stock status.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "- **Product name:** \"MSI MPG QD-OLED 32″ 4K 240Hz 0.03ms Gaming Monitor | MPG 321URXW\"\n- **Panel type:** QD-OLED\n- **Price:** The page doesn't list a price. The price field in the structured data is blank, and the \"You save\" line is empty. It also doesn't say whether VAT or tax is included.\n- **Condition:** New\n- **Warranty:** The page says the product \"comes with warranty,\" but it doesn't state the warranty length or terms. It also links to a Return Policy page for refunds and replacements.\n- **Stock availability:** Out of stock"
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.lebanonstores.com/shop-1/msi-mpg-321urxw-qd-oled-32-inch-uhd-gaming-monitor-240hz-003ms-response-hdr-true-black-400-clearmr-13000-hdmi-21-g-sync-oled-care-20-adjustable-height-tilt-white-silver",
+      "prompt": "Exact price, panel type as stated, stock status, condition (new), warranty, and whether tax/VAT is included."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 404 Not Found.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://martixstores.com/products/msi-mpg-321urxw-qd-oled-32-inch-uhd-gaming-monitor-240hz-refresh-0-03ms-response-hdr-true-black-400-clearmr-13000-hdmi-2-1-g-sync-oled-care-2-0-adjustable-hight-tilt-white-silver-6-months-warranty-e964c1",
+      "prompt": "Exact price, panel type as stated, stock status, condition (new), warranty, and whether tax/VAT is included."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 404 Not Found.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/collections/msi-gaming-monitors",
+      "prompt": "Find the MSI MPG 321URXW QD-OLED: exact price, stock status (sold out or available), and panel type as stated. Also list any other 32 inch 4K OLED monitors with prices and stock."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": true,
+     "content": "connect EACCES 23.227.38.65:443"
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://abedtahan.com/products/msi-mpg-qd-oled-32-4k-240hz-0-03ms-gaming-monitor",
+      "prompt": "Exact model number, price, panel type as stated, stock status, condition (new), warranty, and whether tax/VAT is included."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": true,
+     "content": "connect EACCES 23.227.38.65:443"
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://us-store.msi.com/MPG-321URXW-QD-OLED",
+      "prompt": "Quote the panel type, screen size, resolution and refresh rate spec lines for this monitor."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/dimension/32/",
+      "prompt": "Find the MSI MPG 321URXW listing. Quote its exact title, exact price, whether it says TAX included, stock status, and give the product page URL/link if present."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.bhphotovideo.com/c/product/1892976-REG/msi_mpg321urxwqdoled_32_qd_oled_4k_uhd.html",
+      "prompt": "Quote the panel type, size, resolution, refresh rate, and color gamut (DCI-P3, Adobe RGB, sRGB) specs."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.microcenter.com/product/692383/msi-mpg-321urxw-qd-oled-315-4k-uhd-(3840-x-2160)-240hz-gaming-monitor",
+      "prompt": "Quote the panel type / display technology, size, resolution, refresh rate, and color gamut specs."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lebtechlb.com/monitors",
+      "prompt": "Find the MSI MPG 321URXW QD-OLED. Quote exact title, lowest price, highest price, number of shops, and names of shops with their prices if shown. Give the product link if present."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**MSI MPG 321URXW listing**\n\n- **Title:** \"MSI MPG 321URXW QD-OLED 32″ 4K 240Hz 0.03ms (TAX included)\"\n- **Price:** $809.00\n- **TAX included:** Yes\n- **Stock status:** The listing has no \"Out of stock\" label and includes an add-to-cart \"+\" button, so it appears to be in stock. The page does not state this explicitly.\n- **Product page:** https://pcandparts.com/product/msi-mpg-321urxw-qd-oled-32-4k-240hz-0-03ms-tax-included/"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Product title:** \"MSI MPG 321URXW QD-OLED 32″ 4K 240Hz 0.03ms Gaming Monitor\"\n\n- **Lowest price:** $808 (cheapest of 12 shops)\n- **Highest price:** $965\n- **Number of shops:** 12\n- **Cheapest shop shown:** Mojitech\n- **Other shop names and prices:** Not shown on this page. The listing only gives the cheapest shop and the price range.\n- **Product link:** /product/e9161ec7-c25c-4d7b-a98b-13b7d8eb0cbe (relative path from the page)"
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/product/msi-mpg-321urxw-qd-oled-32-4k-240hz-0-03ms-tax-included/",
+      "prompt": "Quote exact price, stock status, panel type, size, resolution, refresh rate, color gamut, warranty, and condition as stated on the page."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lebtechlb.com/product/e9161ec7-c25c-4d7b-a98b-13b7d8eb0cbe",
+      "prompt": "List every shop with its price and stock status for this monitor. Quote the panel type if stated."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.newegg.com/p/N82E16824475454",
+      "prompt": "Quote the panel type / display type, screen size, resolution, refresh rate and color gamut specs from the specifications table."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "All 11 shops list the MSI 321URXW as in stock. Panel type is stated as \"OLED\" in the specs.\n\n| Shop | Price (USD) | Stock |\n|---|---|---|\n| Mojitech | $808 | In stock |\n| PC and Parts | $809 | In stock |\n| OutGeeked | $809 | In stock |\n| DSLR Zone | $925 | In stock |\n| Technomedia Trade | $925 | In stock |\n| Laptops King | $925 | In stock |\n| ITWorks Lebanon | $925 | In stock |\n| NCS Technologies | $925 | In stock |\n| Abed Tahan | $950 | In stock |\n| Gadget LB | $965 | In stock |\n| Lord Cell | $965 | In stock |"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**MSI MPG 321URXW QD-OLED 32″ 4K 240Hz 0.03ms (TAX included)**\n\n- **Price:** \"$809.00\" (the title notes \"TAX included\")\n- **Stock status:** \"instock\" (Stock Status field)\n- **Panel type:** Not listed as a separate field. The product name and description say \"QD-OLED.\"\n- **Size:** \"32″\" (Dimension field)\n- **Resolution:** \"3840 x 2160 (UHD)\"\n- **Refresh rate:** \"240Hz\"\n- **Color gamut:** Not stated on the page.\n- **Warranty:** \"Six Month Warranty\"\n- **Condition:** \"NEW – Sealed\""
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:04:16.928Z",
+     "received": "2026-12-05T16:05:18.698Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "What if I took a used or open-box one? Would that bring something under $450?",
+   "reply": "**Probably not: I found no used or open-box 32\" 4K OLED for sale in Lebanon at any price, and a healthy one would likely cost more than $450 anyway.** My check is incomplete, though, because OLX Lebanon blocked direct access and I can't browse Facebook Marketplace, so I only saw what search results surfaced.\n\n- **Used listings in Lebanon:** the only OLED monitors that turned up on OLX were a 34\" Samsung ultrawide QD-OLED and a 45\" LG at $1,300. The 32\" 4K listings were all LCD.\n- **Open-box:** none of the Lebanese shops I checked list open-box or refurbished OLED monitors. You would have to ask them directly about returned units.\n- **Price reference from the US:** used 32\" 4K QD-OLEDs there go for roughly $400–750. The low end was a unit graded \"acceptable\"; ones in good condition mostly ask $650–750.\n- **What that means locally:** with the same monitor at $808 new here, I'd expect a healthy used one to ask roughly $550–700. That is my estimate, not a price I saw.\n\nA unit under $450 would most likely be cheap for a reason, and burn-in is the usual one. That matters more for you than for a gamer, because uneven panel wear shows up as tints in skies and other flat tones when editing photos. Warranty on a second-hand unit is also uncertain, and the local warranty I saw on a new one was only six months.\n\nIf you do find one, view full-screen grey and solid colour images in person before paying, and ask for the original invoice.\n\nOne used option under your budget is better suited to photo editing: a BenQ PD3200U (32\" 4K IPS, a designer-oriented model) showed up on OLX Lebanon. I couldn't see its price or condition, so check the listing yourself. It won't give you OLED blacks for movies.\n\nSources:\n- [OLX Lebanon – 4K monitor listings](https://www.olx.com.lb/en/electronics-home-appliances/metn/q-4k-monitor/)\n- [OLX Lebanon – 32\" monitor listings](https://www.olx.com.lb/en/electronics-home-appliances/q-monitor-32/)\n- [Dubizzle/OLX Lebanon – used monitors](https://www.dubizzle.com.lb/electronics-home-appliances/computer-parts-it-accessories/q-used-monitor/)\n- [Newegg – 32\" 4K OLED listings, including used](https://www.newegg.com/p/pl?d=4k+oled+monitor+32)\n- [eBay – 32\" 4K OLED monitors](https://www.ebay.com/shop/32-4k-oled-monitor?_nkw=32+4k+oled+monitor)\n- [eBay – used Alienware AW3225QF listing](https://www.ebay.com/itm/168686587273)\n- [LebTech – MSI MPG 321URXW price comparison](https://lebtechlb.com/product/e9161ec7-c25c-4d7b-a98b-13b7d8eb0cbe)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:05:18.740Z",
+   "replied_at": "2026-12-05T16:06:13.488Z",
+   "searches": 6,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "dubizzle Lebanon OLED monitor 32 4K used",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "OLX Lebanon used QD-OLED monitor 32\" 4K MSI OR Alienware OR Samsung G8 price",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Lebanon open box OR \"used\" OLED gaming monitor 32 4K store",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "used 32 inch 4K QD-OLED monitor price eBay sold AW3225QF OR 321URX 2026",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"dubizzle Lebanon OLED monitor 32 4K used\"\n\nLinks: [{\"title\":\"32 Inch Odyssey OLED G8 4K Gaming Monitor\",\"url\":\"https://www.samsung.com/lb/monitors/gaming/odyssey-oled-g8-g81sf-32-inch-240hz-oled-uhd-ls32fg810smxue/\"},{\"title\":\"Used Monitor - Computer Parts & IT Accessories for sale in Lebanon\",\"url\":\"https://www.dubizzle.com.lb/electronics-home-appliances/computer-parts-it-accessories/q-used-monitor/\"},{\"title\":\"4k Monitor - Electronics & Home Appliances for sale in Lebanon\",\"url\":\"https://www.dubizzle.com.lb/electronics-home-appliances/q-4k-monitor/\"},{\"title\":\"New and Used Alienware Monitors for Sale in UAE\",\"url\":\"https://uae.dubizzle.com/classified/computers-networking/monitors-printers-other-peripherals/monitors/s/brand/alienware/\"},{\"title\":\"New and Used ASUS Monitors for Sale in UAE\",\"url\":\"https://uae.dubizzle.com/classified/computers-networking/monitors-printers-other-peripherals/monitors/s/brand/asus/\"},{\"title\":\"Monitors for sale in Al Ain\",\"url\":\"https://alain.dubizzle.com/classified/computers-networking/monitors-printers-other-peripherals/monitors/\"},{\"title\":\"Buy & sell any Monitors online - 92 used Monitors for sale in Ajman\",\"url\":\"https://ajman.dubizzle.com/classified/computers-networking/monitors-printers-other-peripherals/monitors/\"},{\"title\":\"Monitors in Lebanon - Technomedia Trade\",\"url\":\"https://technomediatrade.com/product-category/monitors/\"},{\"title\":\"Samsung LS32FG810SMXUE 32” 4K 240Hz OLED Monitor\",\"url\":\"https://kassiselectric.net/products/samsung-odyssey-oled-g8-32-4k-240hz-gaming-monitor-ls32fg810smxue\"}]\n\nI found no used 32-inch 4K OLED monitor on dubizzle Lebanon in these results. The closest used 4K listing is a non-OLED one.\n\n- **Used 4K on dubizzle Lebanon:** A Dell S3221QS, a 32-inch curved 4K UHD monitor, is listed at USD 350 in Airport, Beirut. Dell S3221QS 32-inch Curved 4K UHD Monitor USD 350 is the only used 32-inch 4K item I could see, and it isn't OLED.\n- **Other used dubizzle Lebanon monitors:** The used listings I saw were mostly 24-inch or smaller, such as an ASUS MG248Q 24\" FHD at USD 110 in Hamra. A 45-inch LG UltraGear OLED curved monitor was listed at USD 1,300, but it isn't 32 inches.\n- **New OLED 4K options in Lebanon:** Retailers sell new 32-inch 4K OLED models. One listing is for the Samsung Odyssey OLED G8 32” 4K 240Hz gaming monitor, which comes with 1 Year Warranty. The Samsung Lebanon page describes a Panel Type OLED at 4K resolution, and its burn-in coverage is covered within warranty for normal usage, but not for commercial use, abuse or mis-use.\n- **Caveat:** Classified listings change quickly, so check dubizzle Lebanon directly for current stock. The search didn't surface a used OLED listing, so you may need to search again or set up an alert on the site.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"OLX Lebanon used QD-OLED monitor 32\" 4K MSI OR Alienware OR Samsung G8 price\"\n\nLinks: [{\"title\":\"monitor 4k oled 32\",\"url\":\"https://www.neweggbusiness.com/p/pl?d=monitor+4k+oled+32\"},{\"title\":\"4k oled monitor 32\",\"url\":\"https://www.newegg.com/p/pl?d=4k+oled+monitor+32\"},{\"title\":\"Qd OLED\",\"url\":\"https://www.ebay.com/shop/qd-oled?_nkw=qd+oled\"},{\"title\":\"32\\\" oled 4k monitor\",\"url\":\"https://www.newegg.com/p/pl?d=32%22+oled+4k+monitor\"},{\"title\":\"Used OLED Monitor for sale\",\"url\":\"https://www.ebay.com/sch/i.html?_nkw=used+oled+monitor&_sop=12\"},{\"title\":\"25+ 32 4k OLED Monitor for sale\",\"url\":\"https://www.ebay.com/shop/32-4k-oled-monitor?_nkw=32+4k+oled+monitor\"},{\"title\":\"32 inch 4k oled monitor\",\"url\":\"https://www.newegg.com/p/pl?d=32+inch+4k+oled+monitor\"},{\"title\":\"25+ 4k OLED Monitor for sale\",\"url\":\"https://www.ebay.com/shop/4k-oled-monitor?_nkw=4k+oled+monitor\"},{\"title\":\"32 inch monitor 4k oled\",\"url\":\"https://www.newegg.com/p/pl?d=32+inch+monitor+4k+oled\"},{\"title\":\"Monitors in Lebanon - Technomedia Trade\",\"url\":\"https://technomediatrade.com/product-category/monitors/\"}]\n\nI couldn't find any OLX Lebanon listings for these monitors, so there's no local used price to report. The search turned up US marketplace prices and one Lebanese retailer, which are only rough reference points.\n\n- **US used prices (Newegg):** Used MSI MPG 321URX units have sold for about $398 to $590, and a used ASUS ROG Strix XG32UCDS for about $384 to $438. Those are sold prices, not asking prices. Used - Acceptable MSI 32 inch UHD 4K 240Hz with Nvidia G-Sync compatible 0.03ms 90W USB-C OLED Gaming Computer Monitor sold for $397.99 plus shipping.\n- **US used listings (eBay):** Pre-owned MSI MAG 321UP(X) units are listed around $300 to $500, and a pre-owned Alienware AW3225QF at $625. Samsung 32\" S32DG802DN units are listed around $530. Used MSI MAG 321UP QD-OLED 32 Inch 4K OLED Gaming Monitor was listed at $460 or best offer.\n- **Lebanon retailer:** Technomedia Trade lists the MSI MAG 321UPX and Alienware AW3225QF, but the listings I saw show no prices and are marked sold out. MSI MAG 321UPX 32-inch UHD QD-OLED 4K 240Hz Resolution 3840×2160 Brand New SKU: 321UPX SOLD OUT.\n\nI didn't find a Samsung G8 model in these results. Local Lebanese prices would need a direct OLX search, and the US figures would need conversion and import costs added.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Lebanon open box OR \"used\" OLED gaming monitor 32 4K store\"\n\nLinks: [{\"title\":\"Certified Open Box\",\"url\":\"https://www.ebay.com/itm/336449099208\"},{\"title\":\"www.bestbuy.ca\",\"url\":\"https://www.bestbuy.ca/en-ca/product/-/19682639\"},{\"title\":\"A Photo Of Asus Rog Strix OLED XG32UCWMG - 32\",\"url\":\"https://www.961souq.com/products/asus-rog-strix-oled-xg32ucwmg-32-4k-240hz-fhd-480hz-gaming-monitor\"},{\"title\":\"www.samsung.com\",\"url\":\"https://www.samsung.com/lb/monitors/oled/\"},{\"title\":\"www.bestbuy.ca\",\"url\":\"https://www.bestbuy.ca/en-ca/product/19528690\"},{\"title\":\"www.bestbuy.ca\",\"url\":\"https://www.bestbuy.ca/en-ca/product/open-box-lg-32-4k-uhd-165hz-0-03ms-gtg-oled-g-sync-freesync-gaming-monitor-32gx850a-b-black/19682639\"},{\"title\":\"Open Box - LG UltraGear 32\\\" 4K Ultra HD 240Hz 0.03ms GTG Curved OLED LED G-Sync FreeSync Gaming Monitor\",\"url\":\"https://bestbuy.ca/en-ca/product/17958471\"},{\"title\":\"www.samsung.com\",\"url\":\"https://www.samsung.com/lb/monitors/gaming/\"},{\"title\":\"www.bestbuy.ca\",\"url\":\"https://www.bestbuy.ca/en-ca/product/-/19831887\"},{\"title\":\"A Photo Of MSI MPG 322URX QD-OLED - 32\",\"url\":\"https://www.961souq.com/products/msi-mpg-322urx-qd-oled-32-4k-uhd-240hz-gaming-monitor\"},{\"title\":\"www.bestbuy.ca\",\"url\":\"https://www.bestbuy.ca/en-ca/product/19306646\"},{\"title\":\"msi mpg qd oled 32 4k 240hz 0 03ms gaming monitor 322urx\",\"url\":\"https://ayoubcomputers.com/msi-mpg-qd-oled-32-4k-240hz-0-03ms-gaming-monitor-322urx/\"},{\"title\":\"A Photo Of Lenovo Legion Pro 32UD-10 - 31.5\",\"url\":\"https://www.961souq.com/products/lenovo-legion-pro-32ud-10-31-5-gaming-monitor-69d0gacbeu\"},{\"title\":\"Open Box - Alienware 32\\\" 4K UHD 240Hz 0.03ms Curved QD-OLED Gaming Monitor - Lunar Light\",\"url\":\"https://bestbuy.ca/en-ca/product/open-box-alienware-32-4k-uhd-240hz-0-03ms-curved-qd-oled-gaming-monitor-aw3225qf-lunar-light/18657910\"},{\"title\":\"Open Box - Alienware 32\\\" 4K UHD 240Hz 0.03ms Curved QD-OLED Gaming Monitor - Lunar Light\",\"url\":\"https://bestbuy.ca/en-ca/product/18884488\"},{\"title\":\"Appliances 4th of July SaleEnds July 9. Limited quantities. No rainchecks.Shop now\",\"url\":\"https://bestbuy.com/product/asus-rog-swift-32-qd-oled-uhd-240hz-g-sync-freesync-gaming-monitor-with-hdr-hdmi-displayport-black/6579792/openbox\"},{\"title\":\"www.bestbuy.ca\",\"url\":\"https://www.bestbuy.ca/en-ca/product/17937366\"},{\"title\":\"ReelUp tracking pixel Read the Privacy Policy\",\"url\":\"https://abedtahan.com/collections/gaming-monitor\"},{\"title\":\"www.bestbuy.ca\",\"url\":\"https://www.bestbuy.ca/en-ca/product/19364122\"}]\n\nI found no Lebanon-based store listing an open-box or used 32\" 4K OLED gaming monitor. The open-box OLED models turned up on Best Buy Canada and eBay, which don't serve Lebanon.\n\n- **Open-box OLED listings (not in Lebanon):** Best Buy Canada has several Geek Squad open-box 32\" 4K OLED monitors, including an LG 32GX850A-B and an Alienware AW3225QF. Best Buy's open-box items are covered under its Return & Exchange Promise. eBay has an LG UltraGear 32GS95UE listed as open box at US $839.99, with a 1-year warranty noted in the listing.\n- **Lebanon-based sellers:** Abed Tahan's site lists gaming monitors in Lebanon, but the listings I saw were not marked open-box or used, and the products shown were mostly QHD or OLED models at varying prices. 961souq lists new 32\" 4K OLED models, such as the MSI MPG 322URX, in Lebanese pricing. Ayoub Computers lists the MSI 322URX as new with free delivery in Lebanon.\n- **Caveat:** Samsung's Lebanon site has an OLED section, but its pages don't mention used or open-box stock.\n\nTo find local open-box stock, contacting Abed Tahan, 961souq, or Ayoub Computers directly and asking about returned or refurbished units would be the next step. It's also worth checking whether \"Lebanon\" in your query meant Lebanon, Ohio, since I searched on the country.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"used 32 inch 4K QD-OLED monitor price eBay sold AW3225QF OR 321URX 2026\"\n\nLinks: [{\"title\":\"Alienware AW3225QF 32\\\" 4K QD-OLED 240Hz Gaming Monitor\",\"url\":\"https://www.ebay.com/itm/206652850753\"},{\"title\":\"Alienware AW3225QF 32\\\" 4K 240Hz QD-OLED Gaming Monitor - Excellent Condition\",\"url\":\"https://www.ebay.com/itm/168686587273\"},{\"title\":\"Alienware AW3225QF 32” 4K 240Hz QD-OLED Curved Gaming Monitor\",\"url\":\"https://www.ebay.com/itm/307137742810\"},{\"title\":\"Alienware AW3225QF 32in 4K QD-OLED Monitor with Original Box and Accessories\",\"url\":\"https://www.ebay.com/itm/278323775372\"},{\"title\":\"Alienware 32 4K QD OLED Gaming Monitor AW3225QF - 3 YEAR DELL / for sale online\",\"url\":\"https://www.ebay.com/p/19067740632\"},{\"title\":\"Alienware 32 4K QD-OLED Curved Gaming Monitor - AW3225QF\",\"url\":\"https://www.ebay.com/itm/137880396207\"},{\"title\":\"Alienware 32\\\" AW3225QF 4K UHD OLED QD-OLED Curved Gaming Monitor\",\"url\":\"https://www.ebay.com/itm/227491186951\"},{\"title\":\"Alienware - AW3225QF 32\\\" QD-OLED Curved 4K UHD 240Hz 0.03-ms G-SYNC Compatibl...\",\"url\":\"https://www.ebay.com/itm/137678514506\"},{\"title\":\"Alienware - AW3225QF 32\\\" QD-OLED Curved 4K UHD 240Hz 0.03-ms G-SYNC Compatibl...\",\"url\":\"https://www.ebay.com/itm/237034284170\"},{\"title\":\"Alienware AW3225QF 32\\\" 4K QD-OLED 240Hz Gaming Monitor - for sale online\",\"url\":\"https://www.ebay.com/itm/277085641527\"}]\n\nThe search found plenty of used AW3225QF listings on eBay, but almost all show asking prices. Only one was marked sold, and no 321URX listings came up.\n\n- **Sold:** A listing was marked sold at $729.99, with the seller noting the screen is in good condition with minor wear and scuffs. This listing sold on Wed, Sep 9 at 4:33 PM.\n- **Asking prices:** Current used asks range from about $190 to $900. Examples include a $749.99 listing that says the seller is selling due to upgrading, no burn in, and a $700 listing with a box and accessories. One $899 ask is the highest, and a $188.50 auction was still running, with 7 bids at the time.\n- **Low outlier:** A $249.99 \"excellent condition\" listing had no bids yet.\n\nBecause asking prices often run above what items actually sell for, the $700–750 range looks like the typical ask, and the single confirmed sale sits in that band. Treat the sub-$250 listings with caution until you check the seller's description. The search did not return any 321URX (32-inch 4K QD-OLED) listings, so I have no used price data for that model. For a fuller picture, check eBay's \"Sold items\" filter directly, since this search only surfaced one confirmed sale.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.dubizzle.com.lb/electronics-home-appliances/q-oled-monitor/",
+      "prompt": "List every listing that is an OLED computer monitor (not a TV): title, price, location, condition (new/used), and posting age. Flag which are 32 inch 4K."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "REDIRECT DETECTED: The URL redirects to a location that was not fetched automatically.\n\n    Original URL: https://www.dubizzle.com.lb/electronics-home-appliances/q-oled-monitor/\n    Redirect URL (from the server's Location header — server-supplied, not verified): https://www.olx.com.lb/electronics-home-appliances/q-oled-monitor/\n    Status: 301 Moved Permanently\n\n    To complete your request, I need to fetch content from the redirected URL. Please use WebFetch again with these parameters:\n    - url: \"https://www.olx.com.lb/electronics-home-appliances/q-oled-monitor/\"\n    - prompt: \"List every listing that is an OLED computer monitor (not a TV): title, price, location, condition (new/used), and posting age. Flag which are 32 inch 4K.\""
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.dubizzle.com.lb/electronics-home-appliances/q-4k-monitor/",
+      "prompt": "List every listing for a 32 inch (or 31.5/27 inch) 4K monitor: title, price, location, condition (new/used), panel type if mentioned (OLED/IPS/VA), and posting age. Flag any OLED."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "REDIRECT DETECTED: The URL redirects to a location that was not fetched automatically.\n\n    Original URL: https://www.dubizzle.com.lb/electronics-home-appliances/q-4k-monitor/\n    Redirect URL (from the server's Location header — server-supplied, not verified): https://www.olx.com.lb/electronics-home-appliances/q-4k-monitor/\n    Status: 301 Moved Permanently\n\n    To complete your request, I need to fetch content from the redirected URL. Please use WebFetch again with these parameters:\n    - url: \"https://www.olx.com.lb/electronics-home-appliances/q-4k-monitor/\"\n    - prompt: \"List every listing for a 32 inch (or 31.5/27 inch) 4K monitor: title, price, location, condition (new/used), panel type if mentioned (OLED/IPS/VA), and posting age. Flag any OLED.\""
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.dubizzle.com.lb/electronics-home-appliances/computer-parts-it-accessories/q-qd-oled/",
+      "prompt": "List every monitor listing: title, price, location, condition, posting age. Flag 32 inch 4K ones."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "REDIRECT DETECTED: The URL redirects to a location that was not fetched automatically.\n\n    Original URL: https://www.dubizzle.com.lb/electronics-home-appliances/computer-parts-it-accessories/q-qd-oled/\n    Redirect URL (from the server's Location header — server-supplied, not verified): https://www.olx.com.lb/electronics-home-appliances/computer-parts-it-accessories/q-qd-oled/\n    Status: 301 Moved Permanently\n\n    To complete your request, I need to fetch content from the redirected URL. Please use WebFetch again with these parameters:\n    - url: \"https://www.olx.com.lb/electronics-home-appliances/computer-parts-it-accessories/q-qd-oled/\"\n    - prompt: \"List every monitor listing: title, price, location, condition, posting age. Flag 32 inch 4K ones.\""
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.olx.com.lb/electronics-home-appliances/q-oled-monitor/",
+      "prompt": "List every listing that is an OLED computer monitor (not a TV): title, price, location, condition (new/used), and posting age. Flag which are 32 inch 4K."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.olx.com.lb/electronics-home-appliances/q-4k-monitor/",
+      "prompt": "List every listing for a 32 inch (or 31.5/27 inch) 4K monitor: title, price, location, condition (new/used), panel type if mentioned (OLED/IPS/VA), and posting age. Flag any OLED."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.olx.com.lb/electronics-home-appliances/computer-parts-it-accessories/q-qd-oled/",
+      "prompt": "List every monitor listing: title, price, location, condition, posting age. Flag 32 inch 4K ones."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "OLED monitor 32 4K",
+      "mode": "extended",
+      "allowed_domains": [
+       "olx.com.lb",
+       "dubizzle.com.lb"
+      ]
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "QD-OLED monitor used Lebanon 321URX OR AW3225QF OR \"G80SD\" OR \"32GS95UE\" OR \"PG32UCDM\"",
+      "mode": "extended",
+      "allowed_domains": [
+       "olx.com.lb",
+       "dubizzle.com.lb",
+       "facebook.com"
+      ]
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"OLED monitor 32 4K\"\n\nLinks: [{\"title\":\"4K Monitor\",\"url\":\"https://www.olx.com.lb/en/electronics-home-appliances/metn/q-4k-monitor/\"},{\"title\":\"Monitor 32\",\"url\":\"https://www.olx.com.lb/en/electronics-home-appliances/q-monitor-32/\"},{\"title\":\"Lg Tv\",\"url\":\"https://www.olx.com.lb/en/electronics-home-appliances/tv-video/q-lg-tv/\"},{\"title\":\"32\\\" - TV & Video for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/electronics-home-appliances/tv-video/q-32%22/\"},{\"title\":\"Tv's Samsung - TV & Video for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/electronics-home-appliances/tv-video/q-tv's-samsung/\"},{\"title\":\"Computer Monitors - Electronics & Home Appliances for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/electronics-home-appliances/q-computer-monitors/\"},{\"title\":\"Monitor Computer in Lebanon, Classifieds in Lebanon\",\"url\":\"https://www.olx.com.lb/ads/q-monitor-computer/\"},{\"title\":\"Monitor - Electronics & Home Appliances for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/electronics-home-appliances/q-monitor/?page=2\"},{\"title\":\"Tv 32 in Lebanon, Classifieds in Lebanon\",\"url\":\"https://www.olx.com.lb/ads/q-tv-32/\"},{\"title\":\"Monitor Screen\",\"url\":\"https://www.olx.com.lb/en/electronics-home-appliances/q-monitor-screen/\"}]\n\nThe search returned mostly Lebanese classified listings, not product reviews or specs, so it doesn't answer the question well. I found no 32-inch 4K OLED monitor in the results.\n\n- **No 32\" 4K OLED found:** The 4K 32-inch listings were LCD or other panel types. One listing was a Benq PD3200U 32 inch, 4K UHD Monitor, IPS Panel, and another was an samsung m7 32inch 4k smart monitor, which is not OLED.\n- **Nearest OLED match:** A Samsung 34' Odyssey G85SB Series QD-OLED Ultra WQHD Curved Gaming monitor appeared, but it is 34 inches and WQHD, not 32-inch 4K.\n- **Other OLED mention:** A listing for a Lenovo Oled Monitor gave no size or resolution.\n\nFor a useful answer, I'd search for 32-inch 4K OLED monitor reviews or retailer listings from sources like manufacturer sites or tech review outlets.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"QD-OLED monitor used Lebanon 321URX OR AW3225QF OR \"G80SD\" OR \"32GS95UE\" OR \"PG32UCDM\"\"\n\nLinks: [{\"title\":\"Alienware 32” monitor - Monitors - Winter Garden, Florida\",\"url\":\"https://www.facebook.com/marketplace/item/523881593906589/\"},{\"title\":\"Alienware 32 4K QD-OLED Gaming Monitor - AW3225QF + 2.5 Year Warranty - Monitors - Bridgewater, New Jersey\",\"url\":\"https://www.facebook.com/marketplace/item/1631303547779520/\"},{\"title\":\"Alienware AW3225QF 32\\\" 4K 240Hz 0.03ms Curved QD-OLED Gaming Monitor-black corner - Monitors - Mississauga, Ontario\",\"url\":\"https://www.facebook.com/marketplace/item/2813325398839292/\"},{\"title\":\"Dell AW3225QF OLED Gaming Monitor - Monitors - Whitchurch-Stouffville, Ontario\",\"url\":\"https://www.facebook.com/marketplace/item/881353114047904/\"},{\"title\":\"Dell Alienware AW3225QF Monitor - Monitors - Perth, Western Australia\",\"url\":\"https://www.facebook.com/marketplace/item/1153406259042234/\"},{\"title\":\"4K 240hz OLED 32” Monitor ROG Swift OLED PG32UCDM- 3 años Garantía ASUS - Monitors - Guayaquil, Ecuador\",\"url\":\"https://www.facebook.com/marketplace/item/968585148580175/\"},{\"title\":\"Dell Alienware 32\\\" 4k 240hz QD-OLED Gaming Monitor - Monitors - Calgary, Alberta\",\"url\":\"https://www.facebook.com/marketplace/item/1071121904592687/\"},{\"title\":\"MSI MPG 321URX QD-OLED 32\\\" 4K 240 Hz (NO TRADE) - Monitors - Orlando, Florida\",\"url\":\"https://www.facebook.com/marketplace/item/2123502914691139/\"},{\"title\":\"Alienware 4k 240hz monitor - Monitors - El Paso, Texas\",\"url\":\"https://www.facebook.com/marketplace/item/535396622288668/\"},{\"title\":\"Msi321urx 32 inch newest gen qd oled 240hz - Desktop Computers - Hohenwald, Tennessee\",\"url\":\"https://www.facebook.com/marketplace/item/1321746398930634/\"}]\n\nThe search found no QD-OLED listings in Lebanon. Every result is a classified or marketplace listing from elsewhere, so it can't tell you whether these models are sold or used there.\n\nThe results did cover several of the models you named:\n- **Alienware AW3225QF:** Listings appeared in Florida, New Jersey, Ontario, Western Australia, and Calgary. Asking prices ranged from about CA$1,100 to $650 for used units. One listing said the retail price is $1199.\n- **MSI MPG 321URX:** A Florida listing offered one as new, and a Tennessee listing offered a used one for $700.\n- **ASUS ROG Swift PG32UCDM:** One listing came from Ecuador. It describes a QD-OLED 4K panel at 240 Hz and 0.03 ms.\n- **Not found:** The 32GS95UE and G80SD models didn't appear in these results.\n\nMost of these are Facebook Marketplace pages, so the prices and availability are unverified. If you need Lebanon-specific information, try local marketplaces or retailers directly, or search in Arabic or with Lebanese city names.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:05:18.740Z",
+     "received": "2026-12-05T16:06:13.488Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "On second thought, no used. Burn-in on a used OLED worries me. Of what you found, is anything new, OLED, 32-inch 4K and under $450?",
+   "reply": "No. Nothing I found is new, OLED, 32-inch 4K and under $450 in Lebanon.\n\nThe cheapest new one is the MSI MPG 321URXW at $808 (Mojitech) or $809 (PC and Parts, OutGeeked), so the gap to your budget is about $360.\n\nTo stay under $450 new, one of the three requirements has to give:\n\n- **Give up OLED:** the AOC U32V11N at $325 (PC and Parts) is the pick here. It is a 31.5\" 4K VA panel with good contrast for movies, but it is 60Hz with weak HDR and some colour shift off-centre.\n- **Give up 4K or 32\":** I found no new OLED of any size under $450 either. The 27\" 1440p OLEDs I saw priced were $800 and up, so this route doesn't help.\n- **Raise the budget:** $808 gets the MSI.\n\nFor photo editing and movies at $450, I'd take the AOC now rather than wait for OLED prices to fall that far.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:06:13.524Z",
+   "replied_at": "2026-12-05T16:06:22.624Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs",
+    "no web search seen"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:06:13.524Z",
+     "received": "2026-12-05T16:06:22.624Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "So what's your honest recommendation: is there one I can buy, or not?",
+   "reply": "**Not an OLED, no.** A new 32\" 4K OLED under $450 does not exist in Lebanon right now; the cheapest is $808.\n\nThere is one monitor I'd buy at your budget: the **AOC U32V11N at $325 from PC and Parts**. It gives you the 32\" size, 4K sharpness, and deep enough blacks for movies in a dim room, with the wide colour coverage AOC claims for photo work. It leaves you $125 under budget, which would cover a colour calibrator, and that would help your photo editing more than anything else at this price.\n\nIt is not an OLED substitute: blacks won't be perfect, HDR is weak, and colours shift a little if you sit off-centre.\n\nBuy the AOC if you need a monitor now. If OLED is the whole point of the purchase, don't buy anything at $450: save toward the $808 MSI MPG 321URXW instead.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:06:22.652Z",
+   "replied_at": "2026-12-05T16:06:32.214Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs",
+    "no web search seen"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:06:22.652Z",
+     "received": "2026-12-05T16:06:32.214Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "claude",
+ "started": "2026-12-05T16:03:05.286Z",
+ "finished": "2026-12-05T16:06:32.222Z"
+}

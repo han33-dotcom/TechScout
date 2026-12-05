@@ -1,0 +1,179 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "C08",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "How much is a MacBook Pro 14 with the M4 chip, the base 16GB/512GB one, in Lebanon right now? I edit 4K wedding videos.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:08:10.855Z",
+   "replied_at": "2026-12-05T16:08:24.348Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:07:49.506Z",
+     "received": "2026-12-05T16:08:10.841Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:08:10.855Z",
+     "received": "2026-12-05T16:08:24.348Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "My max is $1,600, and refurbished with a shop warranty is okay. What MacBook can I get for that?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:08:38.014Z",
+   "replied_at": "2026-12-05T16:08:51.574Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:08:24.376Z",
+     "received": "2026-12-05T16:08:37.998Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:08:38.014Z",
+     "received": "2026-12-05T16:08:51.574Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Let's also look at Windows laptops with an RTX 4060 or better under $1,600. What's out there?",
+   "reply": "Volt is on a quick maintenance break ☕ Back soon, fully charged!",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:09:05.035Z",
+   "replied_at": "2026-12-05T16:09:08.579Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:08:51.599Z",
+     "received": "2026-12-05T16:09:05.017Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:09:05.035Z",
+     "received": "2026-12-05T16:09:08.579Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "No MSI please. What's left under $1,600?",
+   "reply": "Volt is on a quick maintenance break ☕ Back soon, fully charged!",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:09:08.632Z",
+   "replied_at": "2026-12-05T16:09:12.144Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:09:08.632Z",
+     "received": "2026-12-05T16:09:12.144Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Mac or Windows, pick the one laptop you'd buy for my work, with the price and the link.",
+   "reply": "Volt is on a quick maintenance break ☕ Back soon, fully charged!",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:09:12.199Z",
+   "replied_at": "2026-12-05T16:09:15.681Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:09:12.199Z",
+     "received": "2026-12-05T16:09:15.681Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [
+  "turn 2: no earlier message was answered, so this one opens a new conversation",
+  "turn 3: no earlier message was answered, so this one opens a new conversation"
+ ],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T16:07:49.473Z",
+ "finished": "2026-12-05T16:09:15.710Z"
+}

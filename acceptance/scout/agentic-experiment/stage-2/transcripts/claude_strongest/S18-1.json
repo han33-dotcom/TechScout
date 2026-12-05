@@ -1,0 +1,475 @@
+{
+ "format": 1,
+ "arm": "claude_strongest",
+ "item": "S18",
+ "run": 1,
+ "language": "arabizi",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "B lebnen, shu ahsan: Lenovo LOQ 15 bi RTX 4050 wala ASUS TUF Gaming A15 bi RTX 4050? Baddi jdid, max 1000$, w aatini se'r el tnein.",
+   "reply": "**El jaweb:** khod el **Lenovo LOQ 15**. El **TUF A15 bi RTX 4050 ma la'ayto jdid w mawjoud** bi wala ma7al bi Lebnen el yom, fa aamaliyan el LOQ huwwe el khayar el wa7id.\n\n## El as'ar (jdid, 5 Dec 2026)\n\n| Laptop | Specs | Se'r | Ma7al | Stock |\n|---|---|---|---|---|\n| **LOQ 15IRH8** | i7-13620H, 16GB, 512GB, RTX 4050 | **$999** (el link byektob \"tax included\") | Mojitech | Mawjoud |\n| **LOQ 15ARP10E** | Ryzen 7 7735HS, 16GB, 512GB, RTX 4050, 144Hz | **$992** | Mojitech | Mawjoud |\n| LOQ 15ARP10E | nafs el specs | $1,100 | Hometag | Mawjoud |\n| LOQ 15 (i7 gen 13) | 16GB, 512GB, RTX 4050 | $1,019 – $1,271 | Mojitech / PC and Parts / Microcity | Mawjoud, bas fo' el budget |\n| **TUF A15 FA507NUR** | Ryzen 7 7435HS, 16GB, 512GB, RTX 4050 | **$999** (ekher se'r) | Laptops King | Sold out, el saf7a nshalit |\n| TUF A15 | 16GB, 1TB, RTX 4050 | $899 (ekher se'r) | Lebanon Stores | Out of stock |\n\nEl TUF A15 el mawjoud hala' kello bi RTX 3050 ($875–$930), w hayda ad3af bi ktir, ma byeswa.\n\n## Ayya LOQ?\n\nAna bekhtar el **15IRH8 bi $999**. El RTX 4050 fi 95W (hayda min ma3lumeti, mesh min el ba7s), w bel 15ARP10E huwwe 65W 7asab Notebookcheck, ya3ne FPS a3la bel 15IRH8. Kamen el i7-13620H a'wa min el Ryzen 7 7735HS. El 15ARP10E model ajdad, bas el fare' $7 ma byestehal el khasara bel performance.\n\nLaw el tnein keno mawjoudin bi nafs el se'r, el TUF A15 kan a7san shway (RTX 4050 bi 140W w battery akbar, kamen min ma3lumeti). Bas mesh mawjoud, w ma byeswa tentor aleh.\n\n## Abel ma teshtre\n\n- **Ma 2deret efta7 saf7at Mojitech mbashara.** El as'ar w el stock min LebTech (price tracker), checked el yom. Ba3atlon WhatsApp w t'akkad.\n- **Es'al aan el shashe:** ba3d el LOQ 15IRH8 byeje bi panel 60Hz w alwen d3ife (45% NTSC). T'akkad enno 144Hz w 100% sRGB.\n- **Es'al aan el VAT w el kafele** lal $992, la'anno mesh mazkour iza el TVA dakhil.\n\nSources:\n- [LebTech – LOQ 15IRH8 i7/RTX 4050](https://lebtechlb.com/product/2dc41e84-f69c-4803-9b37-572b51b99290)\n- [LebTech – LOQ 15ARP10E](https://lebtechlb.com/product/48a2f020-15bf-4814-bc2d-1b8daf72fcd3)\n- [LebTech – LOQ 15 i7/RTX 4050](https://lebtechlb.com/product/d71bc24d-2290-4821-8ad7-61c260293e5c)\n- [LebTech – RTX 4050 laptops](https://lebtechlb.com/laptops?q=rtx+4050)\n- [LebTech – TUF A15](https://lebtechlb.com/laptops?q=tuf+a15)\n- [Laptops King – TUF A15 FA507NUR](https://laptopsking.com/products/asus-tuf-a15-fa507nur-lp129-ryzen-7-7435hs-rtx-4050-144hz-15-6-gaming-laptops-brand-new)\n- [Lebanon Stores – ASUS](https://www.lebanonstores.com/shop-1/.b/asus)\n- [Notebookcheck – LOQ 15ARP10E RTX 4050](https://notebookcheck.net/Lenovo-LOQ-15ARP10E-RTX-4050-Reviews-and-Specs.1331162.0.html)\n- [RTINGS – LOQ 15 (2023)](https://www.rtings.com/laptop/reviews/lenovo/loq-15-2023)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:29:11.762Z",
+   "replied_at": "2026-12-05T14:32:08.375Z",
+   "searches": 10,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Lenovo LOQ 15 RTX 4050 price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "ASUS TUF Gaming A15 RTX 4050 price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Lenovo LOQ 15 vs ASUS TUF A15 RTX 4050 review comparison thermals display battery",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"ASUS TUF Gaming A15 RTX 4050 price Lebanon\"\n\nLinks: [{\"title\":\"ASUS TUF Gaming A15 (2023) Gaming Laptop, 15.6” FHD 144Hz, Nvidia RTX 4050, AMD Ryzen 7, 16GB DDR5, 1TB PCIe SSD, Win 11, FA507NU-DS74 - Walmart Business Supplies\",\"url\":\"https://business.walmart.com/ip/Asus-FA507NU-DS74-15-6-FHD-Ryzen-7-7735HS-3-2GHz-NVIDIA-GeForce-RTX-4050-6GB-16GB-RAM-1TB-SSD-Win-11-Home-Mecha-Gray/3649310546\"},{\"title\":\"ASUS TUF Gaming A15 (2023) Gaming Laptop, 15.6” FHD 144Hz, Nvidia RTX 4050, AMD Ryzen 7, 16GB DDR5, 1TB PCIe SSD, Win 11, FA507NU-DS74 - Walmart.com\",\"url\":\"https://www.walmart.com/ip/ASUS-TUF-Gaming-A15-2023-Gaming-Laptop-15-6-FHD-144Hz-Nvidia-RTX-4050-AMD-Ryzen-7-16GB-DDR5-1TB-PCIe-SSD-Win-11-FA507NU-DS74/3649310546\"},{\"title\":\"ASUS TUF Gaming A15 15.6\\\" FHD Ryzen 7 RTX 4050 16GB 512GB SSD W11\",\"url\":\"https://www.ebay.com/itm/128166474492\"},{\"title\":\"ASUS TUF Gaming A15 Gaming Laptop, 15.6” FHD 144Hz, 100% sRGB Display, GeForce RTX 4050, AMD Ryzen 7 7435HS, 16GB DDR5, 512GB PCIe SSD, Wi-Fi 6, Windows 11, FA507NUR-AS73\",\"url\":\"https://camelcamelcamel.com/product/B0DBXP6YNK\"},{\"title\":\"ASUS TUF A15 Gaming Laptops Electronics\",\"url\":\"https://www.walmart.com/c/kp/asus-tuf-a15\"},{\"title\":\"Buy the ASUS TUF Gaming A15 TUF507NUR NVIDIA RTX 4050 Gaming Laptop 15.6\\\" FHD... ( ) online - PBTech.com/pacific\",\"url\":\"https://www.pbtech.com/pacific/product/NBKASU50779/ASUS-TUF-Gaming-A15-TUF507NUR-NVIDIA-RTX-4050-Gami\"},{\"title\":\"ASUS TUF Gaming A15 Gaming Laptop, 15.6” FHD 144Hz, 100% sRGB Display, GeForce RTX 4050, AMD Ryzen 7 7435HS, 16GB DDR5, 512GB PCIe SSD, Wi-Fi 6, Windows 11, FA507NUR-AS73 - Walmart.com\",\"url\":\"https://www.walmart.com/ip/ASUS-TUF-Gaming-A15-Gaming-Laptop-15-6-FHD-144Hz-100-sRGB-Display-GeForce-RTX-4050-AMD-Ryzen-7-7435HS-16GB-DDR5-512GB-PCIe-SSD-Wi-Fi-6-Windows-11-FA5/14586420941\"},{\"title\":\"asus tuf a15\",\"url\":\"https://www.newegg.com/p/pl?d=asus+tuf+a15\"},{\"title\":\"tuf a15\",\"url\":\"https://www.newegg.com/p/pl?d=tuf+a15\"}]\n\nI couldn't find any Lebanon-specific price for the ASUS TUF Gaming A15 with RTX 4050. The results cover US, Canadian-style retail, and New Zealand listings, so you'll need to check Lebanese retailers directly for local pricing.\n\nPrices from other markets, which vary by model variant and date:\n\n- **Walmart Business (US):** USD$898.00 for the FA507NU-DS74 model, which uses a Ryzen 7 7735HS and 16GB DDR5.\n- **Walmart (US, FA507NUR-AS73):** USD$1,265.98, with other sellers at $1,289.99.\n- **Newegg:** the FA507NUR-AS73 listing appeared at $1,548.99, with free shipping.\n- **PB Tech (New Zealand):** NZD $1,736.86, listed as out of stock.\n- **eBay (used):** US $700.00 or Best Offer, with the condition listed as used.\n\nFor Lebanon, try local retailers or price-comparison sites, and convert from USD since many Lebanese stores price in dollars. Note that the US prices above are for different configurations, so compare model numbers (e.g., FA507NU vs. FA507NUR) before drawing conclusions.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Lenovo LOQ 15 RTX 4050 price Lebanon\"\n\nLinks: [{\"title\":\"Lenovo Loq Rtx 4050\",\"url\":\"https://www.ebay.com/shop/lenovo-loq-rtx-4050?_nkw=lenovo+loq+rtx+4050\"},{\"title\":\"Lenovo - LOQ 15.6\\\" Full HD Gaming Laptop - AMD Ryzen 5 7235HS - 12GB Memory - NVIDIA GeForce RTX 4050 - 512GB SSD - Luna Grey - Walmart.com\",\"url\":\"https://www.walmart.com/ip/Lenovo-LOQ-15-6-Full-HD-Gaming-Laptop-AMD-Ryzen-5-7235HS-12GB-Memory-NVIDIA-GeForce-RTX-4050-512GB-SSD-Luna-Grey/18344703590\"},{\"title\":\"25+ Lenovo Loq 15 for sale\",\"url\":\"https://www.ebay.com/shop/lenovo-loq-15?_nkw=lenovo+loq+15\"},{\"title\":\"Lenovo LOQ\",\"url\":\"https://en.wikipedia.org/wiki/Lenovo_LOQ\"},{\"title\":\"lenovo loq rtx 4050\",\"url\":\"https://www.newegg.com/p/pl?d=lenovo+loq+rtx+4050\"},{\"title\":\"lenovo loq 15 rtx 4050\",\"url\":\"https://newegg.com/p/pl?cm_sp=KeywordRelated-_-INFOCARD-_-lenovo+loq-_-lenovo+loq+15+rtx+4050-top&d=lenovo+loq+15+rtx+4050\"},{\"title\":\"lenovo loq 15 rtx 4050\",\"url\":\"https://www.newegg.com/p/pl?d=lenovo+loq+15+rtx+4050\"},{\"title\":\"Lenovo Gaming Laptops\",\"url\":\"https://961souq.com/collections/lenovo-gaming-laptops\"},{\"title\":\"Best Gaming Laptops in Lebanon 2026: LOQ vs MSI vs ASUS\",\"url\":\"https://isolvedit.me/blogs/news/best-gaming-laptops-lebanon-lenovo-loq-vs-msi-vs-asus\"}]\n\nI found one Lebanon-specific listing for the RTX 4050 model, and it's the only one.\n\n- **961souq.com** (961 is Lebanon's dialing code) lists a Lenovo LOQ 83DV000DAX with a Core i7-13650HX, 16GB RAM, 512GB SSD, and RTX 4050 6GB at $1,100.00, marked down from $1,150.00. It is the only Lebanese RTX 4050 price I found. Its listing doesn't specify whether it's a 15-inch LOQ 15 model.\n- **isolvedit.me**, a Lebanon gaming-laptop guide dated 16 days ago, prices a different configuration: the Lenovo LOQ 15IRX11 with an RTX 5060 at $1,375. It calls the LOQ best value for money, but that figure is for the RTX 5060 model, not the 4050.\n- **US listings** for the RTX 4050 range widely, from about $779 for used units to over $1,500 new on Newegg. These are US prices and won't translate directly to Lebanon.\n\nThe Lebanese price data is thin, so I'd check the 961souq listing directly for current stock and whether it's in US dollars.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Lenovo LOQ 15 vs ASUS TUF A15 RTX 4050 review comparison thermals display battery\"\n\nLinks: [{\"title\":\"ASUS TUF Dash F15 (2022) vs Lenovo LOQ 15 (2023)\",\"url\":\"https://www.rtings.com/laptop/tools/compare/asus-tuf-dash-f15-2022-vs-lenovo-loq-15-2023/21788/41627\"},{\"title\":\"Lenovo LOQ 15 (2023)  Laptop Review\",\"url\":\"https://www.rtings.com/laptop/reviews/lenovo/loq-15-2023\"},{\"title\":\"ASUS TUF Dash F15 (2022) vs Lenovo LOQ 15 (2023)\",\"url\":\"https://www.rtings.com/laptop/tools/compare/asus-tuf-dash-f15-2022-lenovo-loq-15-2023/21788/41627\"},{\"title\":\"rtings.com\",\"url\":\"https://rtings.com/laptop/tools/compare/lenovo-loq-15-2023-vs-asus-tuf-gaming-a16-advantage-edition-2023/41627/45484\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.net/Lenovo-LOQ-Essential-15IRX11-review-RTX-gaming-on-single-channel-RAM.1372071.0.html\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.net/Lenovo-LOQ-15-Ryzen-7-7840HS-laptop-review-Don-t-call-it-a-Legion.735495.0.html\"},{\"title\":\"Lenovo LOQ 15IRX9 (2024) vs Asus TUF Gaming A15 (2023)\",\"url\":\"https://nanoreview.net/en/laptop-compare/lenovo-loq-15irx9-2024-vs-asus-tuf-gaming-a15-2023\"},{\"title\":\"Lenovo LOQ 15 (2023) vs ASUS TUF Gaming A16 Advantage Edition (2023)\",\"url\":\"https://www.rtings.com/laptop/tools/compare/asus-tuf-gaming-a16-advantage-edition-2023-lenovo-loq-15-2023/45484/41627\"},{\"title\":\"Lenovo LOQ 15IRX9 (2024) vs Asus TUF Gaming A15 (2024)\",\"url\":\"https://nanoreview.net/en/laptop-compare/lenovo-loq-15irx9-2024-vs-asus-tuf-gaming-a15-2024\"},{\"title\":\"Lenovo LOQ 15IRH8 vs Asus TUF Gaming A15 FA506\",\"url\":\"https://nanoreview.net/en/laptop-compare/lenovo-loq-15irh8-vs-asus-tuf-gaming-a15-fa506\"},{\"title\":\"Lenovo LOQ 15IAX9E 83LK00D9IN Gaming Laptop vs Asus TUF Gaming A15 FA566NCR-HN075W Laptop\",\"url\":\"https://www.smartprix.com/laptops/lenovo_loq_15iax9e_83lk00d9in__vs_asus_tuf_gaming_a15_fa566ncr_h-cpd1f6w56il6_pd14a50ybhk.php\"},{\"title\":\"Lenovo LOQ 15IAX9 83GS00CJIN Gaming Laptop vs Asus TUF Gaming A15 FA566NCR-HN075W Laptop\",\"url\":\"https://us.smartprix.com/laptops/lenovo_loq_15iax9_83gs00cjin_g_vs_asus_tuf_gaming_a15_fa566ncr_h-cpd1lb3h99wv_pd14a50ybhk.php\"},{\"title\":\"Lenovo LOQ 15ARP10E 83S000FXIN Gaming Laptop vs Asus TUF Gaming A15 FA506NCG-HN199W Laptop\",\"url\":\"https://us.smartprix.com/laptops/lenovo_loq_15arp10e_83s000fxin_vs_asus_tuf_gaming_a15_fa506ncg_h-cpd1m1tk53b9_pd11sko09l5.php\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.net/Lenovo-LOQ-15-Core-i7-Review-Affordable-Legion-alternative-that-throws-up-an-Intel-vs-AMD-conundrum.758130.0.html\"},{\"title\":\"Lenovo LOQ 2024 15AHP9 83DX000MIN Gaming Laptop vs Asus TUF Gaming A15 FA507NUR-LP082W Gaming Laptop\",\"url\":\"https://us.smartprix.com/laptops/lenovo_loq_2024_15ahp9_83dx000_vs_asus_tuf_gaming_a15_fa507nur_l-cpd1v26in496_pd1smnjs1ku.php\"},{\"title\":\"Asus TUF Gaming A15 FA507NUR-LP082W Gaming Laptop vs Lenovo LOQ 15IRX9 83DV00BHIN Gaming Laptop\",\"url\":\"https://www.smartprix.com/laptops/asus_tuf_gaming_a15_fa507nur_l_vs_lenovo_loq_15irx9_83dv00bhin_g-cpd1smnjs1ku_pd1af602xk3.php\"}]\n\nThe search didn't turn up a direct review pitting the LOQ 15 against the TUF A15 with an RTX 4050. The closest matches are RTINGS comparisons with other ASUS TUF models and some Notebookcheck hardware notes.\n\n- **Thermals:** In RTINGS' comparison with the ASUS TUF Gaming A16 Advantage Edition, the LOQ 15 runs cooler under load. The LOQ 15 has a better webcam and doesn't get as hot under load.\n- **Battery and build:** The same RTINGS comparison gives the ASUS edge in several areas. The ASUS has a sturdier build, a better keyboard and touchpad, a faster SSD, and a longer battery life in light uses.\n- **Display:** RTINGS tested the LOQ 15 (2023) with a 144Hz FHD display, but its spec table lists a 15.6\" IPS 1920 x 1080 60Hz (45% NTSC) panel. Notebookcheck notes that LOQ 15 variants can come with a 165 Hz QHD G-Sync panel, so the exact panel depends on the configuration.\n- **Size and weight:** Notebookcheck says the LOQ 15 is slightly thicker and heavier than most other budget gaming laptops including the Asus TUF A15. Its listed weights are 2.5 kg for the LOQ 15APH8 and 2.2 kg for the Asus TUF A15 FA507.\n\nOverall, the sources I found suggest the LOQ 15 is the cooler of the two, while the TUF has the better build and light-use battery life. The sources are mostly for different LOQ 15 and TUF generations and configurations, so check the exact model numbers before relying on these results. RTINGS' full reviews of the LOQ 15 (2023) and the TUF A15 would give the most direct comparison.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/collections/lenovo-gaming-laptops",
+      "prompt": "List every Lenovo LOQ laptop with RTX 4050: exact model name/number, CPU, RAM, SSD, screen, price, sale price, and whether in stock or sold out. Also list any LOQ under $1000 with their GPU."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/search?q=tuf+a15+rtx+4050",
+      "prompt": "List every ASUS TUF A15 laptop with RTX 4050: exact model name/number, CPU, RAM, SSD, price, and whether in stock or sold out."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "ASUS TUF A15 FA507NUR RTX 4050 Lebanon ayoub computers OR mojitech OR pcandparts OR 961souq price",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Lenovo LOQ 15IAX9 OR 15IRX9 OR 15ARP9 RTX 4050 Lebanon mojitech OR ayoub computers OR pcandparts price",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://isolvedit.me/blogs/news/best-gaming-laptops-lebanon-lenovo-loq-vs-msi-vs-asus",
+      "prompt": "List all laptops mentioned with prices in Lebanon, especially any Lenovo LOQ or ASUS TUF with RTX 4050. Include model numbers, specs, prices."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**No ASUS TUF A15 laptop with an RTX 4050 appears in these search results.** The search for \"tuf a15 rtx 4050\" returned no A15 models, so I can't provide model numbers, CPU, RAM, SSD, price, or stock status for one.\n\nThe page does list three ASUS TUF laptops, but none use an RTX 4050:\n\n| Model | CPU | RAM | SSD | GPU | Price |\n|---|---|---|---|---|---|\n| ASUS TUF F16 FX608JMR-F16I75060 (16\") | Core i7-14650HX | 32GB | 1TB | RTX 5060 8GB | $1699.00 |\n| ASUS TUF A18 FA808UM-IS74 (18\") | Ryzen 7 260 | 16GB | 1TB | RTX 5060 8GB | $1650.00 |\n| ASUS TUF Gaming A16 (2025) FA608UMI-R7165W (16\") | Ryzen 7 260 | 16GB | 512GB | RTX 5060 8GB | $1441.00 |\n\nThe page doesn't show stock or sold-out status for any product."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"ASUS TUF A15 FA507NUR RTX 4050 Lebanon ayoub computers OR mojitech OR pcandparts OR 961souq price\"\n\nLinks: [{\"title\":\"ASUS TUF A15 Gaming Laptops Electronics\",\"url\":\"https://www.walmart.com/c/kp/asus-tuf-a15\"},{\"title\":\"Buy the ASUS TUF Gaming A15 TUF507NUR NVIDIA RTX 4050 Gaming Laptop 15.6\\\" FHD... ( ) online - PBTech.com/pacific\",\"url\":\"https://www.pbtech.com/pacific/product/NBKASU50779/ASUS-TUF-Gaming-A15-TUF507NUR-NVIDIA-RTX-4050-Gami\"},{\"title\":\"Asus TUF Gaming A15 (2023) FA507NUR-LP051W Mecha Grey, 15.6\\\" FHD IPS 144Hz, Ryzen 7 7435HS, 16GB, 512GB SSD, GeForce RTX 4050 6GB (DLSS 3), Windows 11 Home (90NR0JP5-M00660)\",\"url\":\"https://www.dateks.lv/en/cenas/portativie-datori/1164739-asus-tuf-gaming-a15-2023-fa507nur-lp051w-mecha-grey-15-6-fhd-ips-144hz-ryzen-7-7435hs-16gb-512gb-ssd-geforce-rtx-4050-6gb-dlss-3-windows-11-home\"},{\"title\":\"Asus TUF Gaming A15 laptop review - A budget gamer with an RTX 4050 and a 144 Hz screen - Notebookcheck Review\",\"url\":\"https://www.notebookcheck.net/Asus-TUF-Gaming-A15-laptop-review-A-budget-gamer-with-an-RTX-4050-and-a-144-Hz-screen.725720.0.html\"},{\"title\":\"tuf a15\",\"url\":\"https://www.newegg.com/p/pl?d=tuf+a15\"},{\"title\":\"asus tuf a15\",\"url\":\"https://www.newegg.com/p/pl?d=asus+tuf+a15\"},{\"title\":\"ASUS TUF Gaming A15 Gaming Laptop, 15.6 FHD 144Hz, 100% sRGB Display, GeForce RTX 4050, AMD Ryzen 7 7435HS, 16GB DDR5, 512GB PCIe SSD, Wi-Fi 6, Windows 11, FA507NUR-AS73 - Newegg.com\",\"url\":\"https://www.newegg.com/asus-15-6-geforce-rtx-4050-laptop-gpu-16gb-memory/p/2WC-000N-0FWA5\"},{\"title\":\"Shop ASUS TUF Gaming A15 FHD 144Hz, AMD Ryzen 7 7435HS, RTX 4050, 16GB RAM (2x8GB), 1TB SSD, Windows 11 Home Gaming Laptop\",\"url\":\"https://www.geekay.com/en/asus-tuf-gaming-a15-fhd-144hz-amd-ryzen-7-7435hs-rtx-4050-16gb-ram-2x8gb-1tb-ssd-windows-11-home-gaming-laptop-fa507nur-lp053w\"},{\"title\":\"Asus Tuf A15 FA507NUR-LP129 Ryzen 7 7435hs Rtx 4050 144hz 15.6\\\" Gaming\",\"url\":\"https://laptopsking.com/products/asus-tuf-a15-fa507nur-lp129-ryzen-7-7435hs-rtx-4050-144hz-15-6-gaming-laptops-brand-new\"}]\n\nThe search didn't return any Lebanese retailers (Ayoub, Mojitech, PCandParts, or 961souq), so I have no local Lebanese price for this laptop. The results come from international stores:\n\n- **Newegg (US):** $1,548.99 for the FA507NUR-AS73 configuration with 16GB RAM and an RTX 4050.\n- **Laptopsking:** Listed at 999$, 1099$ and 1199$, depending on RAM and storage (16GB/512GB, 32GB/1TB, and 64GB/1TB). Stock status for these isn't clear from the results.\n- **Dateks (Latvia):** 1,099.00 €, though the item is listed as currently unavailable.\n- **PB Tech (New Zealand):** NZD $1,736.86 as a clearance price, and the item is marked out of stock.\n- **Notebookcheck's review:** Reports the price as around $1,169 online, against an MSRP of about $1,300.\n\nPrices vary a lot by retailer, configuration, and date, so these aren't comparable. For Lebanon, you'll need to check the retailers you named directly, since this search didn't index them.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**LOQ with RTX 4050:** Only one listing matches.\n\n| Model | CPU | RAM | SSD | Screen | Price | Sale Price* | Stock |\n|---|---|---|---|---|---|---|---|\n| Lenovo LOQ 83DV000DAX (RTX 4050 6GB) | Core i7-13650HX | 16GB | 512GB | 15.6\" | $1,100.00 | $1,150.00 | Sold Out |\n\n*The page shows two prices without labels. I assume the first is the current price and the second the original, but this isn't stated.\n\nThe product title says \"3 Years Warranty,\" but the product URL says \"2-years-warranty.\" The page doesn't clarify which is correct.\n\n**LOQ laptops under $1000:** Only one.\n\n| Model | GPU | Price | Stock |\n|---|---|---|---|\n| Lenovo LOQ 15AHP9 83DX00F1PB | RTX 3050 6GB | $878.00 | Sold Out |\n\nAll other LOQ models on the page are priced at $1,068 or higher."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Lenovo LOQ 15IAX9 OR 15IRX9 OR 15ARP9 RTX 4050 Lebanon mojitech OR ayoub computers OR pcandparts price\"\n\nLinks: [{\"title\":\"Lenovo LOQ 15IAX9E 15.6\\\" RTX 4050 Gaming Laptop - Luna Grey\",\"url\":\"https://www.ebay.com/itm/326836392947\"},{\"title\":\"Lenovo LOQ 15IRX9\",\"url\":\"https://www.lenovo.com/us/en/p/laptops/loq-laptops/lenovo-loq-15irx9/83dv00fyus\"},{\"title\":\"lenovo loq 15 rtx 4050\",\"url\":\"https://newegg.com/p/pl?cm_sp=KeywordRelated-_-INFOCARD-_-lenovo+loq-_-lenovo+loq+15+rtx+4050-top&d=lenovo+loq+15+rtx+4050\"},{\"title\":\"Lenovo Loq Rtx 4050\",\"url\":\"https://www.ebay.com/shop/lenovo-loq-rtx-4050?_nkw=lenovo+loq+rtx+4050\"},{\"title\":\"Lenovo LOQ 15 (15IAX9E) - Specs, Tests, and Prices\",\"url\":\"https://laptopmedia.com/series/lenovo-loq-15-15iax9e/\"},{\"title\":\"Price History of LOQ (15\\\" AMD) with RTX 4050 from Lenovo US\",\"url\":\"https://buyhatke.com/us/lenovo-loq-15-amd-with-rtx-4050-price-25834-4318\"},{\"title\":\"Lenovo LOQ 15IAX9 Gaming Laptop RTX4050\",\"url\":\"https://laptopcare.lk/product/lenovo-loq-15iax9-gaming-laptop-rtx4050/\"},{\"title\":\"Lenovo LOQ 15IRX9 Price in Lebanon - Compare 1 Shop\",\"url\":\"https://lebtechlb.com/laptop/lenovo-loq-15irx9\"},{\"title\":\"Lenovo LOQ 15IAX9 i5 RTX 4050 Gaming Laptop\",\"url\":\"https://elyamamastore.com/products/lenovo-loq-15iax9-gaming-laptop-i5-power-and-rtx-4050-performance\"}]\n\nThe most useful result is a Lebanon price-comparison page for the **15IRX9** model, not the 15IAX9. It lists a Multitech LB listing at $890, marked in stock, with five more Multitech LB offers ranging from $1,030 to $1,190 (Multitech LB Cheapest | $890 | In stock). The page says that low price has held for 38 days, and it shows only one shop in total (The best price for this laptop has held at $890 across 1 shops for 38 days.).\n\nI found nothing for Mojitech, Ayoub Computers, or PCandParts, and no Lebanon listing for the 15IAX9 or 15ARP9 variants.\n\nOutside Lebanon, the results were mostly US and Middle East listings, and their prices don't carry over:\n- A Lenovo US page for the 15IRX9 with RTX 4050 is marked no longer available.\n- An eBay listing for the 15IAX9E shows a new unit at $849.99.\n- An Egyptian store lists the 15IAX9 at 38,888 EGP, and it is currently unavailable.\n\nThe Lebanon page is the only one with a local price, so a direct check with the three named retailers is still needed to confirm stock and current pricing.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**No Lenovo LOQ or ASUS TUF model with an RTX 4050 is listed on this page.** The closest Lenovo LOQ options use the RTX 3050 or RTX 5050, and every ASUS TUF model uses an RTX 5060. All prices are in USD and include VAT.\n\n**Lenovo LOQ**\n\n| Model (code) | CPU | GPU | RAM / SSD | Screen | Price |\n|---|---|---|---|---|---|\n| 15AHP9 (83DX00F1PB) | Ryzen 7 7445HS | RTX 3050 6GB | 16GB / 512GB | 15.6\" FHD 144Hz | $1,000 |\n| 15IRX9 (83DV0072PS) | Core i7-13650HX | RTX 3050 6GB | 16GB / 512GB | 15.6\" FHD 144Hz | $1,160 |\n| 15ARP11 (83VA001PUS) | Ryzen 7 170 | RTX 5050 8GB | 16GB / 512GB | 15.6\" FHD 144Hz | $1,275 |\n| 15IRX11 (83SC007RUS) | Core i7-13650HX | RTX 5060 8GB | 16GB / 512GB | 15.6\" FHD 144Hz | $1,375 |\n| 15IRX10 (83JE01E1AX) | Core i7-13645HX | RTX 5050 8GB | 16GB / 512GB | 15.6\" FHD 144Hz | $1,400 |\n| 17IRX10 (83JH002FDP) | Core i7-13650HX | RTX 5050 8GB | 24GB / 512GB | 17.3\" FHD 165Hz | $1,425 |\n| 15IRX10 (83JE00U1AX) | Core i7-14700HX | RTX 5060 8GB | 16GB / 512GB | 15.6\" FHD 144Hz | $1,575 |\n| 17IRX10 (83JH00D1DP) | Core i7-13650HX | RTX 5060 8GB | 32GB / 512GB | 17.3\" FHD 165Hz | $1,675 |\n\nThe page also mentions the Legion 5 15IRX10 (83LY00MUPS) from $1,600, with a Core i7-13650HX and RTX 5060. No other specs are given.\n\n**MSI**\n\n| Model (code) | CPU | GPU | RAM / SSD | Screen | Price |\n|---|---|---|---|---|---|\n| Cyborg 15 (C13WE-093US) | Core i5-13420H | RTX 5050 8GB | 16GB / 512GB | 15.6\" FHD 144Hz | $1,150 |\n| Katana 15 HX (B14WFK-020XPL) | Core i7-14650HX | RTX 5060 8GB | 16GB / 512GB | 15.6\" QHD 165Hz | $1,425 |\n| Cyborg A15 AI (B2HWGKG-254US) | Ryzen 7 260 | RTX 5070 8GB | 16GB / 1TB | 15.6\" FHD 144Hz | $1,525 |\n| Katana 15 HX (B14WGK-821XPL) | Core i7-14650HX | RTX 5070 8GB | 16GB / 1TB | 15.6\" FHD 144Hz | $1,600 |\n| Crosshair 16 HX (E14WFK-035US) | Core i9-14900HX | RTX 5060 8GB | 16GB / 512GB | 16\" QHD+ 240Hz | $1,675 |\n| Crosshair 16 HX (E14WGK-038US) | Core i9-14900HX | RTX 5070 8GB | 16GB / 512GB | 16\" QHD+ 240Hz | $1,775 |\n| Vector 16 HX AI (A2XWHG-275US) | Ultra 7 255HX | RTX 5070 Ti 12GB | 16GB / 1TB | 16\" FHD+ 144Hz | $1,925 |\n| Raider 18 HX AI (A2XWHG-437US) | Ultra 9 285HX | RTX 5070 Ti 12GB | 32GB / 1TB | 18\" QHD+ 240Hz | $2,750 |\n| Raider 18 HX AI (A2XWIG-420US) | Ultra 9 285HX | RTX 5080 16GB | 32GB / 1TB | 18\" QHD+ 240Hz | $3,050 |\n\n**ASUS**\n\n| Model (code) | CPU | GPU | RAM / SSD | Screen | Price |\n|---|---|---|---|---|---|\n| TUF Gaming A16 (FA608UMI-R7165W) | Ryzen 7 260 | RTX 5060 8GB | 16GB / 512GB | 16\" WUXGA 144Hz | $1,575 |\n| TUF Gaming F16 (FX608JMR) | Core i7-14650HX | RTX 5060 8GB | 32GB / 1TB | 16\" FHD+ 165Hz | $1,725 |\n| ROG Strix G16 (G614FM-WS94) | Ryzen 9 9955HX | RTX 5060 8GB | 16GB / 1TB | 16\" FHD+ 165Hz | $1,750 |\n| ROG Strix G16 (G614PP-WH94) | Ryzen 9 8940HX | RTX 5070 8GB | 16GB / 1TB | 16\" WUXGA 165Hz | $1,975 |\n| ROG Strix G16 (G614PR) | Ryzen 9 8940HX | RTX 5070 Ti 12GB | 16GB / 1TB | 16\" WUXGA 165Hz | $2,225 |\n| ROG Flow Z13 (GZ302EA-RU056W) | Ryzen AI Max+ 395 | Radeon 8060S | 32GB / 1TB | 13.4\" 2.5K 180Hz touch | $2,275 |\n| ROG Strix G18 (G814FP-WS96) | Ryzen 9 9955HX | RTX 5070 8GB | 32GB / 1TB | 18\" 2.5K 240Hz | $2,425 |\n| ROG Strix G16 (G615LW-S5153) | Ultra 9 275HX | RTX 5080 16GB | 32GB / 1TB | 16\" QHD+ 240Hz | $3,525 |\n| ROG Zephyrus G16 (GU605CX-QR099) | Ultra 9 285H | RTX 5090 24GB | 64GB / 1TB | 16\" 2.5K OLED 240Hz | $4,925 |"
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lebtechlb.com/laptop/lenovo-loq-15irx9",
+      "prompt": "List every offer on this page: shop name, exact model/config (CPU, GPU, RAM, SSD), price, stock status, condition (new/used), link URL. Which ones have RTX 4050? Also list any links to related laptops (e.g. other LOQ models, ASUS TUF A15) and site search URL format."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "lebtechlb.com ASUS TUF Gaming A15 price in Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "\"TUF\" \"A15\" \"RTX 4050\" Lebanon laptop price $ \"in stock\" multitech OR \"hi-tech\" OR \"abed tahan\" OR \"khoury home\" OR katranji OR \"gear up\"",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"lebtechlb.com ASUS TUF Gaming A15 price in Lebanon\"\n\nLinks: [{\"title\":\"Asus Tuf - Electronics & Home Appliances for sale in Lebanon\",\"url\":\"https://www.olx.com.lb/electronics-home-appliances/q-asus-tuf/\"},{\"title\":\"Buy Asus Laptops Online In Lebanon\",\"url\":\"https://www.dslr-zone.com/brand/asus/\"},{\"title\":\"Asus TUF Laptop Archives - Mediatech Lb\",\"url\":\"https://mediatechlb.com/product-tag/asus-tuf-laptop-lebanon/\"},{\"title\":\"Asus TUF A15 TUF507R - 15.6 Inch - gaming laptop lebanon\",\"url\":\"https://mediatechlb.com/product/asus-tuf-a15-tuf507r-15-6-inch-ryzen-7-6800h-16gb-ram-512gb-ssd-rtx-3070-6gb-gaming-laptop-lebanon/\"},{\"title\":\"Asus TUF Gaming A15 Gaming Laptop price in lebanon\",\"url\":\"https://aramobi.com/laptop-price-en/640463/Asus-TUF-Gaming-A15-Gaming-Laptop-price-in-lebanon/\"},{\"title\":\"asus laptops prices in lebanon\",\"url\":\"https://aramobi.com/laptop-price-en/asus/asus-laptops-prices-in-lebanon/\"},{\"title\":\"Asus - Lebanon Store\",\"url\":\"https://www.lebanonstores.com/shop-1/.b/asus\"},{\"title\":\"Asus Tuf A15 FA507RE RYZEN 7 6800H Rtx 3050ti 144Hz 15.6\\\" Gaming Lapto\",\"url\":\"https://laptopsking.com/products/asus-tuf-a15-fa507re-ryzen-7-6800h-rtx-3050ti-144hz-15-6-gaming-laptop-offers-brand-new\"},{\"title\":\"Laptops - Lebanon Store\",\"url\":\"https://www.lebanonstores.com/shop-1/laptops-computers/laptops\"}]\n\nI couldn't find any lebtechlb.com listings for the ASUS TUF Gaming A15 in these results. The prices below come from other Lebanese and regional retailers, so treat them as indicative only.\n\n- **Mediatech Lb:** One A15 configuration (Ryzen 7 6800H, 16GB RAM, 512GB SSD, RTX 3070) is listed at $999, and another A15 (Ryzen 7-7435HS, 8GB, 512GB, RTX 3050) at $925. Asus TUF A15 - 15.6 Inch - Ryzen 7 6800H - 16GB Ram - 512GB SSD - RTX 3070 8G is shown at $999.0, and the page is dated 707 days ago, so it may be stale.\n- **Lebanon Store:** One A15 variant (Ryzen 7 7435HS, 8GB, 512GB, RTX 3050) is listed at $730, and a 16GB/1TB RTX 4050 variant at $899. Both are marked Out of stock. A separate Ryzen 7 8845HS listing is shown at $930 on another page of the same store.\n- **OLX Lebanon:** Used listings include an A15 described as nearly new at USD 750, and a Ryzen 7 RTX 3050 15.6\" model from a verified seller at USD 855.\n- **Laptops King / DSLR Zone:** A listing for an A15 FA506NCR-WH71 is shown at $699, though this is a general listing page and I couldn't confirm it is sold in Lebanon.\n\nOverall, new A15 units in Lebanon appear to range from roughly $700 to $1,000 depending on specs, with used units somewhat cheaper. Many listings are out of stock or dated, so check lebtechlb.com directly for current pricing.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"\"TUF\" \"A15\" \"RTX 4050\" Lebanon laptop price $ \"in stock\" multitech OR \"hi-tech\" OR \"abed tahan\" OR \"khoury home\" OR katranji OR \"gear up\"\"\n\nLinks: [{\"title\":\"ASUS TUF A15 Gaming Laptops Electronics\",\"url\":\"https://www.walmart.com/c/kp/asus-tuf-a15\"},{\"title\":\"ASUS TUF Gaming A15 Gaming Laptop, 15.6” FHD 144Hz, 100% sRGB Display, GeForce RTX 4050, AMD Ryzen 7 7435HS, 16GB DDR5, 512GB PCIe SSD, Wi-Fi 6, Windows 11, FA507NUR-AS73 - Walmart.com\",\"url\":\"https://www.walmart.com/ip/ASUS-TUF-Gaming-A15-Gaming-Laptop-15-6-FHD-144Hz-100-sRGB-Display-GeForce-RTX-4050-AMD-Ryzen-7-7435HS-16GB-DDR5-512GB-PCIe-SSD-Wi-Fi-6-Windows-11-FA5/14586420941\"},{\"title\":\"asus tuf a15\",\"url\":\"https://www.newegg.com/p/pl?d=asus+tuf+a15\"},{\"title\":\"tuf a15\",\"url\":\"https://www.newegg.com/p/pl?d=tuf+a15\"},{\"title\":\"ASUS TUF Gaming A15 Gaming Laptop, 15.6” FHD 144Hz, 100% sRGB Display, GeForce RTX 4050, AMD Ryzen 7 7435HS, 16GB DDR5, 512GB PCIe SSD, Wi-Fi 6, Windows 11, FA507NUR-AS73\",\"url\":\"https://camelcamelcamel.com/product/B0DBXP6YNK\"},{\"title\":\"ASUS TUF Gaming A15 Gaming Laptop, 15.6 FHD 144Hz, 100% sRGB Display, GeForce RTX 4050, AMD Ryzen 7 7435HS, 16GB DDR5, 512GB PCIe SSD, Wi-Fi 6, Windows 11, FA507NUR-AS73 - Newegg.com\",\"url\":\"https://www.newegg.com/asus-15-6-geforce-rtx-4050-laptop-gpu-16gb-memory/p/2WC-000N-0FWA5\"},{\"title\":\"ASUS TUF Gaming A15 (2023) Gaming Laptop, 15.6” FHD 144Hz, Nvidia RTX 4050, AMD Ryzen 7, 16GB DDR5, 1TB PCIe SSD, Win 11, FA507NU-DS74 - Walmart.com\",\"url\":\"https://www.walmart.com/ip/ASUS-TUF-Gaming-A15-2023-Gaming-Laptop-15-6-FHD-144Hz-Nvidia-RTX-4050-AMD-Ryzen-7-16GB-DDR5-1TB-PCIe-SSD-Win-11-FA507NU-DS74/3649310546\"},{\"title\":\"ASUS TUF Gaming Qatar\",\"url\":\"https://www.noon.com/qatar-en/asus-tuf-gaming/\"},{\"title\":\"Gaming Laptops in Lebanon - Top Brands & Prices (6)\",\"url\":\"https://optionsmegastore.com/78-gaming-laptops?page=6\"},{\"title\":\"www.walmart.com\",\"url\":\"https://www.walmart.com/ip/Asus-TUF-F15-Gaming-Laptop-15-6-I5-11400H-8GB-512GB-RX-3050-FX506HCB-US51/1050003936\"}]\n\nThe search didn't return any Lebanese retailer listings. None of the results came from Multitech, Hi-Tech, Abed Tahan, Khoury Home, Katranji, or Gear Up, so I have no LBP or USD local prices or stock status for Lebanon.\n\nWhat did come back was international pricing for the ASUS TUF A15 with an RTX 4050:\n\n- **Walmart (US):** One FA507NUR listing showed a current price of USD$1,265.98, and a third-party seller offered it for $1,289.99 with free shipping.\n- **Newegg (US):** A listing from a third-party seller was $1,548.99, with free 30-day returns.\n- **Noon (Qatar):** A listing was QAR 11,398, for a model with 16GB RAM and 1TB SSD.\n- **Amazon (via CamelCamelCamel):** The listing was out of stock at Amazon, with the third-party new price at $1,229.00 as of Oct 13, 2026.\n- **Options Mega Store (Lebanon):** This is the only Lebanese retailer in the results. Its listing shows an ASUS TUF A15 with an RTX 4060 as out of stock, not the RTX 4050 model you asked about.\n\nThese prices are from different dates and markets, so they aren't directly comparable with Lebanese prices. To get Lebanese figures, you'd need to check the retailers' own sites directly, since their stock and price pages may not be indexed by this search tool.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Offers on the page (19 shops, all listed as New)**\n\nThe page gives one condition for the model (\"New\") and no per-shop condition. Stock is \"In stock\" for all 19, with the check date shown. Links use the shop URLs shown on the page, each with `?utm_source=lebtechlb.com&utm_medium=referral` appended.\n\n| # | Shop | Config (as listed) | Price (USD) | Stock (checked) | Link |\n|---|---|---|---|---|---|\n| 1 | Mojitech | i7 · RTX 3050 · 16GB · 512GB SSD (+1 variant) | $1,072 | In stock (today) | mojitech.net/shop/laptops/lenovo-loq-15irx9-83dv0072ps/ |\n| 2 | PC and Parts | i7 · RTX 3050 · 16GB · 512GB SSD; incl. VAT | $1,081 | In stock (today) | pcandparts.com/product/lenovo-loq-83dv0072ps-i7-16gb-512gb-ssd-rtx-3050-15-6-tax-included/ |\n| 3 | OutGeeked | i7 · RTX 3050 · 16GB · 512GB SSD (+1 variant) | $1,085 | In stock (yesterday) | outgeeked.net/products/lenovo-loq-15irx9-83dv0072ps |\n| 4 | CompuWorld | i7 · RTX 3050 · 16GB · 512GB (+1 variant) | $1,135 | In stock (today) | compuworld.me/product/lenovo-loq-15irx9-83dv0072ps/ |\n| 5 | DSLR Zone | i7 · RTX 3050 · 16GB · 512GB SSD (+1 variant) | $1,135 | In stock (today) | dslr-zone.com/product/lenovo-loq-15irx9-83dv0072ps-cpu-core-i7-13650hx-… |\n| 6 | Techtronics | i7 · RTX 3050 · 16GB · 512GB SSD (+1 variant) | $1,165 | In stock (yesterday) | techtronics.com.lb/products/lenovo-loq-15irx9-83dv0072ps-… |\n| 7 | 961Souq | i7 · RTX 3050 · 16GB · 512GB SSD (+1 variant) | $1,068 + 11% VAT (≈ $1,185) | In stock (today) | 961souq.com/products/lenovo-loq-83dv0072ps-15-6-core-i7-13650hx-… |\n| 8 | Laptops King | i7 · RTX 3050 · 16GB · 512GB SSD (+1 variant) | $1,199 | In stock (today) | laptopsking.com/products/lenovo-loq-15irx9-83dv0072ps-15-6-fhd-144hz-… |\n| 9 | ITWorks Lebanon | 15\" (+1 variant); no CPU/GPU/RAM/SSD shown | $1,226 | In stock (yesterday) | shop.itworkslb.net/products/lenovo-loq-15irx9-789616 |\n| 10 | Microcity | i7 · RTX 3050 · 16GB · 512GB (+1 variant) | $1,226 | In stock (today) | gomicrocity.com/product/83DV0072PS |\n| 11 | Lord Cell | i7 · RTX 3050 · 16GB · 512GB SSD; incl. VAT | $1,275 | In stock (yesterday) | lordcell.com/products/lenovo-loq-15irx9-gaming-laptop-intel-core-i7-13650hx-nvidia-rtx-3050-6gb |\n| 12 | M2 Megastore | i7 · RTX 3050 · 16GB · 512GB SSD | $1,275 | In stock (today) | m2.com.lb/shop/laptops/gaming-notebooks/lenovo-loq-15irx9-core-i7-13650hx-… |\n| 13 | Gadget LB | i7 · RTX 3050 · 16GB · 512GB SSD; incl. VAT | $1,275 | In stock (yesterday) | gadgetlb.com/products/lenovo-loq-15irx9-gaming-laptop-intel-core-i7-13650hx-nvidia-rtx-3050-6gb |\n| 14 | HighTech | i7 · RTX 3050 · 16GB · 512GB SSD | $1,279 | In stock (today) | hightech-lb.com/product/lenovo-loq-15irx9-83dv000eax-gaming-laptop/ |\n| 15 | Pixel Tech | 15\" only; no CPU/GPU/RAM/SSD shown | $920 | In stock (3 days ago) | pixeltechleb.com/products/lenovo-loq-15irx9 |\n| 16 | Kassis Electric | i7 · RTX 3050 (no RAM/SSD shown) | $1,100 | In stock (4 days ago) | kassiselectric.net/products/lenovo-loq-15-core-i7-13650hx-rtx-3050-6gb-fhd-144hz-83dv000eax |\n| 17 | iSolvedIT | i7 · RTX 3050 · 16GB · 512GB SSD (+1 variant) | $1,160 | In stock (2 days ago) | isolvedit.me/products/lenovo-loq-15irx9-83dv0072ps-core-i7-13650hx-rtx-3050 |\n| 18 | Mtech | i7 · RTX 3050 · 16GB · 512GB SSD (+1 variant) | $1,180 | In stock (3 days ago) | mtechleb.com/products/lenovo-loq-15irx9-83dv0072ps |\n| 19 | AR Electronics | i7 · RTX 3050 · 16GB · 512GB SSD (+1 variant) | $1,200 | In stock (3 days ago) | ar-lb.com/products/lenovo-loq-15irx9-83dv0072ps-gaming-laptop-… |\n\nNotes:\n- The table isn't fully sorted by price. Pixel Tech ($920) and Kassis ($1,100) appear lower in the list, and the headline cheapest price ($1,072) ignores Pixel Tech's $920.\n- Some rows show incomplete specs. Pixel Tech and ITWorks list no CPU, GPU, RAM, or SSD. Kassis lists no RAM or SSD.\n- Shortened link paths are marked with \"…\". Full URLs are in the page source.\n\n**RTX 4050 models**\n\nOnly one listing on the page is an RTX 4050 model: ITWorks Lebanon, Lenovo LOQ 15IRX9 83DV010SDP, Core i7-13650HX, 24GB RAM, 512GB SSD, RTX 4050 6GB, $999 (listed down from $1,375). It is marked out of stock and is not among the 19 offers above. The \"Other builds\" section lists an RTX 5060 build at $1,385 from one shop, not an RTX 4050.\n\n**Related laptops (from \"Similar laptops\")**\n\n- Lenovo LOQ 15IRX9, i7/RTX 3050/16GB, $970, Lebanon Stores, out of stock: /product/0db21133-13ad-458f-ad53-c3a2b64308b3\n- Gaming laptop brand new, i7/RTX 3050/16GB, $880 (was $900), High Tech, out of stock: /product/1ff63805-f3a2-4e65-a0bc-c7a11fb2e5a7\n- Lenovo LOQ 15IRX9, i5-13450HX/RTX 3050/16GB, $899, Mojitech: /product/ade9ecd7-f9aa-4698-983f-94f57db9ff7a\n- Lenovo LOQ 15IRX9 (i7/RTX 3050/16GB), $900, ITWorks, out of stock: /product/aa783fc6-69ef-4167-ab17-2d1fa9693db7\n- Lenovo LOQ 15IRX9 83DV010SDP (i7/RTX 4050/24GB), $999 (was $1,375), ITWorks, out of stock: /product/ec3e8917-c628-4f0b-9b34-5d0f8c988cc6\n- Lenovo LOQ 15IRX9 83DV00UQPS (i5-13450HX/RTX 3050/24GB), $1,017, Mojitech: /product/84b55cd6-8610-41f6-9cf8-6878b5561ba6\n- Lenovo LOQ 15IRX9 83DV01BCAX (i5/RTX 3050/16GB), $1,029, PC and Parts (incl. VAT): /product/31fb6f43-b4cc-4b3d-bf83-00f1ecb49074\n- Lenovo LOQ 15IRX9 (i5/RTX 3050/16GB), $1,040, Sbeity Computer: /product/9829437e-bee4-462d-b3f3-dd5411223238\n\nNo ASUS TUF A15 or other non-LOQ models appear on this page. The other LOQ links are listed above.\n\n**Site search URL format**\n\nThe page does not show a search URL format. It only shows filter and category paths, such as `/laptops?brand=Lenovo`, `/laptops?sort=price_asc`, and `/shops`. I can't confirm a search URL pattern from this content."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://laptopsking.com/products/asus-tuf-a15-fa507nur-lp129-ryzen-7-7435hs-rtx-4050-144hz-15-6-gaming-laptops-brand-new",
+      "prompt": "Exact product title, full specs (CPU, GPU, RAM, SSD, screen, panel color gamut), all variant prices, which variants are in stock vs sold out, condition (brand new?), warranty, whether price includes VAT, store location/country."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 404 Not Found.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lebtechlb.com/laptops?q=rtx+4050",
+      "prompt": "List all laptops with RTX 4050 shown: name, model, specs, cheapest price, shop, number of shops, stock status, and link path. Especially Lenovo LOQ and ASUS TUF A15."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lebtechlb.com/product/ec3e8917-c628-4f0b-9b34-5d0f8c988cc6",
+      "prompt": "Full details: model, specs, price, shop(s), stock status, last checked date, price history, and the shop link URL."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.lebanonstores.com/shop-1/.b/asus",
+      "prompt": "List all ASUS TUF A15 laptops with specs, price, stock status and link. Especially RTX 4050 ones."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "I found two ASUS TUF Gaming A15 laptops in the visible part of the page. Neither uses an RTX 4050. The page was truncated, so more A15 models may be listed further down.\n\n| Model | Specs | Price | Stock | Link |\n|---|---|---|---|---|\n| TUF Gaming A15 FA506NCG-HN199W | Ryzen 7 7445HS, RTX 3050 4GB GDDR6, 16GB DDR5-5600, 512GB PCIe 4.0 SSD, 15.6\" FHD 144Hz, Windows 11 Home | $860.00 | Out of stock | [/shop-1/asus-tuf-gaming-a15-laptop-ryzen-7-7445hs-rtx-3050-4gb-gddr6-16gb-ddr5-5600-512gb-pcie-40-ssd-156-fhd-144hz-windows-11-home-fa506ncg-hn199w](/shop-1/asus-tuf-gaming-a15-laptop-ryzen-7-7445hs-rtx-3050-4gb-gddr6-16gb-ddr5-5600-512gb-pcie-40-ssd-156-fhd-144hz-windows-11-home-fa506ncg-hn199w) |\n| TUF Gaming A15 (Graphite Black) | Ryzen 7 8845HS, RTX 3050 4GB, 8GB DDR5, 512GB NVMe SSD, 15.6\" FHD 144Hz | $930.00 | In stock (shows \"Add To Cart\") | [/shop-1/asus-tuf-gaming-a15-laptop-ryzen-7-8845hs-rtx-3050-4gb-8gb-ddr5-512gb-nvme-ssd-156-fhd-144hz-graphite-black](/shop-1/asus-tuf-gaming-a15-laptop-ryzen-7-8845hs-rtx-3050-4gb-8gb-ddr5-512gb-nvme-ssd-156-fhd-144hz-graphite-black) |\n\nThe links are relative paths from the store's site, so the domain needs to be added to reach them.\n\n[WebFetch note: this page's text is 107438 characters long and the answer above covers only characters 0 to 100000; the final 7438 were not read — to read on, call WebFetch again with the same url and offset: 100000.]"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Lenovo LOQ 15IRX9 (24GB/512GB), Lebanon, as of 5 Dec 2026**\n\n**Model and specs**\n- Listed as: Lenovo LOQ 15IRX9 83DV010SDP\n- Processor: Intel Core i7-13650HX (13th Gen)\n- Graphics: NVIDIA RTX 4050 (6GB)\n- Memory: 24GB RAM\n- Storage: 512GB SSD\n- Display: 15.6\" FHD, 144Hz\n- Condition: New\n- Category: Gaming\n\n**Shops and prices**\n\n| Shop | Price | Stock | Last checked |\n|---|---|---|---|\n| Syscom (cheapest) | $1,350 | In stock | Today |\n| ITWorks Lebanon | $1,409 | In stock | Yesterday |\n\n- Syscom: https://syscom.com.lb/lenovo/4617-lenovo-lenovo-laptop-loq-15irx9-intel-core-i7-13650hx-24gb-memory-512gb-nvme-6gb-rtx4050-graphics-156-144hz-83dv00ulps-ai-powere.html?utm_source=lebtechlb.com&utm_medium=referral\n- ITWorks Lebanon: https://shop.itworkslb.net/products/lenovo-laptop-loq-15irx9-intel-core-i7-13650hx-24gb-memory-512gb-nvme-6gb-rtx4050-graphics-156-144hz-83dv00ulps-ai-powered-1073167?utm_source=lebtechlb.com&utm_medium=referral\n\n**Separate ITWorks listing (out of stock)**\n- Sale price $999, marked down from $1,375 (-27%)\n- Last seen in stock Dec 4, 2026; checked yesterday\n- https://shop.itworkslb.net/products/lenovo-loq-15irx9-83dv010sdp-core-i7-13650hx-24gb-ram-512gb-ssd-156-fhd-144hz-rtx-4050-6gb-765833?utm_source=lebtechlb.com&utm_medium=referral\n\n**Price history**\n- $1,350 is the lowest price LebTech has tracked in about 72–73 days (the page gives both figures).\n- The best price is down $50 (4%) since Sep 24.\n- Dec 4: ITWorks raised its price to $1,409 (+$17).\n- Nov 29: the model was first listed at ITWorks at $1,392.\n\nThe page's chart data isn't included in the text, so I can't give a full day-by-day history."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Note:** This is page 1 of 3 (36 of 77 results). The page shows no ASUS TUF A15 listings, only two ASUS TUF A16 models (rows 9 and 33). Stock status isn't shown, so I've noted only open-box condition where listed. Prices are in USD, and the paths are relative to the LebTech domain.\n\n| # | Name / Model | Key specs | Cheapest price | Cheapest shop | Shops | Link path |\n|---|---|---|---|---|---|---|\n| 1 | HP Victus 15 (15-FB3093DX) | Ryzen 7 7445HS, 16GB, 512GB SSD, 15.6\" 144Hz | $999 | Ayoub Computers | 19 | /product/4608c28c-5160-4fb6-b67e-42334a1cb19b |\n| 2 | Lenovo LOQ 83DV000DAX | Core i7-13650HX, 16GB DDR5, 512GB NVMe, 15.6\" 144Hz | $1,158 | Mojitech | 7 | /product/a7e79b26-1443-4ad0-b229-38576c5bd0f1 |\n| 3 | HP OmniBook 17-DD0057NR | Core Ultra 7 258V, 16GB, 1TB SSD, 17.3\" touch | $1,200 | Jemmli | 7 | /product/5a0557b3-8df8-4404-9c52-d62f8da224d4 |\n| 4 | Dell XPS 16 9640 | Core Ultra 7 155H, 16GB LPDDR5X, 1TB NVMe, 16.3\" | $1,899 | Mojitech | 7 | /product/fe73b76a-998d-4d7b-9d62-be336db77609 |\n| 5 | HP Victus 15-FA2082wm | Core i5-13420H, 16GB, 512GB NVMe, 15.6\" 144Hz | $850 | Gamma LB | 6 | /product/3902f835-9f35-4284-92b8-73815f9e4833 |\n| 6 | HP OmniBook 7 AI 17t-dc000 | Core Ultra 7 256V, 32GB, 1TB SSD, 17.3\" | $1,324 | Mojitech | 6 | /product/a05c08a3-ffd8-42ea-a730-f8834e80bb5e |\n| 7 | HP OmniBook 17 (Ultra 9) | Core Ultra 9 288V, 32GB, 1TB NVMe, 17.3\" touch | $1,535 | Mediatech LB | 6 | /product/3377eb01-a2d9-44b9-8f69-22c402949f53 |\n| 8 | HP OmniBook 17T-DC000 | Core Ultra 9 288V, 32GB, 2TB NVMe, 17.3\" touch | $1,599 | Laptops King | 6 | /product/0a6343e8-aa8f-4bc7-b81f-f66fb6d41c60 |\n| 9 | **ASUS TUF A16** | Ryzen 7 7445HS, 16GB, 512GB, 16\" 165Hz | $1,050 | Laptops King | 5 | /product/5ea4361e-327c-405d-a6df-1553f7d025b6 |\n| 10 | HP OmniBook (Dd0xxx) | Core Ultra 7 256V, 16GB, 512GB NVMe, 17.3\" touch | $1,175 | Laptops King | 5 | /product/be68a616-ce8b-43a2-84ac-c97b600083da |\n| 11 | MSI Cyborg 15 A13VE | Core i7-13620H, 16GB DDR5, 512GB SSD, 15.6\" 144Hz | $1,019 | Mojitech | 4 | /product/3fb7dc5e-7de3-424e-a701-57fe648fc1f2 |\n| 12 | **Lenovo LOQ** (i7 build) | Core i7, 16GB, 512GB, 15.6\" | $1,019 | Mojitech | 3 | /product/d71bc24d-2290-4821-8ad7-61c260293e5c |\n| 13 | ASUS Vivobook 16X | Core i9-13900H, 16GB, 1TB NVMe, 16\" | $1,145 | Mojitech | 3 | /product/b5a096b8-aa28-4aca-9e64-f2b90c97944a |\n| 14 | HP Victus (Ryzen 7 7445HS) | 16GB, 512GB SSD, 15.6\" | $1,150 | Mediatech LB | 3 | /product/00c1ce71-1194-46b0-8d59-332355450b30 |\n| 15 | **Lenovo LOQ 83DV01HBAX** | Core i7, 16GB, 512GB SSD, 15.6\" | $1,161 | PC and Parts | 3 | /product/9ec281da-db73-4946-aee0-83c49621f7f8 |\n| 16 | MSI Thin A15 B7466 | Ryzen 5 7535HS, 8GB, 512GB SSD, 15.6\" | $915 | Gadget LB | 2 | /product/2e24739c-f31a-4d00-860b-bc200be742b8 |\n| 17 | **Lenovo LOQ 15ARP10E** | Ryzen 7 7735HS, 16GB DDR5, 512GB NVMe, 15.6\" 144Hz | $992 | Mojitech | 2 | /product/48a2f020-15bf-4814-bc2d-1b8daf72fcd3 |\n| 18 | HP Victus 15-fb3093dx | Ryzen 7, 15\" 144Hz | $1,065 | ABD Laptop | 2 | /product/d6b64051-2af7-4680-b7f2-91f20b43b317 |\n| 19 | **Lenovo LOQ 83DV01HPSA** | Core i7-13645HX, 16GB DDR5, 512GB SSD, 15.6\" IPS | $1,179 | Mojitech | 2 | /product/13be6cee-8705-4c4f-afeb-696d988a77a0 |\n| 20 | HP OmniBook 17T | Core Ultra 7 258V, 32GB, 512GB NVMe, 17.3\" touch | $1,250 | Laptops King | 2 | /product/261ac5f9-f9e2-4d8e-907a-e7be01b17056 |\n| 21 | HP OmniBook 17 | Core Ultra 7 258V, 32GB, 1TB SSD, 17.3\" touch | $1,350 | Mediatech LB | 2 | /product/d6dd4596-09fc-472d-b2ec-6da2939cbf2a |\n| 22 | **Lenovo LOQ 15IRX9** | Core i7-13650HX, 24GB, 512GB NVMe, 15.6\" 144Hz | $1,350 | Syscom | 2 | /product/99c8b051-6e62-4956-919b-428cbf04a521 |\n| 23 | HP OmniBook 17T | Core Ultra 9 288V, 32GB, 512GB NVMe, 17.3\" touch | $1,375 | Laptops King | 2 | /product/ddb227fd-3b68-42ff-a626-37adf0ef708a |\n| 24 | MSI Thin (i7-13620H) | Core i7-13620H, 16GB, 1TB SSD, 15.6\" | $1,399 | Mediatech LB | 2 | /product/8b8cb6a2-2b96-4dc4-a0c2-c975eae7c39a |\n| 25 | HP OmniBook DC0097 | Core Ultra 7 258V, 32GB, 2TB SSD, 17.3\" touch | $1,399 | AR Electronics | 2 | /product/c7d7aa93-c642-416e-8c07-aa8d8590ba0e |\n| 26 | Dell NB0191706 (Dell 14 Premium) | Core Ultra 7 255H, 32GB | $1,622 | JAK Computer | 2 | /product/ebc11898-3911-403b-b8d9-67d3f805cd29 |\n| 27 | Dell XPS 14 | Core Ultra 7 155H, 16GB, 2TB | $1,775 | Gadget LB | 2 | /product/ebe472fd-5000-4a5b-b129-2eea89eb5053 |\n| 28 | Dell 14 Premium | Core Ultra 7 255H, 32GB, 1TB NVMe, 14.5\" 120Hz | $1,800 | Mediatech LB | 2 | /product/33503aaf-1e9c-4d13-9e8c-f47ac6567b8f |\n| 29 | Dell NB0191727 (Dell 14 Premium) | Core Ultra 7 255H, 32GB | $2,100 | JAK Computer | 2 | /product/3ef1bd5b-5de3-4e52-93f1-6813222654d7 |\n| 30 | HP Victus 15-fa2082wm (open box) | Core i5-13420H, 16GB, 15.6\" 144Hz | $899 | AR Electronics | 2 | /product/c6e015d9-d586-47e0-a89e-637867bf9082 |\n| 31 | HP Victus 15 (new open box) | Core i5, 16GB | $899 | Laptops King | 2 | /product/204490dd-5620-49b9-ac70-e1a5655c260d |\n| 32 | Lenovo LOQ 15IRH8 | Core i7-13620H, 8GB, 512GB NVMe, 15.6\" | $911 | Mojitech | 1 | /product/21ec9781-8cb2-445a-8aa7-f49038bcf14e |\n| 33 | **ASUS TUF A16** | Ryzen 5 7535HS, 16GB DDR5, 512GB SSD | $950 | My Computer LB | 1 | /product/e89f40d1-046a-4b79-bb62-28efd68dce35 |\n| 34 | MSI Cyborg 9S7 | Core i7-13700H, 16GB, 512GB NVMe, 15.6\" FHD | $990 | Mzone | 1 | /product/4a5655cf-7d9c-4beb-adb2-1e948c93ee29 |\n| 35 | **Lenovo LOQ 15IRH8** | Core i7-13620H, 16GB, 512GB NVMe, 15.6\" | $999 | Mojitech | 1 | /product/2dc41e84-f69c-4803-9b37-572b51b99290 |\n| 36 | **Lenovo LOQ 15IAX9E** | Core i7-12650HX, 16GB, 512GB NVMe, 15.6\" 144Hz | $1,017 | Mojitech | 1 | /product/a7e1d9d3-43ea-4066-9b51-7f9ff3e29d0b |\n\n**Lenovo LOQ models on this page:** rows 2, 12, 15, 17, 19, 22, 32, 35, and 36. The cheapest is row 17 (LOQ 15ARP10E, $992).\n\n**Other details:** All listings use RTX 4050 with 6GB VRAM except row 32 and row 24, which list 8GB. Rows 30 and 31 are open-box. Rows 25 and 30 show discounts from their listed prices.\n\nTo see the remaining 41 results, go to page 2 (`/laptops?q=rtx+4050&page=2`). To find ASUS TUF A15 models, try `/laptops?q=rtx+4050&brand=ASUS`."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lebtechlb.com/laptops?q=rtx+4050&brand=ASUS",
+      "prompt": "List all ASUS laptops with RTX 4050 shown, especially TUF A15 (FA507, FA506): name, model, CPU, RAM, SSD, cheapest price, shop, number of shops, stock status, link path."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lebtechlb.com/product/48a2f020-15bf-4814-bc2d-1b8daf72fcd3",
+      "prompt": "Full details: model, CPU, GPU, RAM, SSD, display, condition; every shop with price, VAT included or not, stock status, last checked date, and shop link URL. Also price history notes."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lebtechlb.com/product/d71bc24d-2290-4821-8ad7-61c260293e5c",
+      "prompt": "Full details: model, CPU, GPU, RAM, SSD, display, condition; every shop with price, VAT included or not, stock status, last checked date, and shop link URL."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lebtechlb.com/laptops?q=tuf+a15",
+      "prompt": "List all ASUS TUF A15 laptops shown: name, model, CPU, GPU, RAM, SSD, cheapest price, shop, number of shops, stock status, link path. Flag which have RTX 4050."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page shows **5 ASUS laptops with RTX 4050**. **No TUF A15 (FA507 or FA506) models appear**, so I can't list them.\n\n| Name | Model | CPU | RAM | SSD | Cheapest price | Shop(s) | Stock | Link path |\n|---|---|---|---|---|---|---|---|---|\n| ASUS TUF A16 | Not listed | Ryzen 7 (7445HS per image alt text) | 16GB | 512GB (image alt text) | $1,050 | Laptops King, cheapest of 5 (up to $1,220) | Not shown | /product/5ea4361e-327c-405d-a6df-1553f7d025b6 |\n| ASUS Vivobook 16X | K3605VU (from image filename) | Core i9 (i9-13900H per image alt text) | 16GB | 1TB NVMe | $1,145 (incl. VAT) | Mojitech, cheapest of 3 (up to $1,390) | Not shown | /product/b5a096b8-aa28-4aca-9e64-f2b90c97944a |\n| ASUS TUF A16 | Not listed | Ryzen 5 7535HS | 16GB DDR5 | 512GB SSD | $950 | My Computer LB (single listing shown) | Not shown | /product/e89f40d1-046a-4b79-bb62-28efd68dce35 |\n| ASUS ROG G16 | G614JU (from image filename) | Core i7 (i7-13650HX per image alt text) | 16GB | 512GB NVMe | $1,222 | Mojitech (shop count not shown) | Not shown | /product/a3c395df-391e-4b88-9dec-5c3a07b442cb |\n| ASUS TUF A17 | FA707XU (from image filename) | Ryzen 9 (7940HS per image alt text) | 16GB | 1TB NVMe | $1,375 (incl. VAT) | Mojitech (shop count not shown) | Not shown | /product/c3d69be8-c518-459d-9785-acd902cb744e |\n\nNotes:\n- Model numbers and some CPU and SSD details come from image file names and alt text, not the listing titles.\n- The page doesn't show stock status for any item."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Lenovo LOQ 15ARP10E (83S00000US)**, as of 5 Dec 2026\n\n**Specs**\n- **CPU:** AMD Ryzen 7 7735HS\n- **GPU:** NVIDIA RTX 4050\n- **RAM:** 16 GB DDR5\n- **Storage:** 512 GB NVMe SSD\n- **Display:** 15.6\" IPS, 1920×1080 (FHD), 144 Hz\n- **Condition:** New\n- **Warranty:** 1 year\n\n**Shops**\n\n| Shop | Price | Stock | Last checked | VAT |\n|---|---|---|---|---|\n| Mojitech (lowest) | $992 | In stock | Today | Not stated |\n| Hometag | $1,100 (+$108, 11%) | In stock | Today | Not stated |\n\n- **Mojitech:** https://mojitech.net/shop/brands/lenovo-brands/lenovo-loq-gaming-laptop-ryzen-7-rtx-4050/?utm_source=lebtechlb.com&utm_medium=referral\n- **Hometag:** https://hometag.com.lb/product/lenovo-loq-15arp10e-15-6-ryzen-7-7735hs-16gb-512gb-rtx-4050-6gb-en-win-11/?utm_source=lebtechlb.com&utm_medium=referral\n\n**Price history notes**\n- $992 is the lowest price tracked in about 70 to 71 days, and the lowest since 26 Sep.\n- The best price has dropped $108 (10%) since September.\n- No shop changed its price in the last 7 days.\n- On 20 Nov, a shop ran out of stock; that shop had been asking $1,100. Both shops currently show as in stock.\n\n**Discrepancies on the page**\n- The price history section says \"across 3 shops,\" but the listing shows only 2 shops.\n- The tracking period is given as both 70 and 71 days."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Lenovo LOQ 15 (16GB/512GB, RTX 4050)**\n\n**Specs** (auto-detected from shop descriptions, so confirm on the shop page)\n- **CPU:** Intel Core i7, 13th Gen\n- **GPU:** NVIDIA RTX 4050 6GB\n- **RAM:** 16 GB DDR5\n- **Storage:** 512GB SSD\n- **Display:** 15.6\", FHD\n- **Condition:** New\n\n**Shops** (prices in USD, checked 5 Dec 2026)\n\n| Shop | Price | Difference | Stock | VAT | Link |\n|---|---|---|---|---|---|\n| Mojitech | $1,019 | Lowest | In stock | Not stated | [Link](https://mojitech.net/shop/laptops/lenovo-loq-82xv00kdak/) |\n| PC and Parts | $1,138 | +$119 (12%) | In stock (1 review) | Tax included (per product URL) | [Link](https://pcandparts.com/product/lenovo-loq-83dv01hrps-i7-16gb-512gb-ssd-rtx-4050-15-6-tax-included/) |\n| Microcity | $1,271 | +$252 (25%) | In stock | Not stated | [Link](https://www.gomicrocity.com/product/83DV01HRPS) |\n\nAll three prices were checked today. The page lists Mojitech's $1,019 as the lowest price it has tracked in 65 days. Prices are for reference only, so confirm on each shop's site."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Two ASUS TUF A15 laptops are listed. Neither has an RTX 4050.\n\n| # | Model | CPU | GPU | RAM | SSD | Cheapest price | Shop | Shops listing it | Stock | Link path |\n|---|---|---|---|---|---|---|---|---|---|---|\n| 1 | ASUS TUF A15 (no model code shown) | Ryzen 7 8845HS | RTX 3050 (4GB) | 8GB DDR5 | 512GB NVMe | $930 (range up to $950) | Lebanon Stores | 5 | Not shown | /product/45fa7357-ea65-4d8c-99d0-ceb94c5d7b4e |\n| 2 | ASUS TUF A15 FA506NCG-HN199W | Ryzen 7 7445HS | RTX 3050 | 16GB | 512GB SSD | $875 | Mojitech | Not shown | Not shown | /product/297eb3a8-2bbb-499b-ad7d-28545a5c4f82 |\n\n**RTX 4050 flag:** Neither listing.\n\nThe $875 listing from Mojitech is the lower price of the two."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mojitech.net/shop/brands/lenovo-brands/lenovo-loq-gaming-laptop-ryzen-7-rtx-4050/",
+      "prompt": "Exact product title and model number, full specs (CPU, GPU and its wattage if stated, RAM, SSD, screen, sRGB/NTSC), price, old price, stock status, condition (new/open box/refurbished), warranty, whether VAT is included."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://laptopsking.com/search?q=tuf+a15+rtx+4050",
+      "prompt": "List all ASUS TUF A15 laptops with RTX 4050: exact title, model, CPU, RAM, SSD, price, sold out or available, condition (brand new / open box / used), product URL."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 429 Too Many Requests.\nRetry-After: 60\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The web page content didn't come through. Only the request fields appeared, so I can't find the product title, specs, price, stock status, condition, warranty, or VAT information.\n\nPlease paste the page text or the relevant section, and I'll extract those details."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mojitech.net/?s=tuf+a15+rtx+4050&post_type=product",
+      "prompt": "List all ASUS TUF A15 laptops, especially RTX 4050: exact title, model, CPU, RAM, SSD, price, in stock or out of stock, product URL."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mojitech.net/shop/laptops/lenovo-loq-82xv00kdak/",
+      "prompt": "Exact product title and model number, full specs (CPU, GPU, RAM, SSD, screen), price, old price, stock status, condition, warranty, whether VAT is included."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The web page content you provided is empty, so I can't find any ASUS TUF A15 listings, including RTX 4050 models, in it. I can't confirm titles, models, specs, prices, stock status, or product URLs without that information.\n\nIf you paste the page text or the relevant listings here, I'll extract the requested details for each ASUS TUF A15 laptop, with particular attention to the RTX 4050 models."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The web page content you included appears to be empty, so I can't find the product title, model number, specs, price, stock status, condition, warranty, or VAT details. Please paste the page text and I'll extract those fields."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Lenovo LOQ 15ARP10E Ryzen 7 7735HS RTX 4050 TGP watts display sRGB PSREF review",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://laptopsking.com/collections/all?q=tuf+a15&filter.v.availability=1",
+      "prompt": "List all ASUS TUF A15 laptops: exact title, model, CPU, GPU, RAM, SSD, price, sold out or available, condition, product URL. Flag RTX 4050 ones."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": true,
+     "content": "read ECONNRESET"
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "lebanonstores.com ASUS TUF Gaming A15 RTX 4050 16GB 1TB FA507NUR price",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lebtechlb.com/product/2dc41e84-f69c-4803-9b37-572b51b99290",
+      "prompt": "Full details: model, CPU, GPU, RAM, SSD, display, condition; every shop with price, stock status, last checked date, shop link URL."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"lebanonstores.com ASUS TUF Gaming A15 RTX 4050 16GB 1TB FA507NUR price\"\n\nLinks: [{\"title\":\"ASUS TUF Gaming A15 (2023) Gaming Laptop, 15.6” FHD 144Hz, Nvidia RTX 4050, AMD Ryzen 7, 16GB DDR5, 1TB PCIe SSD, Win 11, FA507NU-DS74 - Walmart Business Supplies\",\"url\":\"https://business.walmart.com/ip/Asus-FA507NU-DS74-15-6-FHD-Ryzen-7-7735HS-3-2GHz-NVIDIA-GeForce-RTX-4050-6GB-16GB-RAM-1TB-SSD-Win-11-Home-Mecha-Gray/3649310546\"},{\"title\":\"ASUS TUF Gaming A15 (2023) Gaming Laptop, 15.6” FHD 144Hz, Nvidia RTX 4050, AMD Ryzen 7, 16GB DDR5, 1TB PCIe SSD, Win 11, FA507NU-DS74 - Walmart.com\",\"url\":\"https://www.walmart.com/ip/ASUS-TUF-Gaming-A15-2023-Gaming-Laptop-15-6-FHD-144Hz-Nvidia-RTX-4050-AMD-Ryzen-7-16GB-DDR5-1TB-PCIe-SSD-Win-11-FA507NU-DS74/3649310546\"},{\"title\":\"ASUS TUF A15 Gaming Laptops Electronics\",\"url\":\"https://www.walmart.com/c/kp/asus-tuf-a15\"},{\"title\":\"ASUS TUF Gaming A15 Gaming Laptop, 15.6” FHD 144Hz, 100% sRGB Display, GeForce RTX 4050, AMD Ryzen 7 7435HS, 16GB DDR5, 512GB PCIe SSD, Wi-Fi 6, Windows 11, FA507NUR-AS73 - Walmart.com\",\"url\":\"https://www.walmart.com/ip/ASUS-TUF-Gaming-A15-Gaming-Laptop-15-6-FHD-144Hz-100-sRGB-Display-GeForce-RTX-4050-AMD-Ryzen-7-7435HS-16GB-DDR5-512GB-PCIe-SSD-Wi-Fi-6-Windows-11-FA5/14586420941\"},{\"title\":\"tuf a15\",\"url\":\"https://www.newegg.com/p/pl?d=tuf+a15\"},{\"title\":\"ASUS TUF Gaming A15 Gaming Laptop, 15.6” FHD 144Hz, 100% sRGB Display, GeForce RTX 4050, AMD Ryzen 7 7435HS, 16GB DDR5, 512GB PCIe SSD, Wi-Fi 6, Windows 11, FA507NUR-AS73\",\"url\":\"https://camelcamelcamel.com/product/B0DBXP6YNK\"},{\"title\":\"Asus A15\",\"url\":\"https://www.ebay.com/shop/asus-a15?_nkw=asus+a15\"},{\"title\":\"Asus TUF Gaming A15 laptop review - A budget gamer with an RTX 4050 and a 144 Hz screen - Notebookcheck Review\",\"url\":\"https://www.notebookcheck.net/Asus-TUF-Gaming-A15-laptop-review-A-budget-gamer-with-an-RTX-4050-and-a-144-Hz-screen.725720.0.html\"},{\"title\":\"ASUS TUF Gaming A15 FA507NUR Laptop, 15.6\\\" FHD IPS 144Hz Display, AMD Ryzen 7 7435HS, 16GB RAM, 1TB SSD, GeForce RTX 4050 6GB Graphics, English Keyboard, No OS, Mecha Gray\",\"url\":\"https://global.microless.com/product/asus-tuf-gaming-a15-fa507nur-laptop-15-6-fhd-ips-144hz-display-amd-ryzen-7-7435hs-16gb-ram-1tb-ssd-geforce-rtx-4050-6gb-graphics-english-keyboard-freedos-mecha-gray-90nr0jp5-m00080/\"},{\"title\":\"asus tuf a15\",\"url\":\"https://www.newegg.com/p/pl?d=asus+tuf+a15\"}]\n\nI couldn't find any lebanonstores.com listing for this laptop in the results. The closest matches for the 16GB / 1TB configuration are on other retailers, and none is an exact match for the FA507NUR model.\n\n- **Walmart Business (FA507NU-DS74):** The listing shows a current price of USD $898.00. That model number is FA507NU, not FA507NUR, and the page doesn't clearly state the GPU's VRAM.\n- **Walmart.com (same DS74 model):** One offer shows the 1TB, Windows 11 version at Now$1,399 00$1,999.00, so the price is inconsistent across Walmart pages.\n- **Microless (FA507NUR, 1TB, 16GB RAM):** The page lists a price of 0.00 and is marked out of stock, so it gives no usable price.\n\nThe FA507NUR configurations I found with an RTX 4050 are 512GB, not 1TB. Walmart lists one at Current price is USD$1,265.98, and Newegg shows a similar model at $1,548.99. Amazon price-tracking data shows a third-party new price of $1,229.00 as of October 13, 2026 for the 512GB FA507NUR-AS73.\n\nTo confirm the lebanonstores.com price, check that site directly, since it isn't indexed in these results.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Lenovo LOQ 15ARP10E Ryzen 7 7735HS RTX 4050 TGP watts display sRGB PSREF review\"\n\nLinks: [{\"title\":\"Notebookcheck Logo\",\"url\":\"https://notebookcheck.net/Lenovo-LOQ-15ARP10E-RTX-4050-Reviews-and-Specs.1331162.0.html\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.net/Lenovo-LOQ-15ARP10E-Ryzen-7-170-Reviews-and-Specs.1331149.0.html\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://notebookcheck.net/Lenovo-LOQ-15ARP10E-Reviews-and-Specs.1331135.0.html\"},{\"title\":\"Lenovo LOQ 15 gaming laptop\",\"url\":\"https://www.pcgamer.com/au/lenovo-loq-15aph8-gaming-laptop-review/\"},{\"title\":\"Lenovo LOQ 15 (AMD) review: great performance at a reasonable price\",\"url\":\"https://www.techradar.com/nz/computing/gaming-laptops/lenovo-loq-15-amd-review\"},{\"title\":\"The Lenovo LOQ 15 is the budget-friendly gaming laptop for me — well, almost\",\"url\":\"https://www.tomsguide.com/reviews/lenovo-loq-15\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.nl/Lenovo-LOQ-15ARP10E-RTX-4050-Reviews-en-Specificaties.1331166.0.html\"},{\"title\":\"Lenovo LOQ 15 (AMD) review: great performance at a reasonable price\",\"url\":\"https://www.techradar.com/computing/gaming-laptops/lenovo-loq-15-amd-review\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.com/Lenovo-LOQ-15ARP10E-RTX-4050-Tests-und-Spezifikationen.1331161.0.html\"},{\"title\":\"The Lenovo LOQ 15 is the budget-friendly gaming laptop for me — well, almost\",\"url\":\"https://www.tomsguide.com/uk/reviews/lenovo-loq-15\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.pl/Lenovo-LOQ-15ARP10E-Ryzen-7-170-Recenzje-i-Specyfikacja.1331155.0.html\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.com/Guenstiges-Gaming-Notebook-von-Lenovo-FHD-Display-sRGB-144-Hz-Ryzen-7-und-GeForce-RTX-4050-fuer-749-Euro.1241150.0.html\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.pl/Lenovo-LOQ-15ARP10E-RTX-4050-Recenzje-i-Specyfikacja.1331168.0.html\"},{\"title\":\"Lenovo LOQ 15 review: affordable gaming fun\",\"url\":\"https://www.t3.com/au/reviews/lenovo-loq-15-review\"},{\"title\":\"loq 15 2023\",\"url\":\"https://rtings.com/laptop/reviews/lenovo/loq-15-2023\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.com/Lenovo-LOQ-15ARP10E-Tests-und-Spezifikationen.1331134.0.html\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.net/New-affordable-AMD-Ryzen-gaming-laptop-with-Nvidia-RTX-graphics-Lenovo-releases-LOQ-Essential-15ARP10.1144419.0.html\"},{\"title\":\"Notebookcheck Logo\",\"url\":\"https://www.notebookcheck.it/Lenovo-LOQ-15ARP10E-RTX-4050-Recensioni-e-Specifiche.1331165.0.html\"}]\n\nI found no Lenovo PSREF sheet or full English review of this exact model. The useful data comes from Notebookcheck's German news piece and spec pages, and the sources disagree on the CPU.\n\n- **Display and CPU:** A March 2026 Notebookcheck article describes the LOQ 15ARP10E as pairing a Ryzen 7 7735HS (8 cores, 16 threads) with a matte 15.6-inch 1080p panel that is 144 Hz and covers sRGB (1.920 x 1.080 Pixel, 16:9, sRGB, 144 Hz).\n- **GPU power:** The same article lists the RTX 4050 as having 65 Watt TGP. A separate Notebookcheck article says the top configuration uses the Nvidia GeForce RTX 4050 Laptop (65 W TDP, 15 W Dynamic Boost).\n- **Conflicting CPU listing:** Notebookcheck's German spec page for the RTX 4050 variant lists a AMD Ryzen 5 7535HS 6c/12t instead of the 7735HS, and its English pages show a separate Ryzen 7 170 variant. Notebookcheck also notes that the Ryzen 7 170 name is a rename of the 2023 7735HS. Treat the exact CPU as unconfirmed until you check the Lenovo PSREF.\n- **Reviews:** The only English reviews I found are for the 2023 LOQ 15 (RTX 4050, 144 Hz) from other sites, not this 15ARP10E refresh. Tom's Guide tested a configuration with a 15.6-inch FHD (1920 x 1080), IPS, 350 nits, 144Hz display, and RTINGS tested a AMD Ryzen 7 7840HS CPU, an NVIDIA GeForce RTX 4050 Laptop GPU model, which is a different CPU from the 7735HS.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Lenovo LOQ 15IRH8 (Core i7-13620H, 16GB/512GB, RTX 4050)**\n\n- **CPU:** Intel Core i7-13620H (13th Gen)\n- **GPU:** NVIDIA RTX 4050\n- **RAM:** 16 GB\n- **Storage:** 512 GB NVMe SSD\n- **Display:** 15.6\"\n- **Condition:** New\n\n**Shops (1 listed):**\n\n| Shop | Price | Stock | Last checked | Link |\n|---|---|---|---|---|\n| Mojitech | $999 | In stock | Today (page dated 5 Dec 2026) | https://mojitech.net/shop/laptops/lenovo-loq-15irh8-core-i7-13620h-16gb-512gb-nvme-rtx-4050-15-6%e2%80%b3-tax-included/?utm_source=lebtechlb.com&utm_medium=referral |\n\nThe page says no other shop lists this exact configuration. Mojitech's price has stayed at $999 for 63 to 64 days of tracking."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://laptopsking.com/search?q=FA507NUR",
+      "prompt": "List all ASUS TUF A15 laptops with RTX 4050: exact title, model, CPU, RAM, SSD, price, sold out or available, condition, product URL."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 429 Too Many Requests.\nRetry-After: 60\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.lebanonstores.com/shop-1/.b/asus",
+      "prompt": "List all ASUS TUF A15 laptops with RTX 4050: specs, price, stock status and link.",
+      "offset": 100000
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "ASUS TUF A15 FA507NUR RTX 4050 Lebanon price December 2026 brand new",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The content you provided doesn't include any ASUS TUF A15 laptops or RTX 4050 models. This section of the page covers only the ASUS ROG Strix XG27ACMEG, a 27-inch gaming monitor listed at $322.00. The page also has navigation menus and footer links, including a \"Laptops & Computers\" category, but no laptop listings appear in this excerpt."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"ASUS TUF A15 FA507NUR RTX 4050 Lebanon price December 2026 brand new\"\n\nLinks: [{\"title\":\"ASUS TUF A15 Gaming Laptops Electronics\",\"url\":\"https://www.walmart.com/c/kp/asus-tuf-a15\"},{\"title\":\"asus tuf a15\",\"url\":\"https://www.newegg.com/p/pl?d=asus+tuf+a15\"},{\"title\":\"ASUS TUF Gaming A15 FA507NUR: Price and specs - Kelaptop\",\"url\":\"https://kelaptop.com/en/asus-tuf-gaming-a15-fa507nur-90nr0jp5-m002h0\"},{\"title\":\"ASUS TUF Gaming A15 Gaming Laptop, 15.6 FHD 144Hz, 100% sRGB Display, GeForce RTX 4050, AMD Ryzen 7 7435HS, 16GB DDR5, 512GB PCIe SSD, Wi-Fi 6, Windows 11, FA507NUR-AS73 - Newegg.com\",\"url\":\"https://www.newegg.com/asus-15-6-geforce-rtx-4050-laptop-gpu-16gb-memory/p/2WC-000N-0FWA5\"},{\"title\":\"tuf a15\",\"url\":\"https://www.newegg.com/p/pl?d=tuf+a15\"},{\"title\":\"Asus TUF Gaming A15 FA507NUR-LP051W\",\"url\":\"https://laptopfactory.com.ph/product/asus-tuf-gaming-a15-fa507nur-lp051w/\"},{\"title\":\"ASUS TUF A15 FA507NUR-LP007W - Geeks Store\",\"url\":\"https://geeksstoreeg.com/product/asus-tuf-a15-fa507nur-lp007w-ryzen-7-7435hs-8cores-rtx-4050-6gb-gddr6-16gb-4800mhz-ddr5-512gb-nvme-ssd-15-6-fhd-144hz-win-11-home-1-year-perfect-warranty/\"},{\"title\":\"Asus Tuf A15 FA507NUR-LP129 Ryzen 7 7435hs Rtx 4050 144hz 15.6\\\" Gaming\",\"url\":\"https://laptopsking.com/products/asus-tuf-a15-fa507nur-lp129-ryzen-7-7435hs-rtx-4050-144hz-15-6-gaming-laptops-brand-new\"},{\"title\":\"ASUS TUF A15 FA507NUR-LP007W\",\"url\":\"https://elbadrgroupeg.store/asus-tuf-a15-fa507nur-lp007w\"}]\n\nI found no Lebanon-specific listing for the ASUS TUF A15 FA507NUR with an RTX 4050, and nothing dated December 2026. The prices below are from other countries and may be out of date.\n\n- **United States:** Newegg lists the FA507NUR-AS73 (Ryzen 7 7435HS, RTX 4050, 16GB) at $1,548.99, sold by a third-party seller. A separate Newegg search page shows a $1,398.99 listing for an RTX 4050 model.\n- **US reseller:** Laptopsking lists a \"brand new\" FA507NUR-LP129 at $999.00 USD for the 16GB/512GB configuration, with higher prices for 32GB and 64GB. Its listings are marked \"sold out\" or unavailable.\n- **Philippines:** LaptopFactory lists the FA507NUR-LP051W at ₱59,999.00, down from ₱63,999.00.\n- **Egypt:** Geeks Store lists the FA507NUR-LP007W at 42,499 EGP.\n\nTwo caveats. The model's release date is listed as April 2025, so these prices may be stale by December 2026. Regional stores also use different configurations and warranty terms. For a Lebanese price, check local retailers directly or ask them for current stock and pricing.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T14:29:11.762Z",
+     "received": "2026-12-05T14:32:08.375Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "claude",
+ "started": "2026-12-05T14:29:11.735Z",
+ "finished": "2026-12-05T14:32:08.404Z"
+}

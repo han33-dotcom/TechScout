@@ -1,0 +1,977 @@
+{
+ "format": 1,
+ "arm": "claude_strongest",
+ "item": "S03",
+ "run": 1,
+ "language": "en",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "In Lebanon, which is the better buy for gaming on a PS5 and a PC: the LG UltraGear 27GS75Q or the Samsung Odyssey G5 27-inch (LS27CG510)? Please show me the prices of both.",
+   "reply": "**The LG 27GS75Q is the better buy for PS5 + PC, but neither monitor is easy to find in stock in Lebanon right now.** The only price I found for the LG is $287, on an out-of-stock listing; the Samsung ranges from about $199 to $353 depending on the store.\n\n## Prices in Lebanon (USD, checked today)\n\n| Store | LG 27GS75Q-B | Samsung G5 LS27CG510 |\n|---|---|---|\n| Technodel | $287 incl. VAT, out of stock | $249 and $293 (two listings), both out of stock |\n| Afif Itani & Sons (Beirut) | Not listed | $353, stock not shown |\n| Ayoub Computers | Listed, out of stock, price on request | Listed, out of stock, no price |\n| Laptops King (Bekaa) | Not found | $199–$399 across several listings, some sold out |\n| OLX Lebanon | Not found | $219 (Mazraa) |\n\n- **Technodel LG listing:** it shows no model number; I matched it by its specs (27\" QHD IPS, 200Hz overclock, HDR10, 99% sRGB), so confirm the model before ordering.\n- **Laptops King and OLX:** these figures come from search results; both sites blocked me from loading the pages, so I could not verify them. The OLX ad does not confirm the exact model or whether it is new.\n- **Other stores:** PC and Parts and 961Souq do not list either model.\n\n## Why the LG\n\n- **Motion:** the LG's IPS panel is faster, while RTINGS describes the Samsung's motion as blurry because of its slow VA response time.\n- **PC use:** the LG runs 180Hz (200Hz overclocked) over DisplayPort 1.4, against 165Hz and DisplayPort 1.2 on the Samsung.\n- **Stand:** the LG adjusts for height, tilt and pivot; the Samsung is tilt-only, as far as I recall (I did not confirm this today).\n- **Where the Samsung wins:** VA contrast is much higher (around 3000:1 against the LG's 1000:1), so blacks look deeper in a dark room.\n\n## PS5 caveats (both monitors)\n\n- **Both are HDMI 2.0:** the PS5 should run at 1440p/120Hz on either, but I found no formal test confirming it for these exact models.\n- **VRR on PS5:** several LG owners report it does not work, and LG's own spec page lists VRR as \"No\". I could not confirm it either way for the Samsung.\n- **HDR:** both only offer basic HDR10, so expect little benefit.\n\n## What to pay\n\nBuy the LG if it is within about $40 of the Samsung. If you can really get the Samsung new for around $200–220 while the LG is near $290, the Samsung is reasonable value for mostly PS5 play in a dark room. Do not pay $353 for it.\n\nSince most listings are out of stock, message Technodel and Ayoub Computers for current stock and a quote before deciding.\n\nSources:\n- [Technodel – LG 27\" UltraGear QHD 200Hz IPS](https://technodel.net/product/lg-27-ultragear-qhd-200hz-1ms-ips-gaming-monitor-with-hdr10-nvidia-g-sync-amd-freesync-99-srgb)\n- [Technodel – Odyssey G5 27 search](https://technodel.net/search?q=odyssey+g5+27)\n- [Ayoub Computers – LG 27GS75Q-B](https://ayoubcomputers.com/lg-27-ultragear-qhd-200hz-1ms-g-sync-compatible-ips-gaming-monitor-27gs75q-b/)\n- [Ayoub Computers – Samsung LS27CG510EMXUE](https://ayoubcomputers.com/samsung-27-odyssey-g5-cg510-qhd-flat-gaming-monitor-165hz-refresh-rate-1ms-response-time-resolution-2-560-x-1-440-amd-freesync-premium-ls27cg510emxue/)\n- [Afif Itani & Sons – 27\" monitors](https://afifitani.com/tv-size/27/)\n- [Laptops King – Samsung Odyssey G5 LS27CG510EMXUE](https://laptopsking.com/products/samsung-odyssey-g5-ls27cg510emxue-27-2k-165hz-1ms-wide-screen-brand-new-1yr-warranty)\n- [OLX Lebanon – Samsung G5 listings](https://www.olx.com.lb/ads/q-samsung-g5/)\n- [961Souq – Samsung gaming monitors](https://961souq.com/collections/samsung-gaming-monitors)\n- [PC and Parts – LG Lebanon](https://pcandparts.com/lg-lebanon/)\n- [LG Levant – 27GS75Q-B](https://www.lg.com/levant_en/monitors/lg-27gs75q-b)\n- [LG Malaysia – 27GS75Q-B](https://lg.com/my/monitors/lg-27gs75q-b)\n- [PC Monitors – LG 27GS75Q-B](https://pcmonitors.info/lg/lg-ultragear-27gs75q-b-180hz-qhd-ips/)\n- [RTINGS – Samsung Odyssey G51C S27CG51](https://www.rtings.com/monitor/reviews/samsung/odyssey-g5-g51c-s27cg51)\n- [Best Buy Q&A – LG 27GS75Q-B](https://www.bestbuy.com/site/questions/lg-ultragear-27-ips-led-180hz-1-ms-nvidia-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr-black/6575404)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T11:58:22.777Z",
+   "replied_at": "2026-12-05T12:01:58.215Z",
+   "searches": 21,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "LG UltraGear 27GS75Q price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Samsung Odyssey G5 27 LS27CG510 price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "LG 27GS75Q-B specs 1440p 180Hz IPS HDMI 2.0 PS5 VRR 120Hz",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Samsung Odyssey G5 G51C LS27CG510 specs 165Hz VA HDMI PS5 1440p 120Hz VRR",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"LG UltraGear 27GS75Q price Lebanon\"\n\nLinks: [{\"title\":\"LG 27GS75Q-B 27-inch Ultragear QHD (2560x1440) Gaming Monitor for sale online\",\"url\":\"https://www.ebay.com/p/11075137979\"},{\"title\":\"LG UltraGear 27\\\" LED QHD 180Hz HDR Gaming Monitor - 27GS75Q-B - Black - UD READ\",\"url\":\"https://www.ebay.com/itm/128120990147\"},{\"title\":\"LG UltraGear 27\\\" LED QHD 180Hz HDR Gaming Monitor - 27GS75Q-B - Black - VG\",\"url\":\"https://www.ebay.com/itm/128150654768\"},{\"title\":\"LG 27GS75Q-B 27-inch Ultragear QHD (2560x1440) Gaming Monitor\",\"url\":\"https://www.ebay.com/itm/327273470516\"},{\"title\":\"lg ultragear 27\\\"\",\"url\":\"https://www.newegg.com/p/pl?d=lg+ultragear+27%22\"},{\"title\":\"LG 27GS75Q Ultra Gear 27\\\" Gaming Monitor QHD IPS 180Hz 1ms GtG G-SYNC for sale online\",\"url\":\"https://www.ebay.com/p/5074749954\"},{\"title\":\"LG 27GS75Q Ultra Gear 27\\\" Gaming Monitor QHD IPS 180Hz 1ms GtG G-SYNC\",\"url\":\"https://www.ebay.com/itm/226478439302\"},{\"title\":\"Price history for LG Ultragear 27GS75Q-B\",\"url\":\"https://pangoly.com/en/price-history/lg-ultragear-27gs75q-b\"},{\"title\":\"LG Ultragear 27GS75Q-B Monitor - Specs, Compare Prices\",\"url\":\"https://pangoly.com/en/product/lg-ultragear-27gs75q-b\"},{\"title\":\"LG UltraGear 27GS75Q 27 \\\" (27GS75Q-B) - buy gaming monitor: prices, reviews, specifications > price in stores USA: Washington, New York, Las Vegas, San Francisco, Los Angeles, Chicago\",\"url\":\"https://e-catalog.com/LG-ULTRAGEAR-27GS75Q.htm\"}]\n\nI found no Lebanon-specific listings or prices for the 27GS75Q. Every result is a US retailer or US-priced marketplace, so the figures below are USD and not directly applicable to Lebanon.\n\n- **Price tracker:** Pangoly lists the 27GS75Q-B at Current: $174.99; Highest: $469.99 on Tuesday, March 11, 2025; Lowest: $139.99 on Monday, August 10, 2026.\n- **Retail comparison:** E-Catalog puts the 27GS75Q in a range of from $169.00 up to $222.00, based on US offers.\n- **Marketplace listings:** eBay shows new units at US $279.99, and used units at lower prices, such as US $168.99 or Best Offer.\n\nThese US prices vary a lot between sellers and dates. For Lebanon, you would need to check local retailers directly, and the final price there would also depend on import duties and local taxes, which these results don't cover.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Samsung Odyssey G5 27 LS27CG510 price Lebanon\"\n\nLinks: [{\"title\":\"Samsung Odyssey G5 (LS27CG510EEXXY) 27'' Gaming Monitor\",\"url\":\"https://www.ebay.com/itm/176129919517\"},{\"title\":\"Odyssey G5 27 inch Gaming Monitor 165Hz QHD\",\"url\":\"https://www.samsung.com/levant/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510emxue/\"},{\"title\":\"Samsung G5 in Lebanon, Classifieds in Lebanon\",\"url\":\"https://www.olx.com.lb/ads/q-samsung-g5/\"},{\"title\":\"Samsung Gaming Monitors\",\"url\":\"https://961souq.com/collections/samsung-gaming-monitors\"},{\"title\":\"Buy Samsung Odyssey G5 27 Inch QHD Gaming Monitor (LS27CG510EWXXL) Black at Best Price Online at Variety Infotech\",\"url\":\"https://varietyinfotech.com/product/samsung-odyssey-g5-qhd-monitor-black/\"},{\"title\":\"Samsung Odyssey G5 27 FOR SALE! - PicClick\",\"url\":\"https://picclick.com/Popular/samsung-odyssey-g5-27\"},{\"title\":\"SAMSUNG ODYSSEY G5 LS27CG510EMXUE 27” 2K 165HZ 1MS WIDE SCREEN (BRAND\",\"url\":\"https://laptopsking.com/products/samsung-odyssey-g5-ls27cg510emxue-27-2k-165hz-1ms-wide-screen-brand-new-1yr-warranty\"},{\"title\":\"Samsung 27\\\" Odyssey G5\",\"url\":\"https://460estore.com/shop/samsung-27-odyssey-g5-g50f-qhd-2k-flat-gaming-monitor/\"},{\"title\":\"Samsung Odyssey G5 LS27CG510EMXUE 27\\\" 4k 1ms Gaming Monitor (Brand New\",\"url\":\"https://laptopsking.com/products/samsung-odyssey-g5-ls27cg510emxue-27-4k-1ms-gaming-monitor-brand-new\"},{\"title\":\"Samsung Odyssey G5 27 inch 165Hz QHD VA Gaming Monitor (LS27CG510EWXXL)\",\"url\":\"https://computerserversolutions.com/product/details/samsung-odyssey-g5-27-inch-ls27cg510ewxxl-gaming-monitor\"}]\n\nI found no Lebanon retail price for the exact LS27CG510 model. The closest Lebanese data points are classified listings, and they are only loosely matched.\n\n- **OLX Lebanon (closest match):** One seller in Mazraa, Beirut, lists a \"Samsung Odyssey G5 QHD 2k 165hz gaming monitor\" at USD 219. The listing doesn't give a model number or say whether the unit is new, so I can't confirm it is the LS27CG510. The snippet shows this listing in Mazraa, Beirut, with a USD 219 price. A separate OLX ad in Hadath lists a 32-inch Odyssey G5 used at USD 180, which is a different size.\n- **Samsung's Levant site:** The page for the 27-inch G51C (LS27CG510EMXUE) is marked \"Not for sale\" and shows prices in pounds sterling, not USD or LBP, so it gives no usable Lebanese price.\n- **Other retailers (not Lebanese):** A US listing shows the LS27CG510EMXUE at USD 199 on sale, down from a USD 355 regular price. An Indian retailer lists the LS27CG510EWXXL at ₹18,299. These are useful only as reference points.\n\nIf you need a verified Lebanese price, check local retailers or the OLX Lebanon listings directly, and confirm the exact model number with the seller.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Samsung Odyssey G5 G51C LS27CG510 specs 165Hz VA HDMI PS5 1440p 120Hz VRR\"\n\nLinks: [{\"title\":\"27\\\" Odyssey G5 G51C LS27CG510EUXEN\",\"url\":\"https://www.samsung.com/es/business/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510euxen/\"},{\"title\":\"32\\\" / 27\\\" Odyssey G5 G51C\",\"url\":\"https://www.samsung.com/lb/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510emxue\"},{\"title\":\"27\\\" Odyssey G5 G51C QHD 165Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/sg/business/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510eexxs\"},{\"title\":\"27\\\" Odyssey G5 G51C\",\"url\":\"https://www.samsung.com/lv/business/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510euxen/\"},{\"title\":\"27\\\" Odyssey G5 (G51C) WQHD 165Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/de/business/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510euxen\"},{\"title\":\"27\\\" Odyssey G5 G51C\",\"url\":\"https://www.samsung.com/ae/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510emxue/\"},{\"title\":\"27\\\" Odyssey G5 G51C QHD 165Hz Gamingskærm\",\"url\":\"https://www.samsung.com/dk/business/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510euxen-ls27cg510euxen\"},{\"title\":\"32\\\" / 27\\\" Odyssey G5 G51C\",\"url\":\"https://www.samsung.com/lb/support/model/LS27CG510EMXUE\"},{\"title\":\"27\\\" G51C QHD, 165Hz, VA Odyssey Gaming Monitor\",\"url\":\"https://www.samsung.com/uk/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510euxxu\"},{\"title\":\"27\\\" Odyssey G5 G51C\",\"url\":\"https://www.samsung.com/gr/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510euxen\"},{\"title\":\"\\\"27 Odyssey G5 G51C\",\"url\":\"https://www.samsung.com/iq_ar/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510emxue\"},{\"title\":\"27\\\" Odyssey G5 G51C QHD 165Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/ca/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg512enxza\"},{\"title\":\"27\\\" Odyssey G5 G51C QHD 165Hz Gaming Monitor\",\"url\":\"https://samsung.com/my/support/model/LS27CG510EEXXS\"},{\"title\":\"27\\\" Odyssey G5 G51C QHD 165Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/sg/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510eexxs\"},{\"title\":\"27\\\" Odyssey G5 G51C QHD 165Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/sg/support/model/LS27CG510EEXXS/\"},{\"title\":\"samsung 27  g51c qhd 165hz odyssey gaming monitor ls27cg510euxxu HTT7\",\"url\":\"https://m.businessdirect.bt.com/products/samsung-27--g51c-qhd-165hz-odyssey-gaming-monitor-ls27cg510euxxu-HTT7.html?q=Surface\"},{\"title\":\"27\\\" Odyssey G5 G51C QHD 165Hz Gaming Monitor\",\"url\":\"https://ushl.samsung.com/sg/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510eexxs\"},{\"title\":\"27\\\" Odyssey G51C QHD Gaming Monitor\",\"url\":\"https://www.samsung.com/au/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510eexxy\"},{\"title\":\"32\\\" Odyssey G5 G51C QHD 165Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/my/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510eexxs\"}]\n\nThe search confirmed the core G51C specs but didn't return the PS5-specific details you asked about.\n\n- **Confirmed:** The 27\" model is a QHD (2560x1440) panel at 165Hz with a 1ms (MPRT) response time, Freesync Premium Pro is listed on the Spanish page. Other regional pages list QHD, HDR 10, 165Hz refresh rate, AMD FreeSync Premium.\n- **VA panel:** A UK listing is titled 27\" G51C QHD, 165Hz, VA Odyssey Gaming Monitor.\n- **Inconsistency:** The Spanish page also mentions a 21:9 ultrawide gaming mode. That appears to be boilerplate, since the 27\" G51C is a 16:9 monitor. Treat it with caution.\n- **Not found:** No result gave HDMI port count or versions, PS5 compatibility, or whether 1440p at 120Hz with VRR works on PS5. The results only cover the monitor's general features and a 1440p/165Hz refresh rate. You'll need Samsung's full spec sheet or a PS5-focused review to verify the console details.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"LG 27GS75Q-B specs 1440p 180Hz IPS HDMI 2.0 PS5 VRR 120Hz\"\n\nLinks: [{\"title\":\"27gs75q b\",\"url\":\"https://www.lg.com/uk/monitors/gaming/27gs75q-b/\"},{\"title\":\"27” UltraGear™ QHD IPS gaming monitor | 180Hz, IPS 1ms (GtG), HDR10\",\"url\":\"https://lg.com/my/monitors/lg-27gs75q-b\"},{\"title\":\"Questions & Answers\",\"url\":\"https://www.bestbuy.com/site/questions/lg-ultragear-27-ips-led-180hz-1-ms-nvidia-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr-black/6575404\"},{\"title\":\"Customer Ratings & Reviews\",\"url\":\"https://www.bestbuy.com/site/reviews/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/12224682?page=14\"},{\"title\":\"pcmonitors.info\",\"url\":\"https://pcmonitors.info/?p=66853\"},{\"title\":\"27gs75q b\",\"url\":\"https://www.lg.com/ca_en/monitors/gaming/27gs75q-b/\"},{\"title\":\"27gs75qn b\",\"url\":\"https://www.lg.com/uk/monitors/gaming/27gs75qn-b/\"},{\"title\":\"lg ultragear 27gs75q b 180hz qhd ips\",\"url\":\"https://pcmonitors.info/lg/lg-ultragear-27gs75q-b-180hz-qhd-ips/\"},{\"title\":\"www.bestbuy.ca\",\"url\":\"https://www.bestbuy.ca/en-ca/product/lg-27-1440p-qhd-ips-lcd-gaming-monitor-27gs75q-b-g-sync-freesync-1ms-gtg-180hz/17851889\"},{\"title\":\"Main Content\",\"url\":\"https://www.bestbuy.com/product/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/JJ8VPZHP4L\"},{\"title\":\"ADD TO WISHLIST\",\"url\":\"https://www.lg.com/levant_en/monitors/lg-27gs75q-b\"},{\"title\":\"Main Content\",\"url\":\"https://www.bestbuy.com/site/questions/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/6575404\"},{\"title\":\"Quick tech specs\",\"url\":\"https://cdw.ca/product/lg-ultragear-27gs75qn-b-led-monitor-qhd-27-hdr/8207137\"},{\"title\":\"Presidents’ Day SaleEnds February 16. Limited quantities. No rainchecks.Shop now\",\"url\":\"https://www.bestbuy.com/product/lg-ultragear-27-ips-led-180hz-1-ms-nvidia-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr-black/JJ8VPZHP4L\"},{\"title\":\"27gr75q b\",\"url\":\"https://www.rtings.com/monitor/reviews/lg/27gr75q-b\"},{\"title\":\"Questions & Answers\",\"url\":\"https://www.bestbuy.com/site/questions/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/6575404?page=3\"},{\"title\":\"27gs75q b\",\"url\":\"https://www.lg.com/pl/monitory/ultragear-gaming/27gs75q-b/\"}]\n\nThe search mostly confirms the panel and refresh specs, but PS5 VRR support is contested and I didn't find confirmation of 120Hz on PS5.\n\n- **Panel and refresh:** One listing describes a 27″ 2560 x 1440 (QHD or 1440p) IPS-type panel with a 180Hz rate, plus a 200Hz overclock, and Adaptive-Sync. LG's own Canadian page lists 180Hz with a 200Hz overclock.\n- **Ports:** A Best Buy answer says the monitor has HDMI Version 2.0 ports, not HDMI 2.1. Another Best Buy answer says it includes a DisplayPort 1.4 connection that supports 1440p at 180Hz (DisplayPort version 1.4, which supports a 2560 x 1440 resolution at up to 180Hz).\n- **PS5 VRR:** Sources conflict on the monitor itself, but most say it isn't supported. A Best Buy answer states the monitor does NOT support HDMI Forum VRR, which is the type the PS5 uses. An LG-related answer on another Best Buy page says This monitor is not compatible with PS5 VRR. A review notes that the LG doesn't support VRR on PS5. LG's Malaysia page also lists VRR as \"NO.\"\n- **Conflicting item:** One Best Buy answer recommends an HDMI 2.1-to-DP converter for the PS5. That contradicts the HDMI 2.0 port spec, so I'd treat it as unreliable.\n- **120Hz on PS5:** I found no source confirming 1440p at 120Hz on PS5. The only related answer is the HDMI Forum VRR denial above. Since the ports are HDMI 2.0 and the PS5 wouldn't have VRR here, I'd treat 1440p/120Hz on PS5 as unverified.\n\nBottom line: the monitor is a 1440p, 180Hz IPS panel with G-Sync and FreeSync compatibility, but it appears to lack VRR on PS5. Check LG's US spec page or a PS5-specific test before buying for console use.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/collections/samsung-gaming-monitors",
+      "prompt": "List every 27-inch Samsung Odyssey G5 monitor with exact model number, price, currency, and stock status. Especially LS27CG510."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://laptopsking.com/products/samsung-odyssey-g5-ls27cg510emxue-27-2k-165hz-1ms-wide-screen-brand-new-1yr-warranty",
+      "prompt": "What is the price, currency, stock status, warranty, and which country is this store based in? Give exact product title."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 429 Too Many Requests.\nRetry-After: 60\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "27GS75Q-B Lebanon 961souq OR ayoubcomputers OR mojitech OR pcandparts OR katranji",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "LS27CG510EMXUE Lebanon price ayoubcomputers OR mojitech OR pcandparts OR katranji OR abedtahan",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.lg.com/levant_en/monitors/lg-27gs75q-b",
+      "prompt": "Is there a price listed? What are HDMI version, VRR, refresh rate, panel type, HDR, stand adjustments (height/tilt/pivot), and ports?"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**LS27CG510 is not listed on this page.** The page has no 27-inch Odyssey G5 model with that number.\n\nThe 27-inch Odyssey G5 monitors listed are:\n\n| Product | Model number | Price | Currency | Stock status |\n|---|---|---|---|---|\n| Samsung 27\" Odyssey OLED G5 (G50SF) Series QHD & QD-OLED Gaming Monitor | Not shown in the listing title | $400.00 | $ (not labeled) | Sold Out |\n| Samsung 27\" Odyssey G55C Gaming Monitor | LS27CG554EUXEN | $210.00 | $ (not labeled) | Sold Out |\n\nThe G55C model is in the G5 family by inference, since the page's 32-inch version is titled \"Odyssey G5 G55C.\" The page doesn't label it as G5 directly.\n\nThe page also has a 32-inch Odyssey G5 G51C (LS32CG510E, $255.00, Sold Out), which is similar to the model you asked about but is 32 inches, not 27."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"27GS75Q-B Lebanon 961souq OR ayoubcomputers OR mojitech OR pcandparts OR katranji\"\n\nLinks: [{\"title\":\"LG 27GS75Q-B 27-inch Ultragear QHD (2560x1440) Gaming Monitor for sale online\",\"url\":\"https://www.ebay.com/p/11075137979\"},{\"title\":\"LG 27GS75Q-B 27-inch Ultragear QHD (2560x1440) Gaming Monitor\",\"url\":\"https://www.ebay.com/itm/327273470516\"},{\"title\":\"LG UltraGear 27GS75Q-B 27\\\" QHD Gaming Monitor 180Hz IPS HDR10 Black 195174084908| eBay\",\"url\":\"https://www.ebay.com/itm/377233023508\"},{\"title\":\"LG 27GS75Q-B Ultragear QHD Gaming Monitor hits new low at $196.99\",\"url\":\"https://www.technobezz.com/best/lg-27gs75q-b-ultragear-qhd-gaming-monitor-hits-new-low-at-19699\"},{\"title\":\"LG UltraGear 27GS75Q-B 27 Inch QHD 180Hz 1ms IPS FreeSync G Sync HDR10 - Walmart.com\",\"url\":\"https://www.walmart.com/ip/LG-27GS75Q-B-27-inch-Ultragear-QHD-2560x1440-Gaming-Monitor/11941764481\"},{\"title\":\"LG 27GS75Q-B 27 inch Quad HD Gaming Monitor - Price in United States (Nov 2026), Specs, Reviews\",\"url\":\"https://us.smartprix.com/monitors/lg-27gs75q-b-27-inch-quad-hd-gaming-monitor-ppd1gmcihm78\"},{\"title\":\"LG 27GS75Q-B 27\\\" 1440p 180Hz IPS Monitor\",\"url\":\"https://www.buildcores.com/products/Monitor/eb8q87d47/LG-27GS75Q-B-27%22-1440p-180Hz-IPS-Monitor\"},{\"title\":\"LG UltraGear 27GS75Q 27 \\\" (27GS75Q-B) - buy gaming monitor: prices, reviews, specifications > price in stores USA: Washington, New York, Las Vegas, San Francisco, Los Angeles, Chicago\",\"url\":\"https://e-catalog.com/LG-ULTRAGEAR-27GS75Q.htm\"},{\"title\":\"Lebanon men%27s national ball hockey team\",\"url\":\"https://en.wikipedia.org/wiki/Lebanon_men%27s_national_ball_hockey_team\"}]\n\nThe search didn't return any results from the Lebanese retailers you named (961souq, Ayoub Computers, Mojitech, PC & Parts, Katranji). I dropped the OR-style site list and searched for the model with \"Lebanon price,\" so every result is a US or international listing. For Lebanon, you'll need to check those stores directly.\n\n- **US listings:** Prices vary a lot. One eBay listing shows the new unit at US $279.99, while a used one is US $119.99.\n- **Lowest quoted prices:** Smartprix lists the monitor starting at $169 in United States, with Amazon as the cheapest source. E-Catalog shows a range of 169 to 222 $.\n- **Deal coverage:** One deal article reported the monitor dropping to $196.99, and said it typically sells for around $270. These figures are from a different date, so they may be out of date.\n\nOverall, the model appears to sell for roughly $170–$280 new in the US, depending on the seller and timing. Lebanese prices will be higher once import costs and local markups are added.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"LS27CG510EMXUE Lebanon price ayoubcomputers OR mojitech OR pcandparts OR katranji OR abedtahan\"\n\nLinks: [{\"title\":\"Samsung LS27CG510EMXUE 27inch Odyssey G5, QHD Flat Gaming IPS Panel 2K Monitor, 165Hz Refresh Rate, 1ms Response Time, AMD FreeSync Premium, Black with Warranty\",\"url\":\"https://www.ctens.com/samsung-ls27cg510emxue-27inch-odyssey-g5-qhd-flat-gaming-ips-panel-2k-monitor-165hz-refresh-rate-1ms-response-time-amd-freesync-premium-black-with-warranty-ls27cg510emxue\"},{\"title\":\"SAMSUNG ODYSSEY G5 LS27CG510EMXUE 27” 2K 165HZ 1MS WIDE SCREEN (BRAND\",\"url\":\"https://laptopsking.com/products/samsung-odyssey-g5-ls27cg510emxue-27-2k-165hz-1ms-wide-screen-brand-new-1yr-warranty\"},{\"title\":\"Samsung Odyssey G5 LS27CG510EMXUE 27\\\" 165Hz 2k 1ms Gaming Monitor (Bra\",\"url\":\"https://laptopsking.com/products/samsung-odyssey-g5-ls27cg510emxue-27-165hz-2k-1ms-gaming-monitor-brand-new\"},{\"title\":\"- Afif Itani & Sons\",\"url\":\"https://afifitani.com/tv-size/27/\"},{\"title\":\"Samsung Odyssey G5 LS27CG510EMXUE 27\\\" 4k 1ms Gaming Monitor (Brand New\",\"url\":\"https://laptopsking.com/products/samsung-odyssey-g5-ls27cg510emxue-27-4k-1ms-gaming-monitor-brand-new\"},{\"title\":\"- Afif Itani & Sons\",\"url\":\"https://afifitani.com/electronics-audio/page/3/\"},{\"title\":\"Products\",\"url\":\"https://laptopsking.com/collections/products?page=5\"},{\"title\":\"Asus 27\\\" ROG Strix Curved Gaming Monitor HDR| 460estore\",\"url\":\"https://460estore.com/shop/asus-xg27wcms-27-rog-strix-curved-gaming-monitor-hdr-va-280hz-black/\"},{\"title\":\"Samsung 27\\\" Odyssey G5 G51C - LS27CG510EMXUE\",\"url\":\"https://www.suwaidionline.com/products/product_details/2361\"}]\n\nI didn't find any Lebanese listings for this monitor. None of the results came from ayoubcomputers, mojitech, pcandparts, katranji, or abedtahan, so I couldn't confirm a local price.\n\nThe results I did find were mostly from Gulf and US retailers:\n- **Afif Itani & Sons:** The only possible Lebanon-linked result lists the model at $353. The page doesn't state a location or currency, so I can't confirm it's a Lebanese price.\n- **ctens.com (UAE):** Special price: AED 879.00 Old price: AED 999.00, and the page is in stock.\n- **Suwaidi Online (UAE):** Listed at AED 1331 including VAT.\n- **Laptopsking (US):** Prices vary by listing, from $199.00 USD to $399.00 USD, and some listings are marked sold out.\n\nTo check the Lebanese stores directly, search each store's website for the model number, or ask me to try a different search.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Price:** No. The page shows \"See Retailer for Pricing,\" and the member price field is blank.\n\n- **HDMI version:** Not stated. The page lists \"HDMI Yes x 2.\"\n- **VRR:** The page doesn't use the term \"VRR.\" It lists \"NVIDIA® G-SYNC® Compatible, AMD FreeSync™,\" which are variable refresh rate technologies.\n- **Refresh rate:** 180Hz, with overclocking to 200Hz. Overclocking requires a graphics card and a DisplayPort 1.4 cable.\n- **Panel type:** IPS, 27-inch QHD (2560x1440), with a 178-degree viewing angle.\n- **HDR:** HDR10, with sRGB 99% (Typ.) color.\n- **Stand adjustments:** Tilt from -5° to +15°, 110mm height adjustment, and clockwise pivot.\n- **Ports:** Two HDMI, one DisplayPort 1.4 (implied by the overclocking note), and a 3-pole headphone out (audio only)."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://afifitani.com/tv-size/27/",
+      "prompt": "List all 27-inch monitors with model numbers, prices, currency, stock status. Where is this store located (country)? Specifically find Samsung LS27CG510 and LG 27GS75Q."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://ayoubcomputers.com/?s=27GS75Q&post_type=product",
+      "prompt": "List any products matching LG 27GS75Q with price, currency and stock status."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://ayoubcomputers.com/?s=LS27CG510&post_type=product",
+      "prompt": "List any products matching Samsung Odyssey G5 LS27CG510 with price, currency and stock status."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mojitech.net/?s=27GS75Q&post_type=product",
+      "prompt": "List any products matching LG 27GS75Q with price, currency and stock status."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mojitech.net/?s=LS27CG510&post_type=product",
+      "prompt": "List any products matching Samsung Odyssey G5 LS27CG510 or 27 inch Odyssey G5 with price, currency and stock status."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/?s=27GS75Q&post_type=product",
+      "prompt": "List any products matching LG 27GS75Q with price, currency and stock status."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The web page content you provided is empty, so I can't find any products matching LG 27GS75Q or report their prices, currencies, or stock status. Please share the page content or product listings, and I'll check them for matches."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page content doesn't include the Samsung Odyssey G5 LS27CG510. It's a homepage that lists categories and brands, with no product names, prices, or stock status.\n\nThe only related item is a **Monitors** category link (ayoubcomputers.com/computer-components/monitor/), which you could check directly. The page's description says prices are in USD, but it gives no figures for any product."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page content doesn't include any product listing for the LG 27GS75Q, so I can't provide a price, currency, or stock status for it.\n\nThe page does have a Monitors category, which may be worth checking directly: https://ayoubcomputers.com/computer-components/monitor/. The page's description says \"Prices in USD,\" which suggests that currency, but no monitor price appears in this content."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/?s=LS27CG510&post_type=product",
+      "prompt": "List any products matching Samsung Odyssey G5 LS27CG510 or 27 inch Odyssey G5 with price, currency and stock status."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The web page content you provided is empty, so I can't find any products matching Samsung Odyssey G5 LS27CG510 or the 27-inch Odyssey G5. I can't confirm prices, currency, or stock status.\n\nIf you paste the page text or product listings, I'll extract the matching items with their price, currency, and stock status."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/search?q=27GS75Q",
+      "prompt": "List any products matching LG 27GS75Q with price, currency and stock status."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page shows no products matching LG 27GS75Q. The search results for \"27GS75Q\" state: \"No products were found matching your selection.\" Because no listings appear, there is no price, currency, or stock status to report.\n\nThe page does link to a Monitors category (pcandparts.com/product-category/monitor/) and lists a store phone number, +961 03 585 535, that you could use to ask about the model."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page shows no matching products. The search for \"LS27CG510\" returned: \"No products were found matching your selection.\" It lists no Samsung Odyssey G5 or 27-inch Odyssey G5 models, so I can't provide prices, currency, or stock status.\n\nYou could try the Monitors category or contact PCandParts directly at +961 03 585 535 or sales@pcandparts.com, as listed on the page."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page shows no products matching LG 27GS75Q. It reads \"No products found for 27GS75Q,\" so there are no prices, currency, or stock details to report.\n\nYou could try a broader search term, such as \"27GS75Q\" without \"LG,\" or the monitor category. The page also lists a support line (+961 1 888 031) and a WhatsApp link (wa.me/96170961961) for checking availability."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**27-inch monitors listed (10 results, all Samsung):**\n\n| # | Model number | Price (as listed) |\n|---|---|---|\n| 1 | LS27C360EAMXZN (curved) | $167 |\n| 2 | LS27BG650EMXUE (curved, QHD 2K) | $566 |\n| 3 | LS27CG552EMXUE (curved, QHD 2K) | $346 |\n| 4 | LS27AG320NMXZN | $260 |\n| 5 | LS27BG402EMXUE | $353 |\n| 6 | LS27C310EAMXZN | $147 |\n| 7 | LS27CG510EMXUE (QHD 2K) | $353 |\n| 8 | LS27DG502EMXUE (QHD 2K) | $380 |\n| 9 | LS27C902PAMXUE (silver, smart 5K) | $1,578 |\n| 10 | LS27DM501EMXUE (smart) | $326 |\n\n- **Currency:** Prices use the \"$\" symbol with no currency code, so the currency is not explicitly stated.\n- **Stock status:** The page does not show stock status for any product.\n\n**Store location:** The contact section gives the address as \"Beirut, Corniche El Mazraa.\" The country is not named on the page. The phone numbers use the +961 prefix, which is the country code for Lebanon, but that is an inference from the numbers, not something the page states.\n\n**Specific lookups:**\n- **Samsung LS27CG510:** Found as LS27CG510EMXUE, priced at $353.\n- **LG 27GS75Q:** Not found. The 27-inch filter lists only Samsung monitors, and no LG product appears on the page."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "\"27GS75Q\" Lebanon monitor buy Beirut USD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "LG UltraGear 27GS75Q olx.com.lb OR laptopsking.com OR 460estore.com OR gamestationlb OR macrotronics.net",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://laptopsking.com/search?q=27GS75Q",
+      "prompt": "List any products matching LG 27GS75Q with exact title, price, currency and stock status. Also what country is this store in?"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 429 Too Many Requests.\nRetry-After: 60\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://460estore.com/?s=27GS75Q&post_type=product",
+      "prompt": "List any products matching LG 27GS75Q with exact title, price, currency and stock status. Also what country is this store in?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://460estore.com/?s=Odyssey+G5+27&post_type=product",
+      "prompt": "List any 27-inch Samsung Odyssey G5 products with exact title, model number, price, currency and stock status. Also what country is this store in?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.olx.com.lb/ads/q-27GS75Q/",
+      "prompt": "List all listings mentioning LG 27GS75Q or LG UltraGear 27 inch QHD 180Hz with price, location, condition (new/used)."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.olx.com.lb/ads/q-samsung-g5/",
+      "prompt": "List all listings for 27-inch Samsung Odyssey G5 monitors with title, price, location, condition (new/used), and model number if stated."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"\"27GS75Q\" Lebanon monitor buy Beirut USD\"\n\nLinks: [{\"title\":\"LG 27GS75Q-B 27-inch Ultragear QHD (2560x1440) Gaming Monitor\",\"url\":\"https://www.ebay.com/itm/327273470516\"},{\"title\":\"LG UltraGear 27GS75Q-B 27\\\" QHD 180Hz IPS Gaming Monitor 2560x1440 HDMI\",\"url\":\"https://www.ebay.com/itm/227382843390\"},{\"title\":\"LG 27GS75Q-B 27-inch Ultragear QHD (2560x1440) Gaming Monitor for sale online\",\"url\":\"https://www.ebay.com/p/11075137979\"},{\"title\":\"LG 27GS75Q-B Ultragear QHD Gaming Monitor hits new low at $196.99\",\"url\":\"https://www.technobezz.com/best/lg-27gs75q-b-ultragear-qhd-gaming-monitor-hits-new-low-at-19699\"},{\"title\":\"LG 27GS75Q-B 27 inch Quad HD Gaming Monitor - Price in United States (Nov 2026), Specs, Reviews\",\"url\":\"https://us.smartprix.com/monitors/lg-27gs75q-b-27-inch-quad-hd-gaming-monitor-ppd1gmcihm78\"},{\"title\":\"LG Ultragear 27GS75Q-B Monitor - Specs, Compare Prices\",\"url\":\"https://pangoly.com/en/product/lg-ultragear-27gs75q-b\"},{\"title\":\"LG UltraGear™ 27 inch 200Hz QHD Gaming Monitor - 27GS75Q-B\",\"url\":\"https://www.lg.com/us/monitors/lg-27gs75q-b-gaming-monitor\"},{\"title\":\"Monitors Best Prices in Lebanon, Official Warranty\",\"url\":\"https://mobileleb.com/collections/shop-all-monitors\"},{\"title\":\"LG UltraGear 27GS75Q 27 \\\" (27GS75Q-B) - buy gaming monitor: prices, reviews, specifications > price in stores USA: Washington, New York, Las Vegas, San Francisco, Los Angeles, Chicago\",\"url\":\"https://e-catalog.com/LG-ULTRAGEAR-27GS75Q.htm\"}]\n\nI found no Lebanon-specific listing for the LG 27GS75Q (27GS75Q-B) in these results, so I can't confirm a Beirut price or local seller.\n\nUS prices in the results vary widely:\n- **Lowest listed:** Smartprix shows about $169 at Amazon, with Newegg at $294.99 Amazon $169.\n- **Mid-range:** E-Catalog gives a range of $169 to $222 across Amazon, eBay, and a third retailer Amazon.com → $169.00 eBay.com → $200.00 Clove-technology.com → $222.00.\n- **Higher:** eBay listings show $279.99 for new units US $279.99, and a used unit at $159.99 US $159.99 or Best Offer.\n- **Official:** LG's US site lists $199.99 under a Black Friday price 199.99.\n\nThe mobileleb.com result is a Lebanese retailer, but the snippet only shows other monitors, not this model. The user should check that store directly, or search Lebanese retailers for \"27GS75Q-B\" with \"LBP\" or \"USD\", to confirm local stock and price.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"LG UltraGear 27GS75Q olx.com.lb OR laptopsking.com OR 460estore.com OR gamestationlb OR macrotronics.net\"\n\nLinks: [{\"title\":\"LG 27GS75Q-B 27-inch Ultragear QHD (2560x1440) Gaming Monitor for sale online\",\"url\":\"https://www.ebay.com/p/11075137979\"},{\"title\":\"LG UltraGear 27\\\" LED QHD 180Hz HDR Gaming Monitor - 27GS75Q-B - Black - UD READ\",\"url\":\"https://www.ebay.com/itm/128120990147\"},{\"title\":\"LG UltraGear 27\\\" LED QHD 180Hz HDR Gaming Monitor - 27GS75Q-B - Black - VG\",\"url\":\"https://www.ebay.com/itm/128150654768\"},{\"title\":\"LG 27GS75Q-B 27-inch Ultragear QHD (2560x1440) Gaming Monitor\",\"url\":\"https://www.ebay.com/itm/327273470516\"},{\"title\":\"lg ultragear 27\\\"\",\"url\":\"https://www.newegg.com/p/pl?d=lg+ultragear+27%22\"},{\"title\":\"LG 27GS75Q Ultra Gear 27\\\" Gaming Monitor QHD IPS 180Hz 1ms GtG G-SYNC for sale online\",\"url\":\"https://www.ebay.com/p/5074749954\"},{\"title\":\"LG 27GS75Q Ultra Gear 27\\\" Gaming Monitor QHD IPS 180Hz 1ms GtG G-SYNC\",\"url\":\"https://www.ebay.com/itm/226478439302\"},{\"title\":\"Price history for LG Ultragear 27GS75Q-B\",\"url\":\"https://pangoly.com/en/price-history/lg-ultragear-27gs75q-b\"},{\"title\":\"LG Ultragear 27GS75Q-B Monitor - Specs, Compare Prices\",\"url\":\"https://pangoly.com/en/product/lg-ultragear-27gs75q-b\"},{\"title\":\"LG UltraGear 27GS75Q 27 \\\" (27GS75Q-B) - buy gaming monitor: prices, reviews, specifications > price in stores USA: Washington, New York, Las Vegas, San Francisco, Los Angeles, Chicago\",\"url\":\"https://e-catalog.com/LG-ULTRAGEAR-27GS75Q.htm\"}]\n\nThe search found no Lebanese listings. None of the results came from olx.com.lb, laptopsking.com, 460estore.com, gamestationlb, or macrotronics.net. I dropped the site-operator syntax and searched \"LG UltraGear 27GS75Q price Lebanon\" instead, so those sites were not checked directly.\n\nWhat the results do show is international pricing, mostly in USD:\n\n- **Amazon and B&H:** Pangoly's price tracker lists the 27GS75Q-B at $199.99 at Amazon.com and B&H, with B&H including free shipping. Its page for the same model also shows a current price of $174.99, but that figure is from a different page snapshot.\n- **E-Catalog:** Its listing gives a range of from 169 to 222 $.\n- **eBay:** New units appear at about US $279.99, and used units at roughly US $158.99. Some listings run considerably higher.\n- **Newegg:** One listing shows $364.00, with the page also showing a higher struck-through price.\n\nThe results are inconsistent across sources and some dates are unclear, so treat these as rough reference points rather than current prices. A follow-up search for each Lebanese retailer by name (for example, \"laptopsking LG UltraGear 27GS75Q\") would be needed to get local prices.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**No products matching LG 27GS75Q appear on this page.** The page covers a Braun TexStyle 5 Steam Iron (SI 5277) and related steam irons and garment steamers, plus a few unrelated Braun appliances. No LG monitor is listed.\n\n**Country:** The store is in **Lebanon**. The footer describes it as \"your trusted online store in Lebanon,\" and says it delivers \"across Lebanon.\""
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Only one 27-inch Odyssey G5 product appears on the page:**\n\n- **Title:** \"Samsung 27″ Odyssey OLED G5 G50SF QHD 2K Flat Gaming Monitor\"\n- **Model number (SKU):** LS27FG502SMXUE\n- **Price:** $509 (incl. VAT)\n- **Currency:** USD, shown as \"$\" (the page gives no currency code)\n- **Stock status:** In stock\n\nThe related Odyssey G5 products listed are 32-inch models, so they don't qualify.\n\n**Store location:** The store is in Lebanon. It describes itself as an online store \"in Lebanon\" that delivers across the country."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mobileleb.com/collections/shop-all-monitors",
+      "prompt": "List all LG UltraGear 27-inch monitors and Samsung Odyssey G5 27-inch monitors with exact title, model number, price, currency, and stock status. Look for 27GS75Q and LS27CG510 specifically."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mobileleb.com/search?q=27GS75Q",
+      "prompt": "List any products matching LG 27GS75Q with exact title, price, currency and stock status."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 429 Too Many Requests.\nRetry-After: 60\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://laptopsking.com/products/samsung-odyssey-g5-ls27cg510emxue-27-165hz-2k-1ms-gaming-monitor-brand-new",
+      "prompt": "What is the exact product title, price, currency, stock status (sold out?), warranty, and which country/city is this store based in (look at footer, phone numbers, address)?"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 429 Too Many Requests.\nRetry-After: 60\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "LG 27GS75Q-B 27\" QHD 180Hz gaming monitor Lebanon store \"27GS75Q\" ishtari OR mobileleb OR gamestation OR \"hi-tech zone\" OR ezone",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://ayoubcomputers.com/computer-components/monitor/",
+      "prompt": "List all LG UltraGear and Samsung Odyssey 27-inch monitors with exact title, model, price and stock status. Look for 27GS75Q and LS27CG510 / Odyssey G5."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.rtings.com/monitor/reviews/lg/27gs75q-b",
+      "prompt": "Summarize: PS5 compatibility (1440p 120Hz, VRR, HDR support on PS5), HDMI version, response time/motion performance, contrast ratio, HDR quality, overall gaming verdict."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 404 Not Found.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page content you provided doesn't include any monitor listings. It contains only site navigation menus and is truncated before any product pages appear. I found no LG UltraGear 27-inch or Samsung Odyssey G5 27-inch monitors, and no entries for model 27GS75Q or LS27CG510. As a result, I can't provide titles, prices, currency, or stock status.\n\nThe menu does include a \"Monitors\" category under \"Computers Peripherals,\" which likely links to the relevant listings. Checking that category directly, or sharing the full page or the product pages, would let me pull the details you need.\n\n[WebFetch note: this page's text is 152398 characters long and the answer above covers only characters 0 to 100000; the final 52398 were not read — to read on, call WebFetch again with the same url and offset: 100000.]"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page content you provided doesn't include any product listings. It has only a page description, navigation links, and a breadcrumb schema. It doesn't mention LG UltraGear or Samsung Odyssey monitors, the 27GS75Q or LS27CG510 (Odyssey G5) models, or any prices or stock status.\n\nThe page description says the store offers \"gaming, office, professional, 4K, QHD, curved, and high refresh rate monitors from leading brands,\" but it doesn't name specific products.\n\nTo get this information, you could search the Monitors category on ayoubcomputers.com directly for \"27GS75Q\" or \"LS27CG510,\" or filter by brand. The full product listing pages would need to be provided for me to extract titles, models, prices, and stock status."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"LG 27GS75Q-B 27\" QHD 180Hz gaming monitor Lebanon store \"27GS75Q\" ishtari OR mobileleb OR gamestation OR \"hi-tech zone\" OR ezone\"\n\nLinks: [{\"title\":\"LG 27GS75Q-B 27-inch Ultragear QHD (2560x1440) Gaming Monitor for sale online\",\"url\":\"https://www.ebay.com/p/11075137979\"},{\"title\":\"LG 27GS75Q-B 27-inch Ultragear QHD (2560x1440) Gaming Monitor\",\"url\":\"https://www.ebay.com/itm/327273470516\"},{\"title\":\"LG 27GS75Q-B 27-Inch Ultragear QHD (2560X1440) Gaming Monitor, 180Hz (O/C 200Hz)\",\"url\":\"https://www.ebay.com/itm/128170410857\"},{\"title\":\"LG UltraGear 27GS75Q-B 27\\\" QHD 180Hz IPS Gaming Monitor 2560x1440 HDMI\",\"url\":\"https://www.ebay.com/itm/227382843390\"},{\"title\":\"LG 27GS75Q-B, 27\\\" (27GS75Q-B.AEU)\",\"url\":\"https://www.dateks.lv/en/cenas/lcd-monitori/1125056-lg-27gs75q-b-27-\"},{\"title\":\"LG 27GS75Q-B Ultragear QHD Gaming Monitor drops to $189\",\"url\":\"https://www.technobezz.com/best/lg-27gs75q-b-ultragear-qhd-gaming-monitor-drops-to-189\"},{\"title\":\"LG 27GS75Q-B 27 inch Quad HD Gaming Monitor - Price in United States (Nov 2026), Specs, Reviews\",\"url\":\"https://us.smartprix.com/monitors/lg-27gs75q-b-27-inch-quad-hd-gaming-monitor-ppd1gmcihm78\"},{\"title\":\"LG Ultragear 27GS75Q-B Monitor - Specs, Compare Prices\",\"url\":\"https://pangoly.com/en/product/lg-ultragear-27gs75q-b\"},{\"title\":\"LG Gaming Monitor - 27gs75q-b - 27in - 2560 X 1440 (qhd) - IPS 1ms - 27GS75Q-B.AEU - Redcorp.com/en\",\"url\":\"https://www.redcorp.com/en/product/lcd-monitor-2x-in/lg/gaming-monitor-27gs75q-b-27in-2560-x-1440-qhd-ips-1ms-27gs75q-b-aeu/3182a204\"},{\"title\":\"LG UltraGear 27GS75Q 27 \\\" (27GS75Q-B) - buy gaming monitor: prices, reviews, specifications > price in stores USA: Washington, New York, Las Vegas, San Francisco, Los Angeles, Chicago\",\"url\":\"https://e-catalog.com/LG-ULTRAGEAR-27GS75Q.htm\"}]\n\nI found no Lebanese retailers (ishtari, MobileLeb, Gamestation, Hi-Tech Zone, or eZone) for this monitor. The results were all US, European, or marketplace listings, so the Lebanon search needs a different approach.\n\nPrices elsewhere, in USD unless noted:\n- **Amazon US:** $169, the lowest price listed on one comparison site, which shows it decreased by $18 in the past month.\n- **Europe:** one Latvian retailer lists it at 198.14 €, with a 2 years warranty.\n- **eBay:** new listings appear around $279.99, and used ones around $159.99, though prices vary widely.\n\nSpecs are consistent across sources: a 27-inch QHD (2560x1440) IPS panel with a 180Hz refresh rate that can be overclocked to 200Hz, with 1ms response time and G-SYNC Compatible and FreeSync support.\n\nTo find Lebanese stock, check the retailers you named directly, or try searching for the model with \"Beirut\" or \"Lebanon\" and the local currency, or the LG Lebanon distributor's site.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mobileleb.com/collections/shop-all-monitors",
+      "prompt": "List all LG UltraGear 27-inch monitors and Samsung Odyssey G5 27-inch monitors with exact title, model number, price, currency, and stock status. Look for 27GS75Q and LS27CG510 specifically.",
+      "offset": 100000
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://laptopsking.com/collections/products?page=5",
+      "prompt": "Which country/city is this store based in (footer, phone numbers, address)? List any Samsung Odyssey G5 27 or LG UltraGear 27 monitors with title, price, and stock status."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "LG UltraGear 27 QHD 180Hz IPS gaming monitor price Lebanon \"27GS75Q\" OR \"27GS75QB\" OR \"27GS75Q-B\" $ delivery all over Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Samsung Odyssey G5 27\" QHD 165Hz LS27CG510 Lebanon $ \"delivery\" Lebanon store in stock",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "rtings LG 27GS75Q-B review PS5 1440p 120Hz VRR HDMI 2.0",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Samsung Odyssey G51C S27CG51 review PS5 VRR 1440p 120Hz HDMI 2.0 VA smearing",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Location:** The store is in **Lebanon**, specifically **Joub Jannine, Main Street, Bekaa**. The footer lists the phone/WhatsApp number as **+961 71 330 103**.\n\n**Samsung Odyssey G5 27 or LG UltraGear 27:** None are listed on this page. The closest 27-inch gaming monitor is the AOC Q27G40ZE, which is not a Samsung or LG model, so I've left it out. The page also doesn't show stock status for the monitors it lists."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "This excerpt doesn't include any LG UltraGear 27-inch or Samsung Odyssey G5 27-inch monitors, and it doesn't mention 27GS75Q or LS27CG510. The content is also truncated, so those models may appear elsewhere on the full page.\n\nThe closest 27-inch matches in this section are:\n\n- **LG 27MR400-B 27\" IPS Borderless Full HD Monitor with AMD FreeSync** (not UltraGear): $0.00, Temporarily Out of Stock\n- **Samsung 27\" IPS Essential Monitor S3 75Hz D-Sub, HDMI FHD - LS27C310EAMXZN** (not Odyssey G5): $0.00, Temporarily Out of Stock\n- **Samsung 27\" Odyssey G4 IPS Gaming Monitor, 240Hz, FHD, G-Sync, LS27BG402EMXUE** (G4, not G5): $0.00, Temporarily Out of Stock\n\nThe listed prices show \"$\", but the excerpt doesn't state the currency code."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"LG UltraGear 27 QHD 180Hz IPS gaming monitor price Lebanon \"27GS75Q\" OR \"27GS75QB\" OR \"27GS75Q-B\" $ delivery all over Lebanon\"\n\nLinks: [{\"title\":\"LG 27GS75Q-B 27-inch Ultragear QHD (2560x1440) Gaming Monitor for sale online\",\"url\":\"https://www.ebay.com/p/11075137979\"},{\"title\":\"LG UltraGear 27\\\" LED QHD 180Hz HDR Gaming Monitor - 27GS75Q-B - Black - UD READ\",\"url\":\"https://www.ebay.com/itm/128120990147\"},{\"title\":\"LG UltraGear 27\\\" LED QHD 180Hz HDR Gaming Monitor - 27GS75Q-B - Black - VG\",\"url\":\"https://www.ebay.com/itm/128150654768\"},{\"title\":\"LG 27GS75Q-B 27-inch Ultragear QHD (2560x1440) Gaming Monitor\",\"url\":\"https://www.ebay.com/itm/327273470516\"},{\"title\":\"lg ultragear 27\\\"\",\"url\":\"https://www.newegg.com/p/pl?d=lg+ultragear+27%22\"},{\"title\":\"LG 27GS75Q Ultra Gear 27\\\" Gaming Monitor QHD IPS 180Hz 1ms GtG G-SYNC for sale online\",\"url\":\"https://www.ebay.com/p/5074749954\"},{\"title\":\"LG 27GS75Q Ultra Gear 27\\\" Gaming Monitor QHD IPS 180Hz 1ms GtG G-SYNC\",\"url\":\"https://www.ebay.com/itm/226478439302\"},{\"title\":\"Price history for LG Ultragear 27GS75Q-B\",\"url\":\"https://pangoly.com/en/price-history/lg-ultragear-27gs75q-b\"},{\"title\":\"LG Ultragear 27GS75Q-B Monitor - Specs, Compare Prices\",\"url\":\"https://pangoly.com/en/product/lg-ultragear-27gs75q-b\"},{\"title\":\"LG UltraGear 27GS75Q 27 \\\" (27GS75Q-B) - buy gaming monitor: prices, reviews, specifications > price in stores USA: Washington, New York, Las Vegas, San Francisco, Los Angeles, Chicago\",\"url\":\"https://e-catalog.com/LG-ULTRAGEAR-27GS75Q.htm\"}]\n\nThe search found no Lebanon-specific prices or delivery information for the 27GS75Q. Every result is a US or international listing, so I can't give you a Lebanese price.\n\nUS and international prices I found, all in USD and none including Lebanese import costs or local delivery:\n- **eBay:** Used units appear around $130 to $170 (index 1-1, 2-1, 3-1). A new unit is listed at $279.99 (index 4-3).\n- **Newegg:** Listed at $364 with free shipping (index 5-1).\n- **Amazon and B&H:** Tracker data shows roughly $174.99 at Amazon and $349.99 with free shipping at B&H (index 8-2).\n- **E-Catalog:** Aggregates offers from about $169 to $222 (index 10-3).\n\nThe model's listed specs are 27-inch QHD (2560x1440), 180Hz refresh rate, and 1ms response time on an IPS panel (index 9-1).\n\nFor a Lebanese price and delivery terms, check local retailers directly, such as Lebanese electronics stores or importers that sell LG products. Compare their prices with the landed cost of a US listing after shipping and import duties.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Samsung Odyssey G5 27\" QHD 165Hz LS27CG510 Lebanon $ \"delivery\" Lebanon store in stock\"\n\nLinks: [{\"title\":\"Samsung Odyssey G5 (LS27CG510EEXXY) 27'' Gaming Monitor\",\"url\":\"https://www.ebay.com/itm/176129919517\"},{\"title\":\"27 Inch Odyssey G5 Monitor LS27CG510EUXXU\",\"url\":\"https://www.samsung.com/uk/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510euxxu/\"},{\"title\":\"Samsung Odyssey OLED G5 27\\\" QHD 180Hz Gaming\",\"url\":\"https://abedtahan.com/products/samsung-odyssey-oled-g5-27-qhd-180hz-gaming\"},{\"title\":\"Samsung Odyssey G5 S27CG510EU 27´´ QHD VA LED 165Hz gaming monitor Silver| Techinn\",\"url\":\"https://www.tradeinn.com/techinn/en/samsung-odyssey-g5-s27cg510eu-27-qhd-va-led-165hz-gaming-monitor/141450109/p\"},{\"title\":\"SAMSUNG ODYSSEY G5 LS27CG510EMXUE 27” 2K 165HZ 1MS WIDE SCREEN (BRAND\",\"url\":\"https://laptopsking.com/products/samsung-odyssey-g5-ls27cg510emxue-27-2k-165hz-1ms-wide-screen-brand-new-1yr-warranty\"},{\"title\":\"Samsung 27\\\" Odyssey G5\",\"url\":\"https://460estore.com/shop/samsung-27-odyssey-g5-g50f-qhd-2k-flat-gaming-monitor/\"},{\"title\":\"Samsung Gaming Monitors\",\"url\":\"https://961souq.com/collections/samsung-gaming-monitors\"},{\"title\":\"Samsung 27\\\" Odyssey G5 G51C - LS27CG510EMXUE\",\"url\":\"https://www.suwaidionline.com/products/product_details/2361\"},{\"title\":\"Samsung Odyssey G5 LS27CG510EMXUE 27\\\" 4k 1ms Gaming Monitor (Brand New\",\"url\":\"https://laptopsking.com/products/samsung-odyssey-g5-ls27cg510emxue-27-4k-1ms-gaming-monitor-brand-new\"},{\"title\":\"Samsung Odyssey G5 27 inch 165Hz QHD VA Gaming Monitor (LS27CG510EWXXL)\",\"url\":\"https://computerserversolutions.com/product/details/samsung-odyssey-g5-27-inch-ls27cg510ewxxl-gaming-monitor\"}]\n\nI found no Lebanese listing for the exact model (LS27CG510) with a price and stock status. The closest Lebanese result is a different model.\n\n- **Abed Tahan (Lebanon):** Sells the Odyssey OLED G5 27\" QHD 180Hz, model LS27FG502SMXUE, not the LS27CG510. It lists free delivery on orders above $350 and $5 inside Beirut, $8 outside. The page lists the price as $499 USD. It also offers cash on delivery.\n- **Other Lebanon-area and regional sellers:** A 961souq.com page lists a 27\" Odyssey G5 G51C QHD 165Hz (LS27CG510EU) at $257, marked \"Sold Out\" on the page. I couldn't confirm whether it's in stock now or whether it ships to Lebanon.\n- **Non-Lebanon listings for the exact model:** eBay lists it at US $350, and Laptopsking lists the LS27CG510EMXUE at $199 with free delivery, but neither is a Lebanon store.\n\nThe results are undated and prices may have changed, so the user should check the store directly before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"rtings LG 27GS75Q-B review PS5 1440p 120Hz VRR HDMI 2.0\"\n\nLinks: [{\"title\":\"27gr75q b\",\"url\":\"https://www.rtings.com/monitor/reviews/lg/27gr75q-b\"},{\"title\":\"4,273 Products bought and tested\",\"url\":\"https://www.rtings.com/discussions/PbOYqDTRKKIhem9i/review-updates-lg-27gr75q-b-aeu\"},{\"title\":\"Customer Ratings & Reviews\",\"url\":\"https://www.bestbuy.com/site/reviews/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/12224682?page=14\"},{\"title\":\"LG 27GP850-B/27GP83B-B vs 27GR75Q-B\",\"url\":\"https://www.rtings.com/monitor/tools/compare/lg-27gp850-b-27gp83b-b-lg-27gr75q-b/24452/44761\"},{\"title\":\"Customer Ratings & Reviews\",\"url\":\"https://www.bestbuy.com/site/reviews/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/12224682?page=4\"},{\"title\":\"Customer Ratings & Reviews\",\"url\":\"https://www.bestbuy.com/site/reviews/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/12224682?page=18\"},{\"title\":\"rtings.com\",\"url\":\"https://rtings.com/monitor/tools/compare/lg-27gp850-b-27gp83b-b-vs-lg-27gr75q-b/24452/44761\"},{\"title\":\"Customer Ratings & Reviews\",\"url\":\"https://www.bestbuy.com/site/reviews/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/12224682?page=19\"},{\"title\":\"LG 27GP850-B/27GP83B-B vs 27GR75Q-B\",\"url\":\"https://www.rtings.com/monitor/tools/compare/lg-27gr75q-b-lg-27gp850-b-27gp83b-b/44761/24452\"},{\"title\":\"LG 27GN800-B vs 27GR75Q-B\",\"url\":\"https://www.rtings.com/monitor/tools/compare/lg-27gn800-b-vs-lg-27gr75q-b/21782/44761\"},{\"title\":\"k aon1\",\"url\":\"https://rtings.com/profiles/k_aon1\"},{\"title\":\"www.bestbuy.com\",\"url\":\"https://www.bestbuy.com/site/reviews/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/11064529?page=3\"},{\"title\":\"27gp850 b\",\"url\":\"https://rtings.com/monitor/reviews/lg/27gp850-b\"},{\"title\":\"LG 27GS95QE-B  Monitor Review\",\"url\":\"https://www.rtings.com/monitor/reviews/lg/27gs95qe-b\"},{\"title\":\"See more imageswould recommend to a friend\",\"url\":\"https://www.bestbuy.com/site/reviews/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/12224682?page=3\"},{\"title\":\"Appliances Presidents’ Day SaleEnds 2/25. Limited quantities. No rainchecks.Shop now\",\"url\":\"https://www.bestbuy.com/site/reviews/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/12224682?page=2\"},{\"title\":\"27gs75qn b\",\"url\":\"https://www.lg.com/uk/monitors/gaming/27gs75qn-b/\"},{\"title\":\"27gn750 b\",\"url\":\"https://www.rtings.com/monitor/reviews/lg/27gn750-b\"}]\n\nI couldn't find an RTINGS review for the LG 27GS75Q-B itself. The results cover related models, and none confirm the PS5, 120Hz, VRR, or HDMI 2.0 details you asked about.\n\n- **Related RTINGS pages:** RTINGS has reviews for the 27GR75Q-B and 27GP850-B, which are budget 27-inch gaming monitors. One comparison page says the 27GP850-B/27GP83B-B performs better and is the better choice for most people. These are different models, so they don't answer your question directly.\n- **Best Buy listing:** The 27GS75Q-B is listed as Model: 27GS75Q-B, with a 180Hz refresh rate in the product name. That conflicts with your 120Hz assumption, though the listing doesn't state the HDMI 2.0 or PS5 details.\n- **PS5 VRR complaints:** Customer reviews on Best Buy mention problems. One LG customer-care reply refers to issues with your LG Monitor (27GS75Q-B) model and PS5 VRR compatibility. That is a single anecdotal response, not a test result.\n\nTo verify the PS5 behavior, check the RTINGS page for the 27GS75Q-B directly, or LG's spec sheet for the HDMI version and supported refresh rates at 1440p.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Samsung Odyssey G51C S27CG51 review PS5 VRR 1440p 120Hz HDMI 2.0 VA smearing\"\n\nLinks: [{\"title\":\"odyssey g5 g51c s27cg51\",\"url\":\"https://www.rtings.com/monitor/reviews/samsung/odyssey-g5-g51c-s27cg51\"},{\"title\":\"Samsung Odyssey G5 G51C flat 165Hz QHD VA\",\"url\":\"https://pcmonitors.info/samsung/samsung-odyssey-g5-g51c-flat-165hz-qhd-va/\"},{\"title\":\"Samsung Odyssey G55A S27AG55  Monitor Review\",\"url\":\"https://www.rtings.com/monitor/reviews/samsung/odyssey-g5-g55a-s27ag55\"},{\"title\":\"rtings.com\",\"url\":\"https://rtings.com/monitor/tools/compare/gigabyte-m27q-rev-1-0-samsung-odyssey-g51c-s27cg51/19668/39538\"},{\"title\":\"Samsung Odyssey G51C S27CG51 vs Gigabyte GS27QC\",\"url\":\"https://www.rtings.com/monitor/tools/compare/gigabyte-gs27qc-samsung-odyssey-g51c-s27cg51/41721/39538\"},{\"title\":\"Get insider access\",\"url\":\"https://rtings.com/monitor/tools/compare/samsung-odyssey-g51c-s27cg51-vs-samsung-odyssey-g50d-s27dg50/39538/60445\"},{\"title\":\"odyssey g5 s27ag50\",\"url\":\"https://www.rtings.com/monitor/reviews/samsung/odyssey-g5-s27ag50\"},{\"title\":\"Samsung Odyssey G55T C27G55T  Monitor Review\",\"url\":\"https://www.rtings.com/monitor/reviews/samsung/odyssey-g5-lc27g55t\"},{\"title\":\"www.bestbuy.com\",\"url\":\"https://www.bestbuy.com/site/reviews/samsung-odyssey-g51c-32-qhd-freesync-premium-gaming-monitor-with-hdr10-displayport-hdmi-black/6532282?page=22\"},{\"title\":\"odyssey g5 g55c s27cg55\",\"url\":\"https://www.rtings.com/monitor/reviews/samsung/odyssey-g5-g55c-s27cg55\"},{\"title\":\"Get insider access\",\"url\":\"https://rtings.com/monitor/tools/compare/samsung-odyssey-g55t-c27g55t-samsung-odyssey-g51c-s27cg51/17883/39538\"},{\"title\":\"Samsung Odyssey G5 G51C flat 165Hz QHD VA\",\"url\":\"https://pcmonitors.info/?p=64256\"},{\"title\":\"Samsung Odyssey G50D S27DG50  Monitor Review\",\"url\":\"https://www.rtings.com/monitor/reviews/samsung/odyssey-g5-g50d-s27dg50\"},{\"title\":\"Samsung Odyssey G51C S27CG51 vs Odyssey G50D S27DG50\",\"url\":\"https://www.rtings.com/monitor/tools/compare/samsung-odyssey-g51c-s27cg51-samsung-odyssey-g50d-s27dg50/39538/60445\"},{\"title\":\"rtings.com\",\"url\":\"https://rtings.com/monitor/tools/compare/aoc-cq27g2-samsung-odyssey-g51c-s27cg51/14542/39538\"},{\"title\":\"Outlet EventEnds Jan. 19. Limited quantities. No rainchecks.Shop now\",\"url\":\"https://www.bestbuy.com/site/reviews/samsung-odyssey-g51c-32-qhd-freesync-premium-gaming-monitor-with-hdr10-displayport-hdmi-black/6532282?page=17\"},{\"title\":\"27\\\" G51C QHD, 165Hz, VA Odyssey Gaming Monitor\",\"url\":\"https://www.samsung.com/uk/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510euxxu\"}]\n\nThe search turned up mostly RTINGS data and user reviews, with no dedicated PS5 VRR test for this exact model.\n\n- **Motion and smearing:** RTINGS calls the G51C an entry-level gaming monitor and says motion is blurry due to its slow response time. A sibling VA model's review notes noticeable smearing and motion blur with fast-moving objects, especially with VRR enabled. That review is for the G55A, not the G51C, so it's only a related reference.\n- **Refresh rate and HDMI limits:** RTINGS says the monitor has a 165Hz refresh rate with FreeSync variable refresh rate (VRR) and G-SYNC compatibility, and it supports HDMI 2.0 and DisplayPort 1.2 bandwidth. A comparison table lists the maximum refresh rate over HDMI at 10-bit as 60Hz, versus 120Hz over DisplayPort. A Best Buy owner using an Xbox Series X reports 1440p at 120fps over HDMI works in practice, which suggests the 10-bit limit matters mainly for HDR.\n- **PS5:** The search did not give a PS5-specific VRR result for the G51C. RTINGS' PS5 VRR incompatibility finding is for the G55T, a different model. The G51C's HDMI 2.0 ports are noted as well, and a related RTINGS review says Samsung's HDMI 2.0-only monitors can't take full advantage of the PS5 and Xbox Series X|S as it lacks HDMI 2.1 bandwidth. I could not confirm whether VRR works over HDMI on the PS5 with this model.\n- **Overall verdict:** RTINGS rates the Gigabyte M27Q as a better budget-friendly gaming monitor than the Samsung Odyssey G5/G51C S27CG51.\n\nThe main gaps are a direct PS5 VRR test for the G51C and the full RTINGS smearing and response-time figures, which the search results did not include.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://laptopsking.com/products/samsung-odyssey-g5-ls27cg510emxue-27-2k-165hz-1ms-wide-screen-brand-new-1yr-warranty",
+      "prompt": "What is the exact product title, price, currency, stock status (sold out or available?), and warranty?"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 429 Too Many Requests.\nRetry-After: 60\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/search?q=LS27CG510",
+      "prompt": "List products matching LS27CG510 or 27\" Odyssey G5 G51C with exact title, price, and stock status (sold out?)."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://abedtahan.com/search?q=27GS75Q",
+      "prompt": "List any LG UltraGear 27-inch monitors (esp. 27GS75Q) with exact title, price, stock status."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 429 Too Many Requests.\nRetry-After: 60\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.rtings.com/monitor/reviews/samsung/odyssey-g5-g51c-s27cg51",
+      "prompt": "Summarize: PS5 compatibility table (1440p@120Hz, VRR, HDR on PS5), HDMI version, response time/motion, contrast, HDR, stand ergonomics, viewing angle, overall gaming verdict."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcmonitors.info/lg/lg-ultragear-27gs75q-b-180hz-qhd-ips/",
+      "prompt": "Summarize specs: HDMI version, max refresh over HDMI, VRR support over HDMI, HDR, stand adjustments, panel details, contrast."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "LG UltraGear 27\" QHD 180Hz monitor Lebanon price abedtahan OR khouryhome OR ishtari OR \"hitechzone\" 27GS75Q OR 27GS60QC OR 27GS75",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "None of the three search results is an exact match for LS27CG510, and no product is titled \"27\" Odyssey G5 G51C.\" The page doesn't show stock status for any item.\n\n1. **Samsung Odyssey G5 - 27\" QHD 165Hz Gaming Monitor - LS27AG500P**: $390.00. Stock status not shown.\n2. **Samsung 32\" Odyssey G5 G51C - QHD 165Hz Gaming Monitor | LS32CG510E**: $255.00. Stock status not shown. This is the G51C model, but it's 32\", not 27\".\n3. **Samsung 27\" Odyssey G55C Gaming Monitor, LS27CG554EUXEN**: $210.00. Stock status not shown. This is a 27\" model, but it's the G55C, not the G51C.\n\nTo check availability, you can contact the store via the WhatsApp link on the page (+961 70 961 961) or call +961 1 888 031."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page you provided doesn't include the review's content. It has only the site navigation, menus, and a header identifying the product as the Samsung Odyssey G51C S27CG51 on RTINGS.com. None of the sections you asked for appear in it:\n\n- PS5 compatibility (1440p@120Hz, VRR, HDR)\n- HDMI version\n- Response time and motion handling\n- Contrast\n- HDR performance\n- Stand ergonomics\n- Viewing angle\n- Overall gaming verdict\n\nIf you paste the review's body text, I can summarize those points from it."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "- **HDMI version:** Two HDMI 2.0 ports, plus one DisplayPort 1.4.\n- **Max refresh over HDMI:** Not stated. The page gives 180Hz (200Hz overclock) for the panel but doesn't say which refresh rates each input supports.\n- **VRR over HDMI:** Not specified. The page says the panel supports Adaptive-Sync, compatible with Nvidia G-SYNC Compatible and AMD FreeSync, but doesn't say which ports support it.\n- **HDR:** Basic HDR10 support. The page says the monitor lacks high brightness, specified local dimming, and a wide enough gamut for a proper HDR experience.\n- **Stand adjustments:** Tilt, pivot, and height adjustable. It also supports 100 x 100mm VESA mounting.\n- **Panel:** 27-inch IPS at 2560 x 1440 (QHD), matte anti-glare surface, 8-bit color (10-bit+ via scaler dithering), 99% sRGB gamut, 300 cd/m² typical brightness, 178°/178° viewing angles, and a flicker-free WLED backlight. The 1ms grey-to-grey response time is listed with a caveat that it should be taken with a pinch of salt.\n- **Contrast:** 1000:1 static contrast ratio."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"LG UltraGear 27\" QHD 180Hz monitor Lebanon price abedtahan OR khouryhome OR ishtari OR \"hitechzone\" 27GS75Q OR 27GS60QC OR 27GS75\"\n\nLinks: [{\"title\":\"Rare LG 27-inch Ultragear QHD monitor deal slashes price to just $189\",\"url\":\"https://www.androidauthority.com/lg-27-inch-ultragear-monitor-deal-3664439/\"},{\"title\":\"lg ultra gear 27\",\"url\":\"https://www.newegg.com/p/pl?d=lg+ultra+gear+27\"},{\"title\":\"LG Ultragear 27-inch curved QHD gaming monitor drops to $169\",\"url\":\"https://www.technobezz.com/best/lg-ultragear-27-inch-curved-qhd-gaming-monitor-drops-to-169\"},{\"title\":\"LG Lebanon\",\"url\":\"https://pcandparts.com/lg-lebanon/\"},{\"title\":\"LG Monitors Best and Lowest Prices in Lebanon\",\"url\":\"https://mobileleb.com/collections/lg-monitors\"},{\"title\":\"LG UltraGear 27GS60QC-B - 27\\\" QHD 180Hz Curved Gaming Monitor\",\"url\":\"https://gadgetlb.com/products/lg-ultragear%E2%84%A2-27gs60qc-b-27-qhd-180hz-curved-gaming-monitor\"},{\"title\":\"LG UltraGear 27GS60QC-B (27-inch QHD Gaming Monitor, 1ms, 180Hz, AMD F\",\"url\":\"https://outgeeked.net/products/lg-ultragear-27gs60qc-b\"},{\"title\":\"LG Monitors Lebanon\",\"url\":\"https://mtechleb.com/collections/lg\"},{\"title\":\"LG 27'' UltraGear QHD 180Hz 1ms Curved Gaming\",\"url\":\"https://technodel.net/product/lg-27-ultragear-qhd-180hz-1ms-curved-gaming-monitor\"},{\"title\":\"LG in Lebanon\",\"url\":\"https://outgeeked.net/brand/lg/\"}]\n\nThe search turned up Lebanese listings for the **27GS60QC-B**, the 27\" QHD 180Hz curved model. I found no Lebanese listing for the 27GS75Q, and none of the retailers you named (abedtahan, khouryhome, ishtari, hitechzone) appeared in the results.\n\n**Lebanese prices for the 27GS60QC-B (snapshots; dates unclear):**\n- **Technodel:** $229, with delivery across all of Lebanon, and listed as in stock.\n- **OutGeeked:** $ 235, with local warranty, cash on delivery and fast delivery across Lebanon.\n- **MobileLeb:** listed at $255.00, though the page's price layout is hard to read.\n- **Gadgetlb:** Regular price $319.00.\n- **PC and Parts:** the 27GS60QC-B is Out Of Stock.\n- **Mtech:** lists the model with FreeSync, HDMI and DP, but no price appeared in the results.\n\n**Caveats:**\n- The Lebanese prices are the cheapest I found: Technodel's $229 and OutGeeked's $235. Stock and prices change, so check the retailer directly.\n- MobileLeb's page has inconsistent product labels, so its listings are less reliable.\n- The 27GS60QC-B is a curved VA panel per Gadgetlb, which differs from a flat IPS model.\n- For reference, a US deal showed Down $21.76 from the usual price for the same model, and The monitor typically sells around $190 in the US, so Lebanese prices run higher.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/brand/lg/",
+      "prompt": "List all LG 27-inch gaming monitors with exact title, model number, price, and stock status. Look for 27GS75Q specifically."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 404 Not Found.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mtechleb.com/collections/lg",
+      "prompt": "List all LG 27-inch gaming monitors with exact title, model number, price, and stock status. Look for 27GS75Q specifically."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 429 Too Many Requests.\nRetry-After: 60\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mobileleb.com/collections/lg-monitors",
+      "prompt": "List all LG 27-inch gaming monitors with exact title, model number, price, and stock status. Look for 27GS75Q specifically."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/lg-lebanon/",
+      "prompt": "List all LG 27-inch gaming monitors with exact title, model number, price, and stock status. Look for 27GS75Q specifically."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://technodel.net/search?q=27GS75Q",
+      "prompt": "List any products matching LG 27GS75Q or LG UltraGear 27 QHD 180Hz with exact title, price, and stock status."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://technodel.net/search?q=LS27CG510",
+      "prompt": "List any products matching Samsung LS27CG510 or Samsung Odyssey G5 27 with exact title, price, and stock status."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://gadgetlb.com/search?q=27GS75Q",
+      "prompt": "List any products matching LG 27GS75Q with exact title, price, and stock status."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 429 Too Many Requests.\nRetry-After: 60\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/?s=LS27CG510&post_type=product",
+      "prompt": "List any products matching Samsung LS27CG510 or Samsung Odyssey G5 27 with exact title, price, and stock status."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "I couldn't find any LG 27-inch gaming monitors or a 27GS75Q listing in the content you provided. It consists almost entirely of site navigation menus for the Mobileleb store, and the content is cut off (\"[Content truncated due to length...]\") before any product listings appear.\n\nThe page is titled \"LG Monitors Best and Lowest Prices in Lebanon – Mobileleb,\" and it has a \"Monitors\" category link, but the product details you asked for (titles, model numbers, prices, and stock status) aren't included.\n\nTo get this information, you could:\n- Open the LG monitors page directly and search for \"27GS75Q.\"\n- Paste the product listing section of the page here, and I'll extract the details.\n\n[WebFetch note: this page's text is 150155 characters long and the answer above covers only characters 0 to 100000; the final 50155 were not read — to read on, call WebFetch again with the same url and offset: 100000.]"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Samsung Odyssey G5 27\" QHD 165Hz Curved Gaming Monitor**: $212. The listing shows an \"Add to Cart\" button, which suggests it's available, but the page doesn't explicitly state stock status.\n\nNo listing for the Samsung LS27CG510 appears in the visible results."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**No matching products appear in the provided content.** None of the listed items is an LG 27GS75Q or an LG UltraGear 27\" QHD 180Hz monitor.\n\nThe page reports 581 matches and lists LG under the brand filter, but the product cards shown are from other brands, such as MSI, Samsung, and ASUS. The content also doesn't state stock status for any item, only \"Add to Cart\" buttons.\n\nThe page may show only part of the 581 results, so the LG models could be on other pages. You could filter by the LG brand or search for \"LG UltraGear\" directly."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "I couldn't find any Samsung LS27CG510 or Samsung Odyssey G5 27 listings in the page content. The page is also cut off partway through (\"[Content truncated due to length...]\"), so a matching product could be in the missing section.\n\nThe visible monitor navigation includes MSI, LG, Lenovo, Asus, and Dell monitors, plus gaming monitors, but no Samsung monitor category. The gaming monitors collection (/collections/gaming-monitors) is the most likely place to find these models, though I can't confirm what it contains from this content. I can't provide prices or stock status for these products."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page doesn't include **27GS75Q**, so I couldn't find it. These are the 27-inch LG gaming monitors listed:\n\n| Title (as shown on page) | Model | Price | Stock Status |\n|---|---|---|---|\n| \"LG 27G810A-B 27″ Ultragear 4K UHD (3840 x 2160) IPS Gaming Monitor, Dual Mode UHD …\" | 27G810A-B.AMA | $509.00 | In stock |\n| \"LG 27GP750-B 27 UltraGear Full HD 240Hz IPS 1ms Gaming IPS Monitor (2X HDMI + …\" | 27GP750-B | $229.00 | In stock |\n| \"LG 27GS50F-B 27 inch FHD (1920 x 1080) Ultragear Gaming Monitor with 180Hz, 1ms MBR, …\" | 27GS50F-B | $149.00 | In stock |\n| \"LG 27GK750F-B 27″ Full HD 240Hz 1ms FreeSync Gaming Monitor Features 240Hz Refresh Rate, 1ms …\" | 27GK750F-B | Not listed | Out of stock |\n| \"LG 27GR95QE-B UltraGear OLED Gaming Monitor QHD with 240Hz Refresh Rate 0.03ms Response Time 27″ …\" | 27GR95QE-B | Not listed | Out of stock |\n| \"LG 27GS60QC-B Ultragear 27 inch QHD (2560×1440) 180Hz 1ms Curved Gaming Monitor 1000R AMD FreeSync …\" | 27GS60QC-B | Not listed | Out of stock |\n| \"LG 27GS65F-B 27″ IPS, Ultragear Full HD 1920 X 1080, 180Hz, Black, 1ms, HDR 10, …\" | 27GS65F-B | Not listed | Out of stock |\n| \"LG 27GX790A-B 27-inch Ultragear OLED Gaming Monitor QHD 1440p 480Hz, 0.03ms, DisplayPort 2.1, True Black …\" | 27GX790A-B | Not listed | Out of stock |\n\nThe 27MR400-B is also a 27-inch LG monitor, but the page doesn't label it as a gaming monitor, so I left it out."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mobileleb.com/collections/lg-monitors",
+      "prompt": "List all LG 27-inch gaming monitors with exact title, model number, price, and stock status. Look for 27GS75Q specifically.",
+      "offset": 100000
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/?s=27GS75Q&post_type=product",
+      "prompt": "List any products matching LG 27GS75Q or other LG UltraGear 27\" QHD monitors with exact title, price, and stock status."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://technodel.net/search?q=LG+ultragear+27",
+      "prompt": "List all LG UltraGear 27 inch monitors with exact title, model number, price. Look for 27GS75Q."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://technodel.net/search?q=odyssey+g5+27",
+      "prompt": "List all Samsung Odyssey G5 27 inch monitors with exact title, model number, price. Is any flat (non-curved) G51C / LS27CG510?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "\"27GS75Q\" site:technodel.net OR site:outgeeked.net OR site:mtechleb.com OR site:gadgetlb.com OR site:mobileleb.com OR site:pcandparts.com",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "\"LS27CG510\" site:technodel.net OR site:outgeeked.net OR site:mtechleb.com OR site:gadgetlb.com OR site:mobileleb.com OR site:961souq.com OR site:ayoubcomputers.com",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The content above doesn't include any LG 27GS75Q or other LG UltraGear 27\" QHD monitor listings, so I can't give a title, price, or stock status for any of them.\n\nThe page only links to LG monitor categories: \"LG Monitors\" under Monitors, and \"LG\" under Gaming Monitors (linked as /collections/lg-gaming-monitors). The page content is also cut off partway through (\"[Content truncated due to length...]\"), so the product listings may be in the missing portion. You could check the LG gaming monitors collection page directly."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**27GS75Q is not in this section of the page.** The LG monitor listing here includes these 27-inch models:\n\n| Exact title (as shown) | Model | Price | Stock status |\n|---|---|---|---|\n| LG 27MR400-B 27\" IPS Borderless Full HD Monitor with AMD FreeSync | 27MR400-B | $0.00 | Temporarily Out of Stock (Sold Out) |\n| LG 27GR75Q-B Ultragear Gaming Monitor 68.5 cm (27\"), 2560 x 1.440, 16:9, ... | 27GR75Q-B | $0.00 | Temporarily Out of Stock (Sold Out) |\n| LG 27GP750-B 27\" Ultragear FHD (1920 x 1080) IPS Gaming Monitor w/... | 27GP750-B | $0.00 | Temporarily Out of Stock |\n| LG 27GS60QC-B Ultragear Curved Gaming Monitor 27-Inch QHD (2560x1440) 180Hz 1ms 1000R... | 27GS60QC-B | $264.00 | Not explicitly stated (shows \"Sale 17%\" with no sold-out label) |\n| LG 27GQ50F-B 27\" Full HD (1920 x 1080) Ultragear Gaming Monitor with... | 27GQ50F-B | $0.00 | Temporarily Out of Stock (Sold Out) |\n\nTitles are truncated on the page where marked with \"...\".\n\nThe page also indicates there is a \"SHOW MORE\" link to page 2, so 27GS75Q may appear in content not included here."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"\"27GS75Q\" site:technodel.net OR site:outgeeked.net OR site:mtechleb.com OR site:gadgetlb.com OR site:mobileleb.com OR site:pcandparts.com\"\n\nLinks: [{\"title\":\"LG 27GS60QC-B 27″ QHD 2K 180Hz 1ms Curved\",\"url\":\"https://pcandparts.com/product/lg-27gs60qc-b-27-qhd-2k-180hz-1ms-curved/\"},{\"title\":\"LG Ultragear 27GP750-B (27-inch FullHD Gaming Monitor, 240Hz, Nvidia G-Sync, 1ms, HDR10)\",\"url\":\"https://outgeeked.net/products/lg-ultragear-27gp750-b/\"},{\"title\":\"LG Monitors Lebanon\",\"url\":\"https://mtechleb.com/collections/lg\"},{\"title\":\"27\\\"\",\"url\":\"https://pcandparts.com/dimension/27/\"},{\"title\":\"LG 27GS50F-B 27″ 1ms 180Hz Gaming (TAX included) |\",\"url\":\"https://pcandparts.com/product/lg-27gs50f-b-27-1ms-180hz-gaming-tax-included/\"},{\"title\":\"LG 27GK750F-B 27″\",\"url\":\"https://pcandparts.com/product/lg-27gk750f-b-27/\"},{\"title\":\"LG 27MR400 27″ |\",\"url\":\"https://pcandparts.com/product/lg-27mr400-27/\"},{\"title\":\"lg ultragear 27gs75q b\",\"url\":\"https://marketplace.nvidia.com/fr-fr/consumer/gaming-monitors/lg-ultragear-27gs75q-b\"},{\"title\":\"www.finn.no\",\"url\":\"https://www.finn.no/450015370\"}]\n\nThe search returned no product page for the 27GS75Q on any of the six Lebanese and regional retailer sites you listed. The results were mostly neighboring LG models:\n\n- **pcandparts.com** has a page for the LG 27GS60QC-B 27\" QHD 2K 180Hz 1ms Curved model, which it lists as out of stock. It also has a LG 27GS50F-B 27\" 1ms 180Hz Gaming page.\n- **mtechleb.com** has a listing for the LG-27GS60QC-B 27\" QHD 1000R CURVED VA 180HZ 1MS model.\n- **outgeeked.net** returned only a page for the 27GP750-B, a different model.\n\nThe only pages that mention the 27GS75Q itself are off your list. A NVIDIA marketplace listing shows the LG UltraGear 27GS75Q-B at 279.95 €. A Norwegian classified listing on finn.no describes a used unit, with 165 Hz (kan overklokkes til 180) and 1 ms response time.\n\nSo the search didn't confirm whether any of the six stores currently sells the 27GS75Q. A search on each store's site directly, or a search without the site filters, may turn up more.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"\"LS27CG510\" site:technodel.net OR site:outgeeked.net OR site:mtechleb.com OR site:gadgetlb.com OR site:mobileleb.com OR site:961souq.com OR site:ayoubcomputers.com\"\n\nLinks: [{\"title\":\"Samsung 27″ Odyssey G5 CG510, QHD Flat Gaming Monitor, 165Hz Refresh Rate & 1ms Response Time,Resolution :2,560 x 1,440 ,, AMD FreeSync Premium\",\"url\":\"https://ayoubcomputers.com/samsung-27-odyssey-g5-cg510-qhd-flat-gaming-monitor-165hz-refresh-rate-1ms-response-time-resolution-2-560-x-1-440-amd-freesync-premium-ls27cg510emxue/\"},{\"title\":\"Samsung 32\\\" Odyssey G5 G51C QHD 165Hz Gaming Monitor\",\"url\":\"https://961souq.com/products/samsung-32-odyssey-g5-g51c-qhd-165hz-gaming-monitor-ls32cg510e\"},{\"title\":\"LG Chocolate Touch (VX8575)\",\"url\":\"https://en.wikipedia.org/wiki/LG_Chocolate_Touch_(VX8575)\"},{\"title\":\"LG GW525\",\"url\":\"https://en.wikipedia.org/wiki/LG_GW525\"},{\"title\":\"Samsung 27\\\" Odyssey G5 G55C QHD 165Hz Curved Gaming Monitor\",\"url\":\"https://ayoubcomputers.com/samsung-27-odyssey-g5-g55c-qhd-165hz-curved-gaming-monitor-ls27cg552/\"},{\"title\":\"LG Viewty Smart (GC900)\",\"url\":\"https://en.wikipedia.org/wiki/LG_Viewty_Smart_(GC900)\"},{\"title\":\"Samsung Odyssey G5 27\\\" QHD 165Hz Gaming Monitor - LS27AG500P\",\"url\":\"https://961souq.com/products/samsung-odyssey-g5-27-qhd-165hz-gaming-monitor-ls27ag500p\"},{\"title\":\"\\\"27 Odyssey G5 G51C\",\"url\":\"https://www.samsung.com/iq_ar/support/model/LS27CG510EMXUE\"},{\"title\":\"www.samsung.com\",\"url\":\"https://www.samsung.com/levant/support/model/LS27FG510EUXEN/\"}]\n\nThe search found listings for this model at two of the seven sites, and none at the other five.\n\n- **Ayoub Computers** has a listing for the LS27CG510EMXUE, a 27-inch flat VA gaming monitor. The listing gives a 2560 x 1440 resolution, a 165Hz refresh rate, and a 1ms (MPRT) response time, and it is shown as new with free shipping. It is sold as the AYOUB COMPUTERS best tech store in Lebanon listing. The listing does not show a price in the results.\n- **961souq** has a result that is mislabeled. Its page is for an LS32CG510E, a 32-inch model, but its title and \"You May Also Like\" text refer to the 27-inch LS27CG510EU. It shows a price of $285.00 for the related 27-inch item. Check the model number before relying on it.\n- **Samsung's own support pages** (Iraq/Arabic and Levant sites) list the LS27CG510EMXUE model number and firmware and software downloads. These are not retailers, but they confirm the model exists.\n\nTechnodel, Outgeeked, MTechLeb, GadgetLB, and MobileLeb returned no results for this model number in this search. This is one search, so those sites may still carry it under a different listing or title.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The catalog has 15 LG UltraGear 27-inch results, but **27GS75Q is not listed**. Only five titles include a model number, so the rest show \"Not listed.\"\n\n1. \"LG UltraGear 27\" 144Hz FHD IPS Gaming Monitor G-SYNC HDR10\": Model not listed, $127, in stock\n2. \"LG UltraGear 27GP750-B 27 inch FHD IPS 1ms 240Hz HDR Monitor with G-SYNC Compatibility\": 27GP750-B, $230, in stock\n3. \"LG 27″ FHD UltraGear 240Hz Gaming Monitor\": Model not listed, $270, in stock\n4. \"LG 27'' UltraGear QHD 180Hz 1ms Curved Gaming Monitor\": Model not listed, $229, in stock\n5. \"LG 27” UltraGear FHD 180Hz AMD FreeSync HDR10 Gaming Monitor\": Model not listed, $167, in stock\n6. \"LG UltraGear 27″ 1440p OLED 240Hz Gaming Monitor | 27GR95QE-B\": 27GR95QE-B, $1,224, out of stock\n7. \"LG UltraGear 27″ Full HD 165 Hz Gaming Monitor\": Model not listed, $224, out of stock\n8. \"LG UltraGear HDR 180 Hz Gaming Monitor 27″\": Model not listed, $211, out of stock\n9. \"LG 27” UltraGear™ QHD Gaming Monitor with 165Hz Refresh Rate – 27GR75Q-B\": 27GR75Q-B, $352, out of stock\n10. \"LG 27” UltraGear™ QHD 180Hz 1ms AMD FreeSync™ HDR10 1000R Curved Gaming Monitor – 27GS60QC-B\": 27GS60QC-B, $293, out of stock\n11. \"LG 27 Inch UltraGear® FHD IPS 1ms 240Hz HDR Monitor\": Model not listed, $381, out of stock\n12. \"LG 27-inch UltraGear FHD IPS Gaming Monitor with 180Hz & 1ms GtG, HDR10, sRGB 99%, G-SYNC Compatible\": Model not listed, $169, out of stock\n13. \"LG 27″ UltraGear QHD 200Hz 1ms IPS Gaming Monitor with HDR10, NVIDIA G-SYNC & AMD FreeSync, 99% sRGB Color Gamut\": Model not listed, $287, out of stock\n14. \"LG 27″ UltraGear QHD Gaming IPS Monitor with 165Hz Refresh Rate, IPS Panel, 1ms Response Time, NVIDIA G-SYNC Compatible\": Model not listed, $250, out of stock\n15. \"LG UltraGear 27GS65F 27\" FHD (1920×1080) 180Hz IPS Gaming Monitor\": 27GS65F, $176, out of stock"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page lists **15 Samsung Odyssey G5 27\" monitors** (the 16th result is a 32\" model, excluded). Only one flat model is in stock.\n\n| # | Title | Model (as listed) | Price (USD) | Stock | Curvature (as stated) |\n|---|---|---|---|---|---|\n| 1 | \"Samsung Odyssey G5 27\" QHD 165Hz Curved Gaming Monitor\" | Not listed | $212 | In stock | Curved |\n| 2 | \"Samsung 27FG502S 27″ Odyssey OLED G5 QHD 180Hz 0.03ms Gaming Monitor \\| LS27FG502SMXUE\" | LS27FG502SMXUE | $468 | In stock | Not stated |\n| 3 | \"Samsung 27\" Odyssey G5 G50F QHD 180Hz Gaming Monitor LS27FG502SMXUE-V \\| Flat \\| Black…\" | LS27FG502SMXUE-V | $513 | In stock | Flat |\n| 4 | \"SAMSUNG ODYSSEY G5 27″ 144Hz 2K CURVED MONITOR\" | Not listed | $257 | Out of stock | Curved |\n| 5 | \"SAMSUNG ODYSSEY G5 27″ 165Hz QHD IPS PANEL 2K GAMING MONITOR\" | Not listed | $307 | Out of stock | Not stated |\n| 6 | \"Samsung Odyssey G5 27'' WQHD 2K 165Hz CURVED Gaming Monitor — LS27AG550EMXZN\" | LS27AG550EMXZN | $284 | Out of stock | Curved |\n| 7 | \"Samsung Odyssey G5 27″ VA 165Hz 1ms QHD 2K Gaming Monitor With AMD FreeSync Premium – S27CG510EM\" | S27CG510EM | $293 | Out of stock | Not stated |\n| 8 | \"Samsung Odyssey G5 27-inch QHD Gaming Monitor, 165Hz, 1ms MPRT, VA Panel, HDR10\" | Not listed | $195 | Out of stock | Not stated |\n| 9 | \"Samsung Odyssey G5 27\" QHD 2K 180Hz Flat Gaming Monitor\" | Not listed | $215 | Out of stock | Flat |\n| 10 | \"Samsung 27-Inch Odyssey G5 G50F QHD Gaming Monitor, Fast IPS, 180Hz, 1ms GTG…\" | Not listed | $223 | Out of stock | Not stated |\n| 11 | \"SAMSUNG 27″ Odyssey G5 G50D QHD 180Hz 1ms(GTG) IPS Gaming Monitor…\" | Not listed (G50D in title) | $209 | Out of stock | Not stated |\n| 12 | \"Samsung Odyssey G5 G55C Curved Monitor, 27″ QHD VA Display…\" | G55C | $188 | Out of stock | Curved |\n| 13 | \"Samsung 27″ Odyssey G5 CG510, QHD Flat Gaming Monitor, 165Hz Refresh Rate & 1ms Response Time\" | CG510 | $249 | Out of stock | Flat |\n| 14 | \"Samsung 27\" Odyssey OLED G5 (G50SF) QHD Gaming Monitor\" | G50SF | $395 | Call for availability | Not stated |\n| 15 | \"Samsung Odyssey G5 Curved Gaming Monitor 27″\" | Not listed | $342 | Out of stock | Curved |\n\nTitles marked with \"…\" are truncated.\n\n**Flat G51C / LS27CG510:** The page does not list a G51C or an LS27CG510. The closest match is #13, \"Samsung 27″ Odyssey G5 CG510, QHD Flat Gaming Monitor\" ($249, out of stock), which is labeled flat. The page does not confirm it is the same model as LS27CG510. #7 (S27CG510EM) is a VA model, but its listing does not state whether it is flat or curved."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://ayoubcomputers.com/samsung-27-odyssey-g5-cg510-qhd-flat-gaming-monitor-165hz-refresh-rate-1ms-response-time-resolution-2-560-x-1-440-amd-freesync-premium-ls27cg510emxue/",
+      "prompt": "What is the exact price (USD), any sale/old price, stock status (in stock / out of stock), warranty, and model number?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://technodel.net/search?q=LG+UltraGear+QHD+200Hz",
+      "prompt": "Find the product \"LG 27″ UltraGear QHD 200Hz 1ms IPS Gaming Monitor with HDR10, NVIDIA G-SYNC & AMD FreeSync, 99% sRGB Color Gamut\". Give its exact title, price, stock status, product URL/link, and model number if shown."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "technodel.net LG 27\" UltraGear QHD 200Hz 1ms IPS Gaming Monitor HDR10 G-SYNC FreeSync 99% sRGB",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "ayoubcomputers.com LG UltraGear 27 QHD 180Hz IPS 27GS75Q OR \"200Hz\" monitor",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://mtechleb.com/collections/lg",
+      "prompt": "List all LG 27-inch gaming monitors with exact title, model number, price, and stock status. Look for 27GS75Q specifically."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 429 Too Many Requests.\nRetry-After: 60\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "- **Exact price (USD):** Not listed. The structured data has a blank price field, and no price appears in the visible content.\n- **Sale/old price:** None shown. A \"You save\" label appears with no amount or original price.\n- **Stock status:** Out of stock. The page displays \"Out of Stock,\" and the structured data marks availability as OutOfStock.\n- **Warranty:** The page says items \"comes with warranty\" but gives no duration or terms.\n- **Model number:** LS27CG510EMXUE (MPN). The SKU is 42169981."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "- **Title:** \"LG 27″ UltraGear QHD 200Hz 1ms IPS Gaming Monitor with HDR10, NVIDIA G-SYNC & AMD FreeSync, 99% sRGB Color Gamut\"\n- **Price:** $287\n- **Stock status:** Out of stock\n- **Product link:** technodel.com/product/lg-27-ultragear-qhd-200hz-1ms-ips-gaming-monitor-with-hdr10-nvidia-g-sync-amd-freesync-99-srgb (the listing shows the relative path `/product/lg-27-ultragear-qhd-200hz-1ms-ips-gaming-monitor-with-hdr10-nvidia-g-sync-amd-freesync-99-srgb`; I've assumed the site's main domain)\n- **Model number:** Not shown in the listing."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"ayoubcomputers.com LG UltraGear 27 QHD 180Hz IPS 27GS75Q OR \"200Hz\" monitor\"\n\nLinks: [{\"title\":\"LG 27GS75Q-B 27-inch Ultragear QHD (2560x1440) Gaming Monitor, 180Hz (O/C 200Hz), 1ms, IPS, NVIDIA G-SYNC Compatible, AMD FreeSync, HDR10, Tilt/Height/Pivot Stand, HDMI, DisplayPort, Black : Electronics\",\"url\":\"https://www.amazon.com/LG-27GS75Q-B-Ultragear-Compatible-DisplayPort/dp/B0DFZZHK6X\"},{\"title\":\"LG UltraGear 27GS75Q-B 27 Inch QHD 180Hz 1ms IPS FreeSync G Sync HDR10 - Walmart.com\",\"url\":\"https://www.walmart.com/ip/LG-UltraGear-27-IPS-LED-180Hz-1-ms-NVIDIA-G-SYNC-Compatible-and-AMD-Freesync-Gaming-Monitor-with-HDR-Black/11941764481\"},{\"title\":\"27” UltraGear™ QHD IPS 180Hz (O/C 200Hz) gaming monitor\",\"url\":\"https://www.lg.com/np/consumer-monitors/lg-27gs75q-b\"},{\"title\":\"LG UltraGear 27GS75Q-B 180Hz+ QHD IPS - PC Monitors\",\"url\":\"https://pcmonitors.info/lg/lg-ultragear-27gs75q-b-180hz-qhd-ips/\"},{\"title\":\"New LG 27” UltraGear™gaming monitor, 2024\",\"url\":\"https://www.lg.com/ae/consumer-monitors/lg-27gs75q-b\"},{\"title\":\"LG UltraGear™, HDR10, DCI-P3 98% (Typ.), IPS 1ms (GtG), 200Hz refresh rate Overclock, NVIDIA® G-SYNC® Compatible, AMD FreeSync™\",\"url\":\"https://www.lg.com/ph/monitors/ultragear-gaming/27gs75q-b/\"},{\"title\":\"LG 27 Inch Gaming Monitor 27GS75Q-B - 27GS75Q-B\",\"url\":\"https://www.lg.com/sa_en/monitors/gaming/27gs75q-b/\"},{\"title\":\"LG 27\\\" UltraGear QHD 200Hz 1ms G-Sync Compatible IPS Gaming Monitor\",\"url\":\"https://ayoubcomputers.com/lg-27-ultragear-qhd-200hz-1ms-g-sync-compatible-ips-gaming-monitor-27gs75q-b/\"},{\"title\":\"LG Ultragear 27GS75Q-B Monitor - Specs, Compare Prices\",\"url\":\"https://pangoly.com/en/product/lg-ultragear-27gs75q-b\"}]\n\nThe Ayoub Computers listing matches the LG 27GS75Q-B, and it's the same monitor sold by LG and retailers. Its spec sheet lists a 27-inch QHD IPS panel with a 180Hz refresh rate that can be overclocked to 200Hz, 1ms GtG response, G-SYNC Compatible and FreeSync support, HDR10, and 99% sRGB. Ayoub Computers lists it as new, with free shipping. The results don't show its price or stock status.\n\nThe 200Hz figure is an overclock, not native. LG's own page says the monitor supports a 180Hz refresh rate; when overclocked, it can be used at a 200Hz refresh rate. It also notes that a graphics card that supports DisplayPort 1.4 and a DisplayPort 1.4 cable is required to reach that. For a 200Hz setup, you'd need a DisplayPort connection.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"technodel.net LG 27\" UltraGear QHD 200Hz 1ms IPS Gaming Monitor HDR10 G-SYNC FreeSync 99% sRGB\"\n\nLinks: [{\"title\":\"27'' UltraGear™ QHD IPS 200Hz gaming monitor | 1ms (GtG), HDR10\",\"url\":\"https://lg.com/uk/monitors/gaming/27gs75q-b\"},{\"title\":\"27” UltraGear™ QHD IPS gaming monitor | 180Hz, IPS 1ms (GtG), HDR10\",\"url\":\"https://lg.com/my/monitors/lg-27gs75q-b\"},{\"title\":\"27” UltraGear™ QHD Nano IPS 180Hz (O/C 200Hz) gaming monitor | 1ms (GtG), DisplayHDR™ 400\",\"url\":\"https://lg.com/sg/consumer-monitors/gaming/27gs85q-b\"},{\"title\":\"27gs75q b\",\"url\":\"https://www.lg.com/nz/monitors/ultra-gaming/27gs75q-b\"},{\"title\":\"27gs75q b\",\"url\":\"https://www.lg.com/hk_en/monitors/gaming/27gs75q-b/\"},{\"title\":\"27gs75q b\",\"url\":\"https://www.lg.com/sa_en/monitors/gaming/27gs75q-b/\"},{\"title\":\"27gs85q b\",\"url\":\"https://www.lg.com/uk/monitors/gaming/27gs85q-b/\"},{\"title\":\"lg 27gs75q b\",\"url\":\"https://lg.com/nz/it-monitors/lg-27gs75q-b\"},{\"title\":\"27” UltraGear™ QHD Nano IPS 180Hz (O/C 200Hz) gaming monitor | 1ms (GtG), DisplayHDR™ 400\",\"url\":\"https://lg.com/ca_en/monitors/gaming/27gs85q-b\"},{\"title\":\"27g610a b\",\"url\":\"https://www.lg.com/ca_en/partners/monitors/gaming/27g610a-b/\"},{\"title\":\"27\\\" UltraGear™ QHD Gaming Monitor | 200Hz, sRGB 99% (Typ.), VESA DisplayHDR™ 400, 1ms (GtG), HDMI 2.0\",\"url\":\"https://www.lg.com/hk_en/monitors/gaming/27g610a-b/\"},{\"title\":\"27gs75qn b\",\"url\":\"https://www.lg.com/uk/monitors/gaming/27gs75qn-b/\"},{\"title\":\"27g610a b\",\"url\":\"https://lg.com/in/monitors/gaming/27g610a-b/\"},{\"title\":\"27gs85q b\",\"url\":\"https://www.lg.com/hk_en/monitors/gaming/27gs85q-b\"},{\"title\":\"27gs75q b\",\"url\":\"https://www.lg.com/sg/consumer-monitors/gaming/27gs75q-b/\"},{\"title\":\"LG UltraGear 27G610A-B 27\\\" 1440p HDR 200 Hz Gaming Monitor\",\"url\":\"https://www.bhphotovideo.com/c/product/803388403-USE/lg_27g610a_b_ausq_ultragear_27g610a_b_27_1440p.html\"},{\"title\":\"27gs75qn b\",\"url\":\"https://www.lg.com/ca_en/monitors/gaming/27gs75qn-b\"},{\"title\":\"27g610a b\",\"url\":\"https://www.lg.com/my/monitors/ultragear-gaming/27g610a-b\"},{\"title\":\"27 Inch UltraGear™ IPS QHD 1440p 200Hz 1ms Gaming Monitor\",\"url\":\"https://www.lg.com/monitors/lg-27g610a-b-gaming-monitor\"},{\"title\":\"www.bestbuy.com\",\"url\":\"https://www.bestbuy.com/product/lg-ultragear-27-ips-qhd-200hz-gaming-monitor-with-displayhdr-400-hdmi-displayport-black/JJ8VPZKQJ3/sku/11471916\"}]\n\nThe search turned up LG's 27-inch UltraGear QHD IPS line, and the listing you described most closely matches the **27GS75Q-B**.\n\n- **Panel and resolution:** LG lists it as a 27-inch 2560x1440 IPS panel with HDR10 / sRGB 99% (Typ.).\n- **Refresh rate:** The 200Hz figure is an overclock. LG's Malaysia page says the monitor supports a 180Hz refresh rate; when overclocked, it can be used at a 200Hz refresh rate. Your spec omits this, so the 200Hz is not a native rating.\n- **Response time and sync:** LG lists IPS 1ms (GtG) response time, with NVIDIA® G-SYNC® Compatible and AMD FreeSync support. The 1ms figure is GtG, and the G-SYNC badge is a \"Compatible\" certification rather than a G-SYNC module.\n- **Connectivity:** One LG page notes that a graphic card that supports DisplayPort 1.4 and the DisplayPort 1.4 cable is required to work properly.\n\nA close relative, the **27G610A-B**, has the same 200Hz, 1ms and 99% sRGB specs but is marketed with VESA DisplayHDR™ 400 and HDMI 2.0 rather than HDR10 as the headline feature, and its listings emphasize FreeSync Premium. Check the exact model number on the Technodel listing before ordering.\n\nI did not find the Technodel page itself, so I could not confirm its price, stock, or warranty.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://ayoubcomputers.com/lg-27-ultragear-qhd-200hz-1ms-g-sync-compatible-ips-gaming-monitor-27gs75q-b/",
+      "prompt": "What is the exact price (USD), any sale/old price, stock status (in stock / out of stock), warranty, and model number? Look at structured data too."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://technodel.net/product/lg-27-ultragear-qhd-200hz-1ms-ips-gaming-monitor-with-hdr10-nvidia-g-sync-amd-freesync-99-srgb",
+      "prompt": "What is the exact title, model number (e.g., 27GS75Q-B?), price, stock status, and warranty?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://laptopsking.com/products/samsung-odyssey-g5-ls27cg510emxue-27-2k-165hz-1ms-wide-screen-brand-new-1yr-warranty",
+      "prompt": "What is the exact product title, price, currency, stock status (sold out or available?), and warranty?"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 429 Too Many Requests.\nRetry-After: 60\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "LG 27GS75Q-B PS5 1440p 120Hz works VRR not supported HDMI 2.0 review",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "- **Price (USD):** Not listed. The page gives no price, and the structured data's `price` field is blank. It asks visitors to request a quotation by emailing sales@ayoubcomputers.com.\n- **Sale/old price:** None shown.\n- **Stock status:** Out of stock. The page displays \"Out of Stock,\" and the structured data's availability is `OutOfStock`.\n- **Warranty:** The page says products \"comes with warranty\" but gives no warranty length or terms.\n- **Model number:** 27GS75Q-B (MPN). The SKU is 857585200652, and the UPC field is empty."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Samsung Odyssey G51C 27 rtings PS5 compatibility 1440p 120Hz VRR \"PS5\"",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "- **Title:** \"LG 27″ UltraGear QHD 200Hz 1ms IPS Gaming Monitor with HDR10\"\n- **Model number:** Not listed. The page gives only a SKU, AK-CEM04EP2.\n- **Price:** $287, which the page says includes 11% VAT.\n- **Stock status:** Out of stock. The page offers a WhatsApp notification for when it returns.\n- **Warranty:** Not specified. The page says only that warranty terms are stated on each product page, but the product content doesn't include them."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Samsung Odyssey G51C 27 rtings PS5 compatibility 1440p 120Hz VRR \"PS5\"\"\n\nLinks: [{\"title\":\"Best Samsung Monitors for PS5 and Xbox Gaming\",\"url\":\"https://www.samsung.com/uk/monitors/monitor-buying-guide/best-monitors-for-ps5-xbox-gaming/\"},{\"title\":\"Best Samsung Monitors for PS5 and Xbox Gaming\",\"url\":\"https://www.samsung.com/uk/monitors/monitor-buying-guide//best-monitors-for-ps5-xbox-gaming\"},{\"title\":\"www.bestbuy.com\",\"url\":\"https://www.bestbuy.com/site/reviews/-/6532282?page=110\"},{\"title\":\"Appliances Presidents’ Day SaleEnds 2/25. Limited quantities. No rainchecks.Shop now\",\"url\":\"https://www.bestbuy.com/site/reviews/-/6532282?page=62\"},{\"title\":\"Get insider access\",\"url\":\"https://rtings.com/monitor/tools/compare/samsung-odyssey-g51c-s27cg51-gigabyte-gs27qc/39538/41721\"},{\"title\":\"Refund Refresh 4-Day SaleEnds Monday. Limited quantities. No rainchecks.Shop now\",\"url\":\"https://www.bestbuy.com/site/reviews/-/6532282?page=3\"},{\"title\":\"rtings.com\",\"url\":\"https://rtings.com/monitor/tools/compare/samsung-odyssey-g55a-s27ag55-samsung-odyssey-g51c-s27cg51/32554/39538\"},{\"title\":\"odyssey g5 g51c s27cg51\",\"url\":\"https://www.rtings.com/monitor/reviews/samsung/odyssey-g5-g51c-s27cg51\"},{\"title\":\"www.samsung.com\",\"url\":\"https://www.samsung.com/au/monitors/odyssey/\"},{\"title\":\"Main Content\",\"url\":\"https://www.bestbuy.com/site/reviews/-/6532282?page=13\"},{\"title\":\"Samsung Odyssey G55T C27G55T  Monitor Review\",\"url\":\"https://www.rtings.com/monitor/reviews/samsung/odyssey-g5-lc27g55t\"},{\"title\":\"Table of Contents\",\"url\":\"https://www.samsung.com/za/monitors/odyssey-gaming-monitor/\"},{\"title\":\"Appliances Presidents’ Day SaleEnds 2/25. Limited quantities. No rainchecks.Shop now\",\"url\":\"https://www.bestbuy.com/site/reviews/-/6532282?page=72\"},{\"title\":\"Main Content\",\"url\":\"https://www.bestbuy.com/site/reviews/-/6532282?page=14\"},{\"title\":\"Best Buy Tech Fest SaleEnds Sunday. Limited quantities. No rainchecks.Shop now\",\"url\":\"https://www.bestbuy.com/site/reviews/-/6532282?page=1\"},{\"title\":\"Main Content\",\"url\":\"https://www.bestbuy.com/site/reviews/-/6532282?page=63\"},{\"title\":\"www.bestbuy.com\",\"url\":\"https://www.bestbuy.com/site/reviews/samsung-odyssey-g51c-32-qhd-freesync-premium-gaming-monitor-with-hdr10-displayport-hdmi-black/6532282?page=14\"}]\n\nI couldn't find RTINGS' PS5 compatibility verdict for the G51C in these results. The RTINGS pages returned show the section heading but not its contents.\n\n- **Specs:** RTINGS describes the G5/G51C S27CG51 as a 1440p, 27-inch monitor with a 165Hz refresh rate, FreeSync VRR, and HDMI 2.0 bandwidth. It has a 1440p resolution and 27-inch screen size, and it's also available in a 32-inch model in various regions. It's designed with gaming in mind as it has a 165Hz refresh rate with FreeSync variable refresh rate (VRR) and G-SYNC compatibility, and it supports HDMI 2.0 and DisplayPort 1.2 bandwidth.\n- **Relevant PS5 context:** RTINGS' review of an older Samsung model (the G55T) reported that the PS5's new variable refresh rate feature was not compatible, since the PS5 only supports HDMI Forum VRR. That result is for a different monitor, so it doesn't settle the G51C's status.\n- **Samsung's claims:** Samsung says all common VRR formats supported for its Odyssey range, but this is general marketing and not a tested result for this model.\n- **User reports:** Several Best Buy reviewers say the G51C works with a PS5, including one who wrote that it can go up to 4k 120hz with ps5. These are anecdotal and don't confirm 1440p at 120Hz with VRR.\n\nTo get a definitive answer, check the \"PS5 Compatibility\" section on the RTINGS page for the S27CG51 directly.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"LG 27GS75Q-B PS5 1440p 120Hz works VRR not supported HDMI 2.0 review\"\n\nLinks: [{\"title\":\"27gr75q b\",\"url\":\"https://www.rtings.com/monitor/reviews/lg/27gr75q-b\"},{\"title\":\"Customer Ratings & Reviews\",\"url\":\"https://www.bestbuy.com/site/reviews/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/12224682?page=18\"},{\"title\":\"Customer Ratings & Reviews\",\"url\":\"https://www.bestbuy.com/site/reviews/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/12224682?page=14\"},{\"title\":\"27gs75q b\",\"url\":\"https://www.lg.com/uk/monitors/gaming/27gs75q-b/\"},{\"title\":\"1-1 of 1 Answer\",\"url\":\"https://www.bestbuy.com/site/questions/lg-ultragear-27-ips-led-180hz-1-ms-nvidia-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr-black/6575404/question/94d4d683-9b3c-3f1e-a0f3-b42b5a8d3d0f\"},{\"title\":\"1-1 of 1 Answer\",\"url\":\"https://www.bestbuy.com/site/questions/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/6575404/question/94d4d683-9b3c-3f1e-a0f3-b42b5a8d3d0f\"},{\"title\":\"Questions & Answers\",\"url\":\"https://www.bestbuy.com/site/questions/lg-ultragear-27-ips-led-180hz-1-ms-nvidia-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr-black/6575404\"},{\"title\":\"27gs75qn b\",\"url\":\"https://www.lg.com/uk/monitors/gaming/27gs75qn-b/\"},{\"title\":\"www.bestbuy.com\",\"url\":\"https://www.bestbuy.com/site/reviews/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/11064529?page=3\"},{\"title\":\"27” UltraGear™ QHD IPS gaming monitor | 180Hz, IPS 1ms (GtG), HDR10\",\"url\":\"https://lg.com/my/monitors/lg-27gs75q-b\"},{\"title\":\"www.bestbuy.com\",\"url\":\"https://www.bestbuy.com/site/reviews/lg-ultragear-27-ips-led-qhd-freesync-and-g-sync-compatible-monitor-with-hdr-displayport-hdmi-black/6401809?page=41\"},{\"title\":\"LG 27GS95QE-B  Monitor Review\",\"url\":\"https://www.rtings.com/monitor/reviews/lg/27gs95qe-b\"},{\"title\":\"Customer Ratings & Reviews\",\"url\":\"https://www.bestbuy.com/site/reviews/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/12224682?page=19\"},{\"title\":\"Appliances Presidents’ Day SaleEnds 2/25. Limited quantities. No rainchecks.Shop now\",\"url\":\"https://www.bestbuy.com/site/reviews/lg-ultragear-27-ips-led-180hz-1-ms-nvidia-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr-black/6575404?page=3\"},{\"title\":\"Questions & Answers\",\"url\":\"https://www.bestbuy.com/site/questions/lg-ultragear-27-ips-led-qhd-180hz-1ms-g-sync-compatible-and-amd-freesync-gaming-monitor-with-hdr10-hdmi-displayport-black/6575404?page=3\"},{\"title\":\"LG 27G610A-B  Monitor Review\",\"url\":\"https://www.rtings.com/monitor/reviews/lg/27g610a-b\"},{\"title\":\"lg ultragear 27gs75q b 180hz qhd ips\",\"url\":\"https://pcmonitors.info/lg/lg-ultragear-27gs75q-b-180hz-qhd-ips/\"},{\"title\":\"rtings.com\",\"url\":\"https://rtings.com/monitor/tools/compare/lg-27gp850-b-27gp83b-b-vs-lg-27gr75q-b/24452/44761\"},{\"title\":\"additional review notes\",\"url\":\"https://rtings.com/tv/discussions/DfDjSZc2jFmrKtVA/additional-review-notes\"}]\n\nThe search turned up mostly user reports and retailer Q&A, with no formal review that tests this exact setup.\n\n**Reports that VRR doesn't work:** Several Best Buy buyers say VRR fails on the PS5. One says this monitor is not compatible with PS5 VRR, and another says the monitor does not work with PS5 VRR mode contrary to what the LG rep's on best buy.com state. One reviewer reported that swapping cables and turning down to 120hz helped, though it's unclear whether that fixed VRR.\n\n**Conflicting claims:** A Best Buy answer from a seller-side responder argues the opposite. It says the PS5's HDMI 2.1 output bandwidth is indeed often cited as 32Gbps... this is typically sufficient for 1440p at 120Hz with VRR, and suggests using a \"Automatic\" and that your monitor's \"Game Mode\" setting. I'd weight this lower because it conflicts with multiple owner reports.\n\n**HDMI version:** This matters for the PS5 question. A Best Buy Q&A states that the model does not have HDMI 2.1 ports. They are HDMI Version 2.0 ports. LG's UK page, by contrast, advertises HDMI 2.1 features such as Variable Refresh Rate (VRR), which seems to refer to a different regional variant or is simply inaccurate.\n\n**Don't confuse with the 27GR75Q-B:** RTINGS reviews the sibling 27GR75Q-B, not the 27GS75Q-B, and says the Dell supports VRR with the PS5, and the LG doesn't. That review doesn't directly cover the 27GS75Q-B.\n\n**Bottom line:** The evidence leans toward VRR not working on the PS5 with this monitor, especially over HDMI 2.0. Owner reports are the most direct evidence, and the one contrary claim comes from a seller response. I didn't find a formal RTINGS-style test of the 27GS75Q-B specifically. Checking the firmware update page or testing with a certified cable may be worth it if you own one.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://laptopsking.com/products/samsung-odyssey-g5-ls27cg510emxue-27-165hz-2k-1ms-gaming-monitor-brand-new",
+      "prompt": "What is the exact product title, price, compare-at price, currency, stock status (sold out or available?), and warranty?"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 429 Too Many Requests.\nRetry-After: 60\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "laptopsking.com Samsung Odyssey G5 LS27CG510EMXUE 27\" 165Hz 2K price sold out",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"laptopsking.com Samsung Odyssey G5 LS27CG510EMXUE 27\" 165Hz 2K price sold out\"\n\nLinks: [{\"title\":\"32\\\" / 27\\\" Odyssey G5 G51C\",\"url\":\"https://www.samsung.com/lb/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510emxue\"},{\"title\":\"27\\\" Odyssey G5 G51C QHD 165Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/sg/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510eexxs\"},{\"title\":\"27\\\" Odyssey Gaming Monitor G5\",\"url\":\"https://www.samsung.com/ca/monitors/gaming/odyssey-g5-g55c-27-inch-165hz-curved-qhd-ls27cg550enxza\"},{\"title\":\"68.5 cm (27) Odyssey G5 QHD Flat Gaming Monitor with 180Hz refresh rate and AMD FreeSync\",\"url\":\"https://www.samsung.com/in/monitors/gaming/odyssey-g5-g51f-27-inch-180hz-qhd-ls27fg510ewxxl\"},{\"title\":\"27\\\" Odyssey G5 G51F QHD 180Hz Gaming Monitor\",\"url\":\"https://www.samsung.com/ca/monitors/gaming/odyssey-g5-g51f-27-inch-180hz-qhd-ls27fg510enxza\"},{\"title\":\"27\\\" Odyssey G5 G51C QHD 165Hz Gaming Monitor\",\"url\":\"https://ushl.samsung.com/sg/monitors/gaming/odyssey-g5-g51c-27-inch-165hz-freesync-qhd-ls27cg510eexxs\"},{\"title\":\"www.samsung.com\",\"url\":\"https://www.samsung.com/in/multistore/in_corporate/pd.LS27FG530EWXXL/\"},{\"title\":\"27\\\" G55C QHD Curved Gaming Monitor with 165Hz refresh rate\",\"url\":\"https://www.samsung.com/bd/monitors/gaming/odyssey-g5-g55c-27-inch-165hz-curved-qhd-ls27cg550ewxxl\"},{\"title\":\"27\\\" Odyssey G5 G50D QHD 180Hz Gaming Monitor\",\"url\":\"https://ushl.samsung.com/ca/monitors/gaming/odyssey-g5-g50d-27-inch-180hz-ips-qhd-ls27dg500enxza\"},{\"title\":\"HERO Deal+5% Extra\",\"url\":\"https://www.samsung.com/my/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg502eexxs/\"},{\"title\":\"27\\\" G5 Odyssey Gaming Monitor With 1000R Curved Screen\",\"url\":\"https://www.samsung.com/ph/monitors/gaming/odyssey-g5-27-inch-144hz-1ms-curved-lc27g55tqwexxp\"},{\"title\":\"samsung odyssey g5 ls27cg510ew 27 inch quad ppd1sva168gf\",\"url\":\"https://us.smartprix.com/monitors/samsung-odyssey-g5-ls27cg510ew-27-inch-quad-ppd1sva168gf\"},{\"title\":\"odyssey g5 g55c 27 inch 165hz curved qhd ls27cg552euxen\",\"url\":\"https://www.samsung.com/pk/monitors/gaming/odyssey-g5-g55c-27-inch-165hz-curved-qhd-ls27cg552euxen\"},{\"title\":\"68.5 cm (27) Odyssey G5 Gaming Monitor (2024) with IPS panel and 180 Hz refresh rate\",\"url\":\"https://www.samsung.com/in/monitors/gaming/odyssey-g5-g50d-27-inch-180hz-ips-qhd-ls27dg502ewxxl\"},{\"title\":\"5% Extra Rebate\",\"url\":\"https://www.samsung.com/my/monitors/gaming/odyssey-g5-g53f-27-inch-200hz-qhd-ls27fg530eexxs\"},{\"title\":\"68.5 cm (27) Odyssey G5 QHD Curved Gaming Monitor with 165Hz refresh rate\",\"url\":\"https://www.samsung.com/in/monitors/gaming/odyssey-g5-g55c-27-inch-165hz-curved-qhd-ls27cg550ewxxl\"}]\n\nI couldn't find any laptopsking.com listing for the Samsung Odyssey G5 LS27CG510EMXUE, so I can't confirm its price or stock status there.\n\nThe closest result is a price-tracker page for a related model, the Samsung Odyssey G5 LS27CG510EW, which shows it as out of stock, with a starting price of $179.04 in the United States. That is a different model suffix, so it may not match the EMXUE variant. Samsung's Singapore store also lists the 27\" G51C 165Hz QHD monitor (LS27CG510EEXXS), and some of its colour and skin options show \"Out Of Stock.\" Those pages are template-heavy, so the status shown may not be reliable.\n\nTo check the laptopsking listing directly, visit the product page and look for the current price and stock status.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796487600,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T11:58:22.777Z",
+     "received": "2026-12-05T12:01:58.215Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "claude",
+ "started": "2026-12-05T11:58:22.744Z",
+ "finished": "2026-12-05T12:01:58.241Z"
+}
