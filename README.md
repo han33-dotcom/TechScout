@@ -14,8 +14,8 @@ turn, and handles the money as exact decimals. *The model proposes; code decides
 
 ## Try it
 
-- **The TechScout page (hosted):** `https://18-199-4-148.sslip.io`. It asks for a passcode, which is given with the
-  course submission, not in this repository. Each conversation and day has a spend cap ([hosted demo](docs/hosted-demo.md)).
+- **The TechScout page (hosted):** `https://18-199-4-148.sslip.io`. It asks for a passcode, given at the top of
+  [GRADING.md](GRADING.md) and in the [demo guide](docs/demo.md). Each conversation and day has a spend cap ([hosted demo](docs/hosted-demo.md)).
 - **Locally:** `python -m app.scout.server` serves the same page at http://127.0.0.1:8010. It needs model and ledger
   settings (see [Run the scout](#run-the-scout)).
 - **Without any keys:** the offline test suite, the trace viewer and the result tables all run from committed files
@@ -38,7 +38,7 @@ and its status.
 | **Pass bar fixed in advance** ([#381](https://github.com/han33-dotcom/TechScout/issues/381)) | **Not met.** Rule T1 allowed no misleading answer; Scout Loop gave one (H03, an unsupported "Windows 11 Pro" claim) and Scout Orchestrator two. Both met the PASS-rate rules T2 and T3 ([verdict](docs/grading/acceptance-threshold.md#part-2-applied-to-holdout-20-after-308)) |
 | **Live check** ([#384](https://github.com/han33-dotcom/TechScout/issues/384)) | 39 sampled offers re-opened about 24 hours later: 38 matched the answer (97%, interval 87-100%); the one error was USD 0.01 ([results](acceptance/scout/eval-289/live-check/results.md)) |
 | **Sealed comparison** ([#610](https://github.com/han33-dotcom/TechScout/issues/610)), Scout against ChatGPT (strongest), Claude (strongest) and Same model alone | **No paired test supports "better than" in either direction**, so "Scout adds value beyond its model" is not supported. Scout made the most wrong claims on single requests (6 of 18). This result led to the Agentic engine ([results](acceptance/scout/comparison-610/grades/README.md)) |
-| **Agentic engine evaluation** ([#614](https://github.com/han33-dotcom/TechScout/issues/614), stage 2), 30 new sealed requests, six arms, graded blind | Safe answers (PASS or PARTIAL): Agentic engine 28 of 30 (79-98%); GPT-6.2 Sol in Codex at high effort 20, GPT-6.1 Terra 17, GPT-6 Luna 17, Claude Fable 5.2 9, LebTech Volt 5. **Better than each of the five by the test fixed before the run**; the closest is GPT-6.2 Sol (Holm p 0.02, difference +10% to +47%). "Safe" became the claim measure after stage 1's results, before any stage 2 request existed ([results](acceptance/scout/agentic-experiment/stage-2/RESULTS.md), [protocol](acceptance/scout/agentic-experiment/PROTOCOL.md)) |
+| **Agentic engine evaluation** ([#614](https://github.com/han33-dotcom/TechScout/issues/614), stage 2), 30 new sealed requests, six arms, graded blind | Safe answers (PASS or PARTIAL): Agentic engine 28 of 30 (79-98%); GPT-6.2 Sol in Codex at high effort 20, GPT-6.1 Terra 17, GPT-6 Luna 17, Claude Fable 5.2 9, LebTech Volt 5. **Better than each of the five by the test fixed before the run**; the closest is GPT-6.2 Sol (Holm p 0.02, difference +10% to +47%). "Safe" became the claim measure after stage 1's results, before any stage 2 request existed. On strict PASS it had 15 of 30 against 1 to 9, but there the test does not show it better than GPT-6.2 Sol alone: its clear gain is fewer wrong claims (1 item against 8) ([strict](acceptance/scout/agentic-experiment/stage-2/strict.md), [results](acceptance/scout/agentic-experiment/stage-2/RESULTS.md), [protocol](acceptance/scout/agentic-experiment/PROTOCOL.md)) |
 
 How the design got here, from a rules controller to the Agentic engine, and why each step was taken:
 [design history](docs/design-history.md).

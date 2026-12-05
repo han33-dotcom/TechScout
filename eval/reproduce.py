@@ -366,6 +366,38 @@ def failure_case(stream=sys.stdout) -> int:
     return 1
 
 
+AGENTIC_FAILURE_TESTS = (
+    ('A3', 'tests.test_agentic_failures.CheckerRefusesTests',
+     'the checker refuses a draft three times: failed picks are dropped, the checked one stays'),
+    ('H1', 'tests.test_agentic_failures.PageFailureTests',
+     'a timeout after tools spent money, then "try again": each call booked once, no card, the next turn works'),
+)
+
+
+def agentic_failure_case(stream=sys.stdout) -> int:
+    """The Agentic engine's Failure Matrix rows A3 and H1 (docs/failure-matrix.md), through their own offline tests."""
+    import unittest
+    from unittest import mock
+    for p in (ROOT, ROOT / 'tests'):
+        if str(p) not in sys.path:
+            sys.path.insert(0, str(p))
+    keys = {k: '' for k in OFFLINE_ENV_DROP if k != 'TEST_DATABASE_URL'}
+    bad = 0
+    with mock.patch.dict(os.environ, keys):
+        for k in keys:
+            os.environ.pop(k)
+        for row, name, what in AGENTIC_FAILURE_TESTS:
+            suite = unittest.defaultTestLoader.loadTestsFromName(name)
+            log = io.StringIO()
+            outcome = unittest.TextTestRunner(stream=log, verbosity=0).run(suite)
+            ok = outcome.wasSuccessful() and outcome.testsRun > 0
+            bad += not ok
+            print(f'{"PASS" if ok else "FAIL"} Agentic engine row {row} ({outcome.testsRun} tests): {what}', file=stream)
+            if not ok:
+                print(log.getvalue(), file=stream)
+    return 1 if bad else 0
+
+
 # ----------------------------------------------------------------------------------------------- main --
 
 def main(argv=None) -> int:
@@ -374,7 +406,7 @@ def main(argv=None) -> int:
     ap.add_argument('--only', action='append', choices=sorted(BY_NAME), metavar='NAME',
                     help='run only this check (repeatable); see --list')
     ap.add_argument('--list', action='store_true', help='show the checks and exit')
-    ap.add_argument('--failure', action='store_true', help='run Failure Matrix row F5 end to end')
+    ap.add_argument('--failure', action='store_true', help='run Failure Matrix row F5 (Scout) and rows A3 and H1 (Agentic engine) end to end')
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
@@ -385,7 +417,9 @@ def main(argv=None) -> int:
                   + ', '.join(f for _, f in c.files))
         return 0
     if args.failure:
-        return failure_case()
+        first = failure_case()
+        print('', flush=True)
+        return first or agentic_failure_case()
     names = args.only or [c.name for c in CHECKS]
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)

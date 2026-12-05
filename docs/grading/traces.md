@@ -211,8 +211,7 @@ unsupported claims, card rules and the graders' notes. For the apps it also list
 
 **What these records hold and what they do not.** The exported transcripts keep the reply, its links, the times, the
 cost and two numbers per send: `rounds` (code's checks of the draft; 1 means the first draft passed) and `forced`.
-They do not keep the agent's tool calls or the checker's messages. Those are in the runner's own records, which were
-not committed. What code decided is still visible in the reply: code writes every line under "Checked on the shop
+The tool calls are in the runner's own records, now committed in [`stage-1/records/agentic/`](../../acceptance/scout/agentic-experiment/stage-1/records/agentic/) and [`stage-2/records/agentic/`](../../acceptance/scout/agentic-experiment/stage-2/records/agentic/): for every send, the order of tool calls (each tool's name and whether it succeeded) and every model call with its time and cost. They do not keep the tools' arguments or the checker's messages. What code decided is still visible in the reply: code writes every line under "Checked on the shop
 pages", with the price label, stock and condition it accepted, and only for pages opened in that turn
 ([`verify.render`](../../experiments/agentic/verify.py)).
 
@@ -263,7 +262,8 @@ built.
 
 ### Limits of these traces
 
-- The agent's tool calls, its intermediate drafts and the checker's refusals are not in the committed records. The
-  traces show what code let through, not what it stopped.
+- The order of tool calls and each model call are in the committed run records; the tools' arguments, the agent's
+  intermediate drafts and the checker's refusal messages are not. The traces show what code let through, not what it
+  stopped.
 - Grades are by models (Gemini 4 Carbon and Grok 4.7, Qwen4 Max as tie-break), not by people.
 - `tests/test_agentic_trace.py` checks the reader on a made-up transcript and on S06's committed record.

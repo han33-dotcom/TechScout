@@ -3,7 +3,7 @@
 # Agentic experiment, stage 2: how the run went
 
 How [Amendment 7](../PROTOCOL.md) was carried out, with every departure. The runners, arms and settings are stage 1's
-([stage 1 README](../stage-1/README.md)). The experiment's code is unchanged since `c900517`, and LebTech ran with the
+([stage 1 README](../stage-1/README.md)). The experiment's code is unchanged since `c900517` (as run; three checker fixes were added on main afterwards, #701 and #704), and LebTech ran with the
 fixed driver (`bf6da22`). Results: [RESULTS.md](RESULTS.md).
 
 ## The run
@@ -54,3 +54,5 @@ No call is made:
 python -m eval.agentic_stage2_test acceptance/scout/agentic-experiment/stage-2/grades.json \
     --items Documents/techscout-sealed/agentic-2/items.json --out table.md
 ```
+
+Run records: [`records/agentic/`](records/agentic/) holds the Agentic engine's runner records for each item (tool-call order, model calls with time and cost, check rounds), added 5 Dec 2026 from the run folder.

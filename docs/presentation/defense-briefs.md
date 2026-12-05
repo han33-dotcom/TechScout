@@ -1,3 +1,5 @@
+> Written for the 5 Dec 2026 defense, before the final results. The final results and argument are in the [report](../report.md).
+
 # Individual defense briefs
 
 **Status: skeleton ([#397]).** Each member is scored on their own contribution, their command of one

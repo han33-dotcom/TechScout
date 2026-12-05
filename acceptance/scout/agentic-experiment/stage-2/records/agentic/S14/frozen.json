@@ -1,0 +1,21 @@
+{
+ "commit": "4fabea21a201441a5681895e049e75c7ef82d9ca",
+ "items_sha256": "7098e3204cde8fbc7a3c84e53772a8cf0857de20fb97febd30a80267e2b8c62c",
+ "ids": [
+  "S14"
+ ],
+ "catalog_run": "20261204T011819Z-f46b27",
+ "settings": {
+  "model": "openai/gpt-6.2-sol",
+  "provider": "openai",
+  "effort": "medium",
+  "turn_seconds": 120.0,
+  "soft_seconds": 75.0,
+  "max_tool_calls": 20,
+  "max_web_searches": 2,
+  "max_lebtech": 6,
+  "rounds": 3,
+  "turn_usd": "0.80",
+  "prompt_sha256": "e3d405aa273c972e40f3f6d196653130ac0bfe5cf7ad7b74350c7aca0258e94e"
+ }
+}

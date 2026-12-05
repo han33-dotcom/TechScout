@@ -48,3 +48,5 @@ items, so code does it: one headless Chromium page per item, opened fresh, kept 
   runs end.
 - **The free dry run** (`dry`) uses fake ChatGPT, Claude and experiment replies with the real LebTech advisor and link
   reader, on made-up development items only.
+
+Run records: [`records/agentic/`](records/agentic/) holds the Agentic engine's runner records for each item, added 5 Dec 2026 from the run folder.

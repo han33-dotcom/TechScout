@@ -62,4 +62,4 @@ Item by item, with the test's full output: [table.md](table.md).
 - [`transcripts/`](transcripts): the 180 answers.
 - [`grades.json`](grades.json): every grade with its graders' marks.
 - [`table.md`](table.md): item by item, and the test.
-- The sealed items stay in `Documents/techscout-sealed/agentic-2/` (SHA-256 `7098e320…c62c`).
+- The sealed items stay in `Documents/techscout-sealed/agentic-2/` (SHA-256 `7098e320…c62c`). *(Note added 5 Dec 2026: they are now committed as [`sealed-items.json`](sealed-items.json), same hash.)*

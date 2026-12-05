@@ -1,3 +1,5 @@
+> Written for the 5 Dec 2026 defense, before the final results. The final results and argument are in the [report](../report.md).
+
 # Talk outline (10 minutes, Saturday 5 December)
 
 **Status: outline ([#397]).** Ten minutes for the team, then up to five minutes of questions. The order
