@@ -202,7 +202,7 @@ def hand_sample(rows: list[dict], seed: int = c610.SEED) -> list[str]:
 
 # ---------------------------------------------------------------- live graders --------------------
 
-def live_graders(tag: str, seconds: float = TIMEOUT_SECONDS) -> dict[str, gb.Grader]:
+def live_graders(tag: str, seconds: float = TIMEOUT_SECONDS, max_output_tokens: int = MAX_OUTPUT_TOKENS) -> dict[str, gb.Grader]:
     """OpenRouter graders, each call in its own buyer job in the shared ledger (reserve, then settle). ``seconds``
     above the provider's 60 s cap lifts that cap in this process only: Scout's own calls are not affected."""
     from app.accounting import Ledger
@@ -225,7 +225,7 @@ def live_graders(tag: str, seconds: float = TIMEOUT_SECONDS) -> dict[str, gb.Gra
         return post_json(endpoint, key, payload, seconds=read_seconds or seconds,
                          headers={'X-OpenRouter-Metadata': 'enabled'}, parse_float=Decimal)
     for name, spec in GRADERS.items():
-        settings = route_settings(spec)
+        settings = route_settings(spec, max_output_tokens)
         timed = functools.partial(client, endpoint=settings.endpoint)
         timed.accepts_read_seconds = True
         provider = OpenRouterProvider(settings, client=timed)
@@ -248,7 +248,7 @@ def live_graders(tag: str, seconds: float = TIMEOUT_SECONDS) -> dict[str, gb.Gra
     return out
 
 
-def route_settings(spec: dict):
+def route_settings(spec: dict, max_output_tokens: int = MAX_OUTPUT_TOKENS):
     from app.openrouter import OpenRouterConfig
     families = {s['model'].split('/')[0] for s in GRADERS.values()}
     if len(families) != 3 or {'openai', 'anthropic'} & families:
@@ -256,7 +256,7 @@ def route_settings(spec: dict):
     route = dict(model=spec['model'], provider=spec['provider'], rates=dict(spec['rates'], request='0'),
                  supported_parameters=['max_tokens', 'response_format', 'structured_outputs', 'reasoning'])
     return OpenRouterConfig(enabled=True, purpose='buyer', routes=(route,), data_collection='deny', effort=spec['effort'],
-                            max_input_tokens=MAX_INPUT_BYTES, max_output_tokens=MAX_OUTPUT_TOKENS,
+                            max_input_tokens=MAX_INPUT_BYTES, max_output_tokens=max_output_tokens,
                             prompt_version='rubric-comparison', pricing_checked_on=PRICING_CHECKED_ON)
 
 
@@ -328,6 +328,8 @@ def main(argv=None) -> int:
             s.add_argument('--max-usd', type=Decimal, required=True)
             s.add_argument('--already-usd', type=Decimal, required=True)
             s.add_argument('--live', action='store_true', help='really pay the graders (needs a yes first)')
+            s.add_argument('--max-output-tokens', type=int, default=MAX_OUTPUT_TOKENS, choices=range(MAX_OUTPUT_TOKENS, 16001),
+                           metavar=f'{MAX_OUTPUT_TOKENS}..16000', help='per grader call; more is a recorded departure')
             s.add_argument('--timeout-seconds', type=float, default=TIMEOUT_SECONDS,
                            help=f'per grader call (default {TIMEOUT_SECONDS}; more is a recorded departure, at most {LONGEST_SECONDS})')
     args = ap.parse_args(argv)
@@ -364,7 +366,7 @@ def main(argv=None) -> int:
         print('Nothing was graded: --live was not given.')
         return 0
     spend = Spend(limit, out / 'spend.jsonl')
-    rows = run(dossiers, live_graders(secrets.token_hex(3), args.timeout_seconds), instructions=instructions, cache=Cache(out / 'cache.jsonl'),
+    rows = run(dossiers, live_graders(secrets.token_hex(3), args.timeout_seconds, args.max_output_tokens), instructions=instructions, cache=Cache(out / 'cache.jsonl'),
                spend=spend)
     save(out, rows, spend)
     print(dict(Counter(r['decided_by'] for r in rows)), f'known ${spend.known}, uncertain ${spend.uncertain}',
