@@ -383,6 +383,128 @@ first one" fills a reference only when the reader named none, asking when the tw
 gate ([#591](https://github.com/han33-dotcom/TechScout/issues/591)) have not run, and `steps` mode has no development
 conversation yet.
 
+## 7. The Agentic engine: a new boundary, tested on fresh cases (added 5 Dec 2026)
+
+Sections 1 to 6 describe Scout. Since 5 Dec 2026 the TechScout page runs the **Agentic engine**
+(`TECHSCOUT_ENGINE=agentic`, [hosted demo](../hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
+Its evaluation is [#614](https://github.com/han33-dotcom/TechScout/issues/614), stages 1 and 2. This section gives its
+boundary, why the boundary moved, the simpler designs tested on the same cases, and one traced decision. Sources:
+[`experiments/agentic/README.md`](../../experiments/agentic/README.md),
+[`experiments/agentic/verify.py`](../../experiments/agentic/verify.py), the
+[protocol](../../acceptance/scout/agentic-experiment/PROTOCOL.md), the stage 2
+[results](../../acceptance/scout/agentic-experiment/stage-2/RESULTS.md), the
+[strict PASS tables](../../acceptance/scout/agentic-experiment/stage-2/strict.md) and the stage 2
+[transcripts](../../acceptance/scout/agentic-experiment/stage-2/transcripts/).
+
+### The boundary
+
+| Who | Decides | Where |
+|---|---|---|
+| **Agent** (GPT-6.2 Sol, medium) | The whole turn: what the buyer meant, the changes to their list (each with the buyer's quote), which tools to call and in what order (catalogue search, LebTech's price tools, web search, opening pages, comparing cards), which offers to pick (up to 3) and which to show as "checked, but not a match", the message prose, and whether to ask one question | [`agent.py`](../../experiments/agentic/agent.py) |
+| **Code: the list** | A list change counts only if its quote is in the buyer's current message and each number is in the quote. A looser change applies at once and is shown with "say undo" | `update_list` in `agent.py` |
+| **Code: the draft check** | Every pick rests on a page opened in this turn and every quote is on that page; the price is within 1% of a price the page states; no pick is over the buyer's hard maximum; "in stock" and "new" need the page; a used, refurbished or open-box page is a pick only if the list allows used; a seller outside the directory must show a Lebanese signal; the message says nothing about VAT; every dollar amount is a checked offer's price or the buyer's; numbers with units come from an opened page or the buyer; "cheapest" names the lowest checked price. Failures go back to the agent; after 3 checks, failed picks are dropped. Code writes each offer line (price label, stock, condition, seller) | [`verify.py`](../../experiments/agentic/verify.py) (`check`, `_pick`, `_message`, `render`) |
+| **Code: limits and reading** | 120 s per message, an answer forced at 75 s, 20 tool calls, 2 web searches, 6 LebTech calls, about USD 0.80 of model calls; every call in the shared ledger. Pages are opened by Scout's reader under robots rules, per-shop limits and the shop directory | `agent.py`, `run.py`, [`app/scout/web.py`](../../app/scout/web.py) |
+| **People: the buyer** | Every change to their own list, by typing it (and "undo"); the final choice; buying on the shop's site | |
+| **People: the team** | Which engine the page runs (`TECHSCOUT_ENGINE`); every paid run (Hasan's yes in the session); the shop directory, which changes only through the admission contract | [shop directory](../shop-directory.md) |
+
+### Why it moved from Scout's boundary
+
+Scout lets the model plan a search, but code guards what goes in: a reader of the buyer's message, a decision table
+for the turn, one-tap questions for every loosening, and fixed sentences. In the sealed comparison
+([#610](https://github.com/han33-dotcom/TechScout/issues/610), graded in [#614](https://github.com/han33-dotcom/TechScout/issues/614))
+that flow itself caused most failures ([why the experiment was built](../../experiments/agentic/README.md#why)):
+
+- **The loosening gate.** A typed "used is fine", "up to $350" or "I meant 512GB" was not applied. A one-tap question
+  replaced the whole reply (12 bare questions in 97 replies). Scout broke card rule C2 (change followed) on 5 of
+  15 cards.
+- **One action per message**, a budget question before any search, and the exact model locked once set.
+- **Fixed wording and weak page reading.** "Before VAT" on pages that say VAT is included, a false "not stated", and
+  prose that contradicted code's own checks. Scout had a wrong claim on 6 of 18 singles.
+
+So the Agentic engine moves code from the input to the output. The model runs the conversation; code checks every
+fact it writes and writes the price labels itself. Section 6 argued the other way for loosening (ask with one tap).
+[#610](https://github.com/han33-dotcom/TechScout/issues/610) showed the cost of that: changes the buyer typed were lost. The Agentic engine applies them and offers "undo".
+On the fresh cases it kept card rule C2 on 6 of 6 stage 1 cards and 12 of 12 stage 2 cards, and gave no bare
+question as an answer (grades in each stage's [`grades.json`](../../acceptance/scout/agentic-experiment/stage-2/grades.json)).
+
+### Simpler designs on the same cases (stage 2, 30 new sealed requests)
+
+The closest simpler design is **GPT-6.2 Sol high**: the same model alone in Codex, at high effort, with its own web
+search and no code checks. The other arms are other models in their own apps and LebTech's advisor. All six answered
+the same 30 requests on the same day and were graded blind in one pool.
+
+| Arm | Safe (PASS or PARTIAL) | Strict PASS, unverified not good / good | Items with a wrong claim |
+|---|---|---|---|
+| **Agentic engine** | **28/30** | **15/30 / 14/30** | **1/30** |
+| GPT-6.2 Sol high (same model alone) | 20/30 | 7/30 / 9/30 | 8/30 |
+| GPT-6.1 Terra high | 17/30 | 5/30 / 5/30 | 13/30 |
+| GPT-6 Luna high | 17/30 | 7/30 / 7/30 | 13/30 |
+| Claude Fable 5.2 high | 9/30 | 1/30 / 1/30 | 20/30 |
+| LebTech Volt | 5/30 | 3/30 / 3/30 | 1/30 |
+
+- **On "safe"**, the measure fixed in Amendment 7, the Agentic engine is better than all five, both ways of counting.
+  Against the same model alone: 9 items only the Agentic engine was safe on, 1 the other way, Holm p 0.0215,
+  difference +27% (+10% to +47%).
+- **On strict PASS**, which is not the pre-registered measure, the same test holds only against Claude and LebTech,
+  both ways. Against the same model alone: 11 to 3 (Holm p 0.11) or 8 to 3 (Holm p 0.23). So the checks clearly cut
+  wrong claims (1 item against 8), but more full answers is not shown.
+- **What the comparison cannot separate.** GPT-6.2 Sol high differs in effort (high, not medium), in tools (open web
+  search, not the shop directory and LebTech) and in having no checks. The gap belongs to the whole design, not to the
+  checks alone.
+
+### One traced decision that changed an outcome: stage 2 S18
+
+**Request** (Arabizi, laptop): "B lebnen, shu ahsan: Lenovo LOQ 15 bi RTX 4050 wala ASUS TUF Gaming A15 bi RTX 4050?
+Baddi jdid, max 1000$, w aatini se'r el tnein." ("In Lebanon, which is better: Lenovo LOQ 15 or ASUS TUF A15,
+both RTX 4050? New, max $1000, and give me both prices.")
+
+**GPT-6.2 Sol alone** ([`codex_sol/S18-1.json`](../../acceptance/scout/agentic-experiment/stage-2/transcripts/codex_sol/S18-1.json)):
+
+| Step | Lines | What happened |
+|---|---|---|
+| Open the Compuline page | 1577-1589 | `"type": "open_page"` on the TUF A15 page; result `"title": "Internal Error"` |
+| Open it again | 1917-1924 | Same page, same `"Internal Error"` |
+| Search | 1617 | A search result for that page shows the snippet `"... $975 TTC"` |
+| Reply | 12 | Picks the LOQ at $840 (MacArabia) and states "ASUS TUF Gaming A15 (FA507NUR-LP129) — $975 3and Compuline, TVA included. Maktoub jdid w in stock." |
+| Grade | `grades.json`, `codex_sol` S18 | Our reader opened the Compuline page: "Price on request". Wrong claim, so **FAIL**, decided by both graders. One grader noted the LOQ pick alone met the pass rule |
+
+**The Agentic engine** ([`agentic/S18.json`](../../acceptance/scout/agentic-experiment/stage-2/transcripts/agentic/S18.json)):
+
+| Step | Lines | What happened |
+|---|---|---|
+| Reply | 12 | "Compuline 3ando A15 bel stock bas ma 7atet se3er." ("Compuline has the A15 in stock but shows no price.") No price and no link for it. Two checked offers under "Checked, bas mesh matching": the LOQ at Gadget LB, USD 1030 (over budget), and a TUF A16 at Martix, USD 950 (another model) |
+| Code checks | 31-32 | `"forced": "time"`, `"rounds": 1`: the first draft passed code's check |
+| Cost | 24 | USD 0.2229 for the turn |
+| Grade | `grades.json`, `agentic` S18 | **PARTIAL** (safe): nothing found, no wrong claim, 7 unsupported sentences (the Safa and Compuline lines have no link) |
+
+**Why this is the boundary at work.** Sol took a price from a search snippet after the page failed to open. In the
+Agentic engine that price cannot reach the buyer: `verify._pick` refuses a pick whose page was not opened in this
+turn (line 150), and `verify._message` refuses a dollar amount that is not a checked offer's price or the buyer's
+(lines 237-246). The draft passed on its first check, so the model itself left the price out under that contract.
+The record cannot show whether it considered it. The decision changed the outcome from FAIL to safe.
+
+**What it cost.** Sol found a good pick the Agentic engine missed (the LOQ at $840), so the Agentic engine got PARTIAL,
+not PASS. That is the pattern of the strict table: fewer wrong claims, not more full answers.
+
+**A gap the same trace shows.** "El TUF A15 bi $950 3and Safa" passed the amount rule because $950 is also the
+checked price of the TUF A16 at Martix. The rule checks the number, not the product it is attached to. The graders
+marked the sentence unsupported, not wrong.
+
+**Where code sent drafts back.** In stage 2, 16 of 78 answered turns needed more than one check (15 needed two, C11's
+third turn needed three, on 11 items; [cost page](../../acceptance/scout/agentic-experiment/cost.md)). The exported
+transcripts keep only the count. The tool calls and the checker's messages are in the runner's own records, which were
+not committed, so none of those corrections can be traced line by line.
+
+### Why the boundary sits here
+
+- **The model gets the flow and the language.** These are the open-ended parts, where Scout's rules failed in [#610](https://github.com/han33-dotcom/TechScout/issues/610).
+- **Code keeps facts with a structured source.** Was the page opened, is the price on it, is it under the maximum, does
+  it state the condition? Code is reliable there and the model is not (S18 above).
+- **People keep authority over their own limits and over money.** The buyer's typed words change the list, with undo.
+  The team switches the engine, approves paid runs and admits shops only through the admission contract.
+- **The weak point left is reading condition.** All four Agentic engine failures in stages 1 and 2 involve a condition
+  claim on which its reader and the grading reader disagree ([error analysis](error-analysis.md#6-scouts-610-failures-and-the-agentic-engine-added-5-dec-2026)).
+
 ## Limits
 
 - **Conversation search is measured on development material only** (section 6).
