@@ -54,7 +54,7 @@ class ProviderHttpTests(unittest.TestCase):
     def test_a_slow_to_start_reply_within_the_deadline_succeeds(self):
         start = time.monotonic()
         body = post_json(ENDPOINT, 'k-123', {}, transport=Quiet(.6), seconds=2)
-        self.assertGreaterEqual(time.monotonic() - start, .6)
+        self.assertGreaterEqual(time.monotonic() - start, .55)  # Windows' clock ticks every 16 ms
         self.assertEqual(body['answer'], 'ok')
 
     def test_a_reply_past_the_deadline_fails_at_the_deadline(self):
