@@ -78,8 +78,7 @@ class PinnedFile(unittest.TestCase):
                 self.assertEqual([s.shop_id for s in shop_dir.load()], ['alpha', 'beta'])
 
 
-LOCKS = ('acceptance/scout/run-lock.json', 'acceptance/scout/eval-20/run-lock.json',
-         'acceptance/scout/eval-289/run-lock.json')
+LOCKS = ('acceptance/scout/eval-20/run-lock.json', 'acceptance/scout/eval-289/run-lock.json')
 
 
 def in_history(commit: str) -> bool:

@@ -359,9 +359,9 @@ Conversation search (checked on `main` at `35e63c5`, 3 Dec 2026):
 16. **R16. The reader can misread a stricter change.** A stricter change applies at once (a lower maximum, a
     rejection, a hard need), so a misreading can hide suitable offers until the buyer undoes it; each applied change
     is shown with Undo. It never loosens the list (T21). On the 60 visible reader-test messages the reader made no
-    such error ([development runs](../acceptance/scout/reader-583/development-runs.md)); the sealed half has not run.
+    such error ([development runs](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/acceptance/scout/reader-583/development-runs.md)); the sealed half has not run.
 17. **R17. A later search's summary is model-written.** It passes the same amount and claim checks as a single
-    search, so R1, R2 and R4 apply to it. The [live development conversations](../acceptance/scout/reader-583/development-conversations-runs/2026-12-03/README.md)
+    search, so R1, R2 and R4 apply to it. The [live development conversations](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/acceptance/scout/reader-583/development-conversations-runs/2026-12-03/README.md)
     of [#592](https://github.com/han33-dotcom/TechScout/issues/592) showed an iPhone 16 Pro Max
     offered for "iPhone 16" in one run, and a summary naming another model as an alternative in words. Code-written
     replies (refines, answers, choices) are not affected.

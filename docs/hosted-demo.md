@@ -167,7 +167,7 @@ Since 3 Dec the hosted TechScout page runs searches with `TECHSCOUT_SCOUT_MESSAG
 search unchanged and adds one, so the route reads them from its prompt cache instead of paying for them again. The
 words sent to the model, the tools, the checker and the page are the same; a run made this way has
 `"messages": "append"` in its record. On the development requests it cut settled model spend by 44.3% with the same
-statuses ([figures](../acceptance/scout/caching-412/README.md#follow-up-3-dec-appended-messages-measured-on-development-requests)).
+statuses ([figures](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/acceptance/scout/caching-412/README.md#follow-up-3-dec-appended-messages-measured-on-development-requests)).
 It was measured on development requests only: the evaluated configuration is one message, so a run for an
 evaluation that must match it needs the switch off.
 
@@ -302,7 +302,7 @@ the shared ledger, and every ledger write first locks one row. Three rules follo
 - **Never read the whole ledger while the page is in use.** `Ledger.snapshot()` holds that row's lock while
   it downloads every entry (175,000 rows, about 150 MB on 3 Dec). From a laptop that took over five minutes,
   and a buyer's search on the page waited that long, then ended with "could not finish its review in time".
-  Read single jobs instead (`Ledger.job_attempts(job_id)`, as `eval/cache_share_412.py` does), or query the
+  Read single jobs instead (`Ledger.job_attempts(job_id)`, as `eval/cache_share_412.py` did), or query the
   `accounting_entries` table with a plain `SELECT`, which takes no lock.
 - **The page holds one pool of ledger connections.** Its ledger login allows 10 connections. Until 3 Dec the
   page opened a new pool for every search and every buyer message and left the old ones to Python's cycle

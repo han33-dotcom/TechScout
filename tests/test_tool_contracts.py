@@ -1,4 +1,4 @@
-"""docs/grading/tool-contracts.md (#386) checked against the code, so the contract page cannot drift.
+"""docs/tool-contracts.md (#386) checked against the code, so the contract page cannot drift.
 
 The page marks its contract tables with HTML comments (``<!-- tools -->``, ``<!-- error-codes -->``,
 ``<!-- fields:NAME -->`` ... ``<!-- /... -->``). Each check reads the backticked names in a table's first column
@@ -27,7 +27,7 @@ from tests.test_scout import ALPHA, BETA, GAMMA, web
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # noqa: F401 - no real var/scout-catalog
 
 ROOT = Path(__file__).resolve().parents[1]
-DOC = ROOT / 'docs' / 'grading' / 'tool-contracts.md'
+DOC = ROOT / 'docs' / 'tool-contracts.md'
 SCOUT = ROOT / 'app' / 'scout'
 
 

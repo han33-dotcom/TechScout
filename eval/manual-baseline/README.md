@@ -59,7 +59,7 @@ reported with the results.
 
 - **It is how buyers shop.** A buyer looking for a phone checks the two or three shops that come to mind,
   for about a minute each, and buys from the cheapest of those (Hasan's stated habit above; the
-  workflow in [user and workflow](../../docs/grading/user-and-workflow.md), #380). A 10-minute open
+  workflow in [user and workflow](../../docs/user-and-workflow.md), #380). A 10-minute open
   search across Google and every shop is more effort than a buyer makes, so it would measure a
   diligent researcher, not today's practice.
 - **It is the alternative TechScout claims to beat.** #380's price-spread evidence shows that the

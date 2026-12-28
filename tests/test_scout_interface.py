@@ -4,7 +4,7 @@ Every test drives the demo page's own endpoint (``POST /api/runs``, then ``GET /
 ends) with the real scout agent loop and code checker, synthetic shops over a mock transport and a scripted
 model. ``MalformedModelResponse`` uses the real OpenRouter adapter over a fake wire, booking in a fixture
 ledger. No network, retailer, live ledger, catalogue database or paid model is used, and no scout code is
-changed. ``DemoPageExample`` is the tool call and reply quoted in docs/grading/tool-contracts.md.
+changed. ``DemoPageExample`` is the tool call and reply quoted in docs/tool-contracts.md.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from tests.test_scout import isolate_catalogue_cache as setUpModule  # noqa: F40
 from tests.test_scout_catalogue_first import Folder
 from tests.test_scout_server import SAME, wait
 
-DOC = Path(__file__).resolve().parents[1] / 'docs' / 'grading' / 'tool-contracts.md'
+DOC = Path(__file__).resolve().parents[1] / 'docs' / 'tool-contracts.md'
 REQUEST = 'New black Sony WH-CH520 headphones'
 ROW = dict(title='Sony WH-CH520 Wireless Headphones', url=ALPHA_URL, price='99.00', price_min='99.00', currency='USD',
            available=True, platform='shopify')   # the catalogue snapshot's out-of-date price

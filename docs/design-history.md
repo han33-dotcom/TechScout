@@ -76,10 +76,10 @@ Agentic engine moves code's checks to the end of the turn.
 - **What we measured.** On the frozen 20 under v1's protocol: 0 of 10 full answers; 2 of 10 had every stated fact
   evidenced. On the six reserved requests: 3 of 6. A later review found that the frozen 20 had leaked into the prompt
   and the tests, so those are regression numbers, not held-out ones
-  ([corrections](../acceptance/scout/README.md#corrections-and-current-rule-28-november)).
+  ([corrections](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/acceptance/scout/README.md#corrections-and-current-rule-28-november)).
 - **Why we moved on.** Scout found and verified listed prices well, but still could not prove delivery fees and VAT,
   which shops rarely publish.
-- **Where.** [`acceptance/scout/heldout/`](../acceptance/scout/heldout/) (history).
+- **Where.** [`acceptance/scout/heldout/`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/acceptance/scout/heldout) (history).
 
 ## 5. Buyer contract v2 (28 Nov): a scope change
 
@@ -104,7 +104,7 @@ Agentic engine moves code's checks to the end of the turn.
   price most often; Scout Pipeline + Catalogue sent shops 19 requests per buyer request instead of 70.
 - **Why we did not stop there.** Fifteen requests and one run each: a difference of one or two is noise, and the
   checker was changed right after ([#273](https://github.com/han33-dotcom/TechScout/issues/273)). The catalogue idea was kept for Scout's search.
-- **Where.** [`acceptance/scout/flow-comparison/`](../acceptance/scout/flow-comparison/results.md) (history).
+- **Where.** [`acceptance/scout/flow-comparison/`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/acceptance/scout/flow-comparison/results.md) (history).
 
 ## 7. Three variants, two models ([#272](https://github.com/han33-dotcom/TechScout/issues/272), 28-29 Nov)
 
@@ -124,7 +124,7 @@ Agentic engine moves code's checks to the end of the turn.
   with five baselines, all graded blind in one shuffled pool. Scout Loop 17 PASS of 20, Scout Orchestrator 15; the
   best baseline 3 ([tables](../acceptance/scout/eval-289/grades/tables.md#holdout-20-fresh-the-headline)). A second
   pass gave 16 and 14. The pass bar fixed in advance was **not met**: rule T1 allowed no misleading answer, and Scout
-  Loop gave one, Scout Orchestrator two ([verdict](grading/acceptance-threshold.md#part-2-applied-to-holdout-20-after-308)).
+  Loop gave one, Scout Orchestrator two ([verdict](acceptance-threshold.md#part-2-applied-to-holdout-20-after-308)).
 - **What we chose and why.** Scout Loop, on 30 Nov-1 Dec. It led in both passes, was faster (41 s against 49 s
   median) and had fewer misleading answers, but **the lead is not significant** (McNemar p = 0.45 over 40 paired runs).
   Scout Orchestrator was about 40% cheaper per run; one more wrong answer costs a buyer more than that saving
@@ -136,15 +136,15 @@ Agentic engine moves code's checks to the end of the turn.
 
 - **Fixes.** The holdout failures were grouped by cause and fixed ([#365](https://github.com/han33-dotcom/TechScout/issues/365)). On a sealed new set of 16 requests ([#481](https://github.com/han33-dotcom/TechScout/issues/481)),
   the first blind run found new problems; the fix-forward rerun showed each fix did its job on the requests that
-  exposed it, but it is not blind ([error analysis](grading/error-analysis.md)).
+  exposed it, but it is not blind ([error analysis](error-analysis.md)).
 - **Conversation.** On 2 Dec the team decided that a search is a back-and-forth with the buyer, as in ChatGPT, not
   one request and one report ([#579](https://github.com/han33-dotcom/TechScout/issues/579),
   [conversation design](conversation-design.md)). The turn mode went from a one-step table, to a multi-step run
   (`steps`), to `hybrid` (code answers simple reactions about shown cards; the model takes everything that needs
   judgment), each chosen on development conversations with pass rules fixed before the runs.
 - **Final version.** On 3 Dec Scout was frozen at `437c4ba`. Its conversation re-test passed every rule fixed in
-  advance ([#591 re-test](../acceptance/scout/reader-583/retest-591-2026-12-04/README.md)), and simulated buyers on
-  synthetic shops passed 24 of 25 ([#626 run 2](../acceptance/scout/simulated-buyers-626/run-2/README.md)).
+  advance ([#591 re-test](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/acceptance/scout/reader-583/retest-591-2026-12-04/README.md)), and simulated buyers on
+  synthetic shops passed 24 of 25 ([#626 run 2](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/acceptance/scout/simulated-buyers-626/run-2/README.md)).
 
 ## 10. Sealed comparison ([#610](https://github.com/han33-dotcom/TechScout/issues/610), 2-4 Dec)
 

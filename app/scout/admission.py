@@ -77,7 +77,7 @@ EVALUATION_FILES = ('acceptance/scout/requests/eval-20.json', 'acceptance/scout/
                     'acceptance/scout/requests/holdout-10b.json',
                     'acceptance/scout/requests/holdout-10b-expectations.json',
                     'acceptance/scout/requests/holdout-20.json')
-EVALUATION_DIRS = ('acceptance/scout/heldout/frozen',)
+EVALUATION_DIRS = ()            # the contract-v1 set left main on 28 Dec 2026 (kept at the v1.0-course tag)
 
 CONTRACT_VERSION = 2            # 2 (#402): per-category product rule, priced items listed in the record
 # The product rule (#402): a category counts for a shop only when it has at least MIN_PER_CATEGORY priced

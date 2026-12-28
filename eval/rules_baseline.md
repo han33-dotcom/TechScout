@@ -69,7 +69,7 @@ Run in [#426](https://github.com/han33-dotcom/TechScout/pull/426) and graded bli
 19 FAIL. On eval-20, which is contaminated, they got 0 PASS and 20 FAIL. The verdicts by request type, why the
 rules fail (with H04, H17, E01, E02, H01 and other cases), where they come close, and the caveat that their
 misleading counts are upper bounds are in
-[docs/grading/rules-baseline-analysis.md](../docs/grading/rules-baseline-analysis.md). Its tables come from
+[docs/rules-baseline-analysis.md](../docs/rules-baseline-analysis.md). Its tables come from
 [`rules_baseline_analysis.py`](rules_baseline_analysis.py).
 
 ## Running it after the #289 runs end
