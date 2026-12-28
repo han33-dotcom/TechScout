@@ -1,6 +1,6 @@
 """Comparison #612: reader, dossiers, graders and tables, offline. All items, shops and graders are made up."""
 import contextlib
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import io
 import json
@@ -8,6 +8,7 @@ from pathlib import Path
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 import httpx2
 
@@ -642,13 +643,19 @@ class Money(Folder):
         (self.tmp / 't').mkdir()
         (self.tmp / 't' / 'a.json').write_text(json.dumps(transcript()), encoding='utf-8')
         (self.tmp / 'items.json').write_text(json.dumps(dry.made_up_items()), encoding='utf-8')
+        command = ['grade', str(self.tmp / 't'), '--evidence', str(self.tmp / 'e'), '--items',
+                   str(self.tmp / 'items.json'), '--out', str(self.tmp / 'o'), '--max-usd', '5', '--already-usd', '1']
+        today = datetime.now(timezone.utc).date()
         text = io.StringIO()
-        with contextlib.redirect_stdout(text):
-            code = gc.main(['grade', str(self.tmp / 't'), '--evidence', str(self.tmp / 'e'), '--items',
-                            str(self.tmp / 'items.json'), '--out', str(self.tmp / 'o'), '--max-usd', '5', '--already-usd', '1'])
+        with contextlib.redirect_stdout(text), mock.patch.object(gc, 'PRICING_CHECKED_ON', today.isoformat()):
+            code = gc.main(command)
         self.assertEqual(code, 0)
         self.assertIn('Nothing was graded', text.getvalue())
         self.assertFalse((self.tmp / 'o').exists())
+        old = today - timedelta(days=gc.PRICING_MAX_AGE_DAYS + 1)
+        with contextlib.redirect_stdout(io.StringIO()), mock.patch.object(gc, 'PRICING_CHECKED_ON', old.isoformat()):
+            with self.assertRaisesRegex(SystemExit, 'prices are old'):
+                gc.main(command)
 
 
 def row(arm='scout', item='S01', run=1, verdict='PASS', goods=(True,), yes=None, **over):
