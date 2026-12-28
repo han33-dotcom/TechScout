@@ -187,8 +187,8 @@ does not switch it off, for the same reason as the conversation switch above.
 ## Conversation engine: Scout or the agentic experiment
 
 `TECHSCOUT_ENGINE` picks who answers the page's conversations. `scout` (the default, and any other value) is Scout,
-exactly as before. `agentic` is the Agentic engine (`experiments/agentic`, design in its
-[README](../experiments/agentic/README.md)): for each typed message the model works freely with tools (our catalogue,
+exactly as before. `agentic` is the Agentic engine (`app/agentic`, design in its
+[README](../app/agentic/README.md)): for each typed message the model works freely with tools (our catalogue,
 LebTech's public MCP server, the web as a last resort, shop pages through Scout's reader) and code checks every
 claim it writes against the pages opened in that turn before the buyer sees it. Scout's code is not changed or
 removed; the Agentic engine runs beside it (`app/scout/agentic_turns.py`).

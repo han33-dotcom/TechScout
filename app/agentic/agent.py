@@ -20,7 +20,7 @@ import time
 from typing import Callable
 from urllib.parse import urlsplit
 
-from experiments.agentic import listing, verify
+from app.agentic import listing, verify
 
 MODEL, PROVIDER, EFFORT = 'openai/gpt-6.2-sol', 'openai', 'medium'
 TURN_SECONDS, SOFT_SECONDS = 120.0, 75.0      # answer at 75 s: development turns reached 112 s of 120

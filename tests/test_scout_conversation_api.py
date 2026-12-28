@@ -185,13 +185,14 @@ class ApiCase(unittest.TestCase):
 
 
 class SwitchTests(unittest.TestCase):
-    def test_switch_is_off_by_default_and_on_only_when_set_to_on(self):
-        self.assertFalse(api.switched_on({}))
+    def test_switch_is_on_by_default_and_off_when_set_to_anything_but_on(self):
+        self.assertTrue(api.switched_on({}))
+        self.assertTrue(api.switched_on({'TECHSCOUT_CONVERSATION': ''}))
         self.assertFalse(api.switched_on({'TECHSCOUT_CONVERSATION': 'off'}))
         self.assertFalse(api.switched_on({'TECHSCOUT_CONVERSATION': 'yes please'}))
         self.assertTrue(api.switched_on({'TECHSCOUT_CONVERSATION': ' ON '}))
-        self.assertIsNone(server.settings({})['conversations'])
-        self.assertIs(server.settings({'TECHSCOUT_CONVERSATION': 'on'})['conversations'], True)
+        self.assertIs(server.settings({})['conversations'], True)
+        self.assertIsNone(server.settings({'TECHSCOUT_CONVERSATION': 'off'})['conversations'])
 
     def test_switched_off_the_routes_are_not_there(self):
         with TemporaryDirectory() as tmp:
@@ -208,7 +209,7 @@ class SwitchTests(unittest.TestCase):
         # models in test_scout_conversation_connected.py (#587 task 3.4b).
         from app.scout.conversation_turn import ScoutTurns
         with TemporaryDirectory() as tmp:
-            with mock.patch.dict('os.environ', {'TECHSCOUT_CONVERSATIONS_DIR': tmp}):
+            with mock.patch.dict('os.environ', {'TECHSCOUT_ENGINE': 'scout', 'TECHSCOUT_CONVERSATIONS_DIR': tmp}):
                 app = create_app(budget_factory=None, team_budget_factory=None, runs_dir=Path(tmp) / 'runs',
                                  allowed_hosts=('testserver',), conversations=True)
             service = app.state.conversations

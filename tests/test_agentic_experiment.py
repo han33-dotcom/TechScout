@@ -1,4 +1,4 @@
-"""The agentic experiment (experiments/agentic): its list, its output checks, its loop and its runner, offline.
+"""The agentic experiment (app/agentic): its list, its output checks, its loop and its runner, offline.
 
 No model, shop, LebTech server, catalogue or ledger is contacted: every outside call is a fake.
 """
@@ -15,9 +15,9 @@ import unittest
 from app.scout.evidence import Evidence, product_text
 from app.scout.storefronts import FetchError, Product, Variant
 from eval import grade_links as gl
-from experiments.agentic import agent, listing, verify
-from experiments.agentic import run as runmod
-from experiments.agentic.lebtech import GAP_SECONDS, LebTech
+from app.agentic import agent, listing, verify
+from app.agentic import run as runmod
+from app.agentic.lebtech import GAP_SECONDS, LebTech
 
 T0 = datetime(2026, 12, 4, 15, 0, tzinfo=timezone.utc)
 

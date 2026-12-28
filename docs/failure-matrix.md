@@ -113,7 +113,7 @@ pass. A turn's search is the same search as above, so rows F1-F12 and V1 apply i
 ## Agentic engine failures
 
 The Agentic engine answers on the TechScout page since 5 Dec 2026 (`TECHSCOUT_ENGINE=agentic`;
-[README](../experiments/agentic/README.md), [`agentic_turns.py`](../app/scout/agentic_turns.py)). Its own failures
+[README](../app/agentic/README.md), [`agentic_turns.py`](../app/scout/agentic_turns.py)). Its own failures
 are tested offline in [`tests/test_agentic_failures.py`](../tests/test_agentic_failures.py) (class in brackets). Each
 test runs whole turns as the page does: the real loop (`agent.run_turn`), checker, list and money meter
 (`agentic_turns.Meter`), and for the rows the buyer sees through the page, the real conversation API. Outside is fake:
@@ -135,7 +135,7 @@ whose cost is unknown keeps its whole hold, never zero. A conversation has USD 1
 | A5 | A page that won't open | Shop LB's page times out (`TIMEOUT`). The model first makes it a pick anyway, then opens Shop Two. | Never a pick and no price for it; it may be named as "not checked". Another shop's page is used. | The model gets `TIMEOUT`; its pick of the unopened page is refused ("not opened in this turn"). The answer has Shop Two's checked card and Shop LB under "not checked", without a price. | The engine does not retry the page; the model tries the same product at another shop. | The card Shop Two, USD 380.00, then "Also found, not checked (the page didn't open):" with Shop LB's link. | Shop LB's page requested once, Shop Two's once. | `test_a_page_that_wont_open_is_never_a_pick_and_is_shown_only_as_not_checked` (PageWontOpenTests) | pass |
 
 The 75 s mark was 90 s in the engine's first design; it was moved before stage 1
-([README](../experiments/agentic/README.md#three-more-changes-5-dec-2026-before-stage-1)).
+([README](../app/agentic/README.md#three-more-changes-5-dec-2026-before-stage-1)).
 
 ### Harder variation 3: the model times out after tools already ran and spent money
 

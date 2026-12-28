@@ -24,7 +24,7 @@ setting; a live run outside the hosted page also needs the shared ledger setting
 
 ## What answers you
 
-The page's conversations are answered by the **Agentic engine** ([how it works](../experiments/agentic/README.md),
+The page's conversations are answered by the **Agentic engine** ([how it works](../app/agentic/README.md),
 [glossary](glossary.md)): the model runs the turn with tools (TechScout's catalogue of reviewed Lebanese shops,
 LebTech's public price data, the web as a last resort, and shop pages read through TechScout's reader), and code checks
 every price, quote and claim against a page opened in that turn before you see it. Its evaluation is the project's

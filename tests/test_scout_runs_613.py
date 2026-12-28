@@ -635,7 +635,8 @@ class Real(unittest.TestCase):
 
     def test_every_model_call_goes_through_the_meter_and_the_card_is_rendered(self):
         with TemporaryDirectory(ignore_cleanup_errors=True) as tmp, \
-                mock.patch.dict(os.environ, {DIR_ENV: str(Path(tmp) / 'c'), 'TECHSCOUT_SCOUT_MESSAGES': 'append'}):
+                mock.patch.dict(os.environ, {'TECHSCOUT_ENGINE': 'scout', DIR_ENV: str(Path(tmp) / 'c'),
+                                             'TECHSCOUT_SCOUT_MESSAGES': 'append'}):
             calls = []
 
             class Paying(ScriptedProvider):

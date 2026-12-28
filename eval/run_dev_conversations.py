@@ -539,6 +539,7 @@ def main(argv=None) -> int:
     from app.scout.conversation_reader import READER_EFFORT, READER_VERSION
     from app.scout.conversation_turn import turn_mode
     from app.scout.server import create_app
+    os.environ['TECHSCOUT_ENGINE'] = 'scout'   # this tests Scout's turns, not the page's default engine
     cfg = load_inference_config(args.inference)
     data = json.loads(CONVERSATIONS.read_text(encoding='utf-8'))
     specs = [c for c in data['conversations'] if not args.only or c['id'] in args.only]

@@ -463,6 +463,7 @@ def main(argv=None) -> int:
     from app.scout import conversation_api as api
     from app.scout.conversation_reader import READER_EFFORT, READER_VERSION
     from app.scout.server import create_app
+    os.environ['TECHSCOUT_ENGINE'] = 'scout'   # this tests Scout's turns, not the page's default engine
     api.DAY_USD = Decimal('50')   # this process's --cap replaces the page's daily limit (see the module's docstring)
     cfg = load_inference_config(args.inference)
     specs = [c for c in json.loads(CONVERSATIONS.read_text(encoding='utf-8'))['conversations']

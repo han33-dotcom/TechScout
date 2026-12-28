@@ -5,7 +5,7 @@ Names follow the [glossary](glossary.md). Graders start at [GRADING.md](../GRADI
 | To find | Start here |
 | --- | --- |
 | What buyers should experience | [Buyer product contract v2](buyer-product-contract.md) |
-| How it works | [Architecture](architecture.md) · [Scout](scout-agent.md) · [Conversation design](conversation-design.md) · [Agentic engine](../experiments/agentic/README.md) · [TechScout page API](scout-demo-api.md) |
+| How it works | [Architecture](architecture.md) · [Scout](scout-agent.md) · [Conversation design](conversation-design.md) · [Agentic engine](../app/agentic/README.md) · [TechScout page API](scout-demo-api.md) |
 | How the design changed, and why | [Design history](design-history.md) · [Decision log](decisions.md) |
 | What we measured | [Evidence index](../acceptance/scout/README.md) · [Evaluation scripts](../eval/README.md) · [Course report](report.md) · [Grading evidence](grading/) · [Benchmarks we borrowed methods from](benchmarks.md) |
 | Failures and security | [Failure Matrix](failure-matrix.md) · [Threat model](threat-model.md) |

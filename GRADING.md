@@ -10,7 +10,7 @@ This is the starting point for the EECE 503P grading agent and the professor (Ap
 | **Team** | Hasan ([`han33-dotcom`](https://github.com/han33-dotcom)), Ahmad ([`Ahmad860187`](https://github.com/Ahmad860187)), Mohammad ([`MohamadNasrallah`](https://github.com/MohamadNasrallah)) |
 | **Version** | tag `v1.0-course` |
 | **Try it** | https://18-199-4-148.sslip.io, passcode `ZbN6hG4wStNtZPPvPGqS` ([what to try](docs/demo.md)) |
-| **System under test** | The TechScout page with the **Agentic engine** ([`experiments/agentic`](experiments/agentic/README.md), [`app/scout/agentic_turns.py`](app/scout/agentic_turns.py)); the earlier engine, **Scout** ([`app/scout`](app/scout/)), is one setting away and is the subject of the earlier evaluations. On 5 Dec, after the evaluation, three checker fixes found by the new tests were added ([#701](https://github.com/han33-dotcom/TechScout/pull/701), [#704](https://github.com/han33-dotcom/TechScout/pull/704)); stages 1 and 2 ran the code at `c900517` without them |
+| **System under test** | The TechScout page with the **Agentic engine** ([`app/agentic`](app/agentic/README.md), [`app/scout/agentic_turns.py`](app/scout/agentic_turns.py)); the earlier engine, **Scout** ([`app/scout`](app/scout/)), is one setting away and is the subject of the earlier evaluations. On 5 Dec, after the evaluation, three checker fixes found by the new tests were added ([#701](https://github.com/han33-dotcom/TechScout/pull/701), [#704](https://github.com/han33-dotcom/TechScout/pull/704)); stages 1 and 2 ran the code at `c900517` without them |
 | **Scope** | Lebanese shops in the shop directory; the shop's listed price (VAT and delivery are not checked); no checkout, payment or account. The buyer buys on the shop's site ([buyer product contract](docs/buyer-product-contract.md)) |
 | **Rerun without keys** | [REPRODUCE.md](REPRODUCE.md): `python eval/reproduce.py` rebuilds the headline tables (10 of 10 match); `python eval/reproduce.py --failure` runs a failure case |
 
@@ -85,8 +85,8 @@ How the design got here, generation by generation: [design history](docs/design-
 
 | Level | Rubric | Evidence |
 | --- | --- | --- |
-| 1 | Identifies a decision the agent makes | Which searches to run, which pages to open, which offers fit, what to ask and say ([Agentic engine](experiments/agentic/README.md), [agentic design](docs/grading/agentic-design.md)) |
-| 3 | Explains why rules alone struggle. Separates agent decisions, deterministic checks, and human authority | [Why rules alone struggle](docs/grading/agentic-design.md#2-why-rules-alone-struggle) (Rules only 0 of 20 on the holdout set); [the boundary](docs/grading/agentic-design.md#1-the-boundary) for Scout and [for the Agentic engine](docs/grading/agentic-design.md) (model, code checks in `experiments/agentic/verify.py`, people: shop admission and spend limits) |
+| 1 | Identifies a decision the agent makes | Which searches to run, which pages to open, which offers fit, what to ask and say ([Agentic engine](app/agentic/README.md), [agentic design](docs/grading/agentic-design.md)) |
+| 3 | Explains why rules alone struggle. Separates agent decisions, deterministic checks, and human authority | [Why rules alone struggle](docs/grading/agentic-design.md#2-why-rules-alone-struggle) (Rules only 0 of 20 on the holdout set); [the boundary](docs/grading/agentic-design.md#1-the-boundary) for Scout and [for the Agentic engine](docs/grading/agentic-design.md) (model, code checks in `app/agentic/verify.py`, people: shop admission and spend limits) |
 | 5 | Tests a simpler design on the same cases. Traces a decision that changed an outcome and justifies the chosen boundary | Simpler designs on the same cases: Rules only 0/20, Scout Pipeline 5/20 against Scout Loop 16/20 ([#272](acceptance/scout/eval-20/results.md#totals)); GPT-6.2 Sol alone 20/30 safe against the Agentic engine's 28/30 ([stage 2](acceptance/scout/agentic-experiment/stage-2/RESULTS.md)). Traced decisions: H02 ([agentic design](docs/grading/agentic-design.md#4-one-traced-decision-that-changed-an-outcome-h02)) and one from stage 2 ([agentic design](docs/grading/agentic-design.md)). Why the boundary moved: [design history, step 10-11](docs/design-history.md#10-sealed-comparison-610-2-4-dec) |
 
 ### 4. Baseline and test design
@@ -157,7 +157,7 @@ How the design got here, generation by generation: [design history](docs/design-
 
 | Level | Rubric | Evidence |
 | --- | --- | --- |
-| 1 | Identifies the implementation of the main workflow | [`experiments/agentic/`](experiments/agentic/README.md), [`app/scout/`](app/scout/), [architecture](docs/architecture.md#components) |
+| 1 | Identifies the implementation of the main workflow | [`app/agentic/`](app/agentic/README.md), [`app/scout/`](app/scout/), [architecture](docs/architecture.md#components) |
 | 3 | Separates responsibilities and configuration. Documents interfaces, dependencies, and the user's route through the task | [Components](docs/architecture.md#components), [configuration](docs/architecture.md#configuration), [dependencies and failure behaviour](docs/architecture.md#external-dependencies-and-failure-behaviour), [the buyer's route](docs/architecture.md#the-buyers-route), [TechScout page API](docs/scout-demo-api.md) |
 | 5 | Shows how a targeted test detects a broken contract. Demonstrates that valid workflows still complete after a change | [Broken-contract demonstration](docs/architecture.md#broken-contract-demonstration) (float money, "new" without evidence) and [valid workflows still complete](docs/architecture.md#valid-workflows-still-complete-on-the-real-code); the contract tests detect four broken copies of the Agentic engine's contract (`tests/test_agentic_contracts.py`) |
 

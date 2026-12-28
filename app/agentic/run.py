@@ -1,10 +1,10 @@
 """Run the experiment on items in the #610 format, with the same scripted buyer as every product of #613.
 
-    python -m experiments.agentic.run plan   --items FILE
-    python -m experiments.agentic.run run    --items FILE [--sha256 HEX] [--ids S01 C01 ...] --out DIR \
+    python -m app.agentic.run plan   --items FILE
+    python -m app.agentic.run run    --items FILE [--sha256 HEX] [--ids S01 C01 ...] --out DIR \
         --stop-usd 5 --catalog-run RUN --live
-    python -m experiments.agentic.run status --out DIR
-    python -m experiments.agentic.run export --out DIR --to DIR
+    python -m app.agentic.run status --out DIR
+    python -m app.agentic.run export --out DIR --to DIR
 
 ``run`` is paid: every model call and web search is one buyer job in the shared ledger, held before it is sent and
 settled at its reported cost (an unknown cost keeps the whole hold). It stops before a call would pass --stop-usd.
@@ -31,9 +31,9 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from eval import control_611 as c611  # noqa: E402
-from experiments.agentic import agent  # noqa: E402
-from experiments.agentic.agent import StopRun  # noqa: E402
-from experiments.agentic.lebtech import LebTech  # noqa: E402
+from app.agentic import agent  # noqa: E402
+from app.agentic.agent import StopRun  # noqa: E402
+from app.agentic.lebtech import LebTech  # noqa: E402
 
 ARM = 'agentic'
 ENDPOINT = c611.ENDPOINT
@@ -233,7 +233,7 @@ def transcript(rec: dict) -> dict:
 
 def commit() -> str:
     out = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True, check=True)
-    dirty = subprocess.run(['git', 'status', '--porcelain', '--', 'experiments', 'eval', 'app'], cwd=ROOT,
+    dirty = subprocess.run(['git', 'status', '--porcelain', '--', 'eval', 'app'], cwd=ROOT,
                            capture_output=True, text=True, check=True).stdout.strip()
     if dirty:
         raise c611.Stop('commit the code first: a paid run records the exact commit it ran')

@@ -5,7 +5,7 @@
     python -m eval.agentic_stage1 dry    --items FILE --sha256 HEX --out DIR --work DIR --lebtech-home DIR [--ids ..]
     python -m eval.agentic_stage1 status --out DIR
 
-``run`` takes the items in the file's order. For each item, the experiment (``experiments.agentic.run``, frozen code,
+``run`` takes the items in the file's order. For each item, the experiment (``app.agentic.run``, frozen code,
 one folder per item so that its freeze holds) and the other five arms (``eval.cli_runs_613 --sha256``: Claude Fable
 5.2, three Codex models and LebTech's advisor) start together. Every ``READ_EVERY_S`` while they run, and once they
 end, the answered turns are exported and their links read: ``eval.grade_links read --gentle --product-data``, then
@@ -70,7 +70,7 @@ class Steps:
 
     def agentic(self, item: str, usd: Decimal) -> int:
         a = self.args
-        return self.call(f'{item}-agentic', 'experiments.agentic.run',
+        return self.call(f'{item}-agentic', 'app.agentic.run',
                          ['run', '--items', str(a.items), *self.items_argv(), '--ids', item,
                           '--out', str(self.out / 'agentic' / item), '--stop-usd', str(usd),
                           '--catalog-run', a.catalog_run, '--live'])
@@ -92,7 +92,7 @@ class Steps:
                 self.call('export', 'eval.cli_runs_613', ['export', '--out', str(cli), '--to', str(to), '--partial'])
         for folder in sorted((self.out / 'agentic').glob('*')):
             if folder.is_dir():
-                self.call('export', 'experiments.agentic.run', ['export', '--out', str(folder),
+                self.call('export', 'app.agentic.run', ['export', '--out', str(folder),
                                                                 '--to', str(to / 'agentic')])
 
     def read(self) -> None:
@@ -118,7 +118,7 @@ def lebtech_home(args, worker: int) -> Path:
 
 def spent(out: Path) -> Decimal:
     """The experiment's metered spending so far, over its item folders (booked or held)."""
-    from experiments.agentic.run import Store
+    from app.agentic.run import Store
     return sum((Store(f).spent() for f in sorted((out / 'agentic').glob('*')) if f.is_dir()), Decimal('0'))
 
 
@@ -251,7 +251,7 @@ class DrySteps(Steps):
     """Fake ChatGPT, Claude and experiment replies in this process; the real LebTech advisor, exports and link reader."""
 
     def agentic(self, item: str, usd: Decimal) -> int:
-        from experiments.agentic import run as runmod
+        from app.agentic import run as runmod
         a = self.args
         return runmod.main(['run', '--items', str(a.items), *self.items_argv(), '--ids', item,
                             '--out', str(self.out / 'agentic' / item), '--stop-usd', str(usd),
@@ -268,7 +268,7 @@ class DrySteps(Steps):
 def fake_agentic(rec, attempt):
     from types import SimpleNamespace
     from app.scout.evidence import Evidence
-    from experiments.agentic import agent
+    from app.agentic import agent
     answer = dict(message='Fake experiment reply (dry run): nothing was looked up.', picks=[])
 
     def model(body, seconds):

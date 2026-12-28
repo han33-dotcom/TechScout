@@ -1,7 +1,7 @@
 # Agentic experiment, stage 1: protocol fixed before any question is written
 
 Written on 4 Dec 2026 at Hasan's request, before the questions exist and before any run. The experiment is in
-[`experiments/agentic`](../../../experiments/agentic/README.md). Rules change only by a dated amendment made before
+[`experiments/agentic`](../../../app/agentic/README.md). Rules change only by a dated amendment made before
 the runs.
 
 ## Question
@@ -182,7 +182,7 @@ To choose a design direction tonight, a quick check runs before stage 1. Stage 1
 - **The `agentic` arm for stage 1 is `experiments/agentic` at `865ce0b`.** It replaces `3609862` and adds general output
   rules made after the quick check: condition evidence from the product's own data, a pick's condition matching the
   message, set-aside products, links and exact amounts in the message, numbers with units from opened pages, Arabic and
-  Arabizi condition words, and the runner's money check. [README](../../../experiments/agentic/README.md#general-fixes-after-the-quick-check-4-dec-2026-before-stage-1).
+  Arabizi condition words, and the runner's money check. [README](../../../app/agentic/README.md#general-fixes-after-the-quick-check-4-dec-2026-before-stage-1).
 - **How generality was kept:** the rules come from AGENTS.md's evidence rules, not from the failing items. A leak check
   found no quick-check item, shop or product in the code or tests after two traces were removed. Tests use invented
   products. The quick-check items were not rerun or re-scored after the fixes.
@@ -197,7 +197,7 @@ To choose a design direction tonight, a quick check runs before stage 1. Stage 1
 - **The `agentic` arm for stage 1 is `experiments/agentic` at `2cba8ba`.** It replaces `865ce0b` and adds seven
   general improvements: checked alternatives, a memory of every offer shown, 2–3 options, search by kind of request,
   `open_pages`, checked "cheapest" claims, and checker hints. They are described in the
-  [README](../../../experiments/agentic/README.md#design-improvements-5-dec-2026-before-stage-1). They were made
+  [README](../../../app/agentic/README.md#design-improvements-5-dec-2026-before-stage-1). They were made
   under the same rules as Amendment 4: no quick-check items, invented tests, a clean leak check, and no quick-check
   rerun.
 - **Development, made-up items only:** three new items were written for situations the first four did not cover

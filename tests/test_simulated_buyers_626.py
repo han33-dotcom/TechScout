@@ -126,7 +126,7 @@ class RealScoutTests(unittest.TestCase):
 
     def chat(self, goal, reader_steps, runs, moves):
         tmp = TemporaryDirectory()
-        patch = mock.patch.dict(os.environ, {DIR_ENV: str(Path(tmp.name) / 'conversations')})
+        patch = mock.patch.dict(os.environ, {'TECHSCOUT_ENGINE': 'scout', DIR_ENV: str(Path(tmp.name) / 'conversations')})
         patch.start()
         self.addCleanup(patch.stop)
         world = sim.World()
@@ -166,7 +166,8 @@ class RealScoutTests(unittest.TestCase):
         self.assertEqual(chat['end']['kind'], 'correct nothing found')
 
     def test_the_rest_of_the_cap_limits_scout(self):
-        with TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {DIR_ENV: str(Path(tmp) / 'c')}):
+        with TemporaryDirectory() as tmp, \
+                mock.patch.dict(os.environ, {'TECHSCOUT_ENGINE': 'scout', DIR_ENV: str(Path(tmp) / 'c')}):
             world = sim.World()
             client, service, rec = sim.make_app(world, Path(tmp), left=Decimal('0.10'), agent_factory=lambda: None,
                                                 reader=Scripted(), budget=False)

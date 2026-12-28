@@ -13,7 +13,7 @@ from unittest import mock
 from app.scout import agentic_turns as at
 from app.scout import conversation_api as api
 from app.scout.server import create_app
-from experiments.agentic import agent
+from app.agentic import agent
 
 from test_agentic_experiment import GOOD, Clock as Steps, FakeTools, call, reply
 from test_scout_conversation_api import ApiCase
@@ -65,16 +65,16 @@ OPEN = call('open_page', dict(url='https://shop.lb/p/phone-x'), 1)
 
 
 class EngineSwitchTests(unittest.TestCase):
-    def test_scout_unless_agentic_is_named(self):
-        self.assertEqual(at.engine({}), 'scout')
-        for value in ('scout', '', 'on', 'Agentic-ish'):
-            self.assertEqual(at.engine({at.ENGINE_ENV: value}), 'scout', value)
-        for value in ('agentic', ' AGENTIC '):
+    def test_agentic_unless_scout_is_named(self):
+        self.assertEqual(at.engine({}), 'agentic')
+        for value in ('agentic', '', 'on', 'Scout-ish'):
             self.assertEqual(at.engine({at.ENGINE_ENV: value}), 'agentic', value)
+        for value in ('scout', ' SCOUT '):
+            self.assertEqual(at.engine({at.ENGINE_ENV: value}), 'scout', value)
 
-    def test_the_page_builds_scouts_turns_by_default_and_the_experiments_when_switched(self):
+    def test_the_page_builds_the_agentic_engine_by_default_and_scouts_turns_when_switched(self):
         from app.scout.conversation_turn import ScoutTurns
-        for value, kind in ((None, ScoutTurns), ('scout', ScoutTurns), ('agentic', at.AgenticTurns)):
+        for value, kind in ((None, at.AgenticTurns), ('scout', ScoutTurns), ('agentic', at.AgenticTurns)):
             env = {k: v for k, v in os.environ.items() if k != at.ENGINE_ENV}
             if value is not None:
                 env[at.ENGINE_ENV] = value

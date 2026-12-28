@@ -389,8 +389,8 @@ Sections 1 to 6 describe Scout. Since 5 Dec 2026 the TechScout page runs the **A
 (`TECHSCOUT_ENGINE=agentic`, [hosted demo](../hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
 Its evaluation is [#614](https://github.com/han33-dotcom/TechScout/issues/614), stages 1 and 2. This section gives its
 boundary, why the boundary moved, the simpler designs tested on the same cases, and one traced decision. Sources:
-[`experiments/agentic/README.md`](../../experiments/agentic/README.md),
-[`experiments/agentic/verify.py`](../../experiments/agentic/verify.py), the
+[`app/agentic/README.md`](../../app/agentic/README.md),
+[`app/agentic/verify.py`](../../app/agentic/verify.py), the
 [protocol](../../acceptance/scout/agentic-experiment/PROTOCOL.md), the stage 2
 [results](../../acceptance/scout/agentic-experiment/stage-2/RESULTS.md), the
 [strict PASS tables](../../acceptance/scout/agentic-experiment/stage-2/strict.md) and the stage 2
@@ -400,9 +400,9 @@ boundary, why the boundary moved, the simpler designs tested on the same cases, 
 
 | Who | Decides | Where |
 |---|---|---|
-| **Agent** (GPT-6.2 Sol, medium) | The whole turn: what the buyer meant, the changes to their list (each with the buyer's quote), which tools to call and in what order (catalogue search, LebTech's price tools, web search, opening pages, comparing cards), which offers to pick (up to 3) and which to show as "checked, but not a match", the message prose, and whether to ask one question | [`agent.py`](../../experiments/agentic/agent.py) |
+| **Agent** (GPT-6.2 Sol, medium) | The whole turn: what the buyer meant, the changes to their list (each with the buyer's quote), which tools to call and in what order (catalogue search, LebTech's price tools, web search, opening pages, comparing cards), which offers to pick (up to 3) and which to show as "checked, but not a match", the message prose, and whether to ask one question | [`agent.py`](../../app/agentic/agent.py) |
 | **Code: the list** | A list change counts only if its quote is in the buyer's current message and each number is in the quote. A looser change applies at once and is shown with "say undo" | `update_list` in `agent.py` |
-| **Code: the draft check** | Every pick rests on a page opened in this turn and every quote is on that page; the price is within 1% of a price the page states; no pick is over the buyer's hard maximum; "in stock" and "new" need the page; a used, refurbished or open-box page is a pick only if the list allows used; a seller outside the directory must show a Lebanese signal; the message says nothing about VAT; every dollar amount is a checked offer's price or the buyer's; numbers with units come from an opened page or the buyer; "cheapest" names the lowest checked price. Failures go back to the agent; after 3 checks, failed picks are dropped. Code writes each offer line (price label, stock, condition, seller) | [`verify.py`](../../experiments/agentic/verify.py) (`check`, `_pick`, `_message`, `render`) |
+| **Code: the draft check** | Every pick rests on a page opened in this turn and every quote is on that page; the price is within 1% of a price the page states; no pick is over the buyer's hard maximum; "in stock" and "new" need the page; a used, refurbished or open-box page is a pick only if the list allows used; a seller outside the directory must show a Lebanese signal; the message says nothing about VAT; every dollar amount is a checked offer's price or the buyer's; numbers with units come from an opened page or the buyer; "cheapest" names the lowest checked price. Failures go back to the agent; after 3 checks, failed picks are dropped. Code writes each offer line (price label, stock, condition, seller) | [`verify.py`](../../app/agentic/verify.py) (`check`, `_pick`, `_message`, `render`) |
 | **Code: limits and reading** | 120 s per message, an answer forced at 75 s, 20 tool calls, 2 web searches, 6 LebTech calls, about USD 0.80 of model calls; every call in the shared ledger. Pages are opened by Scout's reader under robots rules, per-shop limits and the shop directory | `agent.py`, `run.py`, [`app/scout/web.py`](../../app/scout/web.py) |
 | **People: the buyer** | Every change to their own list, by typing it (and "undo"); the final choice; buying on the shop's site | |
 | **People: the team** | Which engine the page runs (`TECHSCOUT_ENGINE`); every paid run (Hasan's yes in the session); the shop directory, which changes only through the admission contract | [shop directory](../shop-directory.md) |
@@ -412,7 +412,7 @@ boundary, why the boundary moved, the simpler designs tested on the same cases, 
 Scout lets the model plan a search, but code guards what goes in: a reader of the buyer's message, a decision table
 for the turn, one-tap questions for every loosening, and fixed sentences. In the sealed comparison
 ([#610](https://github.com/han33-dotcom/TechScout/issues/610), graded in [#614](https://github.com/han33-dotcom/TechScout/issues/614))
-that flow itself caused most failures ([why the experiment was built](../../experiments/agentic/README.md#why)):
+that flow itself caused most failures ([why the experiment was built](../../app/agentic/README.md#why)):
 
 - **The loosening gate.** A typed "used is fine", "up to $350" or "I meant 512GB" was not applied. A one-tap question
   replaced the whole reply (12 bare questions in 97 replies). Scout broke card rule C2 (change followed) on 5 of

@@ -1,21 +1,20 @@
-"""The agentic experiment as the page's conversation engine, beside Scout (``TECHSCOUT_ENGINE=agentic``).
+"""The Agentic engine (``app/agentic``) as the page's conversation engine; Scout's own turns are the alternative.
 
-``TECHSCOUT_ENGINE`` picks who answers a conversation on the scout page: ``scout`` (the default, and anything that is
-not ``agentic``) keeps Scout's own turns (``app/scout/conversation_turn.py``) exactly as they are; ``agentic`` answers
-every typed message with one turn of the experiment (``experiments/agentic``, design in its README): the model works
-freely with tools, then code checks what it wrote. Switching back is the same one line set to ``scout``.
+By default every typed message on the TechScout page is one turn of the Agentic engine (design in its README): the model
+works freely with tools, then code checks what it wrote. ``TECHSCOUT_ENGINE=scout`` uses Scout's own turns
+(``app/scout/conversation_turn.py``) instead.
 
 What this module adds, and nothing more:
 - a turn runner for the conversation API (``conversation_api.TurnRunner``): its limits, lanes, day spend, Stop and
   saving stay the API's;
 - every model call and web search is held in the shared ledger before it is sent and settled at its reported cost; an
-  unknown cost keeps its hold (as the experiment's own runner does). The turn also stays within the allowance the API
+  unknown cost keeps its hold (as the engine's own runner does). The turn also stays within the allowance the API
   reserved for it;
 - the checked picks and alternatives become the page's offer cards (shop, title, price, stock, condition, link), drawn
-  by the page's own card code. Only what the experiment's checker passed is shown with facts; "Exact match" is never
-  claimed, because the experiment does not check identity.
+  by the page's own card code. Only what the engine's checker passed is shown with facts; "Exact match" is never
+  claimed, because the engine does not check identity.
 
-The experiment's state between turns (the buyer's list, the offers shown) is saved with each reply in the
+The engine's state between turns (the buyer's list, the offers shown) is saved with each reply in the
 conversation file (``agentic`` on the scout message), so a restart loses nothing. Clicks have no meaning here: the
 buyer types. Money is Decimal; times are UTC.
 """
@@ -59,8 +58,8 @@ NOT_CHECKED = {
 
 
 def engine(environ=os.environ) -> str:
-    """'agentic' only when ``TECHSCOUT_ENGINE`` says so; Scout otherwise."""
-    return 'agentic' if environ.get(ENGINE_ENV, '').strip().lower() == 'agentic' else 'scout'
+    """'scout' only when ``TECHSCOUT_ENGINE`` says so; the Agentic engine otherwise."""
+    return 'scout' if environ.get(ENGINE_ENV, '').strip().lower() == 'scout' else 'agentic'
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -88,7 +87,7 @@ class Meter:
     def paid(self, usd: Decimal, seconds: float, send: Callable, read_cost: Callable):
         """``send()`` makes the call; ``read_cost(reply)`` gives its USD or None. Returns (reply, booked USD)."""
         from app.accounting import BudgetDenied
-        from experiments.agentic.agent import StopRun
+        from app.agentic.agent import StopRun
         with self.lock:
             if self.allowance is not None:
                 left = self.allowance - self.settled - self.in_flight
@@ -108,7 +107,7 @@ class Meter:
             with self.lock:
                 self.in_flight -= usd
             raise
-        from experiments.agentic import agent
+        from app.agentic import agent
         hold.record(dict(provider='openrouter', purpose='agentic-page', model=agent.MODEL, reserved_usd=str(usd)))
         hold.dispatch()
         started, reply, cost = time.monotonic(), None, None
@@ -145,7 +144,7 @@ def ledger_hold(job_id: str, usd: Decimal, seconds: float):
 def model_cost(reply) -> Decimal | None:
     """OpenRouter's reported cost of a model call; None (the hold stays uncertain) when it is not known."""
     from app.openrouter import _accounting
-    from experiments.agentic import agent
+    from app.agentic import agent
     if type(reply) is not dict or reply.get('model') != agent.MODEL:
         raise ValueError('another model answered')
     try:
@@ -193,7 +192,7 @@ class AgenticTurns:
     def lebtech(self):
         with self._lock:
             if self._lebtech is None:
-                from experiments.agentic.lebtech import LebTech
+                from app.agentic.lebtech import LebTech
                 self._lebtech = LebTech()     # one per process: its spacing and cache are shared by every turn
             return self._lebtech
 
@@ -206,7 +205,7 @@ class AgenticTurns:
         from app.provider_http import post_json
         from app.scout.evidence import Evidence
         from app.scout.tools import Tools
-        from experiments.agentic import agent
+        from app.agentic import agent
         key = self.api_key or os.environ.get('OPENROUTER_API_KEY', '')
         if not key.strip():
             raise RuntimeError('OPENROUTER_API_KEY is not set')
@@ -266,7 +265,7 @@ class _Prepared:
             return dict(brief=conv['brief'], messages=[dict(kind='notice', text=TYPE_INSTEAD.get(self.lang,
                                                                                                 TYPE_INSTEAD['en']))],
                         offers={}, spend_usd='0', searched=False, shop_requests=0, notice=None)
-        from experiments.agentic import agent
+        from app.agentic import agent
         state, history = saved_state(conv), history_of(conv)
         meter = Meter(self.owner.hold, f'agentic:{conv["id"][:12]}:t{self.turn["n"]}', self.search_allowance_usd)
         try:
@@ -322,7 +321,7 @@ def history_of(conv: dict) -> list[dict]:
 
 def answer(conv: dict, n: int, state: dict, result, lang: str, spend: str, requests: int = 0) -> dict:
     """The conversation API's TurnOutput from one checked agentic turn."""
-    from experiments.agentic import verify
+    from app.agentic import verify
     final, pages = result.final, result.pages
     words = verify.WORDS.get(lang, verify.WORDS['en'])
     offers = {oid: dict(entry, state='earlier') for oid, entry in (conv.get('offers') or {}).items()

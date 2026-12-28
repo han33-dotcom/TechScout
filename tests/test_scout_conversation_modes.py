@@ -77,7 +77,7 @@ class SwitchTests(unittest.TestCase):
         from app.scout.server import create_app
         with TemporaryDirectory() as tmp:
             for value, want in ((None, 'hybrid'), ('steps', 'steps'), ('run', 'run'), ('table', 'table')):
-                env = {DIR_ENV: str(Path(tmp) / 'c')}
+                env = {'TECHSCOUT_ENGINE': 'scout', DIR_ENV: str(Path(tmp) / 'c')}
                 if value:
                     env[TURNS_ENV] = value
                 with self.subTest(value), mock.patch.dict(os.environ, env):
