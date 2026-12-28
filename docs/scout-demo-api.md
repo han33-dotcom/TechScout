@@ -6,9 +6,7 @@ TechScout page uses. The buyer API in [buyer-api.md](buyer-api.md) belongs to th
 
 Two APIs live on this server. The **single-search API** (`/api/runs`, below) is the page without the conversation switch. The
 **conversation API** (`/api/conversations`, [its own section](#conversation-api-behind-techscout_conversation)) is
-built and merged: `TECHSCOUT_CONVERSATION=on` mounts it and turns the page into the chat. It is on on the hosted
-TechScout page since 3 Dec 2026 ([#593](https://github.com/han33-dotcom/TechScout/issues/593), PR
-[#648](https://github.com/han33-dotcom/TechScout/pull/648)); the single-search API is what a local run without the switch serves.
+the chat, and is on by default since 28 Dec 2026. `TECHSCOUT_CONVERSATION=off` leaves it out and serves the single-search page.
 
 The examples below come from one offline run of the real server against the synthetic shops of
 `tests/test_scout.py` and a scripted model, on 30 November 2026 ([reproduce](#reproducing-these-examples)).

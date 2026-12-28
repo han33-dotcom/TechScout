@@ -674,8 +674,8 @@ shown as a price.
 The sections above describe Scout. Since 5 Dec 2026 the TechScout page answers conversations with the **Agentic
 engine** instead (`TECHSCOUT_ENGINE=agentic`, set in `ops/aws-demo/server-deploy.sh`). Its evaluation is stage 2 of
 [#614](https://github.com/han33-dotcom/TechScout/issues/614). The model runs the whole turn with the tools below and
-answers with `final_answer`; code then checks what it wrote. Design: [the experiment's README](../../experiments/agentic/README.md).
-Code: `experiments/agentic/agent.py` (`FUNCTIONS`, `Box`, `run_turn`), `verify.py`, `listing.py`, `lebtech.py`, and
+answers with `final_answer`; code then checks what it wrote. Design: [the experiment's README](../../app/agentic/README.md).
+Code: `app/agentic/agent.py` (`FUNCTIONS`, `Box`, `run_turn`), `verify.py`, `listing.py`, `lebtech.py`, and
 `app/scout/agentic_turns.py` for the page.
 
 [`tests/test_agentic_contracts.py`](../../tests/test_agentic_contracts.py) checks the tables of this section against

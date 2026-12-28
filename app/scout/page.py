@@ -1,7 +1,7 @@
 """The scout page served by app/scout/server.py: one HTML document with its styles and script.
 
-``TECHSCOUT_CONVERSATION=on`` adds the chat (#579, #590): ``PAGE`` then carries a second style and script that take over
-sending, the thread and Recent. With the switch off, the default, ``PAGE`` is exactly the single-search page.
+``PAGE`` is the chat (#579, #590): the single-search page with a second style and script that take over sending, the
+thread and Recent. With ``TECHSCOUT_CONVERSATION=off``, ``PAGE`` is exactly the single-search page.
 """
 import os
 
@@ -702,7 +702,7 @@ STOP_ICON = ('<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="1
 
 
 def conversation_on(value: str | None) -> bool:
-    return (value or '').strip().lower() == 'on'   # the same rule as conversation_api.switched_on
+    return ((value or '').strip().lower() or 'on') == 'on'   # the same rule as conversation_api.switched_on
 
 
 def conversation_page(page: str) -> str:

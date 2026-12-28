@@ -25,7 +25,7 @@ from decimal import Decimal, InvalidOperation
 import re
 from urllib.parse import urlsplit
 
-from experiments.agentic.listing import norm, quoted
+from app.agentic.listing import norm, quoted
 
 TOLERANCE = Decimal('0.01')
 CONDITIONS = ('new', 'used', 'refurbished', 'open_box', 'not_stated')

@@ -33,7 +33,7 @@ def found_sony():
 class ConnectedTests(unittest.TestCase):
     def setUp(self):
         self.tmp = TemporaryDirectory()
-        patcher = mock.patch.dict(os.environ, {DIR_ENV: str(Path(self.tmp.name) / 'conversations')})
+        patcher = mock.patch.dict(os.environ, {'TECHSCOUT_ENGINE': 'scout', DIR_ENV: str(Path(self.tmp.name) / 'conversations')})
         patcher.start()
         self.addCleanup(patcher.stop)
         self.providers = []

@@ -669,6 +669,7 @@ def isolate(world: World, environ=os.environ) -> None:
     """No catalogue database and no real shop directory in this process."""
     environ.pop('TECHSCOUT_CATALOG_URL', None)
     environ['TECHSCOUT_SHOPS_SOURCE'] = 'folder'
+    environ['TECHSCOUT_ENGINE'] = 'scout'   # these chats test Scout's turns, not the page's default engine
     environ['TECHSCOUT_SHOPS_DIR'] = str(world.folder())
     environ['TECHSCOUT_SHOPS_FILE'] = str(world.folder() / 'scout-shops.json')
 

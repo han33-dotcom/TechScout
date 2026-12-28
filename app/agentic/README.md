@@ -1,14 +1,13 @@
-# Experiment: a free agent, checked by code (`experiments/agentic`)
+# Agentic engine: a free agent, checked by code (`app/agentic`)
 
-Built beside Scout, never inside it: Scout (`app/scout`) is unchanged by it. Asked for by
-Hasan on 4 Dec 2026 after the failure analysis ([#614](https://github.com/han33-dotcom/TechScout/issues/614)), to test whether the model does better when it runs the
-conversation itself and code checks only what it writes.
+The engine that answers the TechScout page. The model runs the conversation itself, and code checks only what it
+writes. It uses Scout's shop reader, catalogue search and page (`app/scout`); `app/scout/agentic_turns.py` connects the
+two. `TECHSCOUT_ENGINE=scout` makes the page use Scout's own turns instead.
 
-**On the TechScout page (5 Dec 2026):** `app/scout/agentic_turns.py` runs these same turns as the page's conversation
-engine when `TECHSCOUT_ENGINE=agentic`, which the hosted page uses since 5 Dec 2026; Scout is the code default and the page is switched back with the same line
-([hosted demo](../../docs/hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)). The only change here for
-it is that a turn also returns its checked answer as data (`Turn.final`, `pages`, `list_line`). Stage 1 runs from its
-own frozen checkout (`c900517`).
+It began on 4 Dec 2026 as an experiment beside Scout, after the failure analysis
+([#614](https://github.com/han33-dotcom/TechScout/issues/614)), and went live on 5 Dec 2026. Until 28 Dec 2026 it lived in `experiments/agentic`, the path that evaluation
+records and earlier commits name. Parts of this page were written during the experiment and call it that. Stage 1 ran
+from a frozen checkout (`c900517`).
 
 ## Why
 
@@ -56,9 +55,9 @@ The model is `openai/gpt-6.2-sol` at medium effort, the same as Scout and Same m
 ## Running
 
 ```text
-python -m experiments.agentic.run plan --items FILE [--ids ...]
-python -m experiments.agentic.run run  --items FILE [--sha256 HEX] [--ids ...] --out DIR --stop-usd N --catalog-run RUN --live
-python -m experiments.agentic.run export --out DIR --to DIR
+python -m app.agentic.run plan --items FILE [--ids ...]
+python -m app.agentic.run run  --items FILE [--sha256 HEX] [--ids ...] --out DIR --stop-usd N --catalog-run RUN --live
+python -m app.agentic.run export --out DIR --to DIR
 ```
 
 - **A run is paid and needs Hasan's yes in the session.** Every model call and web search is a buyer job in the shared
@@ -87,7 +86,7 @@ unverified picks, and reported item by item beside Scout and Same model alone.
 ## Frozen for the evaluation run (4 Dec 2026)
 
 Recorded before any evaluation run, after Hasan's yes to the development run:
-- **Code:** commit `3609862`. Nothing under `experiments/agentic` changes before the evaluation run ends.
+- **Code:** commit `3609862`. Nothing under `app/agentic` changes before the evaluation run ends.
 - **Development:** three runs on [`dev-items.json`](dev-items.json) only.
   - The first was refused by the provider: `parallel_tool_calls` is not a supported parameter. USD 0.80 of holds,
     probably not billed.

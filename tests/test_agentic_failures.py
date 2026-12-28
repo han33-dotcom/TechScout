@@ -13,8 +13,8 @@ from unittest import mock
 
 from app.scout import agentic_turns as at
 from app.scout import conversation_api as api
-from experiments.agentic import agent
-from experiments.agentic.lebtech import LebTech
+from app.agentic import agent
+from app.agentic.lebtech import LebTech
 
 from test_agentic_threats import (SHOP, SHOP2, WORDS, AgenticCase, Shops, call, final, honest_pick, honest_shops,
                                   opens, page_engine, product, quiet, reply, run_page_turn, tool_results, worst)

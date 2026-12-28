@@ -163,7 +163,7 @@ class WorkedCase(unittest.TestCase):
 
     def setUp(self):
         self.tmp = TemporaryDirectory()
-        env = {DIR_ENV: str(Path(self.tmp.name) / 'conversations')}
+        env = {'TECHSCOUT_ENGINE': 'scout', DIR_ENV: str(Path(self.tmp.name) / 'conversations')}
         if self.turns is not None:
             env[TURNS_ENV] = self.turns
         patcher = mock.patch.dict(os.environ, env)

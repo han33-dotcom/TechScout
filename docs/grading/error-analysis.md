@@ -303,7 +303,7 @@ This section follows the newest chain: Scout's failures in the sealed comparison
 [#614](https://github.com/han33-dotcom/TechScout/issues/614)), their likely cause, the fix (the Agentic engine), and
 its result on 45 fresh sealed requests (stage 1 and stage 2 of its evaluation). Sources:
 [comparison-610 grades](../../acceptance/scout/comparison-610/grades/grades.json) (Scout `437c4ba`, run 1),
-[`experiments/agentic/README.md`](../../experiments/agentic/README.md), and each stage's `grades.json`,
+[`app/agentic/README.md`](../../app/agentic/README.md), and each stage's `grades.json`,
 [`strict.md`](../../acceptance/scout/agentic-experiment/stage-2/strict.md) and
 [`transcripts/`](../../acceptance/scout/agentic-experiment/stage-2/transcripts/). Verdicts count unverified picks as
 not good. The groups are this page's [categories](#categories).
@@ -328,7 +328,7 @@ C04 and C12 also lost a typed change; they are counted once, in group 2. Scout b
 
 **The likely cause is Scout's own flow**, not the model or the shops: all 14 answers in groups 1 and 2 and in the
 change row come from fixed wording, weak page reading, unbound prose, the question-first turn table and the loosening
-gate ([why the experiment was built](../../experiments/agentic/README.md#why)). The same model with web search and a
+gate ([why the experiment was built](../../app/agentic/README.md#why)). The same model with web search and a
 one-line prompt was safe on 18 of 20 singles against Scout's 11 of 18.
 
 ### The fix: the Agentic engine
@@ -336,8 +336,8 @@ one-line prompt was safe on 18 of 20 singles against Scout's 11 of 18.
 | Scout's cause | In the Agentic engine | Code |
 |---|---|---|
 | Fixed "before VAT" wording | Code writes each price label from the page ("VAT included, as the page says" only when it does), and the message may say nothing about VAT | `verify.render`, `verify._message` |
-| Weak page reading, unbound prose | The model writes from pages it opened in that turn; code checks every pick, quote, price, dollar amount, number with a unit, link, "new" and "cheapest" in the draft, and sends failures back | [`verify.py`](../../experiments/agentic/verify.py) |
-| The loosening gate | A change the buyer typed applies at once, shown with "say undo" | `update_list` in [`agent.py`](../../experiments/agentic/agent.py) |
+| Weak page reading, unbound prose | The model writes from pages it opened in that turn; code checks every pick, quote, price, dollar amount, number with a unit, link, "new" and "cheapest" in the draft, and sends failures back | [`verify.py`](../../app/agentic/verify.py) |
+| The loosening gate | A change the buyer typed applies at once, shown with "say undo" | `update_list` in [`agent.py`](../../app/agentic/agent.py) |
 | A question instead of an answer | A question is optional and comes with the answer | `final_answer` |
 
 It is a redesign, not a patch, and it was built after reading [#610](https://github.com/han33-dotcom/TechScout/issues/610)'s failures. So [#610](https://github.com/han33-dotcom/TechScout/issues/610)'s items cannot test it. The

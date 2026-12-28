@@ -1,8 +1,8 @@
-"""The conversation API, its limits and its two lanes (#584, tasks 2.2a, 2.2b and 2.3). Switched off by default.
+"""The conversation API, its limits and its two lanes (#584, tasks 2.2a, 2.2b and 2.3).
 
 Design: `docs/conversation-design.md`, sections 6 (limits), 7 (failures) and 8 (API), with revision rows 8 (quick lane in
-the core) and 10 (verified cards sent as events). ``TECHSCOUT_CONVERSATION=on`` mounts the routes; anything else keeps
-today's page and the routes answer 404.
+the core) and 10 (verified cards sent as events). The routes are on by default; ``TECHSCOUT_CONVERSATION=off``
+leaves them out (they answer 404) and the page is the earlier single search.
 
 What happens to one buyer input (a typed message or a click):
 
@@ -1335,8 +1335,8 @@ def _check_event(event) -> dict | None:
 
 
 def switched_on(environ=os.environ) -> bool:
-    """``TECHSCOUT_CONVERSATION=on`` turns the conversation routes on; anything else (the default) keeps them off."""
-    return environ.get(SWITCH_ENV, '').strip().lower() == 'on'
+    """The conversation routes are on unless ``TECHSCOUT_CONVERSATION`` is set to something other than ``on``."""
+    return (environ.get(SWITCH_ENV, '').strip().lower() or 'on') == 'on'
 
 
 def mount(app: FastAPI, service: ConversationService | bool = True) -> ConversationService:

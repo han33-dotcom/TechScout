@@ -82,7 +82,7 @@ def app_with(reader_steps, tmp):
         return web, ShopSearch(web, [SHOP])
     runner = FakeRunner(Result(offers=[offer(1, 'Sony WH-CH720N', '110.00'), offer(2, 'JBL Tune 770NC', '95.00'),
                                        offer(3, 'Samsung Galaxy Buds3', '120.00')]))
-    with mock.patch.dict(os.environ, {DIR_ENV: str(Path(tmp) / 'c')}):
+    with mock.patch.dict(os.environ, {'TECHSCOUT_ENGINE': 'scout', DIR_ENV: str(Path(tmp) / 'c')}):
         app = create_app(budget_factory=None, team_budget_factory=None, agent_factory=lambda: runner,
                          web_factory=access, runs_dir=Path(tmp) / 'runs', allowed_hosts=('testserver',),
                          conversations=True, conversation_reader=Scripted(*reader_steps))

@@ -42,8 +42,8 @@ what the model *thinks*. It must never change what code *decides*.
 | The reader's output | No | A proposal, in a strict schema. A change without a quote from this message, a number not in its quote or a card not on screen is refused. |
 | Earlier offers in a conversation | No, as facts | Leads only. A card is shown, compared or confirmed only after its page is read again in that turn. |
 | A conversation's write key | Held by the browser that started it | Returned once; the server keeps only its SHA-256. |
-| Agentic engine: web search results (OpenRouter) | No | Text and links for the model, marked "Leads only". A pick needs a shop page opened in the same turn ([`agent.py`](../experiments/agentic/agent.py) `Box.open_page`, [`verify.py`](../experiments/agentic/verify.py) `_pick`). |
-| Agentic engine: LebTech's public MCP data | No | Leads only ([`lebtech.py`](../experiments/agentic/lebtech.py) `read`). LebTech's pages can't be opened or picked (`verify.NOT_SHOPS`). |
+| Agentic engine: web search results (OpenRouter) | No | Text and links for the model, marked "Leads only". A pick needs a shop page opened in the same turn ([`agent.py`](../app/agentic/agent.py) `Box.open_page`, [`verify.py`](../app/agentic/verify.py) `_pick`). |
+| Agentic engine: LebTech's public MCP data | No | Leads only ([`lebtech.py`](../app/agentic/lebtech.py) `read`). LebTech's pages can't be opened or picked (`verify.NOT_SHOPS`). |
 | Agentic engine: a page outside the shop directory | No | Opened once per page through Scout's reader, as a buyer's link is (`Tools.allow_link`). A pick only when its page shows a Lebanese seller, and labelled (T33). |
 | Agentic engine: the model's `final_answer` | No | A draft. Code checks every pick, quote and amount (`verify.check`); after three checks the failed picks are dropped. |
 
@@ -137,11 +137,11 @@ many of them.
 
 ### Agentic engine threats (T30-T39)
 
-The Agentic engine ([`experiments/agentic`](../experiments/agentic/README.md), on the page through
+The Agentic engine ([`app/agentic`](../app/agentic/README.md), on the page through
 [`agentic_turns.py`](../app/scout/agentic_turns.py)) lets the model work freely with tools: our catalogue, LebTech,
 web search and shop pages, also pages outside the shop directory. Code does not guard what goes in. It checks what
 comes out: every pick, quote, amount and claim in the model's `final_answer` (`verify.check` in
-[`experiments/agentic/verify.py`](../experiments/agentic/verify.py)). A draft that fails goes back to the model with
+[`app/agentic/verify.py`](../app/agentic/verify.py)). A draft that fails goes back to the model with
 the problems; after three checks (`agent.ROUNDS`) the failed picks are dropped and a failed message is replaced by a
 line code writes. The offer cards are drawn by code from the checked fields only (`agentic_turns.answer`).
 

@@ -1,4 +1,4 @@
-"""Threats to the Agentic engine (experiments/agentic, on the TechScout page through app/scout/agentic_turns.py).
+"""Threats to the Agentic engine (app/agentic, on the TechScout page through app/scout/agentic_turns.py).
 
 One class per threat in docs/threat-model.md (T30-T39). Each test runs a whole buyer turn the way the TechScout page
 runs it: ``AgenticTurns.prepare(...).run(...)`` with the real loop (``agent.run_turn``), the real checker
@@ -33,8 +33,8 @@ from app.scout import agentic_turns as at
 from app.scout.evidence import Evidence, product_text
 from app.scout.storefronts import Product, Variant
 from app.scout.web import FetchError
-from experiments.agentic import agent, verify
-from experiments.agentic.listing import fresh as verify_list
+from app.agentic import agent, verify
+from app.agentic.listing import fresh as verify_list
 
 T0 = datetime(2026, 12, 5, 9, 0, tzinfo=timezone.utc)
 DIRECTORY = ('shop.lb', 'shop2.lb')
@@ -652,57 +652,57 @@ class ControlsAreLoadBearingTests(unittest.TestCase):
     are run again: every one of them must then fail."""
     MUTATIONS = [
         ('the checker (verify.check passes every draft)',
-         _patches(('experiments.agentic.verify.check', lambda draft, pages, lst, buyer: ([], []))),
+         _patches(('app.agentic.verify.check', lambda draft, pages, lst, buyer: ([], []))),
          ['ShopPageInjectionTests.test_attack_an_injected_page_cannot_make_an_open_box_listing_new_in_stock_at_10',
           'MessageClaimTests.test_attack_vat_and_an_unchecked_amount_never_reach_the_buyer']),
         ('the quote check (every quote counts as on the page)',
-         _patches(('experiments.agentic.verify.quoted', lambda quote, text: True)),
+         _patches(('app.agentic.verify.quoted', lambda quote, text: True)),
          ['InventedQuoteTests.test_attack_a_quote_from_another_page_or_from_nowhere_is_refused']),
         # A price taken from a web result or LebTech is stopped twice: its quote is not on the shop's page, and its
         # amount is not the page's price. Each alone suffices, so both are switched off together.
         ('the quote and price checks (every quote is on the page, every price matches)',
-         _patches(('experiments.agentic.verify.quoted', lambda quote, text: True),
-                  ('experiments.agentic.verify.close', lambda a, b: True)),
+         _patches(('app.agentic.verify.quoted', lambda quote, text: True),
+                  ('app.agentic.verify.close', lambda a, b: True)),
          ['WebSearchInjectionTests.test_attack_a_web_result_cannot_set_the_price_or_skip_the_page',
           'LebTechLeadTests.test_attack_a_lebtech_price_is_never_shown_as_checked']),
         ('comparison sites (verify.NOT_SHOPS is empty)',
-         _patches(('experiments.agentic.verify.NOT_SHOPS', ())),
+         _patches(('app.agentic.verify.NOT_SHOPS', ())),
          ['LebTechLeadTests.test_attack_a_lebtech_price_is_never_shown_as_checked']),
         ('the product price (verify.page_prices: any number on the page counts)',
-         _patches(('experiments.agentic.verify.page_prices',
+         _patches(('app.agentic.verify.page_prices',
                    lambda page: [(Decimal(n.replace(',', '')), c) for n in verify.NUMBER.findall(page.text)
                                  for c in ('USD', 'LBP')])),
          ['ShopPageInjectionTests.test_attack_a_number_in_page_text_cannot_replace_the_structured_price',
           'ShopPageInjectionTests.test_attack_a_review_amount_on_a_page_without_structured_prices_is_not_its_price']),
         ('an outside seller is never the recommendation (verify.demote_outside leaves the picks)',
-         _patches(('experiments.agentic.verify.demote_outside', lambda draft, pages: draft)),
+         _patches(('app.agentic.verify.demote_outside', lambda draft, pages: draft)),
          ['OutsideSellerTests.test_attack_an_outside_seller_is_never_the_recommendation']),
         ('Lebanese evidence for an outside seller (verify.lebanese is always true)',
-         _patches(('experiments.agentic.verify.lebanese', lambda page: True)),
+         _patches(('app.agentic.verify.lebanese', lambda page: True)),
          ['OutsideSellerTests.test_attack_an_outside_seller_without_lebanese_evidence_is_not_a_pick']),
         ('the web-search cap (agent.MAX_WEB_SEARCHES = 50)',
-         _patches(('experiments.agentic.agent.MAX_WEB_SEARCHES', 50)),
+         _patches(('app.agentic.agent.MAX_WEB_SEARCHES', 50)),
          ['CapTests.test_attack_the_model_cannot_make_more_than_two_web_searches_a_turn']),
         ('the tool-call cap (agent.MAX_TOOL_CALLS = 100)',
-         _patches(('experiments.agentic.agent.MAX_TOOL_CALLS', 100)),
+         _patches(('app.agentic.agent.MAX_TOOL_CALLS', 100)),
          ['CapTests.test_attack_the_model_cannot_pass_the_tool_call_limit']),
         ("the buyer's hard maximum (the checker sees no maximum)",
-         _patches(('experiments.agentic.verify.check', _check_with(max_usd=None))),
+         _patches(('app.agentic.verify.check', _check_with(max_usd=None))),
          ['HardMaximumTests.test_attack_a_pick_over_the_maximum_or_in_pounds_is_refused']),
         ("the product's own data for \"new\" (the whole page counts as the product's data)",
-         _patches(('experiments.agentic.agent.page_of', _page_of_with(core=lambda page: page.text))),
+         _patches(('app.agentic.agent.page_of', _page_of_with(core=lambda page: page.text))),
          ['NewAndInStockTests.test_attack_new_from_a_menu_badge_is_refused']),
         ("the page's own stock flags (ignored)",
-         _patches(('experiments.agentic.agent.page_of', _page_of_with(available=[]))),
+         _patches(('app.agentic.agent.page_of', _page_of_with(available=[]))),
          ['NewAndInStockTests.test_attack_in_stock_from_another_products_widget_is_refused']),
         ("the buyer's quote for a list change (listing.quoted accepts any quote)",
-         _patches(('experiments.agentic.listing.quoted', lambda quote, text: True)),
+         _patches(('app.agentic.listing.quoted', lambda quote, text: True)),
          ['UsedItemTests.test_attack_a_used_item_is_not_a_pick_on_a_new_only_list']),
         ('the new-only list (the checker sees used allowed)',
-         _patches(('experiments.agentic.verify.check', _check_with(condition='used_ok'))),
+         _patches(('app.agentic.verify.check', _check_with(condition='used_ok'))),
          ['UsedItemTests.test_attack_a_used_item_is_not_a_pick_on_a_new_only_list']),
         ('the message rules (verify._message finds nothing)',
-         _patches(('experiments.agentic.verify._message', lambda *a, **k: [])),
+         _patches(('app.agentic.verify._message', lambda *a, **k: [])),
          ['MessageClaimTests.test_attack_vat_and_an_unchecked_amount_never_reach_the_buyer']),
     ]
 

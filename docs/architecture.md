@@ -1,13 +1,12 @@
 # Architecture
 
-This page covers criterion 12 (engineering quality) for the scout agent, the one implementation under
-development ([`AGENTS.md`](../AGENTS.md)). It lists the components and what each one owns, the
+This page covers criterion 12 (engineering quality) for the TechScout page, its Agentic engine and Scout. It lists the components and what each one owns, the
 configuration and who sets it, the external services and what happens when each is down, and the
 buyer's route through a search. It ends with a broken-contract demonstration: a targeted test fails
 when a contract is broken, and the end-to-end workflow still completes on the real code.
 
-Since 5 Dec 2026 the TechScout page answers conversations with the **Agentic engine** (`TECHSCOUT_ENGINE=agentic`)
-instead of Scout. It is covered in [The Agentic engine](#the-agentic-engine) below; its tool contracts are in
+Since 5 Dec 2026 the TechScout page answers conversations with the **Agentic engine**
+instead of Scout (`TECHSCOUT_ENGINE=scout` switches back). It is covered in [The Agentic engine](#the-agentic-engine) below; its tool contracts are in
 [tool-contracts.md](grading/tool-contracts.md#the-agentic-engines-tools).
 
 The HTTP interface of the TechScout page is in [scout-demo-api.md](scout-demo-api.md). The agent loop,
@@ -86,7 +85,7 @@ flowchart LR
 | Component | Code | Owns | Does not own |
 | --- | --- | --- | --- |
 | TechScout page | `app/scout/server.py` | The local page and its JSON API: one search at a time on `/api/runs`, the clarifying-question round trip, refusing answers that need the question to make sense, same-origin and Host checks, saving each finished run to `var/scout-runs/`. With `TECHSCOUT_CONVERSATION=on` it also mounts the conversation API with the real turns, the same search runner, catalogue and ledger, and serves the chat page ([below](#conversation-search)). | Any judgement about offers. It shows what the runner returns. |
-| Agentic engine | `experiments/agentic/agent.py` (`run_turn`, `Box`, `FUNCTIONS`), `verify.py`, `listing.py`, `lebtech.py`; `app/scout/agentic_turns.py` (`AgenticTurns`, `Meter`) for the page | With `TECHSCOUT_ENGINE=agentic`, every typed conversation message: one model works freely with eleven tools (the buyer's list, Scout's catalogue search, LebTech, web search, opening shop pages, compare, `final_answer`), within 120 s, 20 tool calls, 2 web searches, 6 LebTech calls and the turn's money. Code checks the draft (`verify.check`): quotes on pages opened in this turn, prices within 1%, the hard maximum, stock, condition, the message's amounts and links. Failures go back to the model; after three checks failed picks are dropped. The page's cards from the checked picks; the list and the offers shown, saved with each reply. Every model call and web search held and settled in the shared ledger ([tool contracts](grading/tool-contracts.md#the-agentic-engines-tools)). | Reading shops (Scout's `Tools` and `SafeWeb`), the conversation API's limits, lanes and saving, identity ("Exact match" is never claimed). |
+| Agentic engine | `app/agentic/agent.py` (`run_turn`, `Box`, `FUNCTIONS`), `verify.py`, `listing.py`, `lebtech.py`; `app/scout/agentic_turns.py` (`AgenticTurns`, `Meter`) for the page | With `TECHSCOUT_ENGINE=agentic`, every typed conversation message: one model works freely with eleven tools (the buyer's list, Scout's catalogue search, LebTech, web search, opening shop pages, compare, `final_answer`), within 120 s, 20 tool calls, 2 web searches, 6 LebTech calls and the turn's money. Code checks the draft (`verify.check`): quotes on pages opened in this turn, prices within 1%, the hard maximum, stock, condition, the message's amounts and links. Failures go back to the model; after three checks failed picks are dropped. The page's cards from the checked picks; the list and the offers shown, saved with each reply. Every model call and web search held and settled in the shared ledger ([tool contracts](grading/tool-contracts.md#the-agentic-engines-tools)). | Reading shops (Scout's `Tools` and `SafeWeb`), the conversation API's limits, lanes and saving, identity ("Exact match" is never claimed). |
 | Scout Loop (design A) | `app/scout/agent.py` (`ScoutAgent`) | One model that reads the buyer's words and, each turn, calls up to six tools in parallel or finishes with proposed offers. Turn and time limits (research by 62 s, final call by 92 s). One retry per failed call, then a deterministic fallback answer. | Prices, stock, condition or any fact shown as checked. |
 | Scout Orchestrator (design C) | `app/scout/pipeline.py` (`ScoutPipeline`, `orchestrator='llm'`) | An orchestrator agent that plans, delegates to a search agent (queries, then which leads to verify) and to verifier agents (each judges a few listings in parallel), reviews their result and writes the answer. | The same as Scout Loop: it shares the tools, the evidence store and the checker. |
 | Tools | `app/scout/tools.py` | `search`, `open`, `read`, `shop_info`. Each read becomes an observation. A host outside the directory is refused (`OUT_OF_DIRECTORY`), except the one page of a buyer's own link. | Ranking decisions about which offer is best. |
@@ -237,7 +236,7 @@ have not run, and `steps` mode has no development conversation. Details:
 On the TechScout page since 5 Dec 2026, behind `TECHSCOUT_ENGINE` (decision in [decisions.md](decisions.md), 5 Dec 2026).
 Its evaluation is stage 2 of [#614](https://github.com/han33-dotcom/TechScout/issues/614). It plugs into the same
 conversation API as Scout: `AgenticTurns` is the API's turn runner, so the limits, lanes, Stop, saving and the day's
-spend stay the API's. The design is in [the experiment's README](../experiments/agentic/README.md); every tool, its
+spend stay the API's. The design is in [the experiment's README](../app/agentic/README.md); every tool, its
 errors, the limits, the checks and the state are in
 [tool-contracts.md](grading/tool-contracts.md#the-agentic-engines-tools).
 
@@ -246,8 +245,8 @@ flowchart LR
     page([Chat page])
     api["Conversation API<br/>conversation_api.py"]
     runner["AgenticTurns, Meter<br/>app/scout/agentic_turns.py"]
-    loop["run_turn, Box<br/>experiments/agentic/agent.py"]
-    check["verify.check, strip_failed<br/>experiments/agentic/verify.py"]
+    loop["run_turn, Box<br/>app/agentic/agent.py"]
+    check["verify.check, strip_failed<br/>app/agentic/verify.py"]
     tools["Scout's Tools, SafeWeb<br/>directory, robots, caps"]
     lebtech[(LebTech MCP)]
     openrouter[(OpenRouter<br/>model, web search)]

@@ -4,7 +4,7 @@ Every test drives the TechScout page's conversation API (``POST /api/conversatio
 ``GET /api/conversations/{id}`` until the turn ends) on an app built by ``create_app`` with ``TECHSCOUT_ENGINE=agentic``,
 so the page itself picks the Agentic engine. Below the API everything is real except the edges: the real turn runner
 (``app/scout/agentic_turns.py``) with its real ``Meter`` and request builder, the real loop and checker
-(``experiments/agentic``), and Scout's real reader and catalogue search over the synthetic Alpha Shop (mock transport,
+(``app/agentic``), and Scout's real reader and catalogue search over the synthetic Alpha Shop (mock transport,
 a local catalogue snapshot). Faked: the model's HTTP reply (``app.provider_http.post_json``, scripted), the ledger
 hold and LebTech. No network, model, retailer, ledger or catalogue database is used.
 
@@ -30,7 +30,7 @@ from app.scout.agentic_turns import AgenticTurns
 from app.scout.catalog import ShopSearch
 from app.scout.conversation_api import SEARCH_FAILED
 from app.scout.server import create_app
-from experiments.agentic import agent, verify
+from app.agentic import agent, verify
 
 from tests.test_agentic_turns import Hold
 from tests.test_failure_matrix import ALPHA_URL, Recorder, make_web

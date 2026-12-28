@@ -499,7 +499,7 @@ class FirstMessageWarmUpTests(unittest.TestCase):
             p = mock.patch(target, value)
             p.start()
             self.addCleanup(p.stop)
-        p = mock.patch.dict(os.environ, {DIR_ENV: str(self.root / 'conversations')})
+        p = mock.patch.dict(os.environ, {'TECHSCOUT_ENGINE': 'scout', DIR_ENV: str(self.root / 'conversations')})
         p.start()
         self.addCleanup(p.stop)
 

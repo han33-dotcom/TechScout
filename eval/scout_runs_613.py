@@ -69,7 +69,7 @@ SETUP_STATUSES = {'insufficient_credits', 'access_denied', 'unavailable', 'model
 SEARCHED_AT_LEAST = Decimal('0.9')   # of the live shops, with a fresh snapshot now and at the end of the run
 RUN_HOURS = 8
 # Settings of the deployed server; a variable below in the shell would make this another Scout.
-SET = dict(TECHSCOUT_SCOUT_MESSAGES='append', TECHSCOUT_CONVERSATION='on', TECHSCOUT_CONVERSATION_TURNS='hybrid',
+SET = dict(TECHSCOUT_ENGINE='scout', TECHSCOUT_SCOUT_MESSAGES='append', TECHSCOUT_CONVERSATION='on', TECHSCOUT_CONVERSATION_TURNS='hybrid',
            TECHSCOUT_SHOPS_SOURCE='database')
 UNSET = ('TECHSCOUT_CATALOG_MAX_AGE_HOURS', 'TECHSCOUT_MANUFACTURER_DIRECTORIES', 'TECHSCOUT_UCP_PROFILE_URL',
          'TECHSCOUT_INFERENCE_JSON', 'TECHSCOUT_SHOPS_DIR')

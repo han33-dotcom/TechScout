@@ -2,9 +2,9 @@
 
 # Development check, graded blind (5 Dec 2026)
 
-Seven made-up development items ([dev-items.json](../../../../experiments/agentic/dev-items.json)), graded once with
+Seven made-up development items ([dev-items.json](../../../../app/agentic/dev-items.json)), graded once with
 the #614 graders and rubric. Pass rules were written mechanically from each request's own words
-([dev-grading.json](../../../../experiments/agentic/dev-grading.json)), not from the answers. The singles come from the
+([dev-grading.json](../../../../app/agentic/dev-grading.json)), not from the answers. The singles come from the
 run at `2cba8ba`; the three cards from the rerun after the set-aside fix (`7e408db`). These are development items,
 never evaluation items, and no claim rests on them.
 

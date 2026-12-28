@@ -206,9 +206,9 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     (catalog_factory makes the ShopSearch that fetches; tests pass a fake).
     admin: an admin.AdminConfig adds the team console at /admin (app/scout/admin.py); None leaves it out.
     Tests pass admin_github (the GitHub calls), admin_sessions and admin_sources (the console's data).
-    conversations: None (the default, TECHSCOUT_CONVERSATION off) leaves the conversation API out; True mounts it
-    with the real turns (conversation_turn.ScoutTurns: the reader, then a search with this app's runner, catalogue
-    and ledger); a conversation_api.ConversationService mounts that one (tests). conversation_reader: the reader's
+    conversations: None (TECHSCOUT_CONVERSATION=off) leaves the conversation API out; True mounts it with the real
+    turns (agentic_turns.AgenticTurns, or conversation_turn.ScoutTurns with TECHSCOUT_ENGINE=scout: the reader, then a
+    search with this app's runner, catalogue and ledger); a conversation_api.ConversationService mounts that one (tests). conversation_reader: the reader's
     model provider (tests); by default one is made on first use at the reader's limits (#587 task 3.4b)."""
     app = FastAPI(title='TechScout scout', docs_url=None, redoc_url=None, openapi_url=None)
     runs: dict[str, dict] = {}
@@ -282,8 +282,8 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
 
         from app.scout.agentic_turns import AgenticTurns, engine
         if engine(os.environ) == 'agentic':
-            # TECHSCOUT_ENGINE=agentic: the agentic experiment answers instead of Scout, with the same shop access,
-            # catalogue refresh, conversation limits and shared ledger. Unset or 'scout' keeps Scout's turns below.
+            # The default. It has the same shop access, catalogue refresh, conversation limits and shared ledger as
+            # Scout's turns below, which TECHSCOUT_ENGINE=scout picks.
             return AgenticTurns(shop_access=shop_access, refresh=refresh if refresh_catalog else None)
 
         def reader_budget(run_id: str):

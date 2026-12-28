@@ -22,7 +22,7 @@ turn, and handles the money as exact decimals. *The model proposes; code decides
   ([what runs offline](GRADING.md#what-runs-offline-and-what-needs-credentials)).
 
 **Which engine answers on the page.** Since 5 Dec 2026 the page's conversations are answered by the **Agentic engine**
-([`experiments/agentic`](experiments/agentic/README.md)): the model runs the whole turn and code checks what it writes.
+([`app/agentic`](app/agentic/README.md)): the model runs the whole turn and code checks what it writes.
 The evaluated system is **Scout** ([`app/scout`](app/scout/)): its last evaluated version is `437c4ba`, and `main` adds the fixes made after the sealed comparison's grades ([#689](https://github.com/han33-dotcom/TechScout/pull/689)), checked on development requests only. One setting, `TECHSCOUT_ENGINE`,
 switches between them ([decision](docs/decisions.md), [hosted demo](docs/hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
 Scout's results below were measured on Scout; the Agentic engine's on the Agentic engine (last row).
@@ -68,7 +68,7 @@ python -m unittest discover -s tests -v
 | Folder | What it holds |
 | --- | --- |
 | [`app/scout/`](app/scout/) | Scout, the conversation layer, the TechScout page server, shop reads, the checker, the catalogue and shop directory |
-| [`experiments/agentic/`](experiments/agentic/README.md) | The Agentic engine |
+| [`app/agentic/`](app/agentic/README.md) | The Agentic engine |
 | [`acceptance/scout/`](acceptance/scout/README.md) | Every evaluation: requests, run records, grades and results, with an index |
 | [`eval/`](eval/README.md) | The scripts that run, grade and tabulate the evaluations |
 | [`tests/`](tests/) | The offline test suite |

@@ -87,13 +87,13 @@ def draw(talk, then="print({conv:$('conv').textContent,note:$('talk-note').textC
 
 
 class SwitchTests(unittest.TestCase):
-    def test_off_by_default_and_the_page_is_then_exactly_the_single_search(self):
-        for value in (None, '', 'off', '0', 'no', 'false', '1', 'true', 'yes', 'anything'):
+    def test_on_by_default_and_when_off_the_page_is_exactly_the_single_search(self):
+        for value in ('off', '0', 'no', 'false', '1', 'true', 'yes', 'anything'):
             self.assertFalse(conversation_on(value), value)
-        for value in ('on', ' ON '):
+        for value in (None, '', 'on', ' ON '):
             self.assertTrue(conversation_on(value), value)
-            self.assertTrue(switched_on({'TECHSCOUT_CONVERSATION': value}))   # page and routes agree
-        for value, talk in ((None, False), ('off', False), ('on', True)):
+            self.assertTrue(switched_on({'TECHSCOUT_CONVERSATION': value or ''}))   # page and routes agree
+        for value, talk in ((None, True), ('off', False), ('on', True)):
             env = {k: v for k, v in os.environ.items() if k != 'TECHSCOUT_CONVERSATION'}
             if value:
                 env['TECHSCOUT_CONVERSATION'] = value

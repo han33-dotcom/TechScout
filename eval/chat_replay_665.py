@@ -244,6 +244,7 @@ def main(argv=None) -> int:
     os.environ.setdefault('TECHSCOUT_SHOPS_SOURCE', 'database')   # as the hosted page runs
     args.out.mkdir(parents=True, exist_ok=True)
     os.environ['TECHSCOUT_CONVERSATIONS_DIR'] = str((args.out / 'store').resolve())
+    os.environ['TECHSCOUT_ENGINE'] = 'scout'   # this replays Scout's turns, not the page's default engine
     from fastapi.testclient import TestClient
     from app.scout.conversation_api import CONVERSATION_USD
     from app.scout.conversation_turn import turn_mode

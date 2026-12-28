@@ -213,7 +213,7 @@ unsupported claims, card rules and the graders' notes. For the apps it also list
 cost and two numbers per send: `rounds` (code's checks of the draft; 1 means the first draft passed) and `forced`.
 The tool calls are in the runner's own records, now committed in [`stage-1/records/agentic/`](../../acceptance/scout/agentic-experiment/stage-1/records/agentic/) and [`stage-2/records/agentic/`](../../acceptance/scout/agentic-experiment/stage-2/records/agentic/): for every send, the order of tool calls (each tool's name and whether it succeeded) and every model call with its time and cost. They do not keep the tools' arguments or the checker's messages. What code decided is still visible in the reply: code writes every line under "Checked on the shop
 pages", with the price label, stock and condition it accepted, and only for pages opened in that turn
-([`verify.render`](../../experiments/agentic/verify.py)).
+([`verify.render`](../../app/agentic/verify.py)).
 
 ### Success trace: C02, five-turn card, graded PASS
 

@@ -18,7 +18,7 @@ conversations are answered by one of two engines, chosen by `TECHSCOUT_ENGINE`:
   `main` adds the post-evaluation fixes of [#689](https://github.com/han33-dotcom/TechScout/issues/689) (4 Dec), checked on development requests only. Its
   [design](docs/scout-agent.md) explains the agent loop, shop reads and the code verifier. Scout Orchestrator
   (`app/scout/pipeline.py`) stays in code as a comparison design only.
-- **Agentic engine** (`experiments/agentic`, `agentic`): on the page since 5 Dec 2026, kept there after its
+- **Agentic engine** (`app/agentic`, `agentic`, the default): on the page since 5 Dec 2026, kept there after its
   evaluation ([#614](https://github.com/han33-dotcom/TechScout/issues/614), stage 2). The model runs the turn and code checks what it writes.
 
 The [buyer product contract v2](docs/buyer-product-contract.md) defines the intended behavior. The team made the
