@@ -1,4 +1,4 @@
-"""Version 1 shopping contracts. Full-product payloads live in app.contracts_v2."""
+"""Shared validated types: money, text, sources and the stored records."""
 from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
 import re

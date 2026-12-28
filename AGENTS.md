@@ -24,8 +24,8 @@ conversations are answered by one of two engines, chosen by `TECHSCOUT_ENGINE`:
 The [buyer product contract v2](docs/buyer-product-contract.md) defines the intended behavior. The team made the
 1 Dec decision knowing Scout missed its pre-registered threshold on rule T1 ([#381](https://github.com/han33-dotcom/TechScout/issues/381): one misleading answer, H03); that
 failure stays reported. The React app of the retired flow (destination, locations, delivery costs) was removed from
-main on 1 Dec 2026 and is kept at the `archive/react-ui` tag. The buyer API and run worker stay in `app/` but are not
-extended or deployed.
+main on 1 Dec 2026 and is kept at the `archive/react-ui` tag. The rest of that flow (buyer API, accounts,
+delivery quotes, workers) was removed on 28 Dec 2026 and is kept at the `v1.0-course` tag.
 
 The Rules controller, the Shopping agent and the Two-agent design are retired. They are kept at the
 `baseline/pre-scout` and `archive/<branch>` tags for comparison and inspection only. Do not restore or extend them on

@@ -10,9 +10,7 @@ which test proves it stays stopped, and what is still open. Rubric criterion 10,
   this work: the evaluation lock of the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) was active.
 - **Scope:** the buyer search, both designs the team kept (Scout Loop, design A; Scout Orchestrator, design C),
   the local TechScout page, the shop directory and its admission check, the shared ledger and the catalogue
-  repair agent. The FastAPI app and accounts belong to the retired flow and are not wired to the scout (the
-  React UI is removed, kept at `archive/react-ui`)
-  ([`AGENTS.md`](../AGENTS.md#project-and-architecture)), so they are out of scope here.
+  repair agent. The retired buyer flow (its API, accounts and React UI) is no longer on `main` and out of scope here.
 - **Conversation search** (added 3 Dec 2026, [#594](https://github.com/han33-dotcom/TechScout/issues/594)): the
   buyer's list, the reader, the turns, the conversation API and the chat page, all behind `TECHSCOUT_CONVERSATION`
   ([conversation threats](#conversation-search-threats-t19-t29)). Their tests are in the conversation test files named

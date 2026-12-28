@@ -9,7 +9,7 @@ Names follow the [glossary](glossary.md). Graders start at [GRADING.md](../GRADI
 | How the design changed, and why | [Design history](design-history.md) · [Decision log](decisions.md) |
 | What we measured | [Evidence index](../acceptance/scout/README.md) · [Evaluation scripts](../eval/README.md) · [Course report](report.md) · [Grading evidence](grading/) · [Benchmarks we borrowed methods from](benchmarks.md) |
 | Failures and security | [Failure Matrix](failure-matrix.md) · [Threat model](threat-model.md) |
-| How to run or contribute | [Quick start](../README.md) · [Contributing](../CONTRIBUTING.md) · [Local development and recovery](local-development.md) · [Team workflow](team-workflow.md) · [Project board](https://github.com/users/han33-dotcom/projects/3) |
+| How to run or contribute | [Quick start](../README.md) · [Contributing](../CONTRIBUTING.md) · [Team workflow](team-workflow.md) · [Project board](https://github.com/users/han33-dotcom/projects/3) |
 | Names and terms | [Glossary](glossary.md) |
 
 ## Operating TechScout
@@ -22,18 +22,10 @@ Names follow the [glossary](glossary.md). Graders start at [GRADING.md](../GRADI
 | Models and spend | [OpenRouter](openrouter.md) · [Shared ledger](shared-accounting.md) |
 | Course presentation | [Talk](presentation/talk-outline.md) · [Poster](presentation/poster-outline.md) · [Q&A preparation](presentation/qa-prep.md) · [Defense briefs](presentation/defense-briefs.md) |
 
-## Retired flow
-
-The buyer API, run worker and comparison interface belong to the earlier designs. They are kept in `app/` and
-documented here for inspection; they are not extended or deployed. The TechScout page is the product (see
-[AGENTS.md](../AGENTS.md)).
-
-| Area | Guides |
-| --- | --- |
-| Buyer application | [Browser API and worker](buyer-api.md) · [Comparison UI (removed 1 Dec 2026)](buyer-ui.md) · [History and export](buyer-history.md) · [Accounts](buyer-accounts.md) |
-| Spend | [Local accounting](local-accounting.md) |
-
 ## Earlier designs
+
+The retired buyer flow (its API, accounts, delivery quotes and workers) left `main` on 28 Dec 2026 and is kept at the
+[`v1.0-course`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course) tag.
 
 The Rules controller, the Shopping agent and the Two-agent design are retired. Their designs, studies and results are
 at the [`baseline/pre-scout`](https://github.com/han33-dotcom/TechScout/tree/baseline/pre-scout/docs) and

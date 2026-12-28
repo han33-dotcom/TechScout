@@ -73,7 +73,7 @@ python -m unittest discover -s tests -v
 | [`eval/`](eval/README.md) | The scripts that run, grade and tabulate the evaluations |
 | [`tests/`](tests/) | The offline test suite |
 | [`docs/`](docs/README.md) | Design, grading evidence, operations and the [decision log](docs/decisions.md) |
-| `app/` (other modules), `migrations/`, `compose.yaml` | The retired buyer flow of the earlier designs. Kept, not extended or deployed ([local development](docs/local-development.md)) |
+| `app/` (other modules), `migrations/` | What the engines share: the spending ledger, model calls, storage and its database schema |
 
 The retired designs themselves are kept at the [`baseline/pre-scout`](https://github.com/han33-dotcom/TechScout/tree/baseline/pre-scout)
 and [`archive/test/two-agent`](https://github.com/han33-dotcom/TechScout/tree/archive/test/two-agent) tags.
