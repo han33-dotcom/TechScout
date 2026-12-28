@@ -1,4 +1,4 @@
-"""Technical source selection. Network enforcement belongs to SourceGate."""
+"""The reviewed source policies in config/sources.json."""
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -16,9 +16,7 @@ def load_registry(registry) -> dict:
     """Read a registry document from the reviewed JSON file or from a registry object.
 
     A registry object has read_registry() -> dict and raises OSError when its store is
-    unavailable. app.onboarding.ActivationRegistry uses this to add automatically
-    validated capabilities from the shared database; every read is fresh, so revocation
-    and suspension take effect on the next request.
+    unavailable; every read is fresh, so a revocation takes effect on the next request.
     """
     reader = getattr(registry, 'read_registry', None)
     if reader is not None:

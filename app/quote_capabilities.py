@@ -1,7 +1,6 @@
 """Reviewed pre-order delivery quote routes (#186): the one narrow exception to the read-only gate.
 
-Every retailer read in app.sources is a GET, and the gate refuses cart, checkout and account
-paths. A source may also declare `quote_capabilities`. Each one names a protocol that is
+Retailer reads are GETs that never touch cart, checkout or account paths. A source may also declare `quote_capabilities`. Each one names a protocol that is
 defined here, in code. The registry supplies only typed settings: host, API version, currency,
 quantity cap, how precise a destination the retailer needs, and an optional token variable.
 It never supplies a URL template, a request body or a header.
@@ -15,11 +14,11 @@ line's price and the cart's delivery options. The request:
 - sends no cookie;
 - holds no stock, because Shopify carts do not reserve it.
 
-The gate rebuilds the expected request from these rules and refuses any other method, path,
-query, document, variable or address field.
+`storefront_request_allowed` rebuilds the expected request from these rules and refuses any other
+method, path, query, document, variable or address field.
 
-A route is declared with status 'pending_live_check'. The gate refuses it until a teammate
-checks it against the live store and records status 'active'.
+The code that sent these requests belonged to the retired buyer flow and is gone from main; no route
+is active. The rules stay because source policies (`app/contracts.py`) are still validated with them.
 """
 import json
 import os

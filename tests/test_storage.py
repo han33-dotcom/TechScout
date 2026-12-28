@@ -17,11 +17,9 @@ from alembic import command
 from alembic.autogenerate import compare_metadata
 from alembic.config import Config
 from alembic.migration import MigrationContext
-from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 from app import contracts as c
-from app.main import create_app
 from app.storage import RUN_LEASE, Storage, load_fixtures, metadata, runs
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,6 +34,17 @@ def migrate(url, revision='head'):
         command.downgrade(config, 'base')
     else:
         command.upgrade(config, revision)
+
+
+def temporary_storage(case):
+    """A migrated, empty database for one test: ``case.storage``, cleaned up afterwards."""
+    directory = case.enterContext(tempfile.TemporaryDirectory())
+    case.url = os.environ.get('TEST_DATABASE_URL') or f"sqlite:///{Path(directory) / 'test.db'}"
+    migrate(case.url, 'base')
+    migrate(case.url)
+    case.storage = Storage(case.url, Path(directory) / 'evidence')
+    case.addCleanup(migrate, case.url, 'base')
+    case.addCleanup(case.storage.engine.dispose)
 
 
 class StorageTests(unittest.TestCase):
@@ -211,20 +220,6 @@ class StorageTests(unittest.TestCase):
         self.storage.finish_run(result)
         self.assertEqual(self.storage.load_run('run-2'), result)
         self.assertEqual(self.storage.recover_interrupted_runs(), [])
-
-    def test_app_health_sources_and_startup_recovery(self):
-        self.load()
-        request = c.ShoppingRequest.model_validate(EXAMPLE['request'])
-        self.storage.start_run('run-3', request, started_at=STARTED)
-        self.storage.start_run('run-live', request)  # a command-line search started just now
-        with TestClient(create_app(self.storage)) as client:
-            self.assertEqual(self.storage.run_status('run-3'), 'partial')
-            self.assertEqual(self.storage.run_status('run-live'), 'running')
-            self.assertEqual(client.get('/health').json(), {'status': 'ok', 'database': 'ok'})
-            ids = [s['id'] for s in client.get('/sources').json()]
-            self.assertEqual(ids, [s.id for s in self.storage.list_sources(status='active')])
-            self.assertNotIn('seller-1', ids)
-            self.assertEqual(client.get('/evidence/' + 'a' * 64).status_code, 404)
 
 
 if __name__ == '__main__':

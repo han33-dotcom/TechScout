@@ -9,9 +9,8 @@ from unittest.mock import patch
 import httpx2
 from app.accounting import Ledger
 from app.contracts import Model
-from app.model_provider import OpenAIProvider, OpenAIPlanner, JobBudget, load_provider_config
-import test_corpus as fixtures
-from test_planner import state
+from app.model_provider import OpenAIProvider, JobBudget, load_provider_config
+from test_storage import temporary_storage
 
 
 class Answer(Model):
@@ -28,7 +27,7 @@ def reply():
 
 class ProviderTests(unittest.TestCase):
     def setUp(self):
-        fixtures.CorpusTests.setUp(self)
+        temporary_storage(self)
         self.ledger = Ledger(self.storage,'model-fixture',fixture=True)
         self.ledger.provision()
         self.job = self.ledger.open_job('buyer')
@@ -137,35 +136,15 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(provider.generate('ok',{},Answer,budget=self.budget).status,'cancelled')
         self.assertEqual(calls,[])
 
-    def test_legacy_action_menu_bridge_rejects_invented_action(self):
-        for action in ('A1','invented'):
-            r = reply()
-            r['output'][0]['content'][0]['text']=json.dumps(dict(kind='act',action_id=action,reason='settles gaps'))
-            planner=OpenAIPlanner(OpenAIProvider(self.config,client=lambda _:r))
-            decision=planner.decide(state(),self.budget)
-            self.assertEqual(decision.kind,'act' if action=='A1' else 'invalid')
-            self.assertTrue(decision.usage.priced)
-
-    def test_default_model_cli_is_openai_and_baselines_unchanged(self):
-        from app.runs import _planner
-        with patch.dict('os.environ',{'OPENAI_API_KEY':'synthetic-key'},clear=True):
-            self.assertIsInstance(_planner('model'),OpenAIPlanner)
-        self.assertEqual(_planner('rule').name,'rule-planner')
-        self.assertEqual(_planner('none').name,'no-investigation')
-
-    def test_http_transport_and_existing_controller_budget(self):
-        from app.runs import AccountedRunBudget, RunCaps, _SpendView
+    def test_http_transport(self):
         seen=[]
         def handler(req):
             seen.append(str(req.url))
             self.assertEqual(req.headers['authorization'],'Bearer synthetic-key')
-            r=reply()
-            r['output'][0]['content'][0]['text']='{"kind":"act","action_id":"A1","reason":"settles gaps"}'
-            return httpx2.Response(200,json=r)
-        budget=AccountedRunBudget('buyer',RunCaps(),job=self.job,registry_path='config/sources.json',model_seconds=30)
+            return httpx2.Response(200,json=reply())
         provider=OpenAIProvider(self.config,api_key='synthetic-key',transport=httpx2.MockTransport(handler))
-        decision=OpenAIPlanner(provider).decide(state(),_SpendView(budget))
-        self.assertEqual(decision.kind,'act')
+        result=provider.generate('answer',{},Answer,budget=self.budget)
+        self.assertEqual(result.value.answer,'ok')
         self.assertEqual(seen,['https://api.openai.com/v1/responses'])
         self.assertEqual(len(self.ledger.snapshot()['attempts']),1)
         self.assertNotIn('synthetic-key',json.dumps(self.ledger.snapshot()))

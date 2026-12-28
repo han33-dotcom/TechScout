@@ -2,7 +2,7 @@
 
 `python -m app.scout.server` serves the TechScout page and its JSON API at `http://127.0.0.1:8010`
 (`app/scout/server.py`). The page in the browser is the only intended client. This is the interface the
-TechScout page uses. The buyer API in [buyer-api.md](buyer-api.md) belongs to the retired flow and is not connected.
+TechScout page uses.
 
 Two APIs live on this server. The **single-search API** (`/api/runs`, below) is the page without the conversation switch. The
 **conversation API** (`/api/conversations`, [its own section](#conversation-api-behind-techscout_conversation)) is

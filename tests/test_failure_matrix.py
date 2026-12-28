@@ -460,14 +460,17 @@ class ModelFailureRows(LedgerCase):
         self.assertEqual(result.offers, [])
         self.assertTrue(result.warnings)
         # On a slow machine the run may start one more attempt that the job's budget refuses before anything is sent
-        # (budget_denied); every call that was sent timed out, and each is booked once, as uncertain spend.
+        # (budget_denied), or a call's 0.2 s may run out before it is sent: its booking is then released, or stays held
+        # when it had expired. Every call that was sent is booked once, as uncertain spend.
         statuses = [c['status'] for c in result.model_calls]
         self.assertLessEqual(set(statuses), {'timeout', 'budget_denied'})
-        sent = statuses.count('timeout')
-        self.assertGreaterEqual(sent, 2)                                   # the silent call was retried once
-        self.assertEqual(self.statuses('run-1'), Counter(uncertain=sent))
-        self.assertEqual(len(self.wire.sent), sent)                         # one dispatch per booking
-        self.assertEqual(D(result.spend['uncertain_usd']), BOUND * sent)
+        self.assertGreaterEqual(statuses.count('timeout'), 2)              # the silent call was retried once
+        sent = len(self.wire.sent)
+        self.assertGreaterEqual(sent, 1)
+        booked = self.statuses('run-1')
+        self.assertEqual(booked['uncertain'], sent)                         # one booking per dispatch
+        self.assertLessEqual(set(booked), {'uncertain', 'released', 'held'})
+        self.assertEqual(D(result.spend['uncertain_usd']), BOUND * (sent + booked['held']))   # held money still counts
 
     def test_invalid_model_output_is_billed_retried_and_never_shown(self):
         """F7a. The model answers with JSON that does not fit the schema. The call is billed, retried once,

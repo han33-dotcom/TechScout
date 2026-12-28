@@ -252,23 +252,6 @@ class AccountingTests(unittest.TestCase):
         with self.assertRaises(BudgetDenied):
             self.ledger.open_job('research').reserve('worker', Charge(D(0)), 30)
 
-    def test_existing_controller_budget_records_local_and_shared_usage(self):
-        from app.runs import AccountedRunBudget
-        budget = AccountedRunBudget('v1', job=self.ledger.open_job('v1'),
-            registry_path='tests/fixtures/source-capabilities.json', model_seconds=5)
-        call = budget.reserve_call('alpha', 5)
-        self.assertTrue(call.still_wanted())
-        call.commit(1)
-        spend = budget.reserve_spend(D('.2'))
-        spend.commit(D('.1'))
-        self.assertEqual(budget.calls_used('alpha'), 1)
-        self.assertEqual(budget.spend_total(), D('.1'))
-        self.assertEqual(self.ledger.snapshot()['scopes']['buyer:v1'][4], 2)
-        budget.enter_final_phase()
-        budget.close()
-        with self.assertRaises(BudgetDenied):
-            self.ledger.open_job('v1').reserve('model', Charge(D('.1')), 1)
-
     def test_source_rate_and_per_job_caps_persist_after_completion(self):
         job = self.ledger.open_job('source', 'bootstrap')
         for _ in range(4):

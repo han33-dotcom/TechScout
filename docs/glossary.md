@@ -132,7 +132,7 @@ Some prefixes mean different things in different sets. Living documents always w
 | **checker / verifier** | The code that decides what an answer may claim ([`app/scout/verify.py`](../app/scout/verify.py), [`app/scout/claims.py`](../app/scout/claims.py)) |
 | **shared ledger** | The spend ledger every paid model call reserves and settles in ([shared accounting](shared-accounting.md)) |
 | **run lock / evaluation lock** | The record that pins the code, catalogue and inputs of an evaluation, and blocks catalogue changes while it runs |
-| **retired flow** | The buyer API, run worker and React interface of generations 1-3. Kept in `app/` and at tags, not extended or deployed |
+| **retired flow** | The buyer API, run worker and React interface of generations 1-3. Removed from `main` on 28 Dec 2026; kept at the `v1.0-course` tag |
 
 ## Environment variables
 

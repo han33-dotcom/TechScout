@@ -30,8 +30,7 @@ The first deployment used a dedicated database on Hassan's PC. The hosted
 development ledger uses the same project ID and separate restricted logins for
 Hasan and Ahmad. [Deployment record #248](https://github.com/han33-dotcom/TechScout/issues/248)
 tracks which endpoint is active and the verified switch. Load the current
-endpoint from your own user settings. Existing Windows shells can run
-`. ./scripts/Use-LocalAccounting.ps1`. See the [backup and migration guide](local-accounting.md).
+endpoint from your own user settings.
 
 For a dedicated ledger, an administrator runs `python -m app.accounting_admin initialize`.
 This creates or migrates just the accounting tables. A full application database

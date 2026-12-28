@@ -20,12 +20,11 @@ from pydantic import ValidationError
 
 from app.accounting import Charge, Ledger
 from app.contracts import Model
-from app.model_provider import JobBudget, OpenAIPlanner, OpenAIProvider
+from app.model_provider import JobBudget
 from app.openrouter import (ENDPOINTS, OpenRouterConfig, OpenRouterProvider, ProviderUnavailable,
                             load_openrouter_config, route_fingerprint)
 from app.provider_http import post_json
-import test_corpus as fixtures
-from test_planner import state
+from test_storage import temporary_storage
 
 ROOT = Path(__file__).resolve().parents[1]
 KEY = 'sk-or-v1-synthetic-test-key-0000'
@@ -97,7 +96,7 @@ class Recording:
 
 class OpenRouterTests(unittest.TestCase):
     def setUp(self):
-        fixtures.CorpusTests.setUp(self)
+        temporary_storage(self)
         self.ledger = Ledger(self.storage, 'openrouter-fixture', fixture=True)
         self.ledger.provision()
         self.job = self.ledger.open_job('buyer')
@@ -131,7 +130,7 @@ class OpenRouterTests(unittest.TestCase):
 
     # Off by default, keys and configuration
 
-    def test_explicit_evaluation_route_and_legacy_direct_entry_points(self):
+    def test_explicit_evaluation_route(self):
         settings = load_openrouter_config()
         self.assertFalse(settings.enabled)
         with patch.dict('os.environ', {'OPENROUTER_API_KEY': KEY}, clear=True):
@@ -144,12 +143,6 @@ class OpenRouterTests(unittest.TestCase):
         raw = json.loads((ROOT / 'config' / 'evaluation.json').read_text(encoding='utf-8'))
         self.assertEqual(raw['model_provider']['provider'], 'openai')
         self.assertEqual(raw['evaluation_inference']['route']['model'], 'openai/gpt-6.1-sol')
-        # Existing explicit v1 direct entry points retain their configuration.
-        with patch.dict('os.environ', {'OPENAI_API_KEY': 'synthetic-openai-key'}, clear=True):
-            from app.runs import _planner
-            from app.writer import OpenAIWriter
-            self.assertIsInstance(_planner('model').provider, OpenAIProvider)
-            self.assertIsInstance(OpenAIWriter(self.budget).provider, OpenAIProvider)
 
     def test_enabled_adapter_needs_a_backend_key(self):
         with patch.dict('os.environ', {'OPENAI_API_KEY': 'synthetic-openai-key'}, clear=True):
@@ -319,15 +312,15 @@ class OpenRouterTests(unittest.TestCase):
         rows = [a for a in self.attempts()]
         self.assertEqual(sorted(a['status'] for a in rows), ['completed', 'completed', 'uncertain', 'uncertain'])
         self.assertTrue(all(a['provider_usage']['experiment'] == 'exp-provider-comparison' for a in rows))
-        # Cross-model fallback through the planner bridge: every billed model is attributed.
+        # Cross-model fallback: every billed model is attributed.
         cross = experiment(routes=[route(), route('openai/gpt-6.1-mini', 'azure', input='3', output='15')])
-        choice = reply(model='openai/gpt-6.1-mini', provider='azure',
-                       text=json.dumps(dict(kind='act', action_id='A1', reason='settles gaps')))
-        decision = OpenAIPlanner(self.provider([http_error(503), choice], cross)).decide(state(), self.fresh('cross'))
-        self.assertEqual(decision.kind, 'act')
-        self.assertEqual(decision.usage.model, 'openai/gpt-6.1-mini')
-        self.assertEqual(decision.usage.attempt_models, ['openai/gpt-6.1-sol', 'openai/gpt-6.1-mini'])
-        self.assertFalse(decision.usage.priced)  # the failed first attempt's cost is unknown
+        second = reply(model='openai/gpt-6.1-mini', provider='azure')
+        result = self.generate([http_error(503), second], settings=cross, budget=self.fresh('cross'))
+        self.assertEqual(result.status, 'completed')
+        self.assertEqual(result.usage['actual_model'], 'openai/gpt-6.1-mini')
+        self.assertEqual([a['actual_model'] or a['requested_model'] for a in result.usage['attempts']],
+                         ['openai/gpt-6.1-sol', 'openai/gpt-6.1-mini'])
+        self.assertNotEqual(result.usage['billing'], 'known')  # the failed first attempt's cost is unknown
 
     def test_fallback_is_denied_outside_its_explicit_bounds(self):
         cases = {
@@ -358,19 +351,6 @@ class OpenRouterTests(unittest.TestCase):
         self.assertNotIn('fallback_used', u['deviations'])
         self.assertEqual((u['requested_provider'], Decimal(u['reserved_usd'])), ('openai', PRIMARY_BOUND))
         held.release()
-        # The run controller's budget refuses all spend after an unknown cost, so there the
-        # fallback is refused too; the planner attributes the spend to the model actually called.
-        from app.runs import AccountedRunBudget, RunCaps, _SpendView
-        run_budget = AccountedRunBudget('buyer', RunCaps(), job=self.fresh('run-budget').job,
-                                        registry_path='config/sources.json', model_seconds=30)
-        cross = experiment(routes=[route(), route('openai/gpt-6.1-mini', 'azure', input='3', output='15')])
-        self.sent = []
-        decision = OpenAIPlanner(self.provider([http_error(503), reply()], cross)).decide(
-            state(), _SpendView(run_budget))
-        self.assertEqual(len(self.sent), 1)
-        self.assertEqual((decision.kind, decision.reason), ('invalid', 'openrouter: provider_unavailable'))
-        self.assertEqual((decision.usage.model, decision.usage.attempt_models, decision.usage.priced),
-                         ('openai/gpt-6.1-sol', ['openai/gpt-6.1-sol'], False))
         # Cancellation during the first attempt stops the chain.
         self.fresh('cancel')
         stop = threading.Event()
@@ -738,36 +718,6 @@ class OpenRouterTests(unittest.TestCase):
         self.assertIsInstance(post_json(ENDPOINTS[0], KEY, {}, transport=transport)['cost'], float)
 
     # Roles keep the same provider interface
-
-    def test_existing_roles_accept_the_adapter(self):
-        choice = reply(text=json.dumps(dict(kind='act', action_id='A1', reason='settles gaps')))
-        decision = OpenAIPlanner(self.provider([choice])).decide(state(), self.budget)
-        self.assertEqual(decision.kind, 'act')
-        self.assertEqual((decision.usage.model, decision.usage.input_tokens, decision.usage.priced),
-                         ('openai/gpt-6.1-sol', 100, True))
-        import asyncio
-        from app import writer as writing
-        from test_writer import context as writing_context, ids
-        ctx = writing_context()
-        menu = writing.build_menu(ctx)
-        selection = {section: ids(menu, section) for section in writing.SECTIONS}
-        # The writer needs its own prompt version and a smaller input ceiling (USD 0.25 final reserve).
-        writer_settings = config(prompt_version=writing.WRITER_PROMPT_VERSION, max_input_tokens=32768)
-        self.sent = []
-        provider = self.provider([reply(text=json.dumps(selection))], writer_settings)
-        writer = writing.OpenAIWriter.for_job(self.job, seconds=10, provider=provider)
-        self.assertEqual(writer.config['provider'], 'openrouter')
-        result = asyncio.run(writer.explain(ctx))
-        self.assertEqual(result.status, 'completed')
-        self.assertIn(result.source, ('model', 'mixed'))
-        self.assertEqual((len(self.sent), result.spend, result.priced), (1, EXACT_COST, True))
-        # The general role prompt version is not a writer prompt, so the writer keeps its template.
-        self.sent = []
-        fallback = asyncio.run(writing.OpenAIWriter.for_job(self.job, seconds=10, provider=self.provider()).explain(ctx))
-        self.assertEqual((fallback.source, fallback.reason, self.sent), ('fallback', 'unknown_prompt', []))
-        with self.assertRaises(ValueError):
-            writing.OpenAIWriter.for_job(self.job, seconds=1, provider=self.provider())
-
 
 if __name__ == '__main__':
     unittest.main()

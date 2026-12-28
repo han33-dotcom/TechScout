@@ -1,6 +1,6 @@
 # OpenRouter adapter
 
-The baseline buyer worker builds its model roles from the pinned runtime route in [app/inference.py](../app/inference.py). The [experiment record](https://github.com/han33-dotcom/TechScout/blob/baseline/pre-scout/docs/buyer-architecture-comparison.md) names the model and reasoning effort used for comparison. The legacy direct provider is documented [separately](https://github.com/han33-dotcom/TechScout/blob/baseline/pre-scout/docs/model-provider.md).
+The product builds its model calls from the pinned runtime route in [app/inference.py](../app/inference.py).
 
 ## Off by default
 
@@ -23,19 +23,6 @@ To use it, put a configuration file outside git (for example `var/openrouter.jso
 ```python
 from app.openrouter import OpenRouterProvider, load_openrouter_config
 provider = OpenRouterProvider(load_openrouter_config('var/openrouter.json'))
-planner = OpenAIPlanner(provider)  # research workers take it as their provider the same way
-```
-
-Each role's prompt version and input ceiling come from the provider's settings,
-so a role with its own prompts needs its own configuration file. The writer
-needs `"prompt_version": "writer-v1"` and an input ceiling whose reservation
-fits the USD 0.25 final-phase reserve (the direct writer uses 32,768 tokens).
-With the general `roles-v1` version the writer finds no prompt and returns its
-deterministic template without calling the model (`reason: unknown_prompt`).
-
-```python
-writer_provider = OpenRouterProvider(load_openrouter_config('var/openrouter-writer.json'))
-writer = OpenAIWriter.for_job(job, seconds=30, provider=writer_provider)
 ```
 
 ## Configuration
@@ -108,9 +95,7 @@ sent), the `triggers` and `refused`: the status of a fallback that was stopped
 before sending (budget, deadline or cancellation). A refused fallback leaves
 the result of the last request actually sent, for example `provider_unavailable`,
 and the top-level identity fields describe that request. The failed attempt's
-cost is unknown and keeps its reservation. The v1 run controller budget
-(`AccountedRunBudget`) refuses all further spend in a run after an unknown cost,
-so a fallback can only be sent under a ledger job budget (`JobBudget`).
+cost is unknown and keeps its reservation.
 
 ## Results and recording
 
@@ -172,4 +157,4 @@ counted twice. Recheck fees before buying; no code here buys credits.
 
 ## Evaluation and experiments
 
-Record the model, serving provider, reasoning effort, prompt versions, token usage, settled spend and uncertain reservations for each run. Pin the route used by both architectures and label any model or fallback experiment separately. Use the [applicable study protocol](https://github.com/han33-dotcom/TechScout/blob/baseline/pre-scout/docs/buyer-correctness-acceptance.md) and the [comparison record](https://github.com/han33-dotcom/TechScout/blob/baseline/pre-scout/docs/buyer-architecture-comparison.md) for current work. The [older adapter report](https://github.com/han33-dotcom/TechScout/blob/9006e2ac8557003c958c31f729371ccb8e160b9a/docs/openrouter.md) records account-specific limits and the original provider plan.
+Record the model, serving provider, reasoning effort, prompt versions, token usage, settled spend and uncertain reservations for each run. Pin the route and label any model or fallback experiment separately. The [older adapter report](https://github.com/han33-dotcom/TechScout/blob/9006e2ac8557003c958c31f729371ccb8e160b9a/docs/openrouter.md) records account-specific limits and the original provider plan.

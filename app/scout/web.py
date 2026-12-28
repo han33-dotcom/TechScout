@@ -3,7 +3,7 @@
 Every retailer request goes through ``SafeWeb.get``:
 
 * HTTPS GET only, to a host whose every DNS answer is public. The connection is pinned
-  to the checked address (the same defence against DNS rebinding as app.sources).
+  to the checked address (a defence against DNS rebinding).
 * No cookies, no credentials, no proxy from the environment, an honest TechScout
   user agent, and no cart, checkout, account, login or admin paths.
 * robots.txt is fetched once per host per run and obeyed (app.scout.robots).

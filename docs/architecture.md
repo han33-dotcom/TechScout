@@ -13,10 +13,8 @@ The HTTP interface of the TechScout page is in [scout-demo-api.md](scout-demo-ap
 the shop reads and the checker's rules are explained in [scout-agent.md](scout-agent.md). The intended
 behaviour is defined in the [buyer product contract v2](buyer-product-contract.md).
 
-The FastAPI buyer API, accounts and the run worker under `app/` are kept as infrastructure. The React
-UI of the retired flow was removed on 1 Dec 2026 and is kept at the `archive/react-ui` tag. They belong to the retired flow and are not extended: the hosted TechScout page is the product
-([`AGENTS.md`](../AGENTS.md), decision of 1 Dec 2026; [#315](https://github.com/han33-dotcom/TechScout/issues/315) is the TechScout page in Mohammad's design).
-They are left out of this page.
+The retired buyer flow (its API, accounts, workers and React interface) is no longer on `main`; it is kept at the
+[`v1.0-course`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course) and `archive/react-ui` tags.
 
 ## Components
 
@@ -130,7 +128,7 @@ flowchart LR
 | `OPENROUTER_API_KEY` | `app/scout/__main__.py` (`make_provider`), repair agent, `app/scout/agentic_turns.py` (`AgenticTurns.deps`) | Each developer in `.env`; repository secret for the repair workflow; Parameter Store secret for the hosted TechScout page | No model call can be made. The TechScout page shows "The search could not run". With the Agentic engine, a conversation turn fails before any paid call (`OPENROUTER_API_KEY is not set`) and the buyer gets the retry notice. |
 | `TECHSCOUT_INFERENCE_CONFIG` | `app/inference.py` | Optional path override for `var/inference.json`; the repair workflow points it at a runner temp file | The default `var/inference.json` is used. |
 | `TECHSCOUT_INFERENCE_JSON` | `catalog-repair.yml` | Repository secret | The repair job stops before any call. |
-| `TECHSCOUT_ACCOUNTING_URL`, `TECHSCOUT_ACCOUNTING_PROJECT` | `app/accounting.py` (`Ledger.configured`) | Each developer's own restricted login, loaded by `scripts/Use-LocalAccounting.ps1`; a repository secret and variable in the workflows | `BudgetDenied`: nothing is sent (fail-closed). The Catalogue workflow stops at "Are the ledger settings present?". |
+| `TECHSCOUT_ACCOUNTING_URL`, `TECHSCOUT_ACCOUNTING_PROJECT` | `app/accounting.py` (`Ledger.configured`) | Each developer's own restricted login, exported in the shell; a repository secret and variable in the workflows | `BudgetDenied`: nothing is sent (fail-closed). The Catalogue workflow stops at "Are the ledger settings present?". |
 | `TECHSCOUT_CATALOG_URL` | `app/scout/catalog_store.py`, `ShopSearch.ensure_snapshot` | Read-only login for developers; writer login as a repository secret for the Catalogue workflow | Runs use the local `var/scout-catalog/` as it is, and shops without a fresh file are asked live. |
 | `TECHSCOUT_SHOPS_SOURCE`, `TECHSCOUT_SHOPS_FILE` | `shops.load()`, the admission helpers | `database` (the default); `folder` with `TECHSCOUT_SHOPS_DIR` for local runs without a database; a lock's exported `shops.json` for evaluation runs | `database`: a missing database login is an error, never a fallback. |
 | `TECHSCOUT_CATALOG_MAX_AGE_HOURS` | `app/scout/catalog.py` | Optional, for an evaluation window | 36 hours. |

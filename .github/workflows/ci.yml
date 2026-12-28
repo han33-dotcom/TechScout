@@ -69,7 +69,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/check_local_stack.py
+      - run: docker build -t techscout .
+      - name: The image starts the page, which asks for the passcode
+        run: |
+          docker run -d --name page -p 8010:8010 -e TECHSCOUT_DEMO_BIND=0.0.0.0 \
+            -e TECHSCOUT_DEMO_PASSCODE=ci-only-passcode -e TECHSCOUT_DEMO_ORIGIN=https://localhost techscout
+          for _ in $(seq 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8010/ || true)
+            [ "$code" = 401 ] && exit 0
+            sleep 2
+          done
+          echo "::error::the page answered $code, expected 401"
+          docker logs page
+          exit 1
 
   # The shop directory lives in the catalogue database (#556): shops are added, taken live, disabled and
   # decided by the Shop discovery, Shop trial and Shop decision workflows, never by a pull request. This
