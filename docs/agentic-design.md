@@ -386,7 +386,7 @@ conversation yet.
 ## 7. The Agentic engine: a new boundary, tested on fresh cases (added 5 Dec 2026)
 
 Sections 1 to 6 describe Scout. Since 5 Dec 2026 the TechScout page runs the **Agentic engine**
-(`TECHSCOUT_ENGINE=agentic`, [hosted demo](hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
+(`TECHSCOUT_ENGINE=agentic`, [hosted demo](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
 Its evaluation is [#614](https://github.com/han33-dotcom/TechScout/issues/614), stages 1 and 2. This section gives its
 boundary, why the boundary moved, the simpler designs tested on the same cases, and one traced decision. Sources:
 [`app/agentic/README.md`](../app/agentic/README.md),

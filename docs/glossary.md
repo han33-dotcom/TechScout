@@ -27,7 +27,7 @@ Contents: [Systems and designs](#systems-and-designs) · [Products we compared a
 | Name | Older names you will meet | What it is | Where | Status |
 | --- | --- | --- | --- | --- |
 | **TechScout** | — | The whole project and product: the TechScout page, the catalogue, the shop directory and the agents behind them | this repository | current |
-| **the TechScout page** | scout page, demo page, hosted page, demo server | The web page buyers use. It runs on AWS ([hosted demo](hosted-demo.md)) and locally with `python -m app.scout.server` | [`app/scout/server.py`](../app/scout/server.py), [`app/scout/page.py`](../app/scout/page.py) | current |
+| **the TechScout page** | scout page, demo page, hosted page, demo server | The web page buyers use. It ran on AWS until 28 Dec 2026 ([how it was deployed](deployment.md)) and runs locally with `python -m app.scout.server` | [`app/scout/server.py`](../app/scout/server.py), [`app/scout/page.py`](../app/scout/page.py) | current |
 | **Rules controller** | deterministic control flow, the control, the full controller | Generation 1: fixed rules read the request, searched supported shops and matched the variant; a model could widen a search or explain results | tag [`baseline/pre-scout`](https://github.com/han33-dotcom/TechScout/tree/baseline/pre-scout) | retired |
 | **Shopping agent** | single shopping agent, agent-primary | Generation 2: one model-driven shopping agent behind the old buyer interface | tag `baseline/pre-scout` | retired |
 | **Two-agent** | two-agent experiment | Generation 3: two cooperating agents | tag [`archive/test/two-agent`](https://github.com/han33-dotcom/TechScout/tree/archive/test/two-agent) | retired |

@@ -1,4 +1,4 @@
-"""Deploy the hosted scout demo to its AWS server (#331, #396). Runbook: docs/hosted-demo.md.
+"""Deploy the hosted scout demo to its AWS server (#331, #396). Runbook: docs/deployment.md.
 
     python ops/aws-demo/deploy.py secrets <file>   # store the demo's secrets in Parameter Store
     python ops/aws-demo/deploy.py push             # build the image and push it to ECR
@@ -14,7 +14,7 @@ starts a search. With TECHSCOUT_DEMO_PASSCODE in the environment it also signs i
 
 The secrets file lives outside the repository and holds one NAME=value per line ("#" starts a comment).
 A value of @<path> reads that file instead, so a JSON file can be given as it is (it is stored compacted).
-Values are never printed. Set AWS_PROFILE (for example monaqasa) or pass --profile.
+Values are never printed. Set AWS_PROFILE or pass --profile.
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ REGION = 'eu-central-1'
 REPOSITORY = 'techscout-demo'
 INSTANCE_TAG = 'techscout-demo'
 PREFIX = '/techscout-demo/'
-DEMO_URL = 'https://18-199-4-148.sslip.io'
+DEMO_URL = os.environ.get('TECHSCOUT_DEMO_URL') or 'https://demo.example'
 ALLOWED = {
     'OPENROUTER_API_KEY', 'TECHSCOUT_INFERENCE_JSON', 'TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT',
     'TECHSCOUT_CATALOG_URL', 'TECHSCOUT_DEMO_PASSCODE', 'TECHSCOUT_CATALOG_MAX_AGE_HOURS',

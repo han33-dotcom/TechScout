@@ -7,14 +7,15 @@ name: Shop discovery
 # Weekly on Mondays: the Cloudflare timer (ops/catalog-timer, #575) starts it at 20:15 UTC (22:15 Beirut in
 # winter); GitHub's own schedule at 21:45 is the backup, and skips when a live round succeeded that day. Well clear of the catalogue's run hours
 # (00:50-02:45 UTC). A scheduled round is live with the default limits. Candidate shop pages are read on the
-# AWS demo server (#532, docs/server-reads.md), which reads only in Beirut night hours (22:00-06:00) and never
+# AWS demo server (#532, docs/deployment.md), which reads only in Beirut night hours (22:00-06:00) and never
 # while ops/aws-demo/FROZEN exists or the variable SERVER_READS is "off": then the round still searches, but
 # every candidate waits for the next round. Searches and directory pages are still read from GitHub.
 # While an evaluation lock is active (`catalog_store eval-lock`), the run skips cleanly.
 # Logs and the summary show counts only: never keys or connection strings.
 on:
-  schedule:
-    - cron: '45 21 * * 1'   # backup
+  # Off since 28 Dec 2026: the product is shut down (docs/deployment.md). Manual runs only.
+  # schedule:
+  #   - cron: '45 21 * * 1'   # backup
   workflow_dispatch:
     inputs:
       mode:
@@ -65,7 +66,7 @@ jobs:
       SERPAPI_USD_PER_SEARCH: ${{ vars.SERPAPI_USD_PER_SEARCH }}
       GH_TOKEN: ${{ github.token }}
       SERVER_READS: ${{ vars.SERVER_READS }}
-      AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
+      AWS_ROLE: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/techscout-demo-github-deploy
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

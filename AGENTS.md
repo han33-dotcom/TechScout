@@ -10,7 +10,7 @@ monitors, and headphones and earbuds, from Lebanese sellers. Buyers can name a m
 product link or describe their needs. Buying takes place on the retailer's site.
 
 Names follow the [glossary](docs/glossary.md). The **TechScout page** (`app/scout/server.py`, hosted on AWS per
-[hosted demo](docs/hosted-demo.md)) is the product buyers and graders use (team decision, 1 Dec 2026). Its
+[hosted demo](docs/deployment.md)) is the product buyers and graders use (team decision, 1 Dec 2026). Its
 conversations are answered by one of two engines, chosen by `TECHSCOUT_ENGINE`:
 
 - **Scout** (`app/scout`, `scout`): the evaluated system. It is Scout Loop, the tool loop in `app/scout/agent.py`,

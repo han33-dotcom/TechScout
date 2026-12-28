@@ -1,6 +1,6 @@
 name: Catalogue catch-up
 
-# The reading queue (#575, docs/server-reads.md): one job for every shop with unfinished reading, trial or live,
+# The reading queue (#575, docs/deployment.md): one job for every shop with unfinished reading, trial or live,
 # one shop at a time. The nightly catalogue run only refreshes. Each shop read is published as its own catalogue
 # run; a trial shop's complete read is checked straight away and the shop goes live, or to a shop-review issue,
 # through the shop directory's transition function. A shop that fails is recorded and skipped.
@@ -11,9 +11,10 @@ name: Catalogue catch-up
 # read on the server while ops/aws-demo/FROZEN exists on main or the variable SERVER_READS is "off".
 # Logs show shop ids and counts only.
 on:
-  schedule:
-    - cron: '35 20,21,22,23 * * *'
-    - cron: '30 6,12,18 * * *'
+  # Off since 28 Dec 2026: the product is shut down (docs/deployment.md). Manual runs only.
+  # schedule:
+  #   - cron: '35 20,21,22,23 * * *'
+  #   - cron: '30 6,12,18 * * *'
   workflow_dispatch:
     inputs:
       where:
@@ -56,7 +57,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       CATCH_UP_SKIP: ${{ vars.CATCH_UP_SKIP }}
       SERVER_READS: ${{ vars.SERVER_READS }}
-      AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
+      AWS_ROLE: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/techscout-demo-github-deploy
       WHERE: ${{ inputs.where || (github.event.schedule == '30 6,12,18 * * *' && 'github' || 'server') }}
       MINUTES: ${{ inputs.minutes || (github.event.schedule == '30 6,12,18 * * *' && '110' || '50') }}
     steps:

@@ -18,7 +18,7 @@ The same run is shown as screenshots in [architecture.md](architecture.md#the-bu
 
 | Rule | Detail | Refusal |
 | --- | --- | --- |
-| Bound to loopback | The server listens on `127.0.0.1:8010` only, unless it is [hosted](hosted-demo.md). | |
+| Bound to loopback | The server listens on `127.0.0.1:8010` only, unless it is [hosted](deployment.md). | |
 | Host check | `Host` must be `127.0.0.1:8010` or `localhost:8010`, which stops DNS rebinding. A hosted server also accepts the host of `TECHSCOUT_DEMO_ORIGIN`. | `403 {"detail": "unknown host"}` |
 | Passcode (hosted only) | With `TECHSCOUT_DEMO_PASSCODE` set, every request needs the sign-in cookie that `POST /login` sets (HttpOnly, Secure, SameSite=Strict, 7 days; `POST /logout` removes it), or the passcode as the HTTP Basic password. A browser opening a page without either gets the login page (`401`). Ten wrong passcodes in 10 minutes make that address wait (`429`). Off loopback the server refuses to start without it. | `401 {"detail": "passcode required"}` |
 | Same origin for POST | `Origin` must be `http://127.0.0.1:8010` or `http://localhost:8010` (or the hosted `TECHSCOUT_DEMO_ORIGIN`), or absent with `Sec-Fetch-Site: same-origin`. | `403 {"detail": "cross-origin request refused"}` |
@@ -26,7 +26,7 @@ The same run is shown as screenshots in [architecture.md](architecture.md#the-bu
 | Strict bodies | Unknown fields are refused (`extra='forbid'`). The page sends no delivery city or pickup mode: prices are listed prices, before VAT and delivery. | `422` with the validation detail |
 | Response headers | `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, a `Content-Security-Policy` that allows only this origin. | |
 
-There are no buyer accounts: locally the server is a single-user TechScout page, and the [hosted demo](hosted-demo.md) adds one shared passcode. The team's own [console](admin-console.md) at `/admin` has GitHub sign-in for the three team logins, when configured. OpenAPI and its docs pages are off
+There are no buyer accounts: locally the server is a single-user TechScout page, and the [hosted demo](deployment.md) adds one shared passcode. The team's own [console](admin-console.md) at `/admin` has GitHub sign-in for the three team logins, when configured. OpenAPI and its docs pages are off
 (`docs_url=None`, `openapi_url=None`).
 
 ## Endpoints

@@ -1,7 +1,7 @@
 name: Deploy demo
 
-# Deploys the hosted scout demo (https://18-199-4-148.sslip.io, #331, #396) from main.
-# Rules (docs/hosted-demo.md#deploying-from-github):
+# Deploys the hosted scout demo (#331, #396) from main.
+# Rules (docs/deployment.md):
 # - Automatic only after CI passes on a push to main that changes what the demo runs.
 # - A file ops/aws-demo/FROZEN on main stops automatic deploys (presentation, grading, evaluation lock);
 #   manual runs still go, so a fix or rollback is always possible.
@@ -13,10 +13,11 @@ name: Deploy demo
 #   deploy script on the demo server, nothing else.
 
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
-    branches: [main]
+  # Off since 28 Dec 2026: the product is shut down (docs/deployment.md). Manual runs only.
+  # workflow_run:
+  #   workflows: [CI]
+  #   types: [completed]
+  #   branches: [main]
   workflow_dispatch:
     inputs:
       image_tag:
@@ -39,8 +40,8 @@ concurrency:
 
 env:
   AWS_REGION: eu-central-1
-  AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
-  DEMO_URL: https://18-199-4-148.sslip.io
+  AWS_ROLE: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/techscout-demo-github-deploy
+  DEMO_URL: ${{ vars.DEMO_URL }}
 
 jobs:
   deploy:

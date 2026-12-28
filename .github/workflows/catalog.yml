@@ -13,12 +13,13 @@ name: Catalogue
 # Every shop request is booked in the shared ledger (#324). While an evaluation lock is active
 # (`catalog_store eval-lock`), both jobs skip cleanly: no run, no failure, no health alert.
 # Shops marked "github_blocked" in the shop directory refuse GitHub's runners: the AWS demo server reads
-# them while GitHub reads the rest, and their rows join this run (#532, docs/server-reads.md). Those two steps
+# them while GitHub reads the rest, and their rows join this run (#532, docs/deployment.md). Those two steps
 # are optional: if either fails, the run publishes exactly as it did before them.
 on:
-  schedule:
-    - cron: '47 1 * * *'
-    - cron: '15 4 * * *'
+  # Off since 28 Dec 2026: the product is shut down (docs/deployment.md). Manual runs only.
+  # schedule:
+  #   - cron: '47 1 * * *'
+  #   - cron: '15 4 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -123,7 +124,7 @@ jobs:
         continue-on-error: true
         env:
           SERVER_READS: ${{ vars.SERVER_READS }}
-          AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
+          AWS_ROLE: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/techscout-demo-github-deploy
         run: |
           set +e
           job=$(python -m app.scout.server_reads nightly-start --run "${{ steps.begin.outputs.run_id }}")
@@ -148,7 +149,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 75
         env:
-          AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
+          AWS_ROLE: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/techscout-demo-github-deploy
         run: |
           python -m app.scout.server_reads nightly-collect "${{ steps.server.outputs.job }}"             --catalog var/scout-catalog --report var/catalog-report.jsonl --wait-minutes 60
       - name: Publish the snapshots

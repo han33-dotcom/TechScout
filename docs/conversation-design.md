@@ -515,6 +515,6 @@ Today "khalliha 600$" sets no maximum, "eh" is refused and "bala mosta3mal" turn
 ---
 
 Sources: [scout agent](scout-agent.md), [buyer contract](buyer-product-contract.md),
-[shared accounting](shared-accounting.md), [hosted demo](hosted-demo.md), [server reads](server-reads.md),
+[shared accounting](shared-accounting.md), [hosted demo](deployment.md), [server reads](deployment.md),
 [rules baseline](rules-baseline-analysis.md), `app/scout/`, the recorded Scout Loop runs of the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289); `var/scout-eval/289`)
 and of buyer links ([#368](https://github.com/han33-dotcom/TechScout/issues/368); `acceptance/scout/buyer-links-368`).

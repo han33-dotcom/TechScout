@@ -15,7 +15,7 @@ turn, and handles the money as exact decimals. *The model proposes; code decides
 ## Try it
 
 - **The TechScout page (hosted):** `https://18-199-4-148.sslip.io`. It asks for a passcode, given at the top of
-  [GRADING.md](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/GRADING.md) and in the [demo guide](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/demo.md). Each conversation and day has a spend cap ([hosted demo](docs/hosted-demo.md)).
+  [GRADING.md](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/GRADING.md) and in the [demo guide](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/demo.md). Each conversation and day has a spend cap ([hosted demo](docs/deployment.md)).
 - **Locally:** `python -m app.scout.server` serves the same page at http://127.0.0.1:8010. It needs model and ledger
   settings (see [Run the scout](#run-the-scout)).
 - **Without any keys:** the offline test suite, the trace viewer and the result tables all run from committed files
@@ -24,7 +24,7 @@ turn, and handles the money as exact decimals. *The model proposes; code decides
 **Which engine answers on the page.** Since 5 Dec 2026 the page's conversations are answered by the **Agentic engine**
 ([`app/agentic`](app/agentic/README.md)): the model runs the whole turn and code checks what it writes.
 The evaluated system is **Scout** ([`app/scout`](app/scout/)): its last evaluated version is `437c4ba`, and `main` adds the fixes made after the sealed comparison's grades ([#689](https://github.com/han33-dotcom/TechScout/pull/689)), checked on development requests only. One setting, `TECHSCOUT_ENGINE`,
-switches between them ([decision](docs/decisions.md), [hosted demo](docs/hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
+switches between them ([decision](docs/decisions.md), [hosted demo](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
 Scout's results below were measured on Scout; the Agentic engine's on the Agentic engine (last row).
 
 ## What we found

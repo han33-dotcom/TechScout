@@ -16,8 +16,8 @@ Names follow the [glossary](glossary.md).
 
 | Area | Guides |
 | --- | --- |
-| The TechScout page | [Hosted demo: deploys, engine switch, limits, live grader session](hosted-demo.md) · [Team console](admin-console.md) · [Overview data](overview-data.md) |
-| Shops | [Shop directory](shop-directory.md) · [Shop admission contract](shop-admission.md) · [Shop discovery](shop-discovery.md) · [Server reads](server-reads.md) |
+| The TechScout page | [Hosted demo: deploys, engine switch, limits, live grader session](deployment.md) · [Team console](admin-console.md) · [Overview data](overview-data.md) |
+| Shops | [Shop directory](shop-directory.md) · [Shop admission contract](shop-admission.md) · [Shop discovery](shop-discovery.md) · [Server reads](deployment.md) |
 | Catalogue | [Catalogue repair agent](catalog-repair.md) |
 | Models and spend | [OpenRouter](openrouter.md) · [Shared ledger](shared-accounting.md) |
 

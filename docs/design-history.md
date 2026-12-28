@@ -184,7 +184,7 @@ Agentic engine moves code's checks to the end of the turn.
   test does not show it better than GPT-6.2 Sol alone there; its clear gain is fewer wrong claims
   ([strict](../acceptance/scout/agentic-experiment/stage-2/strict.md)). The Agentic engine on the page runs the evaluated code plus the fields the page needs.
 - **Status.** On the TechScout page since 5 Dec, behind the `TECHSCOUT_ENGINE` switch, with Scout one setting away
-  ([hosted demo](hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
+  ([hosted demo](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
 
 ## What we would do differently
 

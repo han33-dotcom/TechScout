@@ -87,7 +87,7 @@ jobs:
     env:
       SHOPS: ${{ inputs.shops }}
       SERVER_READS: ${{ vars.SERVER_READS }}
-      AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
+      AWS_ROLE: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/techscout-demo-github-deploy
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

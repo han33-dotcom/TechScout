@@ -67,7 +67,7 @@ of a conversation. Unset the variable to go back: nothing else changes.
 Measured on the development requests on 3 Dec (each request both ways, twice, 32 runs): 44.3% less settled spend
 with the same number of model calls, 65.0% of later calls' input read from the cache against 18.8%, the same status in
 15 of 16 pairs and no fallback or timeout either way. It is switched on for the hosted TechScout page
-([hosted demo](hosted-demo.md#appended-messages-switch-and-roll-back)) and off everywhere else. Figures, method and
+([hosted demo](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/hosted-demo.md#appended-messages-switch-and-roll-back)) and off everywhere else. Figures, method and
 what was not measured: the follow-up section of the same write-up.
 
 **The tools** (`app/scout/tools.py`) are free direct reads:
@@ -132,7 +132,7 @@ the daily job ([#304](https://github.com/han33-dotcom/TechScout/issues/304)) bui
   catch-up pass still open, or more than 300 pages never read) is skipped at night with no request: status
   `skipped` with `catch_up_pending`, its last file carried over, not fresh. The **reading queue**
   (`app/scout/catalog_catchup.py`, the `Catalogue catch-up` workflow, started by the Cloudflare timer; see
-  [server reads](server-reads.md#the-reading-queue-575)) reads those shops, and trial shops with no accepted
+  [server reads](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/server-reads.md#the-reading-queue-575)) reads those shops, and trial shops with no accepted
   first read, one at a time at the normal per-shop limits. It publishes each as its own catalogue run (mode and
   trigger `catch-up`), booked in the ledger's weekly catch-up allowance, and checks a trial shop's complete read
   straight away. A shop that fails is recorded and skipped. `CATCH_UP_SKIP` (comma-separated ids) leaves shops alone.
@@ -398,5 +398,5 @@ A manual run: Actions → Catalogue → Run workflow, mode `daily` or `catch-up`
 - **Condition and VAT.** New condition and VAT are often not stated, so they show as open facts.
 - **Blocked shops.** Shops behind bot challenges or blocks (Class Cellulars, Mojitech, PC and Parts, Ayoub, Expert-Zone, DSLR Zone, Carrefour) are not read.
 - **Shop list.** The directory is a fixed, reviewed list, and new shops need a detection run. It lives in the catalogue database ([shop directory](shop-directory.md)), separate from `config/sources.json`; merging the two is a team decision.
-- **The TechScout page is the product.** The scout runs from its CLI and its page (hosted per [hosted demo](hosted-demo.md)), not the older buyer API and worker, which belong to the retired flow and are not extended (team decision, 1 Dec 2026). The older React UI was removed from main and is kept at the `archive/react-ui` tag.
+- **The TechScout page is the product.** The scout runs from its CLI and its page (hosted per [hosted demo](deployment.md)), not the older buyer API and worker, which belong to the retired flow and are not extended (team decision, 1 Dec 2026). The older React UI was removed from main and is kept at the `archive/react-ui` tag.
 - **Summary claims are matched by wording.** The summary check ([#414](https://github.com/han33-dotcom/TechScout/issues/414)) reads English in full and Arabic and Arabizi stock, "new" and "cheapest" wording; other claim wording in Arabic or Arabizi, and claims phrased in ways the patterns do not list, pass unchecked and stay labelled as the assistant's summary. "It" in a sentence that names no shop is read as the shops of the sentence before, or as "at least one offer". A colour or a feature without a figure (Wi-Fi, 5G) is not checked. How often the summaries of the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) made such claims is counted after [#308](https://github.com/han33-dotcom/TechScout/issues/308) and [#382](https://github.com/han33-dotcom/TechScout/issues/382).

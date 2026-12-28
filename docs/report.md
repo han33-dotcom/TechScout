@@ -52,7 +52,7 @@ Agentic engine does not check identity in code, and should expect prices to chan
 
 | Part | What it does | Where |
 | --- | --- | --- |
-| The TechScout page | The chat buyers use; passcode sign-in, spend limits per conversation and per day, saved conversations | [`app/scout/server.py`](../app/scout/server.py), [`conversation_api.py`](../app/scout/conversation_api.py), [hosted demo](hosted-demo.md) |
+| The TechScout page | The chat buyers use; passcode sign-in, spend limits per conversation and per day, saved conversations | [`app/scout/server.py`](../app/scout/server.py), [`conversation_api.py`](../app/scout/conversation_api.py), [hosted demo](deployment.md) |
 | Agentic engine | Runs each turn: the model calls tools, code checks the draft | [`app/agentic/`](../app/agentic/README.md), [`app/scout/agentic_turns.py`](../app/scout/agentic_turns.py) |
 | Scout | The earlier, evaluated engine, one setting away | [`app/scout/agent.py`](../app/scout/agent.py), [Scout design](scout-agent.md) |
 | Reader | Opens shop pages: HTTPS GET only, public addresses, robots rules, per-shop limits | [`app/scout/web.py`](../app/scout/web.py) |

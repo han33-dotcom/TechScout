@@ -1,4 +1,4 @@
-"""Shop page reads on the AWS demo server, scheduled from GitHub (#532). Runbook: docs/server-reads.md.
+"""Shop page reads on the AWS demo server, scheduled from GitHub (#532). Runbook: docs/deployment.md.
 
 Shopify rate-limits GitHub's shared runner addresses and some shops refuse them outright (#354, #363, #466).
 The demo server (#331: EC2 in Frankfurt, one fixed address) reads them without blocks. So those reads run
@@ -66,7 +66,6 @@ from app.scout import shops as shop_dir
 ROOT = Path(__file__).resolve().parents[2]
 REGION = 'eu-central-1'
 INSTANCE_TAG = 'techscout-demo'
-DEFAULT_ROLE = 'arn:aws:iam::994939974220:role/techscout-demo-github-deploy'
 SCRIPT = ROOT / 'ops' / 'aws-demo' / 'server-read.sh'
 FROZEN = ROOT / 'ops' / 'aws-demo' / 'FROZEN'
 SWITCH_ENV = 'SERVER_READS'               # repository variable: "off" stops every server read
@@ -289,7 +288,7 @@ class ServerRunner:
                  sleep: Callable[[float], None] = time.sleep, clock: Callable[[], float] = time.monotonic,
                  environ: dict | None = None, poll_s: float = 30.0, opener: Callable = urllib.request.urlopen):
         self.environ = dict(os.environ if environ is None else environ)
-        self.role = role or self.environ.get('AWS_ROLE') or DEFAULT_ROLE
+        self.role = role or self.environ.get('AWS_ROLE') or ''
         self.region, self.run, self.sleep, self.clock, self.poll_s, self.opener = \
             region, run, sleep, clock, poll_s, opener
         self._token_file: Path | None = None
