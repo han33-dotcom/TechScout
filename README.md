@@ -26,13 +26,12 @@ of 30 requests.
 then checks the draft against the shop pages opened in that same turn.
 
 ```mermaid
-flowchart LR
-    buyer(["Buyer's message"]) --> model["Model<br/>keeps the buyer's list,<br/>searches, opens pages,<br/>drafts an answer"]
-    model <--> data["Shop catalogue<br/>and live shop pages"]
-    model --> check{"Code checks<br/>the draft"}
-    check -->|"passes"| cards(["Offers with<br/>price and link"])
-    check -->|"problem found:<br/>fix it (3 tries)"| model
-    check -->|"still wrong"| drop["Drop the offer"] --> cards
+flowchart TB
+    buyer(["Buyer's message"]) --> model["The model keeps the buyer's list,<br/>searches, opens shop pages<br/>and drafts an answer"]
+    model --> check{"Code checks the draft<br/>against those pages"}
+    check -->|"problem: up to 3 tries"| model
+    check -->|"passed"| cards(["Offers with price and link"])
+    check -->|"still wrong"| drop["Offer dropped"]
 ```
 
 - **Prices** must match the shop's page within 1%, and stay under the buyer's stated maximum.
@@ -78,8 +77,8 @@ requests, so its row says little about its quality.
 
 **What didn't work, and what we can't claim:**
 
-- **More complete answers aren't proven.** TechScout is clearly safer than the same model on its own. On complete
-  answers, the difference could be luck.
+- **More complete answers aren't proven.** By the test we fixed before the run, TechScout was safer than all five. On complete
+  answers, its lead over the same model on its own could be luck.
 - **Our first engine missed its own bar.** Scout passed 17 of 20 new requests against 3 for the best alternative, but we
   had said in advance that it must give no misleading answer, and it gave one. Later it could not be shown to beat
   ChatGPT or Claude. Studying those failures led to the final engine.
