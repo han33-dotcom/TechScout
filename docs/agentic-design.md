@@ -1,6 +1,6 @@
 # Agentic design: what the agent decides, what code checks and what people approve
 
-This is the write-up for [#385](https://github.com/han33-dotcom/TechScout/issues/385), rubric criterion 3. It
+This is the write-up for [#385](https://github.com/han33-dotcom/TechScout/issues/385). It
 says where the scout's model chooses the next step, what code enforces whatever the model says, and what only a
 person may approve. It then shows, with committed run records, that simpler designs were tested on the same
 requests, traces one model decision that changed an answer, and explains why the boundary sits where it does.

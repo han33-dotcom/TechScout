@@ -512,7 +512,7 @@ searches. Each search runs the next case named on the command line. The server p
 starts. Restart it for another pass.
 
 ```python
-"""Offline demo server for #386: the criterion 6 tests, shown on the real demo page.
+"""Offline demo server for #386: the tool contract tests, shown on the real demo page.
 
 Each search on the page runs the next case named on the command line, in order:
   not-json    the model answers text that is not JSON on every attempt (real OpenRouter adapter, fake wire)

@@ -1,6 +1,6 @@
 # Architecture
 
-This page covers criterion 12 (engineering quality) for the TechScout page, its Agentic engine and Scout. It lists the components and what each one owns, the
+This page covers the TechScout page, its Agentic engine and Scout. It lists the components and what each one owns, the
 configuration and who sets it, the external services and what happens when each is down, and the
 buyer's route through a search. It ends with a broken-contract demonstration: a targeted test fails
 when a contract is broken, and the end-to-end workflow still completes on the real code.

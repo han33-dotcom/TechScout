@@ -17,7 +17,7 @@ Contents: [Summary](#summary) · [What we built](#what-we-built) · [How we test
 **The problem.** A buyer in Lebanon who wants a specific phone, laptop, tablet, monitor or pair of headphones has no
 service that compares the country's electronics shops. They search shop by shop, and the cheapest-looking listing is
 often a different variant, a used unit or a stale price. In our catalogue, 438 products are listed by two or more
-shops, and for 66% of them the cheapest shop is not one of the three largest ([criterion 1](#1-user-and-workflow)).
+shops, and for 66% of them the cheapest shop is not one of the three largest ([section 1](#1-user-and-workflow)).
 
 **What we built.** TechScout, a chat on a web page. The buyer names a model, pastes a link or describes a need, in
 English, Arabic or Arabizi. A model searches TechScout's catalogue of reviewed Lebanese shops (plus LebTech's public
@@ -37,10 +37,10 @@ paired bootstrap), **it was better than each of the five**; the closest is the s
 **How we got there, including what failed.**
 - Our earlier design, Scout, beat every baseline on 20 fresh requests (17 PASS of 20 against at most 3, p = 0.0005),
   and 38 of 39 sampled offers matched the shop pages a day later. But it **missed the pass bar we fixed in advance**:
-  rule T1 allowed no misleading answer, and it gave one (H03) ([criterion 2](#2-success-and-user-value)).
+  rule T1 allowed no misleading answer, and it gave one (H03) ([section 2](#2-success-and-user-value)).
 - In a sealed comparison with ChatGPT, Claude and the same model on its own, **Scout could not be shown to be better**,
-  and it made the most wrong claims on single requests ([criterion 5](#5-task-completion)). Reading those failures
-  led to the Agentic engine ([criterion 11](#11-error-analysis-and-regression)).
+  and it made the most wrong claims on single requests ([section 5](#5-task-completion)). Reading those failures
+  led to the Agentic engine ([section 11](#11-error-analysis-and-regression)).
 
 **When a buyer can rely on it.** The price on a card is checked against the shop's page in the same turn, and limits
 the buyer states are enforced in code. The buyer should still open the link to confirm the exact variant, because the

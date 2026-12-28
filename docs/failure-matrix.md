@@ -2,7 +2,7 @@
 
 Realistic failures of the scout (`app/scout`) and its daily catalogue, how each one is handled, and what the
 buyer or the team sees. Every row is tested offline, end to end, in
-[`tests/test_failure_matrix.py`](../tests/test_failure_matrix.py) ([#389](https://github.com/han33-dotcom/TechScout/issues/389), rubric criterion 9).
+[`tests/test_failure_matrix.py`](../tests/test_failure_matrix.py) ([#389](https://github.com/han33-dotcom/TechScout/issues/389)).
 
 **How the tests work.** Each test runs a whole buyer search (Scout Loop, design A, or Scout Orchestrator, design C) or
 a whole catalogue refresh. The shops are synthetic and served by `httpx2.MockTransport`. The model is scripted:

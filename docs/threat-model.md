@@ -1,7 +1,7 @@
 # Threat model
 
 What TechScout's scout (`app/scout`) must never do, who could try to make it, which code stops each attempt,
-which test proves it stays stopped, and what is still open. Rubric criterion 10, issue
+which test proves it stays stopped, and what is still open. Issue
 [#390](https://github.com/han33-dotcom/TechScout/issues/390).
 
 - **Tests:** [`tests/test_security_threats.py`](../tests/test_security_threats.py), run offline (see
