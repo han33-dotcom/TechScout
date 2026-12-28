@@ -502,11 +502,11 @@ Save the script below as `demo_386.py` outside the repository. Then run it from 
 the project's virtual environment):
 
 ```powershell
-$env:PYTHONPATH = ".;tests"
+$env:PYTHONPATH = ".;tests"; $env:TECHSCOUT_CONVERSATION = "off"
 .venv\Scripts\python.exe C:\path\to\demo_386.py not-json bad-tool old-price gone
 ```
 
-On Linux or macOS, use `PYTHONPATH=.:tests python demo_386.py not-json bad-tool old-price gone`. Open
+On Linux or macOS, use `TECHSCOUT_CONVERSATION=off PYTHONPATH=.:tests python demo_386.py not-json bad-tool old-price gone`. Open
 `http://127.0.0.1:8010` and search "New black Sony WH-CH520 headphones" four times, reloading the page between
 searches. Each search runs the next case named on the command line. The server prints `run: <case>` as each one
 starts. Restart it for another pass.

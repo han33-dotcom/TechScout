@@ -3,7 +3,8 @@
     python -m app.scout "Find new black Sony WH-CH520 headphones delivered to Batroun" --destination Batroun
 
 Live runs need OPENROUTER_API_KEY (repository .env), var/inference.json and the shared
-ledger settings (TECHSCOUT_ACCOUNTING_URL / _PROJECT, loaded by Use-TechScoutLive.ps1).
+ledger settings (TECHSCOUT_ACCOUNTING_URL / _PROJECT) and the catalogue database, which also holds
+the shop directory (TECHSCOUT_CATALOG_URL).
 Every model call is reserved and settled in the shared ledger. The JSON report is written
 to var/scout-runs/<run_id>.json.
 """

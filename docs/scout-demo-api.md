@@ -4,12 +4,12 @@
 (`app/scout/server.py`). The page in the browser is the only intended client. This is the interface the
 TechScout page uses.
 
-Two APIs live on this server. The **single-search API** (`/api/runs`, below) is the page without the conversation switch. The
+Two APIs live on this server. The **single-search API** (`/api/runs`, below) serves the earlier single-search page. The
 **conversation API** (`/api/conversations`, [its own section](#conversation-api-behind-techscout_conversation)) is
 the chat, and is on by default since 28 Dec 2026. `TECHSCOUT_CONVERSATION=off` leaves it out and serves the single-search page.
 
 The examples below come from one offline run of the real server against the synthetic shops of
-`tests/test_scout.py` and a scripted model, on 30 November 2026 ([reproduce](#reproducing-these-examples)).
+`tests/test_scout.py` and a scripted model, on 30 November 2026.
 No shop, paid model or ledger was contacted. The `model_calls[].usage.actual_usd` and `spend` figures are
 the scripted provider's fixed values, and the `observed_at` times are the synthetic shops' fixed clock.
 The same run is shown as screenshots in [architecture.md](architecture.md#the-buyers-route).
@@ -710,67 +710,3 @@ X-Conversation-Key: <write key>
 
 The same message with the wrong key answers `403`; with an older `expects` it answers `409` with the current `state`;
 sent again with `"client_id": "c2"` it answers `{"turn": 2}` again and runs nothing.
-
-## Reproducing these examples
-
-The server is built with `create_app`'s test hooks, the same ones `tests/test_scout_server.py` uses:
-synthetic shops through `web_factory`, a scripted provider, and no ledger (`budget_factory=None`).
-Save this as a file outside the repository and run it from the repository root with
-`PYTHONPATH=.` (Python 3.11+, `requirements.txt` installed). It contacts nothing outside the process.
-
-```python
-"""Offline demo server for #392 screenshots: synthetic shops (tests.test_scout) and a scripted model.
-No network, no paid calls, no ledger. Run from the repository root with PYTHONPATH=.
-"""
-import sys, tempfile, time
-from pathlib import Path
-from unittest import mock
-from app.scout.catalog import ShopSearch
-mock.patch.dict(ShopSearch.__init__.__kwdefaults__, cache_dir=Path(tempfile.mkdtemp())).start()
-import uvicorn
-from app.scout.server import create_app
-from tests.test_scout import ALPHA, BETA, GAMMA, ScriptedProvider, claim, step, web
-
-QUESTION = 'Do you want only a new pair, or would a used one be fine? And which colour?'
-black = dict(requirement='black', status='met', evidence_obs='P1', quote='Black')
-STEPS = [
-    # Run 1: the request leaves the condition open, and the answer would change the pick.
-    step('The buyer named the model and a ceiling but not the condition; a used pair is cheaper.',
-         final_=dict(status='clarify', request_kind='exact', message=QUESTION, offers=[], question=QUESTION,
-                     budget_max_usd='50')),
-    # Run 2: the buyer's own two turns.
-    step('Search every shop for the model.', [dict(tool='search', query='sony wh-ch520')]),
-    step('Alpha has it new in black; the white variant is out of stock; Beta sells a used pair.', final_=dict(
-        status='offers', request_kind='exact',
-        message=('Alpha Shop has the Sony WH-CH520 in black, brand new and in stock, at USD 42.00 before VAT '
-                 'and delivery. The white one there is out of stock. Beta Store only has a used pair, which you '
-                 'did not want.'),
-        offers=[claim('P1', requirements=[black]),
-                claim('P1', variant_id='12', identity='near', identity_reason='same model, white not black'),
-                claim('P2', variant_id='7', condition='used', condition_quote='Used', requirements=[])],
-        question=None, budget_max_usd='50')),
-]
-
-
-class Slow(ScriptedProvider):
-    def generate(self, *a, **k):
-        time.sleep(1.2)
-        return super().generate(*a, **k)
-
-
-def shops():
-    w = web()
-    return w, ShopSearch(w, [ALPHA, BETA, GAMMA])
-
-
-runs = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp()) / 'scout-runs'
-app = create_app(providers=dict(loop=Slow(STEPS)), web_factory=shops, budget_factory=None,
-                 team_budget_factory=None, runs_dir=runs)
-uvicorn.run(app, host='127.0.0.1', port=8010, log_level='warning')
-```
-
-Then open `http://127.0.0.1:8010`, search "Sony WH-CH520 headphones, under $50", and answer "Only new, in
-black please". The script's model turns run in order, so restart it for another pass.
-
-For a live search (real shops and model, booked in the ledger) see "Run it" in
-[scout-agent.md](scout-agent.md#run-it).

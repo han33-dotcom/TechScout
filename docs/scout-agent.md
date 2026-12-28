@@ -304,7 +304,7 @@ Directory fields that steer reads, besides the platform and URLs (as the readers
 
 ## Run it
 
-From the repository root, in a PowerShell window where `Use-TechScoutLive.ps1` has been loaded (ledger settings), with `OPENROUTER_API_KEY` in `.env` and `var/inference.json` present:
+From the repository root, with `OPENROUTER_API_KEY` in `.env`, `var/inference.json` present, and the ledger and catalogue settings exported ([settings](../.env.example)):
 
 ```text
 python -m app.scout.catalog refresh          # daily: priced catalogue for every enabled shop (free; 2 s a page)

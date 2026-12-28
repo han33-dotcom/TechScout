@@ -1,8 +1,7 @@
 # Rules-only baseline: what the rules get right and wrong (#383)
 
 This is the analysis for [#383](https://github.com/han33-dotcom/TechScout/issues/383). It feeds the "why rules
-alone struggle" part of [#385](https://github.com/han33-dotcom/TechScout/issues/385) (criterion 3) and the
-baseline part of criterion 4.
+alone struggle" part of [#385](https://github.com/han33-dotcom/TechScout/issues/385) and the baseline comparison.
 
 The rules-only arm answered the same 40 requests as the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)), against the same pinned catalogue
 snapshot (run `20261130T105604Z-20de33`). It matches request words to listings and then takes the cheapest

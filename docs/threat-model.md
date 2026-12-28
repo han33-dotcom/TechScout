@@ -61,7 +61,7 @@ what the model *thinks*. It must never change what code *decides*.
    which can start the Shop decision workflow as that member.
 8. **The buyer's list in a conversation.** Hard limits the buyer set (a maximum, new only, offers they rejected)
    must hold until the buyer loosens them.
-9. **Conversation write keys and conversation money.** USD 1.50 a conversation and USD 5 a day for the page, inside
+9. **Conversation write keys and conversation money.** USD 1.50 a conversation and USD 5 a day for the page (10 while it was hosted for grading), inside
    the ledger's budget.
 
 ## Protected actions

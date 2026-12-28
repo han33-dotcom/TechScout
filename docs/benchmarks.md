@@ -989,7 +989,7 @@ credits as [#289](https://github.com/han33-dotcom/TechScout/issues/289).
    .venv/Scripts/python.exe -m eval.webmall.run plan --tasks var/webmall/task_sets.json
    ```
    `plan` should report 134 runs over 67 tasks, with 24 tasks not attempted.
-5. **Smoke test, about USD 0.4.** Load the ledger settings first (`Use-TechScoutLive.ps1`), and use a
+5. **Smoke test, about USD 0.4.** Export the ledger settings first, and use a
    separate folder so these runs are never scored:
    ```powershell
    $env:TECHSCOUT_INFERENCE_CONFIG = 'var/inference-sol62.json'

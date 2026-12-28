@@ -1,29 +1,7 @@
-# Contributing to TechScout
+# Contributing
 
-Pick an issue on the [project board](https://github.com/users/han33-dotcom/projects/3) and follow the [team workflow](docs/team-workflow.md). Read the [project rules](AGENTS.md).
+TechScout is a finished university project and is not actively developed. Bug reports and small fixes are welcome.
 
-## Setup and tests
-
-Use Python 3.11 for the shared baseline. Create a virtual environment at the repository root and install the pinned requirements.
-
-Windows PowerShell:
-```powershell
-py -3.11 -m venv .venv
-.venv/Scripts/python.exe -m pip install -r requirements.txt
-.venv/Scripts/python.exe -m unittest discover -s tests -v
-```
-
-macOS/Linux:
-```bash
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m unittest discover -s tests -v
-```
-
-Ordinary tests use offline fixtures and never call retailers or paid models. Live scout runs and evaluations are described in the [scout agent guide](docs/scout-agent.md). Keep credentials and local configuration private.
-
-## Submit a change
-
-Open a focused PR that links its issue. Record what changed, the checks you ran, observed results and limitations. For changes to scout behavior, include before-and-after results on the development requests, and never tune on the evaluation requests. Inspect your own diff and fix material findings, then merge once the required checks pass.
-
-Coding assistants follow [AGENTS.md](AGENTS.md). [CLAUDE.md](CLAUDE.md) imports those same rules.
+1. Install the packages with Python 3.11 and run the [tests](README.md#run-the-tests). They need no keys.
+2. Branch from `main`, keep the change small and follow the [project rules](AGENTS.md).
+3. Open a pull request that says what changed and how you tested it. CI must pass.

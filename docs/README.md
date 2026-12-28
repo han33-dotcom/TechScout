@@ -9,15 +9,17 @@ Names follow the [glossary](glossary.md).
 | How the design changed, and why | [Design history](design-history.md) · [Decision log](decisions.md) |
 | What we measured | [Final report](report.md) · [Evidence index](../acceptance/scout/README.md) · [Rebuild the tables](reproduce.md) · [Error analysis](error-analysis.md) · [Pass threshold](acceptance-threshold.md) · [Rules-only baseline](rules-baseline-analysis.md) · [Benchmarks we borrowed methods from](benchmarks.md) |
 | Failures and security | [Failure Matrix](failure-matrix.md) · [Threat model](threat-model.md) |
-| How to run or contribute | [Quick start](../README.md) · [Contributing](../CONTRIBUTING.md) · [Team workflow](team-workflow.md) · [Project board](https://github.com/users/han33-dotcom/projects/3) |
+| How to run or contribute | [Run the tests](../README.md#run-the-tests) · [Contributing](../CONTRIBUTING.md) · [Project rules](../AGENTS.md) |
 | Names and terms | [Glossary](glossary.md) |
 
-## Operating TechScout
+## How it was operated
+
+TechScout is shut down. These guides describe how the running product was operated.
 
 | Area | Guides |
 | --- | --- |
-| The TechScout page | [Hosted demo: deploys, engine switch, limits, live grader session](deployment.md) · [Team console](admin-console.md) · [Overview data](overview-data.md) |
-| Shops | [Shop directory](shop-directory.md) · [Shop admission contract](shop-admission.md) · [Shop discovery](shop-discovery.md) · [Server reads](deployment.md) |
+| The TechScout page | [How it was deployed](deployment.md) · [Team console](admin-console.md) · [Overview data](overview-data.md) |
+| Shops | [Shop directory](shop-directory.md) · [Shop admission contract](shop-admission.md) · [Shop discovery](shop-discovery.md) |
 | Catalogue | [Catalogue repair agent](catalog-repair.md) |
 | Models and spend | [OpenRouter](openrouter.md) · [Shared ledger](shared-accounting.md) |
 
