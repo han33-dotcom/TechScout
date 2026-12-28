@@ -46,7 +46,8 @@ Buyers can change their mind. Here the buyer rules out a brand, then lowers the 
 
 ![The buyer says "Not JBL please", then lowers the maximum to $120. The answers follow both changes.](docs/img/readme/follow-up.png)
 
-And this is one of the offline tests, where a shop's page has lost its price but the model still claims one:
+And this is one of the offline tests, where a shop's page has lost its price but the model still claims one
+(output shortened, run on the first engine):
 
 ```text
 $ python eval/reproduce.py --failure

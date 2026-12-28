@@ -270,7 +270,7 @@ plain HTML shop) and a scripted model. No shop, model or ledger was contacted. T
 fixed by the script; the search, the product reads, the checker and the page are the real code. The
 "USD 0.004 model cost" in the footer is the scripted provider's fixed figure, not a real charge, and the
 "read 2026-11-28" times are the synthetic shops' fixed clock. The script is reproduced in
-[scout-demo-api.md](scout-demo-api.md#reproducing-these-examples).
+[scout-demo-api.md](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/scout-demo-api.md#reproducing-these-examples).
 
 **1. Request.** The buyer names what they want in their own words and picks a design (Scout Loop, design A,
 is the default).
