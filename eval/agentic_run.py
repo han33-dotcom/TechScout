@@ -1,10 +1,10 @@
-"""Run the experiment on items in the #610 format, with the same scripted buyer as every product of #613.
+"""Run the Agentic engine on items in the #610 format, with the same scripted buyer as every product of #613.
 
-    python -m app.agentic.run plan   --items FILE
-    python -m app.agentic.run run    --items FILE [--sha256 HEX] [--ids S01 C01 ...] --out DIR \
+    python -m eval.agentic_run plan   --items FILE
+    python -m eval.agentic_run run    --items FILE [--sha256 HEX] [--ids S01 C01 ...] --out DIR \
         --stop-usd 5 --catalog-run RUN --live
-    python -m app.agentic.run status --out DIR
-    python -m app.agentic.run export --out DIR --to DIR
+    python -m eval.agentic_run status --out DIR
+    python -m eval.agentic_run export --out DIR --to DIR
 
 ``run`` is paid: every model call and web search is one buyer job in the shared ledger, held before it is sent and
 settled at its reported cost (an unknown cost keeps the whole hold). It stops before a call would pass --stop-usd.
@@ -26,7 +26,7 @@ import sys
 import threading
 import time
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -37,6 +37,7 @@ from app.agentic.lebtech import LebTech  # noqa: E402
 
 ARM = 'agentic'
 ENDPOINT = c611.ENDPOINT
+SEARCH_HOLD_USD = Decimal('1')      # what one web search holds in the ledger until its cost is known
 WEB_PROMPT = ("Find product pages of shops in Lebanon for the query. List up to 6 as: shop - product - price as "
               "listed - URL of the shop's own product page. Only shops selling in Lebanon. No advice.")
 
@@ -197,7 +198,7 @@ def live_deps(store: Store, meter: Meter, key: str, web_reader, search, lebtech)
                 msg = (reply.get('choices') or [{}])[0].get('message') or {}
                 c, _, _ = c611.booked_cost(reply, bool(c611.sources_of(msg)))
                 return c
-            reply, usd = meter.paid(rec, a, 'web_search', agent.SEARCH_HOLD_USD, seconds,
+            reply, usd = meter.paid(rec, a, 'web_search', SEARCH_HOLD_USD, seconds,
                                     lambda: post_json(ENDPOINT, key, body, seconds=seconds, parse_float=Decimal,
                                                       headers={'X-OpenRouter-Metadata': 'enabled'}), cost)
             msg = (reply.get('choices') or [{}])[0].get('message') or {}

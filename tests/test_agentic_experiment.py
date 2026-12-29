@@ -16,7 +16,7 @@ from app.scout.evidence import Evidence, product_text
 from app.scout.storefronts import FetchError, Product, Variant
 from eval import grade_links as gl
 from app.agentic import agent, listing, verify
-from app.agentic import run as runmod
+from eval import agentic_run as runmod
 from app.agentic.lebtech import GAP_SECONDS, LebTech
 
 T0 = datetime(2026, 12, 4, 15, 0, tzinfo=timezone.utc)

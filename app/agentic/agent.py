@@ -1,4 +1,4 @@
-"""One buyer turn of the experiment: the model works freely with tools, then code checks what it wrote.
+"""One buyer turn: the model works freely with tools, then code checks what it wrote.
 
 Order of the loop: the agent reads the buyer's message, its list and the cards on screen; calls tools as it sees fit
 (search our catalogue, LebTech, then the web; open shop pages; compare; change the list); and answers with
@@ -26,7 +26,7 @@ MODEL, PROVIDER, EFFORT = 'openai/gpt-6.2-sol', 'openai', 'medium'
 TURN_SECONDS, SOFT_SECONDS = 120.0, 75.0      # answer at 75 s: development turns reached 112 s of 120
 MAX_TOOL_CALLS, MAX_WEB_SEARCHES, MAX_LEBTECH, ROUNDS = 20, 2, 6, 3
 TURN_USD = Decimal('0.80')
-MODEL_HOLD_USD, SEARCH_HOLD_USD = Decimal('0.40'), Decimal('1')
+MODEL_HOLD_USD = Decimal('0.40')
 MAX_OUTPUT = 8000
 MAX_TOOL_CHARS, PAGE_CHARS = 8000, 5000
 MAX_PROMPT_CHARS = 150_000
@@ -38,7 +38,7 @@ How to work
 - Read the whole message and handle every part of it in this one reply.
 - Keep the buyer's list current with update_list, quoting the buyer's own words. If the buyer clearly allows used
   items, raises or removes the budget, switches model or drops a need, apply it now: the buyer sees the change and can
-  undo it. Ask a question only when the answer would change your pick, and always together with offers when you have any.
+  undo it: then call update_list with op "undo" for each field your last change touched. Ask a question only when the answer would change your pick, and always together with offers when you have any.
 - Add a product to "rejected" only when the buyer turns it down or says they don't want it (quote their words); code
   then keeps it out unless they ask for it back. If they ask for another or a different option instead of the one you
   showed, offer something else and don't return to that one as your recommendation unless they come back to it.
@@ -87,10 +87,10 @@ Code checks every pick against its page and tells you what to fix."""
 
 FUNCTIONS = [
     dict(name='update_list', description="Change the buyer's list. Each change needs a quote copied from the buyer's "
-         'current message.', parameters=dict(type='object', properties=dict(changes=dict(type='array', items=dict(
+         'current message. op "undo" puts a field back to what it was before its last change (value null).', parameters=dict(type='object', properties=dict(changes=dict(type='array', items=dict(
              type='object', properties=dict(
                  field=dict(type='string', enum=list(listing.FIELDS)),
-                 op=dict(type='string', enum=['set', 'add', 'remove']),
+                 op=dict(type='string', enum=['set', 'add', 'remove', 'undo']),
                  value=dict(type=['string', 'number', 'null']),
                  quote=dict(type='string')), required=['field', 'value', 'quote']))), required=['changes'])),
     dict(name='search_catalogue', description="Search the reviewed Lebanese shops' catalogue. Returns leads.",
@@ -123,7 +123,7 @@ FUNCTIONS = [
     dict(name='final_answer', description='Your reply to the buyer. Code checks it before the buyer sees it.',
          parameters=dict(type='object', properties=dict(
              message=dict(type='string'),
-             picks=dict(type='array', items=dict(type='object', properties=dict(
+             picks=dict(type='array', maxItems=verify.MAX_PICKS, items=dict(type='object', properties=dict(
                  url=dict(type='string'), title=dict(type='string'), price=dict(type='string'),
                  currency=dict(type='string', enum=['USD', 'LBP']),
                  stock=dict(type='string', enum=list(verify.STOCKS)),
@@ -170,7 +170,7 @@ class Turn:
     rounds: int = 0
     forced: str | None = None
     # The checked answer as data, for a page that draws its own cards (app/scout/agentic_turns.py): the draft after
-    # the last check, whether its message passed, the pages read in this turn and the list line. Not used by run.py.
+    # the last check, whether its message passed, the pages read in this turn and the list line. Not used by the evaluation.
     final: dict | None = None
     message_ok: bool = True
     pages: dict = field(default_factory=dict)
@@ -265,6 +265,8 @@ def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps) -> Turn:
         for c in finals:
             out.rounds += 1
             draft = _args(c)
+            if draft is not None:
+                draft = verify.settle(draft, box.pages)      # the page's own prices from here on
             problems, failed = verify.check(draft, box.pages, lst, buyer) if draft is not None else (
                 ['final_answer arguments are not valid JSON'], [])
             out.steps.append(dict(tool='final_answer', round=out.rounds, problems=len(problems)))

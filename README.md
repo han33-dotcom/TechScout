@@ -45,7 +45,8 @@ flowchart TB
     check -->|"still wrong"| drop["Offer dropped"]
 ```
 
-- **Prices** must match the shop's page within 1%, and stay under the buyer's stated maximum.
+- **Prices** come from the shop's page. The model's price must be within 1% of it, and then code shows the page's own
+  price and compares that with the buyer's maximum.
 - **Quotes** must really be on the page. "New" and "in stock" need evidence there too.
 - **Unknown is said out loud.** If a shop doesn't state the condition, the card says so.
 - **Money is guarded.** Every paid model call is reserved in a spending ledger first, with limits per conversation and
@@ -71,7 +72,7 @@ The buyer only ever sees $395. If the model never corrects it, the offer is drop
 
 ## Results
 
-We compared the final engine with five other assistants on 30 new requests, kept sealed until the run. Two AI graders
+On 5 December 2026 we compared TechScout with five other assistants on 30 new requests, kept sealed until the run. Two AI graders
 scored the answers without knowing which assistant wrote them, with a third as tie-break.
 
 | Assistant | Safe answers | Complete answers | Requests with a wrong claim |

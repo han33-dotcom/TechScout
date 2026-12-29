@@ -207,7 +207,7 @@ class CoordinatorTests(unittest.TestCase):
             self.assertNotIn('C01', rows)
 
     def test_the_experiment_budget_is_shared_over_items(self):
-        from app.agentic import run as runmod
+        from eval import agentic_run as runmod
         steps = SimpleNamespace(agentic=lambda i, usd: self.fail('started'), others=lambda i: self.fail('started'),
                                 read=lambda: None)
         with tempfile.TemporaryDirectory() as tmp:

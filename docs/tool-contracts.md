@@ -703,7 +703,7 @@ the calls of one reply together, six threads at most, and sends each result back
 <!-- agentic-tools -->
 | Tool | Required | Optional | Returns | Errors |
 | --- | --- | --- | --- | --- |
-| `update_list` | `changes` | | `results` (per change: `field`, `applied`, `reason`) and the new `list`. Each change has `field` (one of `listing.FIELDS`), `op` (`set`, `add`, `remove`), `value` and `quote`. At most 10 changes a call. | A change is refused, with its reason, when its quote is not in the buyer's current message word for word, a number in the value is not in the quote, the amount is in Lebanese pounds (never converted), the field or condition is unknown, or the text is too long. The list is unchanged for that change. |
+| `update_list` | `changes` | | `results` (per change: `field`, `applied`, `reason`) and the new `list`. Each change has `field` (one of `listing.FIELDS`), `op` (`set`, `add`, `remove`, or `undo`, which restores the field's value from before its last change), `value` and `quote`. At most 10 changes a call. | A change is refused, with its reason, when its quote is not in the buyer's current message word for word, a number in the value is not in the quote, the amount is in Lebanese pounds (never converted), the field or condition is unknown, or the text is too long. The list is unchanged for that change. |
 | `search_catalogue` | `query` | | Scout's catalogue search of the reviewed shops (`Tools.search`): `hits` with shop, title, price, stock and URL, as leads. The pre-opened `details` are removed, so every page is opened with `open_page`. | `empty_query` for a query under 2 characters. Shops that fail are listed in `failed_shops`. |
 | `search_lebtech` | `query` | `category`, `max_price_usd` | LebTech's `search_products`, market `LB`: `source`, `result` (text, at most 7,000 characters), `cut`. Leads only. | `write a short product query`, `category must be one of ...`, `lebtech_unavailable` (with the exception type), `lebtech_error`, `lebtech_tool_error`. Over the turn's LebTech limit: `LebTech limit reached for this turn`. |
 | `get_product_prices` | `product` | | LebTech: every shop with this exact product in stock, cheapest first, with each shop's own link. Same shape as `search_lebtech`. | As `search_lebtech`. |
@@ -740,10 +740,10 @@ with facts.
 | Time | 120 s a turn (`TURN_SECONDS`); answer at 75 s (`SOFT_SECONDS`) | After 75 s code tells the model to stop using tools and forces `final_answer`. With under 5 s left the turn ends as `timeout`. |
 | Tool calls | 20 a turn (`MAX_TOOL_CALLS`) | Later calls get `no more tool calls in this turn: call final_answer`, and `final_answer` is forced. `final_answer` is not counted. |
 | Web searches | 2 a turn (`MAX_WEB_SEARCHES`) | A third gets `web search limit reached for this turn`. |
-| LebTech calls | 6 a turn (`MAX_LEBTECH`) | A seventh gets `LebTech limit reached for this turn`. LebTech calls are also spaced 2.1 s apart and cached for the process. |
+| LebTech calls | 6 a turn (`MAX_LEBTECH`) | A seventh gets `LebTech limit reached for this turn`. LebTech calls are also spaced 2.1 s apart, and an answer is kept for an hour. |
 | Checks of the draft | 3 a turn (`ROUNDS`) | After the third check, the picks and alternatives that still fail are dropped. |
 | Model money | USD 0.80 a turn (`TURN_USD`), soft | Once the turn has spent that, `final_answer` is forced. |
-| Ledger holds | USD 0.40 per model call (`MODEL_HOLD_USD`), USD 1 per web search (`SEARCH_HOLD_USD`) | Each paid call is held in the shared ledger before it is sent and settled at OpenRouter's reported cost. An unknown cost keeps its whole hold. A ledger refusal ends the turn (`StopRun`). |
+| Ledger holds | USD 0.40 per model call (`MODEL_HOLD_USD`), USD 0.70 per web search (`WEB_HOLD_USD`) | Each paid call is held in the shared ledger before it is sent and settled at OpenRouter's reported cost. An unknown cost keeps its whole hold. A ledger refusal ends the turn (`StopRun`). |
 | The turn's allowance | What the conversation API reserved (at most USD 1.00 a search turn, within USD 1.50 a conversation) | A call never holds more than what is left. With under USD 0.05 left (`MIN_HOLD_USD`), no more paid calls: the turn ends (`StopRun`). |
 | Model output | 8,000 tokens a call (`MAX_OUTPUT`) | |
 <!-- /agentic-limits -->
@@ -757,7 +757,8 @@ Code checks every `final_answer`, with no model. A pick fails when:
 
 - its page was not opened in this turn (an earlier turn's read does not count), or it is a comparison site's page;
 - a quote is not on that page, word for word (case, spacing, quotes and dashes aside);
-- its price is not within 1% of a price the page states (a variant price, or a number in a quoted price passage);
+- its price is not within 1% of a price the page states (`verify.page_prices`). A price that passes is replaced by the
+  page's own (`verify.settle`), which is what the budget is compared with and what the card shows;
 - its price is over the buyer's hard maximum (`max_usd`), or it is in Lebanese pounds against a dollar maximum;
 - it says `in_stock` without the page saying so, or the page says out of stock;
 - it says `new` without the product's own data saying so, or the page marks it used, refurbished or open box;
@@ -768,7 +769,7 @@ Code checks every `final_answer`, with no model. A pick fails when:
 
 An alternative is checked the same way, except it may be over the maximum, used, or another model. It must give `why`.
 The message fails when it mentions VAT, states a dollar amount that is not a checked price or one the buyer used, links
-a product that is neither a pick nor unverified, states a number with a unit that is on no page opened in this turn,
+a product that is neither a pick nor unverified, states a number with a unit that no page opened in this turn gives for that unit,
 calls an offer the cheapest when a checked one is cheaper, or calls a pick new when its checked condition is not.
 
 **On failure.** The problems go back to the model as the result of its `final_answer` call, with "Fix these and call
@@ -808,7 +809,7 @@ A failed turn saves no state, so the next message starts from the last good turn
 | | The cards on screen (the last reply's) and every offer shown (the newest 40), with turn, number, price, shop and `read_at` | `agentic.cards`, `agentic.shown` | The same. They are references for "the second one" and `compare`, never evidence: a pick needs its page opened again. |
 | | Earlier buyer messages and replies, the newest 8 turns (`MAX_HISTORY_TURNS`) | `agentic_reply` on each reply; sent as chat history | The same. |
 | | The page's cards (`offers`): the current ones and the earlier ones, marked `earlier` | The conversation file | The same. |
-| **Per process** | LebTech's spacing and result cache (one client per process) | `AgenticTurns.lebtech()` | The end of the process. |
+| **Per process** | LebTech's spacing and result cache (one client per process) | `AgenticTurns.lebtech()` | A cached answer after an hour; the rest at the end of the process. |
 | **Sent to the model each turn** | The list without quotes, the newest 20 offers shown, the cards on screen, the UTC time, marked "From code, not the buyer" | The last user message | That turn. |
 | **Never remembered** | A page read in an earlier turn as evidence, LebTech or web results as facts, one conversation in another, anything about the buyer beyond what they typed | | |
 

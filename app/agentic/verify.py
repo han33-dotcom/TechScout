@@ -1,11 +1,12 @@
-"""What code checks before a draft reaches the buyer, and how the reply is written (the experiment's output side).
+"""What code checks before a draft reaches the buyer, and how the reply is written.
 
 The agent's draft is the ``final_answer`` call: a message, picks, pages it could not open, and an optional question.
 Every pick must rest on a page opened in this turn, and every quote must be on that page. Code checks, with no model:
 
 - the price is within 1% of a price the page states: a variant price from its structured data, or, on a page without
   structured prices, an amount written with its currency just after the product's title (``page_prices``); never a
-  number from elsewhere in the page's text, such as a review;
+  number from elsewhere in the page's text, such as a review. The page's own amount then replaces the draft's
+  (``settle``), so it is what the budget is compared with and what the buyer sees;
 - no pick is over the buyer's hard maximum, and a price in Lebanese pounds is never compared with a dollar maximum;
 - "in stock" needs the page; a page that says out of stock is not a pick;
 - "new" needs a quote that says new; a page or variant marked used, refurbished or open box is a pick only when
@@ -28,20 +29,23 @@ from urllib.parse import urlsplit
 from app.agentic.listing import norm, quoted
 
 TOLERANCE = Decimal('0.01')
+MAX_PICKS = 3
+NOT_SHOPS = ('lebtechlb.com', 'priceteq.com', 'onesouqlb.com')     # comparison sites: leads, never a shop's page
 CONDITIONS = ('new', 'used', 'refurbished', 'open_box', 'not_stated')
 STOCKS = ('in_stock', 'not_stated')
 NEW = re.compile(r'(brand[- ]?new|\bnew\b|sealed|جديد|jdid|jdide|\bneuf\b)', re.I)
 MARKED_USED = re.compile(r'(condition\W{0,4}(?:used|pre-?owned|refurb\w*|renewed|open[- ]?box|like[- ]new|grade [abc])'
                          r'|\bused (?:laptops?|phones?|tablets?|monitors?|devices?|items?)\b'
                          r'|\b(?:pre-?owned|refurbished|renewed|open[- ]?box)\b|مستعمل|مجدد)', re.I)
-OUT_OF_STOCK = re.compile(r'(out of stock|sold out|unavailable|غير متوفر|نفذ|نفدت)', re.I)
+OUT_OF_STOCK = re.compile(r"(out of stock|sold out|unavailable|(?:\bnot|n't|\bno longer)(?: \w+)? (?:available|in stock)|"
+                          r'(?:غير|مش|ليس)\s*(?:متوفر|متاح)|نفذ|نفدت|'
+                          r'\b(?:mesh|mish|mich|mush)\s+(?:mawjoud|mawjud|available))', re.I)
 IN_STOCK = re.compile(r'(in stock|available|متوفر|mawjoud|mawjud)', re.I)
 VAT_INCLUDED = re.compile(r'(vat\s*(?:incl\w*|included)|incl\w*\.?\s*(?:of\s*)?(?:11\s*%\s*)?vat|ttc\b|'
                           r'شامل\w*\s*(?:ال)?ضريبة|السعر\s*يشمل\s*(?:ال)?ضريبة)', re.I)
 VAT_WORDS = re.compile(r'\b(vat|tva|t\.v\.a)\b|ضريب|value[- ]added', re.I)
 MONEY = re.compile(r'(?:\$\s?|usd\s?)(\d[\d,]*(?:\.\d{1,2})?)|(\d[\d,]*(?:\.\d{1,2})?)\s?(?:\$|usd|dollars?|دولار|dolar)',
                    re.I)
-NUMBER = re.compile(r'\d[\d,]*(?:\.\d+)?')
 # A condition stated as a property of the product: a labelled row ("Condition: New", "الحالة: جديد") in its own data.
 CONDITION_ROW = re.compile(r'(?:condition|item condition|الحالة|حالة المنتج|el 7ale|7alet)\s*[:：\-–]?\s*'
                            r'(brand[- ]?new|new|used|pre-?owned|refurbished|renewed|open[- ]?box|like[- ]new|'
@@ -49,8 +53,11 @@ CONDITION_ROW = re.compile(r'(?:condition|item condition|الحالة|حالة �
 # A sentence that asserts nothing: hedges and negations in the three languages.
 HEDGE = re.compile(r"(\bnot\b|n't\b|\bno\b|\bnever\b|\bunconfirmed\b|\bunknown\b|\bconfirm\b|\bcheck\b|\bverify\b|"
                    r"\bwhether\b|\bif\b|غير|ما |مش |مو |تأكد|تأكّد|بتأكد|\bmesh\b|\bmish\b|\bma\b|t2akkad|et2akkad)", re.I)
-UNIT_NUMBER = re.compile(r'(\d+(?:[.,]\d+)?)\s?(kg|kilograms?|g\b|grams?|mah|wh|hz|inch(?:es)?|in\b|"|″|إنش|انش|'
-                         r'gb|tb|mp|w\b|watts?|hours?|hrs?|ساعة|ساعات)', re.I)
+WHOLE = r'(?<![\d.,])(\d+(?:,\d{3})*(?:[.,]\d+)?)(?![\d]|[.,]\d)'
+UNITS = {'kg': 'kg|kilograms?', 'g': 'g\\b|grams?', 'mah': 'mah', 'wh': 'wh', 'hz': 'hz', 'gb': 'gb', 'tb': 'tb', 'mp': 'mp',
+         'inch': 'inch(?:es)?|in\\b(?! stock)|"|″|′′|إنش|انش', 'w': 'w\\b|watts?', 'hour': 'hours?|hrs?|ساعة|ساعات'}
+UNIT_NUMBER = re.compile(WHOLE + r'[\s\-]?(?:' + '|'.join(f'(?P<{k}>{v})' for k, v in UNITS.items()) + ')', re.I)
+BARE_NUMBER = re.compile(WHOLE + r'(?![\s\-]?(?:' + '|'.join(UNITS.values()) + '))', re.I)
 LINK = re.compile(r'\]\((https?://[^)\s]+)\)|(?<![(\[])(https?://[^\s)\]>]+)')
 SENTENCE = re.compile(r'[^.!?؟\n]+')
 SUPERLATIVE = re.compile(r'(cheapest|lowest[- ]priced|lowest price|least expensive|best price|أرخص|ارخص|arkhas|ar5as|'
@@ -68,7 +75,6 @@ LEBANESE = re.compile(r'(\+\s?961|\b00961|\b961[\s\-]?\d{1,2}[\s\-]?\d{3}|\bleba
 def lebanese(page: 'Page') -> bool:
     host = (urlsplit(page.url).hostname or '').lower()
     return page.directory or host.endswith('.lb') or bool(LEBANESE.search(page.text))
-NOT_SHOPS = ('lebtechlb.com', 'priceteq.com', 'onesouqlb.com')
 
 
 @dataclass
@@ -117,6 +123,18 @@ def page_prices(page: Page) -> list[tuple[Decimal, str]]:
     return out + [(x, 'LBP') for m in LBP_MONEY.finditer(window) if (x := money(m.group(1) or m.group(2)))]
 
 
+def settle(draft: dict, pages: dict[str, Page]) -> dict:
+    """The draft with each offer's price replaced by the page's own: the nearest amount the page states, when the draft's
+    is within ``TOLERANCE`` of it. Any other price is left as it is, for ``_pick`` to refuse."""
+    def own(p):
+        page = pages.get(key(p['url'])) if isinstance(p, dict) and isinstance(p.get('url'), str) else None
+        price, cur = (money(p.get('price')), str(p.get('currency') or '').upper()) if page else (None, '')
+        near = [a for a, c in page_prices(page) if c == cur and close(price, a)] if price else []
+        best = min(near, key=lambda a: abs(a - price), default=price)
+        return p if best == price else dict(p, price=format(best, 'f'))
+    return dict(draft, **{k: [own(p) for p in draft[k]] for k in ('picks', 'alternatives') if isinstance(draft.get(k), list)})
+
+
 def demote_outside(draft: dict, pages: dict[str, Page]) -> dict:
     """A seller outside the shop directory is never the recommendation (AGENTS.md, buyer links): its checked pick
     becomes an alternative, labelled, numbered after the picks."""
@@ -128,22 +146,38 @@ def demote_outside(draft: dict, pages: dict[str, Page]) -> dict:
                 alternatives=list(draft.get('alternatives') or []) + [dict(p, why=OUTSIDE) for p in outside])
 
 
+def denied(quote: str, text: str) -> bool:
+    """Whether a stock quote says the item is unavailable, or was cut out of words that do ("available" from "not
+    available"): then no place where the page has the quote is free of them."""
+    q, t = norm(quote), norm(text)
+    if OUT_OF_STOCK.search(q):
+        return True
+    places = [m.start() for m in re.finditer(re.escape(q), t)]
+    cut = [any(m.end() > min(at, 30) for m in OUT_OF_STOCK.finditer(t[max(0, at - 30):at + len(q)])) for at in places]
+    return bool(cut) and all(cut)
+
+
 def vat_included(page: Page) -> bool:
     return bool(VAT_INCLUDED.search(page.text))
 
 
-def check(draft: dict, pages: dict[str, Page], lst: dict, buyer_text: str) -> tuple[list[str], list[int]]:
-    """(problems, indexes of picks that failed). An empty problem list means the draft may go to the buyer."""
+def check(draft: dict, pages: dict[str, Page], lst: dict, buyer_text: str) -> tuple[list[str], list]:
+    """(problems, what failed: a pick's number, or ('alt', n) for an alternative). An empty problem list means the draft may go to the buyer."""
+    draft = settle(draft, pages)
     problems, failed = [], []
     picks = draft.get('picks') or []
     if not isinstance(picks, list) or not isinstance(draft.get('message'), str):
         # Nothing in such a draft was checked, so every pick and alternative counts as failed: if the third check
         # still finds it, they are dropped rather than shown unchecked.
         alts = draft.get('alternatives') if isinstance(draft.get('alternatives'), list) else []
-        unchecked = (list(range(1, len(picks) + 1)) if isinstance(picks, list) else [])             + [('alt', i) for i in range(1, len(alts) + 1)]
+        unchecked = list(range(1, len(picks) + 1)) if isinstance(picks, list) else []
+        unchecked += [('alt', i) for i in range(1, len(alts) + 1)]
         return ['final_answer needs "message" (text) and "picks" (a list)'], unchecked
     verified_prices = []
-    for i, p in enumerate(picks, 1):
+    if len(picks) > MAX_PICKS:
+        problems.append(f'at most {MAX_PICKS} picks: keep the best ones')
+        failed += range(MAX_PICKS + 1, len(picks) + 1)
+    for i, p in enumerate(picks[:MAX_PICKS], 1):
         mine = _pick(i, p, pages, lst)
         if mine:
             problems += mine
@@ -225,13 +259,13 @@ def _pick(i: int, p: dict, pages: dict[str, Page], lst: dict, alt: bool = False)
     if stock not in STOCKS:
         out.append(w + f'stock must be one of {STOCKS}; an out-of-stock listing is not a pick')
     elif stock == 'in_stock' and True not in page.available and not any(
-            IN_STOCK.search(t) for t in by_claim.get('stock', [])):
+            IN_STOCK.search(t) and not denied(t, page.text) for t in by_claim.get('stock', [])):
         out.append(w + '"in stock" needs the page: quote where it says so, or use not_stated. The page\'s own stock: '
                    + (', '.join('in stock' if a else 'out of stock' for a in page.available if a is not None)
                       or 'not stated'))
     if page.available and all(a is False for a in page.available):
         out.append(w + 'the page says it is out of stock: it is not a pick')
-    elif any(OUT_OF_STOCK.search(t) for t in by_claim.get('stock', [])):
+    elif any(denied(t, page.text) for t in by_claim.get('stock', [])):
         out.append(w + 'your own stock quote says it is unavailable: it is not a pick')
     cond = p.get('condition')
     used_ok = lst.get('condition') == 'used_ok'
@@ -253,6 +287,17 @@ def _pick(i: int, p: dict, pages: dict[str, Page], lst: dict, alt: bool = False)
     elif cond == 'not_stated' and marked and not used_ok and not alt:
         out.append(w + 'the page marks this item used, refurbished or open box, and the list is new only')
     return out
+
+
+def _plain(number: str) -> Decimal:
+    """5,000 and 5000 are one number, and so are 1,5 and 1.50."""
+    s = number.replace(',', '') if re.fullmatch(r'\d{1,3}(?:,\d{3})+(?:\.\d+)?', number) else number.replace(',', '.')
+    return Decimal(s) if s.count('.') <= 1 else Decimal(-1)
+
+
+def spec(m: re.Match) -> tuple[Decimal, str]:
+    """(number, unit) of a ``UNIT_NUMBER`` match, whatever way the unit is written."""
+    return _plain(m.group(1)), m.lastgroup
 
 
 def _named(sentence: str, p: dict, pages: dict[str, Page]) -> bool:
@@ -288,8 +333,15 @@ def _message(draft: dict, prices: list[Decimal], picks: list[dict], pages: dict[
             out.append(f'message: the link {u[:80]} is neither a pick nor listed under "unverified"')
     # Numbers with units (weight, battery, screen, storage): only from a page opened in this turn or the buyer.
     seen = norm(' '.join(pg.text for pg in pages.values()) + ' ' + buyer_text)
-    for m in UNIT_NUMBER.finditer(norm(text)):
-        if m.group(1) not in seen:
+    known = {spec(m) for m in UNIT_NUMBER.finditer(seen)}
+    bare = {_plain(m.group(1)) for m in BARE_NUMBER.finditer(seen)}      # "8/256GB", or a table with the unit in its label
+    said = norm(text)
+    for m in UNIT_NUMBER.finditer(said):
+        n, unit = spec(m)
+        if (unit == 'g' and n in (2, 3, 4, 5)) or (m.group(0).endswith(' in') and n < 5) or (
+                m.start() and said[m.start() - 1].isalpha()):
+            continue                       # a "5G" phone; "the 2 in black"; a digit inside an Arabizi word ("wad7in")
+        if (n, unit) not in known and n not in bare:
             out.append(f'message: {m.group(0)!r} is on no page opened in this turn; quote it from a page or leave '
                        'it out')
     # Superlatives: "cheapest" only of the lowest price among the offers checked in this answer.
@@ -395,9 +447,8 @@ def render(draft: dict, pages: dict[str, Page], lang: str, list_line: str, *, me
     return '\n'.join(lines).strip(), list(dict.fromkeys(links))
 
 
-def strip_failed(draft: dict, failed: list[int]) -> dict:
-    """The draft after the last round: failed picks leave the picks; their links stay as unverified if they were
-    never opened, and are dropped if their page said otherwise."""
+def strip_failed(draft: dict, failed: list) -> dict:
+    """The draft after the last check, without the picks and alternatives that failed it."""
     out = dict(draft)
     out['picks'] = [p for i, p in enumerate(draft.get('picks') or [], 1) if i not in failed]
     out['alternatives'] = [p for i, p in enumerate(draft.get('alternatives') or [], 1) if ('alt', i) not in failed]
