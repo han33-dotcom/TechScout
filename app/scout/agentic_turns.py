@@ -296,7 +296,7 @@ def _money(value: Decimal) -> str:
 
 
 def saved_state(conv: dict) -> dict:
-    """The experiment's state after the newest reply that holds one (a failed turn saved none)."""
+    """The engine's state after the newest reply that holds one (a failed turn saved none)."""
     for m in reversed(conv.get('messages') or []):
         if m.get('role') == 'scout' and isinstance(m.get('agentic'), dict):
             return copy.deepcopy(m['agentic'])

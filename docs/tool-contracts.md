@@ -740,10 +740,10 @@ with facts.
 | Time | 120 s a turn (`TURN_SECONDS`); answer at 75 s (`SOFT_SECONDS`) | After 75 s code tells the model to stop using tools and forces `final_answer`. With under 5 s left the turn ends as `timeout`. |
 | Tool calls | 20 a turn (`MAX_TOOL_CALLS`) | Later calls get `no more tool calls in this turn: call final_answer`, and `final_answer` is forced. `final_answer` is not counted. |
 | Web searches | 2 a turn (`MAX_WEB_SEARCHES`) | A third gets `web search limit reached for this turn`. |
-| LebTech calls | 6 a turn (`MAX_LEBTECH`) | A seventh gets `LebTech limit reached for this turn`. LebTech calls are also spaced 2.1 s apart and cached for the process. |
+| LebTech calls | 6 a turn (`MAX_LEBTECH`) | A seventh gets `LebTech limit reached for this turn`. LebTech calls are also spaced 2.1 s apart, and an answer is kept for an hour. |
 | Checks of the draft | 3 a turn (`ROUNDS`) | After the third check, the picks and alternatives that still fail are dropped. |
 | Model money | USD 0.80 a turn (`TURN_USD`), soft | Once the turn has spent that, `final_answer` is forced. |
-| Ledger holds | USD 0.40 per model call (`MODEL_HOLD_USD`), USD 1 per web search (`SEARCH_HOLD_USD`) | Each paid call is held in the shared ledger before it is sent and settled at OpenRouter's reported cost. An unknown cost keeps its whole hold. A ledger refusal ends the turn (`StopRun`). |
+| Ledger holds | USD 0.40 per model call (`MODEL_HOLD_USD`), USD 0.70 per web search (`WEB_HOLD_USD`) | Each paid call is held in the shared ledger before it is sent and settled at OpenRouter's reported cost. An unknown cost keeps its whole hold. A ledger refusal ends the turn (`StopRun`). |
 | The turn's allowance | What the conversation API reserved (at most USD 1.00 a search turn, within USD 1.50 a conversation) | A call never holds more than what is left. With under USD 0.05 left (`MIN_HOLD_USD`), no more paid calls: the turn ends (`StopRun`). |
 | Model output | 8,000 tokens a call (`MAX_OUTPUT`) | |
 <!-- /agentic-limits -->
@@ -809,7 +809,7 @@ A failed turn saves no state, so the next message starts from the last good turn
 | | The cards on screen (the last reply's) and every offer shown (the newest 40), with turn, number, price, shop and `read_at` | `agentic.cards`, `agentic.shown` | The same. They are references for "the second one" and `compare`, never evidence: a pick needs its page opened again. |
 | | Earlier buyer messages and replies, the newest 8 turns (`MAX_HISTORY_TURNS`) | `agentic_reply` on each reply; sent as chat history | The same. |
 | | The page's cards (`offers`): the current ones and the earlier ones, marked `earlier` | The conversation file | The same. |
-| **Per process** | LebTech's spacing and result cache (one client per process) | `AgenticTurns.lebtech()` | The end of the process. |
+| **Per process** | LebTech's spacing and result cache (one client per process) | `AgenticTurns.lebtech()` | A cached answer after an hour; the rest at the end of the process. |
 | **Sent to the model each turn** | The list without quotes, the newest 20 offers shown, the cards on screen, the UTC time, marked "From code, not the buyer" | The last user message | That turn. |
 | **Never remembered** | A page read in an earlier turn as evidence, LebTech or web results as facts, one conversation in another, anything about the buyer beyond what they typed | | |
 

@@ -1,7 +1,7 @@
-"""LebTech's public MCP server (https://lebtechlb.com/mcp): a search source for the experiment, never evidence.
+"""LebTech's public MCP server (https://lebtechlb.com/mcp): a search source, never evidence.
 
 Read-only, no key. LebTech asks for about 5 requests per 10 seconds per IP address, so calls are spaced 2.1 s apart and
-cached for the process. The market is always Lebanon. Only the agent's own short query goes out, never the buyer's
+cached for an hour. The market is always Lebanon. Only the agent's own short query goes out, never the buyer's
 message. A result names shops and links to their own product pages; the agent must open those pages before claiming
 anything about them.
 """
@@ -15,11 +15,12 @@ ENDPOINT = 'https://lebtechlb.com/api/mcp'
 GAP_SECONDS = 2.1
 TIMEOUT_SECONDS = 20
 MAX_RESULT_CHARS = 7000
+KEEP_SECONDS = 3600
 TOOLS = ('search_products', 'get_product_prices', 'cheapest_in_category', 'price_history')
 CATEGORIES = ('laptop', 'phone', 'tablet', 'monitor', 'audio')
-ARGS = {'search_products': ('query', 'category', 'max_price_usd', 'limit'),
+ARGS = {'search_products': ('query', 'category', 'max_price_usd'),
         'get_product_prices': ('product',),
-        'cheapest_in_category': ('category', 'max_price_usd', 'brand', 'limit'),
+        'cheapest_in_category': ('category', 'max_price_usd', 'brand'),
         'price_history': ('product',)}
 
 
@@ -29,7 +30,7 @@ class LebTech:
         self.clock, self.sleep = clock, sleep
         self.lock = threading.Lock()
         self.last = -GAP_SECONDS
-        self.cache: dict[str, dict] = {}
+        self.cache: dict[str, tuple[float, dict]] = {}      # (read at, result)
         self.calls = 0
 
     def call(self, tool: str, args: dict) -> dict:
@@ -38,14 +39,13 @@ class LebTech:
         clean = {k: args[k] for k in ARGS[tool] if args.get(k) not in (None, '')}
         if 'category' in clean and clean['category'] not in CATEGORIES:
             return dict(error=f'category must be one of {CATEGORIES}')
-        if 'limit' in clean:
-            clean['limit'] = max(1, min(10, int(clean['limit'])))
         if tool == 'search_products' and len(str(clean.get('query', '')).strip()) < 2:
             return dict(error='write a short product query, e.g. "phone model 128gb"')
         clean['market'] = 'LB'
         k = json.dumps([tool, clean], sort_keys=True)
-        if k in self.cache:
-            return self.cache[k]
+        at, kept = self.cache.get(k, (0, None))
+        if kept is not None and self.clock() - at < KEEP_SECONDS:
+            return kept
         with self.lock:
             wait = self.last + GAP_SECONDS - self.clock()
             if wait > 0:
@@ -59,7 +59,8 @@ class LebTech:
                 return dict(error='lebtech_unavailable', reason=type(exc).__name__)
         out = read(body)
         if 'error' not in out:
-            self.cache[k] = out
+            self.cache = {q: v for q, v in self.cache.items() if self.clock() - v[0] < KEEP_SECONDS}
+            self.cache[k] = (self.clock(), out)
         return out
 
 

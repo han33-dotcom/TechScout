@@ -1,4 +1,4 @@
-"""One buyer turn of the experiment: the model works freely with tools, then code checks what it wrote.
+"""One buyer turn: the model works freely with tools, then code checks what it wrote.
 
 Order of the loop: the agent reads the buyer's message, its list and the cards on screen; calls tools as it sees fit
 (search our catalogue, LebTech, then the web; open shop pages; compare; change the list); and answers with
@@ -26,7 +26,7 @@ MODEL, PROVIDER, EFFORT = 'openai/gpt-6.2-sol', 'openai', 'medium'
 TURN_SECONDS, SOFT_SECONDS = 120.0, 75.0      # answer at 75 s: development turns reached 112 s of 120
 MAX_TOOL_CALLS, MAX_WEB_SEARCHES, MAX_LEBTECH, ROUNDS = 20, 2, 6, 3
 TURN_USD = Decimal('0.80')
-MODEL_HOLD_USD, SEARCH_HOLD_USD = Decimal('0.40'), Decimal('1')
+MODEL_HOLD_USD = Decimal('0.40')
 MAX_OUTPUT = 8000
 MAX_TOOL_CHARS, PAGE_CHARS = 8000, 5000
 MAX_PROMPT_CHARS = 150_000
@@ -123,7 +123,7 @@ FUNCTIONS = [
     dict(name='final_answer', description='Your reply to the buyer. Code checks it before the buyer sees it.',
          parameters=dict(type='object', properties=dict(
              message=dict(type='string'),
-             picks=dict(type='array', items=dict(type='object', properties=dict(
+             picks=dict(type='array', maxItems=verify.MAX_PICKS, items=dict(type='object', properties=dict(
                  url=dict(type='string'), title=dict(type='string'), price=dict(type='string'),
                  currency=dict(type='string', enum=['USD', 'LBP']),
                  stock=dict(type='string', enum=list(verify.STOCKS)),

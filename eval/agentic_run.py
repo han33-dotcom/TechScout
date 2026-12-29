@@ -37,6 +37,7 @@ from app.agentic.lebtech import LebTech  # noqa: E402
 
 ARM = 'agentic'
 ENDPOINT = c611.ENDPOINT
+SEARCH_HOLD_USD = Decimal('1')      # what one web search holds in the ledger until its cost is known
 WEB_PROMPT = ("Find product pages of shops in Lebanon for the query. List up to 6 as: shop - product - price as "
               "listed - URL of the shop's own product page. Only shops selling in Lebanon. No advice.")
 
@@ -197,7 +198,7 @@ def live_deps(store: Store, meter: Meter, key: str, web_reader, search, lebtech)
                 msg = (reply.get('choices') or [{}])[0].get('message') or {}
                 c, _, _ = c611.booked_cost(reply, bool(c611.sources_of(msg)))
                 return c
-            reply, usd = meter.paid(rec, a, 'web_search', agent.SEARCH_HOLD_USD, seconds,
+            reply, usd = meter.paid(rec, a, 'web_search', SEARCH_HOLD_USD, seconds,
                                     lambda: post_json(ENDPOINT, key, body, seconds=seconds, parse_float=Decimal,
                                                       headers={'X-OpenRouter-Metadata': 'enabled'}), cost)
             msg = (reply.get('choices') or [{}])[0].get('message') or {}

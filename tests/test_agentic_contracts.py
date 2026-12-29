@@ -95,7 +95,7 @@ class AgenticToolContractTests(unittest.TestCase):
                              (agent.MAX_TOOL_CALLS, '20 a turn'), (agent.MAX_WEB_SEARCHES, '2 a turn'),
                              (agent.MAX_LEBTECH, '6 a turn'), (agent.ROUNDS, '3 a turn'),
                              (agent.TURN_USD, 'USD 0.80 a turn'), (agent.MODEL_HOLD_USD, 'USD 0.40 per model call'),
-                             (agent.SEARCH_HOLD_USD, 'USD 1 per web search'),
+                             (agentic_turns.WEB_HOLD_USD, 'USD 0.70 per web search'),
                              (agentic_turns.MIN_HOLD_USD, 'under USD 0.05 left'), (agent.MAX_OUTPUT, '8,000 tokens')):
             number = re.search(r'\d[\d,]*(?:\.\d+)?', words).group().replace(',', '')
             self.assertEqual(Decimal(number), Decimal(str(value)), words)

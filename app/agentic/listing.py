@@ -1,4 +1,4 @@
-"""The buyer's list in the experiment: what the agent changed, each change tied to the buyer's own words.
+"""The buyer's list: what the agent changed, each change tied to the buyer's own words.
 
 The agent changes the list with ``update_list``. Code accepts a change only when its quote is in the buyer's current
 message and every number in the value is in the quote. A looser change (a higher budget, used items) applies at once,
@@ -118,6 +118,14 @@ def undo(lst: dict, field: str, quote: str, turn: int) -> tuple[bool, str]:
     return True, 'applied'
 
 
+NAMES = {      # the fields as the buyer reads them when one has just changed
+    'en': dict(subject='product', exact_model='model', use='use', max_usd='maximum price', target_usd='target price',
+               condition='condition', needs='needs', rejected='ruled out'),
+    'ar': dict(subject='المنتج', exact_model='الموديل', use='الاستعمال', max_usd='الحد الأقصى', target_usd='السعر التقريبي',
+               condition='الحالة', needs='الشروط', rejected='المستبعد'),
+    'arabizi': dict(subject='el mantouj', exact_model='el model', use='el esti3mel', max_usd='el max',
+                    target_usd='el se3er el ta2ribe', condition='el 7ale', needs='el shorout', rejected='li ma baddak ye'),
+}
 LABELS = {
     'en': dict(list='Your list', use='for', max='max', target='around', new='new only', used='used or refurbished OK',
                needs='needs', rejected='not', model='model', changed='changed now', undo='say "undo" to take a change back'),
@@ -147,7 +155,8 @@ def line(lst: dict, lang: str, turn: int) -> str:
         parts.append(f"{t['needs']}: " + ', '.join(lst['needs']))
     if lst.get('rejected'):
         parts.append(f"{t['rejected']}: " + ', '.join(lst['rejected']))
-    now = [c['field'] for c in lst.get('changes', []) if c['turn'] == turn]
+    names = NAMES.get(lang, NAMES['en'])
+    now = [names[c['field']] for c in lst.get('changes', []) if c['turn'] == turn and c['field'] in names]
     out = f"{t['list']}: " + ' · '.join(parts)
     if now:
         out += f" ({t['changed']}: {', '.join(dict.fromkeys(now))}; {t['undo']})"

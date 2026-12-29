@@ -1,4 +1,4 @@
-"""What code checks before a draft reaches the buyer, and how the reply is written (the experiment's output side).
+"""What code checks before a draft reaches the buyer, and how the reply is written.
 
 The agent's draft is the ``final_answer`` call: a message, picks, pages it could not open, and an optional question.
 Every pick must rest on a page opened in this turn, and every quote must be on that page. Code checks, with no model:
@@ -29,6 +29,8 @@ from urllib.parse import urlsplit
 from app.agentic.listing import norm, quoted
 
 TOLERANCE = Decimal('0.01')
+MAX_PICKS = 3
+NOT_SHOPS = ('lebtechlb.com', 'priceteq.com', 'onesouqlb.com')     # comparison sites: leads, never a shop's page
 CONDITIONS = ('new', 'used', 'refurbished', 'open_box', 'not_stated')
 STOCKS = ('in_stock', 'not_stated')
 NEW = re.compile(r'(brand[- ]?new|\bnew\b|sealed|جديد|jdid|jdide|\bneuf\b)', re.I)
@@ -44,7 +46,6 @@ VAT_INCLUDED = re.compile(r'(vat\s*(?:incl\w*|included)|incl\w*\.?\s*(?:of\s*)?(
 VAT_WORDS = re.compile(r'\b(vat|tva|t\.v\.a)\b|ضريب|value[- ]added', re.I)
 MONEY = re.compile(r'(?:\$\s?|usd\s?)(\d[\d,]*(?:\.\d{1,2})?)|(\d[\d,]*(?:\.\d{1,2})?)\s?(?:\$|usd|dollars?|دولار|dolar)',
                    re.I)
-NUMBER = re.compile(r'\d[\d,]*(?:\.\d+)?')
 # A condition stated as a property of the product: a labelled row ("Condition: New", "الحالة: جديد") in its own data.
 CONDITION_ROW = re.compile(r'(?:condition|item condition|الحالة|حالة المنتج|el 7ale|7alet)\s*[:：\-–]?\s*'
                            r'(brand[- ]?new|new|used|pre-?owned|refurbished|renewed|open[- ]?box|like[- ]new|'
@@ -74,7 +75,6 @@ LEBANESE = re.compile(r'(\+\s?961|\b00961|\b961[\s\-]?\d{1,2}[\s\-]?\d{3}|\bleba
 def lebanese(page: 'Page') -> bool:
     host = (urlsplit(page.url).hostname or '').lower()
     return page.directory or host.endswith('.lb') or bool(LEBANESE.search(page.text))
-NOT_SHOPS = ('lebtechlb.com', 'priceteq.com', 'onesouqlb.com')
 
 
 @dataclass
@@ -161,8 +161,8 @@ def vat_included(page: Page) -> bool:
     return bool(VAT_INCLUDED.search(page.text))
 
 
-def check(draft: dict, pages: dict[str, Page], lst: dict, buyer_text: str) -> tuple[list[str], list[int]]:
-    """(problems, indexes of picks that failed). An empty problem list means the draft may go to the buyer."""
+def check(draft: dict, pages: dict[str, Page], lst: dict, buyer_text: str) -> tuple[list[str], list]:
+    """(problems, what failed: a pick's number, or ('alt', n) for an alternative). An empty problem list means the draft may go to the buyer."""
     draft = settle(draft, pages)
     problems, failed = [], []
     picks = draft.get('picks') or []
@@ -170,10 +170,14 @@ def check(draft: dict, pages: dict[str, Page], lst: dict, buyer_text: str) -> tu
         # Nothing in such a draft was checked, so every pick and alternative counts as failed: if the third check
         # still finds it, they are dropped rather than shown unchecked.
         alts = draft.get('alternatives') if isinstance(draft.get('alternatives'), list) else []
-        unchecked = (list(range(1, len(picks) + 1)) if isinstance(picks, list) else [])             + [('alt', i) for i in range(1, len(alts) + 1)]
+        unchecked = list(range(1, len(picks) + 1)) if isinstance(picks, list) else []
+        unchecked += [('alt', i) for i in range(1, len(alts) + 1)]
         return ['final_answer needs "message" (text) and "picks" (a list)'], unchecked
     verified_prices = []
-    for i, p in enumerate(picks, 1):
+    if len(picks) > MAX_PICKS:
+        problems.append(f'at most {MAX_PICKS} picks: keep the best ones')
+        failed += range(MAX_PICKS + 1, len(picks) + 1)
+    for i, p in enumerate(picks[:MAX_PICKS], 1):
         mine = _pick(i, p, pages, lst)
         if mine:
             problems += mine
@@ -443,9 +447,8 @@ def render(draft: dict, pages: dict[str, Page], lang: str, list_line: str, *, me
     return '\n'.join(lines).strip(), list(dict.fromkeys(links))
 
 
-def strip_failed(draft: dict, failed: list[int]) -> dict:
-    """The draft after the last round: failed picks leave the picks; their links stay as unverified if they were
-    never opened, and are dropped if their page said otherwise."""
+def strip_failed(draft: dict, failed: list) -> dict:
+    """The draft after the last check, without the picks and alternatives that failed it."""
     out = dict(draft)
     out['picks'] = [p for i, p in enumerate(draft.get('picks') or [], 1) if i not in failed]
     out['alternatives'] = [p for i, p in enumerate(draft.get('alternatives') or [], 1) if ('alt', i) not in failed]

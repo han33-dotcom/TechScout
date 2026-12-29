@@ -62,7 +62,8 @@ Search results are only leads. An offer can be shown only if the shop's own page
 
 - **It doesn't confirm the exact variant.** Code checks that a price is on the page, not that it belongs to the storage
   size or colour the buyer asked for. The buyer should open the link before buying.
-- **"Cheapest" means the cheapest offer it checked,** not the cheapest in Lebanon.
+- **"Cheapest" means the cheapest offer it checked,** not the cheapest
+  in Lebanon. The model is told to say so, but code can't catch every wording that claims more.
 - **Prices are the shops' listed prices.** Delivery isn't checked, and VAT is mentioned only when the page says it's
   included.
 

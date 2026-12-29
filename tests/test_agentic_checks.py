@@ -3,7 +3,7 @@ list. Offline, on made-up pages; each case was accepted before 29 Dec 2026."""
 from decimal import Decimal as D
 import unittest
 
-from app.agentic import listing, verify
+from app.agentic import lebtech, listing, verify
 from test_agentic_threats import AgenticCase, final, honest_pick, honest_shops, opens, run_page_turn, SHOP
 
 URL = 'https://shop.example.lb/p/phone-x'
@@ -58,6 +58,33 @@ class PriceTests(unittest.TestCase):
     def test_the_message_may_state_only_the_pages_price(self):
         self.assertEqual(check(pick(price='990'), message='It costs $999.')[0], [])
         self.assertIn("'$990'", check(pick(price='990'), message='It costs $990.')[0][0])
+
+
+class SmallRulesTests(unittest.TestCase):
+    def test_no_more_than_three_picks_are_shown(self):
+        problems, failed = check(*[pick()] * 5)
+        self.assertEqual((problems, failed), (['at most 3 picks: keep the best ones'], [4, 5]))
+        self.assertEqual(len(verify.strip_failed(dict(picks=[pick()] * 5), failed)['picks']), 3)
+        self.assertEqual(check(*[pick()] * 3), ([], []))
+
+    def test_the_buyer_never_reads_a_code_name(self):
+        lst = listing.fresh()
+        for field, value in (('subject', 'phone'), ('exact_model', 'Phone X'), ('use', 'work'), ('max_usd', 150),
+                             ('target_usd', 150), ('condition', 'used_ok'), ('needs', '16GB'), ('rejected', 'Phone Y')):
+            said = 'phone X or Y for work, 16GB, used, 150'
+            self.assertTrue(listing.update(lst, dict(field=field, value=value, op='add' if field in ('needs', 'rejected')
+                                                     else 'set', quote=said), said, 1)[0], field)
+        for lang in ('en', 'ar', 'arabizi'):
+            self.assertEqual(set(listing.NAMES[lang]), set(listing.FIELDS))
+            self.assertNotRegex(listing.line(lst, lang, 1), r'_usd|exact_model|used_ok|subject|rejected')
+
+    def test_a_lebtech_answer_is_kept_for_an_hour(self):
+        now, asked = [0.0], []
+        client = lebtech.LebTech(post=lambda m: asked.append(1) or dict(result=dict(content=[dict(text='x')])),
+                                 clock=lambda: now[0], sleep=lambda s: None)
+        for now[0] in (0, 3599, 3601, 3602):
+            client.call('price_history', dict(product='phone-x'))
+        self.assertEqual(len(asked), 2)
 
 
 class StockTests(unittest.TestCase):
@@ -115,7 +142,7 @@ class UndoTests(unittest.TestCase):
         self.change(lst, 2, 'max is now $120', field='max_usd', value=120)
         self.assertEqual(self.change(lst, 3, 'undo', field='max_usd', op='undo', value=None), (True, 'applied'))
         self.assertEqual(lst['max_usd'], '150')
-        self.assertIn('changed now: max_usd', listing.line(lst, 'en', 3))
+        self.assertIn('changed now: maximum price;', listing.line(lst, 'en', 3))
         self.change(lst, 4, 'undo', field='max_usd', op='undo', value=None)      # one step further back
         self.assertIsNone(lst['max_usd'])
         applied, why = self.change(lst, 5, 'undo', field='max_usd', op='undo', value=None)

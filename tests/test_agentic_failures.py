@@ -221,7 +221,7 @@ class PageFailureTests(ApiCase):
         names = ['test_a_failed_web_search_on_the_page_leaves_the_turn_its_answer',
                  'test_a_web_search_of_unknown_cost_on_the_page_leaves_the_turn_its_answer']
         result = unittest.TestResult()
-        with mock.patch.object(at, 'WEB_HOLD_USD', agent.SEARCH_HOLD_USD):
+        with mock.patch.object(at, 'WEB_HOLD_USD', Decimal('1')):
             unittest.TestSuite(PageFailureTests(n) for n in names).run(result)
         self.assertEqual((result.testsRun, len(result.failures) + len(result.errors)), (2, 2))
 
