@@ -170,7 +170,7 @@ class Turn:
     rounds: int = 0
     forced: str | None = None
     # The checked answer as data, for a page that draws its own cards (app/scout/agentic_turns.py): the draft after
-    # the last check, whether its message passed, the pages read in this turn and the list line. Not used by run.py.
+    # the last check, whether its message passed, the pages read in this turn and the list line. Not used by the evaluation.
     final: dict | None = None
     message_ok: bool = True
     pages: dict = field(default_factory=dict)

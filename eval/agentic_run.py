@@ -1,10 +1,10 @@
-"""Run the experiment on items in the #610 format, with the same scripted buyer as every product of #613.
+"""Run the Agentic engine on items in the #610 format, with the same scripted buyer as every product of #613.
 
-    python -m app.agentic.run plan   --items FILE
-    python -m app.agentic.run run    --items FILE [--sha256 HEX] [--ids S01 C01 ...] --out DIR \
+    python -m eval.agentic_run plan   --items FILE
+    python -m eval.agentic_run run    --items FILE [--sha256 HEX] [--ids S01 C01 ...] --out DIR \
         --stop-usd 5 --catalog-run RUN --live
-    python -m app.agentic.run status --out DIR
-    python -m app.agentic.run export --out DIR --to DIR
+    python -m eval.agentic_run status --out DIR
+    python -m eval.agentic_run export --out DIR --to DIR
 
 ``run`` is paid: every model call and web search is one buyer job in the shared ledger, held before it is sent and
 settled at its reported cost (an unknown cost keeps the whole hold). It stops before a call would pass --stop-usd.
@@ -26,7 +26,7 @@ import sys
 import threading
 import time
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 

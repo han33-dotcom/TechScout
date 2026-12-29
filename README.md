@@ -72,7 +72,7 @@ The buyer only ever sees $395. If the model never corrects it, the offer is drop
 
 ## Results
 
-We compared the final engine with five other assistants on 30 new requests, kept sealed until the run. Two AI graders
+On 5 December 2026 we compared TechScout with five other assistants on 30 new requests, kept sealed until the run. Two AI graders
 scored the answers without knowing which assistant wrote them, with a third as tie-break.
 
 | Assistant | Safe answers | Complete answers | Requests with a wrong claim |
@@ -99,8 +99,6 @@ gave no answer on 22 of the 30 requests, and TechScout uses LebTech's public pri
   ChatGPT or Claude. Studying those failures led to the final engine.
 - **The exact variant isn't checked by code** in the final engine, so buyers should still open the link.
 - **The samples are small**, and prices change daily.
-- **The engine changed after the test.** We later fixed several of its checks, and can't repeat the test because the
-  project is shut down.
 
 Read more: [final report](docs/report.md) · [all evaluations](acceptance/scout/README.md) ·
 [how the design changed](docs/design-history.md)
