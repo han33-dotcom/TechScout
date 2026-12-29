@@ -6,7 +6,6 @@ no spot-check since 1 Dec 2026).
 """
 from __future__ import annotations
 
-import copy
 import io
 import json
 from pathlib import Path
@@ -1128,17 +1127,6 @@ class TrialFlagTests(unittest.TestCase):
         bad = self.registry([dict(shop_id='a', name='A', origin='https://a.example', nightly_refresh='no')])
         with self.assertRaises(ValueError):
             shop_dir.load(bad)
-
-    def test_the_lock_does_not_count_trial_shops_as_live(self):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location('lock_289', adm.ROOT / 'eval' / 'lock_289.py')
-        lock = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(lock)
-        path = self.registry([dict(shop_id='a', name='A', origin='https://a.example'),
-                              dict(shop_id='b', name='B', origin='https://b.example', trial=True),
-                              dict(shop_id='c', name='C', origin='https://c.example', enabled=False)])
-        with mock.patch.object(shop_dir, 'ensure_current', return_value=path.parent):
-            self.assertEqual(['a'], lock.live_shops())
 
 
 class TrialReadTests(unittest.TestCase):

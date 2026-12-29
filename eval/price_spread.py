@@ -61,11 +61,32 @@ if str(ROOT) not in sys.path:
 
 from app.scout.admission import in_our_categories  # noqa: E402
 from app.scout.catalog_refresh import PART_WORDS  # noqa: E402
-from app.scout.verify import CATEGORY_FLOOR, OUTLIER_SHARE, PAIR_SHARE, USED, storage_values  # noqa: E402
 
 CATEGORIES = ('phone', 'laptop', 'tablet', 'monitor', 'audio')
+USED = re.compile(r'\b(used|pre-?owned|refurb\w*|renewed|open[- ]?box|second[- ]?hand|like[- ]new|grade [abc]|'
+                  r'cpo|ex[- ]?demo|demo unit|activated|مستعمل)\b', re.IGNORECASE)
+GB = re.compile(r'(\d{1,4})\s?(gb|tb)\b', re.IGNORECASE)
+# The left number must not end a model name: "S24+ 256GB" is a Galaxy S24+, not 24 GB of RAM.
+PAIR_GB = re.compile(r'(?<![a-z0-9])(\d{1,3})\s?(?:gb)?\s?[/+]\s?(\d{2,4})\s?(gb|tb)\b', re.IGNORECASE)
+OUTLIER_SHARE = Decimal('0.5')    # a matching offer under half the typical price of the other matches
+PAIR_SHARE = Decimal('0.3')       # with one other match only, under 30% of it
+# Lowest believable new price per category (USD), used only when the request names its category.
+CATEGORY_FLOOR = {'laptop': Decimal('100'), 'phone': Decimal('25'), 'tablet': Decimal('25'),
+                  'monitor': Decimal('25'), 'audio': Decimal('5')}
 TOP_N = 3
 CENT = Decimal('0.01')
+
+
+def storage_values(text: str) -> set[int]:
+    """Every GB/TB figure, including both halves of "8/256gb" or "12GB+256GB" (RAM / storage)."""
+    out = set()
+    for n, unit in GB.findall(text or ''):
+        out.add(int(n) * (1024 if unit.lower() == 'tb' else 1))
+    for a, b, unit in PAIR_GB.findall(text or ''):
+        out.add(int(a))
+        out.add(int(b) * (1024 if unit.lower() == 'tb' else 1))
+    return out
+
 
 # ---- category ------------------------------------------------------------------------------------------
 WORD = re.compile(r'[a-z]+|[0-9]+')
@@ -84,7 +105,7 @@ NOT_DEVICE = set(PART_WORDS) | set('''pad pads arm arms microphone mic webcam co
     tips replacement charging dock cordless landline dect gimbal stabilizer tripod selfie drawing graphic graphics
     wacom veikk writing copy replica clone compatible aio desktop'''.split())
 PAD_BRANDS = set('redmi xiaomi matepad lenovo honor oneplus oppo realme huawei'.split())
-# Wording that the listing is not a new unit, beyond verify.USED ("activated", "used", "open box", ...).
+# Wording that the listing is not a new unit, beyond USED ("activated", "used", "open box", ...).
 NOT_NEW = re.compile(r'\b(active|ob|b-?stock|grade\s?[abc]|as[- ]is|display unit|showroom|ex[- ]?display|'
                      r'without box|no box|box damaged|damaged box|swap)\b', re.IGNORECASE)
 

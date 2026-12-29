@@ -4,7 +4,7 @@
     python eval/reproduce.py --list          # what is checked, against which committed files
     python eval/reproduce.py --only NAME     # one check (repeat --only for more)
     python eval/reproduce.py --out DIR       # keep the rebuilt files in DIR (default: a temporary folder)
-    python eval/reproduce.py --failure       # one Failure Matrix row (F5) end to end, with the buyer's message
+    python eval/reproduce.py --failure       # Failure Matrix rows A3 and H1 end to end
 
 Each check runs the script that wrote the committed table, with the arguments it was written with, on the committed
 run records, grades and sealed items. The output is compared with the committed file byte for byte after line endings
@@ -292,81 +292,9 @@ def run(names: list[str], out: Path, committed_root: Path = ROOT, stream=sys.std
     return 1 if failed else 0
 
 
-# --------------------------------------------------------------------------------------- failure case --
+# -------------------------------------------------------------------------------------- failure cases --
 
-FAILURE_TEST = 'tests.test_failure_matrix.ShopFailureRows.test_changed_page_without_a_price_never_gets_an_invented_price'
-FAILURE_ROW = 'F5'
-
-
-def expected_buyer_text(row: str = FAILURE_ROW) -> str:
-    """The "User-visible result" cell of the row in docs/failure-matrix.md, without its quotes."""
-    lines = (ROOT / 'docs' / 'failure-matrix.md').read_text(encoding='utf-8').splitlines()
-    header = next(line for line in lines if line.startswith('| # | Failure | Trigger |'))
-    col = [c.strip() for c in header.split('|')].index('User-visible result')
-    cells = [c.strip() for c in next(line for line in lines if line.startswith(f'| {row} |')).split('|')]
-    return cells[col].strip('"“”')
-
-
-def failure_case(stream=sys.stdout) -> int:
-    """Failure Matrix row F5 (docs/failure-matrix.md): a shop's page changed and reads "Price on request"; the scripted
-    model still claims USD 45.00. The row's own test runs with its synthetic shops; the buyer's result is captured."""
-    import unittest
-    from unittest import mock
-    for p in (ROOT, ROOT / 'tests'):
-        if str(p) not in sys.path:
-            sys.path.insert(0, str(p))
-    import tests.test_failure_matrix as fm
-    seen = []
-    real_agent = fm.agent
-
-    def spy(*args, **kwargs):
-        a = real_agent(*args, **kwargs)
-        real_run = a.run
-
-        def run_and_keep(request):
-            result = real_run(request)
-            seen.append(result)
-            return result
-        a.run = run_and_keep
-        return a
-    # No ledger, catalogue or model key during the row (restored afterwards); TEST_DATABASE_URL is left as set.
-    keys = {k: '' for k in OFFLINE_ENV_DROP if k != 'TEST_DATABASE_URL'}
-    with mock.patch.dict(os.environ, keys), mock.patch.object(fm, 'agent', spy):
-        for k in keys:
-            os.environ.pop(k)
-        suite = unittest.defaultTestLoader.loadTestsFromName(FAILURE_TEST)
-        log = io.StringIO()
-        outcome = unittest.TextTestRunner(stream=log, verbosity=0).run(suite)
-    print('Failure Matrix row F5: shop page changed, no price on it; the model claims USD 45.00', file=stream)
-    if not seen:
-        print('FAIL no buyer result was produced\n' + log.getvalue(), file=stream)
-        return 1
-    r = seen[-1]
-    print(f'status: {r.status}', file=stream)
-    print(f'offers shown: {len(r.offers)}', file=stream)
-    print('warnings: ' + ' | '.join(r.warnings), file=stream)
-    print('buyer sees:', file=stream)
-    for line in r.message.split('\n'):
-        print(f'  {line}', file=stream)
-    expected = expected_buyer_text()
-    print(f'expected (docs/failure-matrix.md, row {FAILURE_ROW}): {expected}', file=stream)
-    checks = {"the row's own test passes": outcome.wasSuccessful(),
-              "the buyer's message opens with the expected text": r.message.split('\n')[0] == expected,
-              'status no_match': r.status == 'no_match',
-              'no offer shown': not r.offers,
-              'the claimed 45 is not in the message': '45' not in r.message,
-              'a warning names the unverified amount': any('not verified' in w for w in r.warnings)}
-    for what, good in checks.items():
-        print(f'  {"ok  " if good else "FAIL"} {what}', file=stream)
-    if all(checks.values()):
-        print(f'PASS {FAILURE_ROW}: no price invented, the offer dropped, the buyer told nothing was confirmed',
-              file=stream)
-        return 0
-    print(f'FAIL {FAILURE_ROW}\n' + log.getvalue(), file=stream)
-    return 1
-
-
-AGENTIC_FAILURE_TESTS = (
+FAILURE_TESTS = (
     ('A3', 'tests.test_agentic_failures.CheckerRefusesTests',
      'the checker refuses a draft three times: failed picks are dropped, the checked one stays'),
     ('H1', 'tests.test_agentic_failures.PageFailureTests',
@@ -374,8 +302,8 @@ AGENTIC_FAILURE_TESTS = (
 )
 
 
-def agentic_failure_case(stream=sys.stdout) -> int:
-    """The Agentic engine's Failure Matrix rows A3 and H1 (docs/failure-matrix.md), through their own offline tests."""
+def failure_cases(stream=sys.stdout) -> int:
+    """Failure Matrix rows A3 and H1 (docs/failure-matrix.md), through their own offline tests."""
     import unittest
     from unittest import mock
     for p in (ROOT, ROOT / 'tests'):
@@ -386,13 +314,13 @@ def agentic_failure_case(stream=sys.stdout) -> int:
     with mock.patch.dict(os.environ, keys):
         for k in keys:
             os.environ.pop(k)
-        for row, name, what in AGENTIC_FAILURE_TESTS:
+        for row, name, what in FAILURE_TESTS:
             suite = unittest.defaultTestLoader.loadTestsFromName(name)
             log = io.StringIO()
             outcome = unittest.TextTestRunner(stream=log, verbosity=0).run(suite)
             ok = outcome.wasSuccessful() and outcome.testsRun > 0
             bad += not ok
-            print(f'{"PASS" if ok else "FAIL"} Agentic engine row {row} ({outcome.testsRun} tests): {what}', file=stream)
+            print(f'{"PASS" if ok else "FAIL"} row {row} ({outcome.testsRun} tests): {what}', file=stream)
             if not ok:
                 print(log.getvalue(), file=stream)
     return 1 if bad else 0
@@ -406,7 +334,7 @@ def main(argv=None) -> int:
     ap.add_argument('--only', action='append', choices=sorted(BY_NAME), metavar='NAME',
                     help='run only this check (repeatable); see --list')
     ap.add_argument('--list', action='store_true', help='show the checks and exit')
-    ap.add_argument('--failure', action='store_true', help='run Failure Matrix row F5 (Scout) and rows A3 and H1 (Agentic engine) end to end')
+    ap.add_argument('--failure', action='store_true', help='run Failure Matrix rows A3 and H1 end to end')
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
@@ -417,9 +345,7 @@ def main(argv=None) -> int:
                   + ', '.join(f for _, f in c.files))
         return 0
     if args.failure:
-        first = failure_case()
-        print('', flush=True)
-        return first or agentic_failure_case()
+        return failure_cases()
     names = args.only or [c.name for c in CHECKS]
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)

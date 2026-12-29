@@ -42,12 +42,26 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from app.scout import pages, storefronts  # noqa: E402
-from app.scout.links import host_of, link_key, login_wall  # noqa: E402
+from app.scout.links import ascii_host, link_key  # noqa: E402
 from app.scout.web import FetchError, Page, SafeWeb, rest_left  # noqa: E402
 from eval import comparison_610 as c610  # noqa: E402
 
 WINDOW = timedelta(minutes=60)
 MAX_WAIT = timedelta(minutes=10)
+LOGIN_WALL = ('instagram.com', 'instagr.am', 'ig.me', 'threads.net', 'threads.com', 'facebook.com', 'fb.com', 'fb.me',
+              'fb.watch', 'm.me', 'messenger.com', 'wa.me', 'whatsapp.com', 'whatsapp.net', 'tiktok.com')
+
+
+def host_of(url: str) -> str:
+    return ascii_host(urlsplit(url).hostname) or ''
+
+
+def login_wall(host: str) -> bool:
+    """Social media: pages that need a login are not requested."""
+    host = host.lower().removeprefix('www.')
+    return any(host == d or host.endswith('.' + d) for d in LOGIN_WALL)
+
+
 # Experiments outside the #610 plan, run once on items of the plan (app/agentic): read and graded the same way.
 EXPERIMENT_ARMS = ('agentic', 'scout_b1801f2', 'scout_restructure', 'claude_strongest', 'codex_sol', 'codex_terra',
                    'codex_luna', 'lebtech')

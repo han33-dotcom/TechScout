@@ -1,12 +1,11 @@
-"""The scout agent's tools. Each returns a compact, JSON-safe result the model reads next turn.
+"""The two shop tools of one buyer turn: ``search`` the reviewed shops, and ``open`` one product page.
 
-Tool results are data. Page text is wrapped and labelled as retailer content, and the
-agent is told never to follow instructions found inside it.
+Each returns a compact, JSON-safe result and keeps what was read as an observation (``app.scout.evidence``). Shop
+pages are data, never instructions. The caller handles ``FetchError``.
 """
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
-import json
 import re
 import threading
 import time
@@ -20,9 +19,9 @@ from app.scout.terms import live_terms
 from app.scout.web import FetchError, SafeWeb
 
 PAGE_CHARS = 3500
-TERMS_HINT = re.compile(r'deliver|shipping|ship|fee|charge|vat|tax|cash on|location|address|branch|store|contact|'
-                        r'warranty|return|توصيل|شحن', re.IGNORECASE)
-POLICY_LINK = r'shipping|delivery|faq|contact|about|terms|policy|policies|location|branches|stores|warranty'
+# A listing title that says the item is not new: such leads are opened after the others.
+USED = re.compile(r'\b(used|pre-?owned|refurb\w*|renewed|open[- ]?box|second[- ]?hand|like[- ]new|grade [abc]|'
+                  r'cpo|ex[- ]?demo|demo unit|activated|مستعمل)\b', re.IGNORECASE)
 
 
 class Tools:
@@ -37,7 +36,6 @@ class Tools:
         self.extra_hosts = {h.lower() for h in (extra_hosts or set())}
         self.link_pages: set[str] = set()     # pages of a buyer's own links outside the directory (#368)
         self._link_pending: set[str] = set()  # of those, not yet opened: one open each, then nothing new (#368)
-        self.calls: list[dict] = []
         self.deadline: float | None = None
         self._terms: dict[str, dict | None] = {}
         self._terms_lock = threading.Lock()
@@ -47,33 +45,6 @@ class Tools:
         self.attach_terms = True             # False in the listed-price scope: delivery terms are not read
         self.searches: list[dict] = []       # per search: shops asked, answered and failed, top hits (diagnostics)
         self.read_products: dict[str, object] = {}   # products a shop returned with a search answer in this run
-
-    # ---- dispatch ----------------------------------------------------------------------------
-    def run_many(self, calls: list[dict]) -> list[dict]:
-        with ThreadPoolExecutor(max_workers=6) as pool:
-            return list(pool.map(self.run_one, calls))
-
-    def run_one(self, call: dict) -> dict:
-        tool = call.get('tool')
-        started = time.monotonic()
-        try:
-            if tool == 'search':
-                out = self.search(call.get('query') or '', call.get('shop_ids') or None)
-            elif tool == 'open':
-                out = self.open(call.get('url') or '')
-            elif tool == 'read':
-                out = self.read(call.get('url') or '', call.get('terms') or [])
-            elif tool == 'shop_info':
-                out = self.shop_info((call.get('shop_ids') or [None])[0])
-            else:
-                out = dict(error='unknown tool')
-        except FetchError as exc:
-            out = dict(error=exc.code, reason=exc.reason)
-        except Exception as exc:  # noqa: BLE001 - a tool failure is reported, never fatal
-            out = dict(error='tool_failure', reason=type(exc).__name__)
-        self.calls.append(dict(tool=tool, ms=round((time.monotonic() - started) * 1000),
-                               ok='error' not in out, error=out.get('error')))
-        return dict(call=_echo(call), result=out)
 
     # ---- tools -------------------------------------------------------------------------------
     def search(self, query: str, shop_ids: list[str] | None) -> dict:
@@ -104,9 +75,7 @@ class Tools:
 
     def preopen(self, query: str, hits, *, k: int = 3) -> list[dict]:
         """Open the strongest few leads at once (free, ~1 s) so the agent can often skip an 'open' turn."""
-        from app.scout.catalog import score
         chosen, seen = [], set()
-        from app.scout.verify import USED
         # Strongest text match first; listings marked used or open box after new ones; in stock first.
         rank = self.search_engine.rank
         for h in sorted(hits, key=lambda h: (-round(rank(query, h.title), 2), bool(USED.search(h.title)),
@@ -143,10 +112,9 @@ class Tools:
     def allow_link(self, url: str) -> None:
         """Allow one ``open`` of a page a buyer linked from a seller outside the directory (#368), by its exact normal
         form (``links.link_key``, query included). The allowance is used up by that open, whether the read works or
-        not (``close_link``): afterwards an open of a page already read returns its observation without a request,
-        and anything else on that site (another page, another query string, the failed page again) is refused.
-        ``read`` is always refused for it. So each linked page is requested once with its robots.txt, plus any
-        same-site redirect hops (each checked against its host's robots.txt) and, as for every shop, once more after
+        not: afterwards an open of a page already read returns its observation without a request, and anything else
+        on that site (another page, another query string, the failed page again) is refused. So each linked page is
+        requested once with its robots.txt, plus any same-site redirect hops (each checked against its host's robots.txt) and, as for every shop, once more after
         a "slow down" answer."""
         from app.scout.links import link_key, page_key
         key = link_key(url)
@@ -155,12 +123,7 @@ class Tools:
             if key and key not in self._opened:
                 self._link_pending.add(key)
 
-    def close_link(self, url: str) -> None:
-        from app.scout.links import link_key
-        with self._terms_lock:
-            self._link_pending.discard(link_key(url))
-
-    def _check_scope(self, url: str, tool: str = 'read'):
+    def _check_scope(self, url: str):
         shop = self._shop_for(url)
         host = (urlsplit(url).hostname or '').lower().rstrip('.')
         if shop is None and host not in self.extra_hosts:
@@ -169,13 +132,12 @@ class Tools:
             if entry is not None:   # in the directory but not live (#368): say so, request nothing
                 why = 'it is on its admission trial' if entry.enabled else (entry.notes or 'no reason recorded')
                 raise FetchError('SHOP_DISABLED', f'{entry.name} is not live in the directory: {why[:120]}')
-            if tool == 'open':
-                key = link_key(url)
-                with self._terms_lock:
-                    pending = key in self._link_pending
-                    self._link_pending.discard(key)
-                if pending or (key and key in self._opened):
-                    return None   # the buyer's link: its one open, or the same page again from this run's read
+            key = link_key(url)
+            with self._terms_lock:
+                pending = key in self._link_pending
+                self._link_pending.discard(key)
+            if pending or (key and key in self._opened):
+                return None   # the buyer's link: its one open, or the same page again from this run's read
             if page_key(url) in self.link_pages:
                 raise FetchError('OUT_OF_DIRECTORY', "the buyer's link outside the directory was opened once; "
                                                      'it is not requested again')
@@ -194,7 +156,7 @@ class Tools:
         earlier open already read returns that observation and sends the shop nothing. A second open of the same URL
         while the first is still reading waits for it, for no longer than the run's deadline allows. ``read`` is the
         tool that reads a page again."""
-        shop = self._check_scope(url, tool='open')
+        shop = self._check_scope(url)
         key = self._open_key(url, shop)
         with self._terms_lock:
             lock = self._open_locks.setdefault(key, threading.Lock())
@@ -293,72 +255,6 @@ class Tools:
             self._terms[shop.shop_id] = found
         return found
 
-    def read(self, url: str, terms: list[str]) -> dict:
-        shop = self._check_scope(url)
-        page = self.web.get(url, accept='any', deadline=self.deadline)
-        if page.content_type.endswith('json'):
-            text = page.text()[:60000]
-            parsed = None
-        else:
-            parsed = pages.parse_html(page.text(), page.final_url)
-            text = parsed.text
-        obs = self.evidence.add('T', kind='page', url=page.final_url, shop_id=getattr(shop, 'shop_id', None),
-                                observed_at=page.observed_at, sha256=page.sha256, text=text,
-                                meta=dict(title=parsed.title, **pages.visible_meta(parsed)) if parsed else dict(title=''))
-        terms = [t for t in terms if isinstance(t, str)][:8]
-        found = pages.snippets(text, terms) if terms else []
-        out = dict(obs=obs.obs_id, kind='page', url=page.final_url, title=parsed.title if parsed else '',
-                   chars=len(text), snippets=found)
-        if not found:
-            out['text'] = _window(text, 0, PAGE_CHARS)
-        if parsed:
-            out['policy_links'] = pages.same_site_links(parsed, page.final_url, pattern=POLICY_LINK, limit=15)
-        return out
-
-    def shop_info(self, shop_id: str | None) -> dict:
-        shop = self.shops.get(shop_id or '')
-        if shop is None:
-            return dict(error='unknown_shop', known=sorted(self.shops)[:60])
-        info = dict(shop_id=shop.shop_id, name=shop.name, origin=shop.origin, platform=shop.platform,
-                    directory_country=shop.country, directory_city=shop.city, provenance=shop.provenance,
-                    notes=shop.notes)
-        facts = []
-        if shop.platform == 'shopify':
-            try:
-                meta = Shopify(self.web, shop).meta(deadline=self.deadline)
-                page_text = json.dumps(meta, ensure_ascii=False)
-                obs = self.evidence.add('T', kind='page', url=shop.origin + '/meta.json', shop_id=shop.shop_id,
-                                        observed_at=_now(), sha256='', text=page_text, meta=dict(title='meta.json'))
-                facts.append(dict(obs=obs.obs_id, source='shop meta.json', data=meta))
-            except FetchError as exc:
-                facts.append(dict(source='shop meta.json', error=exc.code))
-        if shop.shop_id == 'technodel':
-            try:
-                page = self.web.get(shop.origin + '/api/llm-context', accept='json', deadline=self.deadline)
-                data = json.loads(page.body).get('_metadata', {})
-                keep = {k: data.get(k) for k in ('site', 'stores', 'delivery', 'warranty', 'returns', 'currency')}
-                text = json.dumps(keep, ensure_ascii=False)
-                obs = self.evidence.add('T', kind='page', url=page.final_url, shop_id=shop.shop_id,
-                                        observed_at=page.observed_at, sha256=page.sha256, text=text,
-                                        meta=dict(title='llm-context'))
-                facts.append(dict(obs=obs.obs_id, source='technodel /api/llm-context', data=keep))
-            except (FetchError, ValueError) as exc:
-                facts.append(dict(source='llm-context', error=getattr(exc, 'code', 'bad_json')))
-        try:
-            page = self.web.get(shop.origin + '/', accept='html', deadline=self.deadline)
-            parsed = pages.parse_html(page.text(), page.final_url)
-            links = pages.same_site_links(parsed, page.final_url, pattern=POLICY_LINK, limit=20)
-            lines = [ln for ln in parsed.text.split('\n') if TERMS_HINT.search(ln) and len(ln) < 300][:25]
-            obs = self.evidence.add('T', kind='page', url=page.final_url, shop_id=shop.shop_id,
-                                    observed_at=page.observed_at, sha256=page.sha256, text=parsed.text,
-                                    meta=dict(title=parsed.title))
-            facts.append(dict(obs=obs.obs_id, source='home page', delivery_and_store_lines=lines,
-                              policy_links=links))
-        except FetchError as exc:
-            facts.append(dict(source='home page', error=exc.code))
-        info['facts'] = facts
-        return info
-
 
 def url_key(url: str) -> str:
     """The open-once key of a URL: the URL without its query string or fragment (#409)."""
@@ -389,55 +285,6 @@ def catalogue_fields(report) -> dict:
                 older_catalogue={k: v for k, v in no_fresh.items() if sources.get(k) == 'index' and v == 'stale'})
 
 
-def catalogue_shops(searches: list[dict], shops: dict) -> dict:
-    """The names of the shops this run searched without a fresh catalogue: ``live`` (asked on the shop's own site)
-    and ``older`` (searched in an older catalogue file), each as one text ('' when none), at most six names."""
-    def names(key):
-        ids = list(dict.fromkeys(i for s in searches for i in (s.get(key) or {})))
-        shown = [getattr(shops.get(i), 'name', i) for i in ids[:6]]
-        return ', '.join(shown) + (f' (+{len(ids) - 6})' if len(ids) > 6 else '') if ids else ''
-    return dict(live=names('searched_live'), older=names('older_catalogue'))
-
-
-def catalogue_lines(searches: list[dict], shops: dict, lang: str = 'en') -> dict:
-    """The buyer-facing lines of ``catalogue_note``, apart (#665, for the chat): ``live`` (the shops were asked on
-    their own sites instead: nothing is missing) and ``older`` (searched in an older catalogue file: newer items may
-    be missing). Only the lines that apply are present."""
-    from app.scout.language import t
-    named = catalogue_shops(searches, shops)
-    live, older = named['live'], named['older']
-    if (live or older) and not any(s.get('catalogue_shops') for s in searches):
-        return dict(live=t('no_catalogue', lang))   # no shop had a fresh catalogue: one line, not the whole directory
-    return {k: v for k, v in (('live', t('searched_live', lang, shops=live) if live else ''),
-                              ('older', t('older_catalogue', lang, shops=older) if older else '')) if v}
-
-
-def catalogue_note(searches: list[dict], shops: dict, lang: str = 'en') -> str:
-    """The buyer-facing line naming shops searched without a fresh catalogue in this run ('' if none)."""
-    return '\n'.join(catalogue_lines(searches, shops, lang).values())
-
-
-def with_catalogue_note(message: str, searches: list[dict], shops: dict, lang: str = 'en') -> str:
-    note = catalogue_note(searches, shops, lang)
-    return message.rstrip() + '\n' + note if note else message
-
-
-def catalog_record(search) -> dict | None:
-    """The catalogue run id and per-shop snapshot ages for a run record (None for a search without one)."""
-    record = getattr(search, 'catalog_record', None)
-    if record is None:
-        return None
-    try:
-        return record()
-    except Exception as exc:  # noqa: BLE001 - a record problem never sinks the buyer's answer
-        return dict(error=type(exc).__name__)
-
-
-def _now():
-    from datetime import datetime, timezone
-    return datetime.now(timezone.utc)
-
-
 def _money(value):
     return None if value is None else format(value, 'f')
 
@@ -455,7 +302,3 @@ def _compact_product(r: dict) -> dict:
 
 def _window(text: str, start: int, size: int) -> str:
     return text[start:start + size]
-
-
-def _echo(call: dict) -> dict:
-    return {k: v for k, v in call.items() if v not in (None, [], '')}

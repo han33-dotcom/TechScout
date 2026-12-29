@@ -19,6 +19,7 @@ from fastapi.testclient import TestClient
 
 from app.scout import admin
 from app.scout.server import create_app, settings
+from tests.test_scout_conversation_api import idle_service
 
 ORIGIN = 'http://testserver'
 TOKEN = 'ghu_SECRET_user_token_1'
@@ -96,7 +97,7 @@ class ConsoleCase(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.runs_dir = Path(tmp.name) / 'runs'
+        self.tmp = Path(tmp.name)
         self.now = [1_000_000.0]
         self.http = FakeGitHub()
         self.review = copy.deepcopy(REVIEW)
@@ -128,7 +129,7 @@ class ConsoleCase(unittest.TestCase):
                        spend=lambda: {'campaign': None, 'errors': ['ledger: not configured']},
                        history=lambda: admin.history_view([]), refresh_directory=lambda: None)
         sources.update(kwargs.pop('sources', {}))
-        options = dict(budget_factory=None, team_budget_factory=None, runs_dir=self.runs_dir,
+        options = dict(conversations=idle_service(self, self.tmp),
                        allowed_hosts=('testserver',), admin=self.config, admin_github=github,
                        admin_sessions=self.sessions, admin_sources=sources)
         options.update(kwargs)
@@ -155,7 +156,8 @@ class ConsoleCase(unittest.TestCase):
 class SettingsTests(unittest.TestCase):
     def test_no_settings_means_no_console(self):
         self.assertIsNone(admin.admin_settings({}, origin='http://127.0.0.1:8010', loopback=True))
-        client = TestClient(create_app(budget_factory=None, team_budget_factory=None, allowed_hosts=('testserver',)))
+        with tempfile.TemporaryDirectory() as tmp:
+            client = TestClient(create_app(conversations=idle_service(self, Path(tmp)), allowed_hosts=('testserver',)))
         self.assertEqual(client.get('/admin').status_code, 404)
         self.assertEqual(client.get('/admin/api/review').status_code, 404)
 
@@ -190,7 +192,7 @@ class SignInTests(ConsoleCase):
         page = client.get('/admin')
         self.assertEqual(page.status_code, 200)
         self.assertIn('Sign in with GitHub', page.text)
-        for path in ('/admin/api/me', '/admin/api/review', '/admin/api/health', '/admin/api/searches',
+        for path in ('/admin/api/me', '/admin/api/review', '/admin/api/health',
                      '/admin/api/spend', '/admin/api/history'):
             self.assertEqual(client.get(path).status_code, 401, path)
 
@@ -351,7 +353,7 @@ class HeaderTests(ConsoleCase):
         self.assertIn('<a class="nav" id="team-link" href="/admin" hidden>', buyer)
         self.assertIn('<nav class="side-nav" id="team-nav" aria-label="Team" hidden>', buyer)
         self.assertNotIn('team-row', buyer)   # the Settings page went with #589
-        self.assertIn("localStorage.getItem('techscout-team')==='1'", buyer)
+        self.assertIn("stored('techscout-team')==='1'", buyer)
         # the console marks the browser only once a team member is signed in
         self.assertNotIn("setItem('techscout-team'", client.get('/admin').text)
         self.sign_in(client)
@@ -495,7 +497,7 @@ class DecisionTests(ConsoleCase):
 
     def test_the_token_never_reaches_a_response_or_the_log(self):
         seen = []
-        for path in ('/admin', '/admin/api/me', '/admin/api/review', '/admin/api/health', '/admin/api/searches',
+        for path in ('/admin', '/admin/api/me', '/admin/api/review', '/admin/api/health',
                      '/admin/api/spend', '/admin/api/history'):
             response = self.client.get(path)
             seen.append(response.text + json.dumps(dict(response.headers)))
@@ -531,20 +533,6 @@ class PanelTests(ConsoleCase):
         self.assertFalse(server['ledger_configured'])
         self.assertNotIn('sk-or-SECRET', health.text)
 
-    def test_recent_searches_list_saved_runs_with_unknowns_as_null(self):
-        self.runs_dir.mkdir(parents=True)
-        (self.runs_dir / 'scout-1.json').write_text(json.dumps(dict(
-            run_id='scout-1', request={'text': 'iPhone 15 128GB under $800'}, status='ok', offers=[{}, {}],
-            model_calls=[{'status': 'ok'}, {'status': 'timeout'}], seconds=41.2, fallback=False,
-            warnings=['one shop timed out'])), encoding='utf-8')
-        client = self.app()
-        self.sign_in(client)
-        run = client.get('/admin/api/searches').json()['runs'][0]
-        self.assertEqual(run['request'], 'iPhone 15 128GB under $800')
-        self.assertEqual((run['model_calls'], run['failed_model_calls'], run['offers']), (2, 1, 2))
-        self.assertIsNone(run['retailer_requests'])     # not in the record: unknown, not zero
-        self.assertEqual(run['warnings'], ['one shop timed out'])
-
     def test_one_broken_source_does_not_break_the_others(self):
         client = self.app(sources=dict(review=lambda reader: admin.default_review(None)))
         self.sign_in(client)
@@ -552,7 +540,6 @@ class PanelTests(ConsoleCase):
         self.assertIsNone(review['items'])
         self.assertTrue(review['errors'])
         self.assertEqual(client.get('/admin/api/spend').json()['errors'], ['ledger: not configured'])
-        self.assertEqual(client.get('/admin/api/searches').status_code, 200)
 
     def test_history_groups_the_discovery_rounds(self):
         rows = [dict(at='2026-12-01T22:00:00+00:00', shop_id='maliks', kind='status', from_status=None,

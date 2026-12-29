@@ -1,17 +1,15 @@
-"""Offline tests for #388 part 2: the varied-limit runner's plan and guards, and the per-level tables.
+"""Offline tests for #388 part 2: the per-level tables of the varied time limits.
 
 Synthetic reports and grades only. No shop, model or ledger is contacted.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
 from decimal import Decimal
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
-from eval import constraint_388_runs as rn
 from eval import constraint_388_varied as vr
 
 
@@ -21,45 +19,8 @@ def report(rid: str, level: int, repeat: int, seconds: float, usd: str, uncertai
                     tokens=dict(input_tokens=1000, output_tokens=100)))],
                 tool_calls=[dict(tool='open', ok=False, error='RATE_LIMITED')], retailer_requests=5,
                 spend=dict(settled_usd=usd, uncertain_usd=uncertain), arm='A',
-                limits=rn.limits(level), repeat=repeat)
-
-
-class RunnerTests(unittest.TestCase):
-    def test_limits_scale_the_shipped_schedule(self):
-        self.assertEqual(rn.limits(120), dict(level=120, research_until_s=62.0, final_by_s=92.0))
-        self.assertEqual(rn.limits(60), dict(level=60, research_until_s=31.0, final_by_s=46.0))
-        self.assertEqual(rn.limits(90), dict(level=90, research_until_s=46.5, final_by_s=69.0))
-
-    def test_plan_covers_every_cell_once_and_rotates_levels(self):
-        ids = [f'D{i:02d}' for i in range(1, 9)]
-        p = rn.plan(ids)
-        self.assertEqual(len(p), 72)
-        self.assertEqual(len(set(p)), 72)
-        firsts = [p[i][2] for i in range(0, 72, 3)]
-        self.assertEqual({lv: firsts.count(lv) for lv in rn.LEVELS}, {60: 8, 90: 8, 120: 8})
-        self.assertEqual([x[0] for x in p[:24]], [1] * 24)
-
-    def test_only_development_requests(self):
-        self.assertTrue(all(r['id'].startswith('D') for r in rn.development_requests()))
-        with self.assertRaises(SystemExit):
-            rn.development_requests(['H01'])
-
-    def test_quiet_window_around_the_nightly_catalogue_run(self):
-        at = lambda h, m: datetime(2026, 12, 1, h, m, tzinfo=timezone.utc)  # noqa: E731
-        self.assertFalse(rn.in_quiet_window(at(0, 49)))
-        self.assertTrue(rn.in_quiet_window(at(0, 50)))
-        self.assertTrue(rn.in_quiet_window(at(2, 29)))
-        self.assertFalse(rn.in_quiet_window(at(2, 30)))
-
-    def test_spent_adds_settled_and_uncertain(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            out = Path(tmp)
-            self.assertEqual(rn.spent(out), Decimal(0))
-            for rid, usd, unc in (('D01', '0.10', '0'), ('D02', '0.05', '0.30')):
-                p = rn.report_path(out, rid, 60, 1)
-                p.parent.mkdir(parents=True, exist_ok=True)
-                p.write_text(json.dumps(report(rid, 60, 1, 30.0, usd, unc)))
-            self.assertEqual(rn.spent(out), Decimal('0.45'))
+                limits=dict(level=level, research_until_s=level * 31 / 60, final_by_s=level * 46 / 60),
+                repeat=repeat)
 
 
 class VariedTablesTests(unittest.TestCase):
@@ -71,7 +32,7 @@ class VariedTablesTests(unittest.TestCase):
         cells = [('D01', 60, 1, 50.0, '0.04', 'FAIL'), ('D01', 60, 2, 70.0, '0.06', 'PASS'),
                  ('D01', 120, 1, 40.0, '0.08', 'PASS'), ('D01', 120, 2, 45.0, '0.10', 'PASS')]
         for rid, lv, rep, s, usd, v in cells:
-            p = rn.report_path(tmp, rid, lv, rep)
+            p = self.runs / f'T{lv}' / f'{rid}-r{rep}.json'
             p.parent.mkdir(parents=True, exist_ok=True)
             r = report(rid, lv, rep, s, usd)
             p.write_text(json.dumps(r))

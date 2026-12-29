@@ -36,18 +36,18 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(problems, [])
         self.assertEqual(calls, [('https://demo.example/', None)])
 
-    def test_with_passcode_it_signs_in_and_lists_the_saved_runs(self):
-        problems, calls = self.run_check({('/', False): 401, ('/', True): 200, ('saved', True): 200}, 'x' * 12)
+    def test_with_passcode_it_signs_in_and_lists_the_conversations(self):
+        problems, calls = self.run_check({('/', False): 401, ('/', True): 200, ('conversations', True): 200}, 'x' * 12)
         self.assertEqual(problems, [])
         self.assertEqual([u for u, _ in calls], ['https://demo.example/', 'https://demo.example/',
-                                                'https://demo.example/api/saved'])
+                                                'https://demo.example/api/conversations'])
 
     def test_an_open_page_is_a_problem(self):
         problems, _ = self.run_check({('/', False): 200})
         self.assertIn('expected 401', problems[0])
 
-    def test_a_wrong_passcode_or_missing_replays_are_problems(self):
-        problems, _ = self.run_check({('/', False): 401, ('/', True): 401, ('saved', True): 500}, 'x' * 12)
+    def test_a_wrong_passcode_or_a_failing_list_are_problems(self):
+        problems, _ = self.run_check({('/', False): 401, ('/', True): 401, ('conversations', True): 500}, 'x' * 12)
         self.assertEqual(len(problems), 2)
 
     def test_a_certificate_about_to_expire_is_a_problem(self):
@@ -96,7 +96,6 @@ class ServerScriptTest(unittest.TestCase):
         self.assertIn('log {', SCRIPT)
         pattern = re.search(r"grep -q -E '([^']+)'", SCRIPT.split('watched() {', 1)[1]).group(1)
         seen = lambda uri: re.search(pattern, '{"request":{"uri":"%s","method":"GET"}}' % uri) is not None
-        self.assertTrue(seen('/api/runs/scout-20261203T1-abc'))            # the old page's search poll
         self.assertTrue(seen('/api/conversations/c-123'))                  # a chat turn being followed
         self.assertTrue(seen('/api/conversations/c-123/messages'))         # a chat message sent
         self.assertFalse(seen('/api/conversations'))                       # the list on page load is not a search
@@ -139,7 +138,7 @@ class LoadCheckTest(unittest.TestCase):
 
     def test_too_close_and_killed_are_called_out(self):
         self.assertIn('too close', load_check.summary([(1, 1400)], 120, False, []))
-        self.assertIn('FAIL', load_check.summary([(1, 700)], 120, True, ['TECHSCOUT_CONVERSATION=on']))
+        self.assertIn('FAIL', load_check.summary([(1, 700)], 120, True, ['TECHSCOUT_DAY_USD=1']))
 
     def test_the_env_file_must_live_outside_the_repository(self):
         with self.assertRaises(SystemExit):

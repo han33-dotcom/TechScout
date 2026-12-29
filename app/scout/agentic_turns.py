@@ -1,8 +1,4 @@
-"""The Agentic engine (``app/agentic``) as the page's conversation engine; Scout's own turns are the alternative.
-
-By default every typed message on the TechScout page is one turn of the Agentic engine (design in its README): the model
-works freely with tools, then code checks what it wrote. ``TECHSCOUT_ENGINE=scout`` uses Scout's own turns
-(``app/scout/conversation_turn.py``) instead.
+"""The Agentic engine (``app/agentic``) behind the page's conversation API: every message is one turn of the engine.
 
 What this module adds, and nothing more:
 - a turn runner for the conversation API (``conversation_api.TurnRunner``): its limits, lanes, day spend, Stop and
@@ -15,8 +11,8 @@ What this module adds, and nothing more:
   claimed, because the engine does not check identity.
 
 The engine's state between turns (the buyer's list, the offers shown) is saved with each reply in the
-conversation file (``agentic`` on the scout message), so a restart loses nothing. Clicks have no meaning here: the
-buyer types. Money is Decimal; times are UTC.
+conversation file (``agentic`` on the scout message), so a restart loses nothing. The
+buyer types; there is nothing to click. Money is Decimal; times are UTC.
 """
 from __future__ import annotations
 
@@ -33,7 +29,6 @@ from app.scout.conversation_api import TurnFailed, conversation_language
 
 log = logging.getLogger(__name__)
 
-ENGINE_ENV = 'TECHSCOUT_ENGINE'
 ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
 WEB_PROMPT = ("Find product pages of shops in Lebanon for the query. List up to 6 as: shop - product - price as "
               "listed - URL of the shop's own product page. Only shops selling in Lebanon. No advice.")
@@ -45,21 +40,11 @@ MIN_HOLD_USD = Decimal('0.05')   # below this much left, the turn stops instead 
 # search fails or its cost is not stated (its whole hold is then kept, never zero).
 WEB_HOLD_USD = Decimal('0.70')
 
-TYPE_INSTEAD = {
-    'en': 'Type what you would like, and I will look.',
-    'ar': 'اكتب شو بدّك، وأنا بدوّر.',
-    'arabizi': 'Ktob shu baddak, w ana bdawwer.',
-}
 NOT_CHECKED = {
     'en': "Also found, not checked (the page didn't open):",
     'ar': 'لقيت كمان، بس ما قدرت إفتح الصفحة لأتأكد:',
     'arabizi': 'La2et kamen, bas ma 2dert efta7 el safha:',
 }
-
-
-def engine(environ=os.environ) -> str:
-    """'scout' only when ``TECHSCOUT_ENGINE`` says so; the Agentic engine otherwise."""
-    return 'scout' if environ.get(ENGINE_ENV, '').strip().lower() == 'scout' else 'agentic'
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -135,7 +120,7 @@ class Meter:
 def ledger_hold(job_id: str, usd: Decimal, seconds: float):
     """A buyer job in the shared ledger, as the page's searches use (one per paid call)."""
     from app.accounting import Charge
-    from app.scout.__main__ import open_buyer_job, shared_ledger
+    from app.scout.spending import open_buyer_job, shared_ledger
     job = open_buyer_job(shared_ledger(), job_id)
     job.enter_final_phase()
     return job.reserve('model', Charge(usd), seconds)
@@ -176,9 +161,9 @@ def sources_of(message: dict) -> list[dict]:
 
 
 class AgenticTurns:
-    """``conversation_api.TurnRunner`` for ``TECHSCOUT_ENGINE=agentic``.
+    """The ``conversation_api.TurnRunner`` of the page.
 
-    shop_access() -> (web reader, ShopSearch), the same access and shop rules as Scout's searches; refresh(), when
+    shop_access() -> (web reader, ShopSearch), with the shop directory's rules; refresh(), when
     given, brings the catalogue up to date before a turn. Tests pass ``deps_factory(meter) -> agent.Deps`` (fakes)."""
 
     def __init__(self, *, shop_access: Callable, refresh: Callable | None = None, api_key: str | None = None,
@@ -253,18 +238,12 @@ class _Prepared:
 
     def __init__(self, owner: AgenticTurns, conversation: dict, turn: dict):
         self.owner, self.conversation, self.turn = owner, conversation, turn
-        self.text = (turn.get('text') or '').strip()
-        self.lang = conversation_language(conversation, self.text or None)
+        self.text = turn['text'].strip()
+        self.lang = conversation_language(conversation, self.text)
         self.search_allowance_usd: Decimal | None = None   # set by the conversation API before run
-        if not self.text:
-            self.lane = 'quick'   # a click: nothing to search
 
     def run(self, emit, cancelled) -> dict:
         conv = self.conversation
-        if not self.text:
-            return dict(brief=conv['brief'], messages=[dict(kind='notice', text=TYPE_INSTEAD.get(self.lang,
-                                                                                                TYPE_INSTEAD['en']))],
-                        offers={}, spend_usd='0', searched=False, shop_requests=0, notice=None)
         from app.agentic import agent
         state, history = saved_state(conv), history_of(conv)
         meter = Meter(self.owner.hold, f'agentic:{conv["id"][:12]}:t{self.turn["n"]}', self.search_allowance_usd)
@@ -336,7 +315,7 @@ def answer(conv: dict, n: int, state: dict, result, lang: str, spend: str, reque
         if page is None or price is None:
             continue
         oid = next(ids)
-        offer = dict(engine='agentic', tier=tier, shop=page.shop, title=' '.join(str(p.get('title') or page.title or
+        offer = dict(tier=tier, shop=page.shop, title=' '.join(str(p.get('title') or page.title or
                                                                                       'product').split())[:140],
                      url=p['url'], price=f'{price:.2f}', currency=str(p.get('currency') or 'USD').upper(),
                      in_stock=True if p.get('stock') == 'in_stock' else None,
@@ -360,5 +339,5 @@ def answer(conv: dict, n: int, state: dict, result, lang: str, spend: str, reque
     state = dict(state, shown=(state.get('shown') or [])[-MAX_STATE_SHOWN:])
     message = dict(kind='options' if shown else 'answer', text='\n\n'.join(x for x in lines if x), lines=lines,
                    offers=shown, agentic=state, agentic_reply=result.reply)
-    return dict(brief=conv['brief'], messages=[message], offers=offers, spend_usd=spend, searched=True,
+    return dict(messages=[message], offers=offers, spend_usd=spend, searched=True,
                 shop_requests=requests, notice=None)

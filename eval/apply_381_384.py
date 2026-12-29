@@ -3,8 +3,8 @@
 Offline. Reads only committed files: the #289 run records, the #309 blind grades (pass 1, the scored run),
 the #308 second-pass grades (context only) and the #384 live-check outcomes. It computes nothing new in
 statistics: Wilson, exact McNemar and the paired bootstrap are the pre-registered functions in
-``eval/live_check_sample.py``, and the accept-or-review rule is the reference ``classify()`` in
-``tests/test_acceptance_rule.py``. Nothing here calls a model or opens a network connection.
+``eval/live_check_sample.py``, and the accept-or-review rule is the pre-registered
+``classify()`` below. Nothing here calls a model or opens a network connection.
 
     python eval/apply_381_384.py                       # print the Markdown tables
     python eval/apply_381_384.py --out acceptance/scout/eval-289/threshold-381-384
@@ -31,8 +31,6 @@ _spec = importlib.util.spec_from_file_location('live_check_sample', ROOT / 'eval
 lc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(lc)
 
-from tests.test_acceptance_rule import ACCEPT, classify  # noqa: E402  (the pre-registered reference rule)
-
 EVAL = ROOT / 'acceptance' / 'scout' / 'eval-289'
 RECORDS = EVAL / 'runs' / 'sol62.jsonl.gz'
 GRADES = EVAL / 'grades' / 'grades.json'
@@ -43,6 +41,46 @@ LIVE = EVAL / 'live-check'
 HOLDOUT = tuple(f'H{i:02d}' for i in range(1, 21))
 EVAL20 = tuple(f'E{i:02d}' for i in range(1, 21))
 DESIGNS = ('A', 'C')
+
+# The accept-or-review rule of docs/acceptance-threshold.md (#381), on a published run result.
+ACCEPT, REVIEW = 'accept', 'review'
+REVIEWED_SELLER = 'Lebanese shop in the reviewed directory'
+
+
+def classify(result: dict) -> tuple[str, list[str]]:
+    """``('accept', [])`` when the buyer can act on the first offer directly, else ``('review', reasons)``."""
+    reasons = []
+    if result['status'] != 'offers':
+        reasons.append(f"status is {result['status']}")
+    if result['fallback']:
+        reasons.append('fallback answer')
+    if any('not verified' in w for w in result['warnings']):
+        reasons.append('summary amounts not verified')
+    offers = result['offers']
+    if not offers:
+        return REVIEW, reasons or ['no offer']
+    o = offers[0]
+    if o['tier'] != 'best':
+        reasons.append(f"first offer tier is {o['tier']}")
+    if not o['complete']:
+        reasons.append('not fully checked')
+    if o['identity'] != 'exact':
+        reasons.append(f"identity is {o['identity']}")
+    if o['in_stock'] is not True:
+        reasons.append('stock not confirmed' if o['in_stock'] is None else 'out of stock')
+    if o['price'] is None or (o['currency'] or '').upper() != 'USD':
+        reasons.append('no USD price')
+    if o['condition'] != 'new':
+        reasons.append('condition not stated' if o['condition'] == 'unknown' else f"condition is {o['condition']}")
+    if o['gaps']:
+        reasons.append('gaps: ' + '; '.join(o['gaps']))
+    if REVIEWED_SELLER not in o['seller_basis']:
+        reasons.append('seller not in the reviewed directory')
+    shops = {x['shop_id'] for x in offers if x['tier'] == 'best' and x['price'] is not None}
+    if len(shops) < 2:
+        reasons.append('only one shop matched')
+    return (REVIEW, reasons) if reasons else (ACCEPT, [])
+
 # Arm key -> label. Order of the comparison table.
 ARMS = {'A': 'TechScout A (tool loop, chosen in #308)', 'C': 'TechScout C (team)',
         'rules-baseline': 'Rules-only (#383)', 'onesouq-search': 'One Souq search (#307)',

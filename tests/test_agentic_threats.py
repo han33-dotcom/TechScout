@@ -180,7 +180,7 @@ def page_engine(script, shops, *, web=None, lebtech=None, web_cost=lambda r: WEB
 def run_page_turn(script, shops, text, *, web=None, lebtech=None, conv=None, n=1, allowance=None, **kw):
     """One buyer turn as the TechScout page runs it. Returns what the page saved, what the turn did and the fakes."""
     turns = []
-    conv = conv or dict(id='a' * 32, brief={}, messages=[], offers={})
+    conv = conv or dict(id='a' * 32, messages=[], offers={})
     engine, rec = page_engine(script, shops, web=web, lebtech=lebtech, **kw)
     prepared = engine.prepare(conv, dict(n=n, text=text))
     prepared.search_allowance_usd = allowance

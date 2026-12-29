@@ -1,8 +1,7 @@
 """Offline tests for catalogue-first search (#305). Synthetic shops and snapshots; no network, no paid model.
 
 A shop with a fresh snapshot in the local catalogue folder is searched there with no request; a shop whose
-snapshot is missing or older than 36 h is asked live and named in the search report and the buyer's answer.
-Offers still come from pages read in the run, and every run record carries the catalogue run id.
+snapshot is missing or older than 36 h is asked live and named in the search report.
 """
 from datetime import timedelta
 from decimal import Decimal
@@ -16,12 +15,10 @@ from unittest import mock
 from app.scout import catalog
 from app.scout.catalog import MANIFEST, ShopSearch
 from app.scout.evidence import Evidence
-from app.scout.pipeline import ScoutPipeline
 from app.scout.shops import Shop
-from app.scout.tools import Tools, catalogue_note
+from app.scout.tools import Tools
 
 from tests.test_scout import ALPHA, BETA, GAMMA, NOW, web
-from tests.test_scout_pipeline import PLAN, REQ, RoleProvider, judge
 
 RUN = '20261129T010000Z-ab12'
 CH520 = dict(title='Sony WH-CH520 Wireless Headphones', url='https://alpha.example/products/sony-ch520',
@@ -87,8 +84,6 @@ class CatalogueFirstSearchTests(unittest.TestCase):
         # Alpha's hit is the live answer (USD 39 from its search), not the stale catalogue row (USD 99).
         live_alpha = [h for h in report['top'] if h['shop'] == 'alpha']
         self.assertEqual([h['price'] for h in live_alpha], ['39.00'])
-        note = catalogue_note(tools.searches, tools.shops)
-        self.assertEqual(note, 'Searched live: no fresh catalogue for Alpha Shop, Beta Store.')
 
     def test_a_shop_without_live_search_keeps_its_older_file_and_is_named(self):
         folder = Folder(self).add('alpha', [CH520], age_h=1).add('gamma', [GAMMA_CH520], age_h=50)
@@ -96,15 +91,7 @@ class CatalogueFirstSearchTests(unittest.TestCase):
         tools = Tools(search.web, search, Evidence())
         tools.search('sony wh-ch520', None)
         self.assertEqual(tools.searches[-1]['older_catalogue'], dict(gamma='stale'))
-        self.assertIn('older catalogue', catalogue_note(tools.searches, tools.shops))
         self.assertIn('gamma', {h['shop'] for h in tools.searches[-1]['top']})
-
-    def test_no_catalogue_at_all_is_one_line_not_the_whole_directory(self):
-        folder = Folder(self)
-        search = search_in(folder, [ALPHA, BETA])
-        tools = Tools(search.web, search, Evidence())
-        tools.search('sony wh-ch520', None)
-        self.assertEqual(catalogue_note(tools.searches, tools.shops), 'Searched live: no fresh catalogue was available.')
 
     def test_live_first_ignores_the_catalogue(self):
         folder = Folder(self).add('alpha', [CH520], age_h=1)
@@ -243,13 +230,13 @@ class SnapshotTests(unittest.TestCase):
 
 
 class RunRecordTests(unittest.TestCase):
-    def test_every_run_record_carries_the_catalogue_run_and_snapshot_ages(self):
+    def test_the_record_names_the_catalogue_run_and_snapshot_ages(self):
         folder = Folder(self).add('alpha', [CH520], age_h=5).add('gamma', [GAMMA_CH520], age_h=40)
         w = web()
         search = search_in(folder, [ALPHA, BETA, GAMMA], w)
         search.snapshot_status = dict(action='kept', run_id=RUN, pinned=False)
-        result = ScoutPipeline(RoleProvider(Plan=PLAN, Judgements=judge), web=w, search=search).run(dict(REQ))
-        record = result.public()['catalog']
+        search.search('sony wh-ch520')
+        record = search.catalog_record()
         self.assertEqual(record['run_id'], RUN)
         self.assertEqual(record['runs'], [RUN])
         self.assertEqual(record['max_age_hours'], 36.0)
@@ -258,12 +245,7 @@ class RunRecordTests(unittest.TestCase):
         self.assertEqual(record['shops']['gamma']['age_hours'], 40.0)
         self.assertEqual(record['no_fresh'], ['beta', 'gamma'])
         self.assertEqual(record['snapshot']['action'], 'kept')
-        json.dumps(result.public(), default=str)   # the record is JSON-safe
-        # The offer comes from the product page read in this run (USD 42), not the catalogue row (USD 99).
-        best = [o for o in result.offers if o.tier == 'best']
-        self.assertEqual([(o.shop_id, o.price) for o in best], [('alpha', Decimal('42.00'))])
-        self.assertIn('Searched live: no fresh catalogue for Beta Store.', result.message)
-        self.assertIn('older catalogue', result.message)
+        json.dumps(record)   # JSON-safe
 
     def test_the_record_of_a_pinned_run(self):
         folder = Folder(self, pinned='eval-run').add('alpha', [CH520], age_h=5, run_id='eval-run')

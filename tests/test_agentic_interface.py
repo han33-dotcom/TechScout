@@ -1,8 +1,7 @@
 """Criterion 6 for the Agentic engine: a malformed model response and stale state, tested at the interface buyers use.
 
 Every test drives the TechScout page's conversation API (``POST /api/conversations``, ``POST .../messages``, then
-``GET /api/conversations/{id}`` until the turn ends) on an app built by ``create_app`` with ``TECHSCOUT_ENGINE=agentic``,
-so the page itself picks the Agentic engine. Below the API everything is real except the edges: the real turn runner
+``GET /api/conversations/{id}`` until the turn ends) on an app built by ``create_app``. Below the API everything is real except the edges: the real turn runner
 (``app/scout/agentic_turns.py``) with its real ``Meter`` and request builder, the real loop and checker
 (``app/agentic``), and Scout's real reader and catalogue search over the synthetic Alpha Shop (mock transport,
 a local catalogue snapshot). Faked: the model's HTTP reply (``app.provider_http.post_json``, scripted), the ledger
@@ -24,6 +23,7 @@ import unittest
 from unittest import mock
 
 from fastapi.testclient import TestClient
+import httpx2
 
 from app.scout import web as web_mod
 from app.scout.agentic_turns import AgenticTurns
@@ -38,11 +38,12 @@ from tests.test_scout import ALPHA, NOW, handler as alpha_handler
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # noqa: F401 - no real var/scout-catalog
 from tests.test_scout_catalogue_first import Folder
 from tests.test_scout_conversation_api import ApiCase
-from tests.test_scout_interface import ROW, dead_product
 
+ROW = dict(title='Sony WH-CH520 Wireless Headphones', url=ALPHA_URL, price='99.00', price_min='99.00', currency='USD',
+           available=True, platform='shopify')   # the catalogue snapshot's out-of-date price
 READ_AT = NOW.isoformat().replace('+00:00', 'Z')        # the time Alpha Shop's product is read in these tests
 USAGE = dict(prompt_tokens=100, completion_tokens=20, total_tokens=120, cost=Decimal('0.02'), is_byok=False)
-HIDDEN = ('TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT', 'TECHSCOUT_CATALOG_URL', 'TECHSCOUT_ENGINE',
+HIDDEN = ('TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT', 'TECHSCOUT_CATALOG_URL',
           'OPENROUTER_API_KEY', 'TECHSCOUT_CONVERSATIONS_DIR')
 
 
@@ -69,12 +70,19 @@ def final(i, *, message='Alpha Shop has the black pair.', picks=(), **more):
     return reply(call('final_answer', dict(message=message, picks=list(picks), **more), i))
 
 
+def dead_product(request):
+    """Alpha Shop after the product left the site: its product data no longer answers."""
+    if request.url.host == 'alpha.example' and request.url.path.startswith(('/products/', '/api/ucp')):
+        return httpx2.Response(404, text='not found')
+    return alpha_handler(request)
+
+
 SEARCH = call('search_catalogue', dict(query='sony wh-ch520'), 1)
 OPEN = call('open_page', dict(url=ALPHA_URL), 2)
 
 
 class AgenticPageCase(ApiCase):
-    """The TechScout page with ``TECHSCOUT_ENGINE=agentic``, a scripted model and Alpha Shop."""
+    """The TechScout page with a scripted model and Alpha Shop."""
 
     def setUp(self):
         super().setUp()        # ApiCase's own service (a fake runner) is replaced by the page's below
@@ -83,10 +91,9 @@ class AgenticPageCase(ApiCase):
         Hold.log = []
         tmp = Path(self.enterContext(TemporaryDirectory()))
         env = {k: v for k, v in os.environ.items() if k not in HIDDEN}
-        env.update(TECHSCOUT_ENGINE='agentic', TECHSCOUT_CONVERSATIONS_DIR=str(tmp / 'conversations'),
+        env.update(TECHSCOUT_CONVERSATIONS_DIR=str(tmp / 'conversations'),
                    OPENROUTER_API_KEY='offline-test-key')     # never sent: the HTTP call is faked
         self.enterContext(mock.patch.dict(os.environ, env, clear=True))
-        self.tmp = tmp
 
     def page(self, script, shop=alpha_handler):
         """Build the page as the server does; ``script`` holds the model's replies in order."""
@@ -102,12 +109,11 @@ class AgenticPageCase(ApiCase):
             self.sent.append(body)
             return script.pop(0)
         self.enterContext(mock.patch('app.provider_http.post_json', post_json))
-        app = create_app(budget_factory=None, team_budget_factory=None, runs_dir=self.tmp / 'runs',
-                         allowed_hosts=('testserver',), conversations=True, web_factory=web_factory)
+        app = create_app(allowed_hosts=('testserver',), web_factory=web_factory)
         self.service = app.state.conversations
         self.addCleanup(self.service.close, 2)
         runner = self.service.runner
-        self.assertIsInstance(runner, AgenticTurns)       # the page chose the Agentic engine from the setting
+        self.assertIsInstance(runner, AgenticTurns)
         runner.hold = Hold                                # the shared ledger, faked
         runner._lebtech = SimpleNamespace(calls=0, call=lambda tool, args: dict(error='not used in these tests'))
         self.client = TestClient(app)

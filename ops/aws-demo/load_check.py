@@ -1,7 +1,7 @@
 """Load check for the hosted demo (#609, design task 6.3): the page's memory under the server's 1.5 GB cap.
 
     python ops/aws-demo/load_check.py --image techscout-demo:local --env-file C:\\Users\\<you>\\demo-load.env
-    python ops/aws-demo/load_check.py --image ... --env-file ... --set TECHSCOUT_CONVERSATION=on --minutes 20
+    python ops/aws-demo/load_check.py --image ... --env-file ... --set TECHSCOUT_DAY_USD=1 --minutes 20
 
 Starts the image exactly as server-deploy.sh does (--memory 1500m, same command), on http://localhost:<--port>,
 and samples `docker stats` every 2 s until --minutes have passed or Ctrl+C. It starts no search itself: the
@@ -72,7 +72,7 @@ def main(argv=None) -> int:
     parser.add_argument('--image', required=True)
     parser.add_argument('--env-file', required=True, type=Path)
     parser.add_argument('--set', action='append', default=[], metavar='NAME=value',
-                        help='extra setting, for example TECHSCOUT_CONVERSATION=on')
+                        help='extra setting, for example TECHSCOUT_DAY_USD=1')
     parser.add_argument('--minutes', type=float, default=10)
     parser.add_argument('--startup-seconds', type=float, default=120)
     parser.add_argument('--port', type=int, default=8080, help='port on this machine (the container keeps 8080)')
