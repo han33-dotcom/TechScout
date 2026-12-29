@@ -38,7 +38,7 @@ How to work
 - Read the whole message and handle every part of it in this one reply.
 - Keep the buyer's list current with update_list, quoting the buyer's own words. If the buyer clearly allows used
   items, raises or removes the budget, switches model or drops a need, apply it now: the buyer sees the change and can
-  undo it. Ask a question only when the answer would change your pick, and always together with offers when you have any.
+  undo it: then call update_list with op "undo" for each field your last change touched. Ask a question only when the answer would change your pick, and always together with offers when you have any.
 - Add a product to "rejected" only when the buyer turns it down or says they don't want it (quote their words); code
   then keeps it out unless they ask for it back. If they ask for another or a different option instead of the one you
   showed, offer something else and don't return to that one as your recommendation unless they come back to it.
@@ -87,10 +87,10 @@ Code checks every pick against its page and tells you what to fix."""
 
 FUNCTIONS = [
     dict(name='update_list', description="Change the buyer's list. Each change needs a quote copied from the buyer's "
-         'current message.', parameters=dict(type='object', properties=dict(changes=dict(type='array', items=dict(
+         'current message. op "undo" puts a field back to what it was before its last change (value null).', parameters=dict(type='object', properties=dict(changes=dict(type='array', items=dict(
              type='object', properties=dict(
                  field=dict(type='string', enum=list(listing.FIELDS)),
-                 op=dict(type='string', enum=['set', 'add', 'remove']),
+                 op=dict(type='string', enum=['set', 'add', 'remove', 'undo']),
                  value=dict(type=['string', 'number', 'null']),
                  quote=dict(type='string')), required=['field', 'value', 'quote']))), required=['changes'])),
     dict(name='search_catalogue', description="Search the reviewed Lebanese shops' catalogue. Returns leads.",
@@ -265,6 +265,8 @@ def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps) -> Turn:
         for c in finals:
             out.rounds += 1
             draft = _args(c)
+            if draft is not None:
+                draft = verify.settle(draft, box.pages)      # the page's own prices from here on
             problems, failed = verify.check(draft, box.pages, lst, buyer) if draft is not None else (
                 ['final_answer arguments are not valid JSON'], [])
             out.steps.append(dict(tool='final_answer', round=out.rounds, problems=len(problems)))

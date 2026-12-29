@@ -703,7 +703,7 @@ the calls of one reply together, six threads at most, and sends each result back
 <!-- agentic-tools -->
 | Tool | Required | Optional | Returns | Errors |
 | --- | --- | --- | --- | --- |
-| `update_list` | `changes` | | `results` (per change: `field`, `applied`, `reason`) and the new `list`. Each change has `field` (one of `listing.FIELDS`), `op` (`set`, `add`, `remove`), `value` and `quote`. At most 10 changes a call. | A change is refused, with its reason, when its quote is not in the buyer's current message word for word, a number in the value is not in the quote, the amount is in Lebanese pounds (never converted), the field or condition is unknown, or the text is too long. The list is unchanged for that change. |
+| `update_list` | `changes` | | `results` (per change: `field`, `applied`, `reason`) and the new `list`. Each change has `field` (one of `listing.FIELDS`), `op` (`set`, `add`, `remove`, or `undo`, which restores the field's value from before its last change), `value` and `quote`. At most 10 changes a call. | A change is refused, with its reason, when its quote is not in the buyer's current message word for word, a number in the value is not in the quote, the amount is in Lebanese pounds (never converted), the field or condition is unknown, or the text is too long. The list is unchanged for that change. |
 | `search_catalogue` | `query` | | Scout's catalogue search of the reviewed shops (`Tools.search`): `hits` with shop, title, price, stock and URL, as leads. The pre-opened `details` are removed, so every page is opened with `open_page`. | `empty_query` for a query under 2 characters. Shops that fail are listed in `failed_shops`. |
 | `search_lebtech` | `query` | `category`, `max_price_usd` | LebTech's `search_products`, market `LB`: `source`, `result` (text, at most 7,000 characters), `cut`. Leads only. | `write a short product query`, `category must be one of ...`, `lebtech_unavailable` (with the exception type), `lebtech_error`, `lebtech_tool_error`. Over the turn's LebTech limit: `LebTech limit reached for this turn`. |
 | `get_product_prices` | `product` | | LebTech: every shop with this exact product in stock, cheapest first, with each shop's own link. Same shape as `search_lebtech`. | As `search_lebtech`. |
@@ -757,7 +757,8 @@ Code checks every `final_answer`, with no model. A pick fails when:
 
 - its page was not opened in this turn (an earlier turn's read does not count), or it is a comparison site's page;
 - a quote is not on that page, word for word (case, spacing, quotes and dashes aside);
-- its price is not within 1% of a price the page states (a variant price, or a number in a quoted price passage);
+- its price is not within 1% of a price the page states (`verify.page_prices`). A price that passes is replaced by the
+  page's own (`verify.settle`), which is what the budget is compared with and what the card shows;
 - its price is over the buyer's hard maximum (`max_usd`), or it is in Lebanese pounds against a dollar maximum;
 - it says `in_stock` without the page saying so, or the page says out of stock;
 - it says `new` without the product's own data saying so, or the page marks it used, refurbished or open box;
@@ -768,7 +769,7 @@ Code checks every `final_answer`, with no model. A pick fails when:
 
 An alternative is checked the same way, except it may be over the maximum, used, or another model. It must give `why`.
 The message fails when it mentions VAT, states a dollar amount that is not a checked price or one the buyer used, links
-a product that is neither a pick nor unverified, states a number with a unit that is on no page opened in this turn,
+a product that is neither a pick nor unverified, states a number with a unit that no page opened in this turn gives for that unit,
 calls an offer the cheapest when a checked one is cheaper, or calls a pick new when its checked condition is not.
 
 **On failure.** The problems go back to the model as the result of its `final_answer` call, with "Fix these and call

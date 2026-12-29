@@ -45,7 +45,8 @@ flowchart TB
     check -->|"still wrong"| drop["Offer dropped"]
 ```
 
-- **Prices** must match the shop's page within 1%, and stay under the buyer's stated maximum.
+- **Prices** come from the shop's page. The model's price must be within 1% of it, and then code shows the page's own
+  price and compares that with the buyer's maximum.
 - **Quotes** must really be on the page. "New" and "in stock" need evidence there too.
 - **Unknown is said out loud.** If a shop doesn't state the condition, the card says so.
 - **Money is guarded.** Every paid model call is reserved in a spending ledger first, with limits per conversation and
@@ -98,6 +99,8 @@ gave no answer on 22 of the 30 requests, and TechScout uses LebTech's public pri
   ChatGPT or Claude. Studying those failures led to the final engine.
 - **The exact variant isn't checked by code** in the final engine, so buyers should still open the link.
 - **The samples are small**, and prices change daily.
+- **The engine changed after the test.** We later fixed several of its checks, and can't repeat the test because the
+  project is shut down.
 
 Read more: [final report](docs/report.md) · [all evaluations](acceptance/scout/README.md) ·
 [how the design changed](docs/design-history.md)
