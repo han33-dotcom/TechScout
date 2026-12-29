@@ -38,7 +38,7 @@ Below, `python` means the virtual environment's Python. Leave `TEST_DATABASE_URL
 python -m unittest discover -s tests
 ```
 
-This takes about 10 minutes. A passing suite shows the code behaves as specified. It does not show that the answers
+This takes a few minutes. A passing suite shows the code behaves as specified. It does not show that the answers
 help buyers; the evaluations do that.
 
 ## 3. Rebuild the result tables
@@ -92,35 +92,14 @@ Notes:
 python eval/reproduce.py --failure
 ```
 
-This runs [Failure Matrix](failure-matrix.md#the-matrix) row F5 (Scout) end to end, through its own test and synthetic
-shops. A shop's page changed and now reads "Price on request". The scripted model still claims USD 45.00. Scout must
-drop the offer, invent no price and tell the buyer nothing was confirmed. The expected text is read from the
-matrix row. Expected output:
+This runs two [Failure Matrix](failure-matrix.md) rows end to end through their own offline tests: A3, where the model
+keeps claiming a price the page does not state, and H1, where a model call times out after the turn already spent money.
+Expected output:
 
 ```text
-Failure Matrix row F5: shop page changed, no price on it; the model claims USD 45.00
-status: no_match
-offers shown: 0
-warnings: The model summary mentioned amounts that were not verified: USD 45.00
-buyer sees:
-  No suitable offer could be confirmed at the shops checked.
-  Prices are the shops' listed prices as shown. We don't check VAT or delivery.
-expected (docs/failure-matrix.md, row F5): No suitable offer could be confirmed at the shops checked.
-  ok   the row's own test passes
-  ok   the buyer's message opens with the expected text
-  ok   status no_match
-  ok   no offer shown
-  ok   the claimed 45 is not in the message
-  ok   a warning names the unverified amount
-PASS F5: no price invented, the offer dropped, the buyer told nothing was confirmed
-
-PASS Agentic engine row A3 (2 tests): the checker refuses a draft three times: failed picks are dropped, the checked one stays
-PASS Agentic engine row H1 (5 tests): a timeout after tools spent money, then "try again": each call booked once, no card, the next turn works
+PASS row A3 (2 tests): the checker refuses a draft three times: failed picks are dropped, the checked one stays
+PASS row H1 (5 tests): a timeout after tools spent money, then "try again": each call booked once, no card, the next turn works
 ```
-
-The last two lines run the Agentic engine's own Failure Matrix rows A3 and H1 (the engine on the TechScout page) through their offline tests.
-
-Every row of the matrix runs with `python -m unittest discover -s tests -p test_failure_matrix.py -v`.
 
 ## 5. Check the sealed files
 
@@ -141,16 +120,12 @@ git show HEAD:acceptance/scout/agentic-experiment/stage-2/sealed-items.json | sh
 
 On Windows without `sha256sum`, use `certutil -hashfile <path> SHA256` on the checked-out file.
 
-## 6. Read traces and replay a fault
+## 6. Read traces
 
 - **Trace viewer.** One run, turn by turn: the model's notes, each tool call, the evidence and the checker's
   decisions. For Scout Loop's one misleading holdout answer (H03):
   `python eval/trace_view.py acceptance/scout/eval-289/runs/sol62.jsonl.gz A H03`.
   The [traces guide](traces.md) explains the output.
-- **Replay before and after a fix.** A recorded checker decision runs offline against any commit:
-  `python eval/replay_387.py run tests/fixtures/replay_387/sol62-B-E09.json --code .`
-  To replay an old commit, add a `git worktree` for it and pass its folder to `--code`
-  ([how](traces.md#replay-before-and-after-the-fix)).
 
 ## Limits
 

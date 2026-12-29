@@ -1,6 +1,6 @@
 # Buyer product contract v2
 
-Adopted 28 November 2026; replaces v1 of 25 November. A buyer should be able to choose a device, understand why it suits them, compare what Lebanese sellers actually offer, and open the exact listing to buy. This contract governs product behavior and evaluation. The [scout agent](scout-agent.md) is the implementation measured against it.
+Adopted 28 November 2026; replaces v1 of 25 November. A buyer should be able to choose a device, understand why it suits them, compare what Lebanese sellers actually offer, and open the exact listing to buy. This contract governs product behavior and evaluation. The [Agentic engine](../app/agentic/README.md) is the implementation.
 
 **What changed from v1.**
 - **Prices are compared before VAT and delivery.** Mandatory charges and delivery fees are hard to obtain from Lebanese shops, and requiring them prevented useful answers. They are out of scope.
@@ -30,17 +30,7 @@ Treat "up to" and "under" as hard ceilings and "around" as a preference. Rank on
 
 The shop directory decides which sellers TechScout searches and recommends on its own. A link the buyer sends is read even when its seller is not in the directory: that one page, with the same reader, robots rules and workload limits, and as data, never instructions. Show its variant, price and stock as read in this run, labelled as the buyer's listing from a seller TechScout has not reviewed. Compare it with the same variant at directory sellers, but never present it as TechScout's recommendation: its merchant and location have not been checked, and its price and stock are only what its own page shows. If the page cannot be read (a login wall such as Instagram, Facebook or WhatsApp, a robots refusal, a bot challenge or a page that is not a product), say exactly that and continue the search with what the link itself shows.
 
-The code checker enforces this, whatever the model says ([#438](https://github.com/han33-dotcom/TechScout/issues/438), `check_offers` in `app/scout/verify.py`). An offer whose seller is not in the shop directory:
-
-- is flagged `outside_directory` on its offer card and in the run record;
-- goes into its own tier, `buyer_listing`, or `rejected` when a check excludes it. It is never `best` or `alternative`, and never complete, even when it is the exact variant, new, in stock and the cheapest;
-- is ranked after every directory offer, whatever its price;
-- is shown in its own group, under a fixed label that code writes in the buyer's language (English, Arabic or Arabizi): the buyer's link, from a seller TechScout has not reviewed, not a recommendation. The TechScout page shows it under its own heading with the line "Seller not reviewed by TechScout";
-- cannot be called the best or cheapest price, recommended or called a good deal in a model's summary. Such a summary is replaced by the code-written answer. A plain price comparison with the directory offers is allowed.
-
-When only the buyer's link was read, nothing is recommended.
-
-Agreed by the team on 30 November 2026 ([#368](https://github.com/han33-dotcom/TechScout/issues/368)) and built for Scout Loop (design A) in [#368](https://github.com/han33-dotcom/TechScout/issues/368) ([scout agent](scout-agent.md#what-code-still-enforces)); Scout Orchestrator (design C) still refuses such links. It applies to scout versions after the evaluation lock of the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)); the holdout evaluation's runs are graded without it.
+The code checker enforces this, whatever the model says (`verify.demote_outside` in [`app/agentic/verify.py`](../app/agentic/verify.py)). An offer whose seller is not in the shop directory is flagged `outside_directory` on its card, labelled "seller not in our reviewed list", and only ever an alternative, never a pick. It is not shown at all unless its page shows a sign that the seller is in Lebanon.
 
 ## Condition
 

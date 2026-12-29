@@ -92,14 +92,11 @@ class Reproduce(unittest.TestCase):
         self.assertEqual(code, 1, log)
         self.assertIn('committed file missing', log)
 
-    def test_failure_case_shows_the_buyer_result_and_passes(self):
-        self.assertEqual(rp.expected_buyer_text(), 'No suitable offer could be confirmed at the shops checked.')
+    def test_the_failure_rows_run_and_pass(self):
         log = io.StringIO()
-        self.assertEqual(rp.failure_case(stream=log), 0, log.getvalue())
-        out = log.getvalue()
-        self.assertIn('status: no_match', out)
-        self.assertIn('  No suitable offer could be confirmed at the shops checked.', out)
-        self.assertIn('PASS F5', out)
+        self.assertEqual(rp.failure_cases(stream=log), 0, log.getvalue())
+        self.assertIn('PASS row A3 (2 tests)', log.getvalue())
+        self.assertIn('PASS row H1 (5 tests)', log.getvalue())
 
 
 if __name__ == '__main__':

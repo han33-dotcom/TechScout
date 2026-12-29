@@ -51,7 +51,7 @@ None of the pass-1 misleading answers (A H03, C H14 and C H20) recurred.
 
 - **Code:** the locked commit `6a14f7c`, from a separate clean detached checkout. The scout code and
   prompts (scout-4, scout-pipeline-4, scout-terms-1) were not changed. The runner
-  ([`eval/second_pass_308.py`](../../../../eval/second_pass_308.py)) is on current main. It refuses
+  ([`eval/second_pass_308.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/eval/second_pass_308.py)) is on current main. It refuses
   to run unless the checkout is the locked commit with no local change and its request,
   expectations, shop directory and `var/inference-sol62.json` match `run-lock.json`.
 - **Model:** Sol 6.2 (`openai/gpt-6.2-sol` via OpenAI) at effort `medium`, with the same config file

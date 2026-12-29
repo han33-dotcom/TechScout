@@ -31,13 +31,13 @@ Contents: [Systems and designs](#systems-and-designs) · [Products we compared a
 | **Rules controller** | deterministic control flow, the control, the full controller | Generation 1: fixed rules read the request, searched supported shops and matched the variant; a model could widen a search or explain results | tag [`baseline/pre-scout`](https://github.com/han33-dotcom/TechScout/tree/baseline/pre-scout) | retired |
 | **Shopping agent** | single shopping agent, agent-primary | Generation 2: one model-driven shopping agent behind the old buyer interface | tag `baseline/pre-scout` | retired |
 | **Two-agent** | two-agent experiment | Generation 3: two cooperating agents | tag [`archive/test/two-agent`](https://github.com/han33-dotcom/TechScout/tree/archive/test/two-agent) | retired |
-| **Scout** | the scout, scout agent | Generation 4: the model plans the search and judges matches; code reads the shops' own data and decides what is true. "Scout" alone means the chosen variant, Scout Loop, with its conversation layer. Last evaluated version `437c4ba`; `main` adds the post-evaluation fixes of [#689](https://github.com/han33-dotcom/TechScout/pull/689) | [`app/scout/`](../app/scout/) | evaluated |
-| **Scout Loop** | design A, A, TechScout A, the tool loop, arm A | One agent calling tools in a loop. Chosen in [#308](https://github.com/han33-dotcom/TechScout/issues/308) | [`app/scout/agent.py`](../app/scout/agent.py) | evaluated, chosen |
-| **Scout Pipeline** | design B, B, the pipeline, the code-orchestrated pipeline | A planner agent; code searches and opens listings; verifier agents judge them; code writes the answer. Dropped after [#272](https://github.com/han33-dotcom/TechScout/issues/272) | [`app/scout/pipeline.py`](../app/scout/pipeline.py) (`orchestrator='code'`) | dropped |
-| **Scout Orchestrator** | design C, C, TechScout C, the team, arm C | An orchestrator agent directs a search agent and verifier agents, then writes the answer. Lost to Scout Loop in [#308](https://github.com/han33-dotcom/TechScout/issues/308); kept in code as a comparison design | [`app/scout/pipeline.py`](../app/scout/pipeline.py) (`orchestrator='llm'`) | kept for comparison |
+| **Scout** | the scout, scout agent | Generation 4: the model plans the search and judges matches; code reads the shops' own data and decides what is true. "Scout" alone means the chosen variant, Scout Loop, with its conversation layer. Last evaluated version `437c4ba`; fixes of [#689](https://github.com/han33-dotcom/TechScout/pull/689) followed | [`app/scout/`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/app/scout) at the `v1.0-course` tag | evaluated, retired |
+| **Scout Loop** | design A, A, TechScout A, the tool loop, arm A | One agent calling tools in a loop. Chosen in [#308](https://github.com/han33-dotcom/TechScout/issues/308) | [`app/scout/agent.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/agent.py) | evaluated, chosen |
+| **Scout Pipeline** | design B, B, the pipeline, the code-orchestrated pipeline | A planner agent; code searches and opens listings; verifier agents judge them; code writes the answer. Dropped after [#272](https://github.com/han33-dotcom/TechScout/issues/272) | [`app/scout/pipeline.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/pipeline.py) (`orchestrator='code'`) | dropped |
+| **Scout Orchestrator** | design C, C, TechScout C, the team, arm C | An orchestrator agent directs a search agent and verifier agents, then writes the answer. Lost to Scout Loop in [#308](https://github.com/han33-dotcom/TechScout/issues/308) | [`app/scout/pipeline.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/pipeline.py) (`orchestrator='llm'`) | kept for comparison |
 | **Scout Pipeline + Catalogue** | design D, D | Scout Pipeline with the search step reading a local copy of the shops' catalogues (price and stock still read live). Only in the [flow comparison](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/acceptance/scout/flow-comparison/results.md); the catalogue idea lives on in Scout's catalogue search | — | dropped |
 | **Agentic engine** | the agentic experiment, the experiment, a free agent, `TECHSCOUT_ENGINE=agentic` | Generation 5: the model runs the whole conversation turn; code checks what it writes (quotes, prices, limits, claims) instead of guarding what goes in | [`app/agentic/`](../app/agentic/README.md), [`app/scout/agentic_turns.py`](../app/scout/agentic_turns.py) | evaluated ([#614](https://github.com/han33-dotcom/TechScout/issues/614)); on the TechScout page since 5 Dec 2026 |
-| **conversation layer** | the chat, conversation turns, `steps`, `hybrid`, `table` | Scout's multi-turn chat on the TechScout page ([conversation design](conversation-design.md)); `hybrid` is the default turn mode | `app/scout/conversation_*.py` | part of Scout |
+| **conversation layer** | the chat, conversation turns, `steps`, `hybrid`, `table` | Scout's multi-turn chat on the TechScout page ([conversation design](conversation-design.md)) | [`app/scout/conversation_*.py`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/app/scout) at the `v1.0-course` tag | retired with Scout |
 | **the team** | — | The three people who built TechScout. Never a design | — | — |
 
 The order of the designs, what each showed and why we moved on: [design history](design-history.md).
@@ -129,7 +129,7 @@ Some prefixes mean different things in different sets. Living documents always w
 | **admission contract** | The checks a shop must pass in code to join the directory ([shop admission](shop-admission.md)) |
 | **catalogue / catalogue snapshot** | The nightly copy of the shops' listings that Scout searches first; buyer-facing claims are re-read live |
 | **reader** | The code that opens shop pages under robots rules and per-shop limits ([`app/scout/web.py`](../app/scout/web.py)) |
-| **checker / verifier** | The code that decides what an answer may claim ([`app/scout/verify.py`](../app/scout/verify.py), [`app/scout/claims.py`](../app/scout/claims.py)) |
+| **checker / verifier** | The code that decides what an answer may claim ([`app/scout/verify.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/verify.py), [`app/scout/claims.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/claims.py)) |
 | **shared ledger** | The spend ledger every paid model call reserves and settles in ([shared accounting](shared-accounting.md)) |
 | **run lock / evaluation lock** | The record that pins the code, catalogue and inputs of an evaluation, and blocks catalogue changes while it runs |
 | **retired flow** | The buyer API, run worker and React interface of generations 1-3. Removed from `main` on 28 Dec 2026; kept at the `v1.0-course` tag |
@@ -142,8 +142,6 @@ Variable names keep their history. Two are worth knowing:
   "demo" is its old name.
 - `TECHSCOUT_INFERENCE_CONFIG` is the **path** to the inference file; `TECHSCOUT_INFERENCE_JSON` holds the file's
   **content**, which the hosted page writes to a runtime file at start-up. They are not duplicates.
-
-`TECHSCOUT_ENGINE` chooses the engine of the TechScout page: `scout` for Scout, `agentic` for the Agentic engine.
 
 ## Writing rules
 

@@ -143,8 +143,8 @@ moved.
 ## 5. Accept-or-review rule (fields the buyer sees)
 
 The rule reads the scout's run result as published (`RunResult.public()` in
-[app/scout/agent.py](../app/scout/agent.py), offers from `CheckedOffer.public()` in
-[app/scout/verify.py](../app/scout/verify.py)), the same record that the run files store and the
+[app/scout/agent.py](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/agent.py), offers from `CheckedOffer.public()` in
+[app/scout/verify.py](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/verify.py)), the same record that the run files store and the
 buyer page in [app/scout/server.py](../app/scout/server.py) renders. Designs A and C both return
 this structure. The reference implementation is `classify()` in
 [tests/test_acceptance_rule.py](../tests/test_acceptance_rule.py), and the test checks every field

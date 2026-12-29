@@ -5,7 +5,7 @@
 Designs A (tool loop) and C (team) on Sol 6.2 at medium effort, once each over eval-20 (E01-E20) and
 holdout-20 (holdout-10 H01-H10, holdout-10b H11-H20): 40 requests x 2 designs = **80 runs**. Each request
 runs A and C back to back; the design order alternates (A first on E01, C first on E02, and so on across all
-40). The code is [`eval/lock_289.py`](../../../eval/lock_289.py) and [`eval/run_289.py`](../../../eval/run_289.py).
+40). The code is [`eval/lock_289.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/eval/lock_289.py) and [`eval/run_289.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/eval/run_289.py).
 Grading is blind and done afterwards (#309). The expectations files are read only after all 80 runs finish.
 
 Nothing in this folder exists before day 2 except this README. The lock writes `run-lock.json`, and the

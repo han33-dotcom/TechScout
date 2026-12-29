@@ -117,10 +117,13 @@ and ITWorks at USD 137.20 (`python eval/trace_view.py acceptance/scout/eval-20/r
 
 ## Replay before and after the fix
 
-[`eval/replay_387.py`](../eval/replay_387.py) rebuilds the faulty input offline and runs it through the checker
+The replay tool, its fixtures and its tests left `main` with Scout, our first engine, on 29 Dec 2026. The links below go to
+the [`v1.0-course`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course) tag; the outputs are still here.
+
+[`eval/replay_387.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/eval/replay_387.py) rebuilds the faulty input offline and runs it through the checker
 of any commit.
 
-- **Fixture** ([`tests/fixtures/replay_387/`](../tests/fixtures/replay_387/)): built from the run record by
+- **Fixture** ([`tests/fixtures/replay_387/`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/tests/fixtures/replay_387)): built from the run record by
   `replay_387.py fixture`. It holds the request, every product page the run read (title, variants, prices, stock,
   condition and description, as recorded with their original hashes) and the model's recorded claims.
 - **Synthetic shop:** each recorded product is served as a schema.org JSON-LD page on a `*.replay.test` host by an
@@ -186,9 +189,9 @@ record.
 | File | Contents |
 |---|---|
 | [`eval/trace_view.py`](../eval/trace_view.py) | Trace viewer (offline) |
-| [`eval/replay_387.py`](../eval/replay_387.py) | Fixture builder and checker replay (offline) |
+| [`eval/replay_387.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/eval/replay_387.py) | Fixture builder and checker replay (offline) |
 | [`tests/test_trace_view.py`](../tests/test_trace_view.py) | Viewer tests on a synthetic record, replay regression tests |
-| [`tests/fixtures/replay_387/`](../tests/fixtures/replay_387/) | E09 and E18 fixtures built from the records of the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) |
+| [`tests/fixtures/replay_387/`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/tests/fixtures/replay_387) | E09 and E18 fixtures built from the records of the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) |
 | [`docs/traces/`](traces/) | The two rendered traces annotated above |
 | [`docs/replay-387/`](replay-387/) | Replay outputs at `1ca209d`, `716bbd2`, `2450561` and main |
 

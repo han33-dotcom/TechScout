@@ -54,7 +54,7 @@ Agentic engine does not check identity in code, and should expect prices to chan
 | --- | --- | --- |
 | The TechScout page | The chat buyers use; passcode sign-in, spend limits per conversation and per day, saved conversations | [`app/scout/server.py`](../app/scout/server.py), [`conversation_api.py`](../app/scout/conversation_api.py), [hosted demo](deployment.md) |
 | Agentic engine | Runs each turn: the model calls tools, code checks the draft | [`app/agentic/`](../app/agentic/README.md), [`app/scout/agentic_turns.py`](../app/scout/agentic_turns.py) |
-| Scout | The earlier, evaluated engine, one setting away | [`app/scout/agent.py`](../app/scout/agent.py), [Scout design](scout-agent.md) |
+| Scout | The earlier, evaluated engine, one setting away | [`app/scout/agent.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/agent.py), [Scout design](scout-agent.md) |
 | Reader | Opens shop pages: HTTPS GET only, public addresses, robots rules, per-shop limits | [`app/scout/web.py`](../app/scout/web.py) |
 | Catalogue and shop directory | Nightly copy of the reviewed shops' listings; shops join only by passing an admission contract in code | [shop directory](shop-directory.md), [admission](shop-admission.md) |
 | Shared ledger | Every paid model call is reserved before it is sent; it fails closed | [shared accounting](shared-accounting.md) |
@@ -265,7 +265,7 @@ correct.
 - **Harder variations, final state verified.** For the Agentic engine: a timeout after tools have spent money, then "try again" (each call booked once, no card, the next turn works). For Scout: a provider that times out after part of the work (each model call booked
   once in the ledger, no zero and no duplicate) and a catalogue refresh killed mid-shop (each listing once, the last good
   snapshot unchanged). Two sub-cases failed when first written and were fixed (#408, #409)
-  ([harder variations](failure-matrix.md#harder-variation-1-the-provider-times-out-after-partial-success)).
+  ([harder variations](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/failure-matrix.md#harder-variation-1-the-provider-times-out-after-partial-success)).
 
 ## 10. Security and human control
 
@@ -281,7 +281,7 @@ records show the protected action stayed blocked while honest use still works.
   `file:`), robots-refused and cart paths, sellers outside the directory, spend past the ledger limit, cross-site
   posts. Each attack test checks the saved record and the state outside the run (requests that reached the shops,
   the ledger); each has an honest twin that must still work; and switching each control off makes its attack test
-  fail ([`tests/test_security_threats.py`](../tests/test_security_threats.py), [how the tests check](threat-model.md#how-the-tests-check)).
+  fail ([`tests/test_security_threats.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/tests/test_security_threats.py), [how the tests check](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/threat-model.md#how-the-tests-check)).
 - **Residual risks** are listed with what would reduce them ([residual risks](threat-model.md#residual-risks)).
 
 ## 11. Error analysis and regression
@@ -313,7 +313,7 @@ catch a broken contract.
   builds the Docker image and checks the shop admission contract on every pull request, and merging needs all of them
   green ([`ci.yml`](../.github/workflows/ci.yml)).
 - **A broken contract caught.** Changing money to a float, or claiming "new" without evidence, each fails a targeted
-  test, while the valid workflows still complete ([broken-contract demonstration](architecture.md#broken-contract-demonstration)).
+  test, while the valid workflows still complete ([broken-contract demonstration](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/architecture.md#broken-contract-demonstration)).
 - **Practices with real incidents behind them** (a CI gate that caught a Windows-only regression, the evaluation lock,
   the shared ledger, health alerts): [engineering practices](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/engineering-bonus.md).
 
