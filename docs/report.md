@@ -14,9 +14,9 @@ Contents: [Summary](#summary) · [What we built](#what-we-built) · [How we test
 
 ## Summary
 
-**The problem.** A buyer in Lebanon who wants a specific phone, laptop, tablet, monitor or pair of headphones has no
-service that compares the country's electronics shops. They search shop by shop, and the cheapest-looking listing is
-often a different variant, a used unit or a stale price. In our catalogue, 438 products are listed by two or more
+**The problem.** A buyer in Lebanon who wants a specific phone, laptop, tablet, monitor or pair of headphones can compare
+shops one by one or on LebTech, a price comparison site with its own AI assistant. Either way they have to check the
+result themselves: the cheapest-looking listing is often a different variant, a used unit or a stale price. In our catalogue, 438 products are listed by two or more
 shops, and for 66% of them the cheapest shop is not one of the three largest ([section 1](#1-user-and-workflow)).
 
 **What we built.** TechScout, a chat on a web page. The buyer names a model, pastes a link or describes a need, in

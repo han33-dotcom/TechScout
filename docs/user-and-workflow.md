@@ -17,8 +17,8 @@ laptop for programming, 16 GB RAM, under $800"). Development request
 
 ## Today's workflow and where it goes wrong
 
-Lebanon has no price-comparison service that covers its electronics shops and is kept up to date.
-A buyer today:
+LebTech compares prices across more than 160 Lebanese shops, but its results are leads: the buyer still has to open the
+shop's page to confirm the price, the variant and the condition. A buyer who doesn't use it today:
 
 1. searches Google, or opens the sites of the few shops they already know;
 2. opens each shop's product page and reads the price, the storage and whether it is in stock. Many

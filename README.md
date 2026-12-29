@@ -9,27 +9,38 @@ pages and answers with a few offers, each with the shop's price and a link to th
 
 ![A buyer asks for noise-cancelling headphones under $150. TechScout answers with three offers and their shop prices.](docs/img/readme/first-answer.png)
 
-*A real conversation recorded on 5 December 2026, shown in the product's own page. Prices are from that day.*
+*A real conversation recorded on 5 December 2026, shown in the product's own page, where the assistant is still called
+Scout, after our first engine. Prices are from that day.*
 
 ## The problem
 
-Lebanon has no price comparison service that covers its electronics shops, so buyers check them one by one. In our
-catalogue of 47 shops, 438 products were sold by two or more, and for 66% of those the cheapest shop was not one of the
-three largest. The cheapest listing is also often a trap: a different storage size, a used unit or an old price.
+The same product can cost very different amounts from one Lebanese shop to the next, and the cheapest is often a shop
+people don't know. In our price study of 47 shops, 438 products were sold by two or more of them, and for 66% of those
+the cheapest shop was not one of the three largest. The lowest price can also be a trap: a different storage size, a
+used unit or an old price.
 
-Asking a general AI assistant doesn't solve this. In our final test, GPT and Claude models made a wrong claim on 8 to 20
-of 30 requests.
+Buyers already have some help, and we tested TechScout against it:
+
+- **[LebTech](https://lebtechlb.com)** is the closest competitor. It compares prices across more than 160 Lebanese shops
+  and has its own AI assistant, Volt.
+- **General AI assistants** can search the web, but the GPT and Claude models we tested made a wrong claim on 8 to 20 of
+  30 requests.
+
+TechScout's answer is to check every offer against the shop's own page before the buyer sees it.
 
 ## How it works
 
-**The model proposes; code decides what is true.** The model runs the conversation, searches and drafts an answer. Code
-then checks the draft against the shop pages opened in that same turn.
+TechScout's final version is an **agentic engine**: the model decides what to search, which pages to open and what to
+recommend. **The model proposes; code decides what is true.** Before anything is shown, code checks the draft against the
+shop pages opened for that message.
 
 ```mermaid
 flowchart TB
-    buyer(["Buyer's message"]) --> model["The model keeps the buyer's list,<br/>searches, opens shop pages<br/>and drafts an answer"]
-    model --> check{"Code checks the draft<br/>against those pages"}
-    check -->|"problem: up to 3 tries"| model
+    buyer(["Buyer's message"]) --> model["<b>AI model</b><br/>updates the buyer's list,<br/>chooses its next step"]
+    model <-->|"find leads"| leads["Our catalogue of 59 shops,<br/>LebTech's public price data,<br/>web search as a last resort"]
+    model <-->|"open pages"| pages["The shops' own<br/>product pages"]
+    model -->|"draft answer"| check{"<b>Code</b> checks it<br/>against those pages"}
+    check -->|"problems found<br/>(up to 3 checks)"| model
     check -->|"passed"| cards(["Offers with price and link"])
     check -->|"still wrong"| drop["Offer dropped"]
 ```
@@ -45,17 +56,18 @@ Buyers can change their mind. Here the buyer rules out a brand, then lowers the 
 
 ![The buyer says "Not JBL please", then lowers the maximum to $120. The answers follow both changes.](docs/img/readme/follow-up.png)
 
-And this is one of the offline tests, where a shop's page has lost its price but the model still claims one
-(output shortened, run on the first engine):
+Here is the check at work, on a made-up shop. A price list says $300, but the shop's page says $395. The model drafts an
+answer with $300, and code sends it back (output shortened):
 
 ```text
-$ python eval/reproduce.py --failure
-Failure Matrix row F5: shop page changed, no price on it; the model claims USD 45.00
-offers shown: 0
-warnings: The model summary mentioned amounts that were not verified: USD 45.00
-buyer sees:
-  No suitable offer could be confirmed at the shops checked.
+accepted: false
+- pick 1: USD 300 is not a price this page states for the product (within 1%). The page states: USD 395
+- message: '$300' is not the price of a pick you checked (or an amount the buyer used); make that
+  product a pick or leave the amount out
+Fix these and call final_answer again (2 checks left).
 ```
+
+The buyer only ever sees $395. If the model never corrects it, the offer is dropped.
 
 ## Results
 
@@ -69,17 +81,19 @@ scored the answers without knowing which assistant wrote them, with a third as t
 | GPT-6.1 Terra | 17 | 5 | 13 |
 | GPT-6 Luna | 17 | 7 | 13 |
 | Claude Fable 5.2 | 9 | 1 | 20 |
-| LebTech Volt, a local shopping assistant | 5 | 3 | 1 |
+| Volt, LebTech's assistant | 5 | 3 | 1 |
 
 *Safe* means the right product, within budget, in the right condition, at the page's price and with a working link.
-*Complete* also means that nothing the buyer asked for was missing. LebTech's site returned errors on 22 of the 30
-requests, so its row says little about its quality.
+*Complete* also means that nothing the buyer asked for was missing.
+
+**About LebTech:** TechScout did better than Volt here, but read that result with care. Volt returned its own errors and
+gave no answer on 22 of the 30 requests, and TechScout uses LebTech's public price data as one of its sources.
 
 **What didn't work, and what we can't claim:**
 
 - **More complete answers aren't proven.** By the test we fixed before the run, TechScout was safer than all five. On complete
   answers, its lead over the same model on its own could be luck.
-- **Our first engine missed its own bar.** Scout passed 17 of 20 new requests against 3 for the best alternative, but we
+- **Our first engine, Scout, missed its own bar.** It passed 17 of 20 new requests against 3 for the best alternative, but we
   had said in advance that it must give no misleading answer, and it gave one. Later it could not be shown to beat
   ChatGPT or Claude. Studying those failures led to the final engine.
 - **The exact variant isn't checked by code** in the final engine, so buyers should still open the link.
