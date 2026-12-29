@@ -15,7 +15,7 @@ Start with what the buyer knows about their needs, a model, or a retailer link. 
 Group sellers under each exact configuration. For a needs request, show up to three suitable models with reasons and tradeoffs. Carry hard constraints, preferences and earlier feedback through the chat. When the buyer adds that they commute daily, reconsider weight and explain how the choice changes.
 
 On the TechScout page, search is a conversation (Hasan, 2 Dec 2026, [#579](https://github.com/han33-dotcom/TechScout/issues/579); designed in
-[conversation design](conversation-design.md), **not built yet**). A broad request is asked about first, at most twice, unless the buyer asks for
+[conversation design](conversation-design.md), built and the default since 3 Dec 2026). A broad request is asked about first, at most twice, unless the buyer asks for
 options; an exact model or a link is searched at once. One buyer message is one run: every offer shown again is read again in that run, and
 earlier readings are dated history, never current evidence. The buyer's constraints are kept as a list that code checks. A hard ceiling, the
 new-only default and a rejected offer hold until the buyer changes them in their own words or with a click.

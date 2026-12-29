@@ -104,7 +104,7 @@ workflow there).
 
 - **Name:** `TechScout team console` (it must be unique on GitHub, so add a suffix if needed).
 - **Homepage URL:** the hosted TechScout page's address.
-- **Redirect URIs** (the callback URLs; leave wildcard matching off): `https://18-199-4-148.sslip.io/admin/callback`, plus
+- **Redirect URIs** (the callback URLs; leave wildcard matching off): `https://<the page's address>/admin/callback`, plus
   `http://127.0.0.1:8010/admin/callback` for local use.
 - **Expire user authorization tokens:** on. Leave **Request user authorization (OAuth) during installation**
   off.
@@ -146,7 +146,7 @@ The console needs all three. With none set there is no `/admin` (it answers 404)
 server refuses to start.
 
 **Hosted:** add the three settings to the secrets file and run `deploy.py secrets`, then `release`
-([hosted demo](hosted-demo.md)). For the hosted TechScout page's other data:
+([hosted demo](deployment.md)). For the hosted TechScout page's other data:
 
 - the catalogue and shop history need `TECHSCOUT_CATALOG_URL`, which the hosted TechScout page already has;
 - spend needs the ledger settings, which it also has;

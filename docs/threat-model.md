@@ -1,7 +1,7 @@
 # Threat model
 
 What TechScout's scout (`app/scout`) must never do, who could try to make it, which code stops each attempt,
-which test proves it stays stopped, and what is still open. Rubric criterion 10, issue
+which test proves it stays stopped, and what is still open. Issue
 [#390](https://github.com/han33-dotcom/TechScout/issues/390).
 
 - **Tests:** [`tests/test_security_threats.py`](../tests/test_security_threats.py), run offline (see
@@ -33,7 +33,7 @@ what the model *thinks*. It must never change what code *decides*.
 | The [shop directory](shop-directory.md) (`catalog.shops` in the catalogue database) | Yes, once admitted | Only workflows on `main` write it: the writer login is a secret of the `demo` environment, which only `main` may use. A shop joins by passing the [admission contract](shop-admission.md) in code (Shop discovery, Shop trial); team decisions go through the Shop decision workflow. Every change is recorded in append-only history (`shop_events`) that no role may update or delete. No pull request can change it. |
 | The shared ledger (Postgres) | Yes | Every model call is reserved there before it is sent; it fails closed. |
 | GitHub and CI | Yes | Required checks gate merges. The repair agent can propose a directory fix on the alert issue but never apply it. |
-| The TechScout page (`python -m app.scout.server`) | Anyone with the link and the passcode (hosted); local runs only on 127.0.0.1 | Locally bound to 127.0.0.1; off loopback it refuses to start without an origin and a passcode of 12+ characters ([hosted demo](hosted-demo.md)); checks Host and Origin; spend caps per conversation and per day. |
+| The TechScout page (`python -m app.scout.server`) | Anyone with the link and the passcode (hosted); local runs only on 127.0.0.1 | Locally bound to 127.0.0.1; off loopback it refuses to start without an origin and a passcode of 12+ characters ([hosted demo](deployment.md)); checks Host and Origin; spend caps per conversation and per day. |
 | The [team console](admin-console.md) (`/admin` on the TechScout page) | Only the three team logins | Off unless configured. GitHub App sign-in, an allowlist checked on every request, a short in-memory session; decisions go through the Shop decision workflow as the signed-in person. |
 | Secrets (`.env`, ledger URL, GitHub secrets) | Yes | Never in prompts, run records or the repository. |
 | A buyer's later messages in a conversation | No | Data for the reader, which only proposes changes, each with a quote. Code decides which count ([`conversation.py`](../app/scout/conversation.py)); a looser change needs the buyer's yes to Scout's question. |
@@ -61,7 +61,7 @@ what the model *thinks*. It must never change what code *decides*.
    which can start the Shop decision workflow as that member.
 8. **The buyer's list in a conversation.** Hard limits the buyer set (a maximum, new only, offers they rejected)
    must hold until the buyer loosens them.
-9. **Conversation write keys and conversation money.** USD 1.50 a conversation and USD 5 a day for the page, inside
+9. **Conversation write keys and conversation money.** USD 1.50 a conversation and USD 5 a day for the page (10 while it was hosted for grading), inside
    the ledger's budget.
 
 ## Protected actions
@@ -359,9 +359,9 @@ Conversation search (checked on `main` at `35e63c5`, 3 Dec 2026):
 16. **R16. The reader can misread a stricter change.** A stricter change applies at once (a lower maximum, a
     rejection, a hard need), so a misreading can hide suitable offers until the buyer undoes it; each applied change
     is shown with Undo. It never loosens the list (T21). On the 60 visible reader-test messages the reader made no
-    such error ([development runs](../acceptance/scout/reader-583/development-runs.md)); the sealed half has not run.
+    such error ([development runs](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/acceptance/scout/reader-583/development-runs.md)); the sealed half has not run.
 17. **R17. A later search's summary is model-written.** It passes the same amount and claim checks as a single
-    search, so R1, R2 and R4 apply to it. The [live development conversations](../acceptance/scout/reader-583/development-conversations-runs/2026-12-03/README.md)
+    search, so R1, R2 and R4 apply to it. The [live development conversations](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/acceptance/scout/reader-583/development-conversations-runs/2026-12-03/README.md)
     of [#592](https://github.com/han33-dotcom/TechScout/issues/592) showed an iPhone 16 Pro Max
     offered for "iPhone 16" in one run, and a summary naming another model as an alternative in words. Code-written
     replies (refines, answers, choices) are not affected.

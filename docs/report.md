@@ -1,10 +1,9 @@
 # TechScout: final report
 
-EECE 503P, Application path. Team: Hasan ([`han33-dotcom`](https://github.com/han33-dotcom)), Ahmad
-([`Ahmad860187`](https://github.com/Ahmad860187)), Mohammad ([`MohamadNasrallah`](https://github.com/MohamadNasrallah)).
-Version: the submission tag `v1.0-course`. Names follow the [glossary](glossary.md). Every number links to the
-committed file it comes from; [GRADING.md](../GRADING.md) maps each rubric criterion to its evidence, and
-[REPRODUCE.md](../REPRODUCE.md) rebuilds the main tables offline.
+The final report of a three-person university course project, written on 5 December 2026. It describes the version at the
+[`v1.0-course`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course) tag; since then the hosted page was shut
+down and the repository trimmed. Names follow the [glossary](glossary.md). Every number links to the file it comes from,
+and [reproduce](reproduce.md) rebuilds the main tables offline.
 
 Contents: [Summary](#summary) · [What we built](#what-we-built) · [How we tested](#how-we-tested) ·
 [1](#1-user-and-workflow) · [2](#2-success-and-user-value) · [3](#3-agentic-design) · [4](#4-baseline-and-test-design) ·
@@ -15,10 +14,10 @@ Contents: [Summary](#summary) · [What we built](#what-we-built) · [How we test
 
 ## Summary
 
-**The problem.** A buyer in Lebanon who wants a specific phone, laptop, tablet, monitor or pair of headphones has no
-service that compares the country's electronics shops. They search shop by shop, and the cheapest-looking listing is
-often a different variant, a used unit or a stale price. In our catalogue, 438 products are listed by two or more
-shops, and for 66% of them the cheapest shop is not one of the three largest ([criterion 1](#1-user-and-workflow)).
+**The problem.** A buyer in Lebanon who wants a specific phone, laptop, tablet, monitor or pair of headphones can compare
+shops one by one or on LebTech, a price comparison site with its own AI assistant. Either way they have to check the
+result themselves: the cheapest-looking listing is often a different variant, a used unit or a stale price. In our catalogue, 438 products are listed by two or more
+shops, and for 66% of them the cheapest shop is not one of the three largest ([section 1](#1-user-and-workflow)).
 
 **What we built.** TechScout, a chat on a web page. The buyer names a model, pastes a link or describes a need, in
 English, Arabic or Arabizi. A model searches TechScout's catalogue of reviewed Lebanese shops (plus LebTech's public
@@ -38,10 +37,10 @@ paired bootstrap), **it was better than each of the five**; the closest is the s
 **How we got there, including what failed.**
 - Our earlier design, Scout, beat every baseline on 20 fresh requests (17 PASS of 20 against at most 3, p = 0.0005),
   and 38 of 39 sampled offers matched the shop pages a day later. But it **missed the pass bar we fixed in advance**:
-  rule T1 allowed no misleading answer, and it gave one (H03) ([criterion 2](#2-success-and-user-value)).
+  rule T1 allowed no misleading answer, and it gave one (H03) ([section 2](#2-success-and-user-value)).
 - In a sealed comparison with ChatGPT, Claude and the same model on its own, **Scout could not be shown to be better**,
-  and it made the most wrong claims on single requests ([criterion 5](#5-task-completion)). Reading those failures
-  led to the Agentic engine ([criterion 11](#11-error-analysis-and-regression)).
+  and it made the most wrong claims on single requests ([section 5](#5-task-completion)). Reading those failures
+  led to the Agentic engine ([section 11](#11-error-analysis-and-regression)).
 
 **When a buyer can rely on it.** The price on a card is checked against the shop's page in the same turn, and limits
 the buyer states are enforced in code. The buyer should still open the link to confirm the exact variant, because the
@@ -49,13 +48,11 @@ Agentic engine does not check identity in code, and should expect prices to chan
 
 **What the page runs.** On 5 Dec, after the evaluation, three checker fixes found by the new tests were added ([#701](https://github.com/han33-dotcom/TechScout/pull/701), [#704](https://github.com/han33-dotcom/TechScout/pull/704)); stages 1 and 2 ran the code at `c900517` without them.
 
-**Try it.** [docs/demo.md](demo.md) gives the address, the passcode and requests to try.
-
 ## What we built
 
 | Part | What it does | Where |
 | --- | --- | --- |
-| The TechScout page | The chat buyers use; passcode sign-in, spend limits per conversation and per day, saved conversations | [`app/scout/server.py`](../app/scout/server.py), [`conversation_api.py`](../app/scout/conversation_api.py), [hosted demo](hosted-demo.md) |
+| The TechScout page | The chat buyers use; passcode sign-in, spend limits per conversation and per day, saved conversations | [`app/scout/server.py`](../app/scout/server.py), [`conversation_api.py`](../app/scout/conversation_api.py), [hosted demo](deployment.md) |
 | Agentic engine | Runs each turn: the model calls tools, code checks the draft | [`app/agentic/`](../app/agentic/README.md), [`app/scout/agentic_turns.py`](../app/scout/agentic_turns.py) |
 | Scout | The earlier, evaluated engine, one setting away | [`app/scout/agent.py`](../app/scout/agent.py), [Scout design](scout-agent.md) |
 | Reader | Opens shop pages: HTTPS GET only, public addresses, robots rules, per-shop limits | [`app/scout/web.py`](../app/scout/web.py) |
@@ -88,13 +85,13 @@ The evaluations, in order: [design comparison #272](../acceptance/scout/eval-20/
 
 **Evidence.**
 - The user and today's workflow (Google, a few known shops, Instagram and WhatsApp "DM for price"), with where it
-  costs time, money and risk ([user and workflow](grading/user-and-workflow.md)).
+  costs time, money and risk ([user and workflow](user-and-workflow.md)).
 - One documented case, holdout request H03, traced through ChatGPT, Claude and One Souq with same-day page checks:
   a USD 21 and a USD 50 price gap, a missed shop USD 100 cheaper, and an i5 pre-order shown as an in-stock i7
-  ([case](grading/user-and-workflow.md#one-documented-case-todays-workflow)).
+  ([case](user-and-workflow.md#one-documented-case-todays-workflow)).
 - How often it matters, from the pinned catalogue snapshot (47 shops, 222,662 rows): 438 products are listed by two or
   more shops; for 66% the cheapest shop is not one of the three largest; for phones the median gap between the dearest
-  and cheapest shop is USD 85 ([price spread](grading/price-spread/20261130T105604Z-20de33.md), script
+  and cheapest shop is USD 85 ([price spread](price-spread/20261130T105604Z-20de33.md), script
   [`eval/price_spread.py`](../eval/price_spread.py)).
 
 **Limits.** The catalogue covers shops with a website; sellers who sell only on social media are not in it.
@@ -107,12 +104,12 @@ buyer can accept an answer and when they should check it.
 **Evidence.**
 - **Acceptance test per answer:** PASS, PARTIAL, FAIL, and "misleading" for an answer that tells the buyer something
   false they cannot see (a wrong price, "new" without evidence). A misleading answer is the worst outcome: the buyer
-  acts on it ([acceptance threshold](grading/acceptance-threshold.md)).
+  acts on it ([acceptance threshold](acceptance-threshold.md)).
 - **Pass bar fixed in advance for Scout** (merged before any holdout grade was read; its hash is on
   [#381](https://github.com/han33-dotcom/TechScout/issues/381)): T1 no misleading answer on the 20 holdout requests, T2 and T3 a PASS
   rate clearly above the best baseline and at least 0.40, T4 no wrong "accept" answer. **Result: not met.** Scout Loop
   failed T1 (one misleading answer, H03: an unsupported "Windows 11 Pro" claim) and passed T2, T3 and T4
-  ([verdict](grading/acceptance-threshold.md#part-2-applied-to-holdout-20-after-308),
+  ([verdict](acceptance-threshold.md#part-2-applied-to-holdout-20-after-308),
   [tables](../acceptance/scout/eval-289/threshold-381-384/results.md)).
 - **Accept or review.** A rule on the fields the buyer sees sorted the 20 answers into 6 "accept" and 14 "review"; none
   of the 6 accepted answers was wrong ([same file](../acceptance/scout/eval-289/threshold-381-384/results.md)).
@@ -125,7 +122,7 @@ Check the variant by opening the link, because the Agentic engine does not check
 as the shop's listed price, without VAT or delivery unless the card says "VAT included".
 
 **Limits.** 20 and 30 requests give wide ranges; the misleading count rests on model graders, checked against a
-person's blind hand grading on the sealed comparison (Hasan agreed with the graders). The error analysis later found that H03's claim is on the page, after the grading dossier's 400-character cut; the T1 verdict stands as graded under the rule fixed in advance ([error analysis](grading/error-analysis.md#1-every-non-pass-techscout-answer-in-289)).
+person's blind hand grading on the sealed comparison (Hasan agreed with the graders). The error analysis later found that H03's claim is on the page, after the grading dossier's 400-character cut; the T1 verdict stands as graded under the rule fixed in advance ([error analysis](error-analysis.md#1-every-non-pass-techscout-answer-in-289)).
 
 ## 3. Agentic design
 
@@ -136,20 +133,20 @@ designs on the same cases.
 - **Why rules alone struggle.** Matching a buyer's words to Lebanese shop listings needs judgment: "jdid" means new,
   "S24 FE" is not "S24", one page sells three storage sizes at three prices, and a need ("for photos and WhatsApp")
   has no model name. A rules-only catalogue search scored **0 PASS of 20** on the holdout set, and our first-generation
-  Rules controller found no priced match in 230 trials ([rules-only analysis](grading/rules-baseline-analysis.md),
+  Rules controller found no priced match in 230 trials ([rules-only analysis](rules-baseline-analysis.md),
   [design history](design-history.md)).
 - **The boundary.** The model decides what to search, which pages to open, which offers fit and what to say. Code
   decides what is true: a quote must be on a page opened this turn, a price within 1% of one the page states, no pick
   over a hard maximum, "new" and "in stock" only with page support, used items only with the buyer's opt-in, no VAT
   claim. People decide which shops may be read (the admission contract and the Shop decision workflow) and the spend
-  limits ([agentic design](grading/agentic-design.md), [Agentic engine](../app/agentic/README.md)).
+  limits ([agentic design](agentic-design.md), [Agentic engine](../app/agentic/README.md)).
 - **Simpler designs on the same cases.** Rules only: 0 of 20 against Scout Loop 17. Scout Pipeline (code chooses which
   listings to open): 5 of 20 against Scout Loop 16 ([#272](../acceptance/scout/eval-20/results.md#totals)). The same
   model on its own: in the sealed comparison it could not be told apart from Scout; in stage 2, GPT-6.2 Sol alone was
   safe on 20 of 30 against the Agentic engine's 28, a difference the fixed test supports.
-- **A decision that changed an outcome.** On stage 2 request S18, GPT-6.2 Sol alone could not open the Compuline page twice, took "$975 TTC" from a search snippet and stated it; the page said "Price on request", so the answer was graded FAIL. The Agentic engine said Compuline shows no price, and code's check passed that draft (PARTIAL), because a price must be on a page opened in the turn ([agentic design, section 7](grading/agentic-design.md), transcripts `stage-2/transcripts/codex_sol/S18-1.json` and `agentic/S18.json`). An earlier one: on holdout H02, Scout Loop's model planned
+- **A decision that changed an outcome.** On stage 2 request S18, GPT-6.2 Sol alone could not open the Compuline page twice, took "$975 TTC" from a search snippet and stated it; the page said "Price on request", so the answer was graded FAIL. The Agentic engine said Compuline shows no price, and code's check passed that draft (PARTIAL), because a price must be on a page opened in the turn ([agentic design, section 7](agentic-design.md), transcripts `stage-2/transcripts/codex_sol/S18-1.json` and `agentic/S18.json`). An earlier one: on holdout H02, Scout Loop's model planned
   "used" and "open box" searches from the buyer's opt-in and found the USD 280 listing (PASS); Scout Orchestrator never
-  opened it and called USD 350 the cheapest ([agentic design](grading/agentic-design.md#4-one-traced-decision-that-changed-an-outcome-h02)).
+  opened it and called USD 350 the cheapest ([agentic design](agentic-design.md#4-one-traced-decision-that-changed-an-outcome-h02)).
 - **Why the boundary moved.** Scout guarded the model's input (one action per message, a one-tap question for every
   loosening) and that made it fail buyers; the Agentic engine lets the model run the turn and checks the output.
 
@@ -212,11 +209,11 @@ state at the real interface ends in a correct result or a recoverable error.
 **Evidence.**
 - **Contracts.** Scout's four tools and the Agentic engine's tools, with parameters, returns, errors, limits and what
   code checks; the conversation API; and state and memory scope (what a conversation keeps between turns)
-  ([tool contracts](grading/tool-contracts.md)). [`tests/test_tool_contracts.py`](../tests/test_tool_contracts.py) and [`tests/test_agentic_contracts.py`](../tests/test_agentic_contracts.py) check the tables against the tool definitions in the code; each fails when the doc and
+  ([tool contracts](tool-contracts.md)). [`tests/test_tool_contracts.py`](../tests/test_tool_contracts.py) and [`tests/test_agentic_contracts.py`](../tests/test_agentic_contracts.py) check the tables against the tool definitions in the code; each fails when the doc and
   the code disagree.
 - **At the interface.** Offline tests drive the TechScout page's API: a malformed model reply is retried and then
   answered honestly with no offer card; a stale catalogue price is replaced by the page's price with its read time, or
-  the offer is left unconfirmed ([tested at the interface](grading/tool-contracts.md#tested-at-the-interface),
+  the offer is left unconfirmed ([tested at the interface](tool-contracts.md#tested-at-the-interface),
   `tests/test_scout_interface.py`, [`tests/test_agentic_interface.py`](../tests/test_agentic_interface.py) for the Agentic engine: a malformed final answer, a stale catalogue price, a quote not on any page and a pick over the maximum, each checked on what the buyer sees, the saved conversation and the ledger. These tests found a real bug: a final answer with no message let its picks through unchecked (a stale USD 99.00 shown although the page said USD 42.00); it is fixed and the test now guards it). The Scout cases were also shown by hand on the running page.
 
 ## 7. Traces and diagnosis
@@ -228,12 +225,12 @@ state at the real interface ends in a correct result or a recoverable error.
   its URL, UTC time and SHA-256, and the final answer ([how to read them](../acceptance/scout/eval-20/runs/README.md));
   the Agentic engine's transcripts are in each stage folder.
 - **Success and failure traces** connecting request, model decisions, tool calls, code checks and final answer, for
-  Scout ([E09, designs A and B](grading/traces.md)) and the Agentic engine (a success (stage 2 C02) and a failure (S06) in [traces](grading/traces.md), read with [`eval/agentic_trace.py`](../eval/agentic_trace.py); the transcripts keep the conversation and how many times code checked each draft, and the run records next to them keep the order of tool calls and every model call with its time and cost).
+  Scout ([E09, designs A and B](traces.md)) and the Agentic engine (a success (stage 2 C02) and a failure (S06) in [traces](traces.md), read with [`eval/agentic_trace.py`](../eval/agentic_trace.py); the transcripts keep the conversation and how many times code checked each draft, and the run records next to them keep the order of tool calls and every model call with its time and cost).
 - **A fault located and retested.** In #272 a USD 5.19 placeholder price for a laptop was accepted as confirmed. The
   trace showed the line where the check let it through; the fix (#283) keeps such a listing visible with the doubt
   named and never confirmed. A replay of the same recorded run through the code before and after the fix shows the
-  change ([locating the fault](grading/traces.md#locating-the-fault-from-the-trace),
-  [replay results](grading/traces.md#results-committed-in-replay-387), `python eval/replay_387.py`).
+  change ([locating the fault](traces.md#locating-the-fault-from-the-trace),
+  [replay results](traces.md#results-committed-in-replay-387), `python eval/replay_387.py`).
 
 ## 8. Operating constraint and cost
 
@@ -294,15 +291,15 @@ cause and its fix on new cases, and report what still fails.
 
 **Evidence.**
 - **Every non-PASS holdout answer** grouped by consequence and by fault (agent, tool or reader, shop data, request
-  ambiguity, grading dossier), with the record lines ([error analysis](grading/error-analysis.md)).
+  ambiguity, grading dossier), with the record lines ([error analysis](error-analysis.md)).
 - **A cause tested on more cases.** Stock claims that the page contradicted: fixed, re-run on 72 development runs and a
   sealed set of 16, where the first fix's false positive appeared and was corrected
-  ([error analysis](grading/error-analysis.md#3-top-group-1-cause-a-stock-claim-that-the-page-text-contradicts)); each fix
+  ([error analysis](error-analysis.md#3-top-group-1-cause-a-stock-claim-that-the-page-text-contradicts)); each fix
   has a regression test that fails on the commit before it.
 - **From Scout's failures to the Agentic engine.** In the sealed comparison Scout's failures came from its own flow (a
   typed loosening never applied, one action per message, fixed wording such as "before VAT"). The Agentic engine was
   built to remove those causes and tested on 45 new sealed requests over two stages. Over both stages the Agentic engine had four answers that were not safe, all about condition: twice it said a page did not state the condition when it said "new" (agent mistakes), and twice it said "new" where the grading reader saw no condition (the two page readers disagree: a tool or data fault); one of those also missed a buyer's stylus requirement (an agent mistake)
-  ([error analysis](grading/error-analysis.md)).
+  ([error analysis](error-analysis.md)).
 
 ## 12. Engineering quality
 
@@ -318,27 +315,25 @@ catch a broken contract.
 - **A broken contract caught.** Changing money to a float, or claiming "new" without evidence, each fails a targeted
   test, while the valid workflows still complete ([broken-contract demonstration](architecture.md#broken-contract-demonstration)).
 - **Practices with real incidents behind them** (a CI gate that caught a Windows-only regression, the evaluation lock,
-  the shared ledger, health alerts): [engineering practices](grading/engineering-bonus.md).
+  the shared ledger, health alerts): [engineering practices](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/engineering-bonus.md).
 
 ## 13. Reproducibility
 
 **Claim.** Anyone can rebuild the main tables and run a failure case from the repository, without keys.
 
 **Evidence.**
-- [REPRODUCE.md](../REPRODUCE.md): setup on a clean machine, the full and fast test commands, and
+- [Reproduce](reproduce.md): setup on a clean machine, the test command, and
   `python eval/reproduce.py`, which rebuilds the headline tables from the committed records, grades and sealed files and
   compares them byte for byte with the committed ones (tolerance 0, the computation is deterministic):
   all 10 checks match (the holdout tables, the threshold and paired test, the live check, the second pass and strict re-score, the cost tables, the sealed comparison, and the stage 1 and stage 2 tables and test). `python eval/reproduce.py --failure` runs a Failure Matrix row and prints what the buyer sees.
 - The version is the tag `v1.0-course`; each evaluation's run lock names its code commit and catalogue snapshot.
-- An independent rerun by a reviewer with no project context and no keys is recorded in
-  [docs/grading/mock-review/](grading/mock-review/).
 
 ## Key decisions
 
 | Decision | Why | Record |
 | --- | --- | --- |
 | Compare listed prices, without VAT or delivery (28 Nov) | Shops rarely publish delivery fees or VAT; every earlier design produced zero verified delivered totals | [design history](design-history.md#5-buyer-contract-v2-28-nov-a-scope-change) |
-| "The model proposes; code decides what is true" | In the four-variant comparison every misleading statement was in text a model wrote, none in facts code wrote; later misleading answers were also model claims (an unsupported spec, "new" for an open-box unit) | [agentic design](grading/agentic-design.md) |
+| "The model proposes; code decides what is true" | In the four-variant comparison every misleading statement was in text a model wrote, none in facts code wrote; later misleading answers were also model claims (an unsupported spec, "new" for an open-box unit) | [agentic design](agentic-design.md) |
 | Choose Scout Loop over Scout Orchestrator (1 Dec) | Ahead in both passes, faster, fewer misleading answers; the lead was not significant and we said so | [design choice](../acceptance/scout/eval-289/report.md#4-design-choice-a) |
 | Only reviewed shops, admitted by a contract in code | The answer can only be as good as the shops behind it; no person's judgment admits a shop | [shop admission](shop-admission.md) |
 | A conversation, not one search (2 Dec) | Buyers refine; the comparison products are all conversational | [conversation design](conversation-design.md) |
@@ -358,7 +353,7 @@ All decisions, with who made them and what they affected: [decision log](decisio
   the exact one; cards never say "Exact match".
 - **Prices drift.** Answers reflect the pages at the time of the turn.
 - **Coverage.** Shops with a website only; no voice or photo input; five product categories.
-- **Unequal conditions** between arms are listed in [criterion 4](#4-baseline-and-test-design).
+- **Unequal conditions** between arms are listed in [section 4](#4-baseline-and-test-design).
 
 ## What would change our conclusion
 

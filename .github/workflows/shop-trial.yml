@@ -6,7 +6,7 @@ name: Shop trial
 #   plan    print the reading queue and each trial shop's next step; reads and writes nothing;
 #   admit   (Beirut night only) collect the admission evidence of a shop marked "github_blocked" on the AWS demo
 #           server and, if it passes, put it back on trial in the shop directory database (#532, #556).
-# Runbook: docs/server-reads.md.
+# Runbook: docs/deployment.md.
 on:
   workflow_dispatch:
     inputs:
@@ -41,7 +41,7 @@ jobs:
       SHOP: ${{ inputs.shop_id }}
       SERVER_READS: ${{ vars.SERVER_READS }}
       CATCH_UP_SKIP: ${{ vars.CATCH_UP_SKIP }}
-      AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
+      AWS_ROLE: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/techscout-demo-github-deploy
       TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
       TECHSCOUT_SHOPS_SOURCE: database   # the shop directory is in the catalogue database (#556)
       TECHSCOUT_SHOPS_WRITER_URL: ${{ secrets.TECHSCOUT_SHOPS_WRITER_URL }}   # demo environment, main only

@@ -77,7 +77,7 @@ LINK_REASON = {
 }
 # Which path a typed message takes (#585, design revision row 1). 'hybrid' (``conversation_hybrid``, the default since
 # 3 Dec 2026, after the pre-registered mixed development conversations:
-# acceptance/scout/reader-583/development-mixed) answers a question about shown cards that code's answer fully covers in
+# acceptance/scout/reader-583/development-mixed at the v1.0-course tag) answers a question about shown cards that code's answer fully covers in
 # code (about 10 s, no model call) and gives every other message that needs judgment to the multi-step run, including a
 # reaction with a new request (no spare-first refine). 'steps' adds the multi-step run (``conversation_steps``) for every
 # typed message the table would answer with a search and every question about shown offers. 'table' is the one-step

@@ -28,9 +28,9 @@ done
 # TECHSCOUT_DAY_USD=10: the page's spending cap per UTC day, raised from USD 5 while the project is graded
 # (#609, Hasan's request). Delete the line after the session to go back to USD 5; the key's own limit still applies.
 # TECHSCOUT_SCOUT_MESSAGES=append: a search sends its run state as messages that only grow, so the model route
-# reuses the earlier ones from its prompt cache (#412, docs/hosted-demo.md). Delete the line to switch it off.
+# reuses the earlier ones from its prompt cache (#412, docs/deployment.md). Delete the line to switch it off.
 # TECHSCOUT_ENGINE picks who answers conversations: scout (Scout, as before) or agentic (the agentic experiment,
-# app/scout/agentic_turns.py). Change the word to switch; docs/hosted-demo.md says how to switch back.
+# app/scout/agentic_turns.py). Change the word to switch; docs/deployment.md says how to switch back.
 cat >> "$STATE/demo.env.new" <<EOF
 TECHSCOUT_DEMO_BIND=0.0.0.0
 PORT=8080

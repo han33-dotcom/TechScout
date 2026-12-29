@@ -153,7 +153,7 @@ These are other versions, other requests and other rubrics. They are not compare
 
 55 dossiers: 28 drawn with seed 610 across the products in proportion (20% of the 140 run-1 items), plus every item
 the graders marked with a wrong claim (33), shuffled together. One is a gap. They are in
-`C:\Users\hasan\Documents\techscout-614\grades\hand\`, outside the repository, with instructions in its `README.md`.
+a private folder outside the repository, with instructions in its `README.md`.
 **Hasan grades them, blind to the product but not independent of the project:** he is on the team that built Scout,
 checked the 14 Arabic and Arabizi items before the runs and keeps the sealed file. The hand grades never change the
 main table; a second table and the agreement will be added with

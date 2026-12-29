@@ -1,5 +1,8 @@
 > **Evidence index:** Live check of the holdout offers (#384) · status: **headline** · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
 
+> The screenshots and saved shop pages named in `evidence/` are other companies' pages. They left `main` on
+> 28 Dec 2026 and are kept at the [course tag](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/acceptance/scout/eval-289/live-check/evidence).
+
 # Independent live check of the #289 offers (#384): protocol
 
 Pre-registered protocol for criterion 5 (part of #378). The blind graders (#309) judge each answer from
@@ -173,7 +176,7 @@ All under `acceptance/scout/eval-289/live-check/`:
 - `sample.json`, `checklist.csv`, `claims.json`: written once by `draw`.
 - `results.csv`: pass 1. `outcomes.csv`: pass 2.
 - `evidence/`: one screenshot or saved HTML per check, named with the check id and UTC time.
-- The results and the comparison table are added to #384 and linked from `GRADING.md` under criterion 5.
+- The results and the comparison table are added to #384 and linked from `GRADING.md` (at the course tag) under criterion 5.
 
 ## 7. What this check does not do
 

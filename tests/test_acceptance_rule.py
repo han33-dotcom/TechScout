@@ -1,4 +1,4 @@
-"""The accept-or-review rule of docs/grading/acceptance-threshold.md (#381), checked against the scout's
+"""The accept-or-review rule of docs/acceptance-threshold.md (#381), checked against the scout's
 real output structures. Offline: synthetic shops and listings only, no model, no retailer.
 
 ``classify`` is the reference implementation of the rule. It reads the published run result

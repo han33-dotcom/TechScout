@@ -1,4 +1,4 @@
-"""#608 regressions found by the #607 development runs (acceptance/scout/development-607/).
+"""#608 regressions found by the #607 development runs (acceptance/scout/development-607/ at the v1.0-course tag).
 
 Synthetic shops, scripted models and a fake clock only: no network, no paid model, no ledger, no evaluation requests.
 Each test names the run record it comes from.
@@ -323,7 +323,7 @@ class SlowShopTests(unittest.TestCase):
 
 
 class ToolDeadlineTests(unittest.TestCase):
-    """After-608 re-run, D08-r1 (acceptance/scout/development-607/after-608/reports/D08-r1.json): four parallel
+    """After-608 re-run, D08-r1 (acceptance/scout/development-607/after-608/reports/D08-r1.json at that tag): four parallel
     searches took 31-72 s in their local catalogue lookup, which no deadline stops. The answer call could only start
     at 95 s, the model did not finish, and the run fell back. A turn's tools now stop being waited for at the
     research deadline."""

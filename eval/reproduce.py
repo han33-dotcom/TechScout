@@ -13,7 +13,7 @@ money, sorted output). Two checks compare numbers instead of whole files, becaus
 hand around them: the stage 2 test lines in stage-2/RESULTS.md and the #384 live-check outcome table. For those,
 every rebuilt line must appear in the committed page verbatim.
 
-No model, shop, ledger or database is contacted. See REPRODUCE.md.
+No model, shop, ledger or database is contacted. See docs/reproduce.md.
 """
 from __future__ import annotations
 

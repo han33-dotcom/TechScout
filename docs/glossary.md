@@ -4,10 +4,10 @@ The project went through several designs and many evaluations, and older files u
 "design C", "the team", "TechScout A", "the [#289](https://github.com/han33-dotcom/TechScout/issues/289) runs". This page gives each thing **one name**, says which old
 names mean the same thing, and defines every word used to report results.
 
-**What follows these names.** The living documents (README, `AGENTS.md`, `GRADING.md`, the report and the guides
+**What follows these names.** The living documents (README, `AGENTS.md`, the report and the guides
 under `docs/`) use the names on this page. Three kinds of files keep their original wording, on purpose:
 
-- **Pre-registered protocols** (for example [acceptance-threshold.md](grading/acceptance-threshold.md) and
+- **Pre-registered protocols** (for example [acceptance-threshold.md](acceptance-threshold.md) and
   [comparison-610](../acceptance/scout/comparison-610/README.md)). Their hashes were posted before any run, and
   rewording them afterwards would weaken that record.
 - **Evaluation records** under [`acceptance/scout/`](../acceptance/scout/README.md): run reports, grades, generated
@@ -27,7 +27,7 @@ Contents: [Systems and designs](#systems-and-designs) · [Products we compared a
 | Name | Older names you will meet | What it is | Where | Status |
 | --- | --- | --- | --- | --- |
 | **TechScout** | — | The whole project and product: the TechScout page, the catalogue, the shop directory and the agents behind them | this repository | current |
-| **the TechScout page** | scout page, demo page, hosted page, demo server | The web page buyers use. It runs on AWS ([hosted demo](hosted-demo.md)) and locally with `python -m app.scout.server` | [`app/scout/server.py`](../app/scout/server.py), [`app/scout/page.py`](../app/scout/page.py) | current |
+| **the TechScout page** | scout page, demo page, hosted page, demo server | The web page buyers use. It ran on AWS until 28 Dec 2026 ([how it was deployed](deployment.md)) and runs locally with `python -m app.scout.server` | [`app/scout/server.py`](../app/scout/server.py), [`app/scout/page.py`](../app/scout/page.py) | current |
 | **Rules controller** | deterministic control flow, the control, the full controller | Generation 1: fixed rules read the request, searched supported shops and matched the variant; a model could widen a search or explain results | tag [`baseline/pre-scout`](https://github.com/han33-dotcom/TechScout/tree/baseline/pre-scout) | retired |
 | **Shopping agent** | single shopping agent, agent-primary | Generation 2: one model-driven shopping agent behind the old buyer interface | tag `baseline/pre-scout` | retired |
 | **Two-agent** | two-agent experiment | Generation 3: two cooperating agents | tag [`archive/test/two-agent`](https://github.com/han33-dotcom/TechScout/tree/archive/test/two-agent) | retired |
@@ -35,7 +35,7 @@ Contents: [Systems and designs](#systems-and-designs) · [Products we compared a
 | **Scout Loop** | design A, A, TechScout A, the tool loop, arm A | One agent calling tools in a loop. Chosen in [#308](https://github.com/han33-dotcom/TechScout/issues/308) | [`app/scout/agent.py`](../app/scout/agent.py) | evaluated, chosen |
 | **Scout Pipeline** | design B, B, the pipeline, the code-orchestrated pipeline | A planner agent; code searches and opens listings; verifier agents judge them; code writes the answer. Dropped after [#272](https://github.com/han33-dotcom/TechScout/issues/272) | [`app/scout/pipeline.py`](../app/scout/pipeline.py) (`orchestrator='code'`) | dropped |
 | **Scout Orchestrator** | design C, C, TechScout C, the team, arm C | An orchestrator agent directs a search agent and verifier agents, then writes the answer. Lost to Scout Loop in [#308](https://github.com/han33-dotcom/TechScout/issues/308); kept in code as a comparison design | [`app/scout/pipeline.py`](../app/scout/pipeline.py) (`orchestrator='llm'`) | kept for comparison |
-| **Scout Pipeline + Catalogue** | design D, D | Scout Pipeline with the search step reading a local copy of the shops' catalogues (price and stock still read live). Only in the [flow comparison](../acceptance/scout/flow-comparison/results.md); the catalogue idea lives on in Scout's catalogue search | — | dropped |
+| **Scout Pipeline + Catalogue** | design D, D | Scout Pipeline with the search step reading a local copy of the shops' catalogues (price and stock still read live). Only in the [flow comparison](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/acceptance/scout/flow-comparison/results.md); the catalogue idea lives on in Scout's catalogue search | — | dropped |
 | **Agentic engine** | the agentic experiment, the experiment, a free agent, `TECHSCOUT_ENGINE=agentic` | Generation 5: the model runs the whole conversation turn; code checks what it writes (quotes, prices, limits, claims) instead of guarding what goes in | [`app/agentic/`](../app/agentic/README.md), [`app/scout/agentic_turns.py`](../app/scout/agentic_turns.py) | evaluated ([#614](https://github.com/han33-dotcom/TechScout/issues/614)); on the TechScout page since 5 Dec 2026 |
 | **conversation layer** | the chat, conversation turns, `steps`, `hybrid`, `table` | Scout's multi-turn chat on the TechScout page ([conversation design](conversation-design.md)); `hybrid` is the default turn mode | `app/scout/conversation_*.py` | part of Scout |
 | **the team** | — | The three people who built TechScout. Never a design | — | — |
@@ -74,9 +74,9 @@ The canonical name of a set is its file or folder name, so the prose and the pat
 | the [#481](https://github.com/han33-dotcom/TechScout/issues/481) set | N01-N16 | 16 | Sealed new requests for checking the fixes after [#308](https://github.com/han33-dotcom/TechScout/issues/308) ([#481](https://github.com/han33-dotcom/TechScout/issues/481)) | first run blind; the rerun after fix-forward is not blind |
 | `robustness` | R01-R08 | 8 | Edge cases, bad input and attacks | history: contract v1 |
 | `probes` | P01-P07 | 7 | Small probes of single behaviours | development |
-| frozen 20 | B05-B43 (20 IDs) | 20 | Contract v1 set in [`heldout/frozen`](../acceptance/scout/heldout/) | history: contract v1, contaminated |
-| reserved six | C01-C07 (six used) | 6 | Contract v1 confirmation requests in [`heldout/confirmation`](../acceptance/scout/heldout/) | history: contract v1 |
-| flow comparison | F01-F16 | 16 | The four Scout variants compared on 28 Nov ([results](../acceptance/scout/flow-comparison/results.md)) | history: measured before the [#273](https://github.com/han33-dotcom/TechScout/issues/273) checker |
+| frozen 20 | B05-B43 (20 IDs) | 20 | Contract v1 set in [`heldout/frozen`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/acceptance/scout/heldout) | history: contract v1, contaminated |
+| reserved six | C01-C07 (six used) | 6 | Contract v1 confirmation requests in [`heldout/confirmation`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/acceptance/scout/heldout) | history: contract v1 |
+| flow comparison | F01-F16 | 16 | The four Scout variants compared on 28 Nov ([results](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/acceptance/scout/flow-comparison/results.md)) | history: measured before the [#273](https://github.com/han33-dotcom/TechScout/issues/273) checker |
 | buyer links | L01-L07 | 7 | Requests with pasted links to sellers outside the directory ([#368](https://github.com/han33-dotcom/TechScout/issues/368)) | supporting |
 | live-check sample | L01-L39 | 39 | Offers sampled from the holdout answers and re-opened about 24 h later ([#384](https://github.com/han33-dotcom/TechScout/issues/384)) | headline |
 | sealed comparison | singles and cards | 20 + 15 | Single requests and five-turn buyer cards, sealed before any run ([#610](https://github.com/han33-dotcom/TechScout/issues/610)) | headline |
@@ -112,7 +112,7 @@ Some prefixes mean different things in different sets. Living documents always w
 | **misleading** | A flag on any verdict: the answer told the buyer something false that they could not see for themselves (a wrong price, "new" without evidence, an unsupported spec). The worst outcome |
 | **verified / confirmed offer** | An offer whose price, identity and stock or condition claims code bound to a page read in the same run |
 | **unverified pick** | In the sealed comparison and the LebTech checks, a pick whose link our reader could not open. Every result there is shown both ways: counted as good and counted as not good |
-| **accept / review** | The rule in [acceptance-threshold.md](grading/acceptance-threshold.md) on the fields the buyer sees: "accept" answers can be used as they are; "review" answers need the buyer to check |
+| **accept / review** | The rule in [acceptance-threshold.md](acceptance-threshold.md) on the fields the buyer sees: "accept" answers can be used as they are; "review" answers need the buyer to check |
 | **threshold rules T1-T4** | The pass bar fixed before the holdout grades were read: T1 no misleading answer, T2 beat the best baseline with margin, T3 PASS rate lower bound at least 0.40, T4 no wrong "accept" answer |
 | **safe** | Only in the post-hoc recount of the sealed comparison (Amendment 9): PASS or PARTIAL. Never a headline |
 | **blind grading** | Graders scored answers without knowing which system wrote them, in one shuffled pool |

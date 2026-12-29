@@ -10,8 +10,8 @@ an offline replay of #433's summary checks on recorded messages.
 
 Sources: the [#289 runbook and lock](README.md), [blind grading](grades/README.md) (#460),
 [second pass](second-pass/README.md) (#471), [competitor captures](competitors/run-log.md) (#307),
-[rules-only baseline](rules-baseline/) (#383, [analysis](../../../docs/grading/rules-baseline-analysis.md)),
-and the [pre-registered threshold](../../../docs/grading/acceptance-threshold.md) (#381).
+[rules-only baseline](rules-baseline/) (#383, [analysis](../../../docs/rules-baseline-analysis.md)),
+and the [pre-registered threshold](../../../docs/acceptance-threshold.md) (#381).
 
 ## Summary
 
@@ -148,7 +148,7 @@ On holdout-20, A cost USD 0.083 a run and C USD 0.050, with median times of 41.4
 
 ## 3. Pre-registered threshold (#381): both designs fail
 
-[`docs/grading/acceptance-threshold.md`](../../../docs/grading/acceptance-threshold.md) was fixed before
+[`docs/acceptance-threshold.md`](../../../docs/acceptance-threshold.md) was fixed before
 any #289 grade was read, and the threshold is not moved here. It is applied to pass 1 on holdout-20.
 
 | | Condition | A | C |
@@ -390,7 +390,7 @@ a paired comparison with the best baseline ([protocol](live-check/README.md), Am
   against One Souq Ask AI: b = 14, c = 0, p = 0.0001, +0.70 (+0.50 to +0.90). **The pre-registered claim
   rule is met against both, so "design A does better than the best baseline on fresh requests" is
   supported.**
-- **#381 part 2** ([threshold file](../../../docs/grading/acceptance-threshold.md#part-2-applied-to-holdout-20-after-308)):
+- **#381 part 2** ([threshold file](../../../docs/acceptance-threshold.md#part-2-applied-to-holdout-20-after-308)):
   neither design meets the threshold (section 3). Accept or review: A 6 accept and 14 review, C 8 and 12.
   Accept answers graded wrong: A 0 of 6, C 1 of 8. Accept first offers checked live: 0 wrong of 1.
 

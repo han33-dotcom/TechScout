@@ -1,84 +1,140 @@
-**Graders: start here → [GRADING.md](GRADING.md)** (EECE 503P, Application path) · [Course report](docs/report.md) · [Glossary](docs/glossary.md)
-
 # TechScout
 
-TechScout helps buyers in Lebanon find the phone, laptop, tablet, monitor or pair of headphones they want at the
-lowest listed price from a Lebanese seller. A buyer names a model, pastes a listing or describes what they need, in
-English, Arabic or Arabizi. TechScout answers with the matching offers, each shop's listed price and a link to the exact
-listing. The buyer buys on the shop's own site; TechScout does not check VAT or delivery and never handles payment.
+**A shopping assistant that finds electronics at Lebanese shops, and checks every price before it shows one.**
 
-**How it works.** A model plans the search, reads the buyer's words and judges which listings match. Code reads each
-shop's own published data, checks every price, stock, condition and identity claim against a page read in the same
-turn, and handles the money as exact decimals. *The model proposes; code decides what is true.*
-[Scout design](docs/scout-agent.md) · [Architecture](docs/architecture.md) · [Buyer product contract](docs/buyer-product-contract.md)
+[![CI](https://github.com/han33-dotcom/TechScout/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/han33-dotcom/TechScout/actions/workflows/ci.yml)
 
-## Try it
+Say what you want in English, Arabic or Arabizi. TechScout searches a catalogue of local shops, opens their product
+pages and answers with a few offers, each with the shop's price and a link to the listing.
 
-- **The TechScout page (hosted):** `https://18-199-4-148.sslip.io`. It asks for a passcode, given at the top of
-  [GRADING.md](GRADING.md) and in the [demo guide](docs/demo.md). Each conversation and day has a spend cap ([hosted demo](docs/hosted-demo.md)).
-- **Locally:** `python -m app.scout.server` serves the same page at http://127.0.0.1:8010. It needs model and ledger
-  settings (see [Run the scout](#run-the-scout)).
-- **Without any keys:** the offline test suite, the trace viewer and the result tables all run from committed files
-  ([what runs offline](GRADING.md#what-runs-offline-and-what-needs-credentials)).
+![A buyer asks for noise-cancelling headphones under $150. TechScout answers with three offers and their shop prices.](docs/img/readme/first-answer.png)
 
-**Which engine answers on the page.** Since 5 Dec 2026 the page's conversations are answered by the **Agentic engine**
-([`app/agentic`](app/agentic/README.md)): the model runs the whole turn and code checks what it writes.
-The evaluated system is **Scout** ([`app/scout`](app/scout/)): its last evaluated version is `437c4ba`, and `main` adds the fixes made after the sealed comparison's grades ([#689](https://github.com/han33-dotcom/TechScout/pull/689)), checked on development requests only. One setting, `TECHSCOUT_ENGINE`,
-switches between them ([decision](docs/decisions.md), [hosted demo](docs/hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
-Scout's results below were measured on Scout; the Agentic engine's on the Agentic engine (last row).
+*A real conversation recorded on 5 December 2026, shown in the product's own page, where the assistant is still called
+Scout, after our first engine. Prices are from that day.*
 
-## What we found
+## The problem
 
-All numbers below come from committed files; the [evidence index](acceptance/scout/README.md) lists every evaluation
-and its status.
+The same product can cost very different amounts from one Lebanese shop to the next, and the cheapest is often a shop
+people don't know. In our price study of 47 shops, 438 products were sold by two or more of them, and for 66% of those
+the cheapest shop was not one of the three largest. The lowest price can also be a trap: a different storage size, a
+used unit or an old price.
 
-| Result | What it shows |
-| --- | --- |
-| **Holdout evaluation** ([#289](https://github.com/han33-dotcom/TechScout/issues/289)), 20 fresh requests, graded blind | Scout Loop 17 PASS of 20, Scout Orchestrator 15. The best of five baselines got 3 (One Souq search 3 of 20, One Souq Ask AI 3 of 18); ChatGPT search 2, Claude web search 2, Rules only 0. Scout Loop against One Souq search: exact McNemar p = 0.0005, paired difference +0.70 (95% interval +0.45 to +0.90) ([tables](acceptance/scout/eval-289/grades/tables.md#holdout-20-fresh-the-headline), [paired test](acceptance/scout/eval-289/threshold-381-384/results.md)) |
-| **Pass bar fixed in advance** ([#381](https://github.com/han33-dotcom/TechScout/issues/381)) | **Not met.** Rule T1 allowed no misleading answer; Scout Loop gave one (H03, an unsupported "Windows 11 Pro" claim) and Scout Orchestrator two. Both met the PASS-rate rules T2 and T3 ([verdict](docs/grading/acceptance-threshold.md#part-2-applied-to-holdout-20-after-308)) |
-| **Live check** ([#384](https://github.com/han33-dotcom/TechScout/issues/384)) | 39 sampled offers re-opened about 24 hours later: 38 matched the answer (97%, interval 87-100%); the one error was USD 0.01 ([results](acceptance/scout/eval-289/live-check/results.md)) |
-| **Sealed comparison** ([#610](https://github.com/han33-dotcom/TechScout/issues/610)), Scout against ChatGPT (strongest), Claude (strongest) and Same model alone | **No paired test supports "better than" in either direction**, so "Scout adds value beyond its model" is not supported. Scout made the most wrong claims on single requests (6 of 18). This result led to the Agentic engine ([results](acceptance/scout/comparison-610/grades/README.md)) |
-| **Agentic engine evaluation** ([#614](https://github.com/han33-dotcom/TechScout/issues/614), stage 2), 30 new sealed requests, six arms, graded blind | Safe answers (PASS or PARTIAL): Agentic engine 28 of 30 (79-98%); GPT-6.2 Sol in Codex at high effort 20, GPT-6.1 Terra 17, GPT-6 Luna 17, Claude Fable 5.2 9, LebTech Volt 5. **Better than each of the five by the test fixed before the run**; the closest is GPT-6.2 Sol (Holm p 0.02, difference +10% to +47%). "Safe" became the claim measure after stage 1's results, before any stage 2 request existed. On strict PASS it had 15 of 30 against 1 to 9, but there the test does not show it better than GPT-6.2 Sol alone: its clear gain is fewer wrong claims (1 item against 8) ([strict](acceptance/scout/agentic-experiment/stage-2/strict.md), [results](acceptance/scout/agentic-experiment/stage-2/RESULTS.md), [protocol](acceptance/scout/agentic-experiment/PROTOCOL.md)) |
+Buyers already have some help, and we tested TechScout against it:
 
-How the design got here, from a rules controller to the Agentic engine, and why each step was taken:
-[design history](docs/design-history.md).
+- **[LebTech](https://lebtechlb.com)** is the closest competitor. It compares prices across more than 160 Lebanese shops
+  and has its own AI assistant, Volt.
+- **General AI assistants** can search the web, but the GPT and Claude models we tested made a wrong claim on 8 to 20 of
+  30 requests.
 
-## Run the scout
+TechScout's answer is to check every offer against the shop's own page before the buyer sees it.
 
-Use Python 3.11 (the CI version). Live runs need `OPENROUTER_API_KEY` in `.env`, `var/inference.json` (copy
-`config/inference.example.json`) and the shared ledger settings ([OpenRouter](docs/openrouter.md),
-[shared ledger](docs/shared-accounting.md)).
+## How it works
 
-```sh
-python -m pip install -r requirements.txt
-python -m app.scout "How much is a new Samsung Galaxy A56 5G with 256 GB?"
-python -m app.scout.server                     # the TechScout page at http://127.0.0.1:8010
-python eval/run_scout.py acceptance/scout/requests/development.json --out var/scout-eval/dev
+TechScout's final version is an **agentic engine**: the model decides what to search, which pages to open and what to
+recommend. **The model proposes; code decides what is true.** Before anything is shown, code checks the draft against the
+shop pages opened for that message.
+
+```mermaid
+flowchart TB
+    buyer(["Buyer's message"]) --> model["<b>AI model</b><br/>updates the buyer's list,<br/>chooses its next step"]
+    model <-->|"find leads"| leads["Our catalogue of 59 shops,<br/>LebTech's public price data,<br/>web search as a last resort"]
+    model <-->|"open pages"| pages["The shops' own<br/>product pages"]
+    model -->|"draft answer"| check{"<b>Code</b> checks it<br/>against those pages"}
+    check -->|"problems found<br/>(up to 3 checks)"| model
+    check -->|"passed"| cards(["Offers with price and link"])
+    check -->|"still wrong"| drop["Offer dropped"]
 ```
 
-The offline tests use synthetic shops and a scripted model, with no network and no keys (about 3,300 tests, about
-12 minutes):
+- **Prices** must match the shop's page within 1%, and stay under the buyer's stated maximum.
+- **Quotes** must really be on the page. "New" and "in stock" need evidence there too.
+- **Unknown is said out loud.** If a shop doesn't state the condition, the card says so.
+- **Money is guarded.** Every paid model call is reserved in a spending ledger first, with limits per conversation and
+  per day. If the ledger can't be reached, the call isn't made.
+- **Shops are read politely:** their `robots.txt`, a slow pace and a request limit for each shop.
 
-```sh
-python -m unittest discover -s tests -v
+Buyers can change their mind. Here the buyer rules out a brand, then lowers the budget:
+
+![The buyer says "Not JBL please", then lowers the maximum to $120. The answers follow both changes.](docs/img/readme/follow-up.png)
+
+Here is the check at work, on a made-up shop. A price list says $300, but the shop's page says $395. The model drafts an
+answer with $300, and code sends it back (output shortened):
+
+```text
+accepted: false
+- pick 1: USD 300 is not a price this page states for the product (within 1%). The page states: USD 395
+- message: '$300' is not the price of a pick you checked (or an amount the buyer used); make that
+  product a pick or leave the amount out
+Fix these and call final_answer again (2 checks left).
 ```
 
-## Where things are
+The buyer only ever sees $395. If the model never corrects it, the offer is dropped.
+
+## Results
+
+We compared the final engine with five other assistants on 30 new requests, kept sealed until the run. Two AI graders
+scored the answers without knowing which assistant wrote them, with a third as tie-break.
+
+| Assistant | Safe answers | Complete answers | Requests with a wrong claim |
+| --- | ---: | ---: | ---: |
+| **TechScout** | **28 of 30** | **15 of 30** | **1** |
+| GPT-6.2 Sol, the same model on its own | 20 | 7 | 8 |
+| GPT-6.1 Terra | 17 | 5 | 13 |
+| GPT-6 Luna | 17 | 7 | 13 |
+| Claude Fable 5.2 | 9 | 1 | 20 |
+| Volt, LebTech's assistant | 5 | 3 | 1 |
+
+*Safe* means the right product, within budget, in the right condition, at the page's price and with a working link.
+*Complete* also means that nothing the buyer asked for was missing.
+
+**About LebTech:** TechScout did better than Volt here, but read that result with care. Volt returned its own errors and
+gave no answer on 22 of the 30 requests, and TechScout uses LebTech's public price data as one of its sources.
+
+**What didn't work, and what we can't claim:**
+
+- **More complete answers aren't proven.** By the test we fixed before the run, TechScout was safer than all five. On complete
+  answers, its lead over the same model on its own could be luck.
+- **Our first engine, Scout, missed its own bar.** It passed 17 of 20 new requests against 3 for the best alternative, but we
+  had said in advance that it must give no misleading answer, and it gave one. Later it could not be shown to beat
+  ChatGPT or Claude. Studying those failures led to the final engine.
+- **The exact variant isn't checked by code** in the final engine, so buyers should still open the link.
+- **The samples are small**, and prices change daily.
+
+Read more: [final report](docs/report.md) · [all evaluations](acceptance/scout/README.md) ·
+[how the design changed](docs/design-history.md)
+
+## What's inside
 
 | Folder | What it holds |
 | --- | --- |
-| [`app/scout/`](app/scout/) | Scout, the conversation layer, the TechScout page server, shop reads, the checker, the catalogue and shop directory |
-| [`app/agentic/`](app/agentic/README.md) | The Agentic engine |
-| [`acceptance/scout/`](acceptance/scout/README.md) | Every evaluation: requests, run records, grades and results, with an index |
-| [`eval/`](eval/README.md) | The scripts that run, grade and tabulate the evaluations |
-| [`tests/`](tests/) | The offline test suite |
-| [`docs/`](docs/README.md) | Design, grading evidence, operations and the [decision log](docs/decisions.md) |
-| `app/` (other modules), `migrations/` | What the engines share: the spending ledger, model calls, storage and its database schema |
+| [`app/agentic`](app/agentic/README.md) | The final engine: the model's loop, its tools and the checker |
+| [`app/scout`](app/scout) | The web page, shop reader, catalogue, shop admission and the first engine |
+| `app` (other files), [`migrations`](migrations) | Spending ledger, model calls and storage |
+| [`tests`](tests) | About 2,600 offline tests on made-up shops |
+| [`acceptance`](acceptance/scout/README.md), [`eval`](eval/README.md) | Evaluation requests, records and grades, and the scripts behind them |
+| [`docs`](docs/README.md) | Design, security, failure handling and [how it was deployed](docs/deployment.md) |
 
-The retired designs themselves are kept at the [`baseline/pre-scout`](https://github.com/han33-dotcom/TechScout/tree/baseline/pre-scout)
-and [`archive/test/two-agent`](https://github.com/han33-dotcom/TechScout/tree/archive/test/two-agent) tags.
+**Built with** Python, FastAPI, Pydantic, SQLAlchemy, Postgres, Docker, AWS, GitHub Actions and a Cloudflare Worker.
+The page is plain HTML and JavaScript.
 
-## Project guides
+## Run the tests
 
-[Documentation index](docs/README.md) · [Glossary](docs/glossary.md) · [Contributing](CONTRIBUTING.md) ·
-[Team workflow](docs/team-workflow.md) · [Agent rules](AGENTS.md) · [Project board](https://github.com/users/han33-dotcom/projects/3)
+You need Python 3.11, and no keys or accounts:
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests     # about 10 minutes
+python eval/reproduce.py                 # rebuilds the result tables and compares them with the saved ones
+```
+
+Live searches also need a model key, a spending ledger and the shop catalogue, which is a private database
+([settings](.env.example)).
+
+## Status
+
+TechScout was a three-person university project, finished in December 2026. It ran as a hosted page for the course and
+is now shut down. The version we submitted is at the
+[`v1.0-course`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course) tag.
+
+We used AI coding assistants during development; the team directed the work, reviewed it and is responsible for it.
+
+[MIT licence](LICENSE)

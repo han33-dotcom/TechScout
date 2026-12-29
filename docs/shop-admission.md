@@ -112,7 +112,7 @@ status` exits 3); the database refuses directory changes itself during a lock.
    be named, and only `lebanese`, `currency`, `delivery`, `products` and `own_stock` can be waived), `reject`
    or `block`. The decider is the GitHub login that runs the workflow and must be a team login
    (`han33-dotcom`, `Ahmad860187`, `MohamadNasrallah`).
-3. **Same-day trial.** The reading queue ([server reads](server-reads.md#the-reading-queue-575), [#575](https://github.com/han33-dotcom/TechScout/issues/575)) makes the
+3. **Same-day trial.** The reading queue ([server reads](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/server-reads.md#the-reading-queue-575), [#575](https://github.com/han33-dotcom/TechScout/issues/575)) makes the
    shop's first full read and records it with the product rule on the priced rows. A complete read already
    published since the evidence was collected counts; an older or unfinished one is made again, with the reason. A clean
    first read takes the shop live directly. There is no by-eye product check and no live spot-check (decided

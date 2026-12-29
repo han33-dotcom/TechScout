@@ -127,7 +127,7 @@ def arm_numbers(rows: list[dict], arm: str, card: bool) -> dict:
                          total=sum(len(r[name]) for r in mine))
     secs = [s for r in mine for s in r['seconds']]
     out['seconds'] = dict(median=statistics.median(secs) if secs else None, longest=max(secs, default=None),
-                          total_median=statistics.median(sum(r['seconds']) for r in mine) if mine else None)
+                          total_median=statistics.median(math.fsum(r['seconds']) for r in mine) if mine else None)
     if card:
         out['points'] = {p: rate(sum(r['points'][p] == 'yes' for r in mine), sum(r['points'][p] != 'na' for r in mine))
                          for p in gm.POINTS}

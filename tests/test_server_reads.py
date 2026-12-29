@@ -287,11 +287,11 @@ class ServerRunnerTests(unittest.TestCase):
         opener = mock.Mock(return_value=answer)
         aws = FakeAws([])
         environ = dict(ACTIONS_ID_TOKEN_REQUEST_URL='https://token.example/?x=1', ACTIONS_ID_TOKEN_REQUEST_TOKEN='b',
-                       AWS_ACCESS_KEY_ID='stale', GITHUB_RUN_ID='77')
+                       AWS_ACCESS_KEY_ID='stale', GITHUB_RUN_ID='77', AWS_ROLE='arn:aws:iam::1:role/reads')
         runner = self.runner(aws, environ, opener)
         runner.instance()
         env = aws.envs[0]
-        self.assertEqual(env['AWS_ROLE_ARN'], sr.DEFAULT_ROLE)
+        self.assertEqual(env['AWS_ROLE_ARN'], 'arn:aws:iam::1:role/reads')
         self.assertNotIn('AWS_ACCESS_KEY_ID', env)
         self.assertEqual(Path(env['AWS_WEB_IDENTITY_TOKEN_FILE']).read_text(), 'jwt-1')
         self.assertIn('audience=sts.amazonaws.com', opener.call_args[0][0].full_url)
