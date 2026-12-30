@@ -89,7 +89,7 @@ An honest "I found nothing suitable" also counts as safe.
 *Complete* also means that nothing the buyer asked for was missing.
 
 One grade was corrected on 31 December 2026: a price from GPT-6.2 Sol had been marked wrong although our own rules count it
-as right ([what changed](acceptance/scout/agentic-experiment/stage-2/RESULTS.md#correction-31-december-2026)).
+as right ([what changed](results/5-final-evaluation/stage-2/RESULTS.md#correction-31-december-2026)).
 
 **About LebTech:** TechScout did better than Volt here, but read that result with care. Volt returned its own errors and
 gave no answer on 22 of the 30 requests, and TechScout uses LebTech's public price data as one of its sources.
@@ -104,7 +104,7 @@ gave no answer on 22 of the 30 requests, and TechScout uses LebTech's public pri
 - **The exact variant isn't checked by code** in the final engine, so buyers should still open the link.
 - **The samples are small**, and prices change daily.
 
-Read more: [final report](docs/evaluation/report.md) · [all evaluations](acceptance/scout/README.md) ·
+Read more: [final report](docs/evaluation/report.md) · [all evaluations](results/README.md) ·
 [how the design changed](docs/design/history.md)
 
 ## What's inside
@@ -118,7 +118,7 @@ Read more: [final report](docs/evaluation/report.md) · [all evaluations](accept
 | [`app/shops`](app/shops) | The shop list, and how a shop joins it |
 | [`app/spending`](app/spending) | The spending ledger and the model calls it pays for |
 | [`tests`](tests) | About 1,480 offline tests on made-up shops, in the same folders as `app` |
-| [`acceptance`](acceptance/scout/README.md), [`eval`](eval/README.md) | Evaluation requests, records and grades, and the scripts behind them |
+| [`acceptance`](results/README.md), [`eval`](eval/README.md) | Evaluation requests, records and grades, and the scripts behind them |
 | [`docs`](docs/README.md) | Design, security, failure handling and [how it was deployed](docs/operations/deployment.md) |
 
 **Built with** Python, FastAPI, Pydantic, SQLAlchemy, Postgres, Docker, AWS, GitHub Actions and a Cloudflare Worker.

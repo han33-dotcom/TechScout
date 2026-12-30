@@ -7,9 +7,9 @@ with the other arms. It exists to show, with numbers, where rules alone fail: va
 Arabizi, and variant judgement.
 
     python eval/rules_baseline.py run --snapshot var/scout-catalog \
-        --requests acceptance/scout/requests/eval-20.json acceptance/scout/requests/holdout-20.json \
-        --out acceptance/scout/eval-289/rules-baseline
-    python eval/rules_baseline.py validate acceptance/scout/eval-289/rules-baseline/*-rules-baseline.json
+        --requests results/questions/eval-20.json results/questions/holdout-20.json \
+        --out results/2-first-engine-test/rules-baseline
+    python eval/rules_baseline.py validate results/2-first-engine-test/rules-baseline/*-rules-baseline.json
 
 The rules, in order (each one is deliberately plain; see eval/rules_baseline.md):
 

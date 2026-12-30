@@ -31,7 +31,7 @@ still fails is dropped. In the final evaluation, 16 of 78 answered messages need
 
 We built a version with no model: it matches the words of a request to listing titles and returns the cheapest match. On
 20 new requests it got **0 right**, against 17 for our first model-based engine, on the same catalogue
-([tables](../../acceptance/scout/eval-289/grades/tables.md#holdout-20-fresh-the-headline)).
+([tables](../../results/2-first-engine-test/grades/tables.md#holdout-20-fresh-the-headline)).
 
 | The buyer asked for | The rules returned | What was missing |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Each of these could get its own rule, but the next request would need another on
 
 Mixing the two the wrong way failed as well. In one early design, code chose which listings to open and the model only
 filled in fixed steps. It passed 5 of 20 requests, against 16 when the same model chose for itself
-([results](../../acceptance/scout/eval-20/results.md#totals)).
+([results](../../results/1-choosing-a-design/results.md#totals)).
 
 ## Why the checks moved to the end
 
@@ -67,7 +67,7 @@ the buyer can undo it. On the 18 new conversations that followed, it kept up wit
 ## What it changed: one request, two answers
 
 A buyer asked, in Arabizi, which is better in Lebanon, the Lenovo LOQ 15 or the ASUS TUF A15: new, at most $1,000, with
-both prices. This is request S18 of the [final evaluation](../../acceptance/scout/agentic-experiment/stage-2/RESULTS.md).
+both prices. This is request S18 of the [final evaluation](../../results/5-final-evaluation/stage-2/RESULTS.md).
 
 | | The same model on its own | TechScout |
 | --- | --- | --- |
@@ -81,11 +81,11 @@ the first check, so here the model kept to the rule by itself; code didn't have 
 
 **It also shows the cost.** The model on its own found a suitable Lenovo at $840 that TechScout missed. That is the
 pattern of the whole evaluation: TechScout made a wrong claim on 1 of 30 requests against 7 for the same model alone, but
-giving more complete answers was not shown ([strict results](../../acceptance/scout/agentic-experiment/stage-2/strict.md)).
+giving more complete answers was not shown ([strict results](../../results/5-final-evaluation/stage-2/strict.md)).
 The two also differed in tools and effort, so the gap belongs to the whole design, not to the checks alone.
 
-Transcripts: [the model on its own](../../acceptance/scout/agentic-experiment/stage-2/transcripts/codex_sol/S18-1.json) and
-[TechScout](../../acceptance/scout/agentic-experiment/stage-2/transcripts/agentic/S18.json).
+Transcripts: [the model on its own](../../results/5-final-evaluation/stage-2/transcripts/codex_sol/S18-1.json) and
+[TechScout](../../results/5-final-evaluation/stage-2/transcripts/agentic/S18.json).
 
 ## Where the checks fall short
 

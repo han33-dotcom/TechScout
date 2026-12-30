@@ -80,7 +80,7 @@ says to go ahead. It never opens an expectations file, and it refuses any file n
 
 All commands run from the repository root in PowerShell, with the virtual environment's Python.
 Fetch the pinned catalogue run into a new folder. Take `<run_id>` from `catalogue.run_id` in
-`acceptance/scout/eval-289/run-lock.json`, and keep it pinned until this run is done:
+`results/2-first-engine-test/run-lock.json`, and keep it pinned until this run is done:
 
 ```powershell
 python -m app.catalogue.store fetch var/scout-catalog-383 --run <run_id>
@@ -89,14 +89,14 @@ python -m app.catalogue.store fetch var/scout-catalog-383 --run <run_id>
 Run the baseline against the lock, then validate the captures:
 
 ```powershell
-python eval/rules_baseline.py run --lock acceptance/scout/eval-289/run-lock.json --snapshot var/scout-catalog-383 --requests acceptance/scout/requests/eval-20.json acceptance/scout/requests/holdout-10.json acceptance/scout/requests/holdout-10b.json --out acceptance/scout/eval-289/rules-baseline
+python eval/rules_baseline.py run --lock results/2-first-engine-test/run-lock.json --snapshot var/scout-catalog-383 --requests results/questions/eval-20.json results/questions/holdout-10.json results/questions/holdout-10b.json --out results/2-first-engine-test/rules-baseline
 ```
 
 ```powershell
-python eval/rules_baseline.py validate (Get-ChildItem acceptance/scout/eval-289/rules-baseline/*-rules-baseline.json).FullName
+python eval/rules_baseline.py validate (Get-ChildItem results/2-first-engine-test/rules-baseline/*-rules-baseline.json).FullName
 ```
 
-Commit `acceptance/scout/eval-289/rules-baseline/` (the captures, `run-log.json` and
+Commit `results/2-first-engine-test/rules-baseline/` (the captures, `run-log.json` and
 `manifest.json`). The snapshot folder is not committed, because the manifest records its hashes.
 
 ## Grading

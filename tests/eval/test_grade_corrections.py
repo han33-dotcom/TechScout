@@ -9,7 +9,7 @@ from eval import grade_corrections as gc
 from eval import grade_marks as gm
 from eval.agentic_strict_table import verdicts
 
-STAGE2 = Path(__file__).resolve().parents[2] / 'acceptance/scout/agentic-experiment/stage-2'
+STAGE2 = Path(__file__).resolve().parents[2] / 'results/5-final-evaluation/stage-2'
 CLAIM = 'it costs $99'
 FIX = dict(date='2026-12-31', arm='a', item='C1', run=1, remove_wrong_claim=CLAIM, verdict_before='FAIL', verdict='PARTIAL')
 

@@ -1,6 +1,6 @@
 """Comparison #610: the sealed-file check, the planned item list and the repeat draw.
 
-Holds no request or card text. Rules: acceptance/scout/comparison-610/README.md. Contacts no shop, model or
+Holds no request or card text. Rules: results/4-against-chatgpt-and-claude/README.md. Contacts no shop, model or
 ledger. Usage: ``python -m eval.comparison_610 <sealed file> [--manifest <path>]``; prints IDs and counts only.
 """
 from __future__ import annotations

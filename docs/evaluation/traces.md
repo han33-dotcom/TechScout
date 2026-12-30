@@ -2,19 +2,19 @@
 
 A trace follows one answer from the buyer's message to the grade: what the model did, what code checked, what the buyer
 saw, and what it cost. This page follows one good answer and one bad one from TechScout's
-[final evaluation](../../acceptance/scout/agentic-experiment/stage-2/RESULTS.md) on 5 December 2026.
+[final evaluation](../../results/5-final-evaluation/stage-2/RESULTS.md) on 5 December 2026.
 
 Both can be printed from the saved records, offline and without keys:
 
 ```text
-python -m eval.agentic_trace acceptance/scout/agentic-experiment/stage-2 agentic C02
-python -m eval.agentic_trace acceptance/scout/agentic-experiment/stage-2 agentic S06
+python -m eval.agentic_trace results/5-final-evaluation/stage-2 agentic C02
+python -m eval.agentic_trace results/5-final-evaluation/stage-2 agentic S06
 ```
 
 ## A good answer: C02, a conversation of five messages
 
 A parent wants a laptop for a child starting computer science. They allow used laptops in the second message and change
-their mind in the fourth ([transcript](../../acceptance/scout/agentic-experiment/stage-2/transcripts/agentic/C02.json)).
+their mind in the fourth ([transcript](../../results/5-final-evaluation/stage-2/transcripts/agentic/C02.json)).
 
 | The buyer says | What the model did | What code did | Time | Cost |
 | --- | --- | --- | ---: | ---: |
@@ -32,7 +32,7 @@ that turn.
 ## A bad answer: S06, a single question
 
 "I'm on Android (Pixel 8). Here in Lebanon, should I get the Samsung Galaxy Buds3 Pro or the Sony WF-1000XM5? Max $250.
-Prices for both please." ([transcript](../../acceptance/scout/agentic-experiment/stage-2/transcripts/agentic/S06.json))
+Prices for both please." ([transcript](../../results/5-final-evaluation/stage-2/transcripts/agentic/S06.json))
 
 | Step | What happened |
 | --- | --- |

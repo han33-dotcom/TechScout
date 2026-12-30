@@ -235,8 +235,8 @@ class ContractTests(Base):
     def test_evaluation_text_reads_the_frozen_files_only_for_matching(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / 'acceptance/scout/requests').mkdir(parents=True)
-            (root / 'acceptance/scout/requests/eval-20.json').write_text('{"x": "Shop.Example"}', encoding='utf-8')
+            (root / 'results/questions').mkdir(parents=True)
+            (root / 'results/questions/eval-20.json').write_text('{"x": "Shop.Example"}', encoding='utf-8')
             self.assertIn('shop.example', adm.evaluation_text(root))
 
 

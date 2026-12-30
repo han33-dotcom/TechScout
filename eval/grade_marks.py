@@ -1,6 +1,6 @@
 """Comparison #612: what a grader marks, the blind dossier it marks, and what code makes of the marks.
 
-Graders mark facts (acceptance/scout/rubric-comparison.md). Code derives the verdict and each pick's goodness by the
+Graders mark facts (results/grading-guides/rubric-comparison.md). Code derives the verdict and each pick's goodness by the
 rules of comparison #610, and checks what it can itself: whether a pick's link opened, whether two stated prices are
 within 1%, and whether a quoted claim is in the reply. Contacts no shop, model or ledger.
 """

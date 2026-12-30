@@ -50,7 +50,7 @@ from eval import grade_links as gl  # noqa: E402
 from eval.live_check_sample import wilson  # noqa: E402
 
 Stop = c611.Stop
-MANIFEST = ROOT / 'acceptance/scout/comparison-610/manifest.json'
+MANIFEST = ROOT / 'results/4-against-chatgpt-and-claude/manifest.json'
 CASES = ROOT / 'eval/cli_rules_cases_613.json'
 SEND_TRIES = c611.SEND_TRIES
 COUNTED = {'ok', 'error', 'empty', 'timeout', 'wrong_model'}

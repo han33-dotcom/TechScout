@@ -215,7 +215,7 @@ class SheetTests(unittest.TestCase):
 
     def test_terms_cover_the_289_requests(self):
         """Request files only; no expectations file is read."""
-        req_dir = ROOT / 'acceptance' / 'scout' / 'requests'
+        req_dir = ROOT / 'results' / 'questions'
         requests = cap.load_request_files([req_dir / f for f in ('eval-20.json', 'holdout-10.json', 'holdout-10b.json')])
         terms = json.loads((ROOT / 'eval' / 'competitors' / 'onesouq-terms-289.json').read_text(encoding='utf-8'))['terms']
         self.assertEqual(len(requests), 40)
@@ -231,7 +231,7 @@ class SheetTests(unittest.TestCase):
         import sys
         sys.path.insert(0, str(ROOT))
         from eval import grade_blind
-        reqs = grade_blind.load_requests([ROOT / 'acceptance' / 'scout' / 'requests' / 'development.json'])
+        reqs = grade_blind.load_requests([ROOT / 'results' / 'questions' / 'development.json'])
         answers = grade_blind.load_captures(sorted(glob.glob(str(ROOT / 'eval' / 'competitors' / 'dry-run' / '*.json'))),
                                             reqs)
         self.assertEqual(len(answers), 8)

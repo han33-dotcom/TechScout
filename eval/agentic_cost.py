@@ -1,6 +1,6 @@
 """Time and money per item and per safe answer in the Agentic engine's evaluation (#614), from committed files.
 
-    python -m eval.agentic_cost [--out acceptance/scout/agentic-experiment/cost.md]
+    python -m eval.agentic_cost [--out results/5-final-evaluation/cost.md]
 
 Reads each stage's ``transcripts/`` (send and reply times, the Agentic engine's ``cost_usd`` per turn and its check
 rounds, the apps' web searches) and its ``grades.json`` and ``sealed-items.json`` (safe and strict PASS, resolved as in
@@ -30,7 +30,7 @@ from eval.agentic_stage1_table import ARMS, NAMES  # noqa: E402
 from eval.agentic_strict_table import verdicts  # noqa: E402
 from eval.grade_corrections import read_rows  # noqa: E402
 
-BASE = ROOT / 'acceptance' / 'scout' / 'agentic-experiment'
+BASE = ROOT / 'results' / '5-final-evaluation'
 # Copied from the records, not computed here:
 METERED = {'stage-1': Decimal('2.98'),   # stage-1/RESULTS.md, "Timing and money": the experiment's metered spending
            'stage-2': Decimal('6.17')}   # stage-2/RESULTS.md, "Timing and money"

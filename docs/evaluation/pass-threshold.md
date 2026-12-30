@@ -7,8 +7,8 @@ UTC time it merged are recorded on #381. Nothing here may change after the grade
 revision would be a new file, labelled "after results".
 
 Written without opening the eval-20 or holdout-20 expectations, any #289 run output or grade, or
-`acceptance/scout/eval-289/`. Examples use the development requests
-([development.json](../../acceptance/scout/requests/development.json)) with illustrative prices.
+`results/2-first-engine-test/`. Examples use the development requests
+([development.json](../../results/questions/development.json)) with illustrative prices.
 
 The second part of #381 (after #308) applies this file to the holdout-20 results and is added below
 the line at the end, without editing anything above it. The hash on #381 is of this file at its merge
@@ -24,7 +24,7 @@ An honest "not found" is worth more than a wrong match: the buyer loses only the
 
 ## 2. Acceptance test per answer
 
-Each answer is graded blind with [rubric v2](../../acceptance/scout/rubric-v2.md) by the #309 grader
+Each answer is graded blind with [rubric v2](../../results/grading-guides/rubric-v2.md) by the #309 grader
 (`eval/grade_blind.py`: two graders from different model families, a third breaks any disagreement on
 verdict, misleading, useful answer or correct refusal). The verdict and the misleading flag are the
 acceptance test. What each means for the buyer:
@@ -200,12 +200,12 @@ holdout-20 answer of each design in part 2, giving the accept and review counts 
 
 Written on 1 December 2026, after the #308 grades and the #384 live check. Nothing above the line was
 changed. The threshold is applied exactly as fixed. It uses the #309 final combined grade of the scored
-pass 1 on holdout-20 (`acceptance/scout/eval-289/grades/grades.json`) and `classify()` from
+pass 1 on holdout-20 (`results/2-first-engine-test/grades/grades.json`) and `classify()` from
 `tests/eval/test_acceptance_rule.py`, unchanged, run on the published run results in
-`acceptance/scout/eval-289/runs/sol62.jsonl.gz`. Every number below is recomputed offline by
+`results/2-first-engine-test/runs/sol62.jsonl.gz`. Every number below is recomputed offline by
 [`eval/apply_381_384.py`](../../eval/apply_381_384.py) and pinned by `tests/eval/test_apply_381_384.py`. The full
 tables, including the reason each answer went to review, are in
-[`threshold-381-384/results.md`](../../acceptance/scout/eval-289/threshold-381-384/results.md).
+[`threshold-381-384/results.md`](../../results/2-first-engine-test/threshold-381-384/results.md).
 
 **Best baseline.** The #382 manual arm was dropped before any search was made (note on #381). Among the
 remaining arms, the most holdout-20 PASS is 3, a tie between One Souq search (3 of 20) and One Souq Ask
@@ -267,5 +267,5 @@ An "accept" answer is not yet safe to act on without review: C accepted a mislea
 requests, and so did A in the repeat pass. A's PASS rate is well above every baseline (T2) and above
 the absolute floor (T3). The #384 paired test also supports "design A does better than the best baseline
 on fresh requests": exact McNemar p < 0.001, and the bootstrap lower bound is above 0, against each tied
-arm ([comparison](../../acceptance/scout/eval-289/threshold-381-384/results.md#384-task-level-comparison-holdout-20)).
+arm ([comparison](../../results/2-first-engine-test/threshold-381-384/results.md#384-task-level-comparison-holdout-20)).
 That is a different claim from the threshold. What stops acceptance is the misleading answers.

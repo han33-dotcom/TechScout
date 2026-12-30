@@ -7,16 +7,16 @@ The rules-only arm answered the same 40 requests as the holdout evaluation ([#28
 snapshot (run `20261130T105604Z-20de33`). It matches request words to listings and then takes the cheapest
 listing, with no model. The method is in [`eval/rules_baseline.md`](../../eval/rules_baseline.md#method). Its
 answers were graded blind in one pool with every other arm ([#460](https://github.com/han33-dotcom/TechScout/pull/460))
-against [rubric v2](../../acceptance/scout/rubric-v2.md).
+against [rubric v2](../../results/grading-guides/rubric-v2.md).
 
 Sources, all committed:
 
 - Captures, `run-log.json` (what the rules read and how many listings survived each filter) and `manifest.json`:
-  [`acceptance/scout/eval-289/rules-baseline/`](../../acceptance/scout/eval-289/rules-baseline/).
-- Final grades and grader notes: [`acceptance/scout/eval-289/grades/grades.json`](../../acceptance/scout/eval-289/grades/grades.json),
-  per-arm tables in [`tables.md`](../../acceptance/scout/eval-289/grades/tables.md).
+  [`results/2-first-engine-test/rules-baseline/`](../../results/2-first-engine-test/rules-baseline/).
+- Final grades and grader notes: [`results/2-first-engine-test/grades/grades.json`](../../results/2-first-engine-test/grades/grades.json),
+  per-arm tables in [`tables.md`](../../results/2-first-engine-test/grades/tables.md).
 - Request types: the `entry`, `language` and `condition_opt_in` fields and the pass rule in the expectations
-  files under [`acceptance/scout/requests/`](../../acceptance/scout/requests/). These were read after all
+  files under [`results/questions/`](../../results/questions/). These were read after all
   scored runs and captures had finished.
 - The catalogue rows quoted below come from the pinned snapshot. Each file's SHA-256 matches the one recorded in
   `manifest.json`. The snapshot itself is not committed.

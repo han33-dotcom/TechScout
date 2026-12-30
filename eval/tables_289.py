@@ -6,7 +6,7 @@ were never captured (One Souq Ask AI H19 and H20 hit the site's daily limit) are
 captured, never counted as failures. An answer that was captured but not graded (a stopped run)
 is reported as ungraded.
 
-    python eval/tables_289.py acceptance/scout/eval-289/grades/grades.json --out acceptance/scout/eval-289/grades
+    python eval/tables_289.py results/2-first-engine-test/grades/grades.json --out results/2-first-engine-test/grades
 """
 from __future__ import annotations
 

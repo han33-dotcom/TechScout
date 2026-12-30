@@ -12,7 +12,7 @@ import unittest
 from eval import agentic_trace as tr
 
 ROOT = Path(__file__).resolve().parents[2]
-STAGE2 = ROOT / 'acceptance' / 'scout' / 'agentic-experiment' / 'stage-2'
+STAGE2 = ROOT / 'results' / '5-final-evaluation' / 'stage-2'
 
 
 def made_up(tmp: Path) -> Path:

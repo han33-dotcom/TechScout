@@ -37,7 +37,7 @@ The engine's own page is in [`app/engine`](../app/engine/README.md).
 | [Reproduce](evaluation/reproduce.md) | How to rebuild the result tables, offline |
 | [Price study](evaluation/price-study/20261130T105604Z-20de33.md) | The full table behind the price differences |
 
-The requests, answers and grades are in the [evidence index](../acceptance/scout/README.md).
+The requests, answers and grades are in the [evidence index](../results/README.md).
 
 ## [`operations/`](operations): how it was run
 

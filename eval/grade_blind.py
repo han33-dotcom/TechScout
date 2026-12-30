@@ -1,14 +1,14 @@
 """Blind grading of buyer answers with two graders from different model families (#309).
 
 One pool, one dossier per answer: TechScout run records (the format eval/run_scout.py writes, or the
-#272 `{"model", "arm", "id", "record"}` lines in acceptance/scout/eval-20/runs/) and competitor
+#272 `{"model", "arm", "id", "record"}` lines in results/1-choosing-a-design/runs/) and competitor
 captures (the A1 format, validated by eval/competitors/capture.py). Each dossier holds the buyer's
 request, the reply, the offers shown and the evidence a grader needs, including the page passages a claim
 rests on and the variant's SKU (#478; see the passages() budget below). System, model, design, prompt
 versions, run ids and any wording that names TechScout, ChatGPT, Claude or One Souq are removed.
 Dossiers get random ids and a random order from a seed that is recorded only after grading.
 
-Two graders grade every dossier independently against acceptance/scout/rubric-v2.md and the case
+Two graders grade every dossier independently against results/grading-guides/rubric-v2.md and the case
 (entry type and pass rule) from the expectations file. Where they disagree on the verdict,
 "misleading", "useful answer" or "correct refusal", a third grader from a third model family grades
 the dossier on its own and its grade stands. Code, not a grader, applies the 120-second limit and
@@ -17,7 +17,7 @@ measures time and cost. Every model call is reserved and settled in the shared l
     python eval/grade_blind.py estimate --runs RUNS... [--captures FILES...] --requests FILE... --expectations FILE...
     python eval/grade_blind.py grade    --runs RUNS... [--captures FILES...] --requests FILE... --expectations FILE... \
         --out DIR --max-usd 6
-    python eval/grade_blind.py compare  --grades DIR/grades.json --original acceptance/scout/eval-20/grades.json --out DIR
+    python eval/grade_blind.py compare  --grades DIR/grades.json --original results/1-choosing-a-design/grades.json --out DIR
 
 Never pass an expectations file that is still locked (the holdout files before their runs finish).
 """
@@ -50,7 +50,7 @@ if str(ROOT) not in sys.path:
 
 from eval.competitors import capture as capture_format  # noqa: E402
 
-RUBRIC = ROOT / 'acceptance' / 'scout' / 'rubric-v2.md'
+RUBRIC = ROOT / 'results' / 'grading-guides' / 'rubric-v2.md'
 LIMIT_SECONDS = Decimal(120)
 MAX_DOSSIER_CHARS = 36_000
 HITS_SHOWN = 25

@@ -41,7 +41,7 @@ from eval import grade_blind as gb  # noqa: E402
 from eval import grade_links as gl  # noqa: E402
 from eval import grade_marks as gm  # noqa: E402
 
-RUBRIC = ROOT / 'acceptance' / 'scout' / 'rubric-comparison.md'
+RUBRIC = ROOT / 'results' / 'grading-guides' / 'rubric-comparison.md'
 PLAN_USD = Decimal(80)
 # The routes of #309. Rates are USD per million tokens at each pinned provider, read from OpenRouter's endpoint list on
 # 3 Dec 2026: Gemini costs twice what it did on 29 Nov.

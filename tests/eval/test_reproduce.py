@@ -61,7 +61,7 @@ class Reproduce(unittest.TestCase):
     def test_a_changed_count_in_a_table_is_a_diff(self):
         check = rp.BY_NAME['289-tables']
         copy_committed(check, self.tmp)
-        table = self.tmp / 'acceptance/scout/eval-289/grades/tables.md'
+        table = self.tmp / 'results/2-first-engine-test/grades/tables.md'
         alter(table, '17 (0.64-0.95)', '18 (0.64-0.95)')     # Scout Loop's holdout PASS count
         code, log = self.run_checks(['289-tables'], committed_root=self.tmp)
         self.assertEqual(code, 1, log)
@@ -72,7 +72,7 @@ class Reproduce(unittest.TestCase):
     def test_a_changed_number_in_a_results_page_is_a_diff(self):
         check = rp.BY_NAME['stage-2-results']
         copy_committed(check, self.tmp)
-        alter(self.tmp / 'acceptance/scout/agentic-experiment/stage-2/RESULTS.md', '| 8 | 1 | 0.0391 |',
+        alter(self.tmp / 'results/5-final-evaluation/stage-2/RESULTS.md', '| 8 | 1 | 0.0391 |',
               '| 8 | 1 | 0.0931 |')
         code, log = self.run_checks(['stage-2-results'], committed_root=self.tmp)
         self.assertEqual(code, 1, log)

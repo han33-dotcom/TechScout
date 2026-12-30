@@ -35,9 +35,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-E289 = 'acceptance/scout/eval-289'
-C610 = 'acceptance/scout/comparison-610'
-AGX = 'acceptance/scout/agentic-experiment'
+E289 = 'results/2-first-engine-test'
+C610 = 'results/4-against-chatgpt-and-claude'
+AGX = 'results/5-final-evaluation'
 OFFLINE_ENV_DROP = ('TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT', 'TECHSCOUT_CATALOG_URL',
                     'OPENROUTER_API_KEY', 'TEST_DATABASE_URL')
 
@@ -221,9 +221,9 @@ CHECKS = [
            ('strict-rescore.json', f'{E289}/strict-rescore/strict-rescore.json')]),
     Check('388-constraint', '#388 latency, usage and USD per PASS from the run records',
           'python eval/constraint_388.py --out DIR', build_constraint,
-          [('records-analysis.md', 'acceptance/scout/constraint/records-analysis.md'),
-           ('records-analysis.json', 'acceptance/scout/constraint/records-analysis.json'),
-           ('records-runs.jsonl', 'acceptance/scout/constraint/records-runs.jsonl')]),
+          [('records-analysis.md', 'results/3-cost-and-speed/records-analysis.md'),
+           ('records-analysis.json', 'results/3-cost-and-speed/records-analysis.json'),
+           ('records-runs.jsonl', 'results/3-cost-and-speed/records-runs.jsonl')]),
     Check('610-comparison', 'Sealed comparison #610: every table, from the grades and the sealed items',
           f'python -m eval.grade_tables DIR --items {C610}/comparison-610.json  (DIR holds a copy of grades.json)',
           build_610, [('tables.md', f'{C610}/grades/tables.md'), ('results.json', f'{C610}/grades/results.json')]),
