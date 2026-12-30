@@ -74,7 +74,7 @@ any write method, and the GitHub reader test checks every `gh` call is a GET.
 | `other_alerts` | Whole-run alerts (`shop_id` null: deadline, budget) and alerts for shops no longer in the directory |
 | `not_in_directory` | Shops the runs recorded that the directory no longer lists |
 
-Example (from the offline fixtures in `tests/test_overview.py`; one shop shown):
+Example (from the offline fixtures in `tests/web/test_overview.py`; one shop shown):
 
 ```json
 {
@@ -259,7 +259,7 @@ Without the ledger (no setting, no connection, another campaign in the database)
 ## Tests
 
 ```text
-python -m unittest discover -s tests -p "test_overview.py" -v
+python -m unittest tests.web.test_overview -v
 ```
 
 Offline: a synthetic directory, catalogue store (SQLite), ledger (SQLite, or the disposable

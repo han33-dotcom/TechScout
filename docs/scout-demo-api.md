@@ -114,7 +114,7 @@ itself, and the page offers "Try again". Conversations untouched for 30 days are
 
 ### Example
 
-A first message, then a follow-up (the shapes `tests/test_scout_conversation_api.py` checks; values shortened):
+A first message, then a follow-up (the shapes `tests/web/test_chat.py` checks; values shortened):
 
 ```http
 POST /api/conversations

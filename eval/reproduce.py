@@ -295,9 +295,9 @@ def run(names: list[str], out: Path, committed_root: Path = ROOT, stream=sys.std
 # -------------------------------------------------------------------------------------- failure cases --
 
 FAILURE_TESTS = (
-    ('A3', 'tests.test_agentic_failures.CheckerRefusesTests',
+    ('A3', 'tests.engine.test_failures.CheckerRefusesTests',
      'the checker refuses a draft three times: failed picks are dropped, the checked one stays'),
-    ('H1', 'tests.test_agentic_failures.PageFailureTests',
+    ('H1', 'tests.engine.test_failures.PageFailureTests',
      'a timeout after tools spent money, then "try again": each call booked once, no card, the next turn works'),
 )
 
@@ -306,9 +306,8 @@ def failure_cases(stream=sys.stdout) -> int:
     """Failure Matrix rows A3 and H1 (docs/failure-matrix.md), through their own offline tests."""
     import unittest
     from unittest import mock
-    for p in (ROOT, ROOT / 'tests'):
-        if str(p) not in sys.path:
-            sys.path.insert(0, str(p))
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
     keys = {k: '' for k in OFFLINE_ENV_DROP if k != 'TEST_DATABASE_URL'}
     bad = 0
     with mock.patch.dict(os.environ, keys):

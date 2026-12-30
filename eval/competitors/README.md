@@ -18,7 +18,7 @@ the arm is recorded as `sign-in required` and the run moves on.
 ## Files
 
 - `capture.py`: the A1 format, its validator, the reply helper and the Lebanese-shop evidence rule.
-  It never opens a network connection. Tests: `tests/test_competitor_capture.py`.
+  It never opens a network connection. Tests: `tests/eval/test_competitor_capture.py`.
 - `dry-run/`: the 8 captures from the dry run on development requests D08 and D04, with 2 screenshots.
 - Day 2: captures go to `acceptance/scout/eval-289/competitors/<request_id>-<system>.json`, and
   screenshots go to `acceptance/scout/eval-289/competitors/screenshots/`.

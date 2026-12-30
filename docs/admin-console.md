@@ -19,7 +19,7 @@ leads a stranger to a sign-in that refuses them.
 Code: [`app/web/admin.py`](../app/web/admin.py), mounted by `create_app` in
 [`app/web/server.py`](../app/web/server.py). Data: [`app/web/overview.py`](../app/web/overview.py)
 ([shapes](overview-data.md)) and the shop history table (`catalog.shop_events`).
-Tests: [`tests/test_admin_console.py`](../tests/test_admin_console.py). Threats T14–T18 and residual risk R14
+Tests: [`tests/web/test_admin.py`](../tests/web/test_admin.py). Threats T14–T18 and residual risk R14
 are in the [threat model](threat-model.md).
 
 ## What it shows
@@ -156,7 +156,7 @@ server refuses to start.
 ## Tests
 
 ```text
-python -m unittest discover -s tests -p test_admin_console.py -v
+python -m unittest tests.web.test_admin -v
 ```
 
 These are offline tests: GitHub is a fake HTTP function and the data sources are fixtures. They cover:

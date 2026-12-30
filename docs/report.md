@@ -209,12 +209,12 @@ state at the real interface ends in a correct result or a recoverable error.
 **Evidence.**
 - **Contracts.** Scout's four tools and the Agentic engine's tools, with parameters, returns, errors, limits and what
   code checks; the conversation API; and state and memory scope (what a conversation keeps between turns)
-  ([tool contracts](tool-contracts.md)). [`tests/test_tool_contracts.py`](../tests/test_tool_contracts.py) and [`tests/test_agentic_contracts.py`](../tests/test_agentic_contracts.py) check the tables against the tool definitions in the code; each fails when the doc and
+  ([tool contracts](tool-contracts.md)). [`tests/engine/test_tool_contracts.py`](../tests/engine/test_tool_contracts.py) and [`tests/engine/test_engine_contracts.py`](../tests/engine/test_engine_contracts.py) check the tables against the tool definitions in the code; each fails when the doc and
   the code disagree.
 - **At the interface.** Offline tests drive the TechScout page's API: a malformed model reply is retried and then
   answered honestly with no offer card; a stale catalogue price is replaced by the page's price with its read time, or
   the offer is left unconfirmed ([tested at the interface](tool-contracts.md#tested-at-the-interface),
-  `tests/test_scout_interface.py`, [`tests/test_agentic_interface.py`](../tests/test_agentic_interface.py) for the Agentic engine: a malformed final answer, a stale catalogue price, a quote not on any page and a pick over the maximum, each checked on what the buyer sees, the saved conversation and the ledger. These tests found a real bug: a final answer with no message let its picks through unchecked (a stale USD 99.00 shown although the page said USD 42.00); it is fixed and the test now guards it). The Scout cases were also shown by hand on the running page.
+  `tests/test_scout_interface.py`, [`tests/engine/test_interface.py`](../tests/engine/test_interface.py) for the Agentic engine: a malformed final answer, a stale catalogue price, a quote not on any page and a pick over the maximum, each checked on what the buyer sees, the saved conversation and the ledger. These tests found a real bug: a final answer with no message let its picks through unchecked (a stale USD 99.00 shown although the page said USD 42.00); it is fixed and the test now guards it). The Scout cases were also shown by hand on the running page.
 
 ## 7. Traces and diagnosis
 
@@ -260,8 +260,8 @@ correct.
 - **Failure Matrix** with expected and actual behaviour, retries or fallback, the buyer-visible result and final state
   for each row: shop timeout, HTTP 429, robots refusal, bot challenge, a changed page with no price, provider timeout,
   invalid model output, insufficient credits, placeholder price, stale snapshot, run deadline, a refresh stopped
-  mid-way, the conversation's failures, and the Agentic engine's (rows A1-A5: LebTech down or slow, web search failing, three checker refusals, the 75 s and 120 s limits, a page that will not open; `tests/test_agentic_failures.py`) ([Failure Matrix](failure-matrix.md),
-  `tests/test_failure_matrix.py`).
+  mid-way, the conversation's failures, and the Agentic engine's (rows A1-A5: LebTech down or slow, web search failing, three checker refusals, the 75 s and 120 s limits, a page that will not open; `tests/engine/test_failures.py`) ([Failure Matrix](failure-matrix.md),
+  `tests/reading/test_failure_matrix.py`).
 - **Harder variations, final state verified.** For the Agentic engine: a timeout after tools have spent money, then "try again" (each call booked once, no card, the next turn works). For Scout: a provider that times out after part of the work (each model call booked
   once in the ledger, no zero and no duplicate) and a catalogue refresh killed mid-shop (each listing once, the last good
   snapshot unchanged). Two sub-cases failed when first written and were fixed (#408, #409)
@@ -276,7 +276,7 @@ records show the protected action stayed blocked while honest use still works.
 - **Threat model.** Trust boundaries, assets and protected actions (no purchase, no account, no address; reading only
   reviewed shops; spending only within the ledger), each threat linked to the code that stops it and its tests
   ([threat model](threat-model.md)), including the Agentic engine's new surfaces: web search results, LebTech data and
-  pages outside the directory (threats T30-T39 with an attack test, an honest twin and a load-bearing check each in [`tests/test_agentic_threats.py`](../tests/test_agentic_threats.py). These tests found three real gaps, all fixed on 5 Dec after the evaluation: a number quoted from a review could pass as the checked price; a seller outside the directory could become the recommendation; and a failed web search could use up the turn's money).
+  pages outside the directory (threats T30-T39 with an attack test, an honest twin and a load-bearing check each in [`tests/engine/test_threats.py`](../tests/engine/test_threats.py). These tests found three real gaps, all fixed on 5 Dec after the evaluation: a number quoted from a review could pass as the checked price; a seller outside the directory could become the recommendation; and a failed web search could use up the turn's money).
 - **Tests on safe fixtures.** Injected shop text, buyer links to internal addresses (`127.0.0.1`, `169.254.169.254`,
   `file:`), robots-refused and cart paths, sellers outside the directory, spend past the ledger limit, cross-site
   posts. Each attack test checks the saved record and the state outside the run (requests that reached the shops,

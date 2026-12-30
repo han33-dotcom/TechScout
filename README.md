@@ -113,7 +113,7 @@ Read more: [final report](docs/report.md) · [all evaluations](acceptance/scout/
 | [`app/catalogue`](app/catalogue) | The daily catalogue: refresh, storage, search and repair |
 | [`app/shops`](app/shops) | The shop list, and how a shop joins it |
 | [`app/spending`](app/spending) | The spending ledger and the model calls it pays for |
-| [`tests`](tests) | About 1,570 offline tests on made-up shops |
+| [`tests`](tests) | About 1,480 offline tests on made-up shops, in the same folders as `app` |
 | [`acceptance`](acceptance/scout/README.md), [`eval`](eval/README.md) | Evaluation requests, records and grades, and the scripts behind them |
 | [`docs`](docs/README.md) | Design, security, failure handling and [how it was deployed](docs/deployment.md) |
 
@@ -126,7 +126,7 @@ You need Python 3.11, and no keys or accounts:
 
 ```sh
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests     # a few minutes
+python -m unittest discover -s tests -t .     # a few minutes
 python eval/reproduce.py                 # rebuilds the result tables and compares them with the saved ones
 ```
 

@@ -48,7 +48,7 @@ The repository files this replaced (`config/scout-shops.json`, `config/shop-admi
 | `TECHSCOUT_SHOPS_FILE=<file>` | That exact file, whatever the source: an evaluation run reads the directory exported with its lock |
 
 Offline tests use synthetic directories and never read the database: the suite clears the catalogue login
-(`tests/test_offline_guard.py`). Opening the shared ledger reads no directory; the daily catalogue cap is worked out
+(`tests/test_offline.py`). Opening the shared ledger reads no directory; the daily catalogue cap is worked out
 when catalogue reads are first booked.
 
 ## Commands

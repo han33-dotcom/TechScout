@@ -4,7 +4,7 @@ A no-model arm for criteria 3 and 4: the same 40 requests (eval-20 and holdout-2
 pinned catalogue snapshot as the #289 runs, answered by keyword match and then the cheapest
 listing. It shows, with numbers, where rules alone fail. The code is
 [`rules_baseline.py`](rules_baseline.py) and the tests are
-[`tests/test_rules_baseline.py`](../tests/test_rules_baseline.py). It makes no model call and opens no
+[`tests/eval/test_rules_baseline.py`](../tests/eval/test_rules_baseline.py). It makes no model call and opens no
 network connection, and it changes no scout code.
 
 ## Method
