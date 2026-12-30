@@ -1,0 +1,16 @@
+{
+ "note": "Grades corrected after publication. grades.json keeps every grade as it was given; the tables are built with these corrections applied (eval/grade_corrections.py).",
+ "corrections": [
+  {
+   "date": "2026-12-31",
+   "arm": "codex_sol",
+   "item": "C02",
+   "run": 1,
+   "remove_wrong_claim": "CompuWorld Lebanon lists it at US$688.50",
+   "rule": "A price within 1% of the page's is right (rubric-comparison.md). The page says USD 695.00: the difference is 0.94%. The first grader noted this and wrote 'Let me remove this!', but the claim stayed in both graders' marks.",
+   "verdict_before": "FAIL",
+   "verdict": "PARTIAL",
+   "how": "Without the claim the two graders differ: one gives PARTIAL, the other still FAIL for card rule C1, with no reason given. The rules send that to a third grader, which can't be run any more, so the answer is counted as PARTIAL, in this arm's favour."
+  }
+ ]
+}

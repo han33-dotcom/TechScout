@@ -95,8 +95,9 @@ def build_610(out: Path) -> None:
 
 def _stage_inputs(stage: int):
     from eval import grade_marks as gm
+    from eval.grade_corrections import read_rows
     items = gm.load_items(ROOT / AGX / f'stage-{stage}' / 'sealed-items.json')
-    rows = json.loads((ROOT / AGX / f'stage-{stage}' / 'grades.json').read_text(encoding='utf-8'))['rows']
+    rows = read_rows(ROOT / AGX / f'stage-{stage}' / 'grades.json')
     return rows, items
 
 

@@ -28,6 +28,7 @@ if str(ROOT) not in sys.path:
 from eval import grade_marks as gm  # noqa: E402
 from eval.agentic_stage1_table import ARMS, NAMES  # noqa: E402
 from eval.agentic_strict_table import verdicts  # noqa: E402
+from eval.grade_corrections import read_rows  # noqa: E402
 
 BASE = ROOT / 'acceptance' / 'scout' / 'agentic-experiment'
 # Copied from the records, not computed here:
@@ -91,7 +92,7 @@ def arm_numbers(transcripts: list[dict]) -> dict:
 
 def outcomes(stage_dir: Path) -> dict:
     items = gm.load_items(stage_dir / 'sealed-items.json')
-    rows = json.loads((stage_dir / 'grades.json').read_text(encoding='utf-8'))['rows']
+    rows = read_rows(stage_dir / 'grades.json')
     ways, _, _ = verdicts(rows, items)
     no = ways['no']
     return {a: dict(n=sum(k[0] == a for k in no), safe=sum(v in ('PASS', 'PARTIAL') for k, v in no.items() if k[0] == a),

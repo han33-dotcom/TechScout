@@ -18,7 +18,6 @@ its wrong claims are not counted, because no final grade lists them.
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 import sys
 
@@ -29,6 +28,7 @@ if str(ROOT) not in sys.path:
 from eval import grade_marks as gm  # noqa: E402
 from eval import grade_tables as gt  # noqa: E402
 from eval.agentic_stage1_table import ARMS, NAMES  # noqa: E402
+from eval.grade_corrections import note as corrected, read_rows  # noqa: E402
 from eval.live_check_sample import mcnemar_exact, paired_bootstrap, wilson  # noqa: E402
 
 ALPHA = 0.05
@@ -168,11 +168,13 @@ def report(rows: list[dict], items: dict, title: str, note: str = '') -> str:
 def build(stage_dir: Path) -> str:
     stage_dir = Path(stage_dir)
     items = gm.load_items(stage_dir / 'sealed-items.json')
-    rows = json.loads((stage_dir / 'grades.json').read_text(encoding='utf-8'))['rows']
+    rows = read_rows(stage_dir / 'grades.json')
     name = stage_dir.name.replace('stage-', 'stage ')
     note = ('Stage 1 allowed no claim at all (PROTOCOL.md); strict PASS was to be reported and decided the stage 2 '
             'trigger, with no test.') if stage_dir.name == 'stage-1' else ''
-    return report(rows, items, f"Agentic engine evaluation, {name}", note)
+    text = report(rows, items, f"Agentic engine evaluation, {name}", note)
+    said = corrected(stage_dir / 'grades.json')
+    return f'{text}\n{said}\n' if said else text
 
 
 def main(argv=None) -> int:

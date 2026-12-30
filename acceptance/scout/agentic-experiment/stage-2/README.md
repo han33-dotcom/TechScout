@@ -43,8 +43,9 @@ fixed driver (`bf6da22`). Results: [RESULTS.md](RESULTS.md).
 
 **Four items went past the 60-minute limit** (C03, C04, S07, S08). Without them (26 items), the test reaches the same
 conclusion against all five arms, both ways of counting. The experiment was safe on 25 of the 26 items, against
-GPT-6.2 Sol 18, GPT-6 Luna 15, GPT-6.1 Terra 14, Claude Fable 8 and LebTech 4. The smallest margin is against Sol:
-7 against 0, Holm p 0.016, difference +27% (+12% to +46%).
+GPT-6.2 Sol 19, GPT-6 Luna 15, GPT-6.1 Terra 14, Claude Fable 8 and LebTech 4. The smallest margin is against Sol:
+6 against 0, Holm p 0.031, difference +23% (+8% to +38%). (Sol's figures include the
+[correction of 31 December 2026](RESULTS.md#correction-31-december-2026); before it: 18, 7 against 0, p 0.016.)
 
 ## Reproducing the tables
 

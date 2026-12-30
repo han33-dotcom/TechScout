@@ -72,12 +72,12 @@ class Reproduce(unittest.TestCase):
     def test_a_changed_number_in_a_results_page_is_a_diff(self):
         check = rp.BY_NAME['stage-2-results']
         copy_committed(check, self.tmp)
-        alter(self.tmp / 'acceptance/scout/agentic-experiment/stage-2/RESULTS.md', '| 9 | 1 | 0.0215 |',
-              '| 9 | 1 | 0.0125 |')
+        alter(self.tmp / 'acceptance/scout/agentic-experiment/stage-2/RESULTS.md', '| 8 | 1 | 0.0391 |',
+              '| 8 | 1 | 0.0931 |')
         code, log = self.run_checks(['stage-2-results'], committed_root=self.tmp)
         self.assertEqual(code, 1, log)
         self.assertIn('DIFF stage-2-results', log)
-        self.assertIn('not in the committed page: | GPT-6.2 Sol high | 9 | 1 | 0.0215 |', log)
+        self.assertIn('not in the committed page: | GPT-6.2 Sol high | 8 | 1 | 0.0391 |', log)
 
     def test_line_endings_alone_are_not_a_diff(self):
         check = rp.BY_NAME['stage-2-table']
