@@ -9,9 +9,6 @@ ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('demo_deploy', ROOT / 'ops' / 'aws-demo' / 'deploy.py')
 deploy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(deploy)
-lspec = importlib.util.spec_from_file_location('demo_load_check', ROOT / 'ops' / 'aws-demo' / 'load_check.py')
-load_check = importlib.util.module_from_spec(lspec)
-lspec.loader.exec_module(load_check)
 SCRIPT = (ROOT / 'ops' / 'aws-demo' / 'server-deploy.sh').read_text(encoding='utf-8')
 
 
@@ -119,30 +116,6 @@ class ServerScriptTest(unittest.TestCase):
     def test_it_waits_for_the_page_instead_of_sleeping(self):
         self.assertNotIn('sleep 5\n', SCRIPT)
         self.assertIn('= 401', SCRIPT)
-
-
-class LoadCheckTest(unittest.TestCase):
-    def test_docker_memory_figures(self):
-        self.assertEqual(load_check.megabytes('812.5MiB'), 812.5)
-        self.assertEqual(load_check.megabytes('1.5GiB'), 1536)
-        self.assertAlmostEqual(load_check.megabytes('512KiB'), 0.5)
-        with self.assertRaises(ValueError):
-            load_check.megabytes('lots')
-
-    def test_summary_splits_start_up_from_idle(self):
-        report = load_check.summary([(2, 900), (60, 1100), (130, 760), (200, 980)], 120, False, [])
-        self.assertIn('| Peak during start-up (first 120 s, catalogue load) | 1100 |', report)
-        self.assertIn('| Idle after start-up (lowest) | 760 |', report)
-        self.assertIn('| Headroom at peak | 400 |', report)
-        self.assertIn('within the limit', report)
-
-    def test_too_close_and_killed_are_called_out(self):
-        self.assertIn('too close', load_check.summary([(1, 1400)], 120, False, []))
-        self.assertIn('FAIL', load_check.summary([(1, 700)], 120, True, ['TECHSCOUT_DAY_USD=1']))
-
-    def test_the_env_file_must_live_outside_the_repository(self):
-        with self.assertRaises(SystemExit):
-            load_check.main(['--image', 'x', '--env-file', str(ROOT / 'demo.env')])
 
 
 if __name__ == '__main__':

@@ -119,7 +119,7 @@ flowchart LR
 | `TECHSCOUT_ADMIN_LOGINS`, `TECHSCOUT_GITHUB_APP_CLIENT_ID`, `TECHSCOUT_GITHUB_APP_CLIENT_SECRET` | `app/web/admin.py` (`admin_settings`) | Parameter Store secrets for the hosted TechScout page; your environment locally | No `/admin` (404). Only some of them: the server refuses to start. |
 | `GITHUB_TOKEN`, `GITHUB_REPOSITORY`, `CATALOG_HEALTH_ISSUE` | `app/catalogue/health.py`, repair agent | GitHub Actions; `CATALOG_HEALTH_ISSUE` is a repository variable | Alerts are printed, not posted. |
 | `CATALOG_REPAIR_ENABLED` | `catalog-repair.yml` | Repository variable | The repair agent runs only when dispatched by hand. |
-| `GITHUB_TOKEN` (Worker secret) | `ops/catalog-timer` | Set with `ops/catalog-timer/set-token.ps1`: fine-grained, this repository, Actions read and write, expiring | The timer cannot dispatch; GitHub's own crons are the backup. |
+| `GITHUB_TOKEN` (Worker secret) | `ops/catalog-timer` | Stored with `wrangler secret put`: fine-grained, this repository, Actions read and write, expiring | The timer cannot dispatch; GitHub's own crons are the backup. |
 
 The ordinary test suite needs none of these. It uses synthetic shops on `httpx2.MockTransport`, scripted
 models and SQLite fixtures; CI adds a disposable Postgres (`TEST_DATABASE_URL`).

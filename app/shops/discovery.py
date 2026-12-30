@@ -244,7 +244,7 @@ class CertificateLogs:
 
 
 class TeamSuggestions:
-    """Open issues labelled ``shop-suggestion`` (the issue template). Only web addresses are taken from them."""
+    """Open issues labelled ``shop-suggestion``. Only web addresses are taken from them."""
 
     def __init__(self, list_issues: Callable[[], list[dict]]):
         self.list_issues = list_issues

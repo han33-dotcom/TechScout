@@ -1,6 +1,5 @@
-# Outside timer for the catalogue's jobs (#372, #575). Deploy from this folder:
-#   npx --yes wrangler@4.162.0 deploy
-# The GitHub token is the Worker secret GITHUB_TOKEN, stored with set-token.ps1. Never put it here.
+# Outside timer for the catalogue's jobs (#372, #575). Deleted from Cloudflare on 28 Dec 2026 (README.md).
+# The GitHub token was the Worker secret GITHUB_TOKEN. Never put it here.
 name = "techscout-catalog-timer"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
