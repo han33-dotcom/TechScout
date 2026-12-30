@@ -42,7 +42,7 @@ Search results are only leads. An offer can be shown only if the shop's own page
 - **Price:** it must be within 1% of a price on the page. The buyer then sees the page's own price.
 - **Budget:** the page's price can't be over the buyer's maximum.
 - **Quotes:** every quote must really be on that page.
-- **Stock and condition:** "in stock" and "new" need evidence on the page. A used, refurbished or open-box item is
+- **Stock and condition:** "in stock" and "new" need evidence on the page, in text a visitor can see for stock. A used, refurbished or open-box item is
   recommended only if the buyer accepts one.
 - **Rejected products:** something the buyer turned down isn't recommended again.
 - **Shops:** a shop outside our reviewed list is never the recommendation. It can appear as a labelled near miss.

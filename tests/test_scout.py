@@ -1,5 +1,5 @@
 """Offline tests of what the engine reads with (app/scout): robots.txt, the safe web reader, the storefront readers,
-shop search, shop terms and the page index. It also holds the synthetic shops other test files share.
+shop search and the page index. It also holds the synthetic shops other test files share.
 
 The shops are served by httpx2.MockTransport: no network, no paid model calls.
 """
@@ -12,10 +12,9 @@ import httpx2
 
 from app.scout import robots
 from app.scout.catalog import ShopSearch, score, slug_title
-from app.scout.evidence import Evidence, contains_quote, product_text
+from app.scout.evidence import Evidence, product_text
 from app.scout.shops import Shop
 from app.scout.storefronts import Product, Shopify, Variant, WooCommerce, product_from_html
-from app.scout.terms import _checked, ShopTerms
 from app.scout.tools import Tools
 from app.scout.web import FetchError, SafeWeb
 
@@ -341,51 +340,7 @@ class ToolScopeTests(unittest.TestCase):
         self.assertEqual(ctx.exception.code, 'OUT_OF_DIRECTORY')
 
 
-class TermsTests(unittest.TestCase):
-    def test_terms_quotes_must_exist_and_contain_amounts(self):
-        collected = [dict(url='https://alpha.example/pages/shipping', text='Outside Beirut: $5. Prices include VAT.')]
-        terms = ShopTerms.model_validate(dict(
-            shop=0, notes='', addresses=[],
-            delivery=[dict(region='Outside Beirut', fee_usd='5', free_over_usd=None, quote='Outside Beirut: $5', page=0),
-                      dict(region='Beirut', fee_usd='2', free_over_usd=None, quote='Inside Beirut: $2', page=0),
-                      dict(region='All', fee_usd='7', free_over_usd=None, quote='Outside Beirut: $5', page=0)],
-            vat=dict(statement='included', quote='Prices include VAT', page=0)))
-        checked = _checked(terms, collected)
-        self.assertEqual([r['fee_usd'] for r in checked['delivery']], ['5'])
-        self.assertEqual(checked['vat']['statement'], 'included')
-        self.assertTrue(contains_quote('Delivery: “Outside Beirut” – $5', '"Outside Beirut" - $5'))
-
-
-if __name__ == '__main__':
-    unittest.main()
-
-
-class TermsAndIndexTests(unittest.TestCase):
-    def test_live_terms_keep_only_quotes_still_on_the_page(self):
-        import tempfile
-        from pathlib import Path
-        from app.scout import terms as terms_mod
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        stored = dict(status='ok', fetched_at='2026-11-27T10:00:00+00:00',
-                      delivery=[dict(region='Outside Beirut', fee_usd='5', free_over_usd=None,
-                                     quote='Outside Beirut: $5', url='https://alpha.example/pages/shipping'),
-                                dict(region='All Lebanon', fee_usd='2', free_over_usd=None,
-                                     quote='Flat $2 anywhere', url='https://alpha.example/pages/shipping')],
-                      vat=dict(statement='included', quote='All prices include VAT',
-                               url='https://alpha.example/pages/shipping'),
-                      addresses=[])
-        (Path(tmp.name) / 'alpha.json').write_text(json.dumps(stored), encoding='utf-8')
-        old = terms_mod.TERMS_DIR
-        terms_mod.TERMS_DIR = Path(tmp.name)
-        self.addCleanup(setattr, terms_mod, 'TERMS_DIR', old)
-        ev = Evidence()
-        out = terms_mod.live_terms(web(), ev, ALPHA)
-        # "Flat $2 anywhere" is no longer on the live page, so it is dropped; the others are re-observed now.
-        self.assertEqual([r['quote'] for r in out['delivery']], ['Outside Beirut: $5'])
-        self.assertEqual(out['vat']['statement'], 'included')
-        self.assertEqual(ev.get(out['delivery'][0]['obs']).observed_at, NOW)
-
+class IndexTests(unittest.TestCase):
     def test_sitemap_index_reads_product_urls_only(self):
         def sitemap_handler(request):
             path = request.url.path

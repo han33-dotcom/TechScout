@@ -1,10 +1,20 @@
 """What the buyer is shown is what the shop's page says: price, budget, stock and specs, and an undo that restores the
-list. Offline, on made-up pages; each case was accepted before 29 Dec 2026."""
+list. Offline, on made-up pages; each case was read wrongly before 29 Dec 2026, or 30 Dec for ReadPageTests and
+AmountTests."""
 from decimal import Decimal as D
 import unittest
 
-from app.agentic import lebtech, listing, verify
+import httpx2
+
+from app.agentic import agent, lebtech, listing, verify
+from app.scout.catalog import ShopSearch
+from app.scout.evidence import Evidence
+from app.scout.shops import Shop
+from app.scout.tools import Tools
+from app.scout.web import SafeWeb
 from test_agentic_threats import AgenticCase, final, honest_pick, honest_shops, opens, run_page_turn, SHOP
+from test_scout import PUBLIC
+from test_scout import isolate_catalogue_cache as setUpModule  # noqa: F401 - no real var/scout-catalog
 
 URL = 'https://shop.example.lb/p/phone-x'
 
@@ -106,6 +116,60 @@ class StockTests(unittest.TestCase):
                             ('متوفر', 'متوفر في المتجر')):
             with self.subTest(text):
                 self.assertEqual(self.quote(text, whole), [])
+
+
+class ReadPageTests(unittest.TestCase):
+    """Pages without product data, read by the real reader: only the page's text can prove a price or stock."""
+
+    def problems(self, body, quote=None, *, title='Lumen Mini', price='800'):
+        html = (f'<html><head><title>{title} | Demo</title></head><body><h1>{title}</h1><p>$800.00</p>{body}'
+                '<button>Add to cart</button></body></html>')
+
+        def shop_page(request):
+            if request.url.path == '/robots.txt':
+                return httpx2.Response(404)
+            return httpx2.Response(200, text=html, headers={'content-type': 'text/html'})
+        shop = Shop('demo', 'Demo Shop', 'https://demo.example', platform='html', currency='USD', provenance='test')
+        web = SafeWeb(transport=httpx2.MockTransport(shop_page), resolver=lambda host, port: [PUBLIC],
+                      sleep=lambda s: None, min_interval_s=0)
+        box = agent.Box(dict(list=listing.fresh(), turn=1), title, None, Tools(web, ShopSearch(web, [shop]), Evidence()))
+        url = 'https://demo.example/p/1'
+        self.assertNotIn('error', box.open_page(url))
+        quotes = [dict(claim='price', text='$800.00')] + ([dict(claim='stock', text=quote)] if quote else [])
+        draft = dict(message=f'{title} $800 at Demo Shop.', picks=[dict(
+            url=url, title=title, price=price, currency='USD', stock='in_stock' if quote else 'not_stated',
+            condition='not_stated', quotes=quotes)])
+        return verify.check(draft, box.pages, listing.fresh(), title)[0]
+
+    def test_stock_a_visitor_can_read_counts(self):
+        self.assertEqual(self.problems('<p>In stock</p>', 'In stock'), [])
+        self.assertEqual(self.problems('<p>In stock. Any questions?</p>', 'In stock'), [])
+
+    def test_stock_a_visitor_cannot_read_or_that_only_asks_is_no_proof(self):
+        for body, quote in (
+                ('<p style="display:none">In stock</p>', 'In stock'),
+                ('<p hidden>In stock</p><p>Sold out</p>', 'In stock'),
+                ('<div><span class="in-stock">In stock</span><span class="out-of-stock">Out of stock</span></div>', 'In stock'),
+                ('<h3>Is the Lumen Mini currently in stock?</h3>', 'currently in stock'),
+                ('<div class="faq"><p>Every item shown is in stock.</p></div>', 'Every item shown is in stock')):
+            with self.subTest(body):
+                self.assertIn('"in stock" needs the page', self.problems(body, quote)[0])
+
+    def test_a_number_in_the_name_is_not_the_price(self):
+        self.assertEqual(self.problems('', title='Lumen Phone 15'), [])       # it read "15 $" as USD 15
+        self.assertTrue(self.problems('', title='Lumen Phone 15', price='15'))
+
+
+class AmountTests(unittest.TestCase):
+    def test_the_dollar_sign_belongs_to_its_own_number(self):
+        for text, amounts in (('iPhone 15 $800', ['800']), ('Galaxy A55 $320.00', ['320.00']), ('Note 13 USD 180', ['180']),
+                              ('iPhone 15 $ 800 256GB', ['800']), ('AirPods Pro 3 $205', ['205']), ('$1,299', ['1299']),
+                              ('1299$ 256GB', ['1299']), ('450 USD 2 years warranty', ['450']), ('450$ 2 years', ['450']),
+                              ('was 500 $ now 450 $', ['500', '450']), ('829 USD 849 USD', ['829', '849']),
+                              ('up to 1000 dollars', ['1000']), ('100 دولار', ['100'])):
+            with self.subTest(text):
+                self.assertEqual([str(verify.money(m.group(1) or m.group(2)))
+                                  for m in verify.MONEY.finditer(listing.norm(text))], amounts)
 
 
 class SpecTests(unittest.TestCase):

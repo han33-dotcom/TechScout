@@ -123,7 +123,6 @@ class ToolResultFieldTests(unittest.TestCase):
 
     def test_search(self):
         found = self.tools.search('sony wh-ch520', None)
-        self.assertTrue(found['details'])
         self.check('fields:search', [found])
 
     def test_open_product_and_page(self):

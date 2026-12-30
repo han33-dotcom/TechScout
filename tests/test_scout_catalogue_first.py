@@ -75,23 +75,21 @@ class CatalogueFirstSearchTests(unittest.TestCase):
         w = web()
         search = search_in(folder, [ALPHA, BETA, GAMMA], w)
         tools = Tools(w, search, Evidence())
+        report = search.search('sony wh-ch520')
         out = tools.search('sony wh-ch520', None)
-        report = tools.searches[-1]
         self.assertGreater(w.requests, 0)
-        self.assertEqual(report['searched_live'], dict(alpha='stale', beta='missing'))
-        self.assertEqual(report['catalogue_shops'], 1)
+        self.assertEqual(report.no_fresh, dict(alpha='stale', beta='missing'))
+        self.assertEqual(report.sources, dict(alpha='live', beta='live', gamma='catalog'))
         self.assertEqual(out['searched_live'], ['alpha', 'beta'])
         # Alpha's hit is the live answer (USD 39 from its search), not the stale catalogue row (USD 99).
-        live_alpha = [h for h in report['top'] if h['shop'] == 'alpha']
-        self.assertEqual([h['price'] for h in live_alpha], ['39.00'])
+        self.assertEqual([h['price'] for h in out['hits'] if h['shop'] == 'Alpha Shop'], ['39.00'])
 
     def test_a_shop_without_live_search_keeps_its_older_file_and_is_named(self):
         folder = Folder(self).add('alpha', [CH520], age_h=1).add('gamma', [GAMMA_CH520], age_h=50)
         search = search_in(folder, [ALPHA, GAMMA])
-        tools = Tools(search.web, search, Evidence())
-        tools.search('sony wh-ch520', None)
-        self.assertEqual(tools.searches[-1]['older_catalogue'], dict(gamma='stale'))
-        self.assertIn('gamma', {h['shop'] for h in tools.searches[-1]['top']})
+        report = search.search('sony wh-ch520')
+        self.assertEqual((report.sources['gamma'], report.no_fresh), ('index', dict(gamma='stale')))
+        self.assertIn('gamma', {h.shop_id for h in report.hits})
 
     def test_live_first_ignores_the_catalogue(self):
         folder = Folder(self).add('alpha', [CH520], age_h=1)

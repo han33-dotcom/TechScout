@@ -137,8 +137,7 @@ class FakeTools:
         return object() if 'shop.lb' in url else None
 
     def search(self, query, shop_ids):
-        return dict(hits=[dict(shop='Shop LB', title='Phone X', price='395', url='https://shop.lb/p/phone-x')],
-                    details=['dropped'])
+        return dict(hits=[dict(shop='Shop LB', title='Phone X', price='395', url='https://shop.lb/p/phone-x')])
 
     def allow_link(self, url):
         self.allowed.append(url)
@@ -207,7 +206,6 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(state['cards'][0]['price'], '395')
         problems = json.loads(sent[2]['messages'][-1]['content'])['problems']
         self.assertTrue(any('not on the page' in p for p in problems))
-        self.assertNotIn('details', json.loads(sent[1]['messages'][-2]['content']))
         self.assertEqual(sent[0]['provider']['only'], ['openai'])
 
     def test_an_outside_seller_is_opened_once_and_labelled(self):

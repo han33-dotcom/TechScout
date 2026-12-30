@@ -208,7 +208,6 @@ def live_deps(store: Store, meter: Meter, key: str, web_reader, search, lebtech)
 
         def tools_factory():
             t = Tools(web_reader, search, Evidence())
-            t.attach_terms = False                      # listed prices only: no delivery terms are read
             t.deadline = time.monotonic() + agent.TURN_SECONDS
             return t
         return agent.Deps(model=model, web=web, tools_factory=tools_factory, lebtech=lebtech)

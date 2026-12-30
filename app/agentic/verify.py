@@ -44,8 +44,15 @@ IN_STOCK = re.compile(r'(in stock|available|متوفر|mawjoud|mawjud)', re.I)
 VAT_INCLUDED = re.compile(r'(vat\s*(?:incl\w*|included)|incl\w*\.?\s*(?:of\s*)?(?:11\s*%\s*)?vat|ttc\b|'
                           r'شامل\w*\s*(?:ال)?ضريبة|السعر\s*يشمل\s*(?:ال)?ضريبة)', re.I)
 VAT_WORDS = re.compile(r'\b(vat|tva|t\.v\.a)\b|ضريب|value[- ]added', re.I)
-MONEY = re.compile(r'(?:\$\s?|usd\s?)(\d[\d,]*(?:\.\d{1,2})?)|(\d[\d,]*(?:\.\d{1,2})?)\s?(?:\$|usd|dollars?|دولار|dolar)',
-                   re.I)
+# An amount in dollars. The sign belongs to the number it touches ("$800", "450$ 2 years"). With a space on both sides it
+# belongs to the number after it, unless that one counts something else or has its own sign ("450 USD 2 years"). So
+# "iPhone 15 $800" is 800, never 15.
+_AMOUNT = r'(\d[\d,]*(?:\.\d{1,2})?)'
+_COUNTS = (r'(?:gb|tb|mb|mah|wh|w|hz|mp|kg|g|cm|mm|in|inch(?:es)?|"|years?|yrs?|months?|days?|hours?|hrs?|pcs|pieces?|'
+           r'سن\w*|شهر\w*)(?!\w)')
+_ITS_NUMBER = r'\s\d[\d,]*(?:\.\d{1,2})?(?!\d|\s?(?:\$|usd)|[\s\-]?' + _COUNTS + ')'
+MONEY = re.compile(r'(?:\$|usd)\s?' + _AMOUNT + '|' + _AMOUNT + r'(?:(?:\$|usd)(?!\d)|\s(?:\$|usd)(?!\d|' + _ITS_NUMBER
+                   + r')|\s?(?:dollars?|دولار|dolar))', re.I)
 # A condition stated as a property of the product: a labelled row ("Condition: New", "الحالة: جديد") in its own data.
 CONDITION_ROW = re.compile(r'(?:condition|item condition|الحالة|حالة المنتج|el 7ale|7alet)\s*[:：\-–]?\s*'
                            r'(brand[- ]?new|new|used|pre-?owned|refurbished|renewed|open[- ]?box|like[- ]new|'
@@ -90,6 +97,11 @@ class Page:
     conditions: list[str] = field(default_factory=list)
     title: str = ''
     core: str = ''      # the product's own fields (title, description, variants), without menus or footers
+    shown: str | None = None      # what a visitor reads as a statement: no hidden text, questions or help blocks
+
+    @property
+    def said(self) -> str:
+        return self.text if self.shown is None else self.shown
 
 
 def key(url: str) -> str:
@@ -259,8 +271,9 @@ def _pick(i: int, p: dict, pages: dict[str, Page], lst: dict, alt: bool = False)
     if stock not in STOCKS:
         out.append(w + f'stock must be one of {STOCKS}; an out-of-stock listing is not a pick')
     elif stock == 'in_stock' and True not in page.available and not any(
-            IN_STOCK.search(t) and not denied(t, page.text) for t in by_claim.get('stock', [])):
-        out.append(w + '"in stock" needs the page: quote where it says so, or use not_stated. The page\'s own stock: '
+            IN_STOCK.search(t) and quoted(t, page.said) and not denied(t, page.said) for t in by_claim.get('stock', [])):
+        out.append(w + '"in stock" needs the page: quote where it says so to a visitor (not hidden text, a question or a help '
+                       'section), or use not_stated. The page\'s own stock: '
                    + (', '.join('in stock' if a else 'out of stock' for a in page.available if a is not None)
                       or 'not stated'))
     if page.available and all(a is False for a in page.available):

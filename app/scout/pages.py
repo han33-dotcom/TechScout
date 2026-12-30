@@ -1,4 +1,4 @@
-"""Turn a retailer HTML page into what the agent can read: text, links and structured data.
+"""Turn a retailer HTML page into what the agent can read: its text and structured data.
 
 Standard library only. Script and style bodies are dropped from the text, except
 ``application/ld+json`` blocks, which are parsed separately as schema.org data.
@@ -18,7 +18,6 @@ from dataclasses import dataclass, field
 from html.parser import HTMLParser
 import json
 import re
-from urllib.parse import urljoin, urlsplit
 
 BLOCK_TAGS = {'p', 'div', 'li', 'tr', 'br', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'section', 'article',
               'table', 'ul', 'ol', 'dd', 'dt', 'option', 'label', 'header', 'footer', 'td', 'th'}
@@ -49,7 +48,6 @@ class ParsedPage:
     text: str = ''
     visible_text: str = ''   # the text without what the page hides (see the module docstring)
     statement_text: str = ''  # visible_text without FAQ, accordion and help blocks (see the module docstring)
-    links: list[tuple[str, str]] = field(default_factory=list)  # (absolute url, anchor text)
     jsonld: list[dict] = field(default_factory=list)
     meta: dict[str, str] = field(default_factory=dict)
 
@@ -62,7 +60,6 @@ class _Parser(HTMLParser):
         self._ld: list[str] | None = None
         self._in_title = False
         self._chunks: list[str] = []
-        self._link: tuple[str, list[str]] | None = None
         self._open: list[dict] = []     # open elements, to tell what the page shows
         self._vis: list[str] = []       # chunks of visible text
         self._hidden = 0                # open hidden elements
@@ -146,10 +143,6 @@ class _Parser(HTMLParser):
             key = (a.get('property') or a.get('name') or a.get('itemprop') or '').lower()
             if key and a.get('content') and len(self.out.meta) < 80:
                 self.out.meta.setdefault(key, a['content'][:400])
-        if tag == 'a' and a.get('href'):
-            href = urljoin(self.base, a['href'])
-            if href.startswith('https://'):
-                self._link = (href.split('#')[0], [])
         if tag in BLOCK_TAGS:
             self._chunks.append('\n')
             self._add_vis('\n')
@@ -173,12 +166,6 @@ class _Parser(HTMLParser):
             return
         if tag == 'title':
             self._in_title = False
-        if tag == 'a' and self._link is not None:
-            href, words = self._link
-            label = ' '.join(''.join(words).split())[:120]
-            if len(self.out.links) < 600:
-                self.out.links.append((href, label))
-            self._link = None
         if tag in BLOCK_TAGS:
             self._chunks.append('\n')
             self._add_vis('\n')
@@ -195,8 +182,6 @@ class _Parser(HTMLParser):
             self.out.title += data
         self._chunks.append(data)
         self._add_vis('' if self._hidden else data)
-        if self._link is not None:
-            self._link[1].append(data)
 
 
 def parse_html(html: str, base_url: str) -> ParsedPage:
@@ -260,41 +245,3 @@ def schema_value(value) -> str:
     if isinstance(value, dict):
         value = value.get('@id') or value.get('name') or ''
     return str(value or '').rstrip('/').rsplit('/', 1)[-1]
-
-
-def snippets(text: str, terms: list[str], *, width: int = 220, limit: int = 12) -> list[dict]:
-    """Passages around each search term, with character offsets into ``text``."""
-    hits, seen = [], set()
-    lowered = text.lower()
-    for term in terms:
-        term = term.strip().lower()
-        if not term or len(term) > 80:
-            continue
-        start = 0
-        while len(hits) < limit:
-            i = lowered.find(term, start)
-            if i < 0:
-                break
-            a, b = max(0, i - width // 2), min(len(text), i + len(term) + width // 2)
-            key = a // max(1, width // 2)
-            if key not in seen:
-                seen.add(key)
-                hits.append(dict(offset=a, term=term, text=text[a:b].replace('\n', ' | ')))
-            start = i + len(term)
-    return hits
-
-
-def same_site_links(page: ParsedPage, url: str, *, pattern: str | None = None, limit: int = 40) -> list[dict]:
-    host = urlsplit(url).hostname
-    rx = re.compile(pattern, re.IGNORECASE) if pattern else None
-    out, seen = [], set()
-    for href, label in page.links:
-        if urlsplit(href).hostname != host or href in seen:
-            continue
-        if rx and not (rx.search(href) or rx.search(label)):
-            continue
-        seen.add(href)
-        out.append(dict(url=href, text=label))
-        if len(out) >= limit:
-            break
-    return out

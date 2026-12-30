@@ -41,7 +41,7 @@ the calls of one reply together, six threads at most, and sends each result back
 | Tool | Required | Optional | Returns | Errors |
 | --- | --- | --- | --- | --- |
 | `update_list` | `changes` | | `results` (per change: `field`, `applied`, `reason`) and the new `list`. Each change has `field` (one of `listing.FIELDS`), `op` (`set`, `add`, `remove`, or `undo`, which restores the field's value from before its last change), `value` and `quote`. At most 10 changes a call. | A change is refused, with its reason, when its quote is not in the buyer's current message word for word, a number in the value is not in the quote, the amount is in Lebanese pounds (never converted), the field or condition is unknown, or the text is too long. The list is unchanged for that change. |
-| `search_catalogue` | `query` | | The catalogue search of the reviewed shops ([`Tools.search`](#toolssearch)): `hits` with shop, title, price, stock and URL, as leads. The pre-opened `details` are removed, so every page is opened with `open_page`. | `empty_query` for a query under 2 characters. Shops that fail are listed in `failed_shops`. |
+| `search_catalogue` | `query` | | The catalogue search of the reviewed shops ([`Tools.search`](#toolssearch)): `hits` with shop, title, price, stock and URL, as leads. Every page is opened with `open_page`. | `empty_query` for a query under 2 characters. Shops that fail are listed in `failed_shops`. |
 | `search_lebtech` | `query` | `category`, `max_price_usd` | LebTech's `search_products`, market `LB`: `source`, `result` (text, at most 7,000 characters), `cut`. Leads only. | `write a short product query`, `category must be one of ...`, `lebtech_unavailable` (with the exception type), `lebtech_error`, `lebtech_tool_error`. Over the turn's LebTech limit: `LebTech limit reached for this turn`. |
 | `get_product_prices` | `product` | | LebTech: every shop with this exact product in stock, cheapest first, with each shop's own link. Same shape as `search_lebtech`. | As `search_lebtech`. |
 | `cheapest_in_category` | `category` | `max_price_usd`, `brand` | LebTech: the cheapest products in stock in a category. Same shape. | As `search_lebtech`. |
@@ -97,7 +97,8 @@ Code checks every `final_answer`, with no model. A pick fails when:
 - its price is not within 1% of a price the page states (`verify.page_prices`). A price that passes is replaced by the
   page's own (`verify.settle`), which is what the budget is compared with and what the card shows;
 - its price is over the buyer's hard maximum (`max_usd`), or it is in Lebanese pounds against a dollar maximum;
-- it says `in_stock` without the page saying so, or the page says out of stock;
+- it says `in_stock` without the page saying so to a visitor (hidden text, a question or a help section is no proof), or
+  the page says out of stock;
 - it says `new` without the product's own data saying so, or the page marks it used, refurbished or open box;
 - it is used, refurbished or open box and the list is new only;
 - the buyer set it aside (`rejected`);
@@ -155,7 +156,8 @@ without structured data.
 
 ### `Tools.search`
 
-`search_catalogue` calls it, and removes `details` from what the model gets.
+`search_catalogue` calls it. After answering, it reads the pages of the three strongest hits (at most 10 s), so that
+opening one of them next needs no wait.
 
 **Validation.** The query has its whitespace collapsed and is cut to 120 characters. A query shorter than two
 characters returns `empty_query` and no request is sent. Trial shops and disabled shops are never searched.
@@ -181,7 +183,6 @@ Hits are ranked on one scale, and at most 15 are returned.
 | `searched_live` | list of shop ids | Optional. Shops asked live because they had no fresh catalogue snapshot. |
 | `hits` | list | Leads: `shop`, `title`, `price` (Decimal string or null), `cur`, `in_stock`, `url`. |
 | `note` | string | "Leads only..." A hit's price is never evidence. |
-| `details` | list | Up to three of the strongest hits, opened in this run within 10 s: compact products with `obs` `P<n>`, `variants` (at most 12) and `description` (at most 400 characters). |
 <!-- /fields -->
 
 A hit's price is a lead: the shop's page may state another one, and only an opened page can back a pick.
@@ -221,7 +222,6 @@ A hit's price is a lead: the shop's page may state another one, and only an open
 | `variants` | list | Product only. At most 40: `variant_id`, `title`, `options`, `price` and `compare_at` (Decimal strings or null), `currency`, `available`, `stock_text`, `sku`, `url`, and `condition` when published. |
 | `description` | string | Product only. At most 1,500 characters of the shop's description, as data. |
 | `extra` | object | Optional, product only. Platform extras the reader kept. |
-| `shop_terms` | object | Optional, product only. The shop's delivery and VAT terms, re-read once per run. The engine switches it off (`attach_terms = False`). |
 | `note`, `text` | strings | Page only. "No structured product data; read the text." and the first 3,500 characters of the page text. A repeat open of a URL already read in this run (product or page) returns the same observation, and its `note` says nothing was requested again ([#409](https://github.com/han33-dotcom/TechScout/issues/409)). |
 <!-- /fields -->
 

@@ -169,7 +169,7 @@ as catalogue entries grow.
   the job posts a `catch_up_budget` alert. Until [#538](https://github.com/han33-dotcom/TechScout/issues/538) the catch-up scope was a one-time
   `catalogue:catch-up` of 100,000 (about 75,600 left on 1 Dec); its usage stays in the ledger as history.
 
-  The maintenance budget (300 fetches and 30 minutes a day) stays reserved for the shop-terms job.
+  The maintenance budget (300 fetches and 30 minutes a day) is a separate scope, used by the repair agent.
 - **Per-shop limits across traffic.** Every client counts booked reads in its per-minute and per-run
   source limits. A read counts for a shop when its `source` is the scout shop ID (or its landing
   shop is). Catalogue bookings in turn count every client's in-flight and last-minute reads of the

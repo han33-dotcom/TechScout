@@ -50,6 +50,9 @@ class OpenOnceTests(unittest.TestCase):
         """Requests other than robots.txt, by (host, path)."""
         return Counter({k: v for k, v in self.seen.items() if k[1] != '/robots.txt'})
 
+    def products_read(self) -> int:
+        return sum(self.evidence.get(f'P{i}') is not None for i in range(1, 10))
+
     def open(self, url: str) -> dict:
         return self.tools.open(url)
 
@@ -63,16 +66,15 @@ class OpenOnceTests(unittest.TestCase):
         self.assertEqual(second['variants'], first['variants'])
         self.assertIn('nothing was requested again', second['note'])
         self.assertNotIn('note', first)
-        self.assertEqual(len(self.evidence.products()), 1)   # no second observation of the same product
+        self.assertEqual(self.products_read(), 1)   # no second observation of the same product
 
     def test_a_product_the_search_pre_opened_is_not_read_again(self):
-        found = self.tools.search('sony wh-ch520', None)
-        pre = next(d for d in found['details'] if d['url'].split('?')[0] == PRODUCT)
+        self.tools.search('sony wh-ch520', None)
         before = self.requests()
         self.assertEqual(before[('alpha.example', PRODUCT_JS)], 1)
         again = self.open(PRODUCT)
         self.assertEqual(self.requests(), before)
-        self.assertEqual(again['obs'], pre['obs'])
+        self.assertIn('Already read in this run', again['note'])
 
     def test_a_query_string_does_not_make_a_new_read(self):
         first = self.open(PRODUCT)
@@ -87,7 +89,7 @@ class OpenOnceTests(unittest.TestCase):
         self.assertEqual(obs[0], obs[1])
         self.assertTrue(obs[0].startswith('P'))
         self.assertEqual(self.requests()[('alpha.example', PRODUCT_JS)], 1)
-        self.assertEqual(len(self.evidence.products()), 1)
+        self.assertEqual(self.products_read(), 1)
 
     def test_a_page_without_product_data_is_read_once_and_keeps_its_text(self):
         first = self.open('https://alpha.example/')
@@ -103,7 +105,7 @@ class OpenOnceTests(unittest.TestCase):
         self.open(PRODUCT)
         ipad = self.open('https://gamma.example/p/ipad')
         self.assertEqual(self.requests()[('gamma.example', '/p/ipad')], 1)
-        self.assertEqual(len(self.evidence.products()), 2)
+        self.assertEqual(self.products_read(), 2)
         self.assertNotEqual(ipad['obs'], 'P1')
 
 
