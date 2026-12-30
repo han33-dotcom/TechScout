@@ -141,7 +141,7 @@ Variable names keep their history. Two are worth knowing:
 - `TECHSCOUT_DEMO_PASSCODE`, `TECHSCOUT_DEMO_ORIGIN` and `TECHSCOUT_DEMO_BIND` configure **the TechScout page**;
   "demo" is its old name.
 - `TECHSCOUT_INFERENCE_CONFIG` is the **path** to the inference file; `TECHSCOUT_INFERENCE_JSON` holds the file's
-  **content**, which the hosted page writes to a runtime file at start-up. They are not duplicates.
+  **content**, which the repair workflow writes to a file. They are not duplicates.
 
 ## Writing rules
 

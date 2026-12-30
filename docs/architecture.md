@@ -114,7 +114,6 @@ flowchart LR
 | `TECHSCOUT_CATALOG_MAX_AGE_HOURS` | `app/scout/catalog.py` | Optional, for an evaluation window | 36 hours. |
 | `TECHSCOUT_UCP_PROFILE_URL` | `app/scout/storefronts.py` | Optional | The jsDelivr address of `config/ucp-agent-profile.json`. |
 | `TECHSCOUT_DEMO_BIND`, `PORT`, `TECHSCOUT_DEMO_ORIGIN`, `TECHSCOUT_DEMO_PASSCODE` | `app/scout/server.py` (`settings`) | `ops/aws-demo/server-deploy.sh` and Parameter Store for the [hosted demo](deployment.md) | `127.0.0.1:8010`, no passcode. Off loopback the server refuses to start without an origin and a passcode of 12+ characters. |
-| `TECHSCOUT_INFERENCE_JSON` (demo) | `app/scout/server.py` (`write_inference`) | Parameter Store secret for the hosted TechScout page | `var/inference.json` or `TECHSCOUT_INFERENCE_CONFIG` is used. |
 | `TECHSCOUT_CONVERSATIONS_DIR` | `app/scout/conversation_store.py` | Optional | `var/scout-conversations/`. |
 | `TECHSCOUT_DAY_USD` | `app/scout/conversation_api.py` | Optional: the page's spending cap per UTC day | USD 5. |
 | `TECHSCOUT_ADMIN_LOGINS`, `TECHSCOUT_GITHUB_APP_CLIENT_ID`, `TECHSCOUT_GITHUB_APP_CLIENT_SECRET` | `app/scout/admin.py` (`admin_settings`) | Parameter Store secrets for the hosted TechScout page; your environment locally | No `/admin` (404). Only some of them: the server refuses to start. |
@@ -142,7 +141,7 @@ models and SQLite fixtures; CI adds a disposable Postgres (`TEST_DATABASE_URL`).
 
 ## The Agentic engine
 
-`AgenticTurns` is the conversation API's turn runner, so the limits, lanes, Stop, saving and the day's spend stay the
+`AgenticTurns` is the conversation API's turn runner, so the queue, limits, Stop, saving and the day's spend stay the
 API's. Its evaluation is stage 2 of [#614](https://github.com/han33-dotcom/TechScout/issues/614)
 ([results](../acceptance/scout/agentic-experiment/stage-2/RESULTS.md)). Every tool, its errors, the limits, the checks
 and the state are in [tool-contracts.md](tool-contracts.md#the-agentic-engines-tools).
@@ -170,4 +169,4 @@ flowchart LR
 
 ## The buyer's route
 
-The buyer types on the chat page. Each message is one turn in the search lane. The page shows "searching", then "writing". The model updates the buyer's list from their words, searches, opens shop pages and drafts its answer; code checks the draft and sends back what fails. The buyer then sees the reply, numbered cards (picks first, then alternatives labelled with why they do not fit), links it could not check, an optional question and the list line, which says what changed and "say undo". Each card links to the shop's own page, where the buyer buys. If the turn fails, the buyer sees "The search couldn't finish just now. Try again." and can type again; nothing from the failed turn is kept. The next message can refer to earlier cards ("the second one"); any claim about them needs the page opened again. The tests of this route are in [tool-contracts.md](tool-contracts.md#tested-at-the-interface).
+The buyer types on the chat page. Each message is one turn, and the server runs one turn at a time. The page shows how long it has been searching. The model updates the buyer's list from their words, searches, opens shop pages and drafts its answer; code checks the draft and sends back what fails. The buyer then sees the reply, numbered cards (picks first, then alternatives labelled with why they do not fit), links it could not check, an optional question and the list line, which says what changed and "say undo". Each card links to the shop's own page, where the buyer buys. Stop ends the turn before its next step. If the turn fails, the buyer sees "The search couldn't finish just now. Try again." and can type again; nothing from the failed turn is kept. The next message can refer to earlier cards ("the second one"); any claim about them needs the page opened again. The tests of this route are in [tool-contracts.md](tool-contracts.md#tested-at-the-interface).

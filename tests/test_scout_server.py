@@ -1,6 +1,5 @@
 """The page's server (app/scout/server.py): what it serves, who may ask, its settings and its start-up. Offline: the
 conversation service is a fake or never used, and no shop, model, ledger or catalogue is contacted."""
-import json
 import os
 from pathlib import Path
 import tempfile
@@ -58,7 +57,7 @@ class PageTests(PageCase):
 
     def test_the_retired_single_search_routes_are_gone(self):
         client = self.client()
-        for path in ('/api/saved', '/api/offers', '/api/runs/scout-x'):
+        for path in ('/api/saved', '/api/offers', '/api/runs/scout-x', '/api/health'):
             self.assertEqual(client.get(path).status_code, 404, path)
 
 
@@ -79,7 +78,7 @@ class AccessTests(PageCase):
 
     def test_passcode_is_required_on_every_route(self):
         client = self.client(passcode=self.PASSCODE)
-        for path in ('/', '/api/conversations', '/api/health'):
+        for path in ('/', '/api/conversations'):
             refused = client.get(path)
             self.assertEqual(refused.status_code, 401, path)
             self.assertTrue(refused.headers['www-authenticate'].startswith('Basic '))
@@ -110,48 +109,6 @@ class AccessTests(PageCase):
         for bad in ('demo.example.org', 'https://a.example/path', 'https://user@a.example', 'ftp://a.example'):
             with self.assertRaises(ValueError, msg=bad):
                 server.public_origin_parts(bad)
-
-    def test_inference_secret_is_written_to_a_runtime_file(self):
-        environ = {}
-        self.assertIsNone(server.write_inference(environ, self.tmp))
-        environ = {'TECHSCOUT_INFERENCE_JSON': '{"route": "example/model"}'}
-        path = server.write_inference(environ, self.tmp)
-        self.assertEqual(json.loads(path.read_text(encoding='utf-8')), {'route': 'example/model'})
-        self.assertEqual(environ['TECHSCOUT_INFERENCE_CONFIG'], str(path))
-        with self.assertRaises(ValueError):
-            server.write_inference({'TECHSCOUT_INFERENCE_JSON': 'not json'}, self.tmp)
-
-
-class MemoryStatusTests(unittest.TestCase):
-    """The team console's server status names the container's memory, so memory during a search can be read on the
-    server without AWS access (#593 task 6.3)."""
-
-    def folder(self, files):
-        from pathlib import Path
-        from tempfile import TemporaryDirectory
-        tmp = TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        for name, text in files.items():
-            path = Path(tmp.name) / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding='ascii')
-        return Path(tmp.name)
-
-    def test_the_containers_own_counters_in_megabytes(self):
-        from app.scout.server import memory_status
-        mb = 2**20
-        v2 = self.folder({'memory.current': f'{405 * mb}\n', 'memory.peak': f'{916 * mb}\n',
-                          'memory.max': f'{1500 * mb}\n'})
-        self.assertEqual(memory_status(v2), dict(now_mb=405, peak_mb=916, limit_mb=1500))
-        v1 = self.folder({'memory/memory.usage_in_bytes': str(300 * mb), 'memory/memory.max_usage_in_bytes':
-                          str(700 * mb), 'memory/memory.limit_in_bytes': str(2**62)})
-        self.assertEqual(memory_status(v1), dict(now_mb=300, peak_mb=700, limit_mb=None))   # no cap
-        uncapped = self.folder({'memory.current': str(10 * mb), 'memory.max': 'max\n'})
-        self.assertEqual(memory_status(uncapped), dict(now_mb=10, peak_mb=None, limit_mb=None))
-
-    def test_a_laptop_has_no_such_counters(self):
-        from app.scout.server import memory_status
-        self.assertIsNone(memory_status(self.folder({})))
 
 
 class WarmShops:

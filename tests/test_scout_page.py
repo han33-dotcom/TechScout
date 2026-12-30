@@ -96,7 +96,7 @@ def state(*messages, **extra):
     turn = max((m['turn'] for m in messages), default=0)
     return dict(dict(id='c1', version=3, status='idle', can_write=True, turn=turn, messages=list(messages),
                      offers={},
-                     progress=dict(kind=None, queue=0, events=[], last=0), limits=dict(reached=None, start_new=True),
+                     queue=0, limits=dict(reached=None, start_new=True),
                      error=None), **extra)
 
 
@@ -207,8 +207,7 @@ class SendingTests(unittest.TestCase):
 
     def test_a_first_message_starts_a_conversation_and_keeps_its_key(self):
         done = state(buyer(1, 'Phone X'), scout(1, 'options', offers=['o1']), offers=dict(o1=record(1)))
-        going = state(buyer(1, 'Phone X'), status='running', version=2,
-                      progress=dict(kind='searching', queue=0, events=[]))
+        going = state(buyer(1, 'Phone X'), status='running', version=2)
         got = run(self.START + f"srv['GET /api/conversations/c1']={json.dumps(going)};await say('Phone X');"
                   "const a=[$('conv').textContent,$('go2').getAttribute('aria-label'),$('go2').type,$('conv').find('card').length,$('busy-dot').hidden];"
                   f"srv['GET /api/conversations/c1']={json.dumps(done)};await wait();"
@@ -274,6 +273,13 @@ class SendingTests(unittest.TestCase):
         self.assertEqual(got[1][0], dict(turn=2))
         self.assertEqual((got[1][1]['text'], got[1][1]['expects']), ('cheaper', 4))
 
+    def test_a_pressed_stop_says_so_until_the_turn_ends(self):
+        going = state(buyer(1, 'x'), status='running')
+        press = ("srv['POST /api/conversations/c1/stop']=[%s,{}];"
+                 "$('go2').handlers.click({preventDefault(){}});for(let i=0;i<60;i++)await null;print($('conv').textContent)")
+        self.assertIn('Stopping...', draw(going, press % 200))
+        self.assertNotIn('Stopping...', draw(going, press % 409))    # that turn had already ended
+
     def test_an_interruption_is_not_called_a_stop(self):
         self.assertIn('interrupted before it finished', draw(state(buyer(1, 'x'), status='interrupted'))['conv'])
 
@@ -283,7 +289,7 @@ class SendingTests(unittest.TestCase):
         self.assertEqual(got, [0, 'again'])
 
     def test_waiting_in_line_read_only_and_limits(self):
-        self.assertIn('You are number 2', draw(state(buyer(1, 'x'), status='queued', progress=dict(kind='searching', queue=2, events=[])))['conv'])
+        self.assertIn('You are number 2', draw(state(buyer(1, 'x'), status='queued', queue=2))['conv'])
         for extra, want, again in ((dict(can_write=False), 'started in another browser', True),
                                    (dict(status='limit'), 'reached its limit', True),
                                    (dict(limits=dict(reached='daily', start_new=False)), 'limit for today', False),
@@ -401,7 +407,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(got[1:], ['اكتب إلى Scout', 'rtl'])
 
     def test_a_running_turn_shows_how_long_it_has_waited_and_says_when_it_is_slow(self):
-        going = state(buyer(1, 'Phone X'), status='running', progress=dict(kind='searching', queue=0, events=[], last=0))
+        going = state(buyer(1, 'Phone X'), status='running')
         got = draw(going, "const a=$('conv').textContent,status=$('talk-status').textContent;const real=Date.now;"
                           "Date.now=()=>real()+83000;updateWait();const b=$('conv').textContent;"
                           "srv['GET /api/conversations/c1'].status='idle';await wait();print({a,status,b,c:$('conv').textContent})")
@@ -414,10 +420,10 @@ class ReviewTests(unittest.TestCase):
 
     def test_each_turn_has_its_own_waiting_clock(self):
         """Found in review: the clock of the second turn started where the first one had been left."""
-        first = state(buyer(1, 'Phone X'), status='running', progress=dict(kind='searching', queue=0, events=[], last=0))
+        first = state(buyer(1, 'Phone X'), status='running')
         done = state(buyer(1, 'Phone X'), scout(1, 'options', 'Here.'))
         second = state(buyer(1, 'Phone X'), scout(1, 'options', 'Here.'), buyer(2, 'cheaper?'), status='running',
-                       turn=2, version=5, progress=dict(kind='searching', queue=0, events=[], last=0))
+                       turn=2, version=5)
         got = draw(first, "const real=Date.now;let shift=0;Date.now=()=>real()+shift;"
                           f"srv['GET /api/conversations/c1']={json.dumps(done)};await wait();shift=240000;"
                           f"srv['POST /api/conversations/c1/messages']=[202,{{turn:2}}];"

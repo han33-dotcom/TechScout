@@ -168,7 +168,6 @@ class MalformedModelOutput(AgenticPageCase):
         self.assertEqual((s['status'], m['kind']), ('idle', 'options'))
         (card,) = self.cards(s, m)
         self.assertEqual((card['offer']['tier'], card['offer']['price'], card['read_at']), ('best', '42.00', READ_AT))
-        self.assertTrue(all(e['type'] == 'progress' for e in s['progress']['events']))
         self.assert_ledger_settled(cid, 3)
 
     def test_a_final_answer_with_the_wrong_types_ends_in_a_retry_notice_and_the_next_message_works(self):

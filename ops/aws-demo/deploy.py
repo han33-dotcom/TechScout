@@ -38,7 +38,7 @@ INSTANCE_TAG = 'techscout-demo'
 PREFIX = '/techscout-demo/'
 DEMO_URL = os.environ.get('TECHSCOUT_DEMO_URL') or 'https://demo.example'
 ALLOWED = {
-    'OPENROUTER_API_KEY', 'TECHSCOUT_INFERENCE_JSON', 'TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT',
+    'OPENROUTER_API_KEY', 'TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT',
     'TECHSCOUT_CATALOG_URL', 'TECHSCOUT_DEMO_PASSCODE', 'TECHSCOUT_CATALOG_MAX_AGE_HOURS',
     # The team console (docs/admin-console.md): all three or none.
     'TECHSCOUT_ADMIN_LOGINS', 'TECHSCOUT_GITHUB_APP_CLIENT_ID', 'TECHSCOUT_GITHUB_APP_CLIENT_SECRET',
@@ -69,8 +69,6 @@ def read_secrets(path: Path) -> dict[str, str]:
             continue   # left blank: not stored (an optional setting, or one still to come)
         if value.startswith('@'):
             value = (path.parent / value[1:]).read_text(encoding='utf-8-sig').strip()
-        if name == 'TECHSCOUT_INFERENCE_JSON':
-            value = json.dumps(json.loads(value), separators=(',', ':'))
         if '\n' in value or '\t' in value:
             raise SystemExit(f'{path.name} line {number}: {name} must be a single line without tabs')
         values[name] = value

@@ -126,10 +126,11 @@ A draft whose `message` is missing counts every pick and alternative as failed, 
 | `timeout` | Under 5 s of the 120 s left | The notice "The search couldn't finish just now. Try again." with a retry. |
 | `model_error` | A model call raised (network, HTTP status, timeout) | The same notice. |
 | `malformed` | The model's reply has no single choice with a message, or `final_answer` was never valid JSON | The same notice. |
-| `StopRun` | The ledger refused a hold, or the turn's allowance ran out | The same notice. |
+| `stopped` | The buyer pressed Stop: checked before and after every model call and before each tool | The notice "Stopped. Nothing more will be read for this message." |
+| `StopRun` | The ledger refused a hold, or the turn's allowance ran out | The retry notice. |
 
-Every failure keeps its spend: the turn reports what it spent (holds of unknown cost at their whole amount), never zero.
-A failed turn saves no state, so the next message starts from the last good turn.
+Every turn that ends without an answer keeps its spend: the turn reports what it spent (holds of unknown cost at their whole amount), never zero.
+Such a turn saves no state, so the next message starts from the last good turn.
 
 ### State and memory scope
 

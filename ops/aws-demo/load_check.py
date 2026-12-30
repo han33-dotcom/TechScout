@@ -9,8 +9,8 @@ catalogue load at start-up is measured on its own, and any search made on the pa
 only with Hasan's yes) is measured with it. The report gives the idle, start-up and peak memory, whether
 the container was killed for memory, and is written to var/load-check/<UTC time>.md (git-ignored).
 
-The env file is a docker --env-file outside the repository: the demo's settings as NAME=value lines, with
-TECHSCOUT_INFERENCE_JSON on one line. TECHSCOUT_DEMO_BIND, PORT and TECHSCOUT_DEMO_ORIGIN are set here.
+The env file is a docker --env-file outside the repository: the demo's settings as NAME=value lines.
+TECHSCOUT_DEMO_BIND, PORT and TECHSCOUT_DEMO_ORIGIN are set here.
 On the server, `deploy.py status` reads the same numbers right after switch-on.
 """
 from __future__ import annotations
