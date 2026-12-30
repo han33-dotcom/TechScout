@@ -69,12 +69,12 @@ APPROVED_PATH = EVIDENCE_DIR / 'approved.json'   # the team's decisions on shop-
 REGISTRY_PATH = shop_dir.directory_dir() / 'scout-shops.json'
 CATALOG_DIR = ROOT / 'var' / 'scout-catalog'
 # The frozen evaluation requests and their expectations. Only the shop's host and name are searched for.
-EVALUATION_FILES = ('acceptance/scout/requests/eval-20.json', 'acceptance/scout/requests/eval-20-expectations.json',
-                    'acceptance/scout/requests/holdout-10.json',
-                    'acceptance/scout/requests/holdout-10-expectations.json',
-                    'acceptance/scout/requests/holdout-10b.json',
-                    'acceptance/scout/requests/holdout-10b-expectations.json',
-                    'acceptance/scout/requests/holdout-20.json')
+EVALUATION_FILES = ('results/questions/eval-20.json', 'results/questions/eval-20-expectations.json',
+                    'results/questions/holdout-10.json',
+                    'results/questions/holdout-10-expectations.json',
+                    'results/questions/holdout-10b.json',
+                    'results/questions/holdout-10b-expectations.json',
+                    'results/questions/holdout-20.json')
 EVALUATION_DIRS = ()            # the contract-v1 set left main on 28 Dec 2026 (kept at the v1.0-course tag)
 
 CONTRACT_VERSION = 2            # 2 (#402): per-category product rule, priced items listed in the record

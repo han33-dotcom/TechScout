@@ -15,8 +15,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REQUESTS = ROOT / 'acceptance' / 'scout' / 'requests'
-EVAL = ROOT / 'acceptance' / 'scout' / 'eval-289'
+REQUESTS = ROOT / 'results' / 'questions'
+EVAL = ROOT / 'results' / '2-first-engine-test'
 SETS = ('eval-20', 'holdout-10', 'holdout-10b')
 MONEY = re.compile(r'\$|دولار')
 

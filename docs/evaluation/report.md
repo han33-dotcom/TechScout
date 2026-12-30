@@ -31,10 +31,10 @@ PARTIAL: right product, within budget, right condition, working link, the page's
 counts) on **28 of 30** (95% range
 79-98%). The others: 21, 17, 17, 9 and 5 of 30. By the test fixed before the run (exact McNemar with Holm, and a
 paired bootstrap), **it was better than each of the five**; the closest is the same model used on its own, GPT-6.2 Sol
-(difference +7% to +40%) ([stage 2 results](../../acceptance/scout/agentic-experiment/stage-2/RESULTS.md); one of that
-model's grades was [corrected on 31 December 2026](../../acceptance/scout/agentic-experiment/stage-2/RESULTS.md#correction-31-december-2026)).
+(difference +7% to +40%) ([stage 2 results](../../results/5-final-evaluation/stage-2/RESULTS.md); one of that
+model's grades was [corrected on 31 December 2026](../../results/5-final-evaluation/stage-2/RESULTS.md#correction-31-december-2026)).
 "Safe" became the claim measure after the first stage's results; on strict PASS the Agentic engine had
-15 of 30 (14 counting unverified picks as good) against 1 to 9 for the others. **On strict PASS the same test supports "better than" only against Claude Fable 5.2 and LebTech Volt, not against GPT-6.2 Sol alone** (11 items only the Agentic engine passed, 3 only Sol; Holm p 0.11). So what the checks clearly buy is fewer wrong claims (1 item against 7 for Sol alone) and more safe answers; more complete answers than the same model alone is not shown ([strict table](../../acceptance/scout/agentic-experiment/stage-2/strict.md)).
+15 of 30 (14 counting unverified picks as good) against 1 to 9 for the others. **On strict PASS the same test supports "better than" only against Claude Fable 5.2 and LebTech Volt, not against GPT-6.2 Sol alone** (11 items only the Agentic engine passed, 3 only Sol; Holm p 0.11). So what the checks clearly buy is fewer wrong claims (1 item against 7 for Sol alone) and more safe answers; more complete answers than the same model alone is not shown ([strict table](../../results/5-final-evaluation/stage-2/strict.md)).
 
 **How we got there, including what failed.**
 - Our earlier design, Scout, beat every baseline on 20 fresh requests (17 PASS of 20 against at most 3, p = 0.0005),
@@ -68,18 +68,18 @@ in five generations: [design history](../design/history.md).
 
 - **Request sets.** Development requests for building; evaluation sets written by people who did not see the code and
   **sealed** (only a SHA-256 posted) before any run. All sealed files are now published with their hashes
-  ([glossary: request sets](../glossary.md#request-sets), [evidence index](../../acceptance/scout/README.md)).
+  ([glossary: request sets](../glossary.md#request-sets), [evidence index](../../results/README.md)).
 - **Blind grading.** Answers from every system were shuffled into one pool with names removed and graded by two model
-  graders from different providers, with a third as tie-break, against a written rubric ([rubric v2](../../acceptance/scout/rubric-v2.md),
-  [#614 rules](../../acceptance/scout/comparison-610/README.md)). Agreement between graders is reported with each result.
+  graders from different providers, with a third as tie-break, against a written rubric ([rubric v2](../../results/grading-guides/rubric-v2.md),
+  [#614 rules](../../results/4-against-chatgpt-and-claude/README.md)). Agreement between graders is reported with each result.
 - **Rules fixed before results.** Pass bars, statistical tests and claim rules were committed before the runs; every
   later change is a dated amendment, and post-hoc analyses are labelled as such.
 - **Locks.** Each evaluation pins the code commit and the catalogue snapshot, and blocks shop changes while it runs.
 
-The evaluations, in order: [design comparison #272](../../acceptance/scout/eval-20/results.md),
-[holdout #289](../../acceptance/scout/eval-289/grades/tables.md), [live check #384](../../acceptance/scout/eval-289/live-check/results.md),
-[sealed comparison #610](../../acceptance/scout/comparison-610/grades/README.md),
-[Agentic engine stages 1 and 2 #614](../../acceptance/scout/agentic-experiment/stage-2/RESULTS.md).
+The evaluations, in order: [design comparison #272](../../results/1-choosing-a-design/results.md),
+[holdout #289](../../results/2-first-engine-test/grades/tables.md), [live check #384](../../results/2-first-engine-test/live-check/results.md),
+[sealed comparison #610](../../results/4-against-chatgpt-and-claude/grades/README.md),
+[Agentic engine stages 1 and 2 #614](../../results/5-final-evaluation/stage-2/RESULTS.md).
 
 ## 1. User and workflow
 
@@ -112,11 +112,11 @@ buyer can accept an answer and when they should check it.
   rate clearly above the best baseline and at least 0.40, T4 no wrong "accept" answer. **Result: not met.** Scout Loop
   failed T1 (one misleading answer, H03: an unsupported "Windows 11 Pro" claim) and passed T2, T3 and T4
   ([verdict](pass-threshold.md#part-2-applied-to-holdout-20-after-308),
-  [tables](../../acceptance/scout/eval-289/threshold-381-384/results.md)).
+  [tables](../../results/2-first-engine-test/threshold-381-384/results.md)).
 - **Accept or review.** A rule on the fields the buyer sees sorted the 20 answers into 6 "accept" and 14 "review"; none
-  of the 6 accepted answers was wrong ([same file](../../acceptance/scout/eval-289/threshold-381-384/results.md)).
+  of the 6 accepted answers was wrong ([same file](../../results/2-first-engine-test/threshold-381-384/results.md)).
 - **For the Agentic engine**, the claim measure (safe = PASS or PARTIAL) and the test were fixed in Amendment 7 before
-  any stage 2 request existed ([protocol](../../acceptance/scout/agentic-experiment/PROTOCOL.md)). On 30 fresh requests it
+  any stage 2 request existed ([protocol](../../results/5-final-evaluation/PROTOCOL.md)). On 30 fresh requests it
   was safe on 28; 1 item carried a wrong claim, against 1 to 20 for the other arms.
 
 **When to accept and when to check.** Accept the price on a card: code matched it to the page in the same turn.
@@ -143,7 +143,7 @@ designs on the same cases.
   claim. People decide which shops may be read (the admission contract and the Shop decision workflow) and the spend
   limits ([agentic design](../design/model-and-code.md), [Agentic engine](../../app/engine/README.md)).
 - **Simpler designs on the same cases.** Rules only: 0 of 20 against Scout Loop 17. Scout Pipeline (code chooses which
-  listings to open): 5 of 20 against Scout Loop 16 ([#272](../../acceptance/scout/eval-20/results.md#totals)). The same
+  listings to open): 5 of 20 against Scout Loop 16 ([#272](../../results/1-choosing-a-design/results.md#totals)). The same
   model on its own: in the sealed comparison it could not be told apart from Scout; in stage 2, GPT-6.2 Sol alone was
   safe on 21 of 30 against the Agentic engine's 28, a difference the fixed test supports.
 - **A decision that changed an outcome.** On stage 2 request S18, GPT-6.2 Sol alone could not open the Compuline page twice, took "$975 TTC" from a search snippet and stated it; the page said "Price on request", so the answer was graded FAIL. The Agentic engine said Compuline shows no price, and code's check passed that draft (PARTIAL), because a price must be on a page opened in the turn ([design](../design/model-and-code.md#what-it-changed-one-request-two-answers), transcripts `stage-2/transcripts/codex_sol/S18-1.json` and `agentic/S18.json`). An earlier one: on holdout H02, Scout Loop's model planned
@@ -162,19 +162,19 @@ away from tuning.
 
 **Evidence.**
 - **Baselines.** Holdout: One Souq search, One Souq Ask AI, ChatGPT search, Claude web search and Rules only
-  ([captures](../../acceptance/scout/eval-289/competitors/run-log.md), [rules only](../../eval/rules_baseline.md)). Sealed
-  comparison: ChatGPT and Claude at their strongest settings and Same model alone ([protocol](../../acceptance/scout/comparison-610/README.md)).
+  ([captures](../../results/2-first-engine-test/competitors/run-log.md), [rules only](../../eval/rules_baseline.md)). Sealed
+  comparison: ChatGPT and Claude at their strongest settings and Same model alone ([protocol](../../results/4-against-chatgpt-and-claude/README.md)).
   Stage 2: Claude Fable 5.2, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna and LebTech Volt
-  ([arms](../../acceptance/scout/agentic-experiment/stage-1/README.md)).
+  ([arms](../../results/5-final-evaluation/stage-1/README.md)).
 - **Provenance and selection.** Each set says who wrote it, from what, and how it was checked; the holdout set was
   written before any change after #272; the sealed sets by a writer who saw only the buyer contract and the shop list
-  ([evidence index](../../acceptance/scout/README.md), [benchmarks](benchmarks.md)).
+  ([evidence index](../../results/README.md), [benchmarks](benchmarks.md)).
 - **Protected from tuning.** Run locks pin code and catalogue; the evaluation lock blocks shop changes; the admission
   contract refuses shops named in evaluation material; expectations were read only after all scored runs; sealed files
   carry hashes posted before any run ([shared accounting: evaluation lock](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/shared-accounting.md#evaluation-lock-324)).
 - **Unequal access, stated.** Scout's grading dossiers held every page it opened while competitor dossiers held only a
   same-day check of the top pick, so a post-hoc strict re-score judged every arm on its top pick only (Scout Loop right
-  12 of 12, baselines 0.25 to 0.83) ([strict re-score](../../acceptance/scout/eval-289/strict-rescore/strict-rescore.md)).
+  12 of 12, baselines 0.25 to 0.83) ([strict re-score](../../results/2-first-engine-test/strict-rescore/strict-rescore.md)).
   In the sealed comparison the ChatGPT and Claude arms ran about 35 hours before Scout. In stage 1 LebTech's numbers
   reflect a fault in our browser driver, fixed before stage 2.
 
@@ -188,17 +188,17 @@ and compare with the baselines with their uncertainty.
 **Evidence.**
 - **Holdout (#289), 20 requests per arm, 278 answers graded blind, none ungraded.** PASS / PARTIAL / FAIL (misleading):
   Scout Loop 17 / 2 / 1 (1), Scout Orchestrator 15 / 3 / 2 (2). Best baseline 3 of 20. Grader agreement before the
-  tie-break: 85.9% (κ 0.70) ([tables](../../acceptance/scout/eval-289/grades/tables.md#holdout-20-fresh-the-headline)).
+  tie-break: 85.9% (κ 0.70) ([tables](../../results/2-first-engine-test/grades/tables.md#holdout-20-fresh-the-headline)).
   Scout Loop against One Souq search: 15 requests only Scout passed, 1 only One Souq; exact McNemar p = 0.0005, paired
-  bootstrap +0.70 (+0.45 to +0.90) ([paired test](../../acceptance/scout/eval-289/threshold-381-384/results.md)).
+  bootstrap +0.70 (+0.45 to +0.90) ([paired test](../../results/2-first-engine-test/threshold-381-384/results.md)).
 - **Independent final-state check (#384).** 39 sampled offers re-opened about 24 hours later by a separate procedure:
-  38 matched (97%, 87-100%); the one error was USD 0.01. 17 of the 39 said "new" on pages that state no condition: reported and not counted as wrong under the rule fixed before the check, and one reason condition claims were later tightened ([live check](../../acceptance/scout/eval-289/live-check/results.md)).
+  38 matched (97%, 87-100%); the one error was USD 0.01. 17 of the 39 said "new" on pages that state no condition: reported and not counted as wrong under the rule fixed before the check, and one reason condition claims were later tightened ([live check](../../results/2-first-engine-test/live-check/results.md)).
 - **Sealed comparison (#610).** No paired difference supports "better than" either way
-  ([results](../../acceptance/scout/comparison-610/grades/README.md)).
+  ([results](../../results/4-against-chatgpt-and-claude/grades/README.md)).
 - **Agentic engine, stage 2 (#614).** 30 attempted per arm, 180 answers graded blind: safe 28 / 21 / 17 / 17 / 9 / 5;
   the Agentic engine better than each of the five by the fixed test. Strict PASS: Agentic engine 15, GPT-6.2 Sol 7, GPT-6.1 Terra 5, GPT-6 Luna 7, Claude Fable 5.2 1, LebTech Volt 3 (unverified picks counted as not good); on strict PASS the fixed test holds only against Claude Fable 5.2 and LebTech Volt
-  ([results](../../acceptance/scout/agentic-experiment/stage-2/RESULTS.md), [strict](../../acceptance/scout/agentic-experiment/stage-2/strict.md)).
-  Stage 1 (15 requests, a direction only): safe 13 of 15 against 2 to 10 ([stage 1](../../acceptance/scout/agentic-experiment/stage-1/RESULTS.md)).
+  ([results](../../results/5-final-evaluation/stage-2/RESULTS.md), [strict](../../results/5-final-evaluation/stage-2/strict.md)).
+  Stage 1 (15 requests, a direction only): safe 13 of 15 against 2 to 10 ([stage 1](../../results/5-final-evaluation/stage-1/RESULTS.md)).
 
 **Limits.** Four stage 2 items ran past the 60-minute limit; the conclusion holds without them. No repeated runs were
 made for stage 2, so run-to-run variation is not measured for the Agentic engine.
@@ -224,7 +224,7 @@ state at the real interface ends in a correct result or a recoverable error.
 
 **Evidence.**
 - **Records.** Each run keeps the request, every model call with tokens and USD, every tool call, every page read with
-  its URL, UTC time and SHA-256, and the final answer ([how to read them](../../acceptance/scout/eval-20/runs/README.md));
+  its URL, UTC time and SHA-256, and the final answer ([how to read them](../../results/1-choosing-a-design/runs/README.md));
   the Agentic engine's transcripts are in each stage folder.
 - **Success and failure traces** connecting request, model decisions, tool calls, code checks and final answer, for
   Scout ([E09, designs A and B](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/traces.md)) and the Agentic engine (a success (stage 2 C02) and a failure (S06) in [traces](traces.md), read with [`eval/agentic_trace.py`](../../eval/agentic_trace.py); the transcripts keep the conversation and how many times code checked each draft, and the run records next to them keep the order of tool calls and every model call with its time and cost).
@@ -243,13 +243,13 @@ cost per successful answer, counting failed attempts, and checked where they cha
 - **Constraints.** 120 seconds per buyer message (the Agentic engine must answer with what it verified at 75 s);
   USD 1.50 per conversation and USD 10 a day on the hosted page; per-shop request pacing and robots rules.
 - **Scout, measured.** On the holdout runs Scout Loop cost USD 0.102 per PASS (33 PASS over two passes), Scout
-  Orchestrator USD 0.070; median 41 s against 49 s ([constraint and cost](../../acceptance/scout/constraint/README.md)).
+  Orchestrator USD 0.070; median 41 s against 49 s ([constraint and cost](../../results/3-cost-and-speed/README.md)).
 - **Varied condition.** Scout Loop at run time limits of 60, 90 and 120 s, three repeats each (72 runs, graded blind):
   PASS 14, 16 and 14 of 24; USD per PASS 0.116, 0.151 and 0.183, counting crashed and hung attempts
-  ([varied](../../acceptance/scout/constraint/varied/README.md)). The cheaper Scout Orchestrator would win only if a correct
+  ([varied](../../results/3-cost-and-speed/varied/README.md)). The cheaper Scout Orchestrator would win only if a correct
   answer were worth less than about USD 0.33 to the buyer, so Scout Loop stayed the choice
-  ([where cost changes the recommendation](../../acceptance/scout/constraint/records-analysis.md#where-cost-changes-the-recommendation)).
-- **Agentic engine, measured.** Stage 2, counting every attempt: USD 0.220 per safe answer (USD 6.17 over 28 safe answers), USD 0.411 per strict PASS; median 48 s per answered turn, p90 87 s, within the 120 s limit. The other arms' stage 2 costs were not recorded; in stage 1, at list prices, GPT-6.2 Sol alone cost about USD 1.76 per safe answer and Claude Fable 5.2 about USD 5.34. Cost does not change the recommendation: at about USD 0.22 per safe answer it is affordable for a buyer, and the arms that were cheaper per safe answer in stage 1 (GPT-6 Luna, about USD 0.16) gave far fewer safe answers and more wrong claims ([cost](../../acceptance/scout/agentic-experiment/cost.md)).
+  ([where cost changes the recommendation](../../results/3-cost-and-speed/records-analysis.md#where-cost-changes-the-recommendation)).
+- **Agentic engine, measured.** Stage 2, counting every attempt: USD 0.220 per safe answer (USD 6.17 over 28 safe answers), USD 0.411 per strict PASS; median 48 s per answered turn, p90 87 s, within the 120 s limit. The other arms' stage 2 costs were not recorded; in stage 1, at list prices, GPT-6.2 Sol alone cost about USD 1.76 per safe answer and Claude Fable 5.2 about USD 5.34. Cost does not change the recommendation: at about USD 0.22 per safe answer it is affordable for a buyer, and the arms that were cheaper per safe answer in stage 1 (GPT-6 Luna, about USD 0.16) gave far fewer safe answers and more wrong claims ([cost](../../results/5-final-evaluation/cost.md)).
 
 **Limits.** The varied-limit runs used development requests, and grader agreement on them was low (κ 0.33).
 
@@ -336,10 +336,10 @@ catch a broken contract.
 | --- | --- | --- |
 | Compare listed prices, without VAT or delivery (28 Nov) | Shops rarely publish delivery fees or VAT; every earlier design produced zero verified delivered totals | [design history](../design/history.md#5-buyer-contract-v2-28-nov-a-scope-change) |
 | "The model proposes; code decides what is true" | In the four-variant comparison every misleading statement was in text a model wrote, none in facts code wrote; later misleading answers were also model claims (an unsupported spec, "new" for an open-box unit) | [agentic design](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/agentic-design.md) |
-| Choose Scout Loop over Scout Orchestrator (1 Dec) | Ahead in both passes, faster, fewer misleading answers; the lead was not significant and we said so | [design choice](../../acceptance/scout/eval-289/report.md#4-design-choice-a) |
+| Choose Scout Loop over Scout Orchestrator (1 Dec) | Ahead in both passes, faster, fewer misleading answers; the lead was not significant and we said so | [design choice](../../results/2-first-engine-test/report.md#4-design-choice-a) |
 | Only reviewed shops, admitted by a contract in code | The answer can only be as good as the shops behind it; no person's judgment admits a shop | [shop admission](../operations/shop-admission.md) |
 | A conversation, not one search (2 Dec) | Buyers refine; the comparison products are all conversational | [conversation design](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/conversation-design.md) |
-| Compare with the same model alone (2 Dec) | The fair test of whether TechScout adds anything beyond its model | [#610 protocol](../../acceptance/scout/comparison-610/README.md) |
+| Compare with the same model alone (2 Dec) | The fair test of whether TechScout adds anything beyond its model | [#610 protocol](../../results/4-against-chatgpt-and-claude/README.md) |
 | Let the model run the turn, check the output (4 Dec) | Scout's input guards caused its failures in #610 | [Agentic engine](../../app/engine/README.md) |
 | Keep the Agentic engine on the page (5 Dec) | Stage 2, decided after the results; the claim test itself was fixed before the run | [decision log](../decisions.md) |
 

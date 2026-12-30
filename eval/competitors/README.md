@@ -20,8 +20,8 @@ the arm is recorded as `sign-in required` and the run moves on.
 - `capture.py`: the A1 format, its validator, the reply helper and the Lebanese-shop evidence rule.
   It never opens a network connection. Tests: `tests/eval/test_competitor_capture.py`.
 - `dry-run/`: the 8 captures from the dry run on development requests D08 and D04, with 2 screenshots.
-- Day 2: captures go to `acceptance/scout/eval-289/competitors/<request_id>-<system>.json`, and
-  screenshots go to `acceptance/scout/eval-289/competitors/screenshots/`.
+- Day 2: captures go to `results/2-first-engine-test/competitors/<request_id>-<system>.json`, and
+  screenshots go to `results/2-first-engine-test/competitors/screenshots/`.
 
 ## The capture format (A1, #309)
 
@@ -75,7 +75,7 @@ python eval/competitors/capture.py new --request-id E01 --system chatgpt-search 
     [--follow-up-file second.txt] [--screenshot screenshots/E01-chatgpt.jpg] --out E01-chatgpt-search.json
 python eval/competitors/capture.py new --request-id E01 --system onesouq-ask-ai --no-answer captcha \
     --detail "Cloudflare challenge on the search page" --out E01-onesouq-ask-ai.json
-python eval/competitors/capture.py validate acceptance/scout/eval-289/competitors/*.json
+python eval/competitors/capture.py validate results/2-first-engine-test/competitors/*.json
 python eval/competitors/capture.py evidence --url <shop page> --page-text page.txt
 ```
 
@@ -92,8 +92,8 @@ The One Souq search terms and filters are fixed in [`onesouq-terms-289.json`](on
 written from the request texts before any run. Regenerate the sheet with:
 
 ```text
-python eval/competitors/capture.py sheet --requests acceptance/scout/requests/eval-20.json \
-    acceptance/scout/requests/holdout-10.json acceptance/scout/requests/holdout-10b.json \
+python eval/competitors/capture.py sheet --requests results/questions/eval-20.json \
+    results/questions/holdout-10.json results/questions/holdout-10b.json \
     --terms eval/competitors/onesouq-terms-289.json --clarify E11 H10 H16 > eval/competitors/sheet-289.md
 ```
 

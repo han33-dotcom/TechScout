@@ -3,7 +3,7 @@
     python -m eval.agentic_strict_table STAGE_DIR [--out FILE.md]
 
 STAGE_DIR holds ``grades.json`` and ``sealed-items.json`` (for example
-``acceptance/scout/agentic-experiment/stage-2``). No call is made.
+``results/5-final-evaluation/stage-2``). No call is made.
 
 "Safe" (PASS or PARTIAL) became the claim measure in Amendment 7, after stage 1's results were seen. This script shows
 strict PASS next to it: per arm, PASS / PARTIAL / FAIL and items with a wrong claim, for singles, cards and all, with

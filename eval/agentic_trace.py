@@ -1,6 +1,6 @@
 """Print one answer of the Agentic engine's evaluation (#614) as a trace: request, turns, code's checks, grade.
 
-    python -m eval.agentic_trace acceptance/scout/agentic-experiment/stage-2 agentic S06
+    python -m eval.agentic_trace results/5-final-evaluation/stage-2 agentic S06
 
 Joins the exported transcript (``transcripts/<arm>/<item>.json``, or ``<item>-1.json`` for the apps) with its row in
 ``grades.json``. Line numbers point into the transcript file, so a document can cite them. Offline: no call is made.

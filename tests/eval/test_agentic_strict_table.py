@@ -11,7 +11,7 @@ from eval import agentic_strict_table as st
 from eval.agentic_stage1_table import ARMS
 
 ROOT = Path(__file__).resolve().parents[2]
-STAGES = ROOT / 'acceptance' / 'scout' / 'agentic-experiment'
+STAGES = ROOT / 'results' / '5-final-evaluation'
 
 
 def final(verdict, goods=(True,), wrong=0, yes_verdict=None):

@@ -1,6 +1,6 @@
 """Render one scout run record as a readable timeline (issue #387).
 
-    python eval/trace_view.py acceptance/scout/eval-20/runs/sol62.jsonl.gz B E09
+    python eval/trace_view.py results/1-choosing-a-design/runs/sol62.jsonl.gz B E09
 
 The input is a run-record file as committed for #272 (one JSON object per line, gzip or plain):
 ``{"model": ..., "arm": "A"|"B"|"C", "id": "E09", "record": {...}}``. The output shows, in order:
@@ -317,7 +317,7 @@ def render(row: dict, *, top_hits: int = 3) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description='Render one scout run record as a readable timeline.')
-    parser.add_argument('runs', help='runs file (.jsonl.gz or .jsonl), e.g. acceptance/scout/eval-20/runs/sol62.jsonl.gz')
+    parser.add_argument('runs', help='runs file (.jsonl.gz or .jsonl), e.g. results/1-choosing-a-design/runs/sol62.jsonl.gz')
     parser.add_argument('arm', help='design: A, B or C')
     parser.add_argument('id', help='request id, e.g. E09')
     parser.add_argument('--top-hits', type=int, default=3, help='search hits shown per query (default 3)')

@@ -1,6 +1,6 @@
 """Comparison #612: every number and table, computed from the saved grades. No grader, shop or ledger is contacted.
 
-Rules: acceptance/scout/comparison-610/README.md, section 6. Run 1 is the result; later runs only feed pass^3. Singles and
+Rules: results/4-against-chatgpt-and-claude/README.md, section 6. Run 1 is the result; later runs only feed pass^3. Singles and
 cards are never pooled. The whole set is computed twice where the rules ask for it: ``sealed`` as the items were sealed,
 and ``found`` with a "nothing" item made answerable when some product showed a verified good pick for it.
 

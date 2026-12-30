@@ -8,9 +8,9 @@ names mean the same thing, and defines every word used to report results.
 under `docs/`) use the names on this page. Three kinds of files keep their original wording, on purpose:
 
 - **Pre-registered protocols** (for example [pass threshold](evaluation/pass-threshold.md) and
-  [comparison-610](../acceptance/scout/comparison-610/README.md)). Their hashes were posted before any run, and
+  [comparison-610](../results/4-against-chatgpt-and-claude/README.md)). Their hashes were posted before any run, and
   rewording them afterwards would weaken that record.
-- **Evaluation records** under [`acceptance/scout/`](../acceptance/scout/README.md): run reports, grades, generated
+- **Evaluation records** under [`results/`](../results/README.md): run reports, grades, generated
   tables and the README written with each result. Each folder has a banner with its plain name and status.
 - **The decision log** ([decisions.md](decisions.md)), which is append-only.
 
@@ -88,7 +88,7 @@ The canonical name of a set is its file or folder name, so the prose and the pat
 | fresh rehearsal | F609-01 to F609-10 | 10 | New conversations for rehearsing the live demo ([#609](https://github.com/han33-dotcom/TechScout/issues/609)) | rehearsal, not evaluation |
 
 Which result each folder holds, and whether it is headline, supporting, history or development: the
-[evidence index](../acceptance/scout/README.md).
+[evidence index](../results/README.md).
 
 ## IDs that look alike
 
@@ -108,7 +108,7 @@ Some prefixes mean different things in different sets. Living documents always w
 
 | Word | Meaning |
 | --- | --- |
-| **PASS / PARTIAL / FAIL** | The verdict on one answer under [rubric v2](../acceptance/scout/rubric-v2.md): the buyer got what they needed / part of it / not |
+| **PASS / PARTIAL / FAIL** | The verdict on one answer under [rubric v2](../results/grading-guides/rubric-v2.md): the buyer got what they needed / part of it / not |
 | **misleading** | A flag on any verdict: the answer told the buyer something false that they could not see for themselves (a wrong price, "new" without evidence, an unsupported spec). The worst outcome |
 | **verified / confirmed offer** | An offer whose price, identity and stock or condition claims code bound to a page read in the same run |
 | **unverified pick** | In the sealed comparison and the LebTech checks, a pick whose link our reader could not open. Every result there is shown both ways: counted as good and counted as not good |
