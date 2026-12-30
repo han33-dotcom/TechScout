@@ -77,7 +77,7 @@ in five generations: [design history](../design/history.md).
 - **Locks.** Each evaluation pins the code commit and the catalogue snapshot, and blocks shop changes while it runs.
 
 The evaluations, in order: [design comparison #272](../../results/1-choosing-a-design/results.md),
-[holdout #289](../../results/2-first-engine-test/grades/tables.md), [live check #384](../../results/2-first-engine-test/live-check/results.md),
+[holdout #289](../../results/2-first-engine-test/data/grades/tables.md), [live check #384](../../results/2-first-engine-test/data/extra-checks/live-check/results.md),
 [sealed comparison #610](../../results/4-against-chatgpt-and-claude/grades/README.md),
 [Agentic engine stages 1 and 2 #614](../../results/5-final-evaluation/stage-2/RESULTS.md).
 
@@ -112,9 +112,9 @@ buyer can accept an answer and when they should check it.
   rate clearly above the best baseline and at least 0.40, T4 no wrong "accept" answer. **Result: not met.** Scout Loop
   failed T1 (one misleading answer, H03: an unsupported "Windows 11 Pro" claim) and passed T2, T3 and T4
   ([verdict](pass-threshold.md#part-2-applied-to-holdout-20-after-308),
-  [tables](../../results/2-first-engine-test/threshold-381-384/results.md)).
+  [tables](../../results/2-first-engine-test/data/extra-checks/pass-threshold/results.md)).
 - **Accept or review.** A rule on the fields the buyer sees sorted the 20 answers into 6 "accept" and 14 "review"; none
-  of the 6 accepted answers was wrong ([same file](../../results/2-first-engine-test/threshold-381-384/results.md)).
+  of the 6 accepted answers was wrong ([same file](../../results/2-first-engine-test/data/extra-checks/pass-threshold/results.md)).
 - **For the Agentic engine**, the claim measure (safe = PASS or PARTIAL) and the test were fixed in Amendment 7 before
   any stage 2 request existed ([protocol](../../results/5-final-evaluation/PROTOCOL.md)). On 30 fresh requests it
   was safe on 28; 1 item carried a wrong claim, against 1 to 20 for the other arms.
@@ -162,7 +162,7 @@ away from tuning.
 
 **Evidence.**
 - **Baselines.** Holdout: One Souq search, One Souq Ask AI, ChatGPT search, Claude web search and Rules only
-  ([captures](../../results/2-first-engine-test/competitors/run-log.md), [rules only](../../eval/rules_baseline.md)). Sealed
+  ([captures](../../results/2-first-engine-test/data/answers-of-others/run-log.md), [rules only](../../eval/rules_baseline.md)). Sealed
   comparison: ChatGPT and Claude at their strongest settings and Same model alone ([protocol](../../results/4-against-chatgpt-and-claude/README.md)).
   Stage 2: Claude Fable 5.2, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna and LebTech Volt
   ([arms](../../results/5-final-evaluation/stage-1/README.md)).
@@ -174,7 +174,7 @@ away from tuning.
   carry hashes posted before any run ([shared accounting: evaluation lock](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/shared-accounting.md#evaluation-lock-324)).
 - **Unequal access, stated.** Scout's grading dossiers held every page it opened while competitor dossiers held only a
   same-day check of the top pick, so a post-hoc strict re-score judged every arm on its top pick only (Scout Loop right
-  12 of 12, baselines 0.25 to 0.83) ([strict re-score](../../results/2-first-engine-test/strict-rescore/strict-rescore.md)).
+  12 of 12, baselines 0.25 to 0.83) ([strict re-score](../../results/2-first-engine-test/data/extra-checks/strict-grading/strict-rescore.md)).
   In the sealed comparison the ChatGPT and Claude arms ran about 35 hours before Scout. In stage 1 LebTech's numbers
   reflect a fault in our browser driver, fixed before stage 2.
 
@@ -188,11 +188,11 @@ and compare with the baselines with their uncertainty.
 **Evidence.**
 - **Holdout (#289), 20 requests per arm, 278 answers graded blind, none ungraded.** PASS / PARTIAL / FAIL (misleading):
   Scout Loop 17 / 2 / 1 (1), Scout Orchestrator 15 / 3 / 2 (2). Best baseline 3 of 20. Grader agreement before the
-  tie-break: 85.9% (κ 0.70) ([tables](../../results/2-first-engine-test/grades/tables.md#holdout-20-fresh-the-headline)).
+  tie-break: 85.9% (κ 0.70) ([tables](../../results/2-first-engine-test/data/grades/tables.md#holdout-20-fresh-the-headline)).
   Scout Loop against One Souq search: 15 requests only Scout passed, 1 only One Souq; exact McNemar p = 0.0005, paired
-  bootstrap +0.70 (+0.45 to +0.90) ([paired test](../../results/2-first-engine-test/threshold-381-384/results.md)).
+  bootstrap +0.70 (+0.45 to +0.90) ([paired test](../../results/2-first-engine-test/data/extra-checks/pass-threshold/results.md)).
 - **Independent final-state check (#384).** 39 sampled offers re-opened about 24 hours later by a separate procedure:
-  38 matched (97%, 87-100%); the one error was USD 0.01. 17 of the 39 said "new" on pages that state no condition: reported and not counted as wrong under the rule fixed before the check, and one reason condition claims were later tightened ([live check](../../results/2-first-engine-test/live-check/results.md)).
+  38 matched (97%, 87-100%); the one error was USD 0.01. 17 of the 39 said "new" on pages that state no condition: reported and not counted as wrong under the rule fixed before the check, and one reason condition claims were later tightened ([live check](../../results/2-first-engine-test/data/extra-checks/live-check/results.md)).
 - **Sealed comparison (#610).** No paired difference supports "better than" either way
   ([results](../../results/4-against-chatgpt-and-claude/grades/README.md)).
 - **Agentic engine, stage 2 (#614).** 30 attempted per arm, 180 answers graded blind: safe 28 / 21 / 17 / 17 / 9 / 5;
@@ -336,7 +336,7 @@ catch a broken contract.
 | --- | --- | --- |
 | Compare listed prices, without VAT or delivery (28 Nov) | Shops rarely publish delivery fees or VAT; every earlier design produced zero verified delivered totals | [design history](../design/history.md#5-buyer-contract-v2-28-nov-a-scope-change) |
 | "The model proposes; code decides what is true" | In the four-variant comparison every misleading statement was in text a model wrote, none in facts code wrote; later misleading answers were also model claims (an unsupported spec, "new" for an open-box unit) | [agentic design](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/agentic-design.md) |
-| Choose Scout Loop over Scout Orchestrator (1 Dec) | Ahead in both passes, faster, fewer misleading answers; the lead was not significant and we said so | [design choice](../../results/2-first-engine-test/report.md#4-design-choice-a) |
+| Choose Scout Loop over Scout Orchestrator (1 Dec) | Ahead in both passes, faster, fewer misleading answers; the lead was not significant and we said so | [design choice](../../results/2-first-engine-test/data/notes/report.md#4-design-choice-a) |
 | Only reviewed shops, admitted by a contract in code | The answer can only be as good as the shops behind it; no person's judgment admits a shop | [shop admission](../operations/shop-admission.md) |
 | A conversation, not one search (2 Dec) | Buyers refine; the comparison products are all conversational | [conversation design](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/conversation-design.md) |
 | Compare with the same model alone (2 Dec) | The fair test of whether TechScout adds anything beyond its model | [#610 protocol](../../results/4-against-chatgpt-and-claude/README.md) |

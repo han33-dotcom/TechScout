@@ -1,10 +1,10 @@
-> **Evidence index:** Blind grades of the holdout evaluation (#460) · status: **headline** · [all evaluations](../../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+> **Evidence index:** Blind grades of the holdout evaluation (#460) · status: **headline** · [all evaluations](../../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
 
 # Blind grading of the #289 evaluation pool (#308, first step)
 
 All arms on the same 40 requests (eval-20 E01-E20, holdout-20 H01-H20), graded blind in **one
-shuffled pool** by [eval/grade_blind.py](../../../eval/grade_blind.py) (#309) against
-[rubric v2](../../grading-guides/rubric-v2.md). Graded on 30 Nov 2026, 18:38-19:05 UTC. The #308 report and the
+shuffled pool** by [eval/grade_blind.py](../../../../eval/grade_blind.py) (#309) against
+[rubric v2](../../../grading-guides/rubric-v2.md). Graded on 30 Nov 2026, 18:38-19:05 UTC. The #308 report and the
 design recommendation are not part of this folder.
 
 **Per-arm results with Wilson 95% intervals: [tables.md](tables.md).** holdout-20 is the headline. eval-20
@@ -16,12 +16,12 @@ is **contaminated**: it was used in #272 and during development.
 |---|---|---:|
 | TechScout A (Sol 6.2, tool loop) | [../runs/sol62.jsonl.gz](../runs/) | 40 |
 | TechScout C (Sol 6.2, team) | same | 40 |
-| Claude web search, ChatGPT search, One Souq search | [../competitors/](../competitors/) (#307, PR #458) | 3 x 40 |
+| Claude web search, ChatGPT search, One Souq search | [../competitors/](../answers-of-others/) (#307, PR #458) | 3 x 40 |
 | One Souq Ask AI | same | 38 |
-| Rules-only baseline | [../rules-baseline/](../rules-baseline/) (#383, PR #426) | 40 |
+| Rules-only baseline | [../rules-baseline/](../answers-without-ai/) (#383, PR #426) | 40 |
 
 One Souq Ask AI has **no capture for H19 and H20**: the site showed its daily AI usage limit, which
-was not worked around ([run log](../competitors/run-log.md)). They are reported as not captured and are
+was not worked around ([run log](../answers-of-others/run-log.md)). They are reported as not captured and are
 left out of that arm's denominator. They are never counted as failures. The #382 manual-search
 baseline was dropped and is not in the pool.
 
@@ -42,13 +42,13 @@ baseline was dropped and is not in the pool.
 Command, from the repository root:
 
 ```
-python eval/grade_blind.py grade --runs results/2-first-engine-test/runs/sol62.jsonl.gz \
-  --captures results/2-first-engine-test/competitors/[EH][0-9][0-9]-*.json \
-             results/2-first-engine-test/rules-baseline/[EH][0-9][0-9]-rules-baseline.json \
+python eval/grade_blind.py grade --runs results/2-first-engine-test/data/runs/sol62.jsonl.gz \
+  --captures results/2-first-engine-test/data/answers-of-others/[EH][0-9][0-9]-*.json \
+             results/2-first-engine-test/data/answers-without-ai/[EH][0-9][0-9]-rules-baseline.json \
   --requests results/questions/eval-20.json results/questions/holdout-10.json results/questions/holdout-10b.json \
   --expectations results/questions/eval-20-expectations.json results/questions/holdout-10-expectations.json results/questions/holdout-10b-expectations.json \
-  --out results/2-first-engine-test/grades --name eval289 --max-usd 15 --seed <seed> --workers 6
-python eval/tables_289.py results/2-first-engine-test/grades/grades.json --out results/2-first-engine-test/grades
+  --out results/2-first-engine-test/data/grades --name eval289 --max-usd 15 --seed <seed> --workers 6
+python eval/tables_289.py results/2-first-engine-test/data/grades/grades.json --out results/2-first-engine-test/data/grades
 ```
 
 The only code change was to add `rules-baseline` to the capture systems the #309 validator accepts
@@ -107,7 +107,7 @@ to the key that day. Every call was reserved and settled in the shared ledger as
   notebook for a USD 1,500 laptop request (H04), a used iPhone without opt-in (H02), and English
   "No offer" replies to Arabizi requests. Treat its misleading count as an upper bound.
 - **Page text was cut at 400 characters.** These dossiers showed only the opening of each page
-  description and no SKU. Across this grading and the [second pass](../second-pass/), four holdout
+  description and no SKU. Across this grading and the [second pass](../extra-checks/second-run/), four holdout
   answers were flagged misleading for claims that the run's own page supported further down. This worked against TechScout. The grades stand as scored. Later grading shows
   the passages a claim rests on and the SKU ([#478](https://github.com/han33-dotcom/TechScout/issues/478)).
 - **Single pass.** Each answer was graded once by each grader. The #272 re-grade (#309) measured how

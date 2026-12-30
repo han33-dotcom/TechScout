@@ -18,7 +18,8 @@ if str(ROOT) not in sys.path:
 
 from eval import reproduce as rp  # noqa: E402
 
-FAST = ['289-tables', '384-live-check', 'stage-1-table', 'stage-2-table', 'stage-2-results', 'answer-pages']
+FAST = ['289-tables', '384-live-check', 'stage-1-table', 'stage-2-table', 'stage-2-results', 'answer-pages',
+        'test-2-pages']
 
 
 def copy_committed(check: rp.Check, root: Path) -> None:
@@ -61,7 +62,7 @@ class Reproduce(unittest.TestCase):
     def test_a_changed_count_in_a_table_is_a_diff(self):
         check = rp.BY_NAME['289-tables']
         copy_committed(check, self.tmp)
-        table = self.tmp / 'results/2-first-engine-test/grades/tables.md'
+        table = self.tmp / 'results/2-first-engine-test/data/grades/tables.md'
         alter(table, '17 (0.64-0.95)', '18 (0.64-0.95)')     # Scout Loop's holdout PASS count
         code, log = self.run_checks(['289-tables'], committed_root=self.tmp)
         self.assertEqual(code, 1, log)

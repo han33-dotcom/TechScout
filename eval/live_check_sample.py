@@ -1,10 +1,10 @@
 """The #384 live check: draw the offer sample from the committed #289 records, and the fixed statistics.
 
-The protocol is results/2-first-engine-test/live-check/README.md. The sample, its seed and the statistics
+The protocol is results/2-first-engine-test/data/extra-checks/live-check/README.md. The sample, its seed and the statistics
 below were fixed before the #289 records were read.
 
-    python eval/live_check_sample.py draw --records results/2-first-engine-test/runs/sol62.jsonl.gz \
-        --out results/2-first-engine-test/live-check
+    python eval/live_check_sample.py draw --records results/2-first-engine-test/data/runs/sol62.jsonl.gz \
+        --out results/2-first-engine-test/data/extra-checks/live-check
 
 ``draw`` refuses to run until the #289 records file exists. It writes three files and never overwrites
 them:

@@ -1,8 +1,8 @@
 {
  "sources": {
-  "records": "results/2-first-engine-test/runs/sol62.jsonl.gz",
-  "grades": "results/2-first-engine-test/grades/grades.json",
-  "live_check": "results/2-first-engine-test/live-check",
+  "records": "results/2-first-engine-test/data/runs/sol62.jsonl.gz",
+  "grades": "results/2-first-engine-test/data/grades/grades.json",
+  "live_check": "results/2-first-engine-test/data/extra-checks/live-check",
   "records_sha256": "be4fe299f64a6fa1c8a752b0b1abb18840f2a5aacd2cf78903870a41bd45d00d",
   "grades_sha256": "98b020732a79c3d8caf927d573493504d11ca9c9fb72dbdaa9786d37bf440187"
  },

@@ -10,7 +10,7 @@ import unittest
 from eval import strict_rescore as sr
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'results' / '2-first-engine-test' / 'strict-rescore' / 'strict-rescore.json'
+OUT = ROOT / 'results' / '2-first-engine-test' / 'data' / 'extra-checks' / 'strict-grading' / 'strict-rescore.json'
 
 
 def record(offers, observations):

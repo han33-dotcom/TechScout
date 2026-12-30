@@ -148,7 +148,7 @@ class FilesTests(unittest.TestCase):
         self.assertEqual(len(all_runs), 240)
         a1 = data['groups']['289-pass1 | holdout-20 | sol62 | A']
         c2 = data['groups']['308-pass2 | holdout-20 | sol62 | C']
-        # Same figures as results/2-first-engine-test/second-pass/tables.md.
+        # Same figures as results/2-first-engine-test/data/extra-checks/second-run/tables.md.
         self.assertEqual((a1['passes'], a1['latency']['median_s'], a1['latency']['max_s']), (17, 41.4, 62.3))
         self.assertEqual(a1['spend']['settled_per_run'], '0.0829')
         self.assertEqual((c2['passes'], c2['latency']['median_s']), (14, 48.0))

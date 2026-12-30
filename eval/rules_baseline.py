@@ -8,8 +8,8 @@ Arabizi, and variant judgement.
 
     python eval/rules_baseline.py run --snapshot var/scout-catalog \
         --requests results/questions/eval-20.json results/questions/holdout-20.json \
-        --out results/2-first-engine-test/rules-baseline
-    python eval/rules_baseline.py validate results/2-first-engine-test/rules-baseline/*-rules-baseline.json
+        --out results/2-first-engine-test/data/answers-without-ai
+    python eval/rules_baseline.py validate results/2-first-engine-test/data/answers-without-ai/*-rules-baseline.json
 
 The rules, in order (each one is deliberately plain; see eval/rules_baseline.md):
 

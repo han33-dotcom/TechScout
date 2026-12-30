@@ -200,12 +200,12 @@ holdout-20 answer of each design in part 2, giving the accept and review counts 
 
 Written on 1 December 2026, after the #308 grades and the #384 live check. Nothing above the line was
 changed. The threshold is applied exactly as fixed. It uses the #309 final combined grade of the scored
-pass 1 on holdout-20 (`results/2-first-engine-test/grades/grades.json`) and `classify()` from
+pass 1 on holdout-20 (`results/2-first-engine-test/data/grades/grades.json`) and `classify()` from
 `tests/eval/test_acceptance_rule.py`, unchanged, run on the published run results in
-`results/2-first-engine-test/runs/sol62.jsonl.gz`. Every number below is recomputed offline by
+`results/2-first-engine-test/data/runs/sol62.jsonl.gz`. Every number below is recomputed offline by
 [`eval/apply_381_384.py`](../../eval/apply_381_384.py) and pinned by `tests/eval/test_apply_381_384.py`. The full
 tables, including the reason each answer went to review, are in
-[`threshold-381-384/results.md`](../../results/2-first-engine-test/threshold-381-384/results.md).
+[`threshold-381-384/results.md`](../../results/2-first-engine-test/data/extra-checks/pass-threshold/results.md).
 
 **Best baseline.** The #382 manual arm was dropped before any search was made (note on #381). Among the
 remaining arms, the most holdout-20 PASS is 3, a tie between One Souq search (3 of 20) and One Souq Ask
@@ -267,5 +267,5 @@ An "accept" answer is not yet safe to act on without review: C accepted a mislea
 requests, and so did A in the repeat pass. A's PASS rate is well above every baseline (T2) and above
 the absolute floor (T3). The #384 paired test also supports "design A does better than the best baseline
 on fresh requests": exact McNemar p < 0.001, and the bootstrap lower bound is above 0, against each tied
-arm ([comparison](../../results/2-first-engine-test/threshold-381-384/results.md#384-task-level-comparison-holdout-20)).
+arm ([comparison](../../results/2-first-engine-test/data/extra-checks/pass-threshold/results.md#384-task-level-comparison-holdout-20)).
 That is a different claim from the threshold. What stops acceptance is the misleading answers.

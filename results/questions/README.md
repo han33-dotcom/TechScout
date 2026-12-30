@@ -9,6 +9,8 @@ Real-sounding questions about phones, laptops, tablets, monitors and headphones,
 | [`development.json`](development.json) | 8 (D01 to D08) | Building the engine, and the time limits in [test 3](../3-cost-and-speed/README.md) |
 | [`probes.json`](probes.json) | 7 (P01 to P07) | Checking how budgets are read; never scored |
 
+[`english.json`](english.json) has our English translations of the Arabic and Arabizi questions, written afterwards.
+
 The files ending in `-expectations.json` say what a right answer needed. The engine never saw them. `holdout-20` was written
 in two halves, `holdout-10` and `holdout-10b`.
 

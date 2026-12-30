@@ -122,13 +122,13 @@ Agentic engine moves code's checks to the end of the turn.
 
 - **What we measured.** `holdout-20` was written before any change after [#272](https://github.com/han33-dotcom/TechScout/issues/272) and run once under a lock, together
   with five baselines, all graded blind in one shuffled pool. Scout Loop 17 PASS of 20, Scout Orchestrator 15; the
-  best baseline 3 ([tables](../../results/2-first-engine-test/grades/tables.md#holdout-20-fresh-the-headline)). A second
+  best baseline 3 ([tables](../../results/2-first-engine-test/data/grades/tables.md#holdout-20-fresh-the-headline)). A second
   pass gave 16 and 14. The pass bar fixed in advance was **not met**: rule T1 allowed no misleading answer, and Scout
   Loop gave one, Scout Orchestrator two ([verdict](../evaluation/pass-threshold.md#part-2-applied-to-holdout-20-after-308)).
 - **What we chose and why.** Scout Loop, on 30 Nov-1 Dec. It led in both passes, was faster (41 s against 49 s
   median) and had fewer misleading answers, but **the lead is not significant** (McNemar p = 0.45 over 40 paired runs).
   Scout Orchestrator was about 40% cheaper per run; one more wrong answer costs a buyer more than that saving
-  ([design choice](../../results/2-first-engine-test/report.md#4-design-choice-a)). Scout Orchestrator stays in the code as
+  ([design choice](../../results/2-first-engine-test/data/notes/report.md#4-design-choice-a)). Scout Orchestrator stays in the code as
   a comparison design.
 - **Where.** [`results/2-first-engine-test/`](../../results/2-first-engine-test/) (headline).
 
