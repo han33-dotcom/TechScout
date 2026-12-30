@@ -2,7 +2,7 @@
 
 # Reader messages, development conversations and pass rules (#583)
 
-Written on 2 Dec 2026, before any run. Design: [conversation-design.md](../../../docs/conversation-design.md).
+Written on 2 Dec 2026, before any run. Design: [conversation-design.md](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/conversation-design.md).
 Used by #585 (visible half) and #591 (sealed half and conversations).
 
 | File | What |

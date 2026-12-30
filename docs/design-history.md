@@ -139,7 +139,7 @@ Agentic engine moves code's checks to the end of the turn.
   exposed it, but it is not blind ([error analysis](error-analysis.md)).
 - **Conversation.** On 2 Dec the team decided that a search is a back-and-forth with the buyer, as in ChatGPT, not
   one request and one report ([#579](https://github.com/han33-dotcom/TechScout/issues/579),
-  [conversation design](conversation-design.md)). The turn mode went from a one-step table, to a multi-step run
+  [conversation design](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/conversation-design.md)). The turn mode went from a one-step table, to a multi-step run
   (`steps`), to `hybrid` (code answers simple reactions about shown cards; the model takes everything that needs
   judgment), each chosen on development conversations with pass rules fixed before the runs.
 - **Final version.** On 3 Dec Scout was frozen at `437c4ba`. Its conversation re-test passed every rule fixed in

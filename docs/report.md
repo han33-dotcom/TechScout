@@ -55,7 +55,7 @@ Agentic engine does not check identity in code, and should expect prices to chan
 | --- | --- | --- |
 | The TechScout page | The chat buyers use; passcode sign-in, spend limits per conversation and per day, saved conversations | [`app/web/server.py`](../app/web/server.py), [`web/chat.py`](../app/web/chat.py), [hosted demo](deployment.md) |
 | Agentic engine | Runs each turn: the model calls tools, code checks the draft | [`app/engine/`](../app/engine/README.md), [`app/engine/turns.py`](../app/engine/turns.py) |
-| Scout | The earlier, evaluated engine, one setting away | [`app/scout/agent.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/agent.py), [Scout design](scout-agent.md) |
+| Scout | The earlier, evaluated engine, one setting away | [`app/scout/agent.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/agent.py), [Scout design](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/scout-agent.md) |
 | Reader | Opens shop pages: HTTPS GET only, public addresses, robots rules, per-shop limits | [`app/reading/safe_web.py`](../app/reading/safe_web.py) |
 | Catalogue and shop directory | Nightly copy of the reviewed shops' listings; shops join only by passing an admission contract in code | [shop directory](shop-directory.md), [admission](shop-admission.md) |
 | Shared ledger | Every paid model call is reserved before it is sent; it fails closed | [shared accounting](shared-accounting.md) |
@@ -145,9 +145,9 @@ designs on the same cases.
   listings to open): 5 of 20 against Scout Loop 16 ([#272](../acceptance/scout/eval-20/results.md#totals)). The same
   model on its own: in the sealed comparison it could not be told apart from Scout; in stage 2, GPT-6.2 Sol alone was
   safe on 20 of 30 against the Agentic engine's 28, a difference the fixed test supports.
-- **A decision that changed an outcome.** On stage 2 request S18, GPT-6.2 Sol alone could not open the Compuline page twice, took "$975 TTC" from a search snippet and stated it; the page said "Price on request", so the answer was graded FAIL. The Agentic engine said Compuline shows no price, and code's check passed that draft (PARTIAL), because a price must be on a page opened in the turn ([agentic design, section 7](agentic-design.md), transcripts `stage-2/transcripts/codex_sol/S18-1.json` and `agentic/S18.json`). An earlier one: on holdout H02, Scout Loop's model planned
+- **A decision that changed an outcome.** On stage 2 request S18, GPT-6.2 Sol alone could not open the Compuline page twice, took "$975 TTC" from a search snippet and stated it; the page said "Price on request", so the answer was graded FAIL. The Agentic engine said Compuline shows no price, and code's check passed that draft (PARTIAL), because a price must be on a page opened in the turn ([design](agentic-design.md#what-it-changed-one-request-two-answers), transcripts `stage-2/transcripts/codex_sol/S18-1.json` and `agentic/S18.json`). An earlier one: on holdout H02, Scout Loop's model planned
   "used" and "open box" searches from the buyer's opt-in and found the USD 280 listing (PASS); Scout Orchestrator never
-  opened it and called USD 350 the cheapest ([agentic design](agentic-design.md#4-one-traced-decision-that-changed-an-outcome-h02)).
+  opened it and called USD 350 the cheapest ([agentic design](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/agentic-design.md#4-one-traced-decision-that-changed-an-outcome-h02)).
 - **Why the boundary moved.** Scout guarded the model's input (one action per message, a one-tap question for every
   loosening) and that made it fail buyers; the Agentic engine lets the model run the turn and checks the output.
 
@@ -334,10 +334,10 @@ catch a broken contract.
 | Decision | Why | Record |
 | --- | --- | --- |
 | Compare listed prices, without VAT or delivery (28 Nov) | Shops rarely publish delivery fees or VAT; every earlier design produced zero verified delivered totals | [design history](design-history.md#5-buyer-contract-v2-28-nov-a-scope-change) |
-| "The model proposes; code decides what is true" | In the four-variant comparison every misleading statement was in text a model wrote, none in facts code wrote; later misleading answers were also model claims (an unsupported spec, "new" for an open-box unit) | [agentic design](agentic-design.md) |
+| "The model proposes; code decides what is true" | In the four-variant comparison every misleading statement was in text a model wrote, none in facts code wrote; later misleading answers were also model claims (an unsupported spec, "new" for an open-box unit) | [agentic design](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/agentic-design.md) |
 | Choose Scout Loop over Scout Orchestrator (1 Dec) | Ahead in both passes, faster, fewer misleading answers; the lead was not significant and we said so | [design choice](../acceptance/scout/eval-289/report.md#4-design-choice-a) |
 | Only reviewed shops, admitted by a contract in code | The answer can only be as good as the shops behind it; no person's judgment admits a shop | [shop admission](shop-admission.md) |
-| A conversation, not one search (2 Dec) | Buyers refine; the comparison products are all conversational | [conversation design](conversation-design.md) |
+| A conversation, not one search (2 Dec) | Buyers refine; the comparison products are all conversational | [conversation design](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/conversation-design.md) |
 | Compare with the same model alone (2 Dec) | The fair test of whether TechScout adds anything beyond its model | [#610 protocol](../acceptance/scout/comparison-610/README.md) |
 | Let the model run the turn, check the output (4 Dec) | Scout's input guards caused its failures in #610 | [Agentic engine](../app/engine/README.md) |
 | Keep the Agentic engine on the page (5 Dec) | Stage 2, decided after the results; the claim test itself was fixed before the run | [decision log](decisions.md) |
