@@ -42,15 +42,15 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-E289 = 'results/2-first-engine-test'
+E289 = 'results/2-first-engine-test/data'
 E272 = 'results/1-choosing-a-design'
 SOURCES = {
     '289-pass1': dict(records=[f'{E289}/runs/sol62.jsonl.gz'], grades=f'{E289}/grades/grades.json',
-                      grade_format='blind', lock=f'{E289}/run-lock.json',
+                      grade_format='blind', lock=f'{E289}/runs/run-lock.json',
                       note='#289 scored run, 30 Nov 2026, graded blind in #460'),
-    '308-pass2': dict(records=[f'{E289}/second-pass/runs/sol62.jsonl.gz'],
-                      grades=f'{E289}/second-pass/grades/grades.json', grade_format='blind',
-                      lock=f'{E289}/run-lock.json',
+    '308-pass2': dict(records=[f'{E289}/extra-checks/second-run/runs/sol62.jsonl.gz'],
+                      grades=f'{E289}/extra-checks/second-run/grades/grades.json', grade_format='blind',
+                      lock=f'{E289}/runs/run-lock.json',
                       note='#308 repeat at the #289 lock, holdout-20 only, graded blind with the #460 settings'),
     '272': dict(records=[f'{E272}/runs/sol62.jsonl.gz', f'{E272}/runs/sonnet55.jsonl.gz'],
                 grades=f'{E272}/grades.json', grade_format='272', lock=f'{E272}/run-lock.json',

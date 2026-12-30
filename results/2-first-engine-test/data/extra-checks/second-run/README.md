@@ -1,4 +1,4 @@
-> **Evidence index:** Second pass on holdout-20, a repeat for consistency (#471) · status: **supporting** · [all evaluations](../../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+> **Evidence index:** Second pass on holdout-20, a repeat for consistency (#471) · status: **supporting** · [all evaluations](../../../../README.md) · names: [glossary](../../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
 
 # #308 conditional second pass: A and C once more on holdout-20
 
@@ -69,7 +69,7 @@ None of the pass-1 misleading answers (A H03, C H14 and C H20) recurred.
 
 ## Grading
 
-[`eval/grade_blind.py`](../../../eval/grade_blind.py) used the #460 settings: rubric v2 (sha256
+[`eval/grade_blind.py`](../../../../../eval/grade_blind.py) used the #460 settings: rubric v2 (sha256
 `a816623d566e…`, unchanged), g1 `google/gemini-4-carbon` and g2 `x-ai/grok-4.7`, with the
 `qwen/qwen4-max` tie-break, all at effort `low`. The seed was drawn before grading and is in
 `grades/sealed.json`.
@@ -88,12 +88,12 @@ Commands, from the repository root, with the run checkout at `<code>`:
 python eval/second_pass_308.py check --code <code>
 python eval/second_pass_308.py run --code <code>
 python eval/second_pass_308.py records
-python eval/grade_blind.py grade --runs results/2-first-engine-test/second-pass/runs/sol62.jsonl.gz \
+python eval/grade_blind.py grade --runs results/2-first-engine-test/data/extra-checks/second-run/runs/sol62.jsonl.gz \
   --captures <the 10 decoys listed in grades/decoys.json> \
   --requests results/questions/holdout-10.json results/questions/holdout-10b.json \
   --expectations results/questions/holdout-10-expectations.json results/questions/holdout-10b-expectations.json \
-  --out results/2-first-engine-test/second-pass/grades --name eval289pass2 --max-usd 4 --seed <seed> --workers 6
-python eval/second_pass_tables_308.py --out results/2-first-engine-test/second-pass
+  --out results/2-first-engine-test/data/extra-checks/second-run/grades --name eval289pass2 --max-usd 4 --seed <seed> --workers 6
+python eval/second_pass_tables_308.py --out results/2-first-engine-test/data/extra-checks/second-run
 ```
 
 ## Cost
@@ -128,4 +128,4 @@ Latency was unchanged: A had a mean of 38.9 s in both passes, and C 45.0 s in bo
   `../runs/`. Also `sol62-summary.json` and `rows.jsonl`, with one row per run and `"pass": 2`.
 - `grades/`: `grades.json`, `summary.md`, `sealed.json`, `dossiers/`, `cache.jsonl`, `calls.jsonl`,
   as in `../grades/`, plus `decoys.json` (the decoy seed and files).
-- `tables.md`, `tables.json`: from [`eval/second_pass_tables_308.py`](../../../eval/second_pass_tables_308.py).
+- `tables.md`, `tables.json`: from [`eval/second_pass_tables_308.py`](../../../../../eval/second_pass_tables_308.py).

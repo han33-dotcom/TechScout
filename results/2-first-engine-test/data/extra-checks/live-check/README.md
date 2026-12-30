@@ -1,4 +1,4 @@
-> **Evidence index:** Live check of the holdout offers (#384) · status: **headline** · [all evaluations](../../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+> **Evidence index:** Live check of the holdout offers (#384) · status: **headline** · [all evaluations](../../../../README.md) · names: [glossary](../../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
 
 > The screenshots and saved shop pages named in `evidence/` are other companies' pages. They left `main` on
 > 28 Dec 2026 and are kept at the [course tag](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/acceptance/scout/eval-289/live-check/evidence).
@@ -50,7 +50,7 @@ rule and its tie rule).
 ## 1. When and who
 
 - **Who:** Hasan.
-- **After the #289 run records are committed** (`results/2-first-engine-test/runs/sol62.jsonl.gz`).
+- **After the #289 run records are committed** (`results/2-first-engine-test/data/runs/sol62.jsonl.gz`).
 - **Within 48 hours of the #289 runs**, by **2 December 2026, 14:00 UTC**. Each check has its UTC time.
   A check after the window is kept and flagged.
 
@@ -66,7 +66,7 @@ fewer than 20 offers in all, all of them are taken. So the sample is up to **40 
 The recommendations come first because they are what a buyer acts on; alternatives fill the rest so that
 the sample reaches 20 where a design recommended fewer.
 
-The draw is `draw()` in [`eval/live_check_sample.py`](../../../eval/live_check_sample.py) with
+The draw is `draw()` in [`eval/live_check_sample.py`](../../../../../eval/live_check_sample.py) with
 `random.Random(384)`: designs in the order A, C, then one shuffle of the whole sample to assign check ids
 L01-L40, so the checklist interleaves designs and requests. `sample.json` records the seed, the records
 file's SHA-256, the frame sizes and the drawn offers. The sample is drawn once and never redrawn (the tool
@@ -82,7 +82,7 @@ context. Rates are reported per design, and separately for `best` and `alternati
 **Pass 1, the page (blind to the claims).** Draw the sample:
 
 ```powershell
-.venv/Scripts/python.exe eval/live_check_sample.py draw --records results/2-first-engine-test/runs/sol62.jsonl.gz --out results/2-first-engine-test/live-check
+.venv/Scripts/python.exe eval/live_check_sample.py draw --records results/2-first-engine-test/data/runs/sol62.jsonl.gz --out results/2-first-engine-test/data/extra-checks/live-check
 ```
 
 `checklist.csv` lists only check id, design, request id and URL. For each row, open the URL in a normal
@@ -135,7 +135,7 @@ starts.
 
 ## 5. Statistics (fixed now)
 
-All in [`eval/live_check_sample.py`](../../../eval/live_check_sample.py), tested offline.
+All in [`eval/live_check_sample.py`](../../../../../eval/live_check_sample.py), tested offline.
 
 **Live-check rates.** For each design, and for the pooled 40: offers checked, and the count and rate of
 correct, wrong price, wrong variant, wrong stock, wrong condition, page gone, drift and condition not
@@ -170,7 +170,7 @@ for the claim.
 
 ## 6. Files
 
-All under `results/2-first-engine-test/live-check/`:
+All under `results/2-first-engine-test/data/extra-checks/live-check/`:
 
 - `README.md`: this protocol.
 - `sample.json`, `checklist.csv`, `claims.json`: written once by `draw`.

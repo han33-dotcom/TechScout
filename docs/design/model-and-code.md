@@ -31,7 +31,7 @@ still fails is dropped. In the final evaluation, 16 of 78 answered messages need
 
 We built a version with no model: it matches the words of a request to listing titles and returns the cheapest match. On
 20 new requests it got **0 right**, against 17 for our first model-based engine, on the same catalogue
-([tables](../../results/2-first-engine-test/grades/tables.md#holdout-20-fresh-the-headline)).
+([tables](../../results/2-first-engine-test/data/grades/tables.md#holdout-20-fresh-the-headline)).
 
 | The buyer asked for | The rules returned | What was missing |
 | --- | --- | --- |

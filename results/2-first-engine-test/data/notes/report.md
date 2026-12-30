@@ -4,14 +4,14 @@ Written on 1 Dec 2026. It covers TechScout designs A (tool loop) and C (team), b
 effort, scored on the #289 lock of 30 Nov 2026 (commit `6a14f7c`, catalogue run `20261130T105604Z-20de33`).
 It compares them with ChatGPT search, Claude web search, One Souq search, One Souq Ask AI and a rules-only
 baseline. **No scored result was changed for this report, and nothing was rerun.** The only new numbers
-are the post hoc strict re-score ([`strict-rescore/`](strict-rescore/strict-rescore.md), built by
-[`eval/strict_rescore.py`](../../eval/strict_rescore.py) from committed files with no model calls) and
+are the post hoc strict re-score ([`strict-rescore/`](../extra-checks/strict-grading/strict-rescore.md), built by
+[`eval/strict_rescore.py`](../../../../eval/strict_rescore.py) from committed files with no model calls) and
 an offline replay of #433's summary checks on recorded messages.
 
-Sources: the [#289 runbook and lock](README.md), [blind grading](grades/README.md) (#460),
-[second pass](second-pass/README.md) (#471), [competitor captures](competitors/run-log.md) (#307),
-[rules-only baseline](rules-baseline/) (#383, [analysis](../../docs/evaluation/rules-only.md)),
-and the [pre-registered threshold](../../docs/evaluation/pass-threshold.md) (#381).
+Sources: the [#289 runbook and lock](../../README.md), [blind grading](../grades/README.md) (#460),
+[second pass](../extra-checks/second-run/README.md) (#471), [competitor captures](../answers-of-others/run-log.md) (#307),
+[rules-only baseline](../answers-without-ai/) (#383, [analysis](../../../../docs/evaluation/rules-only.md)),
+and the [pre-registered threshold](../../../../docs/evaluation/pass-threshold.md) (#381).
 
 ## Summary
 
@@ -39,7 +39,7 @@ and the [pre-registered threshold](../../docs/evaluation/pass-threshold.md) (#38
 holdout-20 (H01-H20) was never used for development. Its expectations were read only after all scored
 runs and captures had finished. Counts carry Wilson 95% intervals over the answers graded. Misleading
 answers are also FAILs. Useful answers and correct refusals are separate measures and are **never added
-to PASS**. Source: [grades/tables.md](grades/tables.md) and [second-pass/tables.md](second-pass/tables.md).
+to PASS**. Source: [grades/tables.md](../grades/tables.md) and [second-pass/tables.md](../extra-checks/second-run/tables.md).
 
 | Arm | Graded | PASS | PARTIAL | FAIL | Misleading | Useful answer | Correct refusal |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -108,7 +108,7 @@ Read this view with three limits:
 
 eval-20 was used in #272 and during development, so it is not judged. A passed 19, C 15, Claude 2,
 ChatGPT 0, One Souq search 3, One Souq Ask AI 2 and rules-only 0, with zero misleading answers for both
-TechScout designs. The full table is in [grades/tables.md](grades/tables.md#eval-20-contaminated-used-in-272-and-development).
+TechScout designs. The full table is in [grades/tables.md](../grades/tables.md#eval-20-contaminated-used-in-272-and-development).
 
 ## 2. Grader agreement and cost
 
@@ -123,7 +123,7 @@ model graded, because both families are under test.
 
 - **The #272 blind re-grade difference.** On the 120 #272 answers, the blind graders' verdicts agreed
   with the original human grades on 71.7 % of answers (κ 0.546). Most changes were PARTIAL to PASS
-  ([comparison](../1-choosing-a-design/regrade-blind/comparison.md)). Blind grades are therefore a measurement with
+  ([comparison](../../../1-choosing-a-design/regrade-blind/comparison.md)). Blind grades are therefore a measurement with
   real noise, not ground truth.
 - **No person re-graded #289.** For this report the author (an agent) checked each of the seven holdout
   misleading flags against the full run records. In four of them the run's page supports the claim, but
@@ -148,7 +148,7 @@ On holdout-20, A cost USD 0.083 a run and C USD 0.050, with median times of 41.4
 
 ## 3. Pre-registered threshold (#381): both designs fail
 
-[`docs/evaluation/pass-threshold.md`](../../docs/evaluation/pass-threshold.md) was fixed before
+[`docs/evaluation/pass-threshold.md`](../../../../docs/evaluation/pass-threshold.md) was fixed before
 any #289 grade was read, and the threshold is not moved here. It is applied to pass 1 on holdout-20.
 
 | | Condition | A | C |
@@ -159,7 +159,7 @@ any #289 grade was read, and the threshold is not moved here. It is applied to p
 | T4 | 0 "accept" answers graded FAIL or misleading | 0 of 6 accepts: met | **1 of 8 (H20): fails** |
 
 **Neither design A nor design C meets the acceptance threshold.** Both fail T1, and C also fails T4. The
-T4 counts come from `classify()` in [`tests/test_acceptance_rule.py`](../../tests/eval/test_acceptance_rule.py),
+T4 counts come from `classify()` in [`tests/test_acceptance_rule.py`](../../../../tests/eval/test_acceptance_rule.py),
 run offline on the scored records. The formal statement belongs to #381 part 2, which also needs #384.
 
 Two readings do not change this verdict:
@@ -210,8 +210,8 @@ the rubric-v2 result above and never replaces it. It answers one challenge: that
 requirement favours TechScout, because TechScout's dossiers hold every page it opened while a
 competitor's dossier holds only the same-day fact check of its top pick.
 
-**Method** ([`eval/strict_rescore.py`](../../eval/strict_rescore.py), tests in
-[`tests/test_strict_rescore.py`](../../tests/eval/test_strict_rescore.py)). Each arm is judged only on its
+**Method** ([`eval/strict_rescore.py`](../../../../eval/strict_rescore.py), tests in
+[`tests/test_strict_rescore.py`](../../../../tests/eval/test_strict_rescore.py)). Each arm is judged only on its
 top pick, against the same-day evidence for that page:
 
 - **Variant**, for exact and seller-pair requests: the page title must name the model terms from the pass
@@ -235,7 +235,7 @@ wrong).
 | One Souq Ask AI | 1 | 9 | 4 | 4 | 1 | 0.69 (0.42-0.87) | price 3, variant 2 |
 | Rules-only baseline | 1 | 5 | 1 | 10 | 4 | 0.83 (0.44-0.97) | variant 1 |
 
-Per answer: [strict-rescore/strict-rescore.md](strict-rescore/strict-rescore.md).
+Per answer: [strict-rescore/strict-rescore.md](../extra-checks/strict-grading/strict-rescore.md).
 
 **Does TechScout's lead hold? Yes, in direction, with overlapping intervals for some arms.**
 
@@ -376,27 +376,27 @@ pushed. The runner checks the locked commit before every run, so no scored run u
 ## 8. Live check and task-level comparison (#384)
 
 The protocol was fixed before the sample was drawn: seed 384, 20 offers per design, Wilson intervals and
-a paired comparison with the best baseline ([protocol](live-check/README.md), Amendment 1 on #384).
+a paired comparison with the best baseline ([protocol](../extra-checks/live-check/README.md), Amendment 1 on #384).
 
-- **Live check** ([results](live-check/results.md)): Hasan opened 39 sampled best-tier offers about 24 h
+- **Live check** ([results](../extra-checks/live-check/results.md)): Hasan opened 39 sampled best-tier offers about 24 h
   after the runs. 38 of 39 matched the answer (97%, Wilson 87-100%). The one error was L01, a price off by
   USD 0.01. L06 could not be checked because of a certificate error. 4 drift rows came from pages that
   round prices for display.
-- **Task level and paired test** ([tables](threshold-381-384/results.md), recomputed offline by
-  [`eval/apply_381_384.py`](../../eval/apply_381_384.py)): holdout-20 PASS over 20 attempted was A 17
+- **Task level and paired test** ([tables](../extra-checks/pass-threshold/results.md), recomputed offline by
+  [`eval/apply_381_384.py`](../../../../eval/apply_381_384.py)): holdout-20 PASS over 20 attempted was A 17
   (0.64-0.95), C 15 (0.53-0.89), One Souq search 3, One Souq Ask AI 3 (18 answered), ChatGPT 2, Claude
   2 and rules only 0. The best baseline is a tie between the two One Souq arms. A against One Souq
   search: b = 15, c = 1, exact McNemar p = 0.0005, bootstrap difference +0.70 (95% CI +0.45 to +0.90). A
   against One Souq Ask AI: b = 14, c = 0, p = 0.0001, +0.70 (+0.50 to +0.90). **The pre-registered claim
   rule is met against both, so "design A does better than the best baseline on fresh requests" is
   supported.**
-- **#381 part 2** ([threshold file](../../docs/evaluation/pass-threshold.md#part-2-applied-to-holdout-20-after-308)):
+- **#381 part 2** ([threshold file](../../../../docs/evaluation/pass-threshold.md#part-2-applied-to-holdout-20-after-308)):
   neither design meets the threshold (section 3). Accept or review: A 6 accept and 14 review, C 8 and 12.
   Accept answers graded wrong: A 0 of 6, C 1 of 8. Accept first offers checked live: 0 wrong of 1.
 
 ## 9. Benchmarks
 
-Framed with A4's notes ([`docs/evaluation/benchmarks.md`](../../docs/evaluation/benchmarks.md#caveat-these-numbers-are-not-directly-comparable)).
+Framed with A4's notes ([`docs/evaluation/benchmarks.md`](../../../../docs/evaluation/benchmarks.md#caveat-these-numbers-are-not-directly-comparable)).
 The #289 results are rubric verdicts by independent graders on live Lebanese shops, not completion
 rates. Published figures from WebMall, ShoppingBench, ShoppingComp, DeepShop and CARTBench use other
 shops, tasks, agents and graders. They show which kinds of task are hard for current agents (cheapest
@@ -408,9 +408,9 @@ The WebMall run was dropped by team decision on 30 Nov.
 From the repository root, with the venv Python:
 
 ```
-python eval/tables_289.py results/2-first-engine-test/grades/grades.json --out results/2-first-engine-test/grades
-python eval/second_pass_tables_308.py --out results/2-first-engine-test/second-pass
-python eval/strict_rescore.py --out results/2-first-engine-test/strict-rescore
+python eval/tables_289.py results/2-first-engine-test/data/grades/grades.json --out results/2-first-engine-test/data/grades
+python eval/second_pass_tables_308.py --out results/2-first-engine-test/data/extra-checks/second-run
+python eval/strict_rescore.py --out results/2-first-engine-test/data/extra-checks/strict-grading
 python -m unittest tests.test_strict_rescore -v
 ```
 

@@ -20,8 +20,8 @@ the arm is recorded as `sign-in required` and the run moves on.
 - `capture.py`: the A1 format, its validator, the reply helper and the Lebanese-shop evidence rule.
   It never opens a network connection. Tests: `tests/eval/test_competitor_capture.py`.
 - `dry-run/`: the 8 captures from the dry run on development requests D08 and D04, with 2 screenshots.
-- Day 2: captures go to `results/2-first-engine-test/competitors/<request_id>-<system>.json`, and
-  screenshots go to `results/2-first-engine-test/competitors/screenshots/`.
+- Day 2: captures go to `results/2-first-engine-test/data/answers-of-others/<request_id>-<system>.json`, and
+  screenshots go to `results/2-first-engine-test/data/answers-of-others/screenshots/`.
 
 ## The capture format (A1, #309)
 
@@ -75,7 +75,7 @@ python eval/competitors/capture.py new --request-id E01 --system chatgpt-search 
     [--follow-up-file second.txt] [--screenshot screenshots/E01-chatgpt.jpg] --out E01-chatgpt-search.json
 python eval/competitors/capture.py new --request-id E01 --system onesouq-ask-ai --no-answer captcha \
     --detail "Cloudflare challenge on the search page" --out E01-onesouq-ask-ai.json
-python eval/competitors/capture.py validate results/2-first-engine-test/competitors/*.json
+python eval/competitors/capture.py validate results/2-first-engine-test/data/answers-of-others/*.json
 python eval/competitors/capture.py evidence --url <shop page> --page-text page.txt
 ```
 

@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REQUESTS = ROOT / 'results' / 'questions'
-EVAL = ROOT / 'results' / '2-first-engine-test'
+EVAL = ROOT / 'results' / '2-first-engine-test' / 'data'
 SETS = ('eval-20', 'holdout-10', 'holdout-10b')
 MONEY = re.compile(r'\$|دولار')
 
@@ -50,7 +50,7 @@ def main() -> None:
             rules[a['request_id']] = final
         elif a['system'] == 'techscout':
             techscout.setdefault(a['request_id'], []).append(final['verdict'])
-    reasons = {r['request_id']: r['reason'] for r in load(EVAL / 'rules-baseline' / 'run-log.json')}
+    reasons = {r['request_id']: r['reason'] for r in load(EVAL / 'answers-without-ai' / 'run-log.json')}
 
     for label, prefix in (('holdout-20 (fresh; the headline)', 'H'),
                           ('eval-20 (CONTAMINATED: used in #272 and during development)', 'E')):

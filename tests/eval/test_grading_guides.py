@@ -5,8 +5,8 @@ from pathlib import Path
 import unittest
 
 RESULTS = Path(__file__).resolve().parents[2] / 'results'
-USED = {'rubric-v2.md': ('1-choosing-a-design/regrade-blind', '2-first-engine-test/grades',
-                         '2-first-engine-test/second-pass/grades', '3-cost-and-speed/varied/grades'),
+USED = {'rubric-v2.md': ('1-choosing-a-design/regrade-blind', '2-first-engine-test/data/grades',
+                         '2-first-engine-test/data/extra-checks/second-run/grades', '3-cost-and-speed/varied/grades'),
         'rubric-comparison.md': ('4-against-chatgpt-and-claude/grades', '5-final-evaluation/stage-1',
                                  '5-final-evaluation/stage-2')}
 

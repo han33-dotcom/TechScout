@@ -28,7 +28,7 @@ Outcome per answer: **correct** (price checked and right, variant right or not a
 **wrong** (any checked field contradicted), **unverifiable** (a pick, but its key facts were not checked),
 or **no pick**. The strict rate is correct / (correct + wrong), with a Wilson 95% interval.
 
-    python eval/strict_rescore.py --out results/2-first-engine-test/strict-rescore
+    python eval/strict_rescore.py --out results/2-first-engine-test/data/extra-checks/strict-grading
 
 No model calls and no network: it reads committed records and captures only.
 """
@@ -52,10 +52,10 @@ if str(ROOT) not in sys.path:
 
 from eval.tables_289 import wilson  # noqa: E402
 
-EVAL = ROOT / 'results' / '2-first-engine-test'
+EVAL = ROOT / 'results' / '2-first-engine-test' / 'data'
 PASS1_RUNS = EVAL / 'runs' / 'sol62.jsonl.gz'
-PASS2_RUNS = EVAL / 'second-pass' / 'runs' / 'sol62.jsonl.gz'
-CAPTURE_DIRS = (EVAL / 'competitors', EVAL / 'rules-baseline')
+PASS2_RUNS = EVAL / 'extra-checks' / 'second-run' / 'runs' / 'sol62.jsonl.gz'
+CAPTURE_DIRS = (EVAL / 'answers-of-others', EVAL / 'answers-without-ai')
 PRICE_TOLERANCE = Decimal('1.00')
 ONE_SOUQ = 'onesouqlb.com'
 

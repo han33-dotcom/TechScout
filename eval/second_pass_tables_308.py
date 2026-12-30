@@ -1,6 +1,6 @@
 """Tables for #308's second pass: TechScout A and C on holdout-20, pass 1 (#289, graded in #460) against pass 2.
 
-    python eval/second_pass_tables_308.py --out results/2-first-engine-test/second-pass
+    python eval/second_pass_tables_308.py --out results/2-first-engine-test/data/extra-checks/second-run
 
 Reads the two passes' blind grades (`grades.json` from eval/grade_blind.py) and run rows (`rows.jsonl`) and
 writes `tables.md` and `tables.json`: verdict counts per design and pass, the combined 40 runs per design with
@@ -23,9 +23,9 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from eval.tables_289 import wilson  # noqa: E402
-BASE = 'results/2-first-engine-test'
+BASE = 'results/2-first-engine-test/data'
 PASS1 = dict(grades=f'{BASE}/grades/grades.json', rows=f'{BASE}/runs/rows.jsonl')
-PASS2 = dict(grades=f'{BASE}/second-pass/grades/grades.json', rows=f'{BASE}/second-pass/runs/rows.jsonl')
+PASS2 = dict(grades=f'{BASE}/extra-checks/second-run/grades/grades.json', rows=f'{BASE}/extra-checks/second-run/runs/rows.jsonl')
 DESIGNS = ('A', 'C')
 IDS = [f'H{i:02d}' for i in range(1, 21)]
 VERDICTS = ('PASS', 'PARTIAL', 'FAIL')

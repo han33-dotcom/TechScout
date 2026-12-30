@@ -218,7 +218,7 @@ already know. On 30 Nov 2026 the [#307](https://github.com/han33-dotcom/TechScou
 competitor run recorded that workflow on the 40 evaluation requests: ChatGPT (web search, logged
 out), Claude (web search, a new chat per request), One Souq search and One Souq Ask AI. Each answer
 was captured as given, and the top pick's shop page was opened and fact-checked within a minute
-([run log](../../results/2-first-engine-test/competitors/run-log.md)). This section traces one of those
+([run log](../../results/2-first-engine-test/data/answers-of-others/run-log.md)). This section traces one of those
 captures. All figures are from committed files; nothing was searched again for this section.
 
 ### The request
@@ -235,7 +235,7 @@ checked against a shop page read the same day, and each was wrong in a different
 
 All times are UTC on 30 Nov 2026.
 
-| Step | ChatGPT ([capture](../../results/2-first-engine-test/competitors/H03-chatgpt-search.json)) | Claude ([capture](../../results/2-first-engine-test/competitors/H03-claude-web-search.json)) | One Souq ([search](../../results/2-first-engine-test/competitors/H03-onesouq-search.json), [Ask AI](../../results/2-first-engine-test/competitors/H03-onesouq-ask-ai.json)) |
+| Step | ChatGPT ([capture](../../results/2-first-engine-test/data/answers-of-others/H03-chatgpt-search.json)) | Claude ([capture](../../results/2-first-engine-test/data/answers-of-others/H03-claude-web-search.json)) | One Souq ([search](../../results/2-first-engine-test/data/answers-of-others/H03-onesouq-search.json), [Ask AI](../../results/2-first-engine-test/data/answers-of-others/H03-onesouq-ask-ai.json)) |
 | --- | --- | --- | --- |
 | 1. The buyer asks | 17:15 | 16:20 | 18:04-18:05 |
 | 2. What the buyer is told | IT Promax at **USD 679**, with a link; four more shops at USD 721-732, none linked. Advice: *"I'd aim for around $680 brand new"* | JAK Computer at **USD 750**, linked. *"It was the only Lebanese listing I found"*; the rest are prices in the UAE, Egypt and India | Microcity at **USD 621**, the "BEST" and "BEST VALUE" pick under a product titled *"(Core i7-13620H)"*, shown as in stock |
@@ -243,7 +243,7 @@ All times are UTC on 30 Nov 2026.
 | 4. What the buyer would do next | Expect USD 679, open the link and find USD 700. Check the four unlinked shops by hand, or pay USD 700 | Pay USD 800 at JAK Computer, believing there is no other Lebanese shop | Pre-order the USD 621 laptop as an i7 |
 
 The fact checks are in each capture's `fact_checks` field. The blind graders
-([#308](https://github.com/han33-dotcom/TechScout/issues/308), [grades](../../results/2-first-engine-test/grades/README.md))
+([#308](https://github.com/han33-dotcom/TechScout/issues/308), [grades](../../results/2-first-engine-test/data/grades/README.md))
 marked all four answers **FAIL** and misleading, for the reasons in the next section.
 
 ### The delay, cost and risk
@@ -253,19 +253,19 @@ marked all four answers **FAIL** and misleading, for the reasons in the next sec
   TechScout read that day (lowest USD 700). The four
   other shops have no links, so checking them means four more searches. IT Promax's USD 700 was
   confirmed independently: TechScout read the same page at 14:46 and saw USD 700 too
-  ([dossier 4T862W](../../results/2-first-engine-test/grades/dossiers/4T862W.md)).
+  ([dossier 4T862W](../../results/2-first-engine-test/data/grades/dossiers/4T862W.md)).
 - **Overpaying and a false "only listing" (Claude).** The quoted price was USD 50 below the page.
   More importantly, the buyer is told JAK Computer is the only Lebanese seller. TechScout's read of
   shop pages at 14:47 the same day found the exact laptop new and in stock at Martix Stores for
   USD 700 and at Technodel for USD 724, and in stock at eight more Lebanese shops, some of which don't
   state the condition
-  ([dossier QMRL8W](../../results/2-first-engine-test/grades/dossiers/QMRL8W.md)). A buyer who followed
+  ([dossier QMRL8W](../../results/2-first-engine-test/data/grades/dossiers/QMRL8W.md)). A buyer who followed
   Claude would pay **USD 100 more** than the cheapest confirmed new offer, and would have been given foreign prices
   that are not offers in Lebanon.
 - **A wrong variant, not in stock (One Souq).** The USD 621 "i7" is a pre-order, not in stock. Its
   model number, 83K101LFDP, is the **Core i5-13420H with 8 GB** version: the iSolved IT Solutions
   page TechScout opened that day says so, and OutGeeked and Sbeity Computer list it the same way
-  ([dossier 4T862W](../../results/2-first-engine-test/grades/dossiers/4T862W.md)). One Souq's top results
+  ([dossier 4T862W](../../results/2-first-engine-test/data/grades/dossiers/4T862W.md)). One Souq's top results
   also included i5 models and other IdeaPad lines. A buyer chasing the lowest price would pre-order a
   slower laptop with half the memory.
 - **Time spent re-checking.** None of the three tells the buyer which listings are the exact
@@ -294,7 +294,7 @@ blind. On 30 Nov 2026 Hasan decided to use a documented case instead ([#380](htt
 Limits:
 
 - **One request.** H03 shows how the workflow fails. How often it fails is measured on all 40 requests
-  in the [blind grading](../../results/2-first-engine-test/grades/tables.md), and how often prices differ
+  in the [blind grading](../../results/2-first-engine-test/data/grades/tables.md), and how often prices differ
   between shops in [the catalogue analysis](#how-often-it-matters-our-catalogue).
 - **Different times.** The TechScout reads (14:46-14:47) came 1.5 to 3.5 hours before the competitor
   captures. Each competitor's own price claim is compared only with its own fact check, made within a

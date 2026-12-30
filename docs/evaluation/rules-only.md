@@ -12,9 +12,9 @@ against [rubric v2](../../results/grading-guides/rubric-v2.md).
 Sources, all committed:
 
 - Captures, `run-log.json` (what the rules read and how many listings survived each filter) and `manifest.json`:
-  [`results/2-first-engine-test/rules-baseline/`](../../results/2-first-engine-test/rules-baseline/).
-- Final grades and grader notes: [`results/2-first-engine-test/grades/grades.json`](../../results/2-first-engine-test/grades/grades.json),
-  per-arm tables in [`tables.md`](../../results/2-first-engine-test/grades/tables.md).
+  [`results/2-first-engine-test/data/answers-without-ai/`](../../results/2-first-engine-test/data/answers-without-ai/).
+- Final grades and grader notes: [`results/2-first-engine-test/data/grades/grades.json`](../../results/2-first-engine-test/data/grades/grades.json),
+  per-arm tables in [`tables.md`](../../results/2-first-engine-test/data/grades/tables.md).
 - Request types: the `entry`, `language` and `condition_opt_in` fields and the pass rule in the expectations
   files under [`results/questions/`](../../results/questions/). These were read after all
   scored runs and captures had finished.

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 _spec = importlib.util.spec_from_file_location('apply_381_384', ROOT / 'eval' / 'apply_381_384.py')
 ap = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ap)
-OUT = ROOT / 'results' / '2-first-engine-test' / 'threshold-381-384'
+OUT = ROOT / 'results' / '2-first-engine-test' / 'data' / 'extra-checks' / 'pass-threshold'
 
 
 class Apply381384Tests(unittest.TestCase):

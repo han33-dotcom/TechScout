@@ -3,9 +3,9 @@
   "289-pass1": {
    "note": "#289 scored run, 30 Nov 2026, graded blind in #460",
    "inputs": {
-    "results/2-first-engine-test/runs/sol62.jsonl.gz": "be4fe299f64a6fa1c8a752b0b1abb18840f2a5aacd2cf78903870a41bd45d00d",
-    "results/2-first-engine-test/grades/grades.json": "011c30cba9189162a4572d2fcc68a68891ab9e042ab1a5402cf9c9ed6c08308b",
-    "results/2-first-engine-test/run-lock.json": "0d71262d57ca38871e3f8e9a78dfe3d7e6c2e971aedd5f2b19fe0e0f284c7cf9"
+    "results/2-first-engine-test/data/runs/sol62.jsonl.gz": "be4fe299f64a6fa1c8a752b0b1abb18840f2a5aacd2cf78903870a41bd45d00d",
+    "results/2-first-engine-test/data/grades/grades.json": "011c30cba9189162a4572d2fcc68a68891ab9e042ab1a5402cf9c9ed6c08308b",
+    "results/2-first-engine-test/data/runs/run-lock.json": "0d71262d57ca38871e3f8e9a78dfe3d7e6c2e971aedd5f2b19fe0e0f284c7cf9"
    },
    "lock": {
     "candidate_commit": "6a14f7cb046d4e298905a5a75e7437318c7587c5",
@@ -45,9 +45,9 @@
   "308-pass2": {
    "note": "#308 repeat at the #289 lock, holdout-20 only, graded blind with the #460 settings",
    "inputs": {
-    "results/2-first-engine-test/second-pass/runs/sol62.jsonl.gz": "bff9ec6a1905b5fa3481ef4f6fb19d8b2d717fc1ac5d76a4c0b308f84dca1605",
-    "results/2-first-engine-test/second-pass/grades/grades.json": "d2f2166a59aef56b19718c461972e88f6702090176ec74e7ac70c4aa1bac5c06",
-    "results/2-first-engine-test/run-lock.json": "0d71262d57ca38871e3f8e9a78dfe3d7e6c2e971aedd5f2b19fe0e0f284c7cf9"
+    "results/2-first-engine-test/data/extra-checks/second-run/runs/sol62.jsonl.gz": "bff9ec6a1905b5fa3481ef4f6fb19d8b2d717fc1ac5d76a4c0b308f84dca1605",
+    "results/2-first-engine-test/data/extra-checks/second-run/grades/grades.json": "d2f2166a59aef56b19718c461972e88f6702090176ec74e7ac70c4aa1bac5c06",
+    "results/2-first-engine-test/data/runs/run-lock.json": "0d71262d57ca38871e3f8e9a78dfe3d7e6c2e971aedd5f2b19fe0e0f284c7cf9"
    },
    "lock": {
     "candidate_commit": "6a14f7cb046d4e298905a5a75e7437318c7587c5",

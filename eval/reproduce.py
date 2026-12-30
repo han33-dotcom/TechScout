@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-E289 = 'results/2-first-engine-test'
+E289 = 'results/2-first-engine-test/data'
 C610 = 'results/4-against-chatgpt-and-claude'
 AGX = 'results/5-final-evaluation'
 OFFLINE_ENV_DROP = ('TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT', 'TECHSCOUT_CATALOG_URL',
@@ -160,13 +160,19 @@ def build_answers(out: Path) -> None:
     _run('-m', 'eval.answer_pages', '--out', str(out))
 
 
+def build_test2_pages(out: Path) -> None:
+    from eval.question_pages import numbers2, test2
+    test2(out)
+    (out / 'result-lines.md').write_text('\n'.join(numbers2()) + '\n', encoding='utf-8', newline='\n')
+
+
 def build_live_check(out: Path) -> None:
     """#384: re-apply the pre-registered outcome rules (price_outcome, primary_outcome in eval/live_check_sample.py) to
     the transcribed page fields (results.csv) and the run's claims (claims.json), check them against outcomes.csv, and
     rebuild the outcome table of live-check/results.md. The page fields themselves were read by a person from the
     screenshots in evidence/; they are inputs here, not recomputed."""
     from eval import live_check_sample as lc
-    base = ROOT / E289 / 'live-check'
+    base = ROOT / E289 / 'extra-checks' / 'live-check'
     claims = {c['check_id']: c for c in json.loads((base / 'claims.json').read_text(encoding='utf-8'))}
     pages = {r['check_id']: r for r in csv.DictReader(io.StringIO((base / 'results.csv').read_text(encoding='utf-8')))}
     outcomes = list(csv.DictReader(io.StringIO((base / 'outcomes.csv').read_text(encoding='utf-8'))))
@@ -210,19 +216,19 @@ CHECKS = [
           [('tables.md', f'{E289}/grades/tables.md'), ('tables.json', f'{E289}/grades/tables.json')]),
     Check('381-384-threshold', '#381 threshold verdict and #384 paired test against the best baseline',
           'python eval/apply_381_384.py --out DIR', build_threshold,
-          [('results.md', f'{E289}/threshold-381-384/results.md'),
-           ('results.json', f'{E289}/threshold-381-384/results.json')]),
+          [('results.md', f'{E289}/extra-checks/pass-threshold/results.md'),
+           ('results.json', f'{E289}/extra-checks/pass-threshold/results.json')]),
     Check('384-live-check', '#384 live check: outcome rules re-applied, outcome table (38 of 39 correct)',
           'eval/live_check_sample.py price_outcome() and primary_outcome() on results.csv and claims.json',
-          build_live_check, [('outcome-lines.md', f'{E289}/live-check/results.md')],
-          lines_only=[f'{E289}/live-check/results.md']),
+          build_live_check, [('outcome-lines.md', f'{E289}/extra-checks/live-check/results.md')],
+          lines_only=[f'{E289}/extra-checks/live-check/results.md']),
     Check('308-second-pass', '#308 second pass: pass 1 against pass 2, exact McNemar',
           'python eval/second_pass_tables_308.py --out DIR', build_second_pass,
-          [('tables.md', f'{E289}/second-pass/tables.md'), ('tables.json', f'{E289}/second-pass/tables.json')]),
+          [('tables.md', f'{E289}/extra-checks/second-run/tables.md'), ('tables.json', f'{E289}/extra-checks/second-run/tables.json')]),
     Check('308-strict-rescore', '#308 strict re-score of top picks (post hoc)',
           'python eval/strict_rescore.py --out DIR', build_strict,
-          [('strict-rescore.md', f'{E289}/strict-rescore/strict-rescore.md'),
-           ('strict-rescore.json', f'{E289}/strict-rescore/strict-rescore.json')]),
+          [('strict-rescore.md', f'{E289}/extra-checks/strict-grading/strict-rescore.md'),
+           ('strict-rescore.json', f'{E289}/extra-checks/strict-grading/strict-rescore.json')]),
     Check('388-constraint', '#388 latency, usage and USD per PASS from the run records',
           'python eval/constraint_388.py --out DIR', build_constraint,
           [('records-analysis.md', 'results/3-cost-and-speed/records-analysis.md'),
@@ -241,6 +247,11 @@ CHECKS = [
           'eval.agentic_stage2_test.comparisons() and agentic_stage1_table.safe_table() on the stage 2 grades',
           build_stage2_results, [('results-lines.md', f'{AGX}/stage-2/RESULTS.md')],
           lines_only=[f'{AGX}/stage-2/RESULTS.md']),
+    Check('test-2-pages', 'Test 2: the page of its 40 questions with every grade, and the tables in results.md',
+          'python -m eval.question_pages 2 --out DIR, and eval.question_pages.numbers2()', build_test2_pages,
+          [('questions.md', 'results/2-first-engine-test/questions.md'),
+           ('result-lines.md', 'results/2-first-engine-test/results.md')],
+          lines_only=['results/2-first-engine-test/results.md']),
     Check('answer-pages', 'Final evaluation: the readable page of each of the 30 questions, and their index',
           'python -m eval.answer_pages --out DIR', build_answers,
           [(name, f'{AGX}/answers/{name}') for name in ('README.md', *(f'S{n:02}.md' for n in range(1, 19)),
