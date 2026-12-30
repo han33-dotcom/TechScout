@@ -65,9 +65,8 @@ validation answers `422 {"detail": [{"loc", "msg"}]}`, without echoing the input
 | 503 | "Your message couldn't be saved on the server, so nothing was run or charged. Try again shortly." | The disk refused the buyer's message, before any paid call. |
 | 503 | "This conversation couldn't be saved on the server, so nothing more can be added to it. Start a new conversation." | A save failed after a paid call. The conversation takes no more turns; nothing is shown as saved that was not. |
 
-Limits reached **inside** a turn (the 8 searches, the shop requests, too little money left for a search) do not fail
-the request: the turn ends with a Scout notice in those words, for example "This conversation has used its 8
-searches. You can still ask about the offers shown, or start a new conversation to search again."
+Limits reached **inside** a turn (the shop requests, too little money left for a search) do not fail the request:
+the turn ends with a notice in those words.
 
 ### The state
 
@@ -81,7 +80,7 @@ searches. You can still ask about the offers shown, or start a new conversation 
 | `messages` | Buyer messages `{turn, role: "buyer", text, at}` and replies `{turn, role: "scout", kind, text, at, ...}`. `kind` is `options` (with cards), `answer` or `notice`. A reply also has `lines` (the message, the unchecked links, the question, the list line), `offers` (card ids), `lang` (the language it was written in), `agentic` (the engine's saved state) and `agentic_reply` (the reply as the model sees it next turn). A notice with `retry: true` is a turn that failed: the page offers Try again. |
 | `offers` | Cards by id (`o1`, `o2`, ...): `{number, state, offer, read_at}`. `state` is `current` or `earlier`. `offer` has `tier` (`best` for a pick, `alternative`), `shop`, `title`, `url`, `price` (Decimal text), `currency`, `in_stock` (`true` or `null`), `condition`, `outside_directory`, `price_note` and `gaps` (why an alternative does not fit). |
 | `progress` | `{kind, queue, events, last}`: the running turn's latest progress kind (`reading`, `rechecking`, `searching`, `writing`), its place in the queue, the events after `after`, and the number of the last event. |
-| `limits` | `{messages_left, searches_left, shop_requests_left, spend_left_usd, reached, start_new}`. Money is Decimal text. `reached` names the limit that stops every turn, or `daily`. |
+| `limits` | `{messages_left, shop_requests_left, spend_left_usd, reached, start_new}`. Money is Decimal text. `reached` names the limit that stops every turn, or `daily`. |
 | `error` | Set when the conversation can take no more turns (a failed save after a paid call). |
 | `language` | The conversation's language (`en`, `ar`, `arabizi`), for the page's own labels ([#665](https://github.com/han33-dotcom/TechScout/issues/665)). |
 
@@ -106,7 +105,6 @@ first.
 | --- | --- | --- |
 | Message | 1,500 characters | 422 |
 | Messages per conversation | 30 | 429 `messages` |
-| Searches per conversation | 8; every message is a search turn, and one that started counts however it ends | notice in the turn |
 | Shop requests per conversation | 600 | 429 `shop_requests` |
 | Money per conversation | USD 1.50, settled plus uncertain | 429 `spend` |
 | Money for the page per UTC day | USD 5 (`TECHSCOUT_DAY_USD`), settled plus uncertain, kept in `day-spend.json` next to the conversations, so a restart keeps it | 429 `daily`, no "Start new" |
@@ -125,8 +123,9 @@ stopped turn that states no cost) stays uncertain for good and counts as spent, 
 more than USD 100 is not believed: its output is refused and its reservation stays uncertain. The shared ledger stays the final guard
 ([shared accounting](shared-accounting.md)).
 
-**Stop** ends a turn between steps. A turn still waiting in a queue ends at once and costs nothing. A model call already
-sent finishes unseen and its cost is booked.
+**Stop** ends a turn between steps: no model call, search or page starts after it. A turn still waiting in a queue ends
+at once and costs nothing. A model call already sent finishes unseen and its cost is booked. The page shows "Stopping..."
+until then, and the turn ends with the notice "Stopped.", not as a failure.
 
 **Restart.** At start-up every turn that was queued or running is marked `interrupted`; nothing is rerun or charged by itself, and the page offers "Try again". Conversations
 untouched for 30 days are deleted.

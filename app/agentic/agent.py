@@ -21,6 +21,7 @@ from typing import Callable
 from urllib.parse import urlsplit
 
 from app.agentic import listing, verify
+from app.scout.language import carry_language
 
 MODEL, PROVIDER, EFFORT = 'openai/gpt-6.2-sol', 'openai', 'medium'
 TURN_SECONDS, SOFT_SECONDS = 120.0, 75.0      # answer at 75 s: development turns reached 112 s of 120
@@ -177,15 +178,15 @@ class Turn:
     list_line: str = ''
 
 
-def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps) -> Turn:
-    """One reply to ``buyer``. ``state`` (the list, the cards on screen, the language) is updated in place."""
+def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps,
+             cancelled: Callable[[], bool] = lambda: False) -> Turn:
+    """One reply to ``buyer``. ``state`` (the list, the cards on screen, the language) is updated in place.
+    ``cancelled()`` turns true when the buyer presses Stop: no model call or tool starts after that."""
     started, out = deps.clock(), Turn()
     turn_no = state.setdefault('turn', 0) + 1
     state['turn'] = turn_no
     lst = state.setdefault('list', listing.fresh())
-    if 'language' not in state:
-        from app.scout.language import detect
-        state['language'] = detect(buyer)
+    state['language'] = carry_language(state.get('language'), buyer)
     box = Box(state, buyer, deps, deps.tools_factory())
     context = dict(your_list={k: v for k, v in lst.items() if k not in ('sources', 'changes')},
                    offers_shown=state.get('shown', [])[-20:], cards_on_screen=state.get('cards', []),
@@ -194,6 +195,9 @@ def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps) -> Turn:
                 dict(role='user', content=f"{buyer}\n\n[From code, not the buyer]\n{json.dumps(context, ensure_ascii=False)}")]
     calls = webs = lebtechs = 0
     while True:
+        if cancelled():
+            out.status = 'stopped'
+            return out
         left = TURN_SECONDS - (deps.clock() - started)
         force = None
         if deps.clock() - started > SOFT_SECONDS:
@@ -223,6 +227,9 @@ def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps) -> Turn:
             out.status = 'model_error'
             return out
         out.usd += usd or 0
+        if cancelled():      # the call was already sent: its cost counts, its answer is not used
+            out.status = 'stopped'
+            return out
         message = _message(reply)
         if message is None:
             out.status = 'malformed'
@@ -258,7 +265,8 @@ def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps) -> Turn:
                 todo.append(c)
             left = TURN_SECONDS - (deps.clock() - started)
             with ThreadPoolExecutor(max_workers=6) as pool:
-                for c, (res, usd) in zip(todo, pool.map(lambda c: box.run(c, left), todo)):
+                for c, (res, usd) in zip(todo, pool.map(
+                        lambda c: (dict(error='stopped'), Decimal(0)) if cancelled() else box.run(c, left), todo)):
                     results[c['id']] = res
                     out.usd += usd
             out.steps += [dict(tool=c['function']['name'], ok='error' not in results[c['id']]) for c in others]

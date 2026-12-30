@@ -303,7 +303,7 @@ en:{you:'You: ',open:'Open at ',notMatch:'Checked, but not a match',basis:'liste
  noStock:'Stock not published',cond:{new:'New',not_stated:'Condition not stated',used:'Used',refurbished:'Refurbished',open_box:'Open box'},
  unreviewed:'Seller not reviewed by TechScout',asOf:'As read at ',reading:'Reading your message...',searching:'Searching the shops...',
  writing:'Writing the answer...',wait1:'Waiting for another search to finish...',waitA:'Waiting. You are number ',waitB:' in line...',stop:'Stop',
- send:'Send',again:'Try again',fresh:'New search',cut:'Scout was interrupted before it finished.',stopped:'Stopped.',
+ send:'Send',again:'Try again',fresh:'New search',cut:'Scout was interrupted before it finished.',stopping:'Stopping...',stopped:'Stopped.',
  limit:'This conversation has reached its limit.',daily:'Scout has reached its limit for today. Please come back tomorrow.',
  readonly:'This conversation was started in another browser.',offline:'Could not reach TechScout.',failed:'Something went wrong.',
  changed:'This conversation changed in another tab.',message:'Message Scout',replied:'Scout replied.',full:'Scout is busy. Try again in a moment.',
@@ -312,7 +312,7 @@ ar:{you:'أنت: ',open:'افتح لدى ',notMatch:'تمّ التحقق منه�
  noStock:'التوفر غير مذكور',cond:{new:'جديد',not_stated:'الحالة غير مذكورة',used:'مستعمل',refurbished:'مجدد',open_box:'علبة مفتوحة'},
  unreviewed:'بائع لم تراجعه TechScout',asOf:'كما قُرئ عند ',reading:'أقرأ رسالتك...',searching:'أبحث في المتاجر...',writing:'أكتب الجواب...',
  wait1:'بانتظار انتهاء بحث آخر...',waitA:'بالانتظار. رقمك ',waitB:' في الدور...',stop:'إيقاف',send:'إرسال',again:'حاول مجدداً',fresh:'بحث جديد',
- cut:'انقطع Scout قبل أن ينتهي.',stopped:'تم الإيقاف.',limit:'وصلت هذه المحادثة إلى حدها الأقصى.',daily:'وصل Scout إلى حده اليومي. عد غداً من فضلك.',
+ cut:'انقطع Scout قبل أن ينتهي.',stopping:'جارٍ الإيقاف...',stopped:'تم الإيقاف.',limit:'وصلت هذه المحادثة إلى حدها الأقصى.',daily:'وصل Scout إلى حده اليومي. عد غداً من فضلك.',
  readonly:'بدأت هذه المحادثة في متصفح آخر.',offline:'تعذر الوصول إلى TechScout.',failed:'حدث خطأ ما.',changed:'تغيرت هذه المحادثة في نافذة أخرى.',
  message:'اكتب إلى Scout',replied:'أجاب Scout.',full:'Scout مشغول. حاول بعد قليل.',gone404:'لم تعد هذه المحادثة متاحة.',
  slow:'يستغرق هذا وقتاً أطول من المعتاد. يمكنك الانتظار، أو الإيقاف والمحاولة مجدداً.'},
@@ -322,7 +322,7 @@ arabizi:{you:'Enta: ',open:'Efta7 3and ',notMatch:'Checked, bas mesh matching',b
  cond:{new:'Jdid',not_stated:'El 7ale mesh mazkoura',used:'Mosta3mal',refurbished:'Mjadded',open_box:'3elbe maftou7a'},
  unreviewed:'Baye3 ma raja3o TechScout',asOf:'Metel ma n2ara 3al ',reading:'3am be2ra risaltak...',searching:'3am dawwer bel mahallet...',
  writing:'3am ektob el jaweb...',wait1:'Natir ba7s tene ta yekhlas...',waitA:'Natir. Ra2mak ',waitB:' bel dor...',stop:'Stop',send:'Send',
- again:'Jarreb kamen marra',fresh:'Ba7s jdid',cut:'Scout t2ata3 abel ma yekhlas.',stopped:'Wa2af.',limit:'Hal conversation woslet lal 7ad taba3a.',
+ again:'Jarreb kamen marra',fresh:'Ba7s jdid',cut:'Scout t2ata3 abel ma yekhlas.',stopping:'3am wa22ef...',stopped:'Wa2af.',limit:'Hal conversation woslet lal 7ad taba3a.',
  daily:'Scout wosel lal 7ad taba3 el yom. Rja3 bukra iza betrid.',readonly:'Hal conversation ballashet b browser tene.',
  offline:'Ma 2derna nousal la TechScout.',failed:'Sar fi ghalat.',changed:'Hal conversation tghayyaret b tab tene.',message:'Ktob la Scout',
  replied:'Scout jeweb.',full:'Scout mashghoul. Jarreb ba3d shway.',gone404:'Hal conversation ma 3adet mawjoude.',
@@ -361,7 +361,7 @@ function cardGroups(m,w,current){const box=el('div'),recs=m.offers.map(id=>((cha
  return box}
 function head(){const h=el('div','answer-head'),l=el('span','logo');l.appendChild($('logo-icon').content.cloneNode(true));h.appendChild(l);h.appendChild(el('strong','','Scout'));return h}
 function lineBox(text,bad,action,key){const d=el('div',bad?'line bad':'line'),s=el('span','',text);s.dir='auto';d.appendChild(s);if(action)d.appendChild(button('act',action[0],action[1],key||'line'));return d}
-function progressText(w){const p=(chat&&chat.progress)||{};if(chat&&(p.queue>0||chat.status==='queued'))return p.queue>1?w.waitA+p.queue+w.waitB:w.wait1;return w[p.kind]||w.reading}
+function progressText(w){const p=(chat&&chat.progress)||{};if(chat&&!waiting&&stopped===chat.id+'/'+lastTurn())return w.stopping;if(chat&&(p.queue>0||chat.status==='queued'))return p.queue>1?w.waitA+p.queue+w.waitB:w.wait1;return w[p.kind]||w.reading}
 // Since when the newest turn has been waiting: the server's time of the buyer's message when this page's clock agrees
 // with it (a reload in the middle of a search), else when this page first saw the turn working.
 let began=0,beganFor='',waitNode=null,slowNode=null,slowText='';
@@ -397,7 +397,7 @@ function drawChat(){const box=$('conv'),turns=new Map(),langs=new Map();let lang
  for(const k of [...drawn.keys()])if(!turns.has(k)){drawn.get(k).node.remove();drawn.delete(k)}
  const c=$('content'),still=scrolledTo!==null&&Math.abs(c.scrollTop-scrolledTo)<4,f=document.activeElement,key=f&&f.dataset?f.dataset.k:null;let added=false;
  ids.forEach((id,i)=>{const list=turns.get(id),last=i===ids.length-1;
-  const sig=JSON.stringify([list,last,working(),writable(),list.map(m=>(m.offers||[]).map(o=>((chat&&chat.offers)||{})[o])),list.includes(latest),last?[chat&&chat.status,chat&&chat.progress,problem&&problem.text]:0]);
+  const sig=JSON.stringify([list,last,working(),writable(),list.map(m=>(m.offers||[]).map(o=>((chat&&chat.offers)||{})[o])),list.includes(latest),last?[chat&&chat.status,chat&&chat.progress,problem&&problem.text,stopped]:0]);
   const was=drawn.get(id);if(was&&was.sig===sig)return;
   const node=turnBox(list,WORDS[langs.get(id)],langs.get(id),last,latest);if(was)was.node.replaceWith(node);else{box.appendChild(node);added=true}drawn.set(id,{node,sig})});
  drawBottom();
@@ -458,8 +458,8 @@ function start(value){$('state').textContent='';const text=(value||'').trim();if
  send({text,client_id:clientId(),expects:chat?chat.version:undefined});
  $('text').style.height='auto';grow($('reply'))}
 function tryAgain(){const text=lastText();if(text&&!working())send({text,client_id:clientId(),expects:chat.version})}
-async function stop(){if(!chat||waiting)return;const id=chat.id,at=opened,turn=lastTurn();stopped=id+'/'+turn;
- try{await ask(path(id)+'/stop',id,{turn})}catch(e){}await refresh(id,at)}
+async function stop(){if(!chat||waiting)return;const id=chat.id,at=opened,turn=lastTurn();stopped=id+'/'+turn;drawChat();
+ let r=null;try{r=await ask(path(id)+'/stop',id,{turn})}catch(e){}if(!r||!r.ok)stopped='';await refresh(id,at)}
 function fresh(){$('top-new').click()}
 async function openTalk(id){const at=++opened;let r;try{r=await ask(path(id),id)}catch(e){return}if(!r.ok&&at===opened&&r.status===404)remember(null);if(!r.ok||at!==opened)return;
  wipe();$('reply').value='';openRun=id;show('chat');grow($('reply'));take(r.j,at)}

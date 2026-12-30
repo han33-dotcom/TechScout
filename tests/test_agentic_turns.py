@@ -5,11 +5,14 @@ fakes, and the conversation goes through the real conversation API.
 """
 from __future__ import annotations
 
+import dataclasses
 from decimal import Decimal
+import threading
 import unittest
 
 from app.scout import agentic_turns as at
-from app.agentic import agent
+from app.agentic import agent, listing
+from app.scout import conversation_api as api
 
 from test_agentic_experiment import GOOD, Clock as Steps, FakeTools, call, reply
 from test_scout_conversation_api import ApiCase
@@ -134,6 +137,80 @@ class AgenticConversationTests(ApiCase):
         with self.assertRaises(agent.StopRun):                              # under 0.05 left: no more calls
             meter.paid(Decimal('0.40'), 10, lambda: 'r', lambda r: Decimal('0.01'))
         self.assertEqual(len(Hold.log), 3)                                  # refused before any hold
+
+
+class StopTests(ApiCase):
+    """Stop, pressed while the engine works: nothing more is sent or opened, and what was sent is paid for."""
+
+    def use(self, engine):
+        self.service = self.make_service(engine)
+        self.client = self.make_client(self.service)
+
+    def test_stop_during_a_model_call_uses_nothing_of_its_answer(self):
+        Hold.log = []
+        inside, go = threading.Event(), threading.Event()
+        self.addCleanup(go.set)
+        script = [reply(OPEN), reply(call('final_answer', GOOD, 2))]
+        tools = FakeTools()
+        engine, sent = engine_with(script, tools=tools)
+        make = engine.deps_factory
+
+        def slow(meter):
+            deps = make(meter)
+            answer = deps.model
+
+            def model(body, seconds):
+                inside.set()
+                go.wait(10)
+                return answer(body, seconds)
+            return dataclasses.replace(deps, model=model)
+        engine.deps_factory = slow
+        self.use(engine)
+        cid, key = self.start('Phone X 256GB')
+        self.assertTrue(inside.wait(10))
+        self.stop(cid, key, 1)
+        go.set()
+        s = self.wait(cid, key)
+        self.assertEqual(len(sent), 1)                              # the second model call was never made
+        self.assertEqual((s['messages'][-1]['text'], s['offers']), (api.STOPPED, {}))
+        self.assertEqual([h.end for h in Hold.log], [('settled', Decimal('0.02'))])
+        self.assertEqual(s['limits']['spend_left_usd'], '1.48')
+
+    def test_tools_not_yet_started_do_not_run_after_stop(self):
+        pressed = []
+        opened = []
+
+        class Tools(FakeTools):
+            def open(self, url):
+                opened.append(url)
+                pressed.append(True)
+                return super().open(url)
+        many = [dict(OPEN, id=f'c{i}') for i in range(20)]
+        deps = agent.Deps(model=lambda body, seconds: (reply(*many), Decimal(0)), web=None, tools_factory=Tools,
+                          lebtech=None, clock=Steps(), now=lambda: '2026-12-05T09:00:00Z')
+        turn = agent.run_turn({}, 'Phone X', [], deps, cancelled=lambda: bool(pressed))
+        self.assertEqual(turn.status, 'stopped')
+        self.assertLess(len(opened), len(many))
+
+
+class LanguageTests(ApiCase):
+    def test_the_list_line_follows_the_buyers_newest_message(self):
+        script = [reply(OPEN), reply(call('final_answer', GOOD, 2)), reply(OPEN), reply(call('final_answer', GOOD, 4)),
+                  reply(OPEN), reply(call('final_answer', GOOD, 6))]
+        engine, _ = engine_with(script)
+        self.service = self.make_service(engine)
+        self.client = self.make_client(self.service)
+        cid, key = self.start('Phone X 256GB')
+        seen = []
+        for n, text in ((2, 'بدي أرخص من هيك'), (3, 'baddi shi arkhas, shu fi?')):
+            s = self.wait(cid, key)
+            seen.append((s['messages'][-1]['lang'], s['messages'][-1]['lines'][-1]))
+            self.send(cid, key, text)
+        s = self.wait(cid, key)
+        seen.append((s['messages'][-1]['lang'], s['messages'][-1]['lines'][-1]))
+        self.assertEqual([lang for lang, _ in seen], ['en', 'ar', 'arabizi'])
+        for lang, line in seen:
+            self.assertTrue(line.startswith(listing.LABELS[lang]['list']), (lang, line))
 
 
 class CostTests(unittest.TestCase):

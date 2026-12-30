@@ -6,7 +6,7 @@ What happens to one buyer message:
    uncertain amount (``QUICK_RESERVE_USD``) for the conversation and for the page's UTC day, and saves the buyer's message
    with the turn ``queued``. A disk failure here refuses the turn before any paid call.
 2. In the **quick lane** (two at once) the turn runner's ``prepare`` decides the lane.
-3. A ``search`` turn is checked against the search, shop-request and money limits, its reservation is raised to the turn
+3. A ``search`` turn is checked against the shop-request and money limits, its reservation is raised to the turn
    cap (``SEARCH_RESERVE_USD``) and it waits for the one **search lane**. A ``quick`` turn runs where it is, so quick turns
    never wait behind a search. The Agentic engine's turns are all search turns.
 4. The runner's output (scout messages, offers, spend) is saved atomically with the version check, the reservation is
@@ -51,7 +51,6 @@ KEY_HEADER = 'X-Conversation-Key'
 # Limits. Money is Decimal; "spent" always means settled + uncertain.
 MAX_TEXT = 1500
 MAX_MESSAGES = 30
-MAX_SEARCHES = 8
 MAX_SHOP_REQUESTS = 600
 CONVERSATION_USD = Decimal('1.50')
 DAY_USD = Decimal('5')         # the whole page, per UTC day (DAY_USD_ENV can change it); the ledger stays the final guard
@@ -89,8 +88,6 @@ STOPPED = 'Stopped. Nothing more will be read for this message.'
 NOT_SAVED = ("This conversation couldn't be saved on the server, so nothing more can be added to it. "
              'Start a new conversation.')
 DISK_REFUSED = "Your message couldn't be saved on the server, so nothing was run or charged. Try again shortly."
-SEARCHES_USED = (f'This conversation has used its {MAX_SEARCHES} searches. You can still ask about the offers shown, '
-                 'or start a new conversation to search again.')
 SHOPS_USED = 'This conversation has read as many shop pages as it may. Start a new conversation to keep looking.'
 MONEY_USED = 'This conversation has reached its spending limit. Start a new conversation to keep looking.'
 DAY_USED = "The page has reached today's spending limit. Please come back tomorrow (UTC)."
@@ -119,10 +116,6 @@ NOTICES = {
                 "Ma 2deret e7faz hal mo7adase 3al server, fa ma fik tzid 3layha shi. Ballesh mo7adase jdide."),
     DISK_REFUSED: ('ما قدرت إحفظ رسالتك عالسيرفر، فما اشتغل شي وما انحسب عليك شي. جرّب بعد شوي.',
                    "Ma 2deret e7faz risaltak 3al server, fa ma eshtaghal shi w ma n7asab 3leik shi. Jarreb ba3d shway."),
-    SEARCHES_USED: (f'هالمحادثة استعملت عمليات البحث الـ{MAX_SEARCHES} تبعها. بعدك فيك تسأل عن العروض اللي قدامك، أو ابدأ '
-                    'محادثة جديدة لتدوّر من جديد.',
-                    f'Hal mo7adase esta3malet el {MAX_SEARCHES} ba7sat taba3a. Ba3dak fik tes2al 3an el 3orod li 2eddemak, '
-                    'aw ballesh mo7adase jdide la tdawwer men jdid.'),
     SHOPS_USED: ('هالمحادثة قرأت أكتر عدد مسموح من صفحات المحلات. ابدأ محادثة جديدة لتكمّل تدوير.',
                  'Hal mo7adase 2aret aktar 3adad masmou7 men safahat el ma7alet. Ballesh mo7adase jdide la tkammel '
                  'tdawwer.'),
@@ -181,13 +174,13 @@ class Prepared(Protocol):
     def run(self, emit: Callable[[dict], None], cancelled: Callable[[], bool]) -> dict: ...
     # Returns a TurnOutput:
     #   {'messages': [scout message dicts],
-    #    'offers': {oid: {number, state, offer, read_at}}, 'spend_usd': '<Decimal text>', 'searched': bool,
+    #    'offers': {oid: {number, state, offer, read_at}}, 'spend_usd': '<Decimal text>',
     #    'shop_requests': int, 'notice': str|None}
     # spend_usd covers the whole turn, prepare included (one ledger job per buyer input).
     # emit({'type': 'progress', 'kind': 'reading'|'rechecking'|'searching'|'writing', 'text'?: str}) and
     # emit({'type': 'offer', 'id': 'o4', 'entry': {number, state, offer, read_at}}) for each verified card, and
     # emit({'type': 'drop', 'id': 'o4', 'reason': <DROP_REASONS>}) when a later step of the same run drops it (#624).
-    # cancelled() turns true after Stop: return between steps with what is done.
+    # cancelled() turns true after Stop: start nothing more and raise TurnFailed with what was spent.
     # Optional attribute spend_usd ('<Decimal text>'): spent by prepare, used when the turn ends before run.
     # Optional attribute shop_requests (int): shop requests prepare made;
     # run's shop_requests include them, and they are counted on their own when the turn ends without an output.
@@ -242,13 +235,13 @@ def _spent(counters: dict) -> Decimal:
 def allowance(conversation: dict) -> dict:
     """What a conversation has left, from its counters: for the page and for the turn runner."""
     c = conversation['counters']
-    return dict(messages_left=max(0, MAX_MESSAGES - c['messages']), searches_left=max(0, MAX_SEARCHES - c['searches']),
+    return dict(messages_left=max(0, MAX_MESSAGES - c['messages']),
                 shop_requests_left=max(0, MAX_SHOP_REQUESTS - c['shop_requests']),
                 spend_left_usd=_cents(CONVERSATION_USD - _spent(c)))
 
 
 def _limit_reached(conv: Conversation) -> str | None:
-    """The conversation limit that stops every further turn, if any (the search limit only stops searches)."""
+    """The conversation limit that stops every further turn, if any."""
     c = conv.counters
     if c['messages'] >= MAX_MESSAGES:
         return 'messages'
@@ -419,6 +412,7 @@ class _Turn:
     state: str = 'queued'              # queued | running
     paid: bool = False                 # whether a runner call has started
     prepared: Any = None
+    failed_shop_requests: int = 0      # what a run that failed had already read
     cancelled: threading.Event = field(default_factory=threading.Event)
 
 
@@ -760,7 +754,7 @@ class ConversationService:
         self._to_search(turn, conv)
 
     def _to_search(self, turn: _Turn, conv: Conversation) -> None:
-        """Check the search limits, raise the reservation to the turn cap and queue the turn in the search lane."""
+        """Check the limits, raise the reservation to the turn cap and queue the turn in the search lane."""
         spend = _dec(getattr(turn.prepared, 'spend_usd', None))
         with self._lock:
             c = conv.counters
@@ -769,9 +763,7 @@ class ConversationService:
             reserve = min(SEARCH_RESERVE_USD, by_money, by_day)
             used = spend if spend is not None else QUICK_RESERVE_USD   # unknown prepare cost: its whole reservation
             refusal = None
-            if c['searches'] >= MAX_SEARCHES:
-                refusal = SEARCHES_USED
-            elif c['shop_requests'] >= MAX_SHOP_REQUESTS:
+            if c['shop_requests'] >= MAX_SHOP_REQUESTS:
                 refusal = SHOPS_USED
             elif reserve - used < MIN_SEARCH_RESERVE_USD:   # what the search itself could spend
                 refusal = DAY_USED if by_day < by_money else MONEY_USED
@@ -813,13 +805,15 @@ class ConversationService:
                 return
             self.emit(turn, dict(type='progress', kind='searching'))
         failed = SEARCH_FAILED if turn.lane == 'search' else QUICK_FAILED
-        turn.search_started = turn.lane == 'search'   # counts toward the search limit however it ends
         try:
             output = turn.prepared.run(lambda e: self.emit(turn, e), turn.cancelled.is_set)
         except Exception as exc:  # noqa: BLE001
-            log.warning('conversation %s turn %d: run failed: %s', turn.cid, turn.n, why(exc), exc_info=True)
+            if not turn.cancelled.is_set():
+                log.warning('conversation %s turn %d: run failed: %s', turn.cid, turn.n, why(exc), exc_info=True)
             turn.failed_shop_requests = getattr(exc, 'shop_requests', 0) if isinstance(exc, TurnFailed) else 0
-            self._finish(turn, notice=failed, spend=_dec(getattr(exc, 'spend_usd', None)))
+            # A run that ended because the buyer pressed Stop is not a failure.
+            self._finish(turn, notice=STOPPED if turn.cancelled.is_set() else failed,
+                         spend=_dec(getattr(exc, 'spend_usd', None)))
             return
         checked, spend = _check_output(output)
         if checked is None:
@@ -879,7 +873,6 @@ class ConversationService:
                         c.messages.append(dict(turn=turn.n, role='scout', kind='notice', text=say(output['notice'], lang),
                                            at=now))
                     c.offers.update(output['offers'])
-                    c.counters['searches'] += 1 if output['searched'] else 0
                     c.counters['shop_requests'] += output['shop_requests']
                 else:
                     c.messages.append(dict(turn=turn.n, role='scout', kind='notice', text=say(notice, lang), at=now,
@@ -887,9 +880,7 @@ class ConversationService:
                     # Shop pages read while preparing count even when the turn ends here
                     # (a refused search, Stop, a failure); with an output they are in its shop_requests.
                     c.counters['shop_requests'] += _prepared_requests(turn.prepared)
-                    if getattr(turn, 'search_started', False):   # a failed or refused search still counts
-                        c.counters['searches'] += 1
-                        c.counters['shop_requests'] += getattr(turn, 'failed_shop_requests', 0)
+                    c.counters['shop_requests'] += turn.failed_shop_requests
                 uncertain = Decimal(c.counters['spend_uncertain_usd']) - turn.reserved
                 if spend is None:
                     uncertain += turn.reserved    # unknown spend stays uncertain: never zero
@@ -964,8 +955,8 @@ def _check_output(output) -> tuple[dict | None, Decimal | None]:
         if not isinstance(offers, dict) or not all(
                 isinstance(k, str) and OFFER_ID.fullmatch(k) and isinstance(v, dict) for k, v in offers.items()):
             return None, spend
-        searched, shops, notice = output['searched'], output['shop_requests'], output.get('notice')
-        if type(searched) is not bool or type(shops) is not int or shops < 0 or not (
+        shops, notice = output['shop_requests'], output.get('notice')
+        if type(shops) is not int or shops < 0 or not (
                 notice is None or isinstance(notice, str)):
             return None, spend
         if spend is None:
@@ -973,8 +964,7 @@ def _check_output(output) -> tuple[dict | None, Decimal | None]:
         json.dumps([clean, offers], ensure_ascii=False, allow_nan=False).encode('utf-8')
     except (KeyError, TypeError, ValueError, UnicodeEncodeError, RecursionError):
         return None, spend
-    return dict(messages=clean, offers=offers, spend_usd=_mtext(spend), searched=searched,
-                shop_requests=shops, notice=notice or None), spend
+    return dict(messages=clean, offers=offers, spend_usd=_mtext(spend), shop_requests=shops, notice=notice or None), spend
 
 
 def _check_event(event) -> dict | None:

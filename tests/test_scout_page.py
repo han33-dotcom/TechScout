@@ -274,6 +274,13 @@ class SendingTests(unittest.TestCase):
         self.assertEqual(got[1][0], dict(turn=2))
         self.assertEqual((got[1][1]['text'], got[1][1]['expects']), ('cheaper', 4))
 
+    def test_a_pressed_stop_says_so_until_the_turn_ends(self):
+        going = state(buyer(1, 'x'), status='running', progress=dict(kind='searching', queue=0, events=[], last=0))
+        press = ("srv['POST /api/conversations/c1/stop']=[%s,{}];"
+                 "$('go2').handlers.click({preventDefault(){}});for(let i=0;i<60;i++)await null;print($('conv').textContent)")
+        self.assertIn('Stopping...', draw(going, press % 200))
+        self.assertNotIn('Stopping...', draw(going, press % 409))    # that turn had already ended
+
     def test_an_interruption_is_not_called_a_stop(self):
         self.assertIn('interrupted before it finished', draw(state(buyer(1, 'x'), status='interrupted'))['conv'])
 

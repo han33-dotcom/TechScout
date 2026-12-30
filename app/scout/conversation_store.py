@@ -41,7 +41,7 @@ MAX_BYTES = 1_000_000          # a run record is about 65 KB; a 30-message conve
 MAX_CLIENT_IDS = 20
 MAX_CLIENT_ID = 128
 READ_ATTEMPTS = 4              # Windows: a file being replaced can refuse a read for a moment
-_COUNTERS = {'messages': 0, 'searches': 0, 'shop_requests': 0, 'spend_settled_usd': '0', 'spend_uncertain_usd': '0'}
+_COUNTERS = {'messages': 0, 'shop_requests': 0, 'spend_settled_usd': '0', 'spend_uncertain_usd': '0'}
 
 
 class StoreError(RuntimeError):
@@ -168,7 +168,7 @@ def _validate(c: Conversation) -> None:
         raise ConversationCorrupt('bad offers')
     if not isinstance(c.counters, dict) or set(c.counters) != set(_COUNTERS):
         raise ConversationCorrupt('bad counters')
-    for name in ('messages', 'searches', 'shop_requests'):
+    for name in ('messages', 'shop_requests'):
         if type(c.counters[name]) is not int or c.counters[name] < 0:
             raise ConversationCorrupt('bad counters')
     for name in ('spend_settled_usd', 'spend_uncertain_usd'):

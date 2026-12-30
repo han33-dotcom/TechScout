@@ -249,7 +249,8 @@ class _Prepared:
         meter = Meter(self.owner.hold, f'agentic:{conv["id"][:12]}:t{self.turn["n"]}', self.search_allowance_usd)
         try:
             deps = self.owner.deps(meter)
-            result = agent.run_turn(state, self.text, history, deps)
+            state['language'] = self.lang
+            result = agent.run_turn(state, self.text, history, deps, cancelled)
         except agent.StopRun as exc:
             raise TurnFailed(str(exc), spend_usd=_money(meter.spent()), shop_requests=shop_requests(meter)) from None
         except Exception as exc:
@@ -259,7 +260,8 @@ class _Prepared:
             raise
         spend = _money(meter.spent())
         if result.status != 'ok' or result.final is None:
-            log.warning('agentic turn ended %s (last steps: %s)', result.status, result.steps[-3:])
+            log.log(logging.INFO if result.status == 'stopped' else logging.WARNING,
+                    'agentic turn ended %s (last steps: %s)', result.status, result.steps[-3:])
             raise TurnFailed(f'agentic turn {result.status}', spend_usd=spend, shop_requests=shop_requests(meter))
         emit(dict(type='progress', kind='writing'))
         return answer(conv, self.turn['n'], state, result, self.lang, spend, shop_requests(meter))
@@ -338,6 +340,5 @@ def answer(conv: dict, n: int, state: dict, result, lang: str, spend: str, reque
     lines.append(result.list_line)
     state = dict(state, shown=(state.get('shown') or [])[-MAX_STATE_SHOWN:])
     message = dict(kind='options' if shown else 'answer', text='\n\n'.join(x for x in lines if x), lines=lines,
-                   offers=shown, agentic=state, agentic_reply=result.reply)
-    return dict(messages=[message], offers=offers, spend_usd=spend, searched=True,
-                shop_requests=requests, notice=None)
+                   offers=shown, lang=lang, agentic=state, agentic_reply=result.reply)
+    return dict(messages=[message], offers=offers, spend_usd=spend, shop_requests=requests, notice=None)
