@@ -11,7 +11,6 @@ of a dossier without a final grade whose two main graders agree on it (Amendment
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 import sys
 
@@ -22,6 +21,7 @@ if str(ROOT) not in sys.path:
 from eval import grade_marks as gm  # noqa: E402
 from eval import grade_tables as gt  # noqa: E402
 from eval.agentic_stage1_table import ARMS, NAMES, safe_table  # noqa: E402
+from eval.grade_corrections import note, read_rows  # noqa: E402
 from eval.live_check_sample import mcnemar_exact, paired_bootstrap  # noqa: E402
 
 ALPHA = 0.05
@@ -78,7 +78,9 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     items = gm.load_items(args.items)
     agreed = {(a, i): v for a, i, v in (x.split(':') for x in args.agreed)}
-    text = report(json.loads(args.grades.read_text(encoding='utf-8'))['rows'], items, agreed)
+    text = report(read_rows(args.grades), items, agreed)
+    if said := note(args.grades):
+        text += f'\n{said}\n'
     if args.out:
         args.out.write_text(text, encoding='utf-8', newline='\n')
     sys.stdout.reconfigure(encoding='utf-8')

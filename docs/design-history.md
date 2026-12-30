@@ -177,7 +177,7 @@ Agentic engine moves code's checks to the end of the turn.
   PARTIAL) 13 of 15 against 2 to 10 for the others, a direction only
   ([stage 1](../acceptance/scout/agentic-experiment/stage-1/RESULTS.md)). Stage 2, 30 new requests: safe 28 of 30
   (79-98%), **better than each of the five other arms by the test fixed before the run**, including GPT-6.2 Sol on its
-  own (20 of 30; Holm p 0.02, difference +10% to +47%); one item with a wrong claim against 1 to 20 for the others
+  own (21 of 30; Holm p 0.04, difference +7% to +40%); one item with a wrong claim against 1 to 20 for the others
   ([stage 2](../acceptance/scout/agentic-experiment/stage-2/RESULTS.md)).
 - **What to keep in mind.** "Safe" was made the claim measure after stage 1's results were seen, though before any
   stage 2 request existed (Amendment 7). On strict PASS it had 15 of 30 against 1 to 9 for the others, and the same

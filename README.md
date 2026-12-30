@@ -23,7 +23,7 @@ Buyers already have some help, and we tested TechScout against it:
 
 - **[LebTech](https://lebtechlb.com)** is the closest competitor. It compares prices across more than 160 Lebanese shops
   and has its own AI assistant, Volt.
-- **General AI assistants** can search the web, but the GPT and Claude models we tested made a wrong claim on 8 to 20 of
+- **General AI assistants** can search the web, but the GPT and Claude models we tested made a wrong claim on 7 to 20 of
   30 requests.
 
 TechScout's answer is to check every offer against the shop's own page before the buyer sees it.
@@ -78,7 +78,7 @@ scored the answers without knowing which assistant wrote them, with a third as t
 | Assistant | Safe answers | Complete answers | Requests with a wrong claim |
 | --- | ---: | ---: | ---: |
 | **TechScout** | **28 of 30** | **15 of 30** | **1** |
-| GPT-6.2 Sol, the same model on its own | 20 | 7 | 8 |
+| GPT-6.2 Sol, the same model on its own | 21 | 7 | 7 |
 | GPT-6.1 Terra | 17 | 5 | 13 |
 | GPT-6 Luna | 17 | 7 | 13 |
 | Claude Fable 5.2 | 9 | 1 | 20 |
@@ -87,6 +87,9 @@ scored the answers without knowing which assistant wrote them, with a third as t
 *Safe* means the right product, within budget, in the right condition, at the page's price and with a working link.
 An honest "I found nothing suitable" also counts as safe.
 *Complete* also means that nothing the buyer asked for was missing.
+
+One grade was corrected on 31 December 2026: a price from GPT-6.2 Sol had been marked wrong although our own rules count it
+as right ([what changed](acceptance/scout/agentic-experiment/stage-2/RESULTS.md#correction-31-december-2026)).
 
 **About LebTech:** TechScout did better than Volt here, but read that result with care. Volt returned its own errors and
 gave no answer on 22 of the 30 requests, and TechScout uses LebTech's public price data as one of its sources.

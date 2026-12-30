@@ -29,11 +29,12 @@ the shop's listed price and a link to the exact listing, and buys on the shop's 
 GPT-6.1 Terra and GPT-6 Luna at high effort, and LebTech's Volt advisor), the Agentic engine gave a safe answer (PASS or
 PARTIAL: right product, within budget, right condition, working link, the page's price; an honest "nothing found" also
 counts) on **28 of 30** (95% range
-79-98%). The others: 20, 17, 17, 9 and 5 of 30. By the test fixed before the run (exact McNemar with Holm, and a
+79-98%). The others: 21, 17, 17, 9 and 5 of 30. By the test fixed before the run (exact McNemar with Holm, and a
 paired bootstrap), **it was better than each of the five**; the closest is the same model used on its own, GPT-6.2 Sol
-(difference +10% to +47%) ([stage 2 results](../acceptance/scout/agentic-experiment/stage-2/RESULTS.md)).
+(difference +7% to +40%) ([stage 2 results](../acceptance/scout/agentic-experiment/stage-2/RESULTS.md); one of that
+model's grades was [corrected on 31 December 2026](../acceptance/scout/agentic-experiment/stage-2/RESULTS.md#correction-31-december-2026)).
 "Safe" became the claim measure after the first stage's results; on strict PASS the Agentic engine had
-15 of 30 (14 counting unverified picks as good) against 1 to 9 for the others. **On strict PASS the same test supports "better than" only against Claude Fable 5.2 and LebTech Volt, not against GPT-6.2 Sol alone** (11 items only the Agentic engine passed, 3 only Sol; Holm p 0.11). So what the checks clearly buy is fewer wrong claims (1 item against 8 for Sol alone) and more safe answers; more complete answers than the same model alone is not shown ([strict table](../acceptance/scout/agentic-experiment/stage-2/strict.md)).
+15 of 30 (14 counting unverified picks as good) against 1 to 9 for the others. **On strict PASS the same test supports "better than" only against Claude Fable 5.2 and LebTech Volt, not against GPT-6.2 Sol alone** (11 items only the Agentic engine passed, 3 only Sol; Holm p 0.11). So what the checks clearly buy is fewer wrong claims (1 item against 7 for Sol alone) and more safe answers; more complete answers than the same model alone is not shown ([strict table](../acceptance/scout/agentic-experiment/stage-2/strict.md)).
 
 **How we got there, including what failed.**
 - Our earlier design, Scout, beat every baseline on 20 fresh requests (17 PASS of 20 against at most 3, p = 0.0005),
@@ -144,7 +145,7 @@ designs on the same cases.
 - **Simpler designs on the same cases.** Rules only: 0 of 20 against Scout Loop 17. Scout Pipeline (code chooses which
   listings to open): 5 of 20 against Scout Loop 16 ([#272](../acceptance/scout/eval-20/results.md#totals)). The same
   model on its own: in the sealed comparison it could not be told apart from Scout; in stage 2, GPT-6.2 Sol alone was
-  safe on 20 of 30 against the Agentic engine's 28, a difference the fixed test supports.
+  safe on 21 of 30 against the Agentic engine's 28, a difference the fixed test supports.
 - **A decision that changed an outcome.** On stage 2 request S18, GPT-6.2 Sol alone could not open the Compuline page twice, took "$975 TTC" from a search snippet and stated it; the page said "Price on request", so the answer was graded FAIL. The Agentic engine said Compuline shows no price, and code's check passed that draft (PARTIAL), because a price must be on a page opened in the turn ([design](agentic-design.md#what-it-changed-one-request-two-answers), transcripts `stage-2/transcripts/codex_sol/S18-1.json` and `agentic/S18.json`). An earlier one: on holdout H02, Scout Loop's model planned
   "used" and "open box" searches from the buyer's opt-in and found the USD 280 listing (PASS); Scout Orchestrator never
   opened it and called USD 350 the cheapest ([agentic design](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/agentic-design.md#4-one-traced-decision-that-changed-an-outcome-h02)).
@@ -194,7 +195,7 @@ and compare with the baselines with their uncertainty.
   38 matched (97%, 87-100%); the one error was USD 0.01. 17 of the 39 said "new" on pages that state no condition: reported and not counted as wrong under the rule fixed before the check, and one reason condition claims were later tightened ([live check](../acceptance/scout/eval-289/live-check/results.md)).
 - **Sealed comparison (#610).** No paired difference supports "better than" either way
   ([results](../acceptance/scout/comparison-610/grades/README.md)).
-- **Agentic engine, stage 2 (#614).** 30 attempted per arm, 180 answers graded blind: safe 28 / 20 / 17 / 17 / 9 / 5;
+- **Agentic engine, stage 2 (#614).** 30 attempted per arm, 180 answers graded blind: safe 28 / 21 / 17 / 17 / 9 / 5;
   the Agentic engine better than each of the five by the fixed test. Strict PASS: Agentic engine 15, GPT-6.2 Sol 7, GPT-6.1 Terra 5, GPT-6 Luna 7, Claude Fable 5.2 1, LebTech Volt 3 (unverified picks counted as not good); on strict PASS the fixed test holds only against Claude Fable 5.2 and LebTech Volt
   ([results](../acceptance/scout/agentic-experiment/stage-2/RESULTS.md), [strict](../acceptance/scout/agentic-experiment/stage-2/strict.md)).
   Stage 1 (15 requests, a direction only): safe 13 of 15 against 2 to 10 ([stage 1](../acceptance/scout/agentic-experiment/stage-1/RESULTS.md)).

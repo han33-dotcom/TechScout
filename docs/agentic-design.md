@@ -80,7 +80,7 @@ In TechScout, that $975 could not have reached the buyer: a price needs a page o
 the first check, so here the model kept to the rule by itself; code didn't have to stop it.
 
 **It also shows the cost.** The model on its own found a suitable Lenovo at $840 that TechScout missed. That is the
-pattern of the whole evaluation: TechScout made a wrong claim on 1 of 30 requests against 8 for the same model alone, but
+pattern of the whole evaluation: TechScout made a wrong claim on 1 of 30 requests against 7 for the same model alone, but
 giving more complete answers was not shown ([strict results](../acceptance/scout/agentic-experiment/stage-2/strict.md)).
 The two also differed in tools and effort, so the gap belongs to the whole design, not to the checks alone.
 
