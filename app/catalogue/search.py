@@ -124,7 +124,7 @@ class CatalogFolder:
 
 
 def store_fetch(folder: Path, run_id: str | None) -> dict:
-    """``catalog_store fetch``: the latest verified snapshot of every shop, or one run's, into ``folder``."""
+    """``catalogue.store fetch``: the latest verified snapshot of every shop, or one run's, into ``folder``."""
     from app.catalogue.store import ENV, CatalogStore, live_shop_ids
     if not os.environ.get(ENV, '').strip():
         raise LookupError(f'{ENV} is not set')
@@ -668,7 +668,7 @@ def main(argv: list[str]) -> int:
             return 2
         if lock:
             print(f"catalog refresh: evaluation lock #{lock['issue']} is active since {lock['since']} "
-                  f"(catalogue run {lock['catalog_run']}); refused until `catalog_store eval-lock end`",
+                  f"(catalogue run {lock['catalog_run']}); refused until `catalogue.store eval-lock end`",
                   file=sys.stderr)
             return LOCKED_EXIT
         from app.spending.ledger import BudgetDenied

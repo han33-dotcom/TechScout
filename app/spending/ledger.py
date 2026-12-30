@@ -210,7 +210,7 @@ class Ledger:
                 clock = func.clock_timestamp() if db.dialect.name == 'postgresql' else func.current_timestamp()
                 now = db.scalar(select(clock))
             if header is None:
-                raise BudgetDenied('The ledger has no header row; an administrator runs accounting_admin initialize')
+                raise BudgetDenied('The ledger has no header row; an administrator runs ledger_admin initialize')
             state = read_state(db, header)
             if not initializing and state['project'] != self.project:
                 raise BudgetDenied('Central project has not been provisioned or identifier differs')

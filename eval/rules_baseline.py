@@ -468,7 +468,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest='cmd', required=True)
     r = sub.add_parser('run', help='answer every request from the snapshot and write captures')
     r.add_argument('--requests', nargs='+', required=True, help='request files ({"requests": [{id, text}]})')
-    r.add_argument('--snapshot', required=True, help='catalogue folder written by catalog_store fetch')
+    r.add_argument('--snapshot', required=True, help='catalogue folder written by catalogue.store fetch')
     r.add_argument('--out', required=True, help='folder for the captures, run log and manifest')
     r.add_argument('--ids', nargs='*', help='only these request ids')
     r.add_argument('--lock', help='run-lock.json: refuse unless the snapshot is the catalogue run it pinned')
