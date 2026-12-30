@@ -180,7 +180,7 @@ above is our own measurement of it.
 
 ## The cost of a wrong answer to this user
 
-Each of these is an error the scout's [code verifier](scout-agent.md) is built to catch. Each has
+Each of these is an error the first engine's [code verifier](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/scout-agent.md) was built to catch. Each has
 an example of the trap in the snapshot.
 
 | Wrong answer | What it costs the buyer | Example of the trap in the snapshot |

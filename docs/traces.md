@@ -96,7 +96,7 @@ Each link in the chain can be checked against the trace.
    turn 3. The Scout Pipeline verifier only judges whether the listing is the same product, so nothing in its task
    asked it to doubt the price.
 3. **The code checker is the last gate, and it passed the offer** (line 135, `-> VERIFIED (complete)`), so the
-   answer called it confirmed (line 161). Under the scout's design ([`docs/scout-agent.md`](scout-agent.md)),
+   answer called it confirmed (line 161). Under the scout's design ([`docs/scout-agent.md`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/scout-agent.md)),
    `app/scout/verify.py` decides what the buyer is told is true. So the fault is in the checker: **it had no test
    of whether a price is believable.**
 
@@ -197,7 +197,7 @@ record.
 
 ## Agentic engine traces, stage 2 (added 5 Dec 2026)
 
-The TechScout page runs the Agentic engine since 5 Dec 2026 ([agentic design, section 7](agentic-design.md#7-the-agentic-engine-a-new-boundary-tested-on-fresh-cases-added-5-dec-2026)).
+The TechScout page runs the Agentic engine since 5 Dec 2026 ([design](agentic-design.md)).
 These two traces come from its blind evaluation ([#614](https://github.com/han33-dotcom/TechScout/issues/614), stage 2,
 30 new sealed requests, run on 5 Dec 2026). Each joins the exported transcript with its row in
 [`grades.json`](../acceptance/scout/agentic-experiment/stage-2/grades.json):
