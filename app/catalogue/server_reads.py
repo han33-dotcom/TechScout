@@ -1,4 +1,4 @@
-"""Shop page reads on the AWS demo server, scheduled from GitHub (#532). Runbook: docs/deployment.md.
+"""Shop page reads on the AWS demo server, scheduled from GitHub (#532). Runbook: docs/operations/deployment.md.
 
 Shopify rate-limits GitHub's shared runner addresses and some shops refuse them outright (#354, #363, #466).
 The demo server (#331: EC2 in Frankfurt, one fixed address) reads them without blocks. So those reads run

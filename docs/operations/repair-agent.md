@@ -2,14 +2,14 @@
 
 Every night TechScout read its shops' catalogues. When a shop's data broke, this agent was built to work out why and
 propose a fix. **It never changes anything itself:** a person applies every fix. The code is
-[`repair.py`](../app/catalogue/repair.py).
+[`repair.py`](../../app/catalogue/repair.py).
 
 **It never handled a real alert.** It ran once on GitHub, as a trial by hand on 30 November 2026, and its automatic start
 was never switched on. Everything else was tested offline.
 
 ## What one repair does
 
-1. **Starts from an alert.** The [health checks](../app/catalogue/health.py) flag a shop whose read failed, or whose
+1. **Starts from an alert.** The [health checks](../../app/catalogue/health.py) flag a shop whose read failed, or whose
    products or prices suddenly dropped.
 2. **Looks at the history:** the last seven days of runs for that shop.
 3. **Reads the shop:** robots.txt and up to 8 pages, under the same polite rules as every other read.

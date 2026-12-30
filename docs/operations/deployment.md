@@ -40,19 +40,19 @@ flowchart LR
 - A release waited while someone was watching a search, then gave up rather than interrupt it.
 - A manual run could roll back to an earlier image without rebuilding.
 
-It can now be started only by hand. The scripts are in [`ops/aws-demo`](../ops/aws-demo).
+It can now be started only by hand. The scripts are in [`ops/aws-demo`](../../ops/aws-demo).
 
 ## The daily catalogue
 
-- **Nightly run** ([`catalog.yml`](../.github/workflows/catalog.yml)): read each shop's products politely, checked the
+- **Nightly run** ([`catalog.yml`](../../.github/workflows/catalog.yml)): read each shop's products politely, checked the
   result against the previous day and published a snapshot. A watchdog raised an alert if it was late.
-- **Reading queue** ([`catalog-catchup.yml`](../.github/workflows/catalog-catchup.yml)): finished long first reads, one
+- **Reading queue** ([`catalog-catchup.yml`](../../.github/workflows/catalog-catchup.yml)): finished long first reads, one
   shop at a time, and put new shops live after a clean read.
-- **Shop discovery** ([`shop-discovery.yml`](../.github/workflows/shop-discovery.yml)): looked for new shops every week
+- **Shop discovery** ([`shop-discovery.yml`](../../.github/workflows/shop-discovery.yml)): looked for new shops every week
   and ran them through the [admission contract](shop-admission.md).
-- **Timer** ([`ops/catalog-timer`](../ops/catalog-timer/README.md)): a small Cloudflare Worker started these jobs on
+- **Timer** ([`ops/catalog-timer`](../../ops/catalog-timer/README.md)): a small Cloudflare Worker started these jobs on
   time, because GitHub delayed or dropped its own schedule. GitHub's schedule was the backup.
-- **Server reads** ([`server_reads.py`](../app/catalogue/server_reads.py)): some shops refuse GitHub's shared addresses, so
+- **Server reads** ([`server_reads.py`](../../app/catalogue/server_reads.py)): some shops refuse GitHub's shared addresses, so
   those were read from the AWS server at night, under the same robots, pacing and ledger rules, with tight memory and
   CPU limits so that a read could never slow the page down.
 

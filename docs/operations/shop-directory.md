@@ -1,9 +1,9 @@
-# Shop directory (#556)
+# Shop directory
 
 The shops the scout may search and read are data, so they live in the catalogue database (Neon, schema
 `catalog`), not in the repository. Pull requests change TechScout's code, docs and evaluation records; no pull
 request adds a shop, takes it live or disables it. Decided by Hasan on 1 Dec 2026. Code:
-[`app/shops/store.py`](../app/shops/store.py); the admission rules:
+[`app/shops/store.py`](../../app/shops/store.py); the admission rules:
 [shop admission contract](shop-admission.md).
 
 ## Tables

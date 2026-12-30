@@ -1,9 +1,9 @@
 # Design history: how TechScout got to its current design, and why
 
 TechScout went through five generations of design in three weeks. This page puts them in order: what each one was,
-what we measured, what we learned and why we moved on. Names follow the [glossary](glossary.md). Every result here
+what we measured, what we learned and why we moved on. Names follow the [glossary](../glossary.md). Every result here
 links to its record; nothing on this page is a new measurement. Earlier designs are kept at tags, and their results
-folders are kept where they are, with a status banner (see the [evidence index](../acceptance/scout/README.md)).
+folders are kept where they are, with a status banner (see the [evidence index](../../acceptance/scout/README.md)).
 
 ## The short version
 
@@ -85,7 +85,7 @@ Agentic engine moves code's checks to the end of the turn.
 
 - **What changed.** The team decided to compare **listed prices**, without researching VAT or delivery; an offer
   whose condition the shop does not state is shown with that caveat; used, refurbished and open-box offers count
-  only when the buyer opts in ([buyer product contract v2](buyer-product-contract.md), [decision log](decisions.md)).
+  only when the buyer opts in ([buyer product contract v2](../product/buyer-contract.md), [decision log](../decisions.md)).
 - **Why.** Strict verified payable totals were 0 for every implementation so far. The limit was the data shops
   publish, not the agent. A buyer still gets real value from the right variant at the lowest listed price, with a link.
 - **Later refinement (4 Dec).** Replies stopped calling prices "before VAT and delivery", which was false where a shop
@@ -116,27 +116,27 @@ Agentic engine moves code's checks to the end of the turn.
   was worth more than code choosing.
 - **What we did.** Dropped Scout Pipeline and kept GPT-6.2 Sol. The requests of this set were then used in
   development, so `eval-20` is **contaminated** and only context from here on.
-- **Where.** [`acceptance/scout/eval-20/`](../acceptance/scout/eval-20/results.md#totals) (supporting).
+- **Where.** [`acceptance/scout/eval-20/`](../../acceptance/scout/eval-20/results.md#totals) (supporting).
 
 ## 8. Scout Loop against Scout Orchestrator on fresh requests ([#289](https://github.com/han33-dotcom/TechScout/issues/289), [#308](https://github.com/han33-dotcom/TechScout/issues/308), 29 Nov-1 Dec)
 
 - **What we measured.** `holdout-20` was written before any change after [#272](https://github.com/han33-dotcom/TechScout/issues/272) and run once under a lock, together
   with five baselines, all graded blind in one shuffled pool. Scout Loop 17 PASS of 20, Scout Orchestrator 15; the
-  best baseline 3 ([tables](../acceptance/scout/eval-289/grades/tables.md#holdout-20-fresh-the-headline)). A second
+  best baseline 3 ([tables](../../acceptance/scout/eval-289/grades/tables.md#holdout-20-fresh-the-headline)). A second
   pass gave 16 and 14. The pass bar fixed in advance was **not met**: rule T1 allowed no misleading answer, and Scout
-  Loop gave one, Scout Orchestrator two ([verdict](acceptance-threshold.md#part-2-applied-to-holdout-20-after-308)).
+  Loop gave one, Scout Orchestrator two ([verdict](../evaluation/pass-threshold.md#part-2-applied-to-holdout-20-after-308)).
 - **What we chose and why.** Scout Loop, on 30 Nov-1 Dec. It led in both passes, was faster (41 s against 49 s
   median) and had fewer misleading answers, but **the lead is not significant** (McNemar p = 0.45 over 40 paired runs).
   Scout Orchestrator was about 40% cheaper per run; one more wrong answer costs a buyer more than that saving
-  ([design choice](../acceptance/scout/eval-289/report.md#4-design-choice-a)). Scout Orchestrator stays in the code as
+  ([design choice](../../acceptance/scout/eval-289/report.md#4-design-choice-a)). Scout Orchestrator stays in the code as
   a comparison design.
-- **Where.** [`acceptance/scout/eval-289/`](../acceptance/scout/eval-289/) (headline).
+- **Where.** [`acceptance/scout/eval-289/`](../../acceptance/scout/eval-289/) (headline).
 
 ## 9. Fixes and the conversation layer (1-4 Dec)
 
 - **Fixes.** The holdout failures were grouped by cause and fixed ([#365](https://github.com/han33-dotcom/TechScout/issues/365)). On a sealed new set of 16 requests ([#481](https://github.com/han33-dotcom/TechScout/issues/481)),
   the first blind run found new problems; the fix-forward rerun showed each fix did its job on the requests that
-  exposed it, but it is not blind ([error analysis](error-analysis.md)).
+  exposed it, but it is not blind ([error analysis](../evaluation/error-analysis.md)).
 - **Conversation.** On 2 Dec the team decided that a search is a back-and-forth with the buyer, as in ChatGPT, not
   one request and one report ([#579](https://github.com/han33-dotcom/TechScout/issues/579),
   [conversation design](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/conversation-design.md)). The turn mode went from a one-step table, to a multi-step run
@@ -150,7 +150,7 @@ Agentic engine moves code's checks to the end of the turn.
 
 - **What we measured.** 20 single requests and 15 five-turn buyer cards, sealed before any run, answered by Scout,
   ChatGPT (strongest), Claude (strongest) and Same model alone (GPT-6.2 Sol with web search and a one-line prompt),
-  graded blind by three model graders ([results](../acceptance/scout/comparison-610/grades/README.md)).
+  graded blind by three model graders ([results](../../acceptance/scout/comparison-610/grades/README.md)).
 - **What we found.** **No paired test supports "better than" in either direction**, so "Scout adds value beyond its
   model" is not supported. Scout made the most wrong claims on single requests (6 of 18).
 - **Why it happened.** Reading the failures: Scout's flow got in its own way. A typed "used is fine" or "up to $350"
@@ -168,21 +168,21 @@ Agentic engine moves code's checks to the end of the turn.
   draft: every quote must be on a page opened in this turn, every price within 1% of one the page states, no pick over
   a hard maximum, "in stock" and "new" only with the page's support, used items only if the buyer allowed them.
   Failed checks go back to the model; after three, failed picks are dropped
-  ([Agentic engine](../app/engine/README.md)).
+  ([Agentic engine](../../app/engine/README.md)).
 - **Why.** It tests the explanation from step 10: that the model does better when it runs the conversation itself and
   code checks only what it writes.
 - **What we measured.** Six arms answered the same sealed requests and were graded blind in one pool: the Agentic
   engine, Claude Fable 5.2, three models in Codex (GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, all at high effort) and
-  LebTech Volt ([protocol](../acceptance/scout/agentic-experiment/PROTOCOL.md)). Stage 1, 15 requests: safe (PASS or
+  LebTech Volt ([protocol](../../acceptance/scout/agentic-experiment/PROTOCOL.md)). Stage 1, 15 requests: safe (PASS or
   PARTIAL) 13 of 15 against 2 to 10 for the others, a direction only
-  ([stage 1](../acceptance/scout/agentic-experiment/stage-1/RESULTS.md)). Stage 2, 30 new requests: safe 28 of 30
+  ([stage 1](../../acceptance/scout/agentic-experiment/stage-1/RESULTS.md)). Stage 2, 30 new requests: safe 28 of 30
   (79-98%), **better than each of the five other arms by the test fixed before the run**, including GPT-6.2 Sol on its
   own (21 of 30; Holm p 0.04, difference +7% to +40%); one item with a wrong claim against 1 to 20 for the others
-  ([stage 2](../acceptance/scout/agentic-experiment/stage-2/RESULTS.md)).
+  ([stage 2](../../acceptance/scout/agentic-experiment/stage-2/RESULTS.md)).
 - **What to keep in mind.** "Safe" was made the claim measure after stage 1's results were seen, though before any
   stage 2 request existed (Amendment 7). On strict PASS it had 15 of 30 against 1 to 9 for the others, and the same
   test does not show it better than GPT-6.2 Sol alone there; its clear gain is fewer wrong claims
-  ([strict](../acceptance/scout/agentic-experiment/stage-2/strict.md)). The Agentic engine on the page runs the evaluated code plus the fields the page needs.
+  ([strict](../../acceptance/scout/agentic-experiment/stage-2/strict.md)). The Agentic engine on the page runs the evaluated code plus the fields the page needs.
 - **Status.** On the TechScout page since 5 Dec, behind the `TECHSCOUT_ENGINE` switch, with Scout one setting away
   ([hosted demo](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
 

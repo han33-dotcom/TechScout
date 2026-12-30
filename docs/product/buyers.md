@@ -8,11 +8,11 @@ earbuds from a Lebanese seller, and pays in US dollars.
 **Task.** Find the **exact variant** they want (model, storage and RAM, size, chip, cellular or Wi-Fi,
 SIM and region version), **new** unless they accept used, at the **lowest listed price** from a seller
 that serves Lebanon. The buyer then buys on that seller's own site. Prices are compared as listed;
-VAT and delivery aren't checked ([buyer product contract v2](buyer-product-contract.md)).
+VAT and delivery aren't checked ([buyer product contract v2](buyer-contract.md)).
 
 The buyer can name a model ("iPhone 16 128GB black"), paste a product link, or describe a need ("a
 laptop for programming, 16 GB RAM, under $800"). Development request
-[D08](../acceptance/scout/requests/development.json) is a typical case of the first kind:
+[D08](../../acceptance/scout/requests/development.json) is a typical case of the first kind:
 *"Cheapest new iPhone 16 128GB black"*.
 
 ## Today's workflow and where it goes wrong
@@ -46,18 +46,18 @@ with a buyer who asks ChatGPT, Claude or One Souq.
 **Records.** The catalogue snapshot pinned for the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)), run `20261130T105604Z-20de33`
 (shop files fetched between 29 Nov 2026 19:03 UTC and 30 Nov 2026 11:12 UTC), was read only, without
 changing it. Of its 48 shop files, 47 are
-enabled in the [shop directory](shop-directory.md). Together they hold 222,662 rows.
+enabled in the [shop directory](../operations/shop-directory.md). Together they hold 222,662 rows.
 
-**Command** (committed output: [`price-spread/20261130T105604Z-20de33.md`](price-spread/20261130T105604Z-20de33.md),
-[JSON](price-spread/20261130T105604Z-20de33.json)):
+**Command** (committed output: [`price-study/20261130T105604Z-20de33.md`](../evaluation/price-study/20261130T105604Z-20de33.md),
+[JSON](../evaluation/price-study/20261130T105604Z-20de33.json)):
 
 ```text
 python eval/price_spread.py --catalog var/scout-catalog --run-id 20261130T105604Z-20de33 \
-    --json docs/price-spread/20261130T105604Z-20de33.json
+    --json docs/evaluation/price-study/20261130T105604Z-20de33.json
 ```
 
-The script ([`eval/price_spread.py`](../eval/price_spread.py), tests in
-[`tests/eval/test_price_spread.py`](../tests/eval/test_price_spread.py)) checks the snapshot's run ID and each
+The script ([`eval/price_spread.py`](../../eval/price_spread.py), tests in
+[`tests/eval/test_price_spread.py`](../../tests/eval/test_price_spread.py)) checks the snapshot's run ID and each
 file's SHA-256 against `_snapshot.json`. All money is `Decimal`. It makes no network or model calls.
 
 **Results.** These cover products that two or more shops list new and in stock, with the strict matching
@@ -189,7 +189,7 @@ an example of the trap in the snapshot.
 | **Wrong variant or region** | A phone that only takes eSIM, a UK or US model with a different warranty, or the wrong storage or RAM. The buyer can't use it as intended, or has to pay again to swap it | iPhone 16 Pro Max at MT Store: "e-sim 256GB" for USD 990, while other new 256GB listings cost USD 1,315-1,400. Many listings show one price for several storage options, the cheapest one |
 | **Used sold as new** | A lower resale value, a shorter or no warranty, and a battery already worn | 1,067 in-category listings were dropped for used, refurbished, open-box or "activated" wording. Najem Star lists "iPhone 16 Pro Max 256GB **Active**" next to the new unit |
 | **A seller that does not serve Lebanon** | No delivery, or import costs and no local warranty | LebTech, a comparison site that links out to other shops, was removed from the shop directory because its prices are not its own offers ([#348](https://github.com/han33-dotcom/TechScout/issues/348)). Prices on foreign sites are not offers in Lebanon |
-| **An unknown shown as a fact** | The buyer acts on a price or stock level that nobody checked | The scout reports gaps such as "price not read" or "condition not stated" instead of guessing ([`AGENTS.md`](../AGENTS.md#product-and-evidence-rules)) |
+| **An unknown shown as a fact** | The buyer acts on a price or stock level that nobody checked | The scout reports gaps such as "price not read" or "condition not stated" instead of guessing ([`AGENTS.md`](../../AGENTS.md#product-and-evidence-rules)) |
 
 For this user, a wrong answer means money spent on the wrong device, which is often hard to return, or
 a price higher than they needed to pay.
@@ -218,13 +218,13 @@ already know. On 30 Nov 2026 the [#307](https://github.com/han33-dotcom/TechScou
 competitor run recorded that workflow on the 40 evaluation requests: ChatGPT (web search, logged
 out), Claude (web search, a new chat per request), One Souq search and One Souq Ask AI. Each answer
 was captured as given, and the top pick's shop page was opened and fact-checked within a minute
-([run log](../acceptance/scout/eval-289/competitors/run-log.md)). This section traces one of those
+([run log](../../acceptance/scout/eval-289/competitors/run-log.md)). This section traces one of those
 captures. All figures are from committed files; nothing was searched again for this section.
 
 ### The request
 
 Holdout request **H03**, a laptop named by model and processor
-([holdout-10](../acceptance/scout/requests/holdout-10.json)):
+([holdout-10](../../acceptance/scout/requests/holdout-10.json)):
 
 > *"Price of a new Lenovo IdeaPad Slim 3 15IRH10 with a Core i7-13620H?"*
 
@@ -235,7 +235,7 @@ checked against a shop page read the same day, and each was wrong in a different
 
 All times are UTC on 30 Nov 2026.
 
-| Step | ChatGPT ([capture](../acceptance/scout/eval-289/competitors/H03-chatgpt-search.json)) | Claude ([capture](../acceptance/scout/eval-289/competitors/H03-claude-web-search.json)) | One Souq ([search](../acceptance/scout/eval-289/competitors/H03-onesouq-search.json), [Ask AI](../acceptance/scout/eval-289/competitors/H03-onesouq-ask-ai.json)) |
+| Step | ChatGPT ([capture](../../acceptance/scout/eval-289/competitors/H03-chatgpt-search.json)) | Claude ([capture](../../acceptance/scout/eval-289/competitors/H03-claude-web-search.json)) | One Souq ([search](../../acceptance/scout/eval-289/competitors/H03-onesouq-search.json), [Ask AI](../../acceptance/scout/eval-289/competitors/H03-onesouq-ask-ai.json)) |
 | --- | --- | --- | --- |
 | 1. The buyer asks | 17:15 | 16:20 | 18:04-18:05 |
 | 2. What the buyer is told | IT Promax at **USD 679**, with a link; four more shops at USD 721-732, none linked. Advice: *"I'd aim for around $680 brand new"* | JAK Computer at **USD 750**, linked. *"It was the only Lebanese listing I found"*; the rest are prices in the UAE, Egypt and India | Microcity at **USD 621**, the "BEST" and "BEST VALUE" pick under a product titled *"(Core i7-13620H)"*, shown as in stock |
@@ -243,7 +243,7 @@ All times are UTC on 30 Nov 2026.
 | 4. What the buyer would do next | Expect USD 679, open the link and find USD 700. Check the four unlinked shops by hand, or pay USD 700 | Pay USD 800 at JAK Computer, believing there is no other Lebanese shop | Pre-order the USD 621 laptop as an i7 |
 
 The fact checks are in each capture's `fact_checks` field. The blind graders
-([#308](https://github.com/han33-dotcom/TechScout/issues/308), [grades](../acceptance/scout/eval-289/grades/README.md))
+([#308](https://github.com/han33-dotcom/TechScout/issues/308), [grades](../../acceptance/scout/eval-289/grades/README.md))
 marked all four answers **FAIL** and misleading, for the reasons in the next section.
 
 ### The delay, cost and risk
@@ -253,19 +253,19 @@ marked all four answers **FAIL** and misleading, for the reasons in the next sec
   TechScout read that day (lowest USD 700). The four
   other shops have no links, so checking them means four more searches. IT Promax's USD 700 was
   confirmed independently: TechScout read the same page at 14:46 and saw USD 700 too
-  ([dossier 4T862W](../acceptance/scout/eval-289/grades/dossiers/4T862W.md)).
+  ([dossier 4T862W](../../acceptance/scout/eval-289/grades/dossiers/4T862W.md)).
 - **Overpaying and a false "only listing" (Claude).** The quoted price was USD 50 below the page.
   More importantly, the buyer is told JAK Computer is the only Lebanese seller. TechScout's read of
   shop pages at 14:47 the same day found the exact laptop new and in stock at Martix Stores for
   USD 700 and at Technodel for USD 724, and in stock at eight more Lebanese shops, some of which don't
   state the condition
-  ([dossier QMRL8W](../acceptance/scout/eval-289/grades/dossiers/QMRL8W.md)). A buyer who followed
+  ([dossier QMRL8W](../../acceptance/scout/eval-289/grades/dossiers/QMRL8W.md)). A buyer who followed
   Claude would pay **USD 100 more** than the cheapest confirmed new offer, and would have been given foreign prices
   that are not offers in Lebanon.
 - **A wrong variant, not in stock (One Souq).** The USD 621 "i7" is a pre-order, not in stock. Its
   model number, 83K101LFDP, is the **Core i5-13420H with 8 GB** version: the iSolved IT Solutions
   page TechScout opened that day says so, and OutGeeked and Sbeity Computer list it the same way
-  ([dossier 4T862W](../acceptance/scout/eval-289/grades/dossiers/4T862W.md)). One Souq's top results
+  ([dossier 4T862W](../../acceptance/scout/eval-289/grades/dossiers/4T862W.md)). One Souq's top results
   also included i5 models and other IdeaPad lines. A buyer chasing the lowest price would pre-order a
   slower laptop with half the memory.
 - **Time spent re-checking.** None of the three tells the buyer which listings are the exact
@@ -294,7 +294,7 @@ blind. On 30 Nov 2026 Hasan decided to use a documented case instead ([#380](htt
 Limits:
 
 - **One request.** H03 shows how the workflow fails. How often it fails is measured on all 40 requests
-  in the [blind grading](../acceptance/scout/eval-289/grades/tables.md), and how often prices differ
+  in the [blind grading](../../acceptance/scout/eval-289/grades/tables.md), and how often prices differ
   between shops in [the catalogue analysis](#how-often-it-matters-our-catalogue).
 - **Different times.** The TechScout reads (14:46-14:47) came 1.5 to 3.5 hours before the competitor
   captures. Each competitor's own price claim is compared only with its own fact check, made within a

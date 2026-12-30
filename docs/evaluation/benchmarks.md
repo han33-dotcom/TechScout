@@ -74,7 +74,7 @@ Decided by the team on 1 December 2026.
 - **ShoppingComp's data and judge are public, but only 13 of its 145 tasks are in our categories.** Its expert lists hold
   global products, so a correct "no Lebanese shop has it" would score zero.
 - **We already had a direct comparison.** TechScout was graded blind against other assistants on the same requests,
-  which answers whether it beats what a buyer could use today ([evidence index](../acceptance/scout/README.md)).
+  which answers whether it beats what a buyer could use today ([evidence index](../../acceptance/scout/README.md)).
 
 ## What we borrowed
 

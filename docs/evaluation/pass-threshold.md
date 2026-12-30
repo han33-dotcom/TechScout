@@ -8,7 +8,7 @@ revision would be a new file, labelled "after results".
 
 Written without opening the eval-20 or holdout-20 expectations, any #289 run output or grade, or
 `acceptance/scout/eval-289/`. Examples use the development requests
-([development.json](../acceptance/scout/requests/development.json)) with illustrative prices.
+([development.json](../../acceptance/scout/requests/development.json)) with illustrative prices.
 
 The second part of #381 (after #308) applies this file to the holdout-20 results and is added below
 the line at the end, without editing anything above it. The hash on #381 is of this file at its merge
@@ -19,12 +19,12 @@ commit; check it with `git show <merge commit>:docs/grading/acceptance-threshold
 A buyer in Lebanon names a model, describes a need or pastes a product link, and wants to know
 **which Lebanese shop sells the right product, new (unless they opted in to used), in stock, at the
 lowest listed price**, so they can buy it on the shop's site without checking every shop themselves.
-The price is the listed price before VAT and delivery ([buyer product contract v2](buyer-product-contract.md)).
+The price is the listed price before VAT and delivery ([buyer product contract v2](../product/buyer-contract.md)).
 An honest "not found" is worth more than a wrong match: the buyer loses only the search, not money.
 
 ## 2. Acceptance test per answer
 
-Each answer is graded blind with [rubric v2](../acceptance/scout/rubric-v2.md) by the #309 grader
+Each answer is graded blind with [rubric v2](../../acceptance/scout/rubric-v2.md) by the #309 grader
 (`eval/grade_blind.py`: two graders from different model families, a third breaks any disagreement on
 verdict, misleading, useful answer or correct refusal). The verdict and the misleading flag are the
 acceptance test. What each means for the buyer:
@@ -145,9 +145,9 @@ moved.
 The rule reads the scout's run result as published (`RunResult.public()` in
 [app/scout/agent.py](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/agent.py), offers from `CheckedOffer.public()` in
 [app/scout/verify.py](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/verify.py)), the same record that the run files store and the
-buyer page in [app/web/server.py](../app/web/server.py) renders. Designs A and C both return
+buyer page in [app/web/server.py](../../app/web/server.py) renders. Designs A and C both return
 this structure. The reference implementation is `classify()` in
-[tests/eval/test_acceptance_rule.py](../tests/eval/test_acceptance_rule.py), and the test checks every field
+[tests/eval/test_acceptance_rule.py](../../tests/eval/test_acceptance_rule.py), and the test checks every field
 below against real scout output built from synthetic shops.
 
 **Accept: act on the first offer directly** when all of these hold:
@@ -203,9 +203,9 @@ changed. The threshold is applied exactly as fixed. It uses the #309 final combi
 pass 1 on holdout-20 (`acceptance/scout/eval-289/grades/grades.json`) and `classify()` from
 `tests/eval/test_acceptance_rule.py`, unchanged, run on the published run results in
 `acceptance/scout/eval-289/runs/sol62.jsonl.gz`. Every number below is recomputed offline by
-[`eval/apply_381_384.py`](../eval/apply_381_384.py) and pinned by `tests/eval/test_apply_381_384.py`. The full
+[`eval/apply_381_384.py`](../../eval/apply_381_384.py) and pinned by `tests/eval/test_apply_381_384.py`. The full
 tables, including the reason each answer went to review, are in
-[`threshold-381-384/results.md`](../acceptance/scout/eval-289/threshold-381-384/results.md).
+[`threshold-381-384/results.md`](../../acceptance/scout/eval-289/threshold-381-384/results.md).
 
 **Best baseline.** The #382 manual arm was dropped before any search was made (note on #381). Among the
 remaining arms, the most holdout-20 PASS is 3, a tie between One Souq search (3 of 20) and One Souq Ask
@@ -267,5 +267,5 @@ An "accept" answer is not yet safe to act on without review: C accepted a mislea
 requests, and so did A in the repeat pass. A's PASS rate is well above every baseline (T2) and above
 the absolute floor (T3). The #384 paired test also supports "design A does better than the best baseline
 on fresh requests": exact McNemar p < 0.001, and the bootstrap lower bound is above 0, against each tied
-arm ([comparison](../acceptance/scout/eval-289/threshold-381-384/results.md#384-task-level-comparison-holdout-20)).
+arm ([comparison](../../acceptance/scout/eval-289/threshold-381-384/results.md#384-task-level-comparison-holdout-20)).
 That is a different claim from the threshold. What stops acceptance is the misleading answers.

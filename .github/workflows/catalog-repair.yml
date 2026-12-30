@@ -1,6 +1,6 @@
 name: Catalogue repair
 
-# The repair agent for catalogue health alerts (#311, docs/catalog-repair.md). For each new alert on the
+# The repair agent for catalogue health alerts (#311, docs/operations/repair-agent.md). For each new alert on the
 # catalogue-health issue it diagnoses the shop and comments on the issue: a directory fix that passes the
 # code checks, as the Shop decision inputs a team member runs, or its diagnosis. It changes nothing itself.
 #
@@ -11,7 +11,7 @@ name: Catalogue repair
 # booked in the shared ledger as maintenance work; without the ledger nothing runs (fail-closed). While an
 # evaluation lock is active (`catalogue.store eval-lock`), the job skips cleanly.
 on:
-  # Off since 28 Dec 2026: the product is shut down (docs/deployment.md). Manual runs only.
+  # Off since 28 Dec 2026: the product is shut down (docs/operations/deployment.md). Manual runs only.
   # workflow_run:
   #   workflows: [Catalogue]
   #   types: [completed]
@@ -97,7 +97,7 @@ jobs:
           [ -n "$OPENROUTER_API_KEY" ] || missing="$missing OPENROUTER_API_KEY"
           [ -n "$TECHSCOUT_INFERENCE_JSON" ] || missing="$missing TECHSCOUT_INFERENCE_JSON"
           if [ -n "$missing" ]; then
-            echo "Stopped: ledger or model settings missing:$missing (see the manual linked in docs/catalog-repair.md)." >> "$GITHUB_STEP_SUMMARY"
+            echo "Stopped: ledger or model settings missing:$missing (see the manual linked in docs/operations/repair-agent.md)." >> "$GITHUB_STEP_SUMMARY"
             echo "::error::Ledger or model settings missing:$missing"
             exit 1
           fi

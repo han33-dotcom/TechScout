@@ -1,6 +1,6 @@
 """Threats to the Agentic engine (app/engine, on the TechScout page through app/engine/turns.py).
 
-One class per threat in docs/threat-model.md (T30-T39). Each test runs a whole buyer turn the way the TechScout page
+One class per threat in docs/design/security.md (T30-T39). Each test runs a whole buyer turn the way the TechScout page
 runs it: ``AgenticTurns.run(...)`` with the real loop (``agent.run_turn``), the real checker
 (``verify.check``), the real list (``listing``) and the real money meter (``engine.turns.Meter``). Only the outside
 is fake: the model is scripted, the shop pages are synthetic (``Shops``), and the web search, LebTech and the ledger

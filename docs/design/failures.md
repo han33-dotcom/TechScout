@@ -14,7 +14,7 @@ The first engine's rows are in this page's version at [`v1.0-course`](https://gi
 ## The shops
 
 What the engine's two shop tools (`app/engine/tools.py`) return. Tests: `ShopFailureRows` in
-[`tests/reading/test_failure_matrix.py`](../tests/reading/test_failure_matrix.py).
+[`tests/reading/test_failure_matrix.py`](../../tests/reading/test_failure_matrix.py).
 
 | # | Failure | What happens | Test |
 | --- | --- | --- | --- |
@@ -27,8 +27,8 @@ What the engine's two shop tools (`app/engine/tools.py`) return. Tests: `ShopFai
 
 ## The Agentic engine
 
-The engine's own failures ([README](../app/engine/README.md), [`engine/turns.py`](../app/engine/turns.py)) are
-tested offline in [`tests/engine/test_failures.py`](../tests/engine/test_failures.py) (class in brackets). Each
+The engine's own failures ([README](../../app/engine/README.md), [`engine/turns.py`](../../app/engine/turns.py)) are
+tested offline in [`tests/engine/test_failures.py`](../../tests/engine/test_failures.py) (class in brackets). Each
 test runs whole turns as the page does: the real loop (`agent.run_turn`), checker, list and money meter
 (`engine.turns.Meter`), and for the rows the buyer sees through the page, the real conversation API. Outside is fake:
 a scripted model, synthetic shop pages, the real `LebTech` client on a fake wire, a failing web search and a recording

@@ -2,10 +2,10 @@
 
 These folders hold the requests, run records, grades and results of the evaluations behind TechScout's claims, wins and
 failures alike. Names follow the [glossary](../../docs/glossary.md); the order of the designs and why we moved on is in
-the [design history](../../docs/design-history.md). To rebuild the result tables offline, see
-[reproduce](../../docs/reproduce.md).
+the [design history](../../docs/design/history.md). To rebuild the result tables offline, see
+[reproduce](../../docs/evaluation/reproduce.md).
 
-**Status key.** *headline*: a result the [report](../../docs/report.md) leads with. *supporting*: evidence for one point.
+**Status key.** *headline*: a result the [report](../../docs/evaluation/report.md) leads with. *supporting*: evidence for one point.
 *development*: requests used while building; never evidence of quality.
 
 In the older files, Scout Loop is design A and Scout Orchestrator is design C.
@@ -63,5 +63,5 @@ In the older files, Scout Loop is design A and Scout Orchestrator is design C.
 About 20 more checks left `main` on 28 Dec 2026 and are kept at the
 [`v1.0-course`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/acceptance/scout) tag, with the same index: the first version's failed
 held-out run, reruns after fixes, side checks against LebTech, development runs, simulated buyers and the edge-case and
-attack requests. The [report](../../docs/report.md) and [design history](../../docs/design-history.md) still state what
+attack requests. The [report](../../docs/evaluation/report.md) and [design history](../../docs/design/history.md) still state what
 they showed.

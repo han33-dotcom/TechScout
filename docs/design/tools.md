@@ -1,12 +1,12 @@
 # Tools, state and interface
 
-The contracts of the [Agentic engine](../app/engine/README.md): the tools the model can call, the limits and checks
+The contracts of the [Agentic engine](../../app/engine/README.md): the tools the model can call, the limits and checks
 code puts around them, the two shop tools behind them (`app/engine/tools.py`), the daily catalogue the search reads
 (`app/catalogue/search.py`, `app/catalogue/store.py`), what state lives for how long, and how it was tested at the
-interface. The page's own API is in [scout-demo-api.md](scout-demo-api.md).
+interface. The page's own API is in [page API](page-api.md).
 
-[`tests/engine/test_tool_contracts.py`](../tests/engine/test_tool_contracts.py) and
-[`tests/engine/test_engine_contracts.py`](../tests/engine/test_engine_contracts.py) check this page against the code, so it cannot
+[`tests/engine/test_tool_contracts.py`](../../tests/engine/test_tool_contracts.py) and
+[`tests/engine/test_engine_contracts.py`](../../tests/engine/test_engine_contracts.py) check this page against the code, so it cannot
 drift: tool names and parameters, the fields of a pick, every error code, the result fields, the freshness values and
 the limits quoted here. A tool, an error code or a result field added in code without a row here fails the suite, and
 so does a row here with nothing behind it in code. Everything here comes from code and offline fixtures.
@@ -326,7 +326,7 @@ in this turn before the price can reach a card.
 
 ## Tested at the interface
 
-[`tests/engine/test_interface.py`](../tests/engine/test_interface.py) drives the page's conversation API on an app
+[`tests/engine/test_interface.py`](../../tests/engine/test_interface.py) drives the page's conversation API on an app
 that `create_app` builds. The turn runner, its `Meter`, the loop, the checker, the reader and the catalogue search are
 real. Alpha Shop is synthetic (mock transport, a local catalogue snapshot).
 Only the model's HTTP reply, the ledger hold and LebTech are faked. The snapshot says USD 99.00; the live product says

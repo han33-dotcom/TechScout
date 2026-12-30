@@ -1,4 +1,4 @@
-"""The Failure Matrix (docs/failure-matrix.md, #389): shops that fail while they are read, and a killed catalogue refresh.
+"""The Failure Matrix (docs/design/failures.md, #389): shops that fail while they are read, and a killed catalogue refresh.
 
 Each test runs the real reader against synthetic shops served by httpx2.MockTransport. ``RefreshKilledMidShop`` runs a
 whole catalogue refresh with a fixture ledger (SQLite, or the disposable TEST_DATABASE_URL Postgres in CI) and a fixture

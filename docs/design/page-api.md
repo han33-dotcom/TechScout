@@ -2,7 +2,7 @@
 
 `python -m app.web.server` serves the TechScout page and its JSON API at `http://127.0.0.1:8010`
 (`app/web/server.py`). The page in the browser is the only intended client: it is a chat, and every message is one
-turn of the [Agentic engine](../app/engine/README.md).
+turn of the [Agentic engine](../../app/engine/README.md).
 
 The first engine's single-search API (`/api/runs`, `/api/saved`) left `main` on 29 Dec 2026. It is described in this
 page's version at [`v1.0-course`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/scout-demo-api.md).
@@ -11,14 +11,14 @@ page's version at [`v1.0-course`](https://github.com/han33-dotcom/TechScout/blob
 
 | Rule | Detail | Refusal |
 | --- | --- | --- |
-| Bound to loopback | The server listens on `127.0.0.1:8010` only, unless it is [hosted](deployment.md). | |
+| Bound to loopback | The server listens on `127.0.0.1:8010` only, unless it is [hosted](../operations/deployment.md). | |
 | Host check | `Host` must be `127.0.0.1:8010` or `localhost:8010`, which stops DNS rebinding. A hosted server also accepts the host of `TECHSCOUT_DEMO_ORIGIN`. | `403 {"detail": "unknown host"}` |
 | Passcode (hosted only) | With `TECHSCOUT_DEMO_PASSCODE` set, every request needs the sign-in cookie that `POST /login` sets (HttpOnly, Secure, SameSite=Strict, 7 days; `POST /logout` removes it), or the passcode as the HTTP Basic password. A browser opening a page without either gets the login page (`401`). Ten wrong passcodes in 10 minutes make that address wait (`429`). Off loopback the server refuses to start without it. | `401 {"detail": "passcode required"}` |
 | Same origin for POST | `Origin` must be `http://127.0.0.1:8010` or `http://localhost:8010` (or the hosted `TECHSCOUT_DEMO_ORIGIN`), or absent with `Sec-Fetch-Site: same-origin`. | `403 {"detail": "cross-origin request refused"}` |
 | Strict bodies | Unknown fields are refused (`extra='forbid'`). | `422` with the validation detail |
 | Response headers | `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, a `Content-Security-Policy` that allows only this origin. | |
 
-There are no buyer accounts: locally the server is a single-user TechScout page, and the [hosted demo](deployment.md) adds one shared passcode. The team's own [console](admin-console.md) at `/admin` has GitHub sign-in for the three team logins, when configured. OpenAPI and its docs pages are off
+There are no buyer accounts: locally the server is a single-user TechScout page, and the [hosted demo](../operations/deployment.md) adds one shared passcode. The team's own [console](../operations/team-console.md) at `/admin` has GitHub sign-in for the three team logins, when configured. OpenAPI and its docs pages are off
 (`docs_url=None`, `openapi_url=None`).
 
 ## Endpoints
@@ -103,7 +103,7 @@ the hold is replaced by what it spent, also when it failed or was stopped: nothi
 call, otherwise its settled calls at their cost and a call of unknown cost at its worst case. Spend nobody can state (a
 turn cut off by a restart) stays uncertain for good and counts as spent, never as zero. A turn that reports more than
 USD 100 is not believed: its output is refused and its hold stays uncertain. The shared ledger stays the final guard
-([spending](spending.md)).
+([spending](../operations/spending.md)).
 
 **Stop** ends a turn between steps: no model call, search or page starts after it. A turn still waiting in the queue ends
 at once and costs nothing. A model call already sent finishes unseen and its cost is booked. The page shows "Stopping..."

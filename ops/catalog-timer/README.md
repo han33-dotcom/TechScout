@@ -1,7 +1,7 @@
 # Catalogue timer
 
 > **Shut down.** The Worker and its GitHub token were deleted on 28 Dec 2026, and the workflows it started run only by
-> hand ([how TechScout was deployed](../../docs/deployment.md)). The rest of this page describes how it worked.
+> hand ([how TechScout was deployed](../../docs/operations/deployment.md)). The rest of this page describes how it worked.
 
 A Cloudflare Worker that started the catalogue's three automatic jobs. GitHub's `schedule` event is delayed or
 dropped under load (#325); `workflow_dispatch` is not.

@@ -158,7 +158,7 @@ class RulesTest(unittest.TestCase):
 
 class StatsTest(unittest.TestCase):
     def test_wilson_matches_the_acceptance_table(self):
-        # docs/acceptance-threshold.md: 13/20 -> 0.433, 0/20 upper -> 0.161
+        # docs/evaluation/pass-threshold.md: 13/20 -> 0.433, 0/20 upper -> 0.161
         self.assertAlmostEqual(lc.wilson(13, 20)[0], 0.433, places=3)
         self.assertAlmostEqual(lc.wilson(0, 20)[1], 0.161, places=3)
         self.assertEqual(lc.wilson(0, 0), (0.0, 1.0))

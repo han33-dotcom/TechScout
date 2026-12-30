@@ -13,10 +13,10 @@ name: Catalogue
 # Every shop request is booked in the shared ledger (#324). While an evaluation lock is active
 # (`catalogue.store eval-lock`), both jobs skip cleanly: no run, no failure, no health alert.
 # Shops marked "github_blocked" in the shop directory refuse GitHub's runners: the AWS demo server reads
-# them while GitHub reads the rest, and their rows join this run (#532, docs/deployment.md). Those two steps
+# them while GitHub reads the rest, and their rows join this run (#532, docs/operations/deployment.md). Those two steps
 # are optional: if either fails, the run publishes exactly as it did before them.
 on:
-  # Off since 28 Dec 2026: the product is shut down (docs/deployment.md). Manual runs only.
+  # Off since 28 Dec 2026: the product is shut down (docs/operations/deployment.md). Manual runs only.
   # schedule:
   #   - cron: '47 1 * * *'
   #   - cron: '15 4 * * *'

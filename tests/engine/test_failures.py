@@ -1,4 +1,4 @@
-"""Failures of the Agentic engine on the TechScout page, end to end and offline (docs/failure-matrix.md, A1-A5, H1).
+"""Failures of the Agentic engine on the TechScout page, end to end and offline (docs/design/failures.md, A1-A5, H1).
 
 Each test runs whole buyer turns the way the page runs them: the real loop, checker, list and money meter, and for the
 buyer-visible rows the real conversation API. Outside is fake: a scripted model, synthetic shop pages, the real

@@ -2,7 +2,7 @@
 
 `/admin` was a private part of the TechScout page, for the three people who ran it. It showed whether everything was
 working and let them decide on a shop the automatic checks couldn't settle. Buyers never signed in and never saw it. The
-code is [`admin.py`](../app/web/admin.py), and the data comes from [`overview.py`](../app/web/overview.py).
+code is [`admin.py`](../../app/web/admin.py), and the data comes from [`overview.py`](../../app/web/overview.py).
 
 ## What it showed
 
@@ -42,7 +42,7 @@ the change under their name.
 | The overview data changes something | It opens the databases read-only and only reads from GitHub |
 
 The console is off unless its three settings are present, and with only some of them the server refuses to start. The wider
-picture is in the [threat model](threat-model.md).
+picture is in the [threat model](../design/security.md).
 
 ## Limits
 

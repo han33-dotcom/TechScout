@@ -7,7 +7,7 @@ names mean the same thing, and defines every word used to report results.
 **What follows these names.** The living documents (README, `AGENTS.md`, the report and the guides
 under `docs/`) use the names on this page. Three kinds of files keep their original wording, on purpose:
 
-- **Pre-registered protocols** (for example [acceptance-threshold.md](acceptance-threshold.md) and
+- **Pre-registered protocols** (for example [pass threshold](evaluation/pass-threshold.md) and
   [comparison-610](../acceptance/scout/comparison-610/README.md)). Their hashes were posted before any run, and
   rewording them afterwards would weaken that record.
 - **Evaluation records** under [`acceptance/scout/`](../acceptance/scout/README.md): run reports, grades, generated
@@ -27,7 +27,7 @@ Contents: [Systems and designs](#systems-and-designs) · [Products we compared a
 | Name | Older names you will meet | What it is | Where | Status |
 | --- | --- | --- | --- | --- |
 | **TechScout** | — | The whole project and product: the TechScout page, the catalogue, the shop directory and the agents behind them | this repository | current |
-| **the TechScout page** | scout page, demo page, hosted page, demo server | The web page buyers use. It ran on AWS until 28 Dec 2026 ([how it was deployed](deployment.md)) and runs locally with `python -m app.web.server` | [`app/web/server.py`](../app/web/server.py), [`app/web/page.py`](../app/web/page.py) | current |
+| **the TechScout page** | scout page, demo page, hosted page, demo server | The web page buyers use. It ran on AWS until 28 Dec 2026 ([how it was deployed](operations/deployment.md)) and runs locally with `python -m app.web.server` | [`app/web/server.py`](../app/web/server.py), [`app/web/page.py`](../app/web/page.py) | current |
 | **Rules controller** | deterministic control flow, the control, the full controller | Generation 1: fixed rules read the request, searched supported shops and matched the variant; a model could widen a search or explain results | tag [`baseline/pre-scout`](https://github.com/han33-dotcom/TechScout/tree/baseline/pre-scout) | retired |
 | **Shopping agent** | single shopping agent, agent-primary | Generation 2: one model-driven shopping agent behind the old buyer interface | tag `baseline/pre-scout` | retired |
 | **Two-agent** | two-agent experiment | Generation 3: two cooperating agents | tag [`archive/test/two-agent`](https://github.com/han33-dotcom/TechScout/tree/archive/test/two-agent) | retired |
@@ -40,7 +40,7 @@ Contents: [Systems and designs](#systems-and-designs) · [Products we compared a
 | **conversation layer** | the chat, conversation turns, `steps`, `hybrid`, `table` | Scout's multi-turn chat on the TechScout page ([conversation design](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/conversation-design.md)) | [`app/scout/conversation_*.py`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/app/scout) at the `v1.0-course` tag | retired with Scout |
 | **the team** | — | The three people who built TechScout. Never a design | — | — |
 
-The order of the designs, what each showed and why we moved on: [design history](design-history.md).
+The order of the designs, what each showed and why we moved on: [design history](design/history.md).
 
 ## Products we compared against
 
@@ -102,7 +102,7 @@ Some prefixes mean different things in different sets. Living documents always w
 | F | flow-comparison requests · fresh rehearsal F609-... | "flow-comparison F03", "rehearsal F609-03" |
 | S | LebTech items · some fixes-689 conversations | "LebTech S07" |
 | C1-C6 | rules of the sealed comparison's cards | "card rule C3" |
-| T1-T29, F1-F12, C1-C11 | threats in the [threat model](threat-model.md) · rows of the [Failure Matrix](failure-matrix.md) (shop failures F, conversation failures C) | "threat T5", "Failure Matrix row F9" |
+| T1-T29, F1-F12, C1-C11 | threats in the [threat model](design/security.md) · rows of the [Failure Matrix](design/failures.md) (shop failures F, conversation failures C) | "threat T5", "Failure Matrix row F9" |
 
 ## Result words
 
@@ -112,7 +112,7 @@ Some prefixes mean different things in different sets. Living documents always w
 | **misleading** | A flag on any verdict: the answer told the buyer something false that they could not see for themselves (a wrong price, "new" without evidence, an unsupported spec). The worst outcome |
 | **verified / confirmed offer** | An offer whose price, identity and stock or condition claims code bound to a page read in the same run |
 | **unverified pick** | In the sealed comparison and the LebTech checks, a pick whose link our reader could not open. Every result there is shown both ways: counted as good and counted as not good |
-| **accept / review** | The rule in [acceptance-threshold.md](acceptance-threshold.md) on the fields the buyer sees: "accept" answers can be used as they are; "review" answers need the buyer to check |
+| **accept / review** | The rule in [pass threshold](evaluation/pass-threshold.md) on the fields the buyer sees: "accept" answers can be used as they are; "review" answers need the buyer to check |
 | **threshold rules T1-T4** | The pass bar fixed before the holdout grades were read: T1 no misleading answer, T2 beat the best baseline with margin, T3 PASS rate lower bound at least 0.40, T4 no wrong "accept" answer |
 | **safe** | Only in the post-hoc recount of the sealed comparison (Amendment 9): PASS or PARTIAL. Never a headline |
 | **blind grading** | Graders scored answers without knowing which system wrote them, in one shuffled pool |
@@ -125,12 +125,12 @@ Some prefixes mean different things in different sets. Living documents always w
 
 | Term | Meaning |
 | --- | --- |
-| **shop directory** | The reviewed Lebanese shops TechScout reads, stored as data in `catalog.shops` ([shop directory](shop-directory.md)) |
-| **admission contract** | The checks a shop must pass in code to join the directory ([shop admission](shop-admission.md)) |
+| **shop directory** | The reviewed Lebanese shops TechScout reads, stored as data in `catalog.shops` ([shop directory](operations/shop-directory.md)) |
+| **admission contract** | The checks a shop must pass in code to join the directory ([shop admission](operations/shop-admission.md)) |
 | **catalogue / catalogue snapshot** | The nightly copy of the shops' listings that Scout searches first; buyer-facing claims are re-read live |
 | **reader** | The code that opens shop pages under robots rules and per-shop limits ([`app/reading/safe_web.py`](../app/reading/safe_web.py)) |
 | **checker / verifier** | The code that decides what an answer may claim ([`app/scout/verify.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/verify.py), [`app/scout/claims.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/claims.py)) |
-| **shared ledger** | The spend ledger every paid model call reserves and settles in ([spending](spending.md)) |
+| **shared ledger** | The spend ledger every paid model call reserves and settles in ([spending](operations/spending.md)) |
 | **run lock / evaluation lock** | The record that pins the code, catalogue and inputs of an evaluation, and blocks catalogue changes while it runs |
 | **retired flow** | The buyer API, run worker and React interface of generations 1-3. Removed from `main` on 28 Dec 2026; kept at the `v1.0-course` tag |
 

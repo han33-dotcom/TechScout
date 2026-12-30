@@ -1,7 +1,7 @@
-# Shop admission contract (#310, #402, #556)
+# Shop admission contract
 
 A shop joins the shop directory only by passing the admission contract in
-[`app/shops/admission.py`](../app/shops/admission.py), run in code by the Shop discovery and Shop trial
+[`app/shops/admission.py`](../../app/shops/admission.py), run in code by the Shop discovery and Shop trial
 workflows from `main`, never by an agent's judgement. The directory and every candidate's evidence record live
 in the catalogue database ([shop directory](shop-directory.md)): the pages read (URL, SHA-256, time), short
 quotes from them, the catalogue listing that was counted (with the priced products per category), and the
