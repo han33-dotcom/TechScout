@@ -103,7 +103,7 @@ the hold is replaced by what it spent, also when it failed or was stopped: nothi
 call, otherwise its settled calls at their cost and a call of unknown cost at its worst case. Spend nobody can state (a
 turn cut off by a restart) stays uncertain for good and counts as spent, never as zero. A turn that reports more than
 USD 100 is not believed: its output is refused and its hold stays uncertain. The shared ledger stays the final guard
-([shared accounting](shared-accounting.md)).
+([spending](spending.md)).
 
 **Stop** ends a turn between steps: no model call, search or page starts after it. A turn still waiting in the queue ends
 at once and costs nothing. A model call already sent finishes unseen and its cost is booked. The page shows "Stopping..."

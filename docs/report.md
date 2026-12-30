@@ -58,7 +58,7 @@ Agentic engine does not check identity in code, and should expect prices to chan
 | Scout | The earlier, evaluated engine, one setting away | [`app/scout/agent.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/agent.py), [Scout design](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/scout-agent.md) |
 | Reader | Opens shop pages: HTTPS GET only, public addresses, robots rules, per-shop limits | [`app/reading/safe_web.py`](../app/reading/safe_web.py) |
 | Catalogue and shop directory | Nightly copy of the reviewed shops' listings; shops join only by passing an admission contract in code | [shop directory](shop-directory.md), [admission](shop-admission.md) |
-| Shared ledger | Every paid model call is reserved before it is sent; it fails closed | [shared accounting](shared-accounting.md) |
+| Shared ledger | Every paid model call is reserved before it is sent; it fails closed | [spending](spending.md) |
 
 Full component, configuration and dependency map: [architecture](architecture.md). How the design reached this point,
 in five generations: [design history](design-history.md).
@@ -170,7 +170,7 @@ away from tuning.
   ([evidence index](../acceptance/scout/README.md), [benchmarks](benchmarks.md)).
 - **Protected from tuning.** Run locks pin code and catalogue; the evaluation lock blocks shop changes; the admission
   contract refuses shops named in evaluation material; expectations were read only after all scored runs; sealed files
-  carry hashes posted before any run ([shared accounting: evaluation lock](shared-accounting.md#evaluation-lock-324)).
+  carry hashes posted before any run ([shared accounting: evaluation lock](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/shared-accounting.md#evaluation-lock-324)).
 - **Unequal access, stated.** Scout's grading dossiers held every page it opened while competitor dossiers held only a
   same-day check of the top pick, so a post-hoc strict re-score judged every arm on its top pick only (Scout Loop right
   12 of 12, baselines 0.25 to 0.83) ([strict re-score](../acceptance/scout/eval-289/strict-rescore/strict-rescore.md)).

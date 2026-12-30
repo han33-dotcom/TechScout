@@ -18,9 +18,9 @@ the model "Sol 6.2"; it is GPT-6.2 Sol.
 captures) or made-up data. They make no model call and open no network connection. The others need one or more of:
 
 - **OpenRouter**: `OPENROUTER_API_KEY` and an inference file (`var/inference.json` or `TECHSCOUT_INFERENCE_CONFIG`)
-  for model calls ([OpenRouter](../docs/openrouter.md));
+  for model calls ([spending](../docs/spending.md#calling-a-model));
 - **ledger**: the shared spend ledger settings (`TECHSCOUT_ACCOUNTING_URL`), where every paid call is booked
-  ([shared accounting](../docs/shared-accounting.md));
+  ([spending](../docs/spending.md));
 - **catalogue database**: `TECHSCOUT_CATALOG_URL`, for the shop directory and the catalogue snapshots;
 - **live shops**: the script opens retailer pages on the internet.
 

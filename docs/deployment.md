@@ -29,7 +29,7 @@ flowchart LR
 - **Secrets.** They stayed in AWS Parameter Store. The server's role could read only those, pull the image and accept
   deploy commands. There was no SSH, and no AWS key in GitHub: workflows signed in with short-lived OIDC tokens.
 - **Limits.** A passcode, a spending cap per conversation and per day, and a shared ledger that refuses a paid call when
-  it can't record it ([shared ledger](shared-accounting.md)).
+  it can't record it ([spending](spending.md)).
 
 ## Releases
 
