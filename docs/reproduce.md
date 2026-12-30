@@ -125,7 +125,8 @@ On Windows without `sha256sum`, use `certutil -hashfile <path> SHA256` on the ch
 - **Trace viewer.** One run, turn by turn: the model's notes, each tool call, the evidence and the checker's
   decisions. For Scout Loop's one misleading holdout answer (H03):
   `python eval/trace_view.py acceptance/scout/eval-289/runs/sol62.jsonl.gz A H03`.
-  The [traces guide](traces.md) explains the output.
+  The [first engine's traces guide](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/traces.md) explains the output. For the current
+  engine, see [two answers traced](traces.md).
 
 ## Limits
 
