@@ -97,7 +97,8 @@ Code checks every `final_answer`, with no model. A pick fails when:
 - its price is not within 1% of a price the page states (`verify.page_prices`). A price that passes is replaced by the
   page's own (`verify.settle`), which is what the budget is compared with and what the card shows;
 - its price is over the buyer's hard maximum (`max_usd`), or it is in Lebanese pounds against a dollar maximum;
-- it says `in_stock` without the page saying so, or the page says out of stock;
+- it says `in_stock` without the page saying so to a visitor (hidden text, a question or a help section is no proof), or
+  the page says out of stock;
 - it says `new` without the product's own data saying so, or the page marks it used, refurbished or open box;
 - it is used, refurbished or open box and the list is new only;
 - the buyer set it aside (`rejected`);

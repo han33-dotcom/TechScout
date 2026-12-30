@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from decimal import Decimal
 import json
+import re
 import time
 from typing import Callable
 from urllib.parse import urlsplit
@@ -416,7 +417,8 @@ def page_of(obs, directory: bool) -> verify.Page:
         title = obs.meta.get('title', '')
         # A page without product data: only its title is the product's own; a condition comes from a labelled row.
         return verify.Page(url=obs.url, shop=host, directory=directory, read_at=_iso(obs.observed_at), text=text,
-                           title=title, core=title, conditions=row_conditions(title, text))
+                           title=title, core=title, conditions=row_conditions(title, text),
+                           shown=statements(obs.meta, text))
     variants = product.variants or []
     prices = [(v.price, (v.currency or 'USD').upper()) for v in variants if v.price is not None]
     conds = [_condition(v.condition or product.condition) for v in variants] or [_condition(product.condition)]
@@ -424,7 +426,18 @@ def page_of(obs, directory: bool) -> verify.Page:
     return verify.Page(url=obs.url, shop=product.shop_name or obs.shop_id or '', directory=directory,
                        read_at=_iso(obs.observed_at), text=text, prices=prices,
                        available=[v.available for v in variants], conditions=conds,
-                       title=product.title or '', core=obs.text)
+                       title=product.title or '', core=obs.text, shown='\n'.join(filter(None, [
+                           product.title, product.description, *(v.stock_text for v in variants),
+                           statements(obs.meta, obs.meta.get('page_text') or '')])))
+
+
+QUESTION = re.compile(r'[^.!?؟\n]*[?؟]')
+
+
+def statements(meta: dict, text: str) -> str:
+    """The page text that states something to a visitor: without what the page hides, its FAQ and help blocks
+    (``pages.visible_meta`` keeps those apart), and without questions ("Is it in stock?")."""
+    return QUESTION.sub('', meta.get('statement_text', meta.get('visible_text', text)))
 
 
 def row_conditions(own: str, whole: str) -> list[str]:
