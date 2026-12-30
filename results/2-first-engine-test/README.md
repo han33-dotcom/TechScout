@@ -1,3 +1,46 @@
+# Test 2: the first engine on new questions
+
+*30 November 2026*
+
+| | In short |
+| --- | --- |
+| **The question** | Does our first engine, Scout, work on questions it has never seen, and is it better than what buyers use today? |
+| **What was compared** | Two designs of Scout against ChatGPT and Claude with web search, One Souq's search and its AI assistant, and a simple search with no AI model |
+| **On what** | 20 new questions, plus the 20 from test 1 for context |
+| **How it was graded** | Two AI graders who didn't know who wrote an answer, with a third as tie-break |
+| **Result** | Scout gave **17 of 20** complete answers. Nobody else gave more than 3 |
+| **What it can't show** | That Scout met our own bar. We had said in advance that it must give no misleading answer, and it gave one |
+
+| On the 20 new questions | Complete | Misleading |
+| --- | ---: | ---: |
+| **Scout Loop** (chosen) | **17** | 1 |
+| Scout Orchestrator | 15 | 2 |
+| One Souq search | 3 | 16 |
+| One Souq Ask AI (18 answered) | 3 | 13 |
+| ChatGPT with web search | 2 | 16 |
+| Claude with web search | 2 | 18 |
+| Simple search, no AI model | 0 | 16 |
+
+A day later, 38 of 39 of Scout's offers still matched the shops' pages.
+
+## What's in this folder
+
+| File or folder | What it holds |
+| --- | --- |
+| [`report.md`](report.md) | The full report, and why Scout Loop was chosen |
+| [`grades/`](grades/README.md) | The blind grading, with [every table](grades/tables.md) |
+| [`threshold-381-384/`](threshold-381-384/README.md) | The bar we set in advance, and how Scout missed it |
+| [`live-check/`](live-check/README.md) | The check of 39 offers a day later |
+| [`competitors/`](competitors/README.md), [`rules-baseline/`](rules-baseline/README.md) | What the others answered |
+| [`second-pass/`](second-pass/README.md), [`strict-rescore/`](strict-rescore/README.md) | Two extra checks: a repeat of the test, and a stricter grading |
+| `runs/`, `run-lock.json` | Scout's runs, and the exact code and settings |
+
+Before: [test 1](../1-choosing-a-design/README.md) · [All tests](../README.md) · Next: [test 3](../3-cost-and-speed/README.md)
+
+---
+
+*The original working notes follow, as written at the time.*
+
 > **Evidence index:** The holdout evaluation (#289): run plan, lock and run records · status: **headline** · [all evaluations](../README.md) · names: [glossary](../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
 
 # #289 day-2 runbook: lock and 80 runs

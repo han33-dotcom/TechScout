@@ -327,7 +327,7 @@ catch a broken contract.
 - [Reproduce](reproduce.md): setup on a clean machine, the test command, and
   `python eval/reproduce.py`, which rebuilds the headline tables from the committed records, grades and sealed files and
   compares them byte for byte with the committed ones (tolerance 0, the computation is deterministic):
-  all 10 checks match (the holdout tables, the threshold and paired test, the live check, the second pass and strict re-score, the cost tables, the sealed comparison, and the stage 1 and stage 2 tables and test). `python eval/reproduce.py --failure` runs a Failure Matrix row and prints what the buyer sees.
+  every check matches (the holdout tables, the threshold and paired test, the live check, the second pass and strict re-score, the cost tables, the sealed comparison, and the stage 1 and stage 2 tables and test). `python eval/reproduce.py --failure` runs a Failure Matrix row and prints what the buyer sees.
 - The version is the tag `v1.0-course`; each evaluation's run lock names its code commit and catalogue snapshot.
 
 ## Key decisions
