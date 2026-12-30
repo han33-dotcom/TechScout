@@ -147,7 +147,7 @@ The rule reads the scout's run result as published (`RunResult.public()` in
 [app/scout/verify.py](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/verify.py)), the same record that the run files store and the
 buyer page in [app/web/server.py](../app/web/server.py) renders. Designs A and C both return
 this structure. The reference implementation is `classify()` in
-[tests/test_acceptance_rule.py](../tests/test_acceptance_rule.py), and the test checks every field
+[tests/eval/test_acceptance_rule.py](../tests/eval/test_acceptance_rule.py), and the test checks every field
 below against real scout output built from synthetic shops.
 
 **Accept: act on the first offer directly** when all of these hold:
@@ -201,9 +201,9 @@ holdout-20 answer of each design in part 2, giving the accept and review counts 
 Written on 1 December 2026, after the #308 grades and the #384 live check. Nothing above the line was
 changed. The threshold is applied exactly as fixed. It uses the #309 final combined grade of the scored
 pass 1 on holdout-20 (`acceptance/scout/eval-289/grades/grades.json`) and `classify()` from
-`tests/test_acceptance_rule.py`, unchanged, run on the published run results in
+`tests/eval/test_acceptance_rule.py`, unchanged, run on the published run results in
 `acceptance/scout/eval-289/runs/sol62.jsonl.gz`. Every number below is recomputed offline by
-[`eval/apply_381_384.py`](../eval/apply_381_384.py) and pinned by `tests/test_apply_381_384.py`. The full
+[`eval/apply_381_384.py`](../eval/apply_381_384.py) and pinned by `tests/eval/test_apply_381_384.py`. The full
 tables, including the reason each answer went to review, are in
 [`threshold-381-384/results.md`](../acceptance/scout/eval-289/threshold-381-384/results.md).
 

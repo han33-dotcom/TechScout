@@ -57,7 +57,7 @@ python eval/price_spread.py --catalog var/scout-catalog --run-id 20261130T105604
 ```
 
 The script ([`eval/price_spread.py`](../eval/price_spread.py), tests in
-[`tests/test_price_spread.py`](../tests/test_price_spread.py)) checks the snapshot's run ID and each
+[`tests/eval/test_price_spread.py`](../tests/eval/test_price_spread.py)) checks the snapshot's run ID and each
 file's SHA-256 against `_snapshot.json`. All money is `Decimal`. It makes no network or model calls.
 
 **Results.** These cover products that two or more shops list new and in stock, with the strict matching
@@ -308,7 +308,7 @@ Limits:
 
 ```text
 python -m pip install -r requirements.txt
-python -m unittest tests.test_price_spread -v
+python -m unittest tests.eval.test_price_spread -v
 # with the pinned snapshot in var/scout-catalog (fetched read-only with python -m app.catalogue.store fetch):
 python eval/price_spread.py --catalog var/scout-catalog --run-id 20261130T105604Z-20de33
 ```

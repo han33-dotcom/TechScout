@@ -6,7 +6,7 @@ the model is scripted, the ledger is a fixture (SQLite locally, the disposable P
 checked too, not only the reply.
 
 ```text
-python -m unittest tests.test_failure_matrix tests.test_agentic_failures -v
+python -m unittest tests.reading.test_failure_matrix tests.engine.test_failures -v
 ```
 
 The first engine's rows are in this page's version at [`v1.0-course`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/failure-matrix.md).
@@ -14,7 +14,7 @@ The first engine's rows are in this page's version at [`v1.0-course`](https://gi
 ## The shops
 
 What the engine's two shop tools (`app/engine/tools.py`) return. Tests: `ShopFailureRows` in
-[`tests/test_failure_matrix.py`](../tests/test_failure_matrix.py).
+[`tests/reading/test_failure_matrix.py`](../tests/reading/test_failure_matrix.py).
 
 | # | Failure | What happens | Test |
 | --- | --- | --- | --- |
@@ -23,12 +23,12 @@ What the engine's two shop tools (`app/engine/tools.py`) return. Tests: `ShopFai
 | F3 | robots.txt forbids the page | The page is never requested (`ROBOTS`). | `test_robots_disallow_is_obeyed` |
 | F4 | A bot challenge | One request, then `BOT_CHALLENGE`. No second try by another route. | `test_bot_challenge_is_never_bypassed` |
 | F5 | The page changed and shows no price | The tool returns the page's text and no price. A price the model invents for it is refused by the checker (A3). | `test_changed_page_without_a_price_gives_text_and_no_price` |
-| F6 | The catalogue snapshot is old or missing | The shop is asked live instead and named under `searched_live`. A fresh snapshot's price is a lead only: the card shows the price on the page read in this turn. | `test_a_stale_or_missing_snapshot_is_asked_live_and_said_so` (`test_scout_catalogue_first.py`); the stale-state tests in `test_agentic_interface.py` |
+| F6 | The catalogue snapshot is old or missing | The shop is asked live instead and named under `searched_live`. A fresh snapshot's price is a lead only: the card shows the price on the page read in this turn. | `test_a_stale_or_missing_snapshot_is_asked_live_and_said_so` (`catalogue/test_search.py`); the stale-state tests in `engine/test_interface.py` |
 
 ## The Agentic engine
 
 The engine's own failures ([README](../app/engine/README.md), [`engine/turns.py`](../app/engine/turns.py)) are
-tested offline in [`tests/test_agentic_failures.py`](../tests/test_agentic_failures.py) (class in brackets). Each
+tested offline in [`tests/engine/test_failures.py`](../tests/engine/test_failures.py) (class in brackets). Each
 test runs whole turns as the page does: the real loop (`agent.run_turn`), checker, list and money meter
 (`engine.turns.Meter`), and for the rows the buyer sees through the page, the real conversation API. Outside is fake:
 a scripted model, synthetic shop pages, the real `LebTech` client on a fake wire, a failing web search and a recording
@@ -73,10 +73,10 @@ still answer. An unknown cost still keeps its whole hold, never zero. With the o
 
 | # | Failure | Buyer sees | The conversation | Spend and counters | Tests | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| P1 | **Spending refused** (a conversation or day limit, or the ledger) | Before a turn: 429 with the limit's words and "Start new" (not for the daily cap). Inside a turn: a plain notice in those words. A ledger refusal inside a turn ends it with the retry notice. | The conversation stays readable. | Settled plus uncertain; unknown spend never counts as zero. | `test_30_typed_messages_then_limit_and_start_new`, `test_600_shop_requests_end_the_conversation`, `test_a_conversation_ends_when_too_little_money_is_left_for_a_turn`, `test_daily_cap_across_conversations_and_no_start_new`, `test_the_days_money_can_run_out_while_a_turn_waits` (`test_scout_conversation_api.py`, LimitTests) | pass |
-| P2 | **Restart** (a deploy or crash during a turn) | "Scout was interrupted before it finished." with Try again. | The messages and cards as the last finished turn left them. | Nothing is rerun or charged by itself; what a running turn held stays uncertain. | `test_restart_marks_running_turns_interrupted_and_a_new_turn_works` (`test_scout_conversation_api.py`, RecoveryTests); `test_a_turn_running_at_a_restart_is_interrupted` (`test_scout_conversation_store.py`); `test_an_interruption_is_not_called_a_stop` (`test_scout_page.py`) | pass |
-| P3 | **A disk write fails** | Before any paid call: 503 "Your message couldn't be saved on the server, so nothing was run or charged." After one: "This conversation couldn't be saved on the server, so nothing more can be added to it." | No false "saved": the file keeps the last good save. | Before: nothing reserved stays. After: the turn's spend stays uncertain. | `test_a_disk_failure_before_any_paid_call_refuses_the_turn`, `test_a_disk_failure_after_a_paid_call_ends_the_conversation_without_a_false_save` (`test_scout_conversation_api.py`, FailureTests) | pass |
-| P4 | **Stop** | "Stopping...", then "Stopped." No model call, search or page starts after Stop; a turn still waiting costs nothing; a model call already sent finishes unseen and its cost is booked. | Unchanged. | What the turn spent counts. | `test_stop_during_a_model_call_uses_nothing_of_its_answer`, `test_tools_not_yet_started_do_not_run_after_stop` (`test_agentic_turns.py`); `test_a_turn_that_ends_because_of_stop_is_not_a_failure`, `test_stop_a_waiting_turn_costs_nothing_and_never_runs` (StopTests) | pass |
+| P1 | **Spending refused** (a conversation or day limit, or the ledger) | Before a turn: 429 with the limit's words and "Start new" (not for the daily cap). Inside a turn: a plain notice in those words. A ledger refusal inside a turn ends it with the retry notice. | The conversation stays readable. | Settled plus uncertain; unknown spend never counts as zero. | `test_30_typed_messages_then_limit_and_start_new`, `test_600_shop_requests_end_the_conversation`, `test_a_conversation_ends_when_too_little_money_is_left_for_a_turn`, `test_daily_cap_across_conversations_and_no_start_new`, `test_the_days_money_can_run_out_while_a_turn_waits` (`web/test_chat.py`, LimitTests) | pass |
+| P2 | **Restart** (a deploy or crash during a turn) | "Scout was interrupted before it finished." with Try again. | The messages and cards as the last finished turn left them. | Nothing is rerun or charged by itself; what a running turn held stays uncertain. | `test_restart_marks_running_turns_interrupted_and_a_new_turn_works` (`web/test_chat.py`, RecoveryTests); `test_a_turn_running_at_a_restart_is_interrupted` (`web/test_chat_store.py`); `test_an_interruption_is_not_called_a_stop` (`web/test_page.py`) | pass |
+| P3 | **A disk write fails** | Before any paid call: 503 "Your message couldn't be saved on the server, so nothing was run or charged." After one: "This conversation couldn't be saved on the server, so nothing more can be added to it." | No false "saved": the file keeps the last good save. | Before: nothing reserved stays. After: the turn's spend stays uncertain. | `test_a_disk_failure_before_any_paid_call_refuses_the_turn`, `test_a_disk_failure_after_a_paid_call_ends_the_conversation_without_a_false_save` (`web/test_chat.py`, FailureTests) | pass |
+| P4 | **Stop** | "Stopping...", then "Stopped." No model call, search or page starts after Stop; a turn still waiting costs nothing; a model call already sent finishes unseen and its cost is booked. | Unchanged. | What the turn spent counts. | `test_stop_during_a_model_call_uses_nothing_of_its_answer`, `test_tools_not_yet_started_do_not_run_after_stop` (`engine/test_turns.py`); `test_a_turn_that_ends_because_of_stop_is_not_a_failure`, `test_stop_a_waiting_turn_costs_nothing_and_never_runs` (StopTests) | pass |
 | P5 | **A turn's result fails a check** (malformed messages, offers or money from the turn runner) | "The search couldn't finish just now. Try again." Nothing of it is saved or shown. | Unchanged. | Uncertain unless the cost is stated. | `test_runner_output_that_fails_a_check_is_not_saved` (FailureTests) | pass |
 
 ## A catalogue refresh is killed mid-shop
@@ -107,9 +107,9 @@ bookings, shop files and store snapshots, and health alerts.
    reaches a buyer as checked.
 3. **Covered elsewhere.** The catalogue's own failure modes (429 back-off, bot challenge, repeated 403s,
    exhausted ledger budget, evaluation lock mid-run, unreachable ledger) are tested in
-   `tests/test_scout_catalog_refresh.py` and `tests/test_catalogue_ledger.py`. The scheduled-run deadline
-   watchdog (`run_deadline`) is tested in `tests/test_catalog_store.py`. The idle ledger connection ([#400](https://github.com/han33-dotcom/TechScout/issues/400))
-   is tested in `tests/test_ledger_idle_ping.py`.
+   `tests/catalogue/test_refresh.py` and `tests/catalogue/test_bookings.py`. The scheduled-run deadline
+   watchdog (`run_deadline`) is tested in `tests/catalogue/test_store.py`. The idle ledger connection ([#400](https://github.com/han33-dotcom/TechScout/issues/400))
+   is tested in `tests/spending/test_idle_ping.py`.
 4. **Shop requests of a buyer's turn are counted, not booked.** A turn books its model calls and web searches in the
    ledger. Its shop requests are counted by `SafeWeb` and capped per shop and per turn. Only catalogue refreshes book
    each request ([#324](https://github.com/han33-dotcom/TechScout/issues/324)).

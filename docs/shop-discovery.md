@@ -8,7 +8,7 @@ pull request is involved.
 Code: [`app/shops/discovery.py`](../app/shops/discovery.py). Sources and queries:
 [`config/shop-discovery.json`](../config/shop-discovery.json). Workflow:
 [`.github/workflows/shop-discovery.yml`](../.github/workflows/shop-discovery.yml). Tests:
-`tests/test_shop_discovery.py` (synthetic sources, shops and engines; no live call).
+`tests/shops/test_discovery.py` (synthetic sources, shops and engines; no live call).
 
 ## A round
 

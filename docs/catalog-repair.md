@@ -184,7 +184,7 @@ a blocked shop.
 ## Run it
 
 ```text
-python -m unittest tests.test_scout_repair -v     # offline
+python -m unittest tests.catalogue.test_repair -v     # offline
 python -m app.catalogue.repair alert --line '{"shop_id": "mojitech", "check": "read_status", "value": "blocked", "run_id": null}' --dry-run
 gh workflow run catalog-repair.yml -f alert='{"shop_id": ...}' -f dry_run=true
 ```

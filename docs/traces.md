@@ -167,7 +167,7 @@ needs at least three other offers in tiers `best` and `alternative`, and E09 had
 from `716bbd2` already caught the USD 20 listing. [#283](https://github.com/han33-dotcom/TechScout/issues/283) adds the whole-run rule as a second reason. So E09 is the case
 that only [#283](https://github.com/han33-dotcom/TechScout/issues/283) fixes, and E18 shows that the earlier rule worked where it applied.
 
-The replay also runs in the ordinary test suite: `tests/test_trace_view.py` (`CheckerReplayTests`) checks that the
+The replay also runs in the ordinary test suite: `tests/eval/test_trace_view.py` (`CheckerReplayTests`) checks that the
 current checker no longer verifies either price, and that the committed fixture is rebuilt identically from the run
 record.
 
@@ -190,7 +190,7 @@ record.
 |---|---|
 | [`eval/trace_view.py`](../eval/trace_view.py) | Trace viewer (offline) |
 | [`eval/replay_387.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/eval/replay_387.py) | Fixture builder and checker replay (offline) |
-| [`tests/test_trace_view.py`](../tests/test_trace_view.py) | Viewer tests on a synthetic record, replay regression tests |
+| [`tests/eval/test_trace_view.py`](../tests/eval/test_trace_view.py) | Viewer tests on a synthetic record, replay regression tests |
 | [`tests/fixtures/replay_387/`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/tests/fixtures/replay_387) | E09 and E18 fixtures built from the records of the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) |
 | [`docs/traces/`](traces/) | The two rendered traces annotated above |
 | [`docs/replay-387/`](replay-387/) | Replay outputs at `1ca209d`, `716bbd2`, `2450561` and main |
@@ -269,4 +269,4 @@ built.
   intermediate drafts and the checker's refusal messages are not. The traces show what code let through, not what it
   stopped.
 - Grades are by models (Gemini 4 Carbon and Grok 4.7, Qwen4 Max as tie-break), not by people.
-- `tests/test_agentic_trace.py` checks the reader on a made-up transcript and on S06's committed record.
+- `tests/eval/test_agentic_trace.py` checks the reader on a made-up transcript and on S06's committed record.

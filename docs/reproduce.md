@@ -35,7 +35,7 @@ Below, `python` means the virtual environment's Python. Leave `TEST_DATABASE_URL
 ## 2. Run the tests
 
 ```text
-python -m unittest discover -s tests
+python -m unittest discover -s tests -t .
 ```
 
 This takes a few minutes. A passing suite shows the code behaves as specified. It does not show that the answers
