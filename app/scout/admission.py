@@ -26,8 +26,7 @@ patterns, so no text on a page can change the contract or the decision.
 
 The directory and the evidence records live in the catalogue database (#556, ``app/scout/shop_store.py``);
 the workflows that decide (discovery, shop trial, shop decision) record every result there, so no pull request
-changes shop data. ``guard`` is the ``shop-admission`` CI check: it fails a pull request that brings back or
-edits the old directory files, deleted in #576. ``ci_check`` still re-derives the verdict of a registry change from its records.
+changes shop data.
 
 The same-day trial: ``first-read`` checks the shop's first full catalogue file; a clean first read takes the
 shop off trial. There is no separate live spot-check (decided 1 Dec 2026, #310): the scout never shows a buyer
@@ -39,7 +38,6 @@ trial shops past ``TRIAL_MAX_DAYS``.
 
     python -m app.scout.admission collect <shop_id> <origin> --name NAME --provenance TEXT
     python -m app.scout.admission decide <shop_id> [...]
-    python -m app.scout.admission guard --base <git-ref>
     python -m app.scout.admission first-read <shop_id> --report <refresh-report.jsonl> [--catalog DIR]
     python -m app.scout.admission review-issue <shop_id> [...] [--open]
     python -m app.scout.admission recheck [<shop_id> ...] [--out DIR]
@@ -88,14 +86,12 @@ CONTRACT_VERSION = 2            # 2 (#402): per-category product rule, priced it
 CATEGORIES = ('phones', 'laptops', 'tablets', 'monitors', 'audio')
 MIN_PER_CATEGORY = 5
 MIN_TOTAL_PRODUCTS = 15
-MIN_CATEGORY_PRODUCTS = MIN_TOTAL_PRODUCTS   # the old name, kept for callers that print the minimum
 ITEMS_PER_CATEGORY = 25         # priced items kept per category in the record, so CI can recount them
 LISTING_PAGES = 10              # Shopify: up to 2,500 products counted (250 a page)
 WOO_LISTING_PAGES = 20          # WooCommerce Store API: up to 2,000 products counted (100 a page)
 WOO_PRODUCTS = '/wp-json/wc/store/v1/products'
 WOO_CATEGORY_LIMIT = 12         # WooCommerce: the shop's categories of ours read, largest first (#466)
 SITEMAP_PRICE_READS = 40        # sitemap shops: product pages read, at most, to find priced products
-REVERIFY_ITEMS = 5              # CI --live: recorded products re-read to confirm the listing is real
 # A robots.txt or listing that answers "slow down", times out or fails is not evidence either way: the
 # record is marked incomplete and the shop is collected again later, never reported as failing. Once one
 # listing page was read, platform and robots are settled and only the product count can stay open (#466).
@@ -184,7 +180,7 @@ WAIVABLE = frozenset({'lebanese', 'currency', 'delivery', 'products', 'own_stock
 TEAM_LOGINS = frozenset({'han33-dotcom', 'Ahmad860187', 'MohamadNasrallah'})
 REPO = 'han33-dotcom/TechScout'
 # A trial shop should finish its first read the same day; one still on trial this many days after its
-# evidence was collected is flagged by the CI check.
+# evidence was collected is listed by ``trials``.
 TRIAL_MAX_DAYS = 14
 
 # ---- the patterns the evidence must match --------------------------------------------------------------
@@ -1088,7 +1084,7 @@ def registry_phones(registry: list[dict], folder: Path = EVIDENCE_DIR) -> dict[s
 def decide(record: dict, *, registry: list[dict], blocked: list[dict], eval_text: str,
            self_entry: bool = False, known_phones: dict[str, set[str]] | None = None) -> dict:
     """Every check from the evidence record alone, re-derived. ``self_entry``: the registry already holds
-    this shop's own entry (the CI check runs after the addition), which is not a duplicate of itself.
+    this shop's own entry (a re-check of a listed shop), which is not a duplicate of itself.
     ``known_phones``: phone numbers of the shops in the directory (``registry_phones``), to catch the same
     business on another domain."""
     checks: dict[str, dict] = {}
@@ -1222,65 +1218,6 @@ def decide(record: dict, *, registry: list[dict], blocked: list[dict], eval_text
                 unclear=[k for k, c in checks.items() if c['state'] == 'unclear'])
 
 
-def _title_key(text: str) -> str:
-    return re.sub(r'[^a-z0-9؀-ۿ]+', '', str(text or '').lower())
-
-
-def reverify(record: dict, web: SafeWeb) -> list[str]:
-    """Re-read every page a quote came from and say which quotes no longer occur there; then re-read a few of
-    the recorded priced products and say which no longer show their title or a positive price (the count is not taken on
-    trust, #402)."""
-    problems, bodies = [], {}
-
-    def body_of(url):
-        if url not in bodies:
-            try:
-                bodies[url] = web.get(url, accept='any').text()
-            except FetchError as exc:
-                bodies[url] = None
-                problems.append(f'{url}: {exc.code}')
-        return bodies[url]
-    ev = record.get('evidence') or {}
-    for group in ('lebanese', 'currency', 'delivery'):
-        for item in ev.get(group) or []:
-            url, where = item.get('url'), item.get('where')
-            if where == 'url':
-                continue
-            body = body_of(url)
-            if body is None:
-                continue
-            haystack = body if where == 'raw' else visible_text(body)
-            if str(item.get('quote', '')) not in haystack:
-                problems.append(f'{group} quote no longer on {url}')
-    from types import SimpleNamespace
-    from app.scout.storefronts import product_from_html
-    shop = SimpleNamespace(shop_id=str(record.get('shop_id') or ''), name=str(record.get('name') or ''),
-                           platform='html', origin=str(record.get('origin') or ''))
-    items = [i for i in ((record.get('products') or {}).get('items') or []) if isinstance(i, dict) and i.get('url')]
-    rng = random.Random(str(record.get('shop_id')))
-    for item in rng.sample(items, min(REVERIFY_ITEMS, len(items))):
-        url = item['url']
-        try:
-            page = web.get(url, accept='any')
-        except FetchError as exc:
-            problems.append(f'{url}: {exc.code}')
-            continue
-        body = page.text()
-        title = _title_key(item.get('title'))[:40]
-        if title and title not in _title_key(visible_text(body)):
-            problems.append(f'listed product no longer on {url}')
-            continue
-        # The rule counts priced products (#402), so the product must still publish a positive price.
-        try:
-            product, _ = product_from_html(page, shop)
-        except Exception:  # noqa: BLE001 - an unreadable page is reported, never trusted
-            product = None
-        prices = [v.price for v in (product.variants if product else []) if v.price is not None and v.price > 0]
-        if not prices:
-            problems.append(f'listed product no longer priced on {url}')
-    return problems
-
-
 # ---- evidence records --------------------------------------------------------------------------------
 def record_path(shop_id: str, folder: Path = EVIDENCE_DIR) -> Path:
     if not re.fullmatch(r'[a-z0-9_]{2,40}', shop_id):
@@ -1301,43 +1238,12 @@ def write_record(record: dict, folder: Path = EVIDENCE_DIR) -> Path:
     return path
 
 
-# ---- GitHub (read-only for the CI check; opening issues only when asked) ------------------------------
+# ---- GitHub: shop-review issues ------------------------------------------------------------------------
 class GitHubIssues:
-    """Reads issues through the REST API with ``GITHUB_TOKEN`` (CI) or through ``gh api`` (a member's
-    login). ``open_issue`` is used only by ``review-issue --open``."""
+    """Which hosts already have a ``shop-review`` issue, and opening one (``review-issue --open``), with ``gh``."""
 
-    def __init__(self, repo: str = REPO, *, token: str | None = None, run: Callable = subprocess.run):
-        import os
+    def __init__(self, repo: str = REPO, *, run: Callable = subprocess.run):
         self.repo, self.run = repo, run
-        self.token = token if token is not None else os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
-
-    def _get(self, path: str):
-        if self.token:
-            import urllib.request
-            request = urllib.request.Request(f'https://api.github.com{path}', headers={
-                'Authorization': f'Bearer {self.token}', 'Accept': 'application/vnd.github+json',
-                'User-Agent': 'techscout-admission'})
-            try:
-                with urllib.request.urlopen(request, timeout=20) as response:   # noqa: S310 - fixed host
-                    return json.loads(response.read().decode('utf-8'))
-            except Exception as exc:  # noqa: BLE001 - a missing issue and a failed read both fail the waiver
-                if getattr(exc, 'code', None) == 404:
-                    return None
-                raise
-        out = self.run(['gh', 'api', path], capture_output=True, text=True, encoding='utf-8')
-        if out.returncode != 0:
-            if 'Not Found' in (out.stderr or '') or '404' in (out.stderr or ''):
-                return None
-            raise RuntimeError('gh api failed')
-        return json.loads(out.stdout or 'null')
-
-    def issue(self, number: int) -> dict | None:
-        raw = self._get(f'/repos/{self.repo}/issues/{int(number)}')
-        if not isinstance(raw, dict) or raw.get('pull_request'):
-            return None
-        return dict(number=raw.get('number'), title=raw.get('title') or '', body=raw.get('body') or '',
-                    state=raw.get('state'), labels=[lbl.get('name') for lbl in raw.get('labels') or []
-                                                    if isinstance(lbl, dict)])
 
     def reviewed_hosts(self) -> set[str]:
         from app.scout.discovery import GitHub
@@ -1346,31 +1252,6 @@ class GitHubIssues:
     def open_issue(self, title: str, body: str) -> str:
         from app.scout.discovery import GitHub
         return GitHub(self.repo, run=self.run).open_issue(title, body)
-
-
-def waiver_problems(sid: str, record: dict, waiver: dict, github) -> list[str]:
-    """Problems with one ``approved.json`` entry: it names a ``shop-review`` issue that exists, has that label
-    and names the shop, and the approver is a team member (``TEAM_LOGINS``)."""
-    number, approver = waiver.get('issue'), waiver.get('approved_by')
-    if not isinstance(number, int) or isinstance(number, bool) or not approver:
-        return [f'{sid}: an approval needs its shop-review issue number and approver']
-    if str(approver).lower() not in {login.lower() for login in TEAM_LOGINS}:
-        return [f'{sid}: the approval is by {approver!r}, who is not a team member ({", ".join(sorted(TEAM_LOGINS))})']
-    if github is None:
-        return [f'{sid}: the approval on issue #{number} could not be checked (no GitHub access)']
-    try:
-        issue = github.issue(number)
-    except Exception as exc:  # noqa: BLE001 - never print tokens or responses
-        return [f'{sid}: the approval on issue #{number} could not be checked ({type(exc).__name__})']
-    if issue is None:
-        return [f'{sid}: the approval names issue #{number}, which does not exist']
-    if 'shop-review' not in (issue.get('labels') or []):
-        return [f'{sid}: issue #{number} named by the approval has no shop-review label']
-    text = f"{issue.get('title', '')}\n{issue.get('body', '')}".lower()
-    host, name = bare_host(str(record.get('origin', ''))), str(record.get('name', '')).lower()
-    if host not in text and (len(name_key(name)) < 4 or name not in text):
-        return [f'{sid}: issue #{number} named by the approval does not name the shop ({host})']
-    return []
 
 
 # ---- the same-day trial ------------------------------------------------------------------------------
@@ -1439,93 +1320,11 @@ def expired_trials(registry: list[dict], *, folder: Path = EVIDENCE_DIR, today: 
     return out
 
 
-# ---- the CI check ------------------------------------------------------------------------------------
-def blocked_additions(before: list[dict], after: list[dict]) -> list[str]:
-    """Added or re-enabled shops marked ``github_blocked``: their CI re-read runs on the demo server (#532)."""
-    old = {s['shop_id']: s for s in before}
-    out = []
-    for entry in after:
-        prior = old.get(entry['shop_id'])
-        returning = prior is not None and prior.get('enabled') is False and entry.get('enabled', True) is not False
-        if (prior is None or returning) and entry.get('github_blocked') is True:
-            out.append(entry['shop_id'])
-    return out
-
-
+# ---- the team's waivers -------------------------------------------------------------------------------
 def load_approved(path: Path = APPROVED_PATH) -> list[dict]:
     _ensure(path)
     path = Path(path)
     return json.loads(path.read_text(encoding='utf-8')).get('approved', []) if path.exists() else []
-
-
-def ci_check(before: list[dict], after: list[dict], *, folder: Path = EVIDENCE_DIR, blocked: list[dict],
-             eval_text: str, web: SafeWeb | None = None, approved: list[dict] | None = None,
-             github=None, server_reverify: Callable[[dict], list[str]] | None = None) -> list[str]:
-    """Problems with a registry change: added shops without passing evidence, and trial flags turned off
-    without a passing first full read. An empty list means the change may merge.
-
-    ``approved`` holds the team's decisions on ``shop-review`` exceptions (``approved.json``): a check in
-    ``WAIVABLE`` that failed or stayed unclear may be waived for one shop, naming the issue and who approved.
-    ``github`` (``GitHubIssues`` or a fake) confirms the issue exists, carries ``shop-review`` and names the
-    shop; the approver must be a team member. Robots, platform, duplicate, blocked and evaluation checks can
-    never be waived.
-
-    A shop marked ``"github_blocked": true`` refuses GitHub's runners, so with ``web`` (``--live``) its
-    re-read runs on the AWS demo server through ``server_reverify`` instead (#532): the same ``reverify``,
-    the same pages, from another address. Without it, or when the server can't read, the check fails."""
-    problems = []
-    old = {s['shop_id']: s for s in before}
-    phones = registry_phones(after, folder)
-    for entry in after:
-        sid = entry['shop_id']
-        prior = old.get(sid)
-        record = None
-        try:
-            record = read_record(sid, folder)
-        except ValueError as exc:
-            problems.append(f'{sid}: {exc}')
-            continue
-        # A disabled shop that is turned back on returns through the contract like a new one (#348).
-        returning = prior is not None and prior.get('enabled') is False and entry.get('enabled', True) is not False
-        if prior is None or returning:
-            if record is None:
-                problems.append(f'{sid}: added without an evidence record')
-                continue
-            if record.get('origin') != entry.get('origin') or record.get('shop_id') != sid:
-                problems.append(f'{sid}: the evidence record is for {record.get("origin")}, '
-                                f'not {entry.get("origin")}')
-                continue
-            if entry.get('trial') is not True:
-                problems.append(f'{sid}: a new shop is added with "trial": true')
-            if entry.get('provenance') != record.get('provenance') and \
-                    entry.get('provenance') not in (record.get('provenance_key'), None):
-                problems.append(f'{sid}: the registry provenance does not match the evidence record')
-            own_phones = {k: v for k, v in phones.items() if k != sid}
-            verdict = decide(record, registry=after, blocked=blocked, eval_text=eval_text, self_entry=True,
-                             known_phones=own_phones)
-            bad = verdict['failed'] + verdict['unclear']
-            waiver = next((a for a in (approved or []) if a.get('shop_id') == sid), None)
-            if bad and waiver:
-                trouble = waiver_problems(sid, record, waiver, github)
-                if trouble:
-                    problems += trouble
-                    continue
-                waived = set(waiver.get('checks') or []) & WAIVABLE
-                bad = [k for k in bad if k not in waived]
-            if bad:
-                problems.append(f'{sid}: fails the admission contract: ' + '; '.join(
-                    f'{k}: {verdict["checks"][k]["reason"]}' for k in bad))
-                continue
-            if web is not None and entry.get('github_blocked') is True:
-                if server_reverify is None:
-                    problems.append(f'{sid}: GitHub-blocked shop: its live re-read must run on the demo server (#532)')
-                else:
-                    problems += [f'{sid}: {p}' for p in server_reverify(record)]
-            elif web is not None:
-                problems += [f'{sid}: {p}' for p in reverify(record, web)]
-        elif prior.get('trial') and not entry.get('trial'):
-            problems += trial_problems(sid, record)
-    return problems
 
 
 # ---- shop-review issues and re-checks --------------------------------------------------------------
@@ -1631,21 +1430,9 @@ def recheck_candidates(registry: list[dict], folder: Path = EVIDENCE_DIR) -> lis
 
 # ---- command line ------------------------------------------------------------------------------------
 USAGE = ('usage: python -m app.scout.admission collect <shop_id> <origin> --name NAME --provenance TEXT '
-    '[--provenance-url URL] | decide <shop_id> ... | guard --base REF | '
+    '[--provenance-url URL] | decide <shop_id> ... | '
     'first-read <shop_id> --report FILE [--catalog DIR] | '
     'review-issue <shop_id> ... [--open] | recheck [<shop_id> ...] [--out DIR] | trials')
-
-
-def directory_changes(name_status: str) -> list[str]:
-    """The old directory files a PR adds, edits or renames to (``git diff --name-status`` lines); a deletion
-    is allowed (#556)."""
-    out = []
-    for line in name_status.splitlines():
-        parts = line.split('\t')
-        if len(parts) < 2 or parts[0].startswith('D'):
-            continue
-        out.append(parts[-1])
-    return out
 
 
 def _opt(args: list[str], flag: str, default=None):
@@ -1710,24 +1497,6 @@ def main(argv: list[str]) -> int:
                        known_phones={k: v for k, v in phones.items() if k != sid})
             print(json.dumps(dict(shop_id=sid, **d), ensure_ascii=False))
         return 0
-    if cmd == 'guard':
-        # #556, #576: the shop directory lives in the catalogue database and the old directory files are
-        # gone. A PR may not bring them back (or change them, on a branch from before); deleting is allowed.
-        base = _opt(args, '--base')
-        if not base:
-            print(USAGE, file=sys.stderr)
-            return 2
-        out = subprocess.run(['git', 'diff', '--name-status', f'{base}...HEAD', '--', 'config/scout-shops.json',
-                              'config/shop-admission'], cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
-        if out.returncode != 0:
-            print(f'shop-admission guard: git diff failed: {out.stderr.strip()[:300]}', file=sys.stderr)
-            return 2
-        changed = directory_changes(out.stdout)
-        for path in changed:
-            print(f'::error file={path}::the shop directory lives in the catalogue database (#556): change shops '
-                  'with the Shop trial, Shop discovery or Shop decision workflows, not in a pull request')
-        print(f'shop-admission guard: {len(changed)} directory file(s) added or changed')
-        return 1 if changed else 0
     if cmd == 'trials':
         expired = expired_trials(load_registry())
         for p in expired:

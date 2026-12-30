@@ -745,7 +745,6 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
     from app.scout.catalog import active_eval_lock, open_ledger
     from app.scout.catalog_refresh import LedgerBooking, catalogue_web, refresh_all
     from app.scout.catalog_store import CatalogStore
-    from app.scout.web import SafeWeb
     started = time.monotonic()
     spec = json.loads(base64.b64decode(encoded, validate=True))
     out = out or ROOT / 'var' / 'out'
@@ -803,22 +802,6 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
             booking.close()
             (out / 'report.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in lines),
                                               encoding='utf-8')
-        return 0
-    if kind == 'reverify':
-        record = spec['record']
-        if not _ID.fullmatch(str(record.get('shop_id'))) or not str(record.get('origin', '')).startswith('https://'):
-            raise ValueError('bad record')
-        shop = SimpleNamespace(shop_id=record['shop_id'], origin=record['origin'])
-        booking = LedgerBooking(open_ledger(), f'admission-ci-{stamp}', [shop], catch_up=True,
-                                lock_check=active_eval_lock)
-        try:
-            web = SafeWeb(min_interval_s=2.0, per_host_cap=60, run_cap=1000, max_bytes=adm.COLLECT_MAX_BYTES,
-                          booker=booking)
-            problems = adm.reverify(record, web)
-        finally:
-            booking.close()
-        (out / 'reverify.json').write_text(json.dumps(dict(problems=problems), ensure_ascii=False), encoding='utf-8')
-        print(f'{len(problems)} problem(s)', file=sys.stderr)
         return 0
     if kind == 'shopify-probe':
         shops = [shop_from_entry(e) for e in spec['shops']]

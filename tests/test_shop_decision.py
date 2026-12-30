@@ -210,15 +210,7 @@ class Workflows(unittest.TestCase):
                     self.assertIn('set -o pipefail', step.split('| tee')[0], name)
 
 
-class Guard(unittest.TestCase):
-    def test_pull_requests_may_not_add_or_edit_directory_files_but_may_delete_them(self):
-        diff = '\n'.join(['M\tconfig/scout-shops.json', 'A\tconfig/shop-admission/new.json',
-                          'D\tconfig/shop-admission/old.json', 'R100\tconfig/x.json\tconfig/shop-admission/y.json'])
-        self.assertEqual(adm.directory_changes(diff),
-                         ['config/scout-shops.json', 'config/shop-admission/new.json', 'config/shop-admission/y.json'])
-        self.assertEqual(adm.directory_changes('D\tconfig/scout-shops.json\n'), [])
-        self.assertEqual(adm.directory_changes(''), [])
-
+class RepairFix(unittest.TestCase):
     def test_a_repair_fix_names_the_decision_inputs_instead_of_a_pull_request(self):
         from types import SimpleNamespace
         from app.scout import repair

@@ -35,8 +35,7 @@ environment, which only `main` may use; it may insert history but never change o
 | Approve (waive checks; the contract is re-run in code), reject, block, unblock, set fields, retry a trial | Shop decision (`shop-decision.yml`), run by a team member with the issue number |
 | A field fix the catalogue repair agent proposes | the agent comments the Shop decision inputs; a team member runs them |
 
-The repository files this replaced (`config/scout-shops.json`, `config/shop-admission/`) were deleted in [#576](https://github.com/han33-dotcom/TechScout/issues/576). The
-required CI check `shop-admission` fails any pull request that brings them back or edits them.
+The repository files this replaced (`config/scout-shops.json`, `config/shop-admission/`) were deleted in [#576](https://github.com/han33-dotcom/TechScout/issues/576).
 
 ## Readers
 
@@ -56,8 +55,6 @@ when catalogue reads are first booked.
 
 ```text
 python -m app.scout.shop_store setup                      # the migration (catalogue writer login)
-python -m app.scout.shop_store import --registry FILE --evidence DIR --actor github:LOGIN   # a restore, then parity
-python -m app.scout.shop_store parity --registry FILE --evidence DIR   # exit 1 if the database and the files differ
 python -m app.scout.shop_store export [--out FILE]        # the directory in the old file's format
 python -m app.scout.shop_store materialize --to DIR       # DIR/scout-shops.json and DIR/shop-admission/
 python -m app.scout.shop_store status                     # shops per status
@@ -65,8 +62,7 @@ python -m app.scout.shop_store history [SHOP_ID] [--limit N]
 ```
 
 The Shop directory workflow (`shop-directory.yml`, manual, main only) runs `setup` and
-`status`. `import` makes the database follow the
-files: never run it on the old files in git history, which are out of date.
+`status`.
 
 ## Evaluation locks and reproducibility
 
@@ -87,16 +83,11 @@ files: never run it on the old files in git history, which are out of date.
   An offline rerun reads `TECHSCOUT_SHOPS_FILE=release/shop-directory.json` (or a lock's own `shops.json`)
   together with the pinned catalogue snapshots.
 
-## Migration
+## Setting up the database
 
-1. `setup` (Shop directory workflow), then the `shop_writer` login, created with SQL
-   (`CREATE ROLE shop_writer LOGIN PASSWORD ...`) so it is not in `neon_superuser`, as roles made in the Neon
-   console are, and `setup` again for its
-   grants; the secret `TECHSCOUT_SHOPS_WRITER_URL` in the `demo` environment.
-2. `import` copies `config/scout-shops.json`, every evidence record, `approved.json` (as waivers) and
-   `blocked.json`, then checks parity. It is idempotent.
-3. The cut-over ([#561](https://github.com/han33-dotcom/TechScout/issues/561)) points the workflows and the Docker image at the database and moves the writers.
-4. After one clean nightly run on the database, the repository files are deleted (stage E, [#576](https://github.com/han33-dotcom/TechScout/issues/576)).
+Run `setup` (Shop directory workflow), create the `shop_writer` login with SQL (`CREATE ROLE shop_writer LOGIN
+PASSWORD ...`), so that it is not in `neon_superuser` as roles made in the Neon console are, and run `setup` again for
+its grants. Its connection string is the secret `TECHSCOUT_SHOPS_WRITER_URL` in the `demo` environment.
 
-Rollback: revert [#576](https://github.com/han33-dotcom/TechScout/issues/576). Nothing in the database changes. The old files only served local runs that set the
-`repo` source; the workflows and the Docker image read the database before and after.
+The first directory was copied from the repository's files on 2 Dec 2026 ([#556](https://github.com/han33-dotcom/TechScout/issues/556),
+[#576](https://github.com/han33-dotcom/TechScout/issues/576)); the code that did it is at the `v1.0-course` tag.

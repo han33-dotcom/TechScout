@@ -31,9 +31,6 @@ the file (``shops.check``), and writes the shop row and its history row in one t
 Commands (the connection string comes from an environment variable and is never printed)::
 
     setup [--url-env NAME]                         create the tables and the append-only triggers
-    import --registry FILE --evidence DIR [--actor A] [--commit SHA]
-                                                   idempotent import of a directory in the file layout
-    parity --registry FILE --evidence DIR          exit 1 if the database differs from the files
     export [--out FILE]                            the directory in the file's format (sorted by shop id)
     materialize --to DIR                           DIR/scout-shops.json and DIR/shop-admission/ from the database
     status                                         shops per status
@@ -42,13 +39,11 @@ Commands (the connection string comes from an environment variable and is never 
 from __future__ import annotations
 
 import argparse
-from dataclasses import asdict
 from datetime import datetime
 import hashlib
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 
 from sqlalchemy import (JSON, BigInteger, Boolean, Column, DateTime, Integer, MetaData, String, Table, Text,
@@ -86,7 +81,6 @@ DEFAULTS = dict(country=None, city=None, currency=None, provenance='', notes='',
 KEY_ORDER = ('shop_id', 'name', 'origin', 'platform', 'country', 'city', 'currency', 'provenance', 'notes',
              'feed_url', 'search_url', 'categories', 'enabled', 'trial', 'nightly_refresh', 'github_blocked')
 ACTOR_PREFIXES = ('workflow:', 'github:')
-EVIDENCE_SKIP = ('approved.json', 'blocked.json')
 PURPOSE = ('Lebanese shops the scout agent may search and read: an export of catalog.shops (#556). The database '
            'is the directory; this file is a copy for evaluation locks and offline reruns, never edited by hand.')
 
@@ -120,7 +114,7 @@ EVENTS = Table(
     Column('id', SerialId, primary_key=True, autoincrement=True),
     Column('at', DateTime(timezone=True), nullable=False),
     Column('shop_id', String(80), index=True),      # NULL for a blocked-host change
-    Column('kind', String(16), nullable=False),     # import, status, fields, block, unblock
+    Column('kind', String(16), nullable=False),     # import (the first copy, 2 Dec 2026), status, fields, block, unblock
     Column('from_status', String(16)),
     Column('to_status', String(16)),
     Column('changes', JSONType),                    # {field: [old, new]}; for a host change {host: [...]}
@@ -196,13 +190,6 @@ def record_sha(record) -> str:
                                      separators=(',', ':')).encode('utf-8')).hexdigest()
 
 
-def status_of(entry: dict) -> str:
-    """The status of a file entry: enabled and trial, enabled, or not enabled."""
-    if not entry.get('enabled', True):
-        return 'disabled'
-    return 'trial' if entry.get('trial', False) else 'live'
-
-
 def blocked_by(host: str, blocked_hosts) -> str | None:
     """The blocked host that ``host`` is, or is a subdomain of (the admission contract's rule)."""
     from app.scout.admission import bare_host
@@ -212,11 +199,6 @@ def blocked_by(host: str, blocked_hosts) -> str | None:
         if b and (host == b or host.endswith('.' + b)):
             return b
     return None
-
-
-def git_head(root: Path = ROOT) -> str | None:
-    out = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=root, capture_output=True, text=True)
-    return out.stdout.strip() or None if out.returncode == 0 else None
 
 
 def workflow_actor(environ=os.environ) -> str | None:
@@ -347,7 +329,7 @@ class ShopDirectory:
 
     def apply(self, shop_id: str, *, to_status: str | None = None, fields: dict | None = None, reason: str,
               actor: str, evidence_ref: str | None = None, source_commit: str | None = None,
-              kind: str | None = None, now: datetime | None = None) -> dict | None:
+              now: datetime | None = None) -> dict | None:
         """Change one shop: its status (``to_status``), its fields, or both, and record the change. Returns
         the history row, or None when nothing changes (so repeating a change is harmless)."""
         self._check_who(reason, actor)
@@ -367,7 +349,7 @@ class ShopDirectory:
             status = to_status or from_status
             if status is None:
                 raise DirectoryError(f'{shop_id}: a new shop needs a status')
-            if kind != 'import' and status != from_status and status not in ALLOWED[from_status]:
+            if status != from_status and status not in ALLOWED[from_status]:
                 raise DirectoryError(f'{shop_id}: {from_status or "new"} -> {status} is not an allowed move')
             if from_status == 'blocked' and status != 'blocked' and not (
                     actor.startswith('github:') and evidence_ref):
@@ -407,7 +389,7 @@ class ShopDirectory:
                 except IntegrityError:
                     raise DirectoryError(f'{shop_id}: the shop id or origin is already in the directory') from None
             event = dict(at=now, shop_id=shop_id,
-                         kind=kind or ('status' if status != from_status else 'fields'),
+                         kind='status' if status != from_status else 'fields',
                          from_status=from_status, to_status=status, changes=changes, reason=reason.strip(),
                          actor=actor, evidence_ref=evidence_ref, source_commit=source_commit)
             event['id'] = db.execute(EVENTS.insert().values(**event)).inserted_primary_key[0]
@@ -466,115 +448,6 @@ class ShopDirectory:
                 passed=decision.get('passed') if decision else None, decision=decision,
                 waived=list(waived) or None, review_issue=review_issue, record=record, record_sha256=sha,
                 actor=actor, source_commit=source_commit)).inserted_primary_key[0]
-
-    # ---- the one-time import -----------------------------------------------------------------------
-    def import_repo(self, registry: Path, evidence_dir: Path, *, actor: str, source_commit: str | None,
-                    now: datetime | None = None) -> dict:
-        """Copy a directory in the file layout (``scout-shops.json`` and ``shop-admission/``) into the database:
-        the one-time import of 2 Dec 2026, or a restore. Idempotent: a second run with the same files changes
-        nothing. A file entry that differs from its row is brought in line (with an ``import`` event)."""
-        at = (source_commit or 'working tree')[:12]
-        doc = json.loads(Path(registry).read_text(encoding='utf-8'))
-        shop_dir.load(registry)   # the file itself must pass the directory rules
-        summary = dict(shops=0, records=0, waivers=0, blocked=0, provenance=0, unchanged=0)
-        with self.engine.begin() as db:
-            have = {r['key']: r['description'] for r in db.execute(select(PROVENANCE)).mappings()}
-            for key, description in (doc.get('provenance_keys') or {}).items():
-                if key not in have:
-                    db.execute(PROVENANCE.insert().values(key=key, description=description))
-                elif have[key] != description:
-                    db.execute(update(PROVENANCE).where(PROVENANCE.c.key == key).values(description=description))
-                else:
-                    continue
-                summary['provenance'] += 1
-        blocked_doc = Path(evidence_dir) / 'blocked.json'
-        if blocked_doc.is_file():
-            for b in json.loads(blocked_doc.read_text(encoding='utf-8')).get('blocked', []):
-                if self.block_host(b['host'], b.get('reason') or 'blocked', actor=actor, source_commit=source_commit,
-                                   evidence_ref=f'shop-admission/blocked.json@{at}', now=now):
-                    summary['blocked'] += 1
-        listed = set()
-        for row in doc['shops']:
-            sid = row['shop_id']
-            listed.add(sid)
-            fields = {k: row.get(k, DEFAULTS.get(k)) for k in FIELDS}
-            if self.apply(sid, to_status=status_of(row), fields=fields, kind='import', actor=actor,
-                          reason=f'imported from scout-shops.json at {at}', source_commit=source_commit,
-                          evidence_ref=f'scout-shops.json@{at}', now=now):
-                summary['shops'] += 1
-            else:
-                summary['unchanged'] += 1
-        for path in sorted(Path(evidence_dir).glob('*.json')):
-            if path.name in EVIDENCE_SKIP:
-                continue
-            record = json.loads(path.read_text(encoding='utf-8'))
-            sid = record.get('shop_id') or path.stem
-            if sid not in listed and self.shop(sid) is None:
-                # Evidence kept after the shop left the directory (or never joined it): known, not listed.
-                origin = record.get('origin') or ''
-                platform = (record.get('detected') or {}).get('platform') if isinstance(record.get('detected'),
-                                                                                         dict) else None
-                self.apply(sid, to_status='rejected', kind='import', actor=actor, source_commit=source_commit,
-                           fields=dict(name=record.get('name') or sid, origin=origin.rstrip('/'),
-                                       platform=platform if platform in shop_dir.PLATFORMS else 'unknown',
-                                       provenance=record.get('provenance_key') or record.get('provenance') or ''),
-                           reason=f'imported: evidence record without a directory entry at {at} '
-                                  '(the shop left or never joined the directory; git history has why)',
-                           evidence_ref=f'shop-admission/{path.name}@{at}', now=now)
-                summary['shops'] += 1
-            if self.record_admission(sid, record, kind='import', actor=actor, source_commit=source_commit, now=now):
-                summary['records'] += 1
-        approved_doc = Path(evidence_dir) / 'approved.json'
-        if approved_doc.is_file():
-            for a in json.loads(approved_doc.read_text(encoding='utf-8')).get('approved', []):
-                login = str(a.get('approved_by') or '').strip()
-                if not login:
-                    raise DirectoryError(f"approved.json: {a.get('shop_id')} names no approver")
-                if self.record_admission(a['shop_id'], a, kind='waiver', actor=f'github:{login}',
-                                         source_commit=source_commit, waived=a.get('checks') or (),
-                                         review_issue=a.get('issue'), now=now):
-                    summary['waivers'] += 1
-        return summary
-
-    def parity(self, registry: Path, evidence_dir: Path) -> list[str]:
-        """Differences between the database and a directory in the file layout; empty when they agree."""
-        problems = []
-        file_doc = json.loads(Path(registry).read_text(encoding='utf-8'))
-        mine = {s.shop_id: asdict(s) for s in shop_dir.load(registry)}
-        theirs = {e['shop_id']: asdict(shop_dir.from_row(e)) for e in self.shops()}
-        for sid in sorted(set(mine) | set(theirs)):
-            if sid not in theirs:
-                problems.append(f'{sid}: in the file, not in the database directory')
-            elif sid not in mine:
-                problems.append(f'{sid}: in the database directory, not in the file')
-            elif mine[sid] != theirs[sid]:
-                diff = {k: [mine[sid][k], theirs[sid][k]] for k in mine[sid] if mine[sid][k] != theirs[sid][k]}
-                problems.append(f'{sid}: differs (file, database): {json.dumps(diff, ensure_ascii=False)}')
-        if (file_doc.get('provenance_keys') or {}) != self.provenance_keys():
-            problems.append('provenance keys differ')
-        blocked_doc = Path(evidence_dir) / 'blocked.json'
-        if blocked_doc.is_file():
-            from app.scout.admission import bare_host
-            want = {bare_host(b['host']) for b in json.loads(blocked_doc.read_text(encoding='utf-8'))['blocked']}
-            got = {b['host'] for b in self.blocked()}
-            if want != got:
-                problems.append(f'blocked hosts differ: only in file {sorted(want - got)}, '
-                                f'only in database {sorted(got - want)}')
-        for path in sorted(Path(evidence_dir).glob('*.json')):
-            if path.name in EVIDENCE_SKIP:
-                continue
-            record = json.loads(path.read_text(encoding='utf-8'))
-            sid = record.get('shop_id') or path.stem
-            if self.latest_record(sid) != record:
-                problems.append(f'{sid}: the newest evidence record in the database is not {path.name}')
-        approved_doc = Path(evidence_dir) / 'approved.json'
-        if approved_doc.is_file():
-            want = sorted(json.dumps(a, sort_keys=True) for a in
-                          json.loads(approved_doc.read_text(encoding='utf-8'))['approved'])
-            got = sorted(json.dumps(a, sort_keys=True) for a in self.approvals())
-            if want != got:
-                problems.append('waivers differ from approved.json')
-        return problems
 
 
 class Writer:
@@ -658,13 +531,6 @@ def main(argv: list[str]) -> int:
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('setup')
     p.add_argument('--url-env', default=READ_ENV)
-    for name in ('import', 'parity'):
-        p = sub.add_parser(name)
-        p.add_argument('--registry', type=Path, required=True)
-        p.add_argument('--evidence', type=Path, required=True)
-        if name == 'import':
-            p.add_argument('--actor')
-            p.add_argument('--commit')
     p = sub.add_parser('export')
     p.add_argument('--out', type=Path)
     p = sub.add_parser('materialize')
@@ -684,25 +550,8 @@ def main(argv: list[str]) -> int:
             directory.create()
             print('shop directory tables ready')
             return 0
-        write = args.cmd == 'import'
-        url = os.environ.get(WRITE_ENV if write else READ_ENV)
-        directory = ShopDirectory.from_env(write=write)
-        if args.cmd == 'import':
-            actor = args.actor or workflow_actor()
-            if not actor:
-                raise DirectoryError('--actor github:<login> is needed outside GitHub Actions')
-            commit = args.commit or git_head()
-            print(json.dumps(directory.import_repo(args.registry, args.evidence, actor=actor, source_commit=commit)))
-            problems = directory.parity(args.registry, args.evidence)
-            for line in problems:
-                print(f'parity: {line}', file=sys.stderr)
-            return 1 if problems else 0
-        if args.cmd == 'parity':
-            problems = directory.parity(args.registry, args.evidence)
-            for line in problems:
-                print(line)
-            print(f'{len(problems)} difference(s) between the database and the files')
-            return 1 if problems else 0
+        url = os.environ.get(READ_ENV)
+        directory = ShopDirectory.from_env()
         if args.cmd == 'export':
             out = dumps_directory(directory.export())
             if args.out:

@@ -1,6 +1,6 @@
 """The shop directory in the catalogue database (#556), offline: SQLite and synthetic shops.
 
-Synthetic directories in the file layout are imported into a temporary SQLite database and read back.
+Synthetic shops are written to a temporary SQLite database and read back.
 The Postgres class runs the same tests, plus the append-only triggers, on CI's disposable database.
 """
 from datetime import datetime, timedelta, timezone
@@ -27,17 +27,9 @@ def shop(sid, **kw):
     return row
 
 
-def write_repo(folder: Path, shops: list[dict], *, records=(), approved=(), blocked=()) -> tuple[Path, Path]:
-    registry = folder / 'scout-shops.json'
-    registry.write_text(json.dumps(dict(purpose='test', provenance_keys={'seed': 'test seed'}, shops=shops)),
-                        encoding='utf-8')
-    evidence = folder / 'shop-admission'
-    evidence.mkdir(exist_ok=True)
-    for r in records:
-        (evidence / f"{r['shop_id']}.json").write_text(json.dumps(r), encoding='utf-8')
-    (evidence / 'approved.json').write_text(json.dumps(dict(purpose='t', approved=list(approved))), encoding='utf-8')
-    (evidence / 'blocked.json').write_text(json.dumps(dict(purpose='t', blocked=list(blocked))), encoding='utf-8')
-    return registry, evidence
+def write_folder(folder: Path, shops: list[dict]) -> None:
+    (folder / 'scout-shops.json').write_text(json.dumps(dict(purpose='test', provenance_keys={'seed': 'test seed'},
+                                                             shops=shops)), encoding='utf-8')
 
 
 def record(sid, passed=True, origin=None):
@@ -72,6 +64,23 @@ class DirectoryCase(unittest.TestCase):
         fields = {k: v for k, v in shop(sid, **kw).items() if k != 'shop_id'}
         return self.shops.apply(sid, to_status=status, fields=fields, reason='admitted by the contract',
                                 actor=BOT, evidence_ref='admission 1', source_commit='a' * 40, now=T0)
+
+    def fill(self):
+        """A directory with a trial, a live and a disabled shop, evidence, a waiver and a blocked host."""
+        self.shops.block_host('onesouqlb.com', 'price-comparison site', actor=BOT)
+        with self.store.engine.begin() as db:
+            db.execute(ss.PROVENANCE.insert().values(key='seed', description='test seed'))
+        phone = dict(record('alpha'), evidence=dict(lebanese=[dict(kind='phone', quote='+961 70686066')]))
+        self.add('alpha', notes='n')
+        self.add('beta', platform='html', city='Beirut')
+        self.shops.apply('beta', to_status='live', reason='clean first read', actor=BOT)
+        self.add('gamma')
+        self.shops.apply('gamma', to_status='disabled', reason='shop closed', actor=BOT)
+        self.shops.record_admission('alpha', phone, kind='collect', actor=BOT)
+        self.shops.record_admission('beta', record('beta', passed=False), kind='collect', actor=BOT)
+        waiver = dict(shop_id='beta', checks=['products'], issue=337, approved_by='Ahmad860187')
+        self.shops.record_admission('beta', waiver, kind='waiver', actor=PERSON, waived=['products'], review_issue=337)
+        return dict(alpha=phone, beta=record('beta', passed=False)), waiver
 
 
 class Transitions(DirectoryCase):
@@ -171,102 +180,54 @@ class Transitions(DirectoryCase):
         self.assertEqual(self.shops.latest_record('alpha'), r)
 
 
-class Import(DirectoryCase):
-    def test_import_mirrors_the_files_and_is_idempotent(self):
-        shops = [shop('alpha', trial=True, currency='USD'), shop('beta', notes='html only', platform='html'),
-                 shop('gamma', enabled=False), shop('delta', nightly_refresh=False, github_blocked=True,
-                                                    feed_url='https://delta.test/feed.xml')]
-        registry, evidence = write_repo(
-            self.dir, shops, records=[record('alpha'), record('beta', passed=False), record('gone')],
-            approved=[dict(shop_id='beta', checks=['products'], issue=337, approved_by='Ahmad860187')],
-            blocked=[dict(host='onesouqlb.com', reason='price-comparison site')])
-        summary = self.shops.import_repo(registry, evidence, actor=BOT, source_commit='c' * 40, now=T0)
-        self.assertEqual(summary, dict(shops=5, records=3, waivers=1, blocked=1, provenance=1, unchanged=0))
-        self.assertEqual(self.shops.parity(registry, evidence), [])
-        statuses = {e['shop_id']: e['status'] for e in self.shops.shops(statuses=None)}
-        self.assertEqual(statuses, dict(alpha='trial', beta='live', gamma='disabled', delta='live', gone='rejected'))
-        self.assertEqual(self.shops.approvals(), [dict(shop_id='beta', checks=['products'], issue=337,
-                                                       approved_by='Ahmad860187')])
-        events = len(self.shops.events())
-        again = self.shops.import_repo(registry, evidence, actor=BOT, source_commit='c' * 40, now=T0)
-        self.assertEqual(again, dict(shops=0, records=0, waivers=0, blocked=0, provenance=0, unchanged=4))
-        self.assertEqual(len(self.shops.events()), events)
-
-    def test_reimport_follows_the_file_and_parity_reports_drift(self):
-        registry, evidence = write_repo(self.dir, [shop('alpha', trial=True)])
-        self.shops.import_repo(registry, evidence, actor=BOT, source_commit=None)
-        write_repo(self.dir, [shop('alpha'), shop('beta')])   # alpha went live and beta joined, in the file
-        self.assertEqual(self.shops.parity(registry, evidence),
-                         ['alpha: differs (file, database): {"trial": [false, true]}',
-                          'beta: in the file, not in the database directory'])
-        self.shops.import_repo(registry, evidence, actor=BOT, source_commit=None)
-        self.assertEqual(self.shops.parity(registry, evidence), [])
-        self.assertEqual(self.shops.events('alpha')[0]['kind'], 'import')
+class Files(DirectoryCase):
+    """The directory written in the file layout, which every reader uses."""
 
     def test_export_loads_as_the_same_directory(self):
-        registry, evidence = write_repo(self.dir, [shop('beta', enabled=False, city='Beirut'),
-                                                   shop('alpha', trial=True, notes='n')])
-        self.shops.import_repo(registry, evidence, actor=BOT, source_commit=None)
+        self.fill()
         out = self.dir / 'export.json'
         out.write_text(ss.dumps_directory(self.shops.export()), encoding='utf-8')
-        self.assertEqual([s.shop_id for s in shop_dir.load(out)], ['alpha', 'beta'])
-        self.assertEqual({s.shop_id: s for s in shop_dir.load(out)}, {s.shop_id: s for s in shop_dir.load(registry)})
-        lines = out.read_text(encoding='utf-8').splitlines()
+        listed = {s.shop_id: s for s in shop_dir.load(out)}
+        self.assertEqual(listed, {e['shop_id']: shop_dir.from_row(e) for e in self.shops.shops()})
+        self.assertEqual({k: (s.enabled, s.trial) for k, s in listed.items()},
+                         dict(alpha=(True, True), beta=(True, False), gamma=(False, False)))
         self.assertIn('    {"shop_id": "alpha", "name": "Alpha", "origin": "https://alpha.test", "platform": '
-                      '"shopify", "provenance": "seed", "notes": "n", "trial": true},', lines)
+                      '"shopify", "provenance": "seed", "notes": "n", "trial": true},',
+                      out.read_text(encoding='utf-8').splitlines())
 
-    def test_materialized_files_read_like_the_imported_files(self):
-        """What readers see after ``materialize``: the same shops, evidence, waivers, blocked hosts and
-        phone numbers as in the imported files; a stale evidence file is removed."""
+    def test_materialized_files_hold_what_the_database_holds(self):
+        """Shops, evidence, waivers, blocked hosts and phone numbers; a stale evidence file is removed."""
         from app.scout import admission as adm
-        phone = dict(record('alpha'), evidence=dict(lebanese=[dict(kind='phone', quote='+961 70686066')]))
-        registry, evidence = write_repo(
-            self.dir, [shop('alpha', trial=True), shop('beta', platform='html'), shop('gamma', enabled=False)],
-            records=[phone, record('beta', passed=False)],
-            approved=[dict(shop_id='beta', checks=['products'], issue=337, approved_by='Ahmad860187')],
-            blocked=[dict(host='onesouqlb.com', reason='price-comparison site')])
-        self.shops.import_repo(registry, evidence, actor=BOT, source_commit='d' * 40)
+        records, waiver = self.fill()
         out = self.dir / 'written'
         (out / 'shop-admission').mkdir(parents=True)
         (out / 'shop-admission' / 'stale_shop.json').write_text('{}', encoding='utf-8')
         summary = ss.materialize(self.shops, out)
-        m_registry, m_evidence = out / 'scout-shops.json', out / 'shop-admission'
-        self.assertFalse((m_evidence / 'stale_shop.json').exists())
-        self.assertEqual(self.shops.parity(m_registry, m_evidence), [])
-        self.assertEqual({s.shop_id: s for s in shop_dir.load(m_registry)},
-                         {s.shop_id: s for s in shop_dir.load(registry)})
-        self.assertEqual(summary['records'], 2)
-        for sid in ('alpha', 'beta'):
-            self.assertEqual(adm.read_record(sid, m_evidence), json.loads(
-                (evidence / f'{sid}.json').read_text(encoding='utf-8')))
-        self.assertEqual(adm.load_approved(m_evidence / 'approved.json'), adm.load_approved(evidence / 'approved.json'))
-        self.assertEqual({adm.bare_host(b['host']) for b in adm.load_blocked(m_evidence / 'blocked.json')},
+        registry, evidence = out / 'scout-shops.json', out / 'shop-admission'
+        self.assertEqual(summary, dict(shops=3, records=2, waivers=1, blocked=1))
+        self.assertFalse((evidence / 'stale_shop.json').exists())
+        self.assertEqual({s.shop_id: s for s in shop_dir.load(registry)},
+                         {e['shop_id']: shop_dir.from_row(e) for e in self.shops.shops()})
+        self.assertEqual(json.loads(registry.read_text(encoding='utf-8'))['provenance_keys'], {'seed': 'test seed'})
+        for sid, kept in records.items():
+            self.assertEqual(adm.read_record(sid, evidence), kept)
+        self.assertEqual(adm.load_approved(evidence / 'approved.json'), [waiver])
+        self.assertEqual({adm.bare_host(b['host']) for b in adm.load_blocked(evidence / 'blocked.json')},
                          {'onesouqlb.com'})
-        self.assertEqual(adm.registry_phones(adm.load_registry(m_registry), m_evidence), {'alpha': {'70686066'}})
+        self.assertEqual(adm.registry_phones(adm.load_registry(registry), evidence), {'alpha': {'70686066'}})
 
 
 class Commands(DirectoryCase):
-    def test_import_needs_an_actor_outside_actions_and_never_prints_the_url(self):
+    def test_status_counts_the_shops_and_an_error_never_prints_the_url(self):
         import contextlib
         import io
         from unittest import mock
-        registry, evidence = write_repo(self.dir, [shop('alpha')])
-        url = f'sqlite:///{self.dir / "catalog.db"}'
-        env = {ss.WRITE_ENV: url, ss.READ_ENV: url}
-        err = io.StringIO()
-        with mock.patch.dict(os.environ, env, clear=False), contextlib.redirect_stderr(err), \
-                contextlib.redirect_stdout(io.StringIO()):
-            os.environ.pop('GITHUB_RUN_ID', None)
-            code = ss.main(['import', '--registry', str(registry), '--evidence', str(evidence)])
-        self.assertEqual(code, 1)
-        self.assertIn('--actor', err.getvalue())
+        self.add('alpha')
         out = io.StringIO()
-        with mock.patch.dict(os.environ, env, clear=False), contextlib.redirect_stdout(out):
-            self.assertEqual(ss.main(['import', '--registry', str(registry), '--evidence', str(evidence),
-                                      '--actor', 'github:han33-dotcom', '--commit', 'e' * 40]), 0)
-            self.assertEqual(ss.main(['parity', '--registry', str(registry), '--evidence', str(evidence)]), 0)
+        with mock.patch.dict(os.environ, {ss.READ_ENV: f'sqlite:///{self.dir / "catalog.db"}'}), \
+                contextlib.redirect_stdout(out):
             self.assertEqual(ss.main(['status']), 0)
-        self.assertIn('"live": 1', out.getvalue())
+        self.assertIn('"trial": 1', out.getvalue())
         bad = 'postgresql://shop_writer:s3cret@ep-x.neon.tech/neondb'
         err = io.StringIO()
         with mock.patch.dict(os.environ, {ss.READ_ENV: bad}), contextlib.redirect_stderr(err):
@@ -302,7 +263,7 @@ class SourceSwitch(DirectoryCase):
             shop_dir.source({shop_dir.SOURCE_ENV: 'repo'})
 
     def test_folder_mode_reads_the_named_folder_and_touches_no_database(self):
-        write_repo(self.dir, [shop('alpha')])
+        write_folder(self.dir, [shop('alpha')])
         with self.env(**{shop_dir.SOURCE_ENV: 'folder', shop_dir.DIR_ENV: str(self.dir),
                          ss.READ_ENV: 'postgresql://nowhere/x'}):
             self.assertEqual(shop_dir.ensure_current(force=True), self.dir)
@@ -311,9 +272,10 @@ class SourceSwitch(DirectoryCase):
             shop_dir.directory_dir({shop_dir.SOURCE_ENV: 'folder'})
 
     def test_database_mode_reads_the_database_directory(self):
-        registry, evidence = write_repo(self.dir, [shop('alpha', trial=True), shop('beta', enabled=False)],
-                                        records=[record('alpha')])
-        self.shops.import_repo(registry, evidence, actor=BOT, source_commit=None)
+        self.add('alpha')
+        self.shops.record_admission('alpha', record('alpha'), kind='collect', actor=BOT)
+        self.add('beta')
+        self.shops.apply('beta', to_status='disabled', reason='shop closed', actor=BOT)
         with self.env():
             listed = shop_dir.load()
             self.assertEqual([(s.shop_id, s.trial, s.enabled) for s in listed],
@@ -338,7 +300,7 @@ class SourceSwitch(DirectoryCase):
 
 @unittest.skipUnless(os.environ.get('TEST_DATABASE_URL', '').startswith('postgresql'),
                      'TEST_DATABASE_URL (disposable Postgres, as in CI) not set')
-class PostgresDirectory(Transitions, Import):
+class PostgresDirectory(Transitions, Files):
     url = os.environ.get('TEST_DATABASE_URL')
 
     def setUp(self):

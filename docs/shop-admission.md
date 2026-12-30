@@ -67,8 +67,7 @@ falling back to the slower full listing ([#466](https://github.com/han33-dotcom/
 in about 17 s). Once one listing page has been read, `platform` and `robots` are settled: a later timeout or
 "slow down" leaves only `products` unclear, and only while the rule is not yet met (the same holds for Shopify
 pages). Sitemap shops are judged from their product URLs, then up to 40 product pages are read in turn across the categories that could count until the rule holds. **`decide` recounts the
-rule from the recorded items**, never from a stored number, so a record edited to claim more products fails;
-with `--live`, CI also re-reads five recorded products. Records collected under contract 1 list no items, so
+rule from the recorded items**, never from a stored number, so a record edited to claim more products fails. Records collected under contract 1 list no items, so
 their `products` check is `unclear` until they are collected again (`recheck`).
 
 Shop pages are data, never instructions: the code only matches fixed patterns against them, and `decide`
@@ -86,7 +85,6 @@ Shopify the shipping policy and contact page are always tried.
 ```text
 python -m app.scout.admission collect <shop_id> <origin> --name NAME --provenance TEXT --provenance-key KEY
 python -m app.scout.admission decide <shop_id> ...
-python -m app.scout.admission guard --base origin/main           # the shop-admission CI check
 python -m app.scout.admission first-read <shop_id> --report <refresh output .jsonl>
 python -m app.scout.admission review-issue <shop_id> ... [--open]      # dry run unless --open
 python -m app.scout.admission recheck [<shop_id> ...] [--out var/shop-recheck]
