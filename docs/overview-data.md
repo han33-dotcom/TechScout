@@ -70,7 +70,7 @@ any write method, and the GitHub reader test checks every `gh` call is a GET.
 | `shops[]` | One per directory shop, in directory order: `shop_id`, `name`, `origin`, `platform`, `enabled`, `trial`, `nightly_refresh`, `provenance`, `notes`, and `state` (`live`, `trial` or `disabled`) |
 | `shops[].runs[]` | Per run: `read` (the refresh report: `status`, `reason`, `rows`, `priced`, `partial`, `published` and so on; a missing key was not reported) and `snapshot` (`rows`, `priced`, `fresh`, `fetched_at`; `null` if no file was published) |
 | `shops[].alerts[]` | Health alerts posted by the Catalogue workflow in the window (`check`, `value`, `run_id`). Comments by other authors are not alerts. |
-| `shops[].repair_comments[]` | Repair diagnoses posted on the alert issue |
+| `shops[].repair_comments[]` | Repair diagnoses posted on the alert issue by the workflow's own account |
 | `other_alerts` | Whole-run alerts (`shop_id` null: deadline, budget) and alerts for shops no longer in the directory |
 | `not_in_directory` | Shops the runs recorded that the directory no longer lists |
 

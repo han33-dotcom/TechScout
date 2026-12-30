@@ -50,7 +50,7 @@ from app.scout.catalog_budget import daily_cap
 from app.scout.catalog_health import LABEL as HEALTH_LABEL
 from app.scout.catalog_store import (ENV as CATALOG_ENV, CatalogStore, as_utc, is_fresh, parse_time, redact,
                                      sqlalchemy_url, utcnow)
-from app.scout.repair import MARKER, REPAIR_PREFIX, AlertError, alert_from_comment
+from app.scout.repair import ALERT_AUTHOR, MARKER, REPAIR_PREFIX, AlertError, alert_from_comment
 from app.storage import accounting_entries as entries, accounting_state
 
 LEDGER_URL_ENV, LEDGER_PROJECT_ENV = 'TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT'
@@ -222,7 +222,9 @@ def health_log(github, *, since: datetime, issue: int | None) -> dict:
             a = alert_from_comment(c['body'], c['author'], c['url'])
         except AlertError:
             a = None
-        key = repair_key(c['body']) if a is None and c['body'].startswith(REPAIR_PREFIX) else None
+        # The console links these as the agent's diagnosis, so only the workflows' own account counts.
+        ours = a is None and c['author'] == ALERT_AUTHOR and c['body'].startswith(REPAIR_PREFIX)
+        key = repair_key(c['body']) if ours else None
         if a is not None:
             alerts.append(dict(shop_id=a.shop_id, check=a.check, value=a.value, run_id=a.run_id,
                                posted_at=c['created_at'], url=c['url']))

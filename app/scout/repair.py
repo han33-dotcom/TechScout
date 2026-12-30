@@ -438,9 +438,9 @@ def catalogue_facts(store: CatalogStore | None, alert: Alert, now: datetime) -> 
     else:
         facts['alerted_run'] = None
     history = []
-    for r in store.runs(since=now - timedelta(days=HISTORY_DAYS), limit=14):
+    for r in store.runs(since=now - timedelta(days=HISTORY_DAYS)):   # the reading queue adds a run per shop read
         s = r['shops'].get(shop_id)
-        if s is not None:
+        if s is not None and len(history) < 14:
             history.append(dict(run_id=r['run_id'], started_at=r['started_at'].isoformat(),
                                 **{k: s[k] for k in ('status', 'rows', 'priced', 'reason') if k in s}))
     facts['recent_runs'] = history
@@ -585,13 +585,15 @@ def ledger_stopped(alert: Alert, store: CatalogStore | None) -> bool:
 
 
 def last_good_read(store: CatalogStore | None, alert: Alert, now: datetime) -> dict | None:
-    """The shop's newest successful catalogue read (status ok, rows > 0) in a run other than the alerted one
-    that started in the last RECENT_OK_DAYS days; None when there is none. Failed runs in between do not
-    reset it: a shop refused every night from GitHub keeps its protection until its last good read is
-    RECENT_OK_DAYS old."""
+    """The shop's newest successful catalogue read (status ok, rows > 0) in the last RECENT_OK_DAYS days, the
+    alerted run left out; None when there is none. Failed runs in between do not reset it: a shop refused every
+    night from GitHub keeps its protection until its last good read is RECENT_OK_DAYS old. The database deletes a
+    run after 7 days, but every later run stores the shop's file again with the time it was last read completely,
+    so that time is used when the run itself is gone (its id, mode and trigger are then None)."""
     if store is None or alert.shop_id is None:
         return None
-    for r in store.runs(since=now - timedelta(days=RECENT_OK_DAYS), limit=60):   # newest first
+    since = as_utc(now) - timedelta(days=RECENT_OK_DAYS)
+    for r in store.runs(since=since):   # newest first
         if r['run_id'] == alert.run_id:
             continue
         s = r['shops'].get(alert.shop_id) or {}
@@ -603,7 +605,13 @@ def last_good_read(store: CatalogStore | None, alert: Alert, now: datetime) -> d
         return dict(run_id=r['run_id'], started_at=as_utc(r['started_at']).strftime('%Y-%m-%d %H:%M UTC'),
                     mode=r['mode'], trigger=r['trigger'], rows=rows,
                     priced=priced if isinstance(priced, int) and not isinstance(priced, bool) else None)
-    return None
+    kept = [s for s in store.snapshots(shop_id=alert.shop_id) if s.fetched_at and s.fetched_at >= since
+            and s.row_count > 0 and not (s.fresh and s.run_id == alert.run_id)]
+    if not kept:
+        return None
+    last = max(kept, key=lambda s: s.fetched_at)
+    return dict(run_id=None, started_at=last.fetched_at.strftime('%Y-%m-%d %H:%M UTC'), mode=None, trigger=None,
+                rows=last.row_count, priced=last.priced_count)
 
 
 def disables(changes: list) -> bool:
@@ -625,17 +633,18 @@ def _refused_what(refusal: Refusal, facts: dict, *, short: bool) -> str:
 
 def runner_reason(refusal: Refusal, good: dict, facts: dict) -> str:
     """One line for the outcome and the workflow summary."""
-    return (f"the shop refuses only this runner: it {_refused_what(refusal, facts, short=True)}, but run "
-            f"{good['run_id']} read it ok on {good['started_at'][:10]} ({good['rows']} rows); it must not be "
-            'disabled')
+    read = f"run {good['run_id']} read it ok" if good['run_id'] else 'it was read completely'
+    return (f"the shop refuses only this runner: it {_refused_what(refusal, facts, short=True)}, but {read} on "
+            f"{good['started_at'][:10]} ({good['rows']} rows); it must not be disabled")
 
 
 def runner_diagnosis(refusal: Refusal, good: dict, facts: dict) -> str:
     """The diagnosis code writes for a shop that refuses only this runner (never the model's text)."""
     priced = f", {good['priced']} priced" if good.get('priced') is not None else ''
-    return (f"The shop {_refused_what(refusal, facts, short=False)}, but its catalogue read succeeded in run "
-            f"{good['run_id']} started {good['started_at']} ({good['rows']} rows{priced}; {good['mode']} run, "
-            f"trigger {good['trigger']}). A shop that read fine that recently and now refuses this runner most "
+    rows = f"{good['rows']} rows{priced}"
+    read = (f"in run {good['run_id']} started {good['started_at']} ({rows}; {good['mode']} run, trigger "
+            f"{good['trigger']})" if good['run_id'] else f"on {good['started_at']} ({rows})")
+    return (f"The shop {_refused_what(refusal, facts, short=False)}, but its catalogue read succeeded {read}. A shop that read fine that recently and now refuses this runner most "
             "likely blocks or throttles datacenter addresses, such as GitHub's shared runners. It must not be "
             'disabled. Read it from another address (a team PC or a self-hosted runner) or with the approach '
             "in #354 (slower pacing, or Shopify's agent interface). Never bypass the shop's protection: no "
@@ -768,16 +777,30 @@ def session(provider, budget, alert: Alert, entry: dict, facts: dict, samples: l
 
 
 # ---- validating and applying a registry fix ---------------------------------------------------------
+# Everything GitHub or a browser turns into a link: any scheme in any case, "www." and "//host".
+LINK = re.compile(r'[a-z][a-z0-9+.-]*:[/\\]{2}[^\s)\]]*|\bwww\.[^\s)\]]*|(?<![\w:/\\])[/\\]{2}[^\s)\]]*', re.IGNORECASE)
+CREDIT = re.compile(r'co-authored-by|generated with', re.IGNORECASE)
+
+
+def _own_link(link: str, origin: str) -> bool:
+    try:
+        return link.lower().startswith('https://') and same_site(origin, link)
+    except ValueError:   # a malformed host or port
+        return False
+
+
 def clean_text(text: object, limit: int, origin: str | None = None) -> str:
     """Model or shop text made safe for the registry and GitHub: one line of plain text, no mentions,
-    issue references, HTML, code fences or links off the shop's own site."""
+    issue references, HTML, code fences or Markdown links, and with ``origin`` no address off the shop's own site."""
     text = re.sub(r'\s+', ' ', str(text or '')).strip()
-    text = text.replace('<', '(').replace('>', ')').replace('`', "'").replace('@', '@​')
-    text = re.sub(r'#(?=\d)', '#​', text)
+    while CREDIT.search(text):   # again until none is left: a removal can join the letters around it
+        text = CREDIT.sub('', text)
+    text = text.replace('<', '(').replace('>', ')').replace('`', "'")
     if origin is not None:
-        text = re.sub(r'https?://[^\s)\]]+',
-                      lambda m: m.group(0) if same_site(origin, m.group(0)) else '[link removed]', text)
-    text = re.sub(r'(?i)co-authored-by|generated with', '', text)
+        text = LINK.sub(lambda m: m.group(0) if _own_link(m.group(0), origin) else '[link removed]', text)
+    text = re.sub(r'\](?=[(:\[])', '] ', text)   # "[text](address)" and "[name]: address" are links; with a space they are text
+    text = text.replace('@', '@\u200b')
+    text = re.sub(r'(#|\bGH-)(?=\d)', '\\1\u200b', text, flags=re.IGNORECASE)
     return text[:limit]
 
 
@@ -818,9 +841,9 @@ def validate_changes(entry: dict, changes: list[Change], evidence: Evidence, ale
     if 'platform' in out:
         p = out['platform']
         if p not in shop_dir.PLATFORMS or p == 'unknown':
-            problems.append(f'platform {p!r} is not a known platform')
+            problems.append(f"platform '{clean_text(p, 40, origin)}' is not a known platform")
         elif p != detected:
-            problems.append(f'platform {p!r} is not what detection found in this run ({detected})')
+            problems.append(f"platform '{p}' is not what detection found in this run ({detected})")
     if 'enabled' in out:
         if str(out['enabled']).strip().lower() != 'false':
             problems.append('a repair can only disable a shop; enabling one is an admission decision')
@@ -907,7 +930,7 @@ def _probe_line(p: dict) -> str:
     detail = ', '.join(x for x in (p.get('code'), status) if x)
     result = (f'refused ({detail})' if p['refused'] else f'not read ({detail})' if p.get('code')
               else status or 'no status recorded')
-    return f"- `GET {p['path'][:120]}`: {result}"
+    return f"- `GET {clean_text(p['path'], 120)}`: {result}"
 
 
 def _evidence_lines(evidence: Evidence, cited: list[str], origin: str) -> list[str]:

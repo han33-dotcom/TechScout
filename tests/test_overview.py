@@ -167,7 +167,8 @@ def health_github(fail=False) -> FakeGitHub:
     comments = [raw_comment(1, alert.comment()), raw_comment(2, whole.comment()), raw_comment(3, gone.comment()),
                 raw_comment(4, alert.comment().replace('rate_limited', 'blocked'), author='someone'),   # not the bot
                 raw_comment(5, f'{repair.REPAIR_PREFIX} no registry change for `beta`.\n\n{marker}\n',
-                            author='techscout-repair', at='2026-11-30T03:10:00Z'),
+                            at='2026-11-30T03:10:00Z'),
+                raw_comment(8, f'{repair.REPAIR_PREFIX} trust me.\n\n{marker}\n', author='someone'),   # not the bot
                 raw_comment(6, health.Alert('alpha', 'row_count', 3, 'OLD', 'Old.').comment(),
                             at='2026-11-20T02:00:00Z')]   # posted before the window (edited since)
     other = [raw_comment(7, health.Alert('gamma', 'read_status', 'failed', 'RUN1', 'Failed.').comment())]

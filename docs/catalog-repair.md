@@ -64,7 +64,7 @@ workflow skips cleanly. The agent also checks the lock itself, and does nothing 
 | --- | --- | --- |
 | `platform` | Any known platform except `unknown` | Must equal the platform `shops.detect` found in this run |
 | `enabled` | `false` only | Needs `notes` with the reason; `blocked` requires it |
-| `notes` | One sentence | Plain text; mentions, links off the shop's site and HTML are removed; the date, check and run are added |
+| `notes` | One sentence | Plain text; mentions, Markdown links, addresses off the shop's site and HTML are removed; the date, check and run are added |
 | `feed_url` | An https URL or null | On the shop's own site, allowed by this run's robots.txt, read successfully in this run |
 | `search_url` | An https URL with `{q}` once, or null | On the shop's own site, allowed by this run's robots.txt |
 
@@ -92,7 +92,8 @@ would remove good shops from the catalogue.
 
 **The rule.** A shop whose catalogue read succeeded (status `ok`, rows > 0) in a run that started in the
 last 14 days (`RECENT_OK_DAYS`) is never disabled because it refuses this runner. The alerted run itself
-does not count, and failed runs in between do not reset the 14 days.
+does not count, and failed runs in between do not reset the 14 days. The database deletes a run after 7 days, so an
+older read is taken from the shop's stored file, which keeps the time of its last complete read.
 
 1. **Before the model.** The model is not asked when all three of these hold:
    - the alert is about a failed read. That is a `read_status` of `failed`, `rate_limited`, `blocked` or
@@ -118,7 +119,7 @@ does not count, and failed runs in between do not reset the 14 days.
 
 **What the diagnosis tells the reviewer.** It is written by code, not by the model. It says:
 - how many of the repair's reads the shop refused, and how (for example HTTP 403);
-- the last successful read: run id, start time, rows and priced rows, and the run's mode and trigger;
+- the last successful read: its time, rows and priced rows, and the run's id, mode and trigger while the run is kept;
 - that the shop most likely blocks or throttles datacenter addresses, and that it must not be disabled;
 - the fix: read it from another address (a team PC or a self-hosted runner) or with the approach in [#354](https://github.com/han33-dotcom/TechScout/issues/354)
   (slower pacing, Shopify's agent interface);
@@ -203,8 +204,7 @@ database for a development dry run.
   detects as its platform. The agent can disable it with a reason, but cannot mark it `blocked`.
 - **Where a run was made is not recorded.** A catalogue run stores its mode and trigger, but not
   whether it ran on GitHub or a team PC. The "refuses only GitHub" rule therefore relies on a recent
-  successful read from anywhere, and the diagnosis names that run rather than the machine. The catalogue
-  database keeps 7 days of runs (plus pinned runs), so in practice the 14-day window covers what is kept.
+  successful read from anywhere, and the diagnosis names that run rather than the machine.
   Without the catalogue database (`--no-catalogue`), the rule cannot apply.
 - **A shop that blocks everyone** but read fine within the last 14 days gets diagnoses, not a disable,
   until its last successful read is 14 days old. A person can disable it sooner.
