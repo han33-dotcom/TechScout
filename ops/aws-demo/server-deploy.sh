@@ -25,8 +25,7 @@ aws ssm get-parameters-by-path --region "$REGION" --path /techscout-demo/ --with
 for name in TECHSCOUT_DEMO_PASSCODE OPENROUTER_API_KEY; do
   grep -q "^$name=" "$STATE/demo.env.new" || { echo "missing secret: $name" >&2; rm -f "$STATE/demo.env.new"; exit 1; }
 done
-# TECHSCOUT_DAY_USD=10: the page's spending cap per UTC day, raised from USD 5 while the project is graded
-# (#609, Hasan's request). Delete the line after the session to go back to USD 5; the key's own limit still applies.
+# TECHSCOUT_DAY_USD=10: the page's spending cap per UTC day while the project was graded (#609). The default is USD 5.
 cat >> "$STATE/demo.env.new" <<EOF
 TECHSCOUT_DEMO_BIND=0.0.0.0
 PORT=8080

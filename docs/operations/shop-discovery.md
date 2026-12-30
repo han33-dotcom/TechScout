@@ -51,7 +51,7 @@ Code: [`app/shops/discovery.py`](../../app/shops/discovery.py). Sources and quer
 | Mobolist | `mobolist` | disabled: `mobolist.com` redirects to a phone specification site with no store list | — |
 | Brand reseller pages | `brand` | one config entry per reviewed "where to buy" page (URL and pattern) | none reviewed yet |
 | Certificate-transparency logs | `crtsh` | crt.sh JSON for shop-like `.lb` names, through SafeWeb | **refused**: crt.sh's robots.txt disallows every path, so the reader does not use it |
-| Team suggestions | `team` | open issues labelled `shop-suggestion` ([template](../../.github/ISSUE_TEMPLATE/shop-suggestion.yml)); only web addresses are taken | — |
+| Team suggestions | `team` | open issues labelled `shop-suggestion`; only web addresses are taken | — |
 | Brave Search | `brave` | main web index; queries by category and city in English, Arabic and Arabizi | key set; USD 0.005 a search |
 | SerpAPI | `serpapi_maps`, `serpapi_google` | Google Maps (stores' own websites) and a few high-value Google queries | free plan: 250 a month |
 
