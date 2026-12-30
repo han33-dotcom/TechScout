@@ -109,7 +109,7 @@ Read more: [final report](docs/report.md) · [all evaluations](acceptance/scout/
 | --- | --- |
 | [`app/agentic`](app/agentic/README.md) | The final engine: the model's loop, its tools and the checker |
 | [`app/scout`](app/scout) | The web page, shop reader, catalogue and shop admission |
-| `app` (other files), [`migrations`](migrations) | Spending ledger, model calls and storage |
+| `app` (other files) | Spending ledger and model calls |
 | [`tests`](tests) | About 1,570 offline tests on made-up shops |
 | [`acceptance`](acceptance/scout/README.md), [`eval`](eval/README.md) | Evaluation requests, records and grades, and the scripts behind them |
 | [`docs`](docs/README.md) | Design, security, failure handling and [how it was deployed](docs/deployment.md) |

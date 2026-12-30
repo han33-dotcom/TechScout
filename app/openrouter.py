@@ -1,9 +1,7 @@
-"""Optional OpenRouter gateway adapter behind the ModelProvider interface (T53, #89).
+"""One model call through OpenRouter, metered in the shared ledger.
 
-The buyer worker (app.inference, #75) builds it for every model-driven role from an
-explicit runtime configuration. The main evaluation uses its own frozen route. Nothing selects this adapter
-automatically: it exists only when a configuration enables it and the backend supplies
-OPENROUTER_API_KEY; the caller then passes it to a role as its ``provider``.
+The repair agent and the evaluation's graders use it; the engine sends its own requests (app.scout.agentic_turns).
+It exists only when a configuration enables it and the backend supplies OPENROUTER_API_KEY.
 
 Every attempt is pinned to one configured model ID and one approved serving
 provider, with OpenRouter's own provider and model fallbacks disabled. A fallback
@@ -302,7 +300,7 @@ def _failure(exc, rec):
 
 
 class OpenRouterProvider:
-    """ModelProvider over OpenRouter chat completions, built only on explicit opt-in."""
+    """Structured answers over OpenRouter chat completions, built only on explicit opt-in."""
     name = 'openrouter'
 
     def __init__(self, config=None, *, api_key=None, client=None, transport=None):
@@ -312,7 +310,7 @@ class OpenRouterProvider:
         # Re-validate: model_copy(update=...) would otherwise skip the pinning and allowlist rules.
         self.settings = OpenRouterConfig.model_validate(config.model_dump())
         if not self.settings.enabled:
-            raise ProviderUnavailable('OpenRouter is disabled; direct OpenAI remains the default provider')
+            raise ProviderUnavailable('OpenRouter is disabled in this configuration')
         if client is None:
             key = api_key if api_key is not None else os.environ.get('OPENROUTER_API_KEY')
             if not isinstance(key, str) or not key.strip():
@@ -322,7 +320,8 @@ class OpenRouterProvider:
             def client(payload, read_seconds=None):
                 return post_json(endpoint, key, payload, transport=transport, seconds=read_seconds or seconds,
                                  headers={'X-OpenRouter-Metadata': 'enabled'}, parse_float=Decimal)
-        self._timed_client = client is None or getattr(client, 'accepts_read_seconds', False)
+            client.accepts_read_seconds = True
+        self._timed_client = getattr(client, 'accepts_read_seconds', False)
         self._client = client
         self.fingerprint = route_fingerprint(self.settings)
 

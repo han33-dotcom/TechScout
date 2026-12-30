@@ -5,19 +5,17 @@ import multiprocessing
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import threading
 import unittest
 from unittest.mock import patch
 
-from app.accounting import Ledger, Charge, BudgetDenied, LIMITS
+from app.accounting import Ledger, Charge, BudgetDenied, LIMITS, ShopLimits
 from app.ledger_storage import Records
-from app.contracts import SourceLimits
 from app.storage import Storage
-from test_storage import migrate
+from ledger_database import drop_ledger, empty_ledger
 
 D = Decimal
 START = datetime(2026, 11, 16, 12, tzinfo=timezone.utc)
-LIMIT = SourceLimits(requests_per_minute=6, concurrency=1, max_requests_per_run=4)
+LIMIT = ShopLimits(requests_per_minute=6, concurrency=1, max_requests_per_run=4)
 
 
 def contender(args):
@@ -41,10 +39,9 @@ class AccountingTests(unittest.TestCase):
     def setUp(self):
         self.tmp = self.enterContext(TemporaryDirectory())
         self.url = os.environ.get('TEST_DATABASE_URL') or f'sqlite:///{Path(self.tmp) / "ledger.db"}'
-        migrate(self.url, 'base')
-        migrate(self.url)
-        self.storage = Storage(self.url, Path(self.tmp) / 'evidence')
-        self.addCleanup(migrate, self.url, 'base')
+        empty_ledger(self.url)
+        self.storage = Storage(self.url)
+        self.addCleanup(drop_ledger, self.url)
         self.addCleanup(self.storage.engine.dispose)
         self.now = START
         self.ledger = Ledger(self.storage, 'test-campaign', fixture=True, clock=lambda: self.now)
@@ -67,7 +64,7 @@ class AccountingTests(unittest.TestCase):
         with self.ledger._transaction() as (state, _):
             state['attempts'][attempt.token]['landing_source'] = 'destination'
         ahmad = self.ledger.open_job('other-client', 'bootstrap')
-        tight = SourceLimits(requests_per_minute=1, concurrency=1, max_requests_per_run=1)
+        tight = ShopLimits(requests_per_minute=1, concurrency=1, max_requests_per_run=1)
         for delay in (0, 61):
             self.now = START + timedelta(seconds=delay)
             with self.assertRaisesRegex(BudgetDenied, 'Shared source workload'):
@@ -262,7 +259,7 @@ class AccountingTests(unittest.TestCase):
         with self.assertRaises(BudgetDenied):
             self.ledger.open_job('source','bootstrap').reserve('retrieval', Charge(D(0)), 1, source='same', limits=LIMIT)
         other = self.ledger.open_job('other', 'bootstrap')
-        tight = SourceLimits(requests_per_minute=1, concurrency=1, max_requests_per_run=4)
+        tight = ShopLimits(requests_per_minute=1, concurrency=1, max_requests_per_run=4)
         a = other.reserve('retrieval', Charge(D(0)), 1, source='same', limits=tight)
         a.dispatch()
         a.complete(D(0), .1)

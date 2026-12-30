@@ -5,18 +5,32 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from pydantic import ValidationError
 from sqlalchemy import inspect, update
 
 from app.accounting import BudgetDenied, Charge, Ledger
 from app.accounting_admin import initialize, reconcile
+from app.contracts import Amount, Model
 from app.storage import Storage, accounting_entries, accounting_state
+
+
+class BaseTypesTests(unittest.TestCase):
+    def test_money_is_exact_and_settings_refuse_unknown_keys(self):
+        class Price(Model):
+            usd: Amount
+        self.assertEqual(Price(usd='0.10').usd, Decimal('0.10'))
+        for bad in (0.1, True, 'NaN', 'Infinity', '-1', 'free'):
+            with self.subTest(bad), self.assertRaises(ValidationError):
+                Price(usd=bad)
+        with self.assertRaises(ValidationError):
+            Price(usd='1', extra=1)
 
 
 class LedgerAdministrationTests(unittest.TestCase):
     def setUp(self):
         self.tmp = self.enterContext(TemporaryDirectory())
         self.url = f'sqlite:///{Path(self.tmp) / "accounting.db"}'
-        self.storage = Storage(self.url, Path(self.tmp) / 'evidence')
+        self.storage = Storage(self.url)
         self.addCleanup(self.storage.engine.dispose)
         self.ledger = Ledger(self.storage, 'campaign', fixture=True)
         initialize(self.ledger)
@@ -69,7 +83,7 @@ class LedgerAdministrationTests(unittest.TestCase):
 
     def test_replay_in_another_connection_preserves_history_without_double_charge(self):
         reconcile(self.ledger, self.receipt)
-        other_storage = Storage(self.url, Path(self.tmp) / 'other-evidence')
+        other_storage = Storage(self.url)
         self.addCleanup(other_storage.engine.dispose)
         other = Ledger(other_storage, 'campaign', fixture=True)
         reconcile(other, deepcopy(self.receipt))

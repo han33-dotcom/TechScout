@@ -10,23 +10,28 @@ from app.storage import accounting_entries as entries, accounting_state
 from app.ledger_storage import migrate_rows
 
 
+def create_tables(db, expected_project=None):
+    """The two ledger tables, their header row and any index added since; existing state is never touched."""
+    existed = inspect(db).has_table(accounting_state.name)
+    accounting_state.create(db, checkfirst=True)
+    if db.execute(select(accounting_state.c.id).where(accounting_state.c.id == 1)).first() is None:
+        if existed:
+            raise BudgetDenied('Existing ledger has no state row; restore/reconcile it instead of resetting')
+        db.execute(insert(accounting_state).values(id=1, payload={'project': None}))
+    try:
+        migrate_rows(db, expected_project=expected_project)
+    except ValueError as exc:
+        raise BudgetDenied(str(exc)) from exc
+    for index in entries.indexes:   # indexes added after a dedicated ledger was created
+        index.create(db, checkfirst=True)
+
+
 def initialize(ledger):
     """Create only the accounting schema, preserving existing campaign state."""
     with ledger.storage.engine.begin() as db:
         if db.dialect.name == 'postgresql':
             db.execute(text('SELECT pg_advisory_xact_lock(718503125)'))
-        existed = inspect(db).has_table(accounting_state.name)
-        accounting_state.create(db, checkfirst=True)
-        if db.execute(select(accounting_state.c.id).where(accounting_state.c.id == 1)).first() is None:
-            if existed:
-                raise BudgetDenied('Existing ledger has no state row; restore/reconcile it instead of resetting')
-            db.execute(insert(accounting_state).values(id=1, payload={'project': None}))
-        try:
-            migrate_rows(db, expected_project=ledger.project)
-        except ValueError as exc:
-            raise BudgetDenied(str(exc)) from exc
-        for index in entries.indexes:   # indexes added after a dedicated ledger was created (0013)
-            index.create(db, checkfirst=True)
+        create_tables(db, expected_project=ledger.project)
     ledger.provision()
 
 

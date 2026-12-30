@@ -1,10 +1,12 @@
 # OpenRouter adapter
 
-The product builds its model calls from the pinned runtime route in [app/inference.py](../app/inference.py).
+The repair agent and the evaluation's graders call models through [`app/openrouter.py`](../app/openrouter.py). The engine
+sends its own requests ([`agentic_turns.py`](../app/scout/agentic_turns.py)). The repair agent's route is pinned in
+`var/inference.json` ([`app/inference.py`](../app/inference.py)).
 
 ## Off by default
 
-`load_openrouter_config()` without a path returns a disabled standalone configuration. The [evaluation configuration](../config/evaluation.json) records the study route. Constructing the provider raises
+`load_openrouter_config()` without a path returns a disabled configuration. Constructing the provider raises
 `ProviderUnavailable` (no request, no reservation) when:
 
 - the configuration does not set `"enabled": true`; or
@@ -18,7 +20,7 @@ text is never copied. It is sent only to the code-owned endpoint allowlist:
 `eu.`/`us.` regional hosts for accounts that have them.
 
 To use it, put a configuration file outside git (for example `var/openrouter.json`;
-`var/` is ignored), then pass the provider to a role explicitly:
+`var/` is ignored), then build the provider explicitly:
 
 ```python
 from app.openrouter import OpenRouterProvider, load_openrouter_config

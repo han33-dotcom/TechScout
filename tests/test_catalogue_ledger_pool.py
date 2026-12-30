@@ -20,12 +20,12 @@ from unittest import mock
 from sqlalchemy import create_engine, event
 from sqlalchemy.exc import TimeoutError as PoolTimeout
 
-from app.accounting import Ledger, ShopLimits, iso_week
+from app.accounting import Ledger, iso_week, ShopLimits
 from app.scout import catalog_refresh as cr
 from app.scout.shops import Shop
 from app.storage import Storage
 from test_scout_catalog_refresh import Clock
-from test_storage import migrate
+from ledger_database import drop_ledger, empty_ledger
 
 START = datetime(2026, 11, 30, 10, 56, tzinfo=timezone.utc)
 THREADS = 12
@@ -40,10 +40,9 @@ class CrowdedPoolCase(unittest.TestCase):
     def setUp(self):
         self.tmp = self.enterContext(TemporaryDirectory())
         self.url = os.environ.get('TEST_DATABASE_URL') or f'sqlite:///{Path(self.tmp) / "ledger.db"}'
-        migrate(self.url, 'base')
-        migrate(self.url)
-        self.addCleanup(migrate, self.url, 'base')
-        storage = Storage(self.url, Path(self.tmp) / 'evidence')
+        empty_ledger(self.url)
+        self.addCleanup(drop_ledger, self.url)
+        storage = Storage(self.url)
         storage.engine.dispose()
         storage.engine = create_engine(self.url, future=True, **POOL)   # the small, crowded pool
         self.addCleanup(storage.engine.dispose)

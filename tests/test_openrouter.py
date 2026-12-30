@@ -24,7 +24,7 @@ from app.model_provider import JobBudget
 from app.openrouter import (ENDPOINTS, OpenRouterConfig, OpenRouterProvider, ProviderUnavailable,
                             load_openrouter_config, route_fingerprint)
 from app.provider_http import post_json
-from test_storage import temporary_storage
+from ledger_database import temporary_storage
 
 ROOT = Path(__file__).resolve().parents[1]
 KEY = 'sk-or-v1-synthetic-test-key-0000'
@@ -130,7 +130,7 @@ class OpenRouterTests(unittest.TestCase):
 
     # Off by default, keys and configuration
 
-    def test_explicit_evaluation_route(self):
+    def test_it_is_off_unless_a_configuration_enables_it(self):
         settings = load_openrouter_config()
         self.assertFalse(settings.enabled)
         with patch.dict('os.environ', {'OPENROUTER_API_KEY': KEY}, clear=True):
@@ -140,9 +140,19 @@ class OpenRouterTests(unittest.TestCase):
             self.assertNotIn(KEY, str(raised.exception))
             with self.assertRaises(ProviderUnavailable):
                 OpenRouterProvider(settings, client=lambda payload: reply())
-        raw = json.loads((ROOT / 'config' / 'evaluation.json').read_text(encoding='utf-8'))
-        self.assertEqual(raw['model_provider']['provider'], 'openai')
-        self.assertEqual(raw['evaluation_inference']['route']['model'], 'openai/gpt-6.1-sol')
+
+    def test_a_calls_own_time_limit_reaches_the_request(self):
+        allowed = []
+
+        def handler(request):
+            allowed.append(request.extensions['timeout']['read'])
+            return httpx2.Response(500, json={})
+        provider = OpenRouterProvider(config(), api_key=KEY, transport=httpx2.MockTransport(handler))
+        for seconds in (None, 45):
+            provider.generate('answer', {}, Answer, budget=JobBudget(self.ledger.open_job(f'limit-{seconds}')),
+                              timeout_seconds=seconds)
+        self.assertLess(allowed[0], 12)                 # the configured 10 s
+        self.assertGreater(allowed[1], 44)              # it stopped at the configured limit before 30 Dec 2026
 
     def test_enabled_adapter_needs_a_backend_key(self):
         with patch.dict('os.environ', {'OPENAI_API_KEY': 'synthetic-openai-key'}, clear=True):
@@ -209,7 +219,7 @@ class OpenRouterTests(unittest.TestCase):
             path.write_text(json.dumps({'openrouter': config().model_dump(mode='json')}), encoding='utf-8')
             self.assertEqual(load_openrouter_config(path), config())
         with self.assertRaisesRegex(ProviderUnavailable, 'no openrouter section'):
-            load_openrouter_config(ROOT / 'config' / 'evaluation.json')
+            load_openrouter_config(ROOT / 'config' / 'inference.example.json')
 
     # Request shape: explicit model, pinned provider, no gateway fallbacks or tools
 
