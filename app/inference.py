@@ -1,7 +1,7 @@
 """Runtime model inference: the one pinned OpenRouter route.
 
 The configuration lives outside git (``var/inference.json`` by default, or the path in TECHSCOUT_INFERENCE_CONFIG)
-and is separate from the evaluation configuration (config/evaluation.json). The route cannot name a fallback. A missing
+and cannot name a fallback route. A missing
 configuration or price fails explicitly with InferenceUnavailable before anything is reserved or sent. The key is read
 from the backend environment only.
 """
