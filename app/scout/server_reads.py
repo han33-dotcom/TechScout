@@ -9,8 +9,7 @@ the admission check. What runs on the server:
 2. the nightly read of the shops marked ``"github_blocked": true`` (one step of ``catalog.yml``);
 3. discovery's admission reads of candidate shops (``shop-discovery.yml``);
 4. any catalogue read of named registry shops (``catalogue-start`` / ``catalogue-collect``), for other
-   workflows;
-5. the Shopify ``/products.json`` probe (``shopify-probe.yml`` with ``where: server``).
+   workflows.
 
 Shopify shops read on the server use the cheap ``/products.json`` listing (250 products a request) and fall
 back to per-product reads if Shopify refuses its first page (``catalog_refresh``, ``shopify_listing``).
@@ -35,7 +34,6 @@ GitHub side:
                                      [--hours H] [--max-pages N] [--product-reads]
     python -m app.scout.server_reads catalogue-collect JOB --shops ID,ID --catalog DIR --report FILE
                                      [--wait-minutes N]
-    python -m app.scout.server_reads shopify-probe ID [ID ...]   1-4 Shopify shops, read from the server
 Server side (inside the demo image, started by server-read.sh):
     python -m app.scout.server_reads job <spec>
 """
@@ -79,8 +77,6 @@ JOB_GRACE_S = 60                          # a catalogue job stops reading this l
 NIGHTLY_MAX = timedelta(hours=2, minutes=30)
 COLLECT_MAX = timedelta(minutes=20)
 CATALOGUE_MAX = timedelta(hours=4)        # a generic catalogue job; always cut at 06:00 Beirut as well
-PROBE_MAX = timedelta(minutes=20)
-PROBE_SHOPS = 4
 
 NOT_A_TRY = {'budget', 'stopped', 'out_of_time'}   # the ledger, a lock or our own time limit, not the shop
 SPEC_MAX = 16_000                         # characters of base64 in one SSM command
@@ -637,93 +633,6 @@ def run_admit(sid: str, *, live: bool, github, runner, work: Path, writer=None) 
     return 0
 
 
-def probe_shopify(shops: list, *, booker, web_factory: Callable | None = None, threads: bool = True) -> list[dict]:
-    """Does Shopify throttle this address on ``/products.json``? The catalogue's own pace: one shop at a time,
-    pages 1-2, 2 s apart; then every shop at once, pages 3-5, 2 s apart per shop (what a nightly run with several
-    Shopify shops does). About five requests per shop, booked and read through SafeWeb. One record per request
-    (status, Retry-After; never page bodies) and one per page outcome."""
-    from concurrent.futures import ThreadPoolExecutor
-    import threading
-    import httpx2
-    from app.scout.storefronts import Shopify
-    from app.scout.web import FetchError, SafeWeb
-    records: list[dict] = []
-    lock = threading.Lock()
-    phase = threading.local()
-
-    def add(entry):
-        with lock:
-            records.append(entry)
-
-    class Recording(httpx2.BaseTransport):
-        def __init__(self, inner):
-            self.inner = inner
-
-        def handle_request(self, request):
-            started = time.monotonic()
-            entry = dict(kind='request', phase=getattr(phase, 'name', None), host=request.url.host,
-                         path=request.url.raw_path.decode('ascii', 'replace')[:80])
-            try:
-                response = self.inner.handle_request(request)
-            except Exception as exc:  # noqa: BLE001 - recorded, then raised as before
-                add(dict(entry, status=type(exc).__name__, ms=round((time.monotonic() - started) * 1000)))
-                raise
-            add(dict(entry, status=response.status_code, ms=round((time.monotonic() - started) * 1000),
-                     retry_after=(response.headers.get('retry-after') or '')[:20] or None))
-            return response
-
-        def close(self):
-            self.inner.close()
-
-    class RecordingWeb(SafeWeb):
-        def _client(self, address):
-            return Recording(super()._client(address))
-
-    web = (web_factory or (lambda: RecordingWeb(min_interval_s=2.0, per_host_cap=20, run_cap=100,
-                                                max_bytes=40 * 1024 * 1024, booker=booker)))()
-
-    def page(shop, step, page_no):
-        phase.name = step
-        try:
-            raw = Shopify(web, shop).catalog_page(page_no)
-            outcome = f'ok ({len(raw)} products)'
-        except FetchError as exc:
-            asked = getattr(exc, 'retry_after', None)
-            outcome = exc.code + (f' (Retry-After {asked:g} s)' if asked else '')
-        add(dict(kind='outcome', shop=shop.shop_id, phase=step, page=page_no, outcome=outcome))
-
-    for shop in shops:
-        for page_no in (1, 2):
-            page(shop, 'serial', page_no)
-
-    def parallel(shop):
-        for page_no in (3, 4, 5):
-            page(shop, 'parallel', page_no)
-    if threads:
-        with ThreadPoolExecutor(max_workers=len(shops)) as pool:
-            list(pool.map(parallel, shops))
-    else:
-        for shop in shops:
-            parallel(shop)
-    return records
-
-
-def probe_summary(records: list[dict]) -> str:
-    outcomes = [r for r in records if r.get('kind') == 'outcome']
-    refused = [r for r in outcomes if not str(r['outcome']).startswith('ok')]
-    statuses: dict[str, int] = {}
-    for r in records:
-        if r.get('kind') == 'request':
-            statuses[str(r.get('status'))] = statuses.get(str(r.get('status')), 0) + 1
-    verdict = ('not throttled: every /products.json page was served' if outcomes and not refused else
-               f'throttled or refused: {len(refused)} of {len(outcomes)} pages')
-    lines = [f'Shopify /products.json from the demo server: {verdict}',
-             'HTTP statuses: ' + (', '.join(f'{k} x{v}' for k, v in sorted(statuses.items())) or 'none'),
-             '', '| Shop | Phase | Page | Outcome |', '|---|---|---:|---|']
-    lines += [f"| {r['shop']} | {r['phase']} | {r['page']} | {r['outcome']} |" for r in outcomes]
-    return '\n'.join(lines)
-
-
 # ---- inside the demo image on the server ----------------------------------------------------------------
 def shop_from_entry(entry: dict):
     shop = shop_dir.Shop(**{k: v for k, v in entry.items() if k in shop_dir.Shop.__dataclass_fields__})
@@ -802,20 +711,6 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
             booking.close()
             (out / 'report.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in lines),
                                               encoding='utf-8')
-        return 0
-    if kind == 'shopify-probe':
-        shops = [shop_from_entry(e) for e in spec['shops']]
-        if not 1 <= len(shops) <= PROBE_SHOPS or any(s.platform != 'shopify' for s in shops):
-            raise ValueError('bad probe')
-        booking = LedgerBooking(open_ledger(), f'probe-532-{stamp}', shops, catch_up=False,
-                                lock_check=active_eval_lock)
-        try:
-            records = probe_shopify(shops, booker=booking)
-        finally:
-            booking.close()
-        (out / 'probe.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in records),
-                                         encoding='utf-8')
-        print(probe_summary(records), file=sys.stderr)
         return 0
     if kind == 'collect':
         from app.scout import discovery
@@ -901,31 +796,6 @@ def main(argv: list[str]) -> int:
             return 1
         merged = merge_nightly(out, Path(catalog), Path(report), ids)
         print(f'merged from the demo server: {", ".join(merged) or "none"}')
-        return 0
-    if cmd == 'shopify-probe':
-        known = {e.get('shop_id'): e for e in adm.load_registry()
-                 if e.get('enabled', True) is not False and e.get('platform') == 'shopify'}
-        if not 1 <= len(args) <= PROBE_SHOPS or len(set(args)) != len(args) or any(a not in known for a in args):
-            print(f'give 1-{PROBE_SHOPS} enabled Shopify shop ids', file=sys.stderr)
-            return 2
-        reason = current_guard(now)
-        if reason:
-            print(f'not now: {reason}')
-            return NOT_NOW
-        out = ROOT / 'var' / 'server-reads' / 'probe'
-        seconds = int(min(night_left(now), PROBE_MAX).total_seconds())
-        code = ServerRunner().run_job(dict(job='shopify-probe', shops=[known[a] for a in args]), seconds=seconds,
-                                      out_dir=out)
-        path = out / 'out' / 'probe.jsonl'
-        if code != 0 or not path.is_file():
-            print(f'::error::the probe ended with exit {code}')
-            return 1
-        records = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
-        text = probe_summary(records)
-        print(text)
-        if os.environ.get('GITHUB_STEP_SUMMARY'):
-            with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
-                f.write(f'## Shopify probe from the demo server\n\n{text}\n')
         return 0
     if cmd == 'nightly-start':
         run_id = adm._opt(args, '--run')
