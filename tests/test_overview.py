@@ -131,20 +131,13 @@ def raw_comment(n, body, author='github-actions[bot]', at='2026-11-30T02:24:52Z'
                 html_url=f'https://github.com/o/r/issues/318#issuecomment-{n}')
 
 
-def raw_pull(number, head, body=''):
-    return dict(number=number, title=f'PR {number}', body=body, html_url=f'https://github.com/o/r/pull/{number}',
-                head=dict(ref=head), draft=False, user=dict(login='github-actions[bot]'),
-                created_at='2026-11-30T03:00:00Z')
-
-
 class FakeGitHub:
     """Stands in for ``GitHubReader``: reads only. Any other call (a comment, a pull request, a label) is a
     write and raises ``WriteAttempted``."""
 
-    def __init__(self, issues=(), comments=None, pulls=(), fail=False):
+    def __init__(self, issues=(), comments=None, fail=False):
         self.issues_ = [ov.issue_record(i) for i in issues]
         self.comments_ = {n: [ov.comment_record(c) for c in rows] for n, rows in (comments or {}).items()}
-        self.pulls_ = [ov.pull_record(p) for p in pulls]
         self.fail, self.calls = fail, []
 
     def _read(self, *call):
@@ -160,16 +153,12 @@ class FakeGitHub:
         self._read('comments', number)
         return list(self.comments_.get(number, []))   # only that issue's comments
 
-    def pulls(self, state='open'):
-        self._read('pulls', state)
-        return list(self.pulls_)
-
     def __getattr__(self, name):
         raise WriteAttempted(f'GitHub call {name} is not a read')
 
 
 def health_github(fail=False) -> FakeGitHub:
-    """The alert log (#318) in the real comment format, a repair comment and repair pull requests. Issue 999 is
+    """The alert log (#318) in the real comment format, a repair comment. Issue 999 is
     another alert issue, with one alert of its own."""
     alert = health.Alert('beta', 'read_status', 'rate_limited', 'RUN2', 'The shop ended the run rate limited.')
     whole = health.Alert(None, 'run_deadline', 'unfinished', 'RUN2', 'Late.')
@@ -181,12 +170,9 @@ def health_github(fail=False) -> FakeGitHub:
                             author='techscout-repair', at='2026-11-30T03:10:00Z'),
                 raw_comment(6, health.Alert('alpha', 'row_count', 3, 'OLD', 'Old.').comment(),
                             at='2026-11-20T02:00:00Z')]   # posted before the window (edited since)
-    pulls = [raw_pull(400, 'repair/beta-read_status-RUN2', body=f'## Task\n\n{marker}\n'),
-             raw_pull(401, 'repair/alpha-row_count-norun'),           # no marker: read from the branch name
-             raw_pull(402, 'ahmad/367-read-only-data')]                # not a repair
     other = [raw_comment(7, health.Alert('gamma', 'read_status', 'failed', 'RUN1', 'Failed.').comment())]
     return FakeGitHub(issues=[raw_issue(318, 'Catalogue: nightly health alert log', label='catalogue-health')],
-                      comments={318: comments, 999: other}, pulls=pulls, fail=fail)
+                      comments={318: comments, 999: other}, fail=fail)
 
 
 # ---- catalogue -----------------------------------------------------------------------------------------
@@ -232,17 +218,6 @@ class CatalogueCase(unittest.TestCase):
         return ov.catalogue_view(DIRECTORY, self.store if store == 'default' else store, github or health_github(),
                                  now=NOW, **kw)
 
-    def search(self, **kw):
-        return ov.search_products(ov.latest_files(self.store, DIRECTORY), now=NOW, **kw)
-
-    def local_folder(self) -> Path:
-        """The latest catalogue fetched into a local folder, as ``catalog_store fetch`` does before a run."""
-        folder = self.tmp / 'local'
-        writer = cs.CatalogStore(f'sqlite:///{self.db}')
-        self.addCleanup(writer.engine.dispose)
-        writer.fetch(folder, only={'alpha', 'beta', 'delta'})
-        return folder
-
 
 class CatalogueViewTests(CatalogueCase):
     def test_every_directory_shop_with_its_flags_and_the_runs_and_snapshots_of_the_last_7_days(self):
@@ -271,19 +246,15 @@ class CatalogueViewTests(CatalogueCase):
         self.assertEqual(dict(active=False), view['evaluation_lock'])
         self.assertEqual([], view['not_in_directory'])
 
-    def test_alerts_repair_pull_requests_and_repair_comments_are_matched_to_their_shop(self):
+    def test_alerts_and_repair_comments_are_matched_to_their_shop(self):
         view = self.view()
         shops = {s['shop_id']: s for s in view['shops']}
         self.assertEqual(dict(number=318, url='https://github.com/o/r/issues/318'), view['health_issue'])
         beta = shops['beta']
         self.assertEqual([('read_status', 'rate_limited', 'RUN2')],   # the comment by a person is not an alert
                          [(a['check'], a['value'], a['run_id']) for a in beta['alerts']])
-        pr = beta['repair_pull_requests']
-        self.assertEqual([(400, 'read_status', 'RUN2')], [(p['number'], p['check'], p['run_id']) for p in pr])
         self.assertEqual(['https://github.com/o/r/issues/318#issuecomment-5'],
                          [c['url'] for c in beta['repair_comments']])
-        alpha_pr = shops['alpha']['repair_pull_requests']
-        self.assertEqual([(401, 'row_count', None)], [(p['number'], p['check'], p['run_id']) for p in alpha_pr])
         self.assertEqual([], shops['gamma']['alerts'])   # read, and there were none
         self.assertEqual([], shops['alpha']['alerts'])   # its only alert was posted before the window
         self.assertEqual({None, 'retired_shop'}, {a['shop_id'] for a in view['other_alerts']})
@@ -313,7 +284,7 @@ class CatalogueViewTests(CatalogueCase):
         for key in ('runs', 'evaluation_lock', 'health_issue', 'other_alerts', 'not_in_directory'):
             self.assertIsNone(view[key], key)
         for shop in view['shops']:
-            for key in ('runs', 'alerts', 'repair_pull_requests', 'repair_comments'):
+            for key in ('runs', 'alerts', 'repair_comments'):
                 self.assertIsNone(shop[key], key)   # unknown, never an empty list
         self.assertTrue(any('TECHSCOUT_CATALOG_URL' in e for e in view['errors']), view['errors'])
         self.assertIn('github: the gh command is not installed', view['errors'])
@@ -330,44 +301,6 @@ class CatalogueViewTests(CatalogueCase):
 
     def test_views_are_plain_json_with_utc_times(self):
         assert_plain(self, self.view(), at_least=20)
-        assert_plain(self, self.search(), at_least=12)
-
-
-class ProductSearchTests(CatalogueCase):
-    def test_the_latest_snapshot_of_each_enabled_shop_is_searched_by_title_words(self):
-        found = self.search(title='iphone 15')
-        self.assertEqual([], found['errors'])
-        self.assertEqual(3, found['snapshots'])   # gamma is disabled
-        self.assertEqual(['iPhone 15 128GB', 'Apple iPhone 15 128GB Black', 'Apple iPhone 15 Pro 256GB'],
-                         [p['title'] for p in found['products']])   # by currency, then cheapest first
-        top = found['products'][1]
-        self.assertEqual(('799.00', 'USD', True, 'new'),
-                         (top['price'], top['currency'], top['in_stock'], top['condition']))
-        self.assertEqual(dict(run_id=self.run2, fetched_at=RUN2_AT.isoformat()), top['snapshot'])
-
-    def test_price_currency_shop_and_stock_filters(self):
-        cheap = self.search(min_price=Decimal('500'), max_price=Decimal('1000'), currency='usd')
-        self.assertEqual(['Dell U2723QE monitor', 'Apple iPhone 15 128GB Black'],
-                         [p['title'] for p in cheap['products']])
-        self.assertEqual(('500', '1000'), (cheap['query']['min_price'], cheap['query']['max_price']))
-        self.assertEqual(['Apple iPhone 15 Pro 256GB'], [p['title'] for p in self.search(stock='out')['products']])
-        self.assertEqual(['Samsung Galaxy S24'], [p['title'] for p in self.search(stock='unknown')['products']])
-        self.assertEqual(['iPhone 15 128GB'], [p['title'] for p in self.search(shop='beta')['products']])
-        limited = self.search(limit=2)
-        self.assertEqual((6, 2), (limited['matches'], len(limited['products'])))
-        with self.assertRaises(ValueError):
-            self.search(stock='maybe')
-
-    def test_a_missing_or_zero_price_is_unknown_never_zero(self):
-        rows = {p['title']: p for p in self.search(shop='alpha')['products']}
-        self.assertIsNone(rows['Samsung Galaxy S24']['price'])
-        self.assertIsNone(rows['Sony WH-1000XM5']['price'])   # "0" is a call-for-price placeholder
-        priced = [p['title'] for p in self.search(shop='alpha', max_price=Decimal('5000'))['products']]
-        self.assertEqual(['Apple iPhone 15 128GB Black', 'Apple iPhone 15 Pro 256GB'], priced)
-
-    def test_a_local_catalogue_folder_gives_the_same_answer(self):
-        local = ov.search_products(ov.folder_files(self.local_folder()), title='iphone 15', now=NOW)
-        self.assertEqual(self.search(title='iphone 15')['products'], local['products'])
 
 
 class CatalogueNoWriteTests(CatalogueCase):
@@ -378,12 +311,11 @@ class CatalogueNoWriteTests(CatalogueCase):
         seen = statements(self.store.engine)
         github = health_github()
         view = self.view(github=github)
-        found = self.search(title='iphone')
-        self.assertEqual(([], []), (view['errors'], found['errors']))
+        self.assertEqual([], view['errors'])
         self.assertTrue(seen)
         self.assertEqual([], [s for s in seen if not READ_SQL.match(s)])
         self.assertEqual(before, digest(self.db))   # the database file is byte for byte the same
-        self.assertEqual({'issues', 'comments', 'pulls'}, {c[0] for c in github.calls})
+        self.assertEqual({'issues', 'comments'}, {c[0] for c in github.calls})
 
     def test_a_sqlite_database_is_opened_read_only(self):
         url = ov.read_only_url(f'sqlite:///{self.db}')
@@ -432,8 +364,6 @@ class CatalogueNoWriteTests(CatalogueCase):
             calls.append(argv)
             if '/comments?' in argv[-1]:
                 answer = [raw_comment(1, health.Alert('beta', 'row_count', 3, 'R', 'x').comment())]
-            elif '/pulls?' in argv[-1]:
-                answer = [raw_pull(400, 'repair/beta-row_count-R')]
             else:
                 answer = [raw_issue(318, 'Alert log', label='catalogue-health')]
             return SimpleNamespace(returncode=0, stdout=json.dumps(answer), stderr='')
@@ -441,7 +371,7 @@ class CatalogueNoWriteTests(CatalogueCase):
         self.assertEqual([], view['errors'])
         beta = next(s for s in view['shops'] if s['shop_id'] == 'beta')
         self.assertEqual(['row_count'], [a['check'] for a in beta['alerts']])
-        self.assertEqual(3, len(calls))
+        self.assertEqual(2, len(calls))
         for argv in calls:
             self.assertEqual(['gh', 'api', '--method', 'GET'], argv[:4])
             self.assertTrue(argv[4].startswith('/repos/o/r/'), argv)
@@ -468,82 +398,21 @@ class CommandTests(CatalogueCase):
             code = ov.main(argv)
         return code, json.loads(out.getvalue())
 
-    def test_products_from_a_folder(self):
-        code, found = self.run_main(['products', '--folder', str(self.local_folder()), '--title', 'iphone',
-                                     '--max-price', '900', '--currency', 'USD'], {})
-        self.assertEqual(0, code)
-        self.assertEqual(['Apple iPhone 15 128GB Black'], [p['title'] for p in found['products']])
-
     def test_without_a_database_the_command_says_so_and_exits_1(self):
         unset = {ov.LEDGER_URL_ENV: '', ov.LEDGER_PROJECT_ENV: '', cs.ENV: ''}   # the real ones are never used
         code, spend = self.run_main(['spend'], unset)
         self.assertEqual(1, code)
         self.assertIsNone(spend['campaign'])
-        code, found = self.run_main(['products', '--title', 'iphone'], unset)
-        self.assert_unread(code, found)
-        self.assertIn('TECHSCOUT_CATALOG_URL', found['errors'][0])
+        self.assert_unread(unset, 'catalogue: the catalogue database is not configured (TECHSCOUT_CATALOG_URL)')
 
-    def assert_unread(self, code, found):
+    def assert_unread(self, env, why):
         """The catalogue itself could not be read: exit 1, and unknown (null), never an empty catalogue."""
-        self.assertEqual(1, code)
-        self.assertEqual(dict(snapshots=None, matches=None, products=None),
-                         {k: found[k] for k in ('snapshots', 'matches', 'products')})
-        self.assertTrue(found['errors'])
-
-    def test_a_corrupt_shop_file_is_reported_and_the_others_are_searched(self):
-        folder = self.tmp / 'no-manifest'   # written by a local catalog refresh: no _snapshot.json
-        folder.mkdir()
-        shop_file(folder, 'alpha', RUN2_AT)
-        (folder / 'beta.json').write_text('{not json', encoding='utf-8')
-        code, found = self.run_main(['products', '--folder', str(folder), '--title', 'iphone 15'], {})
-        self.assertEqual(1, code)
-        self.assertEqual(['beta: the snapshot is not a catalogue file'], found['errors'])
-        self.assertEqual(['Apple iPhone 15 128GB Black', 'Apple iPhone 15 Pro 256GB'],
-                         [p['title'] for p in found['products']])
-        self.assertEqual(dict(run_id=None, fetched_at=RUN2_AT.isoformat()),   # the file's own read time
-                         found['products'][0]['snapshot'])
-
-    def test_a_shop_files_time_that_is_not_an_iso_time_is_unknown(self):
-        for bad in (0, 1764460800, 1e300, '2026-11-30 10:00', None):
-            with self.subTest(fetched_at=bad):
-                folder = self.tmp / f'bad-time-{abs(hash(str(bad)))}'
-                folder.mkdir()
-                shop_file(folder, 'alpha', RUN2_AT)
-                path = folder / 'alpha.json'
-                data = json.loads(path.read_text(encoding='utf-8'))
-                data['fetched_at'] = bad
-                path.write_text(json.dumps(data), encoding='utf-8')
-                code, found = self.run_main(['products', '--folder', str(folder), '--title', 'iphone 15'], {})
-                self.assertEqual(0, code)
-                self.assertTrue(found['products'])
-                self.assertIsNone(found['products'][0]['snapshot']['fetched_at'])
-
-    def test_a_rows_read_time_that_is_not_an_iso_time_is_unknown_not_1970(self):
-        for bad in (0, 1e300):
-            with self.subTest(read_at=bad):
-                folder = self.tmp / f'bad-read-{abs(hash(str(bad)))}'
-                folder.mkdir()
-                shop_file(folder, 'alpha', RUN2_AT)
-                shop_file(folder, 'beta', RUN1_AT)
-                path = folder / 'alpha.json'
-                data = json.loads(path.read_text(encoding='utf-8'))
-                for row in data['rows']:
-                    row['read_at'] = bad
-                path.write_text(json.dumps(data), encoding='utf-8')
-                code, found = self.run_main(['products', '--folder', str(folder), '--title', 'iphone 15'], {})
-                self.assertEqual(0, code)   # printed as JSON, no crash on 1e300
-                read = {p['shop_id']: p['read_at'] for p in found['products']}
-                self.assertIsNone(read['alpha'])
-                self.assertEqual('2026-11-29T01:30:00+00:00', read['beta'])
-
-    def test_a_missing_or_empty_folder_is_an_error_not_an_empty_catalogue(self):
-        (self.tmp / 'empty').mkdir()
-        for folder, why in ((self.tmp / 'no-such-folder', 'no catalogue folder'),
-                            (self.tmp / 'empty', 'no shop files')):
-            code, found = self.run_main(['products', '--folder', str(folder)], {})
-            self.assert_unread(code, found)
-            self.assertEqual(1, len(found['errors']))
-            self.assertIn(why, found['errors'][0])
+        with mock.patch.object(ov, 'GitHubReader', health_github), \
+                mock.patch.object(ov.shop_dir, 'load', lambda: DIRECTORY):
+            code, view = self.run_main(['catalogue'], env)
+        self.assertEqual((1, 1, None), (code, len(view['errors']), view['runs']))
+        self.assertTrue(view['errors'][0].startswith(why), view['errors'])
+        self.assertEqual(4, len(view['shops']))
 
     def test_a_missing_sqlite_database_is_reported_and_not_created(self):
         ledger, catalogue = self.tmp / 'no-ledger.db', self.tmp / 'no-catalogue.db'
@@ -551,10 +420,7 @@ class CommandTests(CatalogueCase):
         code, spend = self.run_main(['spend'], env)
         self.assertEqual(1, code)
         self.assertTrue(spend['errors'][0].startswith('ledger: OperationalError'), spend['errors'])
-        with mock.patch.object(ov.shop_dir, 'load', lambda: DIRECTORY):
-            code, found = self.run_main(['products'], env)
-        self.assert_unread(code, found)
-        self.assertTrue(found['errors'][0].startswith('catalogue: OperationalError'), found['errors'])
+        self.assert_unread(env, 'catalogue: OperationalError')
         self.assertEqual((False, False), (ledger.exists(), catalogue.exists()))
 
     def test_a_malformed_database_url_still_prints_json(self):
@@ -564,17 +430,7 @@ class CommandTests(CatalogueCase):
         self.assertIsNone(spend['campaign'])
         self.assertEqual(1, len(spend['errors']))
         self.assertTrue(spend['errors'][0].startswith('ledger: ArgumentError'), spend['errors'])
-        code, found = self.run_main(['products'], env)
-        self.assert_unread(code, found)
-        self.assertTrue(found['errors'][0].startswith('catalogue: ArgumentError'), found['errors'])
-        with mock.patch.object(ov, 'GitHubReader', health_github), mock.patch.object(ov.shop_dir, 'load',
-                                                                                    lambda: DIRECTORY):
-            code, view = self.run_main(['catalogue'], env)
-        self.assertEqual(1, code)
-        self.assertEqual(1, len(view['errors']))
-        self.assertTrue(view['errors'][0].startswith('catalogue: ArgumentError'), view['errors'])
-        self.assertIsNone(view['runs'])
-        self.assertEqual(4, len(view['shops']))
+        self.assert_unread(env, 'catalogue: ArgumentError')
 
 
 # ---- shop-review queue ---------------------------------------------------------------------------------

@@ -1,13 +1,12 @@
 """Read-only data for the team's overview screens (#367): the catalogue, the shop-review queue and spend.
 
-Four read functions return plain, JSON-safe data: money as Decimal strings, times as UTC ISO 8601, and an
+Three read functions return plain, JSON-safe data: money as Decimal strings, times as UTC ISO 8601, and an
 amount or count that is not known as null, never 0. The shapes, with an example of each, are in
 ``docs/overview-data.md``.
 
 * ``catalogue_view``: every shop in the shop directory with its flags, its catalogue runs and snapshot
-  counts of the last 7 days (``catalog_store``), its health alerts on the ``catalogue-health`` issue (#318),
-  and its open repair pull requests and repair comments (``repair``).
-* ``search_products``: the products of the latest snapshots, by title words, shop, price and stock.
+  counts of the last 7 days (``catalog_store``), and its health alerts and repair comments on the
+  ``catalogue-health`` issue (#318, ``repair``).
 * ``review_queue``: the open ``shop-review`` issues. For each shop an issue names, the admission checks that
   failed or were unclear come first, with their evidence, re-derived offline by ``admission.decide`` (the
   stored verdict is not trusted); the issue's own text, where the opener's recommendation is, comes after.
@@ -24,8 +23,6 @@ stay in GitHub: the issue, the ``shop-review`` label and a pull request.
 Commands (each prints one JSON document; exit 1 when a source could not be read, with why in ``errors``)::
 
     python -m app.scout.overview catalogue [--days 7] [--issue N]
-    python -m app.scout.overview products [--title WORDS] [--shop ID] [--min-price N] [--max-price N]
-                                          [--currency USD] [--stock in|out|unknown] [--limit 50] [--folder DIR]
     python -m app.scout.overview review
     python -m app.scout.overview spend [--days 7]
 """
@@ -34,7 +31,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 import json
 import os
 from pathlib import Path
@@ -51,21 +48,18 @@ from app.scout import admission as adm
 from app.scout import shops as shop_dir
 from app.scout.catalog_budget import daily_cap
 from app.scout.catalog_health import LABEL as HEALTH_LABEL
-from app.scout.catalog_store import (ENV as CATALOG_ENV, MANIFEST, CatalogStore, as_utc, is_fresh, parse_time,
-                                     redact, shop_files, sqlalchemy_url, utcnow)
-from app.scout.repair import CHECKS, MARKER, REPAIR_PREFIX, AlertError, alert_from_comment
-from app.scout.storefronts import money
+from app.scout.catalog_store import (ENV as CATALOG_ENV, CatalogStore, as_utc, is_fresh, parse_time, redact,
+                                     sqlalchemy_url, utcnow)
+from app.scout.repair import MARKER, REPAIR_PREFIX, AlertError, alert_from_comment
 from app.storage import accounting_entries as entries, accounting_state
 
 LEDGER_URL_ENV, LEDGER_PROJECT_ENV = 'TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT'
 WINDOW_DAYS = 7
 REVIEW_LABEL = 'shop-review'
-REPAIR_BRANCH = 'repair/'
 QUOTE_CHARS = 320
 SHOP_FIELDS = ('shop_id', 'name', 'origin', 'platform', 'enabled', 'trial', 'nightly_refresh', 'provenance', 'notes')
 READ_FIELDS = ('status', 'reason', 'error', 'partial', 'catch_up_pending', 'retried', 'rows', 'priced', 'requests',
                'published')
-STOCK = {'in': True, 'out': False, 'unknown': None}
 # Admission checks whose evidence is a list of quotes in the record, and the record key that holds it.
 QUOTED = {'lebanese': 'lebanese', 'currency': 'currency', 'delivery': 'delivery', 'own_stock': 'marketplace'}
 DIMENSIONS = ('fetches', 'paid_calls', 'active_ms', 'usd', 'calls')   # a ledger scope's usage, in this order
@@ -148,14 +142,8 @@ def comment_record(raw: dict) -> dict:
                 url=raw.get('html_url'), created_at=iso(raw.get('created_at')))
 
 
-def pull_record(raw: dict) -> dict:
-    return dict(number=raw.get('number'), title=raw.get('title') or '', body=raw.get('body') or '',
-                url=raw.get('html_url'), head=(raw.get('head') or {}).get('ref') or '', draft=bool(raw.get('draft')),
-                author=(raw.get('user') or {}).get('login'), created_at=iso(raw.get('created_at')))
-
-
 class GitHubReader:
-    """Issues, comments and pull requests through ``gh api --method GET`` with the caller's own login.
+    """Issues and their comments through ``gh api --method GET`` with the caller's own login.
     There is deliberately no call that writes."""
 
     def __init__(self, repo: str | None = None, *, run: Callable = subprocess.run):
@@ -199,9 +187,6 @@ class GitHubReader:
         since = as_utc(since).strftime('%Y-%m-%dT%H:%M:%SZ')
         return [comment_record(c) for c in self._pages(f'issues/{int(number)}/comments', 10, since=since)]
 
-    def pulls(self, state: str = 'open') -> list[dict]:
-        return [pull_record(p) for p in self._pages('pulls', 3, state=state)]
-
 
 # ---- catalogue ---------------------------------------------------------------------------------------
 def shop_state(shop) -> str:
@@ -209,7 +194,7 @@ def shop_state(shop) -> str:
 
 
 def repair_key(text: str) -> dict | None:
-    """The alert a repair pull request or comment answers, from its hidden marker (``repair.Alert.marker``)."""
+    """The alert a repair comment answers, from its hidden marker (``repair.Alert.marker``)."""
     m = REPAIR_MARK.search(text or '')
     try:
         key = json.loads(m.group(1)) if m else None
@@ -220,19 +205,9 @@ def repair_key(text: str) -> dict | None:
     return dict(shop_id=key.get('shop_id'), check=key.get('check'), run_id=key.get('run_id'))
 
 
-def branch_key(head: str) -> dict | None:
-    """The alert from a repair branch name, ``repair/<shop>-<check>-<run or norun>``."""
-    slug = head[len(REPAIR_BRANCH):]
-    for check in sorted(CHECKS, key=len, reverse=True):
-        shop_id, sep, run_id = slug.partition(f'-{check}-')
-        if sep and shop_id:
-            return dict(shop_id=shop_id, check=check, run_id=None if run_id == 'norun' else run_id)
-    return None
-
-
 def health_log(github, *, since: datetime, issue: int | None) -> dict:
     """The alert issue (``issue``, else the oldest open one labelled ``catalogue-health``), its alerts and repair
-    comments since ``since``, and the open repair pull requests."""
+    comments since ``since``."""
     found = {i['number']: i for i in github.issues(HEALTH_LABEL, 'open') if not i['pull_request']}
     if issue is None:
         if not found:
@@ -253,13 +228,7 @@ def health_log(github, *, since: datetime, issue: int | None) -> dict:
                                posted_at=c['created_at'], url=c['url']))
         elif key:
             notes.append(dict(key, posted_at=c['created_at'], url=c['url']))
-    pulls = []
-    for p in github.pulls('open'):
-        if p['head'].startswith(REPAIR_BRANCH):
-            key = repair_key(p['body']) or branch_key(p['head']) or dict(shop_id=None, check=None, run_id=None)
-            pulls.append(dict(key, number=p['number'], title=p['title'], url=p['url'], head=p['head'],
-                              draft=p['draft'], opened_at=p['created_at']))
-    return dict(issue=dict(number=issue, url=url), alerts=alerts, notes=notes, pulls=pulls)
+    return dict(issue=dict(number=issue, url=url), alerts=alerts, notes=notes)
 
 
 def shop_history(shop_id: str, runs: list[dict], snaps: dict) -> list[dict]:
@@ -293,7 +262,7 @@ def catalogue_view(directory: list, store, github, *, now: datetime | None = Non
     """Every directory shop with its flags, runs and snapshots of the window, alerts and repairs.
 
     ``store`` is a ``CatalogStore``, or None when it could not be opened (``store_error`` says why; by default,
-    that it is not configured); ``github`` reads issues, comments and pull requests (``GitHubReader``). A source
+    that it is not configured); ``github`` reads issues and comments (``GitHubReader``). A source
     that cannot be read leaves its fields null (unknown), not empty, and says why in ``errors``."""
     now = as_utc(now) or utcnow()
     since = now - timedelta(days=days)
@@ -326,7 +295,6 @@ def catalogue_view(directory: list, store, github, *, now: datetime | None = Non
         shops.append(dict({f: getattr(shop, f) for f in SHOP_FIELDS}, state=shop_state(shop),
                           runs=None if runs is None else shop_history(shop.shop_id, runs, snaps),
                           alerts=mine('alerts', shop.shop_id),
-                          repair_pull_requests=mine('pulls', shop.shop_id),
                           repair_comments=mine('notes', shop.shop_id)))
     seen = set() if runs is None else {sid for r in runs for sid in r['shops']} | {sid for _, sid in snaps}
     return dict(
@@ -338,87 +306,6 @@ def catalogue_view(directory: list, store, github, *, now: datetime | None = Non
         other_alerts=None if log is None else [a for a in log['alerts'] if a['shop_id'] not in listed],
         not_in_directory=None if runs is None else sorted(seen - listed),
         errors=errors)
-
-
-# ---- product search ----------------------------------------------------------------------------------
-def latest_files(store, directory: list) -> list[dict]:
-    """The latest snapshot of every enabled shop, as ``catalog_store fetch`` would choose it."""
-    live = {s.shop_id for s in directory if s.enabled}
-    return [dict(shop_id=s.shop_id, run_id=s.run_id, fetched_at=s.fetched_at, body=s.body)
-            for s in store.latest(only=live)]
-
-
-def folder_files(folder: Path) -> list[dict]:
-    """The shop files of a local catalogue folder (``var/scout-catalog``), with the run each came from when the
-    folder's manifest (``catalog_store fetch``) lists it. Files are not parsed here: ``search_products`` reports a
-    file that is not a catalogue file and takes the read time from the file itself when the manifest has none."""
-    folder = Path(folder)
-    try:
-        manifest = json.loads((folder / MANIFEST).read_text(encoding='utf-8'))
-    except (OSError, ValueError):   # a folder written by a local ``catalog refresh`` has no manifest
-        manifest = None
-    listed = manifest.get('shops') if isinstance(manifest, dict) else None
-    out = []
-    for p in shop_files(folder):
-        entry = listed.get(p.stem) if isinstance(listed, dict) and isinstance(listed.get(p.stem), dict) else {}
-        try:
-            body = p.read_bytes()
-        except OSError:
-            body = b''   # unreadable: reported by search_products like any file that is not a catalogue file
-        out.append(dict(shop_id=p.stem, run_id=entry.get('run_id'), fetched_at=parse_time(entry.get('fetched_at')),
-                        body=body))
-    return out
-
-
-def search_products(files: list[dict], *, title: str | None = None, shop: str | None = None,
-                    min_price: Decimal | None = None, max_price: Decimal | None = None, currency: str | None = None,
-                    stock: str | None = None, limit: int = 50, now: datetime | None = None) -> dict:
-    """Products of the given snapshots that match every filter given, cheapest first, at most ``limit``.
-
-    ``title``: every word must occur in the title (case ignored). Prices are compared in each row's own
-    currency, so a price filter usually goes with ``currency``; a row without a price never matches a price
-    filter. ``stock``: ``in``, ``out`` or ``unknown`` (the shop did not say)."""
-    if stock is not None and stock not in STOCK:
-        raise ValueError('stock must be in, out or unknown')
-    words = (title or '').lower().split()
-    found, errors = [], []
-    for f in files:
-        if shop and f['shop_id'] != shop:
-            continue
-        try:
-            payload = json.loads(f['body'].decode('utf-8'))
-            rows = payload.get('rows') if isinstance(payload, dict) else None
-            if not isinstance(rows, list):
-                raise ValueError
-        except (ValueError, AttributeError, UnicodeDecodeError):
-            errors.append(f"{f['shop_id']}: the snapshot is not a catalogue file")
-            continue
-        # The file's own time is read with the catalogue's parser: anything but an ISO time with a zone is unknown.
-        snapshot = dict(run_id=f['run_id'],
-                        fetched_at=iso(f['fetched_at']) or iso(parse_time(payload.get('fetched_at'))))
-        for r in rows:
-            if not isinstance(r, dict) or not all(w in str(r.get('title') or '').lower() for w in words):
-                continue
-            price = money(r.get('price' if 'price' in r else 'price_min'))   # 0 or unreadable: unknown, never 0
-            if (min_price is not None or max_price is not None) and price is None:
-                continue
-            if (min_price is not None and price < min_price) or (max_price is not None and price > max_price):
-                continue
-            if currency and str(r.get('currency') or '').upper() != currency.upper():
-                continue
-            available = r.get('available') if isinstance(r.get('available'), bool) else None
-            if stock is not None and available is not STOCK[stock]:
-                continue
-            found.append((price, dict(shop_id=f['shop_id'], title=r.get('title'), url=r.get('url'),
-                                      price=amount(price), currency=r.get('currency'), in_stock=available,
-                                      condition=r.get('condition'), read_at=iso(parse_time(r.get('read_at'))),
-                                      snapshot=dict(snapshot))))
-    found.sort(key=lambda x: (x[0] is None, x[1]['currency'] or '', x[0] or Decimal(0), x[1]['shop_id'],
-                              str(x[1]['title'] or '')))
-    return dict(generated_at=iso(as_utc(now) or utcnow()),
-                query=dict(title=title, shop=shop, min_price=amount(min_price), max_price=amount(max_price),
-                           currency=currency, stock=stock, limit=limit),
-                snapshots=len(files), matches=len(found), products=[p for _, p in found[:limit]], errors=errors)
 
 
 # ---- shop-review queue -------------------------------------------------------------------------------
@@ -748,13 +635,6 @@ def opened(source: str, opener: Callable):
         return None, failure(source, exc)
 
 
-def decimal_arg(text: str) -> Decimal:
-    try:
-        return Decimal(text)
-    except InvalidOperation:
-        raise argparse.ArgumentTypeError(f'not an amount: {text!r}') from None
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog='python -m app.scout.overview', description=__doc__.split('\n')[0])
     sub = parser.add_subparsers(dest='command', required=True)
@@ -762,15 +642,6 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument('--days', type=int, default=WINDOW_DAYS, choices=range(1, 32), metavar='1-31')
     p.add_argument('--issue', type=int, help='the alert issue (default: CATALOG_HEALTH_ISSUE, else the open '
                                              f'issue labelled {HEALTH_LABEL})')
-    p = sub.add_parser('products', help='search the latest snapshots')
-    p.add_argument('--title')
-    p.add_argument('--shop')
-    p.add_argument('--min-price', type=decimal_arg)
-    p.add_argument('--max-price', type=decimal_arg)
-    p.add_argument('--currency')
-    p.add_argument('--stock', choices=sorted(STOCK))
-    p.add_argument('--limit', type=int, default=50, choices=range(1, 501), metavar='1-500')
-    p.add_argument('--folder', type=Path, help='a local catalogue folder instead of the catalogue database')
     sub.add_parser('review', help='the open shop-review issues')
     p = sub.add_parser('spend', help='spend per catalogue run and scout run, against the budget')
     p.add_argument('--days', type=int, default=WINDOW_DAYS, choices=range(1, 32), metavar='1-31')
@@ -783,29 +654,6 @@ def main(argv: list[str] | None = None) -> int:
                                    if os.environ.get('CATALOG_HEALTH_ISSUE', '').isdigit() else None)
             result = catalogue_view(shop_dir.load(), store, GitHubReader(), days=args.days, health_issue=issue,
                                     store_error=why)
-        elif args.command == 'products':
-            files, errors = [], []
-            if args.folder:
-                if not args.folder.is_dir():
-                    errors.append(f'catalogue: no catalogue folder at {args.folder}; run catalog_store fetch first')
-                elif not (files := folder_files(args.folder)):
-                    errors.append(f'catalogue: no shop files in {args.folder}; run catalog_store fetch first')
-            else:
-                store, why = opened('catalogue', open_store)
-                if why or store is None:
-                    errors.append(why or f'catalogue: the catalogue database is not configured ({CATALOG_ENV}); '
-                                         'or give --folder')
-                else:
-                    try:
-                        files = latest_files(store, shop_dir.load())
-                    except Exception as exc:
-                        errors.append(failure('catalogue', exc))
-            result = search_products(files, title=args.title, shop=args.shop, min_price=args.min_price,
-                                     max_price=args.max_price, currency=args.currency, stock=args.stock,
-                                     limit=args.limit)
-            if errors:   # the catalogue itself could not be read: unknown, never an empty catalogue
-                result.update(snapshots=None, matches=None, products=None)
-            result['errors'] = errors + result['errors']
         elif args.command == 'review':
             result = review_queue(GitHubReader())
         else:
