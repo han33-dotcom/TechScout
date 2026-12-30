@@ -1,8 +1,8 @@
 # Test 3: cost and speed
 
-*30 November 2026*
+*30 November to 1 December 2026*
 
-| | |
+| | In short |
 | --- | --- |
 | **The question** | What does an answer cost, how long does it take, and does more time make it better? |
 | **What was measured** | The first engine's runs from tests 1 and 2, and 72 extra runs with time limits of 60, 90 and 120 seconds |
@@ -18,7 +18,7 @@
 
 ## What's in this folder
 
-| | |
+| File or folder | What it holds |
 | --- | --- |
 | [`records-analysis.md`](records-analysis.md) | Cost and time of the runs in tests 1 and 2 |
 | [`varied/`](varied/README.md) | The 72 runs with different time limits, and [their results](varied/varied.md) |

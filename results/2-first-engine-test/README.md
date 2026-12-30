@@ -2,7 +2,7 @@
 
 *30 November 2026*
 
-| | |
+| | In short |
 | --- | --- |
 | **The question** | Does our first engine, Scout, work on questions it has never seen, and is it better than what buyers use today? |
 | **What was compared** | Two designs of Scout against ChatGPT and Claude with web search, One Souq's search and its AI assistant, and a simple search with no AI model |
@@ -25,7 +25,7 @@ A day later, 38 of 39 of Scout's offers still matched the shops' pages.
 
 ## What's in this folder
 
-| | |
+| File or folder | What it holds |
 | --- | --- |
 | [`report.md`](report.md) | The full report, and why Scout Loop was chosen |
 | [`grades/`](grades/README.md) | The blind grading, with [every table](grades/tables.md) |

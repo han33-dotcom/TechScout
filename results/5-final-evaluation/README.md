@@ -2,7 +2,7 @@
 
 *5 December 2026*
 
-| | |
+| | In short |
 | --- | --- |
 | **The question** | Is the new engine better than general AI assistants, than its own model used alone, and than a Lebanese competitor? |
 | **Who was tested** | TechScout, GPT-6.2 Sol (the same model on its own), GPT-6.1 Terra, GPT-6 Luna, Claude Fable 5.2, and Volt, LebTech's assistant |
@@ -30,7 +30,7 @@ GPT-6.2 Sol's favour ([why](stage-2/RESULTS.md#correction-31-december-2026)).
 
 ## What's in this folder
 
-| | |
+| File or folder | What it holds |
 | --- | --- |
 | [`answers/`](answers/README.md) | A readable page for each of the 30 questions |
 | [`stage-2/`](stage-2/RESULTS.md) | The final evaluation: results, the statistical test, and the raw answers and grades |

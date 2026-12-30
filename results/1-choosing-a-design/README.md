@@ -2,7 +2,7 @@
 
 *28-29 November 2026*
 
-| | |
+| | In short |
 | --- | --- |
 | **The question** | How much should the AI model decide, and how much should code decide? |
 | **What was compared** | Three designs of our first engine, each with two models (GPT-6.2 Sol and Claude Sonnet 5.5) |
@@ -23,7 +23,7 @@ The second grading gave slightly different numbers but the same order for GPT-6.
 
 ## What's in this folder
 
-| | |
+| File or folder | What it holds |
 | --- | --- |
 | [`results.md`](results.md) | The full results |
 | [`regrade-blind/`](regrade-blind/README.md) | The second, blind grading, and how it was done |

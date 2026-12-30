@@ -2,7 +2,7 @@
 
 *3-4 December 2026*
 
-| | |
+| | In short |
 | --- | --- |
 | **The question** | Is our first engine, Scout, better than general assistants, and than its own model used alone? |
 | **Who was tested** | Scout, ChatGPT and Claude at their strongest settings, and GPT-6.2 Sol (Scout's model) with only web search |
@@ -27,7 +27,7 @@ led to the final engine.
 
 ## What's in this folder
 
-| | |
+| File or folder | What it holds |
 | --- | --- |
 | [`grades/`](grades/README.md) | The results, with every number and grade |
 | [`comparison-610.json`](comparison-610.json) | The 35 questions |
