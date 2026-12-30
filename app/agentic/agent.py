@@ -356,9 +356,7 @@ class Box:
         return dict(results=done, list={k: v for k, v in lst.items() if k not in ('sources', 'changes')})
 
     def search_catalogue(self, query: str) -> dict:
-        res = self.tools.search(query, None)
-        res.pop('details', None)          # pages are opened with open_page, so their quotes are checked
-        return res
+        return self.tools.search(query, None)
 
     def open_page(self, url: str) -> dict:
         from app.scout.storefronts import FetchError

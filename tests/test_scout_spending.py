@@ -1,8 +1,7 @@
-"""The page's connection to the spending ledger (app/scout/spending.py) and money read from text (app/scout/money.py).
+"""The page's connection to the spending ledger (app/scout/spending.py).
 
 Offline: a fake ledger, no database.
 """
-from decimal import Decimal
 import unittest
 from unittest import mock
 
@@ -10,7 +9,6 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.exc import OperationalError
 
 from app.scout import spending
-from app.scout.money import currency_amounts, dec
 
 
 def open_job(run_id):
@@ -115,19 +113,6 @@ class SharedLedgerTests(unittest.TestCase):
         spending.set_lock_timeout(connection)
         connection.cursor.return_value.execute.assert_called_once_with("SET lock_timeout = '30s'")
         connection.commit.assert_called_once()   # a setting made in a rolled-back transaction is undone
-
-
-class MoneyTests(unittest.TestCase):
-    def test_only_a_believable_amount_is_a_number(self):
-        self.assertEqual((dec('NaN'), dec('sNaN'), dec('Infinity'), dec('-3')), (None, None, None, None))
-        self.assertEqual((dec('12.5'), dec('$1,299')), (Decimal('12.50'), Decimal('1299.00')))
-
-    def test_an_amount_counts_only_beside_its_currency(self):
-        def read(text):
-            return [(a, cur) for a, cur, _, _ in currency_amounts(text)]
-        self.assertEqual(read('was $1,299.00, now 1199 USD'), [(Decimal('1299.00'), 'USD'), (Decimal('1199.00'), 'USD')])
-        self.assertEqual(read('LBP 3,150,000 or 90000000 ليرة'), [(Decimal('3150000.00'), 'LBP'), (Decimal('90000000.00'), 'LBP')])
-        self.assertEqual(read('iPhone 15 Pro 256GB, call 03 123456'), [])
 
 
 if __name__ == '__main__':

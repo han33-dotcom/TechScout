@@ -63,7 +63,7 @@ class CatalogueLedgerTests(LedgerCase):
                          {('booked', 'pagey', 'retrieval', None)})
         self.assertEqual(snap['scopes']['catalogue:2026-11-29'], [5, 0, 150_000, '0', 5])
         self.assertEqual(snap['scopes']['project'][0], 5)
-        self.assertIsNone(snap['scopes'].get('maintenance:2026-11-29'))   # separate from the shop-terms budget
+        self.assertIsNone(snap['scopes'].get('maintenance:2026-11-29'))   # separate from the maintenance budget
         self.assertEqual(snap['jobs']['catalogue:run1:pagey']['booked'], 5)
         self.assertEqual(snap['jobs']['catalogue:run1:pagey']['policy'], 3)
         self.assertEqual(job.release(tokens[2:]), 3)

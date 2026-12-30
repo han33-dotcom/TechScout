@@ -72,7 +72,7 @@ class Shops:
 
     def search(self, query, shop_ids):
         self.searches.append(query)
-        return dict(hits=[dict(shop='Shop LB', title='Phone X 256GB', price='395', url=SHOP)], details=['dropped'])
+        return dict(hits=[dict(shop='Shop LB', title='Phone X 256GB', price='395', url=SHOP)])
 
     def allow_link(self, url):
         self.allowed.append(url)

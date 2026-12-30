@@ -14,8 +14,6 @@ from unittest import mock
 import httpx2
 
 from app.scout import catalog
-from app.scout.evidence import contains_quote
-from app.scout.pages import snippets
 from app.scout.storefronts import _woo_variant, product_from_html
 from app.scout.web import FetchError, SafeWeb
 from tests.test_scout import ALPHA, BETA, GAMMA, NOW, PUBLIC, web
@@ -159,11 +157,6 @@ class ReaderRegressionTests(unittest.TestCase):
                               is_in_stock=True, stock_availability={'text': 'Available on backorder',
                                                                     'class': 'available-on-backorder'}), {})
         self.assertIsNone(v.available)
-
-    def test_snippet_quotes_match_the_capture(self):
-        text = 'Delivery (less than 15kg):\nInside Beirut: 3$\nOutside Beirut: 5$'
-        quote = snippets(text, ['Outside'])[0]['text'][-35:]
-        self.assertTrue(contains_quote(text, quote))
 
     def test_off_site_redirects_and_hidden_cart_paths_are_refused(self):
         def handler(request):

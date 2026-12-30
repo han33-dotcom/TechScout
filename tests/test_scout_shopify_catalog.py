@@ -98,7 +98,6 @@ class CatalogReaderTests(unittest.TestCase):
         w = shop.web()
         evidence = Evidence()
         tools = Tools(w, ShopSearch(w, [ALPHA]), evidence)
-        tools.attach_terms = False
         self.assertTrue(tools.search('sony wh-ch520', None)['hits'])
         before = w.requests
         opened = tools.open('https://alpha.example/products/sony-ch520')
@@ -112,7 +111,6 @@ class CatalogReaderTests(unittest.TestCase):
         shop = CatalogShop()
         w = shop.web()
         tools = Tools(w, ShopSearch(w, [ALPHA]), Evidence())
-        tools.attach_terms = False
         opened = tools.open('https://alpha.example/products/sony-ch520?variant=11')
         self.assertEqual(opened['kind'], 'product')
         self.assertEqual(shop.calls[0]['params']['arguments']['catalog']['query'], 'sony ch520')

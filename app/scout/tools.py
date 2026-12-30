@@ -15,7 +15,6 @@ from app.scout import pages
 from app.scout.catalog import ShopSearch
 from app.scout.evidence import Evidence, product_text
 from app.scout.storefronts import NOT_OFFERED, Shopify, ShopifyCatalog, WooCommerce, product_from_html
-from app.scout.terms import live_terms
 from app.scout.web import FetchError, SafeWeb
 
 PAGE_CHARS = 3500
@@ -25,25 +24,19 @@ USED = re.compile(r'\b(used|pre-?owned|refurb\w*|renewed|open[- ]?box|second[- ]
 
 
 class Tools:
-    def __init__(self, web: SafeWeb, search: ShopSearch, evidence: Evidence, *, shops=None,
-                 extra_hosts: set[str] | None = None):
+    def __init__(self, web: SafeWeb, search: ShopSearch, evidence: Evidence, *, shops=None):
         self.web, self.search_engine, self.evidence = web, search, evidence
         self.shops = {s.shop_id: s for s in (shops if shops is not None else search.shops)}
         self.by_host = {}
         for s in self.shops.values():
             self.by_host[s.host.lower()] = s
             self.by_host[s.host.lower().removeprefix('www.')] = s
-        self.extra_hosts = {h.lower() for h in (extra_hosts or set())}
         self.link_pages: set[str] = set()     # pages of a buyer's own links outside the directory (#368)
         self._link_pending: set[str] = set()  # of those, not yet opened: one open each, then nothing new (#368)
         self.deadline: float | None = None
-        self._terms: dict[str, dict | None] = {}
-        self._terms_lock = threading.Lock()
+        self._lock = threading.Lock()
         self._opened: dict[str, str] = {}   # URL opened (no query) -> observation ID
         self._open_locks: dict[str, threading.Lock] = {}   # one open at a time per URL (#409)
-        self.leads: list[dict] = []          # search leads, kept for an honest fallback answer
-        self.attach_terms = True             # False in the listed-price scope: delivery terms are not read
-        self.searches: list[dict] = []       # per search: shops asked, answered and failed, top hits (diagnostics)
         self.read_products: dict[str, object] = {}   # products a shop returned with a search answer in this run
 
     # ---- tools -------------------------------------------------------------------------------
@@ -54,27 +47,17 @@ class Tools:
         report = self.search_engine.search(query, shop_ids=shop_ids, deadline=self.deadline)
         hits = report.hits[:15]
         self.remember(report.products)
-        self.searches.append(dict(query=query, seconds=report.seconds, local_s=report.local_s,
-                                  slowest_live=list(report.slowest), shops_asked=report.shops_asked,
-                                  shops_answered=report.shops_answered, failed=dict(report.failures),
-                                  **catalogue_fields(report),
-                                  top=[dict(shop=h.shop_id, title=h.title[:80], price=_money(h.price), url=h.url)
-                                       for h in hits]))
-        with self._terms_lock:
-            for h in hits[:5]:
-                if all(h.url != x['url'] for x in self.leads):
-                    self.leads.append(dict(shop=h.shop_name, title=h.title[:100], url=h.url))
         out = dict(query=query, shops_answered=report.shops_answered, shops_asked=report.shops_asked,
                    failed_shops=sorted(report.failures), seconds=report.seconds,
                    **({'searched_live': sorted(live)} if (live := live_without_catalogue(report)) else {}),
                    hits=[dict(shop=h.shop_name, title=h.title, price=_money(h.price), cur=h.currency,
                               in_stock=h.available, url=h.url) for h in hits],
-                   note='Leads only. The best matches are already opened below (details); open others if needed.')
-        out['details'] = self.preopen(query, hits)
+                   note="Leads only: open a product's page before any claim about it.")
+        self.preopen(query, hits)
         return out
 
-    def preopen(self, query: str, hits, *, k: int = 3) -> list[dict]:
-        """Open the strongest few leads at once (free, ~1 s) so the agent can often skip an 'open' turn."""
+    def preopen(self, query: str, hits, *, k: int = 3) -> None:
+        """Read the strongest few leads at once (about a second), so that opening one of them next needs no wait."""
         chosen, seen = [], set()
         # Strongest text match first; listings marked used or open box after new ones; in stock first.
         rank = self.search_engine.rank
@@ -88,22 +71,11 @@ class Tools:
             if len(chosen) == k:
                 break
         if not chosen:
-            return []
+            return
         from concurrent.futures import wait
         pool = ThreadPoolExecutor(max_workers=k)
-        futures = [pool.submit(self._safe_open, url) for url in chosen]
-        done, _ = wait(futures, timeout=10)
+        wait([pool.submit(self.open, url) for url in chosen], timeout=10)   # a failed one is asked again if opened
         pool.shutdown(wait=False, cancel_futures=True)
-        results = [f.result() for f in futures if f in done]
-        return [_compact_product(r) for r in results if r and 'error' not in r]
-
-    def _safe_open(self, url: str) -> dict | None:
-        try:
-            return self.open(url)
-        except FetchError as exc:
-            return dict(error=exc.code)
-        except Exception:  # noqa: BLE001
-            return None
 
     def _shop_for(self, url: str):
         host = (urlsplit(url).hostname or '').lower().rstrip('.')
@@ -114,11 +86,11 @@ class Tools:
         form (``links.link_key``, query included). The allowance is used up by that open, whether the read works or
         not: afterwards an open of a page already read returns its observation without a request, and anything else
         on that site (another page, another query string, the failed page again) is refused. So each linked page is
-        requested once with its robots.txt, plus any same-site redirect hops (each checked against its host's robots.txt) and, as for every shop, once more after
-        a "slow down" answer."""
+        requested once with its robots.txt, plus any same-site redirect hops (each checked against its host's
+        robots.txt) and, as for every shop, once more after a "slow down" answer."""
         from app.scout.links import link_key, page_key
         key = link_key(url)
-        with self._terms_lock:
+        with self._lock:
             self.link_pages.add(page_key(url))
             if key and key not in self._opened:
                 self._link_pending.add(key)
@@ -126,14 +98,14 @@ class Tools:
     def _check_scope(self, url: str):
         shop = self._shop_for(url)
         host = (urlsplit(url).hostname or '').lower().rstrip('.')
-        if shop is None and host not in self.extra_hosts:
+        if shop is None:
             from app.scout.links import directory_entry, link_key, page_key
             entry = directory_entry(self, host)
             if entry is not None:   # in the directory but not live (#368): say so, request nothing
                 why = 'it is on its admission trial' if entry.enabled else (entry.notes or 'no reason recorded')
                 raise FetchError('SHOP_DISABLED', f'{entry.name} is not live in the directory: {why[:120]}')
             key = link_key(url)
-            with self._terms_lock:
+            with self._lock:
                 pending = key in self._link_pending
                 self._link_pending.discard(key)
             if pending or (key and key in self._opened):
@@ -158,7 +130,7 @@ class Tools:
         tool that reads a page again."""
         shop = self._check_scope(url)
         key = self._open_key(url, shop)
-        with self._terms_lock:
+        with self._lock:
             lock = self._open_locks.setdefault(key, threading.Lock())
         locked = lock.acquire(timeout=self._wait_seconds())
         try:
@@ -235,25 +207,7 @@ class Tools:
                                 product=product, meta=meta)
         self._opened[self._open_key(product.url, shop)] = obs.obs_id
         self._opened[key] = obs.obs_id   # the URL asked for, when the shop's own product URL differs
-        shown = product.compact()
-        out = dict(obs=obs.obs_id, kind='product', **shown)
-        if shop is not None and self.attach_terms:
-            terms = self.terms_for(shop)
-            if terms:
-                out['shop_terms'] = terms
-        return out
-
-    def terms_for(self, shop) -> dict | None:
-        """The shop's published delivery/VAT/address terms, re-read once per run (current receipts)."""
-        with self._terms_lock:
-            if shop.shop_id in self._terms:
-                cached = self._terms[shop.shop_id]
-                return dict(cached, note='same terms as shown earlier in this run') if cached else None
-            self._terms[shop.shop_id] = None
-        found = live_terms(self.web, self.evidence, shop, deadline=self.deadline)
-        with self._terms_lock:
-            self._terms[shop.shop_id] = found
-        return found
+        return dict(obs=obs.obs_id, kind='product', **product.compact())
 
 
 def url_key(url: str) -> str:
@@ -275,29 +229,8 @@ def live_without_catalogue(report) -> dict[str, str]:
     return {k: v for k, v in no_fresh.items() if sources.get(k) == 'live'}
 
 
-def catalogue_fields(report) -> dict:
-    """The catalogue part of a search's diagnostics (#305): how many shops were searched in the daily
-    catalogue, which were asked live for want of a fresh snapshot, and which had only an older file."""
-    no_fresh = getattr(report, 'no_fresh', None) or {}
-    sources = getattr(report, 'sources', None) or {}
-    return dict(catalogue_shops=sum(1 for v in sources.values() if v == 'catalog'),
-                searched_live=live_without_catalogue(report),
-                older_catalogue={k: v for k, v in no_fresh.items() if sources.get(k) == 'index' and v == 'stale'})
-
-
 def _money(value):
     return None if value is None else format(value, 'f')
-
-
-def _compact_product(r: dict) -> dict:
-    """A product result without the bulk: up to 12 variants, 400 characters of description."""
-    keep = {k: r.get(k) for k in ('obs', 'shop', 'shop_id', 'title', 'url', 'vendor', 'condition', 'source')}
-    keep['variants'] = [{k: v.get(k) for k in ('variant_id', 'title', 'price', 'currency', 'available', 'sku')
-                         if v.get(k) not in (None, '')} for v in (r.get('variants') or [])[:12]]
-    keep['description'] = (r.get('description') or '')[:400]
-    if r.get('shop_terms'):
-        keep['shop_terms'] = r['shop_terms']
-    return {k: v for k, v in keep.items() if v not in (None, '', [])}
 
 
 def _window(text: str, start: int, size: int) -> str:
