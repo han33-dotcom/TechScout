@@ -55,7 +55,7 @@ misread "I can't go up to $1000" as a higher budget.
 
 In a blind comparison with ChatGPT, Claude and the same model on its own, 23 of Scout's 33 answers were wrong or
 incomplete, and we traced 14 of those to its own rules, fixed wording and page reading
-([error analysis](error-analysis.md#6-scouts-610-failures-and-the-agentic-engine-added-5-dec-2026)):
+([error analysis](error-analysis.md#why-it-lost-to-the-same-model-on-its-own)):
 
 - A buyer who typed "used is fine" got a yes-or-no question instead of an answer.
 - In 5 of 15 conversations, Scout didn't follow a change the buyer had made.
@@ -95,7 +95,7 @@ Transcripts: [the model on its own](../acceptance/scout/agentic-experiment/stage
   at another shop. It passed because $950 was the checked price of a different laptop.
 - **They don't confirm the exact variant.** Storage size or colour can be wrong while the price is on the page.
 - **Condition is the weakest point.** All four unsafe answers in the two rounds of blind tests turned on what a page
-  says about condition ([error analysis](error-analysis.md#6-scouts-610-failures-and-the-agentic-engine-added-5-dec-2026)).
+  says about condition ([error analysis](error-analysis.md#the-four-answers-that-werent-safe)).
 - **Checks on free text can be wrong both ways.** In one test, an earlier stock check read hidden text on a shop's page, and the
   answer said an available item was sold out. Checks work best on facts with a clear source, such as a price or a stock field.
 

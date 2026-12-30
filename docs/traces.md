@@ -51,7 +51,7 @@ Prices for both please." ([transcript](../acceptance/scout/agentic-experiment/st
 
 **Which reader was right can't be known from the records:** the page our engine read wasn't saved. The same thing failed
 one answer in the first round of the evaluation
-([error analysis](error-analysis.md#6-scouts-610-failures-and-the-agentic-engine-added-5-dec-2026)).
+([error analysis](error-analysis.md#the-four-answers-that-werent-safe)).
 
 **What would settle it:** saving, next to each offer, the exact words that "new" rests on. This wasn't built.
 
