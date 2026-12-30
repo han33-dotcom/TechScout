@@ -95,7 +95,6 @@ the repository or the script produced no result.
 | [`cli_runs_613.py`](cli_runs_613.py) | Runs the ChatGPT (strongest) and Claude (strongest) arms through the Codex and Claude Code command-line apps. | ChatGPT and Claude arms in [comparison-610/grades](../acceptance/scout/comparison-610/grades/README.md) | yes: Codex and Claude Code apps signed in to a team member's plans; no API key (`plan`, `rules-check`: no) | one-off for [#613](https://github.com/han33-dotcom/TechScout/issues/613) |
 | [`cli_arms_613.py`](cli_arms_613.py) | Library: sends one message to Codex or Claude Code in isolation and checks the reported setup. No command line. | used by `cli_runs_613.py` | as `cli_runs_613.py` | one-off for [#613](https://github.com/han33-dotcom/TechScout/issues/613) |
 | [`buyer_rules_613.py`](buyer_rules_613.py) | Library: fixed rules for what a reply showed and asked, the same for every arm. No command line. | used by `cli_runs_613.py`, `control_611.py` | no | one-off for [#613](https://github.com/han33-dotcom/TechScout/issues/613) |
-| [`manual_baseline.py`](manual_baseline.py) | Helper for the timed "known shops" manual search. The arm was dropped before any search was made. | none | no | history ([#382](https://github.com/han33-dotcom/TechScout/issues/382), dropped) |
 
 ### Cost and constraint
 
@@ -103,11 +102,6 @@ the repository or the script produced no result.
 | --- | --- | --- | --- | --- |
 | [`constraint_388.py`](constraint_388.py) | Latency, usage and USD per PASS (counting every run) per evaluation and design, from committed records and grades. | [constraint/records-analysis.md](../acceptance/scout/constraint/records-analysis.md) | no | one-off for [#388](https://github.com/han33-dotcom/TechScout/issues/388) |
 | [`constraint_388_varied.py`](constraint_388_varied.py) | Tables and plot for the varied time limits, from those reports and their blind grades. | [constraint/varied/varied.md](../acceptance/scout/constraint/varied/varied.md) | no | one-off for [#388](https://github.com/han33-dotcom/TechScout/issues/388) |
-
-### Conversation and chat checks
-
-| Script | What it does | Result it produced | Keys needed | Status |
-| --- | --- | --- | --- | --- |
 
 ### The Agentic engine's evaluation
 
@@ -128,7 +122,6 @@ the repository or the script produced no result.
 | Script | What it does | Result it produced | Keys needed | Status |
 | --- | --- | --- | --- | --- |
 | [`price_spread.py`](price_spread.py) | Price spread across Lebanese shops for the same product, from a pinned catalogue snapshot. | [docs/price-spread](../docs/price-spread/20261130T105604Z-20de33.md) | yes: catalogue database (to fetch the pinned snapshot) | one-off for [#380](https://github.com/han33-dotcom/TechScout/issues/380) |
-| [`compare_305.py`](compare_305.py) | Compares live-first and catalogue-first Scout runs request by request: shops, products, what was lost. | none committed (see [scout design](../docs/scout-agent.md)) | no (reads report folders under `var/`) | one-off for [#305](https://github.com/han33-dotcom/TechScout/issues/305) |
 
 ### Other
 
@@ -149,5 +142,3 @@ the repository or the script produced no result.
   [#307](https://github.com/han33-dotcom/TechScout/issues/307) (One Souq search, One Souq Ask AI, ChatGPT search,
   Claude web search), with the dry-run captures and the run sheet. The captures are in
   [eval-289/competitors](../acceptance/scout/eval-289/competitors/run-log.md).
-- [`manual-baseline/`](manual-baseline/README.md): the pre-registered protocol of the manual-search arm
-  ([#382](https://github.com/han33-dotcom/TechScout/issues/382)). The arm was dropped before any search was made.

@@ -35,8 +35,8 @@ import sys
 from urllib.parse import urlencode, urlsplit
 
 SYSTEMS = ('onesouq-search', 'onesouq-ask-ai', 'chatgpt-search', 'claude-web-search')
-# The #382 manual-search baseline uses the same format. It is not a run-sheet arm, so the arm rotation
-# above is unchanged; the validator accepts it (eval/manual_baseline.py writes these captures).
+# The dropped manual-search arm (#382) used the same format. It is not a run-sheet arm, so the arm rotation
+# above is unchanged; the validator still accepts it.
 MANUAL_SYSTEM = 'manual-search'
 # The #383 rules-only baseline (eval/rules_baseline.py) writes captures in this format too, so the blind
 # grader (#309) can pool it with the other arms. Like manual search, it is not a run-sheet arm.

@@ -27,7 +27,8 @@ the shop's listed price and a link to the exact listing, and buys on the shop's 
 
 **The main result.** On 30 new sealed requests, graded blind against five other assistants (Claude Fable 5.2, GPT-6.2 Sol,
 GPT-6.1 Terra and GPT-6 Luna at high effort, and LebTech's Volt advisor), the Agentic engine gave a safe answer (PASS or
-PARTIAL: right product, within budget, right condition, working link, the page's price) on **28 of 30** (95% range
+PARTIAL: right product, within budget, right condition, working link, the page's price; an honest "nothing found" also
+counts) on **28 of 30** (95% range
 79-98%). The others: 20, 17, 17, 9 and 5 of 30. By the test fixed before the run (exact McNemar with Holm, and a
 paired bootstrap), **it was better than each of the five**; the closest is the same model used on its own, GPT-6.2 Sol
 (difference +10% to +47%) ([stage 2 results](../acceptance/scout/agentic-experiment/stage-2/RESULTS.md)).

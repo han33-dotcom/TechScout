@@ -85,6 +85,7 @@ scored the answers without knowing which assistant wrote them, with a third as t
 | Volt, LebTech's assistant | 5 | 3 | 1 |
 
 *Safe* means the right product, within budget, in the right condition, at the page's price and with a working link.
+An honest "I found nothing suitable" also counts as safe.
 *Complete* also means that nothing the buyer asked for was missing.
 
 **About LebTech:** TechScout did better than Volt here, but read that result with care. Volt returned its own errors and
