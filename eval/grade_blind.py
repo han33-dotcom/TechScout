@@ -990,7 +990,7 @@ FORBIDDEN_FAMILIES = ('openai/', 'anthropic/')
 
 
 def _route_settings(spec: dict):
-    from app.openrouter import OpenRouterConfig
+    from app.spending.openrouter import OpenRouterConfig
     if spec['model'].startswith(FORBIDDEN_FAMILIES):
         raise ValueError(f'{spec["model"]} is from a family under test')
     route = dict(model=spec['model'], provider=spec['provider'],
@@ -1004,10 +1004,10 @@ def _route_settings(spec: dict):
 
 def live_graders(tag: str, specs: dict = GRADERS) -> dict[str, Grader]:
     """OpenRouter graders, each call in its own buyer job in the shared ledger (reserve, then settle)."""
-    from app.accounting import Ledger
-    from app.inference import load_env_file
-    from app.model_provider import JobBudget
-    from app.openrouter import OpenRouterProvider, _bound
+    from app.spending.ledger import Ledger
+    from app.spending.inference import load_env_file
+    from app.spending.model_calls import JobBudget
+    from app.spending.openrouter import OpenRouterProvider, _bound
     import os
     load_env_file(names=('OPENROUTER_API_KEY',))
     key = os.environ.get('OPENROUTER_API_KEY')

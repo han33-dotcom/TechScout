@@ -5,7 +5,7 @@ import shutil
 import tempfile
 import unittest
 
-from app.scout import shops as shop_dir
+from app.shops import directory as shop_dir
 
 
 class GithubBlockedTests(unittest.TestCase):

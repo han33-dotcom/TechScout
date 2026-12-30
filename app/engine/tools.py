@@ -1,6 +1,6 @@
 """The two shop tools of one buyer turn: ``search`` the reviewed shops, and ``open`` one product page.
 
-Each returns a compact, JSON-safe result and keeps what was read as an observation (``app.scout.evidence``). Shop
+Each returns a compact, JSON-safe result and keeps what was read as an observation (``app.engine.evidence``). Shop
 pages are data, never instructions. The caller handles ``FetchError``.
 """
 from __future__ import annotations
@@ -11,11 +11,11 @@ import threading
 import time
 from urllib.parse import urlsplit
 
-from app.scout import pages
-from app.scout.catalog import ShopSearch
-from app.scout.evidence import Evidence, product_text
-from app.scout.storefronts import NOT_OFFERED, Shopify, ShopifyCatalog, WooCommerce, product_from_html
-from app.scout.web import FetchError, SafeWeb
+from app.reading import pages
+from app.catalogue.search import ShopSearch
+from app.engine.evidence import Evidence, product_text
+from app.reading.storefronts import NOT_OFFERED, Shopify, ShopifyCatalog, WooCommerce, product_from_html
+from app.reading.safe_web import FetchError, SafeWeb
 
 PAGE_CHARS = 3500
 # The shops list devices in English: Arabic words match nothing, and a number left over from them matches anything.
@@ -93,7 +93,7 @@ class Tools:
         on that site (another page, another query string, the failed page again) is refused. So each linked page is
         requested once with its robots.txt, plus any same-site redirect hops (each checked against its host's
         robots.txt) and, as for every shop, once more after a "slow down" answer."""
-        from app.scout.links import link_key, page_key
+        from app.engine.links import link_key, page_key
         key = link_key(url)
         with self._lock:
             self.link_pages.add(page_key(url))
@@ -104,7 +104,7 @@ class Tools:
         shop = self._shop_for(url)
         host = (urlsplit(url).hostname or '').lower().rstrip('.')
         if shop is None:
-            from app.scout.links import directory_entry, link_key, page_key
+            from app.engine.links import directory_entry, link_key, page_key
             entry = directory_entry(self, host)
             if entry is not None:   # in the directory but not live (#368): say so, request nothing
                 why = 'it is on its admission trial' if entry.enabled else (entry.notes or 'no reason recorded')
@@ -152,7 +152,7 @@ class Tools:
         with its query (#368), since an outside site may route its pages by query string."""
         if shop is not None:
             return url_key(url)
-        from app.scout.links import link_key
+        from app.engine.links import link_key
         return link_key(url) or url_key(url)
 
     def _wait_seconds(self) -> float:

@@ -6,8 +6,8 @@ import tempfile
 
 from sqlalchemy import create_engine
 
-from app.accounting_admin import create_tables
-from app.storage import Storage, metadata
+from app.spending.ledger_admin import create_tables
+from app.spending.tables import Storage, metadata
 
 
 def drop_ledger(url) -> None:
@@ -17,7 +17,7 @@ def drop_ledger(url) -> None:
 
 
 def empty_ledger(url) -> None:
-    """The two tables as ``accounting_admin initialize`` makes them, with no project yet."""
+    """The two tables as ``spending.ledger_admin initialize`` makes them, with no project yet."""
     drop_ledger(url)
     engine = create_engine(url)
     with engine.begin() as db:

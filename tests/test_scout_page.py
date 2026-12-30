@@ -1,4 +1,4 @@
-"""Offline tests for the page (app/scout/page.py, #589, #590, #628, #665): its markup and its chat.
+"""Offline tests for the page (app/web/page.py, #589, #590, #628, #665): its markup and its chat.
 
 The page's own script runs in Node on a small stand-in for the browser's document, against a made-up server that
 answers in the shape of the conversation API. No network, no shops, no model. Without Node the behaviour tests are
@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import unittest
 
-from app.scout.page import PAGE
+from app.web.page import PAGE
 
 NODE = shutil.which('node')
 SCRIPT = PAGE.split('<script>', 1)[1].split('</script>', 1)[0]

@@ -5,7 +5,7 @@ amount or count that is not known as null, never 0. The shapes, with an example 
 ``docs/overview-data.md``.
 
 * ``catalogue_view``: every shop in the shop directory with its flags, its catalogue runs and snapshot
-  counts of the last 7 days (``catalog_store``), and its health alerts and repair comments on the
+  counts of the last 7 days (``catalogue.store``), and its health alerts and repair comments on the
   ``catalogue-health`` issue (#318, ``repair``).
 * ``review_queue``: the open ``shop-review`` issues. For each shop an issue names, the admission checks that
   failed or were unclear come first, with their evidence, re-derived offline by ``admission.decide`` (the
@@ -22,9 +22,9 @@ stay in GitHub: the issue, the ``shop-review`` label and a pull request.
 
 Commands (each prints one JSON document; exit 1 when a source could not be read, with why in ``errors``)::
 
-    python -m app.scout.overview catalogue [--days 7] [--issue N]
-    python -m app.scout.overview review
-    python -m app.scout.overview spend [--days 7]
+    python -m app.web.overview catalogue [--days 7] [--issue N]
+    python -m app.web.overview review
+    python -m app.web.overview spend [--days 7]
 """
 from __future__ import annotations
 
@@ -43,15 +43,15 @@ import urllib.parse
 
 from sqlalchemy import create_engine, func, make_url, select
 
-from app.accounting import LIMITS
-from app.scout import admission as adm
-from app.scout import shops as shop_dir
-from app.scout.catalog_budget import daily_cap
-from app.scout.catalog_health import LABEL as HEALTH_LABEL
-from app.scout.catalog_store import (ENV as CATALOG_ENV, CatalogStore, as_utc, is_fresh, parse_time, redact,
+from app.spending.ledger import LIMITS
+from app.shops import admission as adm
+from app.shops import directory as shop_dir
+from app.catalogue.budget import daily_cap
+from app.catalogue.health import LABEL as HEALTH_LABEL
+from app.catalogue.store import (ENV as CATALOG_ENV, CatalogStore, as_utc, is_fresh, parse_time, redact,
                                      sqlalchemy_url, utcnow)
-from app.scout.repair import ALERT_AUTHOR, MARKER, REPAIR_PREFIX, AlertError, alert_from_comment
-from app.storage import accounting_entries as entries, accounting_state
+from app.catalogue.repair import ALERT_AUTHOR, MARKER, REPAIR_PREFIX, AlertError, alert_from_comment
+from app.spending.tables import accounting_entries as entries, accounting_state
 
 LEDGER_URL_ENV, LEDGER_PROJECT_ENV = 'TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT'
 WINDOW_DAYS = 7
@@ -74,7 +74,7 @@ REPAIR_MARK = re.compile(r'<!--\s*' + re.escape(MARKER) + r':\s*(\{.*?\})\s*-->'
 
 # ---- values -------------------------------------------------------------------------------------------
 def iso(value) -> str | None:
-    """A UTC ISO 8601 time from a datetime or an ISO time with a zone (``catalog_store.parse_time``), or None when
+    """A UTC ISO 8601 time from a datetime or an ISO time with a zone (``catalogue.store.parse_time``), or None when
     it is not known. Anything else from a file or GitHub (a number, a time without a zone, junk) is unknown: it is
     never read as epoch seconds, which would show 1970 or crash."""
     when = as_utc(value) if isinstance(value, datetime) else parse_time(value) if isinstance(value, str) else None
@@ -359,8 +359,8 @@ def check_evidence(name: str, check: dict, record: dict):
 def trial_check(record: dict, entry: dict | None) -> dict | None:
     """The trial's own failed check, as the Shop decision workflow counts it: a shop on trial whose first full
     read finished but fell below the product rule needs a ``products`` waiver to go live, even when the admission
-    contract itself passed (``shop_decision.approve``)."""
-    from app.scout.server_reads import first_read_passes
+    contract itself passed (``shops.decision.approve``)."""
+    from app.catalogue.server_reads import first_read_passes
     first = (record.get('trial') or {}).get('first_read') or {}
     if not (entry and entry.get('trial')) or first.get('status') != 'ok' or first_read_passes(first):
         return None
@@ -638,7 +638,7 @@ def opened(source: str, opener: Callable):
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog='python -m app.scout.overview', description=__doc__.split('\n')[0])
+    parser = argparse.ArgumentParser(prog='python -m app.web.overview', description=__doc__.split('\n')[0])
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('catalogue', help='shops, runs and snapshots of the window, alerts and repairs')
     p.add_argument('--days', type=int, default=WINDOW_DAYS, choices=range(1, 32), metavar='1-31')

@@ -5,12 +5,12 @@ we first learned of the shop). Provenance matters for honest evaluation: a shop 
 known only from the frozen evaluation references must not be added, or the held-out
 score would be contaminated. ``detect`` fills in the platform from public endpoints.
 
-Run ``python -m app.scout.shops detect https://shop.example ...`` to check new shops.
+Run ``python -m app.shops.directory detect https://shop.example ...`` to check new shops.
 
 Where the directory comes from (#556, #576; the repository holds no shop list): ``TECHSCOUT_SHOPS_SOURCE``
 is ``database`` (the default), the catalogue database's ``catalog.shops``. The first read in a process writes
 the database's directory, evidence and blocked list as files under ``TECHSCOUT_SHOPS_DIR`` (default
-``var/shop-directory``; ``app.scout.shop_store.materialize``), and every reader reads those files. A missing
+``var/shop-directory``; ``app.shops.store.materialize``), and every reader reads those files. A missing
 or unreachable database is an error, never a quiet fallback. ``folder`` reads ``TECHSCOUT_SHOPS_DIR`` as it
 is, without a database: a synthetic directory for tests and local runs; the folder must be named.
 ``TECHSCOUT_SHOPS_FILE`` pins ``load()`` (and the daily catalogue cap) to one exact directory file: an
@@ -24,7 +24,7 @@ import os
 from pathlib import Path
 import sys
 
-from app.scout.web import FetchError, SafeWeb
+from app.reading.safe_web import FetchError, SafeWeb
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_ENV = 'TECHSCOUT_SHOPS_SOURCE'
@@ -59,7 +59,7 @@ def ensure_current(*, force: bool = False, environ=os.environ) -> Path:
     global _materialized
     folder = directory_dir(environ)
     if source(environ) == 'database' and (force or _materialized != folder):
-        from app.scout import shop_store
+        from app.shops import store as shop_store
         store = shop_store.ShopDirectory.from_env(environ=environ)
         try:
             shop_store.materialize(store, folder)
@@ -97,7 +97,7 @@ class Shop:
     # False: the nightly catalogue refresh skips the shop entirely (no request, no ledger booking, no health
     # alert); its last published rows carry over with their own read time, and buyer search still asks it live
     # once they are older than the catalogue's freshness limit (#363: a shop whose firewall refuses GitHub's
-    # data-centre addresses). Naming the shop in `catalog refresh <shop_id>` still reads it, e.g. from a PC.
+    # data-centre addresses). Naming the shop in `catalogue refresh <shop_id>` still reads it, e.g. from a PC.
     nightly_refresh: bool = True
     # True: GitHub's runners can't read the shop (its firewall refuses them), so the nightly catalogue run
     # reads it on the AWS demo server instead and adds its rows to the same run (#532). Such a shop also has
@@ -197,7 +197,7 @@ def main(argv: list[str]) -> int:
         for shop in load():
             print(json.dumps(asdict(shop), ensure_ascii=False))
         return 0
-    print('usage: python -m app.scout.shops detect https://shop.example ... | list')
+    print('usage: python -m app.shops.directory detect https://shop.example ... | list')
     return 2
 
 

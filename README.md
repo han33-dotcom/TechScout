@@ -107,9 +107,12 @@ Read more: [final report](docs/report.md) · [all evaluations](acceptance/scout/
 
 | Folder | What it holds |
 | --- | --- |
-| [`app/agentic`](app/agentic/README.md) | The final engine: the model's loop, its tools and the checker |
-| [`app/scout`](app/scout) | The web page, shop reader, catalogue and shop admission |
-| `app` (other files) | Spending ledger and model calls |
+| [`app/engine`](app/engine/README.md) | The final engine: the model's loop, its tools and the checker |
+| [`app/web`](app/web) | The page, the chat, sign-in and the team console |
+| [`app/reading`](app/reading) | Reading shop pages safely, and each shop platform |
+| [`app/catalogue`](app/catalogue) | The daily catalogue: refresh, storage, search and repair |
+| [`app/shops`](app/shops) | The shop list, and how a shop joins it |
+| [`app/spending`](app/spending) | The spending ledger and the model calls it pays for |
 | [`tests`](tests) | About 1,570 offline tests on made-up shops |
 | [`acceptance`](acceptance/scout/README.md), [`eval`](eval/README.md) | Evaluation requests, records and grades, and the scripts behind them |
 | [`docs`](docs/README.md) | Design, security, failure handling and [how it was deployed](docs/deployment.md) |

@@ -1,4 +1,4 @@
-"""The page's connection to the spending ledger (app/scout/spending.py).
+"""The page's connection to the spending ledger (app/spending/jobs.py).
 
 Offline: a fake ledger, no database.
 """
@@ -8,7 +8,7 @@ from unittest import mock
 from sqlalchemy import create_engine, event
 from sqlalchemy.exc import OperationalError
 
-from app.scout import spending
+from app.spending import jobs as spending
 
 
 def open_job(run_id):
@@ -54,7 +54,7 @@ class SharedLedgerTests(unittest.TestCase):
 
     def test_every_job_uses_the_same_ledger(self):
         made = []
-        with mock.patch('app.accounting.Ledger.configured', side_effect=lambda: made.append(FakeLedger()) or made[-1]):
+        with mock.patch('app.spending.ledger.Ledger.configured', side_effect=lambda: made.append(FakeLedger()) or made[-1]):
             for run_id in ('reader-c1-1', 'scout-conv-1', 'reader-c1-2', 'scout-conv-2'):
                 job = open_job(run_id)
                 self.assertEqual(job.run_id, run_id)
@@ -64,7 +64,7 @@ class SharedLedgerTests(unittest.TestCase):
 
     def test_other_settings_get_their_own_ledger_and_the_old_pool_is_closed(self):
         made = []
-        with mock.patch('app.accounting.Ledger.configured', side_effect=lambda: made.append(FakeLedger()) or made[-1]):
+        with mock.patch('app.spending.ledger.Ledger.configured', side_effect=lambda: made.append(FakeLedger()) or made[-1]):
             first = spending.shared_ledger()
             self.assertIs(spending.shared_ledger(), first)
             with mock.patch.dict('os.environ', {'TECHSCOUT_ACCOUNTING_PROJECT': 'another'}):
@@ -74,7 +74,7 @@ class SharedLedgerTests(unittest.TestCase):
 
     def test_a_refused_connection_is_tried_once_more(self):
         ledger = FakeLedger(failures=1)
-        with mock.patch('app.accounting.Ledger.configured', return_value=ledger):
+        with mock.patch('app.spending.ledger.Ledger.configured', return_value=ledger):
             job = open_job('scout-conv-9')
         self.assertEqual((job.run_id, ledger.opened), ('scout-conv-9', [('scout-conv-9', 'buyer')]))
         # The pool is kept: a connection another lane holds would be left open with a pool that was thrown away.
@@ -83,20 +83,20 @@ class SharedLedgerTests(unittest.TestCase):
     def test_a_lock_timeout_is_not_waited_for_twice(self):
         ledger = FakeLedger(failures=1)
         ledger.sqlstate = spending.LOCK_NOT_AVAILABLE
-        with mock.patch('app.accounting.Ledger.configured', return_value=ledger):
+        with mock.patch('app.spending.ledger.Ledger.configured', return_value=ledger):
             with self.assertRaises(OperationalError):
                 open_job('scout-conv-9')
         self.assertEqual((ledger.failures, ledger.opened), (0, []))   # one try, no second one
 
     def test_without_ledger_settings_nothing_is_kept(self):
         with mock.patch.dict('os.environ', {'TECHSCOUT_ACCOUNTING_URL': '', 'TECHSCOUT_ACCOUNTING_PROJECT': ''}):
-            with mock.patch('app.accounting.Ledger.configured', side_effect=[FakeLedger(), FakeLedger()]) as made:
+            with mock.patch('app.spending.ledger.Ledger.configured', side_effect=[FakeLedger(), FakeLedger()]) as made:
                 self.assertIsNot(spending.shared_ledger(), spending.shared_ledger())
         self.assertEqual((made.call_count, spending._LEDGERS), (2, {}))
 
     def test_a_second_refusal_is_the_callers(self):
         ledger = FakeLedger(failures=2)
-        with mock.patch('app.accounting.Ledger.configured', return_value=ledger):
+        with mock.patch('app.spending.ledger.Ledger.configured', return_value=ledger):
             with self.assertRaises(OperationalError):
                 open_job('scout-conv-9')
         self.assertEqual(ledger.opened, [])

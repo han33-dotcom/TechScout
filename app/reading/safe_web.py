@@ -6,7 +6,7 @@ Every retailer request goes through ``SafeWeb.get``:
   to the checked address (a defence against DNS rebinding).
 * No cookies, no credentials, no proxy from the environment, an honest TechScout
   user agent, and no cart, checkout, account, login or admin paths.
-* robots.txt is fetched once per host per run and obeyed (app.scout.robots).
+* robots.txt is fetched once per host per run and obeyed (app.reading.robots).
 * Per-host pacing and caps, plus a run-wide request cap, keep the workload small.
 * Bodies are capped; redirects are re-checked hop by hop.
 
@@ -32,7 +32,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 import httpcore2
 import httpx2
 
-from app.scout import robots as robots_rules
+from app.reading import robots as robots_rules
 
 USER_AGENT = 'TechScout/0.1 (+https://github.com/han33-dotcom/TechScout)'
 MAX_BYTES = 3 * 1024 * 1024

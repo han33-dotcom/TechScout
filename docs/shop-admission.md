@@ -1,7 +1,7 @@
 # Shop admission contract (#310, #402, #556)
 
 A shop joins the shop directory only by passing the admission contract in
-[`app/scout/admission.py`](../app/scout/admission.py), run in code by the Shop discovery and Shop trial
+[`app/shops/admission.py`](../app/shops/admission.py), run in code by the Shop discovery and Shop trial
 workflows from `main`, never by an agent's judgement. The directory and every candidate's evidence record live
 in the catalogue database ([shop directory](shop-directory.md)): the pages read (URL, SHA-256, time), short
 quotes from them, the catalogue listing that was counted (with the priced products per category), and the
@@ -40,7 +40,7 @@ nightly catalogue reads and a request in every search. The same rule applies to 
 | phones 4, tablets 4, earbuds 4 | none reaches 5 | fails |
 
 How a product is counted:
-- Its **title** is judged with the catalogue's own word lists (`app/scout/catalog_refresh.py`), including its
+- Its **title** is judged with the catalogue's own word lists (`app/catalogue/refresh.py`), including its
   spec-line exceptions ("16GB RAM 512GB SSD" on a laptop, "with charging case" on earbuds). Phones named only by
   brand and model count ("Xiaomi 14 Ultra", "Huawei Mate 60", "OnePlus 12"), and so do Arabic device words.
 - When the title names no device, the **shop's own category name** decides if it names one of ours exactly
@@ -83,17 +83,17 @@ Shopify the shipping policy and contact page are always tried.
 ## Commands
 
 ```text
-python -m app.scout.admission collect <shop_id> <origin> --name NAME --provenance TEXT --provenance-key KEY
-python -m app.scout.admission decide <shop_id> ...
-python -m app.scout.admission first-read <shop_id> --report <refresh output .jsonl>
-python -m app.scout.admission review-issue <shop_id> ... [--open]      # dry run unless --open
-python -m app.scout.admission recheck [<shop_id> ...] [--out var/shop-recheck]
-python -m app.scout.admission trials
+python -m app.shops.admission collect <shop_id> <origin> --name NAME --provenance TEXT --provenance-key KEY
+python -m app.shops.admission decide <shop_id> ...
+python -m app.shops.admission first-read <shop_id> --report <refresh output .jsonl>
+python -m app.shops.admission review-issue <shop_id> ... [--open]      # dry run unless --open
+python -m app.shops.admission recheck [<shop_id> ...] [--out var/shop-recheck]
+python -m app.shops.admission trials
 ```
 
 `collect` and `decide` read the directory and evidence from this process's source
 (`TECHSCOUT_SHOPS_SOURCE`, [shop directory](shop-directory.md)). `collect`, `recheck`, catalogue reads and every
-directory change are refused while an evaluation lock is active (`python -m app.scout.catalog_store eval-lock
+directory change are refused while an evaluation lock is active (`python -m app.catalogue.store eval-lock
 status` exits 3); the database refuses directory changes itself during a lock.
 
 ## Adding a shop

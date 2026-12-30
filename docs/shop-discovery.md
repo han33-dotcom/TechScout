@@ -5,7 +5,7 @@ The discovery agent finds candidate Lebanese electronics shops and hands each on
 [shop directory](shop-directory.md) (`catalog.shops`). The agent never decides that a shop is admitted, and no
 pull request is involved.
 
-Code: [`app/scout/discovery.py`](../app/scout/discovery.py). Sources and queries:
+Code: [`app/shops/discovery.py`](../app/shops/discovery.py). Sources and queries:
 [`config/shop-discovery.json`](../config/shop-discovery.json). Workflow:
 [`.github/workflows/shop-discovery.yml`](../.github/workflows/shop-discovery.yml). Tests:
 `tests/test_shop_discovery.py` (synthetic sources, shops and engines; no live call).
@@ -92,8 +92,8 @@ obeyed, public addresses only, paced per host, and bot challenges are reported, 
 ## Running it
 
 ```text
-python -m app.scout.discovery --dry-run --report var/discovery-dry.json
-python -m app.scout.discovery --live [--max-searches 40] [--serp-max 12] [--max-collect 40] [--max-issues 15] [--no-publish] [--report FILE] [--repo OWNER/NAME]
+python -m app.shops.discovery --dry-run --report var/discovery-dry.json
+python -m app.shops.discovery --live [--max-searches 40] [--serp-max 12] [--max-collect 40] [--max-issues 15] [--no-publish] [--report FILE] [--repo OWNER/NAME]
 ```
 
 - `--dry-run` reads the free directory pages (a few requests). It plans the searches and lists the new

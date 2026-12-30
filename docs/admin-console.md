@@ -16,8 +16,8 @@ in a browser where a team member has signed in to the console at least once: the
 address. The marker only decides what is shown; the GitHub sign-in decides who gets in, so a copied marker
 leads a stranger to a sign-in that refuses them.
 
-Code: [`app/scout/admin.py`](../app/scout/admin.py), mounted by `create_app` in
-[`app/scout/server.py`](../app/scout/server.py). Data: [`app/scout/overview.py`](../app/scout/overview.py)
+Code: [`app/web/admin.py`](../app/web/admin.py), mounted by `create_app` in
+[`app/web/server.py`](../app/web/server.py). Data: [`app/web/overview.py`](../app/web/overview.py)
 ([shapes](overview-data.md)) and the shop history table (`catalog.shop_events`).
 Tests: [`tests/test_admin_console.py`](../tests/test_admin_console.py). Threats T14–T18 and residual risk R14
 are in the [threat model](threat-model.md).
@@ -150,7 +150,7 @@ server refuses to start.
 - spend needs the ledger settings, which it also has;
 - GitHub data is read with the signed-in member's token, so the server needs no GitHub secret of its own.
 
-**Local:** set the three in your environment and run `python -m app.scout.server`, then open
+**Local:** set the three in your environment and run `python -m app.web.server`, then open
 `http://127.0.0.1:8010/admin`.
 
 ## Tests

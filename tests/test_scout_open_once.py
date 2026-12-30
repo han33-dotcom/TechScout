@@ -14,11 +14,11 @@ import unittest
 
 import httpx2
 
-from app.scout import web as web_mod
-from app.scout.catalog import ShopSearch
-from app.scout.evidence import Evidence
-from app.scout.tools import Tools
-from app.scout.web import SafeWeb
+from app.reading import safe_web as web_mod
+from app.catalogue.search import ShopSearch
+from app.engine.evidence import Evidence
+from app.engine.tools import Tools
+from app.reading.safe_web import SafeWeb
 
 from tests.test_scout import ALPHA, BETA, GAMMA, NOW, PUBLIC, handler
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # noqa: F401 - no real var/scout-catalog

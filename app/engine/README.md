@@ -11,8 +11,8 @@ wrote, and nothing reaches the buyer until that check is done.
 | [`listing.py`](listing.py) | Keeps the buyer's list: product, budget, condition, needs and rejected products |
 | [`lebtech.py`](lebtech.py) | Asks [LebTech](https://lebtechlb.com)'s public service where a product is sold |
 
-The page connects to it through [`agentic_turns.py`](../scout/agentic_turns.py), which adds the spending ledger and draws
-the offer cards. Reading shop pages and searching the catalogue come from [`app/scout`](../scout).
+The page connects to it through [`engine/turns.py`](turns.py), which adds the spending ledger and draws
+the offer cards. Reading shop pages comes from [`app/reading`](../reading) and searching the catalogue from [`app/catalogue`](../catalogue).
 
 ## One turn
 

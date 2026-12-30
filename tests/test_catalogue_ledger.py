@@ -19,14 +19,14 @@ from unittest import mock
 
 import httpx2
 
-from app.accounting import FIXTURE_CATALOGUE_CAP, LIMITS, SHOP_LIMITS, BudgetDenied, Charge, Ledger, ShopLimits
-from app.scout.catalog_budget import CATCH_UP_WEEKLY
-from app.scout import catalog_refresh as cr
-from app.scout import web as web_mod
-from app.scout.catalog import main as catalog_main
-from app.scout.shops import Shop
-from app.scout.web import SafeWeb
-from app.storage import Storage
+from app.spending.ledger import FIXTURE_CATALOGUE_CAP, LIMITS, SHOP_LIMITS, BudgetDenied, Charge, Ledger, ShopLimits
+from app.catalogue.budget import CATCH_UP_WEEKLY
+from app.catalogue import refresh as cr
+from app.reading import safe_web as web_mod
+from app.catalogue.search import main as catalog_main
+from app.shops.directory import Shop
+from app.reading.safe_web import SafeWeb
+from app.spending.tables import Storage
 from test_scout_catalog_refresh import ALLOW, PUBLIC, Clock, jsonld_page
 from ledger_database import drop_ledger, empty_ledger
 
@@ -73,7 +73,7 @@ class CatalogueLedgerTests(LedgerCase):
         self.assertEqual(LIMITS['catalogue:catch-up'][0], CATCH_UP_WEEKLY)
         self.assertGreaterEqual(CATCH_UP_WEEKLY, 20_000)
         self.assertIsNone(LIMITS['catalogue'][0])          # replaced by the calculated cap when booking
-        with mock.patch('app.accounting.catalogue_daily_cap', return_value=1234) as cap:
+        with mock.patch('app.spending.ledger.catalogue_daily_cap', return_value=1234) as cap:
             ledger = Ledger(self.ledger.storage, 'cap-check', fixture=True, clock=self.ledger.clock)
             self.assertEqual(ledger.catalogue_cap, FIXTURE_CATALOGUE_CAP)   # no directory read
             ledger._catalogue_cap = None                                     # as a configured ledger opens
@@ -188,7 +188,7 @@ class CatalogueLedgerTests(LedgerCase):
 
     def test_initialize_adds_the_new_index_to_an_existing_dedicated_ledger(self):
         from sqlalchemy import inspect, text
-        from app.accounting_admin import initialize
+        from app.spending.ledger_admin import initialize
         job = self.ledger.open_catalogue('catalogue:r:pagey')
         job.book('pagey', 2, 1)
         with self.storage.engine.begin() as db:
@@ -421,11 +421,11 @@ class SaveAsItGoesTests(RefreshCase):
 class CommandGuardTests(RefreshCase):
     def run_main(self, argv, lock=None, ledger=None):
         err, lines = [], []
-        with mock.patch('app.scout.catalog.shop_dir.load', return_value=[SHOP]), \
-                mock.patch('app.scout.catalog.CACHE_DIR', self.dir), \
-                mock.patch('app.scout.catalog.active_eval_lock', lock or (lambda: None)), \
-                mock.patch('app.scout.catalog.open_ledger', lambda: ledger or self.ledger), \
-                mock.patch('app.scout.catalog.catalogue_web', lambda booker: self.web(Shops(3), booker)), \
+        with mock.patch('app.catalogue.search.shop_dir.load', return_value=[SHOP]), \
+                mock.patch('app.catalogue.search.CACHE_DIR', self.dir), \
+                mock.patch('app.catalogue.search.active_eval_lock', lock or (lambda: None)), \
+                mock.patch('app.catalogue.search.open_ledger', lambda: ledger or self.ledger), \
+                mock.patch('app.catalogue.search.catalogue_web', lambda booker: self.web(Shops(3), booker)), \
                 mock.patch('builtins.print', lambda *a, **k: (err if k.get('file') else lines).append(str(a[0]))):
             code = catalog_main(argv)
         return code, lines, err
@@ -444,9 +444,9 @@ class CommandGuardTests(RefreshCase):
         code, _, err = self.run_main(['refresh'], lock=broken)
         self.assertEqual(code, 2)
         self.assertNotIn('secret', ' '.join(err))
-        with mock.patch('app.scout.catalog.open_ledger', side_effect=BudgetDenied('An explicit accounting URL')):
-            with mock.patch('app.scout.catalog.shop_dir.load', return_value=[SHOP]), \
-                    mock.patch('app.scout.catalog.active_eval_lock', lambda: None), \
+        with mock.patch('app.catalogue.search.open_ledger', side_effect=BudgetDenied('An explicit accounting URL')):
+            with mock.patch('app.catalogue.search.shop_dir.load', return_value=[SHOP]), \
+                    mock.patch('app.catalogue.search.active_eval_lock', lambda: None), \
                     mock.patch('builtins.print'):
                 self.assertEqual(catalog_main(['refresh']), 2)
 
@@ -472,7 +472,7 @@ class NightlySkipTests(RefreshCase):
         def handler(request):
             hosts.append(request.url.host)
             return shops(request) if request.url.host == 'pagey.example' else httpx2.Response(403)
-        with mock.patch('app.scout.catalog.shop_dir.load', return_value=[SHOP, self.WALLED]),                 mock.patch('app.scout.catalog.CACHE_DIR', self.dir),                 mock.patch('app.scout.catalog.active_eval_lock', lambda: None),                 mock.patch('app.scout.catalog.open_ledger', lambda: self.ledger),                 mock.patch('app.scout.catalog.catalogue_web', lambda booker: self.web(handler, booker)),                 mock.patch('builtins.print', lambda *a, **k: None if k.get('file') else lines.append(str(a[0]))):
+        with mock.patch('app.catalogue.search.shop_dir.load', return_value=[SHOP, self.WALLED]),                 mock.patch('app.catalogue.search.CACHE_DIR', self.dir),                 mock.patch('app.catalogue.search.active_eval_lock', lambda: None),                 mock.patch('app.catalogue.search.open_ledger', lambda: self.ledger),                 mock.patch('app.catalogue.search.catalogue_web', lambda booker: self.web(handler, booker)),                 mock.patch('builtins.print', lambda *a, **k: None if k.get('file') else lines.append(str(a[0]))):
             code = catalog_main(argv)
         return code, {r['shop_id']: r for r in map(json.loads, lines)}, hosts
 

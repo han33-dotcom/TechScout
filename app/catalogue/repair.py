@@ -9,9 +9,9 @@ Design, budget and review: ``docs/catalog-repair.md``.
 
 Commands::
 
-    python -m app.scout.repair scan --since 2026-11-30T01:00:00Z     alerts posted on the issue since then
-    python -m app.scout.repair comment --id 1234567890               one alert comment (issue_comment)
-    python -m app.scout.repair alert --line '{"shop_id": ...}'       one alert by hand
+    python -m app.catalogue.repair scan --since 2026-11-30T01:00:00Z     alerts posted on the issue since then
+    python -m app.catalogue.repair comment --id 1234567890               one alert comment (issue_comment)
+    python -m app.catalogue.repair alert --line '{"shop_id": ...}'       one alert by hand
     add --dry-run to diagnose without a comment
 
 The model proposes; code decides:
@@ -50,14 +50,14 @@ from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.accounting import SHOP_LIMITS, BudgetDenied, Charge
-from app.scout import shops as shop_dir
-from app.scout.catalog_health import LABEL, GitHub
-from app.scout.catalog_refresh import LEDGER_STATUS
-from app.scout.catalog_store import (ENV as CATALOG_ENV, NOT_IN_REPORT, CatalogStore, as_utc, parse_time,
+from app.spending.ledger import SHOP_LIMITS, BudgetDenied, Charge
+from app.shops import directory as shop_dir
+from app.catalogue.health import LABEL, GitHub
+from app.catalogue.refresh import LEDGER_STATUS
+from app.catalogue.store import (ENV as CATALOG_ENV, NOT_IN_REPORT, CatalogStore, as_utc, parse_time,
                                      redact, utcnow)
-from app.scout.pages import jsonld_products, offers_of, parse_html
-from app.scout.web import LEDGER_CODES, FetchError, SafeWeb, same_site
+from app.reading.pages import jsonld_products, offers_of, parse_html
+from app.reading.safe_web import LEDGER_CODES, FetchError, SafeWeb, same_site
 
 ALERT_AUTHOR = 'github-actions[bot]'
 ALERT_PREFIX = 'Catalogue health alert:'
@@ -98,10 +98,10 @@ RECENT_OK_DAYS = 14
 REFUSED_SHARE = 0.8       # "all or nearly all" of the repair's own reads were refused
 REFUSAL_STATUSES = frozenset({401, 403, 429})
 READ_FAILURES = frozenset({'failed', 'rate_limited', 'blocked'})   # read_status values about a failed read
-# The catalogue's own wording for a refused read (catalog_refresh.Stop reasons and SafeWeb FetchError reasons).
+# The catalogue's own wording for a refused read (catalogue.refresh.Stop reasons and SafeWeb FetchError reasons).
 REFUSAL_TEXT = re.compile(r'answered (?:401|403|429)\b|\((?:401|403|429)\)|\bRATE_LIMITED\b|\bRESTING\b|'
                           r'\bBOT_CHALLENGE\b|bot challenge|slow down', re.IGNORECASE)
-# The shared ledger refused the catalogue's reads (its catalogue allowance ran out): catalog_refresh ends the
+# The shared ledger refused the catalogue's reads (its catalogue allowance ran out): catalogue.refresh ends the
 # shop with status "budget" and this wording in its reason. Our own limit, not a shop problem.
 LEDGER_STOP_STATUS = LEDGER_STATUS['BUDGET']
 LEDGER_STOP_TEXT = re.compile(r'\bshared ledger refused the read\b', re.IGNORECASE)
@@ -232,7 +232,7 @@ def already_handled(alert: Alert, github, issue: int | None, *, now: datetime) -
 def job_id(alert: Alert, now: datetime, attempt: int = 1) -> str:
     """One maintenance job per repair attempt. The ledger keeps a job's first start time and runs the
     envelope's 300 s from it, so a retry reopening an earlier job could not make even one request. A new
-    UTC day needs new jobs anyway (app.accounting)."""
+    UTC day needs new jobs anyway (app.spending.ledger)."""
     return f'repair:{alert.shop_id}:{alert.check}:{alert.run_id or "norun"}:{as_utc(now):%Y%m%d}:a{int(attempt)}'
 
 
@@ -288,8 +288,8 @@ class LedgerReads:
 
 def make_provider(max_input: int = 32_000, max_output: int = 2_000, timeout: int = 30):
     """The team's pinned OpenRouter route (var/inference.json or TECHSCOUT_INFERENCE_CONFIG)."""
-    from app.inference import load_env_file, load_inference_config
-    from app.openrouter import OpenRouterConfig, OpenRouterProvider
+    from app.spending.inference import load_env_file, load_inference_config
+    from app.spending.openrouter import OpenRouterConfig, OpenRouterProvider
     load_env_file(names=('OPENROUTER_API_KEY',))
     cfg = load_inference_config()
     settings = OpenRouterConfig(
@@ -306,7 +306,7 @@ def call_reservation(provider) -> Decimal | None:
     routes = getattr(settings, 'routes', None)
     if not routes:
         return None
-    from app.openrouter import _bound
+    from app.spending.openrouter import _bound
     return max(_bound(r.rates, settings) for r in routes)
 
 
@@ -971,8 +971,8 @@ def comment_text(alert: Alert, entry: dict, step: RepairStep | None, evidence: E
         parts += ['**Diagnosis**', '', _quote(clean_text(step.diagnosis, 1200, origin)), '']
         if step.action == 'adapter_issue' and step.adapter_note:
             note = clean_text(step.adapter_note, 2500, origin)
-            parts += ['**Suggested catalogue reader change** (for the owners of `app/scout/catalog_refresh.py` '
-                      'and `app/scout/storefronts.py`; text only, not applied):', '', '```text', note, '```', '']
+            parts += ['**Suggested catalogue reader change** (for the owners of `app/catalogue/refresh.py` '
+                      'and `app/reading/storefronts.py`; text only, not applied):', '', '```text', note, '```', '']
     if changes:
         parts += ['| Field | Before | After |', '| --- | --- | --- |']
         for name, value in changes.items():
@@ -1011,7 +1011,7 @@ class Repairer:
     def _ledger(self):
         if self.ledger_factory is not None:
             return self.ledger_factory()
-        from app.accounting import Ledger
+        from app.spending.ledger import Ledger
         return Ledger.configured()
 
     def _entry(self, alert: Alert) -> dict | None:
@@ -1082,7 +1082,7 @@ class Repairer:
             return Outcome(alert, 'budget_denied', f'the shared ledger refused the repair job: {exc}', job=jid)
         except Exception as exc:  # noqa: BLE001 - no ledger, no work
             return Outcome(alert, 'failed', f'the shared ledger is unavailable ({type(exc).__name__})', job=jid)
-        from app.model_provider import JobBudget
+        from app.spending.model_calls import JobBudget
         budget = JobBudget(job, seconds=getattr(getattr(provider, 'settings', None), 'timeout_seconds', 30))
         reads = LedgerReads(job, alert.shop_id)
         web = self.web_factory(reads)
@@ -1236,7 +1236,7 @@ def _issue(args, github) -> int | None:
 
 
 def main(argv: list[str] | None = None, *, repairer: Repairer | None = None, github=None) -> int:
-    parser = argparse.ArgumentParser(prog='python -m app.scout.repair', description=__doc__.split('\n')[0])
+    parser = argparse.ArgumentParser(prog='python -m app.catalogue.repair', description=__doc__.split('\n')[0])
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('scan', help='handle the alerts posted on the catalogue-health issue since a time')
     p.add_argument('--since', required=True)

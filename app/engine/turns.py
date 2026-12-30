@@ -1,7 +1,7 @@
-"""The Agentic engine (``app/agentic``) behind the page's conversation API: every message is one turn of the engine.
+"""The Agentic engine (``app/engine``) behind the page's conversation API: every message is one turn of the engine.
 
 What this module adds, and nothing more:
-- a turn runner for the conversation API (``conversation_api.TurnRunner``): its queue, limits, day spend, Stop and
+- a turn runner for the conversation API (``web.chat.TurnRunner``): its queue, limits, day spend, Stop and
   saving stay the API's;
 - every model call and web search is held in the shared ledger before it is sent and settled at its reported cost; an
   unknown cost keeps its hold (as the engine's own runner does). The turn also stays within the allowance the API
@@ -23,7 +23,7 @@ import threading
 import time
 from typing import Callable
 
-from app.scout.conversation_api import TurnFailed, conversation_language
+from app.web.chat import TurnFailed, conversation_language
 
 log = logging.getLogger(__name__)
 
@@ -69,8 +69,8 @@ class Meter:
 
     def paid(self, usd: Decimal, seconds: float, send: Callable, read_cost: Callable):
         """``send()`` makes the call; ``read_cost(reply)`` gives its USD or None. Returns (reply, booked USD)."""
-        from app.accounting import BudgetDenied
-        from app.agentic.agent import StopRun
+        from app.spending.ledger import BudgetDenied
+        from app.engine.agent import StopRun
         with self.lock:
             if self.allowance is not None:
                 left = self.allowance - self.settled - self.in_flight
@@ -90,7 +90,7 @@ class Meter:
             with self.lock:
                 self.in_flight -= usd
             raise
-        from app.agentic import agent
+        from app.engine import agent
         hold.record(dict(provider='openrouter', purpose='agentic-page', model=agent.MODEL, reserved_usd=str(usd)))
         hold.dispatch()
         started, reply, cost = time.monotonic(), None, None
@@ -117,8 +117,8 @@ class Meter:
 
 def ledger_hold(job_id: str, usd: Decimal, seconds: float):
     """A buyer job in the shared ledger, as the page's searches use (one per paid call)."""
-    from app.accounting import Charge
-    from app.scout.spending import open_buyer_job, shared_ledger
+    from app.spending.ledger import Charge
+    from app.spending.jobs import open_buyer_job, shared_ledger
     job = open_buyer_job(shared_ledger(), job_id)
     job.enter_final_phase()
     return job.reserve('model', Charge(usd), seconds)
@@ -126,8 +126,8 @@ def ledger_hold(job_id: str, usd: Decimal, seconds: float):
 
 def model_cost(reply) -> Decimal | None:
     """OpenRouter's reported cost of a model call; None (the hold stays uncertain) when it is not known."""
-    from app.openrouter import _accounting
-    from app.agentic import agent
+    from app.spending.openrouter import _accounting
+    from app.engine import agent
     if type(reply) is not dict or reply.get('model') != agent.MODEL:
         raise ValueError('another model answered')
     try:
@@ -159,7 +159,7 @@ def sources_of(message: dict) -> list[dict]:
 
 
 class AgenticTurns:
-    """The ``conversation_api.TurnRunner`` of the page.
+    """The ``web.chat.TurnRunner`` of the page.
 
     shop_access() -> (web reader, ShopSearch), with the shop directory's rules; refresh(), when
     given, brings the catalogue up to date before a turn. Tests pass ``deps_factory(meter) -> agent.Deps`` (fakes)."""
@@ -175,13 +175,13 @@ class AgenticTurns:
     def lebtech(self):
         with self._lock:
             if self._lebtech is None:
-                from app.agentic.lebtech import LebTech
+                from app.engine.lebtech import LebTech
                 self._lebtech = LebTech()     # one per process: its spacing and cache are shared by every turn
             return self._lebtech
 
     def run(self, conversation: dict, turn: dict, cancelled: Callable[[], bool], allowance_usd: Decimal | None) -> dict:
         """One buyer message, answered by one turn of the engine."""
-        from app.agentic import agent
+        from app.engine import agent
         text = turn['text'].strip()
         state, lang = saved_state(conversation), conversation_language(conversation, text)
         state['language'] = lang
@@ -203,10 +203,10 @@ class AgenticTurns:
     def deps(self, meter: Meter):
         if self.deps_factory is not None:
             return self.deps_factory(meter)
-        from app.provider_http import post_json
-        from app.scout.evidence import Evidence
-        from app.scout.tools import Tools
-        from app.agentic import agent
+        from app.spending.provider_http import post_json
+        from app.engine.evidence import Evidence
+        from app.engine.tools import Tools
+        from app.engine import agent
         key = self.api_key or os.environ.get('OPENROUTER_API_KEY', '')
         if not key.strip():
             raise RuntimeError('OPENROUTER_API_KEY is not set')
@@ -282,7 +282,7 @@ def history_of(conv: dict) -> list[dict]:
 
 def answer(conv: dict, n: int, state: dict, result, lang: str, spend: str, requests: int = 0) -> dict:
     """The conversation API's TurnOutput from one checked agentic turn."""
-    from app.agentic import verify
+    from app.engine import verify
     final, pages = result.final, result.pages
     words = verify.WORDS.get(lang, verify.WORDS['en'])
     offers = {oid: dict(entry, state='earlier') for oid, entry in (conv.get('offers') or {}).items()

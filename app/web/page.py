@@ -1,4 +1,4 @@
-"""The TechScout page served by app/scout/server.py: one HTML document with its styles and script."""
+"""The TechScout page served by app/web/server.py: one HTML document with its styles and script."""
 # Colour tokens and brand mark from the retired React workspace (archive/react-ui: frontend/src/styles.css and App.tsx).
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
@@ -239,11 +239,11 @@ function applyTheme(t){theme=t;if(t==='light'||t==='dark')document.documentEleme
  b.querySelector('use').setAttribute('href',isDark(t)?'#i-sun':'#i-moon')}
 function setTheme(t){applyTheme(t);store('techscout-theme',t)}
 let theme=stored('techscout-theme')||'system';if(theme!=='light'&&theme!=='dark')theme='system';applyTheme(theme);
-// The team console marks a browser after a team member signs in there (app/scout/admin.py). Only those browsers
+// The team console marks a browser after a team member signs in there (app/web/admin.py). Only those browsers
 // show its link; the sign-in, not this marker, decides who gets in.
 if(stored('techscout-team')==='1'){$('team-nav').hidden=false;$('team-link').hidden=false}
 // Log out shows only in a browser signed in with the login page's cookie, which scripts cannot read: the server says so
-// by sending such a browser home from /login (app/scout/login.py).
+// by sending such a browser home from /login (app/web/login.py).
 fetch('/login',{redirect:'manual'}).then(r=>{if(r.type==='opaqueredirect')$('log-out').hidden=false}).catch(()=>{});
 $('theme-toggle').addEventListener('click',()=>setTheme(isDark(theme)?'light':'dark'));
 dark.addEventListener('change',()=>applyTheme(theme));

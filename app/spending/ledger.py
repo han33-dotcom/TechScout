@@ -16,8 +16,8 @@ import uuid
 from psycopg import Pipeline
 from sqlalchemy import event, exc, select, update, func
 
-from app.ledger_storage import entries, materialize, read_postgres_transaction, read_state, save_state
-from app.storage import Storage, accounting_state
+from app.spending.ledger_rows import entries, materialize, read_postgres_transaction, read_state, save_state
+from app.spending.tables import Storage, accounting_state
 
 
 class BudgetDenied(RuntimeError):
@@ -43,7 +43,7 @@ class Charge:
         return sum((money(v) for v in (self.provider, self.gateway, self.payment, self.byok)), Decimal(0))
 
 
-from app.scout.catalog_budget import CATCH_UP_WEEKLY, daily_cap as catalogue_daily_cap  # noqa: E402
+from app.catalogue.budget import CATCH_UP_WEEKLY, daily_cap as catalogue_daily_cap  # noqa: E402
 
 DISCOVERY_WEEKLY_SEARCHES = 100   # #434: about 50-100 searches a week across Brave and SerpAPI
 DISCOVERY_WEEKLY_READS = 600      # #434: admission reads of candidate shops (about 40 a round, 10-15 pages each)
@@ -71,7 +71,7 @@ LIMITS = {
 FIXTURE_CATALOGUE_CAP = 100_000   # daily catalogue cap of a fixture ledger, which reads no shop directory
 KINDS = {'model', 'search', 'retrieval', 'embedding', 'work', 'worker'}
 
-# Accounting policy versions (the storage format stays version 2, see ledger_storage):
+# Accounting policy versions (the storage format stays version 2, see spending.ledger_rows):
 #   2  jobs, attempts and scopes stored as rows
 #   3  catalogue jobs; their page reads are "booked" attempts (one entry per request, settled at
 #      booking), counted by every client's per-shop limits. Older clients still count them.

@@ -8,10 +8,10 @@ from unittest.mock import patch
 from pydantic import ValidationError
 from sqlalchemy import inspect, update
 
-from app.accounting import BudgetDenied, Charge, Ledger
-from app.accounting_admin import initialize, reconcile
-from app.contracts import Amount, Model
-from app.storage import Storage, accounting_entries, accounting_state
+from app.spending.ledger import BudgetDenied, Charge, Ledger
+from app.spending.ledger_admin import initialize, reconcile
+from app.spending.base_types import Amount, Model
+from app.spending.tables import Storage, accounting_entries, accounting_state
 
 
 class BaseTypesTests(unittest.TestCase):
@@ -76,7 +76,7 @@ class LedgerAdministrationTests(unittest.TestCase):
     def test_blank_configuration_cannot_fall_back_to_application_database(self):
         for config in [dict(TECHSCOUT_ACCOUNTING_URL='', TECHSCOUT_ACCOUNTING_PROJECT='campaign'),
                        dict(TECHSCOUT_ACCOUNTING_URL='postgresql://host/db', TECHSCOUT_ACCOUNTING_PROJECT=' '), {}]:
-            with patch.dict('os.environ', config, clear=True), patch('app.accounting.Storage') as constructor:
+            with patch.dict('os.environ', config, clear=True), patch('app.spending.ledger.Storage') as constructor:
                 with self.assertRaises(BudgetDenied):
                     Ledger.configured()
                 constructor.assert_not_called()

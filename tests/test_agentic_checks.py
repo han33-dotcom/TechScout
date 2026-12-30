@@ -6,12 +6,12 @@ import unittest
 
 import httpx2
 
-from app.agentic import agent, lebtech, listing, verify
-from app.scout.catalog import ShopSearch
-from app.scout.evidence import Evidence
-from app.scout.shops import Shop
-from app.scout.tools import Tools
-from app.scout.web import SafeWeb
+from app.engine import agent, lebtech, listing, verify
+from app.catalogue.search import ShopSearch
+from app.engine.evidence import Evidence
+from app.shops.directory import Shop
+from app.engine.tools import Tools
+from app.reading.safe_web import SafeWeb
 from test_agentic_threats import AgenticCase, final, honest_pick, honest_shops, opens, run_page_turn, SHOP
 from test_scout import PUBLIC
 from test_scout import isolate_catalogue_cache as setUpModule  # noqa: F401 - no real var/scout-catalog

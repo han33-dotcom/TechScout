@@ -1,6 +1,6 @@
 """Store the daily seller catalogue in the team's private catalogue database (Neon Postgres).
 
-``python -m app.scout.catalog refresh`` writes one file per shop to ``var/scout-catalog/``. This
+``python -m app.catalogue refresh`` writes one file per shop to ``var/scout-catalog/``. This
 module uploads those files as snapshots under one run, downloads the latest snapshots back into the
 same file format, pins runs for evaluation locks and prunes old runs.
 
@@ -10,7 +10,7 @@ Tables (schema ``catalog``, created idempotently):
   shop's read status and counts.
 * ``catalog_snapshots``: one shop file per run, gzip-compressed, with its row counts and the
   SHA-256 of the exact file bytes.
-* ``catalog_eval_locks``: evaluation windows (#324). While one is active, ``catalog refresh`` and
+* ``catalog_eval_locks``: evaluation windows (#324). While one is active, ``catalogue refresh`` and
   ``publish`` refuse to run (exit 3) and the Catalogue workflow skips. At most one is active.
 
 The connection string comes from ``TECHSCOUT_CATALOG_URL`` (the writer login in the daily job, a
@@ -48,7 +48,7 @@ from sqlalchemy import (JSON, Boolean, Column, DateTime, ForeignKey, Integer, La
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.dialects.postgresql import JSONB
 
-from app.scout.catalog_refresh import replace_with_retry
+from app.catalogue.refresh import replace_with_retry
 
 ENV = 'TECHSCOUT_CATALOG_URL'
 SCHEMA = 'catalog'
@@ -239,7 +239,7 @@ def live_shop_ids(directory=None) -> set[str]:
     """The enabled shops of the directory (``shops.load()``): only these are published and fetched as
     the latest catalogue. A disabled or removed shop's leftover snapshots drop out (#538)."""
     if directory is None:
-        from app.scout import shops as shop_dir
+        from app.shops import directory as shop_dir
         directory = shop_dir.load()
     return {s.shop_id for s in directory if getattr(s, 'enabled', True)}
 
@@ -604,7 +604,7 @@ def summary_markdown(run: dict) -> str:
 
 
 def main(argv: list[str] | None = None, store: CatalogStore | None = None) -> int:
-    parser = argparse.ArgumentParser(prog='python -m app.scout.catalog_store', description=__doc__.split('\n')[0])
+    parser = argparse.ArgumentParser(prog='python -m app.catalogue.store', description=__doc__.split('\n')[0])
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('begin')
     p.add_argument('--mode', choices=MODES, default='daily')

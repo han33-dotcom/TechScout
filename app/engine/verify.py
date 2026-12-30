@@ -26,7 +26,7 @@ from decimal import Decimal, InvalidOperation
 import re
 from urllib.parse import urlsplit
 
-from app.agentic.listing import norm, quoted
+from app.engine.listing import norm, quoted
 
 TOLERANCE = Decimal('0.01')
 MAX_PICKS = 3

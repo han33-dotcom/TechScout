@@ -205,18 +205,18 @@ def hand_sample(rows: list[dict], seed: int = c610.SEED) -> list[str]:
 def live_graders(tag: str, seconds: float = TIMEOUT_SECONDS, max_output_tokens: int = MAX_OUTPUT_TOKENS) -> dict[str, gb.Grader]:
     """OpenRouter graders, each call in its own buyer job in the shared ledger (reserve, then settle). ``seconds``
     above the provider's 60 s cap lifts that cap in this process only: Scout's own calls are not affected."""
-    from app.accounting import Ledger
-    from app.inference import load_env_file
-    from app.model_provider import JobBudget
-    from app import openrouter
-    from app.openrouter import OpenRouterProvider, _bound
+    from app.spending.ledger import Ledger
+    from app.spending.inference import load_env_file
+    from app.spending.model_calls import JobBudget
+    from app.spending import openrouter
+    from app.spending.openrouter import OpenRouterProvider, _bound
     if not 0 < seconds <= LONGEST_SECONDS:
         raise SystemExit(f'--timeout-seconds must be at most {LONGEST_SECONDS}')
     if seconds > openrouter.CALL_SECONDS_CAP:
         openrouter.CALL_SECONDS_CAP = float(seconds)
     load_env_file(names=('OPENROUTER_API_KEY',))
     ledger, out = Ledger.configured(), {}
-    from app.provider_http import post_json
+    from app.spending.provider_http import post_json
     key = os.environ.get('OPENROUTER_API_KEY')
 
     def client(payload, read_seconds=None, *, endpoint):
@@ -249,7 +249,7 @@ def live_graders(tag: str, seconds: float = TIMEOUT_SECONDS, max_output_tokens: 
 
 
 def route_settings(spec: dict, max_output_tokens: int = MAX_OUTPUT_TOKENS):
-    from app.openrouter import OpenRouterConfig
+    from app.spending.openrouter import OpenRouterConfig
     families = {s['model'].split('/')[0] for s in GRADERS.values()}
     if len(families) != 3 or {'openai', 'anthropic'} & families:
         raise ValueError('three model families are needed, none under test')
@@ -263,7 +263,7 @@ def route_settings(spec: dict, max_output_tokens: int = MAX_OUTPUT_TOKENS):
 def estimate(dossiers: dict[str, gm.Dossier], instructions: str, tie_share: str = '0.35') -> dict:
     """Expected USD: 3 bytes a token in, EXPECTED_OUTPUT_TOKENS out, no caching. ``high_usd`` adds calls that time out
     and are repeated: plan with it."""
-    from app.openrouter import _bound
+    from app.spending.openrouter import _bound
     live = [d for d in dossiers.values() if not d.no_answer]
     size = [len((instructions + d.text + json.dumps(d.case, ensure_ascii=False)).encode()) for d in live]
     tokens, out, total, high = Decimal(sum(size)) / 3, {}, Decimal(0), Decimal(0)

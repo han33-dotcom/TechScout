@@ -1,7 +1,7 @@
 """Comparison #612: transcript format and the one reader that opens every link a reply showed.
 
 The same code reads the links of every product. It never sees which product wrote a reply beyond the file it
-was given, obeys robots.txt and the per-host limits (``app.scout.web.SafeWeb``), never works around a bot check
+was given, obeys robots.txt and the per-host limits (``app.reading.safe_web.SafeWeb``), never works around a bot check
 or a login, and saves each page with its time. Nobody opens by hand what it can't open (#610, Amendment 4).
 
     python -m eval.grade_links check TRANSCRIPTS
@@ -41,9 +41,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.scout import pages, storefronts  # noqa: E402
-from app.scout.links import ascii_host, link_key  # noqa: E402
-from app.scout.web import FetchError, Page, SafeWeb, rest_left  # noqa: E402
+from app.reading import pages, storefronts  # noqa: E402
+from app.engine.links import ascii_host, link_key  # noqa: E402
+from app.reading.safe_web import FetchError, Page, SafeWeb, rest_left  # noqa: E402
 from eval import comparison_610 as c610  # noqa: E402
 
 WINDOW = timedelta(minutes=60)
@@ -62,7 +62,7 @@ def login_wall(host: str) -> bool:
     return any(host == d or host.endswith('.' + d) for d in LOGIN_WALL)
 
 
-# Experiments outside the #610 plan, run once on items of the plan (app/agentic): read and graded the same way.
+# Experiments outside the #610 plan, run once on items of the plan (app/engine): read and graded the same way.
 EXPERIMENT_ARMS = ('agentic', 'scout_b1801f2', 'scout_restructure', 'claude_strongest', 'codex_sol', 'codex_terra',
                    'codex_luna', 'lebtech')
 HOST_DAILY_CAP = 200          # reads of one host per UTC day, over all invocations that share an evidence folder
@@ -333,7 +333,7 @@ FIRST_SITE_GAP_S = 10.0       # --gentle: between two first reads of one site
 
 def product_data(web: SafeWeb, url: str) -> tuple[dict, bytes] | None:
     """(facts, body) from the shop's public product data for ``url``, or None when it has none or refuses."""
-    from app.scout.storefronts import Shopify, WooCommerce
+    from app.reading.storefronts import Shopify, WooCommerce
     parts = urlsplit(url)
     host = (parts.hostname or '').lower()
     shop = SimpleNamespace(shop_id=host, name=host, host=host, origin=f'{parts.scheme}://{parts.netloc}', platform='')

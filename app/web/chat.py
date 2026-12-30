@@ -10,7 +10,7 @@ What happens to one buyer message:
    the actual spend. If the engine fails, the buyer sees a notice with "Try again"; after Stop, "Stopped". Spend that
    cannot be stated stays uncertain and counts as spent: it is never taken as zero.
 
-Nothing here calls a model, a shop or a database: the turn runner does (``app/scout/agentic_turns.py``). Money is Decimal
+Nothing here calls a model, a shop or a database: the turn runner does (``app/engine/turns.py``). Money is Decimal
 text and times are UTC.
 """
 from __future__ import annotations
@@ -36,9 +36,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.scout.conversation_store import (Conflict, Conversation, ConversationCorrupt, ConversationStore, StoreError,
+from app.web.chat_store import (Conflict, Conversation, ConversationCorrupt, ConversationStore, StoreError,
                                           utc_now, _stamp)
-from app.scout.language import carry_language
+from app.engine.language import carry_language
 
 log = logging.getLogger(__name__)
 
@@ -142,7 +142,7 @@ def conversation_language(conv: 'Conversation | dict | None', text: str | None =
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# The turn runner (app/scout/agentic_turns.py; tests use fakes)
+# The turn runner (app/engine/turns.py; tests use fakes)
 
 
 class TurnRunner(Protocol):

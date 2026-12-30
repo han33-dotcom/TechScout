@@ -1,5 +1,5 @@
 #!/bin/bash
-# Runs ON the demo server, sent by app/scout/server_reads.py through AWS Systems Manager (#532). Never run it
+# Runs ON the demo server, sent by app/catalogue/server_reads.py through AWS Systems Manager (#532). Never run it
 # locally. Runbook: docs/deployment.md.
 #   server-read.sh start <job-id> <seconds> <spec>   start one shop-read job in the background
 #   server-read.sh status <job-id>                   running | done <exit code> <archive bytes> | none
@@ -90,7 +90,7 @@ start)
     > "$work/env" || true
   docker run -d --name "$NAME" --label "techscout.read=$id" --memory "$MEMORY" --memory-swap "$MEMORY_SWAP" --oom-score-adj 800 --cpus "$CPUS" --cpu-shares 256 \
     --pids-limit 256 --log-opt max-size=5m --env-file "$work/env" -v "$work/var:/srv/techscout/var" \
-    "$image" timeout -s INT -k 60 "$secs" python -m app.scout.server_reads job "$spec" >/dev/null
+    "$image" timeout -s INT -k 60 "$secs" python -m app.catalogue.server_reads job "$spec" >/dev/null
   rm -f "$work/env"
   echo "started $id (${secs}s, $MEMORY, $CPUS CPU, $free_mb MB free)"
   ;;

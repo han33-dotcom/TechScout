@@ -1,6 +1,6 @@
 """The passcode sign-in in front of the hosted page (#628 item 1): the login page, its cookie and the attempt limit.
 
-``app/scout/server.py`` asks ``Gate.check`` about every request once the Host is known. A request passes with the
+``app/web/server.py`` asks ``Gate.check`` about every request once the Host is known. A request passes with the
 sign-in cookie, or with the passcode as the HTTP Basic password (scripts and checks). Otherwise a browser opening a page
 gets the login page and everything else gets ``401`` JSON.
 

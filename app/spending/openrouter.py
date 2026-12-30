@@ -1,6 +1,6 @@
 """One model call through OpenRouter, metered in the shared ledger.
 
-The repair agent and the evaluation's graders use it; the engine sends its own requests (app.scout.agentic_turns).
+The repair agent and the evaluation's graders use it; the engine sends its own requests (app.engine.turns).
 It exists only when a configuration enables it and the backend supplies OPENROUTER_API_KEY.
 
 Every attempt is pinned to one configured model ID and one approved serving
@@ -27,10 +27,10 @@ from typing import Annotated, Literal
 from pydantic import Field, StrictBool, StringConstraints, ValidationError, model_validator
 import httpx2
 
-from app.accounting import BudgetDenied
-from app.contracts import Amount, Model, Text
-from app.model_provider import ModelResult, _schema
-from app.provider_http import post_json
+from app.spending.ledger import BudgetDenied
+from app.spending.base_types import Amount, Model, Text
+from app.spending.model_calls import ModelResult, _schema
+from app.spending.provider_http import post_json
 
 # Code-owned allowlist: the key is only ever sent to these documented OpenRouter hosts.
 # The regional hosts are available to business/enterprise accounts only.
@@ -82,7 +82,7 @@ class OpenRouterConfig(Model):
     provider: Literal['openrouter'] = 'openrouter'
     enabled: StrictBool = False
     # evaluation: the pinned main-evaluation route. buyer: the same pinning for live buyer runs
-    # (app.inference, #75). experiment: an optional, separately labelled comparison.
+    # (app.spending.inference, #75). experiment: an optional, separately labelled comparison.
     purpose: Literal['evaluation', 'buyer', 'experiment'] = 'evaluation'
     experiment: Label | None = None
     endpoint: Literal[ENDPOINTS] = ENDPOINTS[0]

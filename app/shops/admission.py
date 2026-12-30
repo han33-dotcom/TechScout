@@ -24,7 +24,7 @@ anything secret. ``decide`` re-derives every check from that record: a quote cou
 check's pattern, and the stored verdict is never trusted. Shop pages are data: they are matched against fixed
 patterns, so no text on a page can change the contract or the decision.
 
-The directory and the evidence records live in the catalogue database (#556, ``app/scout/shop_store.py``);
+The directory and the evidence records live in the catalogue database (#556, ``app/shops/store.py``);
 the workflows that decide (discovery, shop trial, shop decision) record every result there, so no pull request
 changes shop data.
 
@@ -36,12 +36,12 @@ with ``--open``, opens) the ``shop-review`` issue for a shop that did not pass; 
 evidence for listed shops admitted before the current contract, into ``var/shop-recheck/``; ``trials`` lists
 trial shops past ``TRIAL_MAX_DAYS``.
 
-    python -m app.scout.admission collect <shop_id> <origin> --name NAME --provenance TEXT
-    python -m app.scout.admission decide <shop_id> [...]
-    python -m app.scout.admission first-read <shop_id> --report <refresh-report.jsonl> [--catalog DIR]
-    python -m app.scout.admission review-issue <shop_id> [...] [--open]
-    python -m app.scout.admission recheck [<shop_id> ...] [--out DIR]
-    python -m app.scout.admission trials
+    python -m app.shops.admission collect <shop_id> <origin> --name NAME --provenance TEXT
+    python -m app.shops.admission decide <shop_id> [...]
+    python -m app.shops.admission first-read <shop_id> --report <refresh-report.jsonl> [--catalog DIR]
+    python -m app.shops.admission review-issue <shop_id> [...] [--open]
+    python -m app.shops.admission recheck [<shop_id> ...] [--out DIR]
+    python -m app.shops.admission trials
 """
 from __future__ import annotations
 
@@ -58,8 +58,8 @@ import sys
 from typing import Callable
 from urllib.parse import unquote, urljoin, urlsplit
 
-from app.scout import shops as shop_dir
-from app.scout.web import FetchError, SafeWeb
+from app.shops import directory as shop_dir
+from app.reading.safe_web import FetchError, SafeWeb
 
 ROOT = Path(__file__).resolve().parents[2]
 # The folder written from the catalogue database for this process (#556, shops.py).
@@ -325,10 +325,10 @@ def classify(title, categories=()) -> tuple[str | None, bool]:
     """``(category, vetoed)`` for one listing. ``category`` is one of ``CATEGORIES`` or None; ``vetoed`` says
     the title names an accessory or something outside our categories (so no other text may rescue it).
 
-    The title is judged with the catalogue's own word lists (``catalog_refresh``): a device word, and no
+    The title is judged with the catalogue's own word lists (``catalogue.refresh``): a device word, and no
     accessory word unless it is the device's spec line ("16GB RAM 512GB SSD", "with charging case"). The shop's
     own category names decide only when the title names no device ("Dell P2425H 24"" under "Monitors")."""
-    from app.scout.catalog_refresh import (BRAND_WORDS, DEVICE_WORDS, NOT_TARGET_WORDS, WORD, _spec_line,
+    from app.catalogue.refresh import (BRAND_WORDS, DEVICE_WORDS, NOT_TARGET_WORDS, WORD, _spec_line,
                                            TABLET_COUNT, TABLET_WORDS, is_supplement,
                                            not_device_words)
     text = str(title or '')
@@ -677,7 +677,7 @@ class Collector:
         """Contact, delivery, shipping and FAQ pages listed in the shop's page sitemap (a WordPress
         page-sitemap.xml, a Shopify sitemap_pages_1.xml), for shops whose home page links elsewhere (#350).
         Seller or vendor store sitemaps are recorded as marketplace evidence. At most three sitemap files."""
-        from app.scout.catalog_refresh import SITEMAP_LOC
+        from app.catalogue.refresh import SITEMAP_LOC
         queue = [u for u in (list(getattr(robots, 'sitemaps', None) or []) or [origin + '/sitemap.xml'])
                  if same_site(u, origin)][:2]
         found, reads, seen = [], 0, set()
@@ -968,8 +968,8 @@ class Collector:
         product pages read in turn across the categories that could count, until the product rule holds or
         ``SITEMAP_PRICE_READS`` pages were read. Only pages that publish a price count."""
         import tempfile
-        from app.scout.catalog_refresh import ShopRefresh, Stop
-        from app.scout.storefronts import product_from_html
+        from app.catalogue.refresh import ShopRefresh, Stop
+        from app.reading.storefronts import product_from_html
         shop = shop_dir.Shop(shop_id=shop_id, name=name, origin=origin, platform='html')
         products = record['products']
         products['source'] = 'sitemap'
@@ -1274,11 +1274,11 @@ class GitHubIssues:
         self.repo, self.run = repo, run
 
     def reviewed_hosts(self) -> set[str]:
-        from app.scout.discovery import GitHub
+        from app.shops.discovery import GitHub
         return GitHub(self.repo, run=self.run).reviewed_hosts()
 
     def open_issue(self, title: str, body: str) -> str:
-        from app.scout.discovery import GitHub
+        from app.shops.discovery import GitHub
         return GitHub(self.repo, run=self.run).open_issue(title, body)
 
 
@@ -1368,7 +1368,7 @@ def review_issue(record: dict, verdict: dict) -> tuple[str, str]:
     title = f"[shop-review] {host}: {'failed' if verdict['failed'] else 'unclear on'} the admission contract " \
             f"({', '.join(bad)})"
     lines = [f"{_safe(record.get('name', ''), 80)} ({record.get('origin')}) was checked against the admission "
-             f"contract (`app/scout/admission.py`, contract {record.get('contract')}) on "
+             f"contract (`app/shops/admission.py`, contract {record.get('contract')}) on "
              f"{str(record.get('checked_at', ''))[:10]} and did not pass.", '',
              '| Check | State | Reason |', '| --- | --- | --- |']
     for name, check in verdict['checks'].items():
@@ -1457,7 +1457,7 @@ def recheck_candidates(registry: list[dict], folder: Path = EVIDENCE_DIR) -> lis
 
 
 # ---- command line ------------------------------------------------------------------------------------
-USAGE = ('usage: python -m app.scout.admission collect <shop_id> <origin> --name NAME --provenance TEXT '
+USAGE = ('usage: python -m app.shops.admission collect <shop_id> <origin> --name NAME --provenance TEXT '
     '[--provenance-url URL] | decide <shop_id> ... | '
     'first-read <shop_id> --report FILE [--catalog DIR] | '
     'review-issue <shop_id> ... [--open] | recheck [<shop_id> ...] [--out DIR] | trials')
@@ -1474,7 +1474,7 @@ def _opt(args: list[str], flag: str, default=None):
 
 def _no_eval_lock() -> bool:
     """Registry changes and catalogue reads are refused during an evaluation (#310, #324)."""
-    from app.scout.catalog import active_eval_lock
+    from app.catalogue.search import active_eval_lock
     try:
         lock = active_eval_lock()
     except Exception as exc:  # noqa: BLE001 - never print connection details
@@ -1509,7 +1509,7 @@ def main(argv: list[str]) -> int:
         print(json.dumps(dict(shop_id=record['shop_id'], passed=d['passed'], failed=d['failed'],
                               unclear=d['unclear'], record=str(path.relative_to(ROOT))), ensure_ascii=False))
         if not d['passed'] and not record.get('incomplete'):
-            print(f'admission: open a shop-review issue: python -m app.scout.admission review-issue '
+            print(f'admission: open a shop-review issue: python -m app.shops.admission review-issue '
                   f'{record["shop_id"]} --open', file=sys.stderr)
         return 0
     if cmd == 'decide' and args:

@@ -15,15 +15,15 @@ from typing import Literal
 
 from pydantic import Field, StrictBool, ValidationError, model_validator
 
-from app.contracts import Model
-from app.openrouter import ENDPOINTS, OpenRouterConfig, Route, _bound
+from app.spending.base_types import Model
+from app.spending.openrouter import ENDPOINTS, OpenRouterConfig, Route, _bound
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PATH = ROOT / 'var' / 'inference.json'
 PATH_VARIABLE = 'TECHSCOUT_INFERENCE_CONFIG'
 KEY_VARIABLE = 'OPENROUTER_API_KEY'
 ROLE_PROMPT_VERSION, WRITER_PROMPT_VERSION = 'roles-v1', 'writer-v1'
-# app.accounting keeps the last USD 0.25 of a buyer run's USD 1 for its final phase (named 'writer' in the file, after
+# app.spending.ledger keeps the last USD 0.25 of a buyer run's USD 1 for its final phase (named 'writer' in the file, after
 # the retired flow's last step); everything before it shares USD 0.75.
 FINAL_RESERVE_USD = Decimal('0.25')
 RESEARCH_SPEND_USD = Decimal('0.75')

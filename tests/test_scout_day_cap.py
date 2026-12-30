@@ -6,7 +6,7 @@ import tempfile
 import unittest
 import unittest.mock
 
-from app.scout import conversation_api as api
+from app.web import chat as api
 
 
 class DayLimitTest(unittest.TestCase):

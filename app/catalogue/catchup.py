@@ -1,10 +1,10 @@
 """The reading queue: first reads and unfinished passes of every shop, trial or live, one at a time (#538, #575).
 
 The nightly run only refreshes. A sitemap shop whose first read is unfinished (no catalogue file yet, a
-catch-up pass still open, or more than ``UNREAD_FIRST_READ`` pages never read; ``catalog_refresh.first_read_left``)
+catch-up pass still open, or more than ``UNREAD_FIRST_READ`` pages never read; ``catalogue.refresh.first_read_left``)
 is skipped there and read here instead, and so is a trial shop of any platform with no accepted first full read:
 
-1. **Trial shops first decided** (``shop_trials.Trials.settle``): one whose complete read is already published
+1. **Trial shops first decided** (``shops.trials.Trials.settle``): one whose complete read is already published
    goes live, or to a ``shop-review`` issue, with no second read.
 2. **Queue** (``plan_queue``): every shop with unfinished reading, except trial shops the team is looking at.
    Order: shops that failed last time go after every other shop, the longest-ago failure first; backlogs
@@ -29,9 +29,9 @@ or bot challenges: the reads are ``ShopRefresh``'s.
 
 Commands::
 
-    python -m app.scout.catalog_catchup plan                 the queue and the trial shops' steps; reads nothing
-    python -m app.scout.catalog_catchup run [--minutes N] [--unless-recent]      read on this GitHub runner
-    python -m app.scout.catalog_catchup server [--minutes N] [--unless-recent]   read on the demo server (#532)
+    python -m app.catalogue.catchup plan                 the queue and the trial shops' steps; reads nothing
+    python -m app.catalogue.catchup run [--minutes N] [--unless-recent]      read on this GitHub runner
+    python -m app.catalogue.catchup server [--minutes N] [--unless-recent]   read on the demo server (#532)
 """
 from __future__ import annotations
 
@@ -47,8 +47,8 @@ import tempfile
 import time
 from typing import Callable
 
-from app.scout.catalog_budget import UNREAD_FIRST_READ
-from app.scout.catalog_refresh import OUT_OF_TIME, PAGE_INTERVAL_S, ShopRefresh, first_read_left, unread_pages
+from app.catalogue.budget import UNREAD_FIRST_READ
+from app.catalogue.refresh import OUT_OF_TIME, PAGE_INTERVAL_S, ShopRefresh, first_read_left, unread_pages
 
 SKIP_ENV = 'CATCH_UP_SKIP'
 DEFAULT_MINUTES = 28        # `run` without --minutes
@@ -141,7 +141,7 @@ def recent_run(store, now: datetime) -> str | None:
 def plan_queue(directory: list, folder: Path, *, skip: set[str] = frozenset(), trials: set[str] = frozenset(),
                failing: dict[str, Failing] | None = None, where: str = 'aws-demo') -> list[Queued]:
     """The shops with unfinished reading, in the order they are read. ``folder`` holds each shop's latest
-    catalogue file (``catalog_store fetch``); ``trials`` are the trial shops with no accepted first read."""
+    catalogue file (``catalogue.store fetch``); ``trials`` are the trial shops with no accepted first read."""
     failing, out = failing or {}, []
     for shop in directory:
         if not getattr(shop, 'enabled', True) or shop.shop_id in skip or shop.platform not in READABLE:
@@ -203,7 +203,7 @@ def week_of(now: datetime) -> str:
 
 def budget_alerts(queue: list[Queued], reports: list[dict], *, run_id: str | None, now: datetime) -> list:
     """A ``catch_up_budget`` alert when the week's allowance ran out with shops still queued."""
-    from app.scout.catalog_health import catch_up_budget_alert
+    from app.catalogue.health import catch_up_budget_alert
     out_of_budget = any(r.get('status') == 'budget' for r in reports)
     waiting = queue_left(queue, reports)
     return [catch_up_budget_alert(week_of(now), waiting, run_id)] if out_of_budget and waiting else []
@@ -211,7 +211,7 @@ def budget_alerts(queue: list[Queued], reports: list[dict], *, run_id: str | Non
 
 def publish(store, run_id: str, folder: Path, reports: list[dict]) -> dict:
     """Publish the shop files this job read as its catalogue run. Files of shops it did not read are left out."""
-    from app.scout.catalog_store import read_report
+    from app.catalogue.store import read_report
     read = {r['shop_id'] for r in reports}
     with tempfile.TemporaryDirectory() as tmp:
         sub = Path(tmp)
@@ -250,7 +250,7 @@ class ServerReader:
         self.runner, self.entries = runner, entries
 
     def read(self, shop_id: str, *, run_id: str, pages: int, seconds: int, out: Path) -> tuple[int, dict | None, Path]:
-        from app.scout import server_reads as sr
+        from app.catalogue import server_reads as sr
         spec = sr.catalogue_spec(self.entries, [shop_id], run_id=run_id, mode='catch-up', max_pages=pages,
                                  first_read=True)
         code = self.runner.run_job(spec, seconds=seconds, out_dir=out)
@@ -266,8 +266,8 @@ class LocalReader:
         self.shops, self.latest, self.ledger = {s.shop_id: s for s in directory}, latest, ledger
 
     def read(self, shop_id: str, *, run_id: str, pages: int, seconds: int, out: Path) -> tuple[int, dict | None, Path]:
-        from app.scout.catalog import active_eval_lock
-        from app.scout.catalog_refresh import LedgerBooking, catalogue_web
+        from app.catalogue.search import active_eval_lock
+        from app.catalogue.refresh import LedgerBooking, catalogue_web
         out.mkdir(parents=True, exist_ok=True)
         if (self.latest / f'{shop_id}.json').is_file():
             shutil.copyfile(self.latest / f'{shop_id}.json', out / f'{shop_id}.json')
@@ -292,10 +292,10 @@ def run_queue(*, reader, store, directory: list, trials, work: Path, now: dateti
               say: Callable[[str], None] = print) -> tuple[int, list[Queued], list[dict], list]:
     """One run of the queue. Returns (exit code, queue, reports, alerts). A shop's failure never stops it; the
     slot, the weekly allowance, an evaluation lock or a server that does not answer does."""
-    from app.scout import server_reads as sr
-    from app.scout.catalog_health import stuck_alert
-    from app.scout.catalog_store import EvalLocked, LOCKED_EXIT, live_shop_ids, redact
-    from app.scout.shop_trials import rows_of
+    from app.catalogue import server_reads as sr
+    from app.catalogue.health import stuck_alert
+    from app.catalogue.store import EvalLocked, LOCKED_EXIT, live_shop_ids, redact
+    from app.shops.trials import rows_of
     give_up = clock() + window.total_seconds()
     trials.settle()
     latest = work / 'latest'
@@ -403,10 +403,10 @@ def _minutes(args: list[str], default: float) -> float:
 
 
 def main(argv: list[str]) -> int:
-    from app.scout import shops as shop_dir
-    from app.scout.catalog import LOCKED_EXIT, active_eval_lock, open_ledger
-    from app.scout.catalog_health import github_from_env, post
-    from app.scout.catalog_store import CatalogStore, live_shop_ids, redact, ENV
+    from app.shops import directory as shop_dir
+    from app.catalogue.search import LOCKED_EXIT, active_eval_lock, open_ledger
+    from app.catalogue.health import github_from_env, post
+    from app.catalogue.store import CatalogStore, live_shop_ids, redact, ENV
     args = list(argv)
     cmd = args.pop(0) if args else ''
     if cmd not in ('plan', 'run', 'server'):
@@ -424,9 +424,9 @@ def main(argv: list[str]) -> int:
         return 2
     store = trials = None
     try:
-        from app.scout import admission as adm
-        from app.scout import server_reads as sr
-        from app.scout.shop_trials import Trials
+        from app.shops import admission as adm
+        from app.catalogue import server_reads as sr
+        from app.shops.trials import Trials
         directory = shop_dir.load()
         entries = adm.load_registry()
         store = CatalogStore.from_env()

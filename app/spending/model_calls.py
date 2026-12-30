@@ -5,7 +5,7 @@ import time
 
 from pydantic import BaseModel
 
-from app.accounting import BudgetDenied, Charge
+from app.spending.ledger import BudgetDenied, Charge
 
 
 @dataclass(frozen=True)

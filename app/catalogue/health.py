@@ -19,7 +19,7 @@ check              alert when                                                   
                    or a shop's own nightly allowance ran out (#538); the comment       were cut off
                    names every shop cut off and why
 ``catch_up_budget``  the week's catch-up allowance ran out with shops still queued     how many shops
-                   (posted by the catch-up job, ``app.scout.catalog_catchup``)         are still queued
+                   (posted by the catch-up job, ``app.catalogue.catchup``)         are still queued
 ``catch_up_stuck``  shops in the reading queue failed several reads in a row (#575)    how many shops
 ``not_fresh``      live shops whose newest catalogue is not a complete read: one       how many shops
                    comment names every one, its reason and its read time (#575)
@@ -51,9 +51,9 @@ Every alert comment carries one JSON line, the contract the repair agent (#311) 
 
 Commands::
 
-    python -m app.scout.catalog_health check --run <run_id>   after publish
-    python -m app.scout.catalog_health deadline               the 06:00 Beirut watchdog
-    python -m app.scout.catalog_health automatic-today        exit 4 when today's automatic run succeeded
+    python -m app.catalogue.health check --run <run_id>   after publish
+    python -m app.catalogue.health deadline               the 06:00 Beirut watchdog
+    python -m app.catalogue.health automatic-today        exit 4 when today's automatic run succeeded
 
 An automatic run has trigger ``schedule``: GitHub's cron or the outside timer (#372). ``automatic-today``
 counts only an automatic run that finished and published at least one fresh shop (#538): a run that started
@@ -76,8 +76,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from app.scout import shops as shop_dir
-from app.scout.catalog_store import (CatalogStore, NOT_IN_REPORT, RETIRED, StoreError, as_utc, is_abandoned, is_fresh,
+from app.shops import directory as shop_dir
+from app.catalogue.store import (CatalogStore, NOT_IN_REPORT, RETIRED, StoreError, as_utc, is_abandoned, is_fresh,
                                      redact, utcnow, ENV)
 
 LABEL = 'catalogue-health'
@@ -224,7 +224,7 @@ def budget_alert(run: dict) -> Alert | None:
     cut = {sid: s for sid, s in run['shops'].items() if str(s.get('status', '')).lower() == BUDGET_STATUS}
     if not cut:
         return None
-    from app.scout.catalog_budget import daily_cap
+    from app.catalogue.budget import daily_cap
     lines = '\n'.join(f"- `{sid}`: {str(s.get('reason') or 'no reason recorded')[:200]}" for sid, s in sorted(cut.items()))
     return Alert(None, 'budget', len(cut), run['run_id'],
                  f'The shared ledger cut off {len(cut)} shop(s) in this run. The calculated daily cap is '
@@ -235,12 +235,12 @@ def budget_alert(run: dict) -> Alert | None:
 
 def catch_up_budget_alert(week: str, queued: list[str], run_id: str | None = None) -> Alert:
     """The week's catch-up allowance ran out with shops still waiting for their first read (#538)."""
-    from app.scout.catalog_budget import CATCH_UP_WEEKLY
+    from app.catalogue.budget import CATCH_UP_WEEKLY
     names = ', '.join(f'`{s}`' for s in queued)
     return Alert(None, 'catch_up_budget', len(queued), run_id,
                  f'The catch-up allowance of week {week} ({CATCH_UP_WEEKLY:,} requests) ran out with '
                  f'{len(queued)} shop(s) still queued: {names}. They are read when the next week starts, or '
-                 'sooner if the allowance is raised in app/scout/catalog_budget.py.')
+                 'sooner if the allowance is raised in app/catalogue/budget.py.')
 
 
 def stuck_alert(stuck: dict[str, str]) -> Alert:
@@ -400,7 +400,7 @@ def load_directory() -> list | None:
 
 def main(argv: list[str] | None = None, store: CatalogStore | None = None, github=None,
          directory: list | None = None) -> int:
-    parser = argparse.ArgumentParser(prog='python -m app.scout.catalog_health')
+    parser = argparse.ArgumentParser(prog='python -m app.catalogue.health')
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('check')
     p.add_argument('--run', required=True)

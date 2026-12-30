@@ -1,7 +1,7 @@
 # Scout agent
 
 > **History.** This describes Scout, our first engine. Its code left `main` on 29 Dec 2026 and is at the
-> [`v1.0-course`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/app/scout) tag; the engine in use is the [Agentic engine](../app/agentic/README.md).
+> [`v1.0-course`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/app/scout) tag; the engine in use is the [Agentic engine](../app/engine/README.md).
 
 Scout is TechScout's buyer search engine. It replaced the Rules controller and the Shopping agent, which are retired ([design history](design-history.md)). An LLM plans and judges. Code retrieves shop data, checks every claim and does the money. It reaches about 35 Lebanese shops through the public endpoints they already publish and answers in about one minute.
 
@@ -247,7 +247,7 @@ Directory fields that steer reads, besides the platform and URLs (as the readers
 - **The deterministic summary keeps the answer** ([#512](https://github.com/han33-dotcom/TechScout/issues/512)). It lists up to five recommendable offers (or the needs picks), so a two-product request keeps both products. It also lists the requested products that were found out of stock, and the near substitutes the assistant proposed that were set aside only for an unmet requirement. Each substitute is labelled with how it differs, and none comes from outside the directory, is out of stock, is over a stated maximum or is in a condition other than new. A requested order (longest warranty, cheapest, most storage, largest screen or battery) is applied with the value read from each offer's own title, variant or met requirement quotes (`app/scout/order.py`), and an offer without one is listed last as "not stated".
 - A shop outside the directory is never searched, and the model cannot open or read its pages. A seller outside it is
   never presented as Lebanese. The one exception is a link in the buyer's own words (next point).
-- **A buyer's link to an outside seller is read** ([#368](https://github.com/han33-dotcom/TechScout/issues/368), Scout Loop, [`app/scout/links.py`](../app/scout/links.py)).
+- **A buyer's link to an outside seller is read** ([#368](https://github.com/han33-dotcom/TechScout/issues/368), Scout Loop, [`app/scout/links.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/links.py)).
   Before the first model turn, code reads that one page (plus robots.txt, and any same-site redirect hops, each
   checked against its host's robots.txt) through `SafeWeb` and passes the result to
   the model as `buyer_links`. The link is first written in one normal form (https, the host in ASCII form without a

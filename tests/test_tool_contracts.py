@@ -14,18 +14,19 @@ from pathlib import Path
 import re
 import unittest
 
-from app.scout import catalog, web as web_mod
-from app.scout.catalog import CATALOG_MAX_AGE, SearchReport, ShopSearch
-from app.scout.evidence import Evidence
-from app.scout.tools import PAGE_CHARS, Tools
-from app.scout.web import FetchError, SafeWeb
+from app.catalogue import search as catalog
+from app.reading import safe_web as web_mod
+from app.catalogue.search import CATALOG_MAX_AGE, SearchReport, ShopSearch
+from app.engine.evidence import Evidence
+from app.engine.tools import PAGE_CHARS, Tools
+from app.reading.safe_web import FetchError, SafeWeb
 
 from tests.test_scout import ALPHA, BETA, GAMMA, web
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # noqa: F401 - no real var/scout-catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / 'docs' / 'tool-contracts.md'
-SCOUT = ROOT / 'app' / 'scout'
+APP = ROOT / 'app'
 
 
 def section(name: str) -> str:
@@ -64,13 +65,13 @@ def documented(name: str) -> tuple[set[str], set[str]]:
 def codes_in_code() -> set[str]:
     """Every error code the scout's tools and readers can produce, read from the source."""
     found = set()
-    for path in SCOUT.glob('*.py'):
+    for path in APP.rglob('*.py'):
         src = path.read_text(encoding='utf-8')
         found |= set(re.findall(r"FetchError\(\s*'([A-Z0-9_]+)'", src))
         found |= set(re.findall(r"failures\[.+?\] = '([A-Z_]+)'", src))   # ShopSearch: SLOW
-    web_src = (SCOUT / 'web.py').read_text(encoding='utf-8')
+    web_src = (APP / 'reading' / 'safe_web.py').read_text(encoding='utf-8')
     found |= set(re.findall(r"super\(\).__init__\('([A-Z_]+)'", web_src))      # _SlowDown: RATE_LIMITED
-    tools_src = (SCOUT / 'tools.py').read_text(encoding='utf-8')
+    tools_src = (APP / 'engine' / 'tools.py').read_text(encoding='utf-8')
     found |= set(re.findall(r"error='([^']+)'", tools_src))                     # tool-level codes
     return found
 
@@ -81,7 +82,7 @@ class ContractNamesTests(unittest.TestCase):
         self.assertEqual(in_doc - in_code, set(), 'documented codes that the code no longer produces')
         self.assertEqual(in_code - in_doc, set(), 'codes in the code with no row on the contract page')
         # The codes after which open and search fall back to the Shopify storefront are all documented.
-        from app.scout.storefronts import NOT_OFFERED
+        from app.reading.storefronts import NOT_OFFERED
         self.assertLessEqual(set(NOT_OFFERED), in_doc)
 
     def test_search_report_fields_match(self):

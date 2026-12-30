@@ -9,7 +9,7 @@ show how it worked. The full runbooks are at the
 flowchart LR
     buyer["Buyer's browser"] -->|HTTPS| caddy["Caddy"]
     subgraph aws["AWS server (EC2)"]
-        caddy --> page["TechScout page<br/>app/scout/server.py"]
+        caddy --> page["TechScout page<br/>app/web/server.py"]
         reads["Night-time shop reads<br/>server-read.sh"]
     end
     page --> model["Model<br/>(OpenRouter)"]
@@ -52,7 +52,7 @@ It can now be started only by hand. The scripts are in [`ops/aws-demo`](../ops/a
   and ran them through the [admission contract](shop-admission.md).
 - **Timer** ([`ops/catalog-timer`](../ops/catalog-timer/README.md)): a small Cloudflare Worker started these jobs on
   time, because GitHub delayed or dropped its own schedule. GitHub's schedule was the backup.
-- **Server reads** ([`server_reads.py`](../app/scout/server_reads.py)): some shops refuse GitHub's shared addresses, so
+- **Server reads** ([`server_reads.py`](../app/catalogue/server_reads.py)): some shops refuse GitHub's shared addresses, so
   those were read from the AWS server at night, under the same robots, pacing and ledger rules, with tight memory and
   CPU limits so that a read could never slow the page down.
 

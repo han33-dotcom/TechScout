@@ -76,7 +76,7 @@ jobs:
             exit 1
           fi
           set +e
-          python -m app.scout.catalog_store eval-lock status
+          python -m app.catalogue.store eval-lock status
           code=$?
           set -e
           if [ "$code" -eq 3 ]; then
@@ -118,11 +118,11 @@ jobs:
         run: |
           case "$EVENT" in
             workflow_run)
-              python -m app.scout.repair scan --since "$SINCE" --summary "$GITHUB_STEP_SUMMARY" ;;
+              python -m app.catalogue.repair scan --since "$SINCE" --summary "$GITHUB_STEP_SUMMARY" ;;
             issue_comment)
-              python -m app.scout.repair comment --id "$COMMENT_ID" --summary "$GITHUB_STEP_SUMMARY" ;;
+              python -m app.catalogue.repair comment --id "$COMMENT_ID" --summary "$GITHUB_STEP_SUMMARY" ;;
             workflow_dispatch)
               flag=""
               if [ "$DRY_RUN" = "true" ]; then flag="--dry-run"; fi
-              python -m app.scout.repair alert --line "$ALERT_LINE" $flag --summary "$GITHUB_STEP_SUMMARY" ;;
+              python -m app.catalogue.repair alert --line "$ALERT_LINE" $flag --summary "$GITHUB_STEP_SUMMARY" ;;
           esac

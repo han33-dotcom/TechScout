@@ -12,9 +12,9 @@ from unittest import mock
 
 from sqlalchemy import text, update
 
-from app.scout import catalog_health as health
-from app.scout import catalog_store as cs
-from app.scout.shops import Shop
+from app.catalogue import health
+from app.catalogue import store as cs
+from app.shops.directory import Shop
 
 T0 = datetime(2026, 11, 20, 1, 0, tzinfo=timezone.utc)   # 03:00 Beirut
 
@@ -353,7 +353,7 @@ class HealthChecks(StoreCase):
         self.history(shops={'alpha': (100, 90), 'beta': (50, 50), 'walled': (3768, 2513), 'gamma': (80, 80)})
         run_id = self.daily(T0, {'alpha': (12, 3), 'beta': (5, 0), 'walled': (40, 1), 'gamma': (80, 80)},
                             status={'alpha': 'budget', 'beta': 'stopped', 'walled': 'skipped'})
-        with mock.patch('app.scout.catalog_budget.daily_cap', return_value=1000):
+        with mock.patch('app.catalogue.budget.daily_cap', return_value=1000):
             alerts = health.check_run(self.store, run_id)
         # stopped is a read_status alert; budget cuts are one named budget alert (#538); skipped (nightly_refresh
         # false, #364) is none
@@ -426,7 +426,7 @@ class HealthChecks(StoreCase):
     def test_budget_and_lock_stops_keep_their_own_status(self):
         # a budget or evaluation-lock stop writes its own report line: never "not in report"
         run_id = self.killed_run(['alpha', 'beta', 'gamma'], {'alpha': 'ok', 'beta': 'budget', 'gamma': 'stopped'})
-        with mock.patch('app.scout.catalog_budget.daily_cap', return_value=1000):
+        with mock.patch('app.catalogue.budget.daily_cap', return_value=1000):
             alerts = health.check_run(self.store, run_id, directory=self.directory('alpha', 'beta', 'gamma'))
         self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts],
                          [('gamma', 'read_status', 'stopped'), (None, 'budget', 1)])

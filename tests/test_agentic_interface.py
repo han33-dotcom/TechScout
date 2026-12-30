@@ -2,9 +2,9 @@
 
 Every test drives the TechScout page's conversation API (``POST /api/conversations``, ``POST .../messages``, then
 ``GET /api/conversations/{id}`` until the turn ends) on an app built by ``create_app``. Below the API everything is real except the edges: the real turn runner
-(``app/scout/agentic_turns.py``) with its real ``Meter`` and request builder, the real loop and checker
-(``app/agentic``), and Scout's real reader and catalogue search over the synthetic Alpha Shop (mock transport,
-a local catalogue snapshot). Faked: the model's HTTP reply (``app.provider_http.post_json``, scripted), the ledger
+(``app/engine/turns.py``) with its real ``Meter`` and request builder, the real loop and checker
+(``app/engine``), and Scout's real reader and catalogue search over the synthetic Alpha Shop (mock transport,
+a local catalogue snapshot). Faked: the model's HTTP reply (``app.spending.provider_http.post_json``, scripted), the ledger
 hold and LebTech. No network, model, retailer, ledger or catalogue database is used.
 
 The catalogue snapshot says USD 99.00 for the Sony WH-CH520; the shop's live product data says USD 42.00 (black, in
@@ -25,12 +25,12 @@ from unittest import mock
 from fastapi.testclient import TestClient
 import httpx2
 
-from app.scout import web as web_mod
-from app.scout.agentic_turns import AgenticTurns
-from app.scout.catalog import ShopSearch
-from app.scout.conversation_api import SEARCH_FAILED
-from app.scout.server import create_app
-from app.agentic import agent, verify
+from app.reading import safe_web as web_mod
+from app.engine.turns import AgenticTurns
+from app.catalogue.search import ShopSearch
+from app.web.chat import SEARCH_FAILED
+from app.web.server import create_app
+from app.engine import agent, verify
 
 from tests.test_agentic_turns import Hold
 from tests.test_failure_matrix import ALPHA_URL, Recorder, make_web
@@ -108,7 +108,7 @@ class AgenticPageCase(ApiCase):
         def post_json(url, key, body, **kwargs):
             self.sent.append(body)
             return script.pop(0)
-        self.enterContext(mock.patch('app.provider_http.post_json', post_json))
+        self.enterContext(mock.patch('app.spending.provider_http.post_json', post_json))
         app = create_app(allowed_hosts=('testserver',), web_factory=web_factory)
         self.service = app.state.conversations
         self.addCleanup(self.service.close, 2)

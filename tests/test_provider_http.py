@@ -8,7 +8,7 @@ import unittest
 
 import httpx2
 
-from app.provider_http import post_json, request_json
+from app.spending.provider_http import post_json, request_json
 
 ENDPOINT = 'https://provider.example/v1/answer'
 REPLY = b'{"answer": "ok", "cost": 0.0123}'

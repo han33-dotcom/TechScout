@@ -1,4 +1,4 @@
-"""The team console at /admin (app/scout/admin.py): GitHub App sign-in, sessions, the read-only panels and the
+"""The team console at /admin (app/web/admin.py): GitHub App sign-in, sessions, the read-only panels and the
 guarded Shop decision dispatch. Offline: GitHub is a fake HTTP function, the data sources are fixtures."""
 import base64
 import contextlib
@@ -17,8 +17,8 @@ from urllib.parse import parse_qs, urlsplit
 
 from fastapi.testclient import TestClient
 
-from app.scout import admin
-from app.scout.server import create_app, settings
+from app.web import admin
+from app.web.server import create_app, settings
 from tests.test_scout_conversation_api import idle_service
 
 ORIGIN = 'http://testserver'

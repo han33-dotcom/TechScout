@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.scout.web import SafeWeb  # noqa: E402
+from app.reading.safe_web import SafeWeb  # noqa: E402
 from eval import comparison_610 as c610  # noqa: E402
 from eval import grade_blind as gb  # noqa: E402
 from eval import grade_compare as gc  # noqa: E402

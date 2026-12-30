@@ -1,6 +1,6 @@
 """Build every enabled shop's catalogue: priced rows read from the shop's own public data.
 
-``python -m app.scout.catalog refresh [--catch-up] [--max-pages N] [shop_id ...]`` refreshes the shops in
+``python -m app.catalogue refresh [--catch-up] [--max-pages N] [shop_id ...]`` refreshes the shops in
 parallel and writes ``var/scout-catalog/<shop_id>.json`` for each (the output contract is on #304):
 
 * Shopify: the product URLs in its products sitemaps (electronics only), then each product's
@@ -21,8 +21,8 @@ oldest first. The JSON listings (Store API, feed) are cheap and are read in full
 
 The nightly run only refreshes (#538). A sitemap shop whose first read is unfinished (no file yet, a catch-up
 pass still open, or more than ``UNREAD_FIRST_READ`` pages never read) is skipped there with no request and left
-to the catch-up job (``app.scout.catalog_catchup``). Every other shop gets its own nightly allowance, sized from
-its own plan and bounded by its per-shop ceiling (``app.scout.catalog_budget``), so no shop can starve another.
+to the catch-up job (``app.catalogue.catchup``). Every other shop gets its own nightly allowance, sized from
+its own plan and bounded by its per-shop ceiling (``app.catalogue.budget``), so no shop can starve another.
 
 Only priced listings are kept (#348). A listing with no price or a zero price ("call for price", "call for
 availability") is left out and counted in the report as ``no_price``. A sitemap shop's file also lists those
@@ -61,15 +61,15 @@ from types import SimpleNamespace
 from typing import Callable
 from urllib.parse import unquote, urlsplit
 
-from app.scout.catalog_budget import (PAGE_CEILING, SITEMAP_MAX_FILES, UNREAD_FIRST_READ, WOO_MAX_PAGES,
+from app.catalogue.budget import (PAGE_CEILING, SITEMAP_MAX_FILES, UNREAD_FIRST_READ, WOO_MAX_PAGES,
                                       reads_pages, shop_ceiling)
-from app.scout.storefronts import Shopify, WooCommerce, parse_merchant_feed, product_from_html
-from app.scout.web import FEED_MAX_BYTES, LEDGER_CODES, FetchError, SafeWeb, rest_left
+from app.reading.storefronts import Shopify, WooCommerce, parse_merchant_feed, product_from_html
+from app.reading.safe_web import FEED_MAX_BYTES, LEDGER_CODES, FetchError, SafeWeb, rest_left
 
 MODES = ('catch-up', 'daily')
 PAGE_INTERVAL_S = 2.0            # one request every 2 s per shop (approved for the catch-up pass)
 SHOPIFY_MAX_PAGES = 200          # 250 products a page
-WOO_PER_PAGE = 100               # WOO_MAX_PAGES (200) pages of 100 products: see catalog_budget
+WOO_PER_PAGE = 100               # WOO_MAX_PAGES (200) pages of 100 products: see catalogue.budget
 DAILY_MAX_PAGES = PAGE_CEILING   # page reads per shop in one daily run (about 100 min at 2 s)
 REVISIT_SHARE = 1 / 7            # daily: re-read about a seventh of the known pages, oldest first
 RETRY_MIN_S = 300.0              # a shop dropped by the ledger is retried only with this much of the run left
@@ -879,7 +879,7 @@ class _ShopBooking:
         self.tokens: list[str] = []
         self.booked = self.used = self.bookings = self.released = 0
         self.ms = 0.0
-        self.ceiling: int | None = None     # nightly: the shop's fixed per-run ceiling (catalog_budget)
+        self.ceiling: int | None = None     # nightly: the shop's fixed per-run ceiling (catalogue.budget)
         self.allowance: int | None = None   # nightly: its planned reads plus slack, up to the ceiling
         self.plan: tuple[int, int] | None = None   # (requests made before the plan, planned pages)
         self.hosts: set[str] = set()        # bare and www: a shop that redirects uses both for every page
@@ -891,7 +891,7 @@ class LedgerBooking:
     One ledger job per shop per run (``catalogue:<run>:<shop_id>``), in the ``catalogue`` scope of the UTC
     day (daily) or the weekly ``catalogue:catch-up:<ISO week>`` scope (#538). A nightly shop books at most its
     own allowance: the requests its plan needs (``allow``), never more than its fixed ceiling
-    (``catalog_budget.ceiling``); past it the shop stops with status ``budget``, so no shop can use another
+    (``catalogue.budget.ceiling``); past it the shop stops with status ``budget``, so no shop can use another
     shop's share of the day. Requests are booked ``block`` at a time, one
     ledger entry each, so a shop reading one page every 2 s takes the ledger lock about every 20 s. A shop
     limit that is busy (other clients' reads of the same shop) is waited out for up to LEDGER_WAIT_S; an
@@ -907,7 +907,7 @@ class LedgerBooking:
                  seconds: float = BOOK_SECONDS, lock_check: Callable[[], dict | None] | None = None,
                  clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep,
                  wait_s: float = LEDGER_WAIT_S, limits=None, discovery: bool = False):
-        from app.accounting import SHOP_LIMITS
+        from app.spending.ledger import SHOP_LIMITS
         self.ledger, self.run_id, self.catch_up, self.block, self.seconds = ledger, run_id, catch_up, block, seconds
         self.lock_check, self.clock, self.sleep, self.wait_s = lock_check, clock, sleep, wait_s
         self.limits = limits or SHOP_LIMITS
@@ -981,7 +981,7 @@ class LedgerBooking:
 
     def _refill(self, entry: _ShopBooking) -> None:
         from sqlalchemy.exc import TimeoutError as PoolTimeout
-        from app.accounting import BudgetDenied
+        from app.spending.ledger import BudgetDenied
         self._check_lock()
         give_up = self.clock() + self.wait_s
         while True:

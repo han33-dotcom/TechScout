@@ -4,7 +4,7 @@ from copy import deepcopy
 
 from sqlalchemy import delete, func, insert, inspect, or_, select, update
 
-from app.storage import accounting_entries as entries, accounting_state
+from app.spending.tables import accounting_entries as entries, accounting_state
 
 
 MISSING = object()

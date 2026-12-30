@@ -6,7 +6,7 @@ Order of the loop: the agent reads the buyer's message, its list and the cards o
 picks are dropped. Limits per turn: ``TURN_SECONDS`` in all (at ``SOFT_SECONDS`` the agent must answer), ``MAX_TOOL_CALLS``
 tool calls, ``MAX_WEB_SEARCHES`` web searches and ``TURN_USD`` of model spending.
 
-Scout's own reader and search are reused (``app.scout.tools.Tools``): robots rules, per-shop limits and the reviewed
+Scout's own reader and search are reused (``app.engine.tools.Tools``): robots rules, per-shop limits and the reviewed
 shop directory hold as in Scout. A shop outside the directory is opened once per page, as a buyer's link is (#368),
 and its offers are labelled.
 """
@@ -21,8 +21,8 @@ import time
 from typing import Callable
 from urllib.parse import urlsplit
 
-from app.agentic import listing, verify
-from app.scout.language import carry_language
+from app.engine import listing, verify
+from app.engine.language import carry_language
 
 MODEL, PROVIDER, EFFORT = 'openai/gpt-6.2-sol', 'openai', 'medium'
 TURN_SECONDS, SOFT_SECONDS = 120.0, 75.0      # answer at 75 s: development turns reached 112 s of 120
@@ -157,7 +157,7 @@ class Deps:
     caller, and return (reply, usd)."""
     model: Callable
     web: Callable
-    tools_factory: Callable          # () -> app.scout.tools.Tools for this turn
+    tools_factory: Callable          # () -> app.engine.tools.Tools for this turn
     lebtech: object
     clock: Callable = time.monotonic
     now: Callable = verify.now
@@ -172,7 +172,7 @@ class Turn:
     usd: Decimal = Decimal(0)
     rounds: int = 0
     forced: str | None = None
-    # The checked answer as data, for a page that draws its own cards (app/scout/agentic_turns.py): the draft after
+    # The checked answer as data, for a page that draws its own cards (app/engine/turns.py): the draft after
     # the last check, whether its message passed, the pages read in this turn and the list line. Not used by the evaluation.
     final: dict | None = None
     message_ok: bool = True
@@ -360,7 +360,7 @@ class Box:
         return self.tools.search(query, None)
 
     def open_page(self, url: str) -> dict:
-        from app.scout.storefronts import FetchError
+        from app.reading.storefronts import FetchError
         host = (urlsplit(url).hostname or '').lower()
         if not url.startswith(('http://', 'https://')) or not host:
             return dict(error='give a full https:// product URL')

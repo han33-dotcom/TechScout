@@ -267,8 +267,8 @@ class DrySteps(Steps):
 
 def fake_agentic(rec, attempt):
     from types import SimpleNamespace
-    from app.scout.evidence import Evidence
-    from app.agentic import agent
+    from app.engine.evidence import Evidence
+    from app.engine import agent
     answer = dict(message='Fake experiment reply (dry run): nothing was looked up.', picks=[])
 
     def model(body, seconds):

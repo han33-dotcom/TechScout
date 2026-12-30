@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import unittest
 
-from app.scout.catalog import PreparedIndex, score, tokens
+from app.catalogue.search import PreparedIndex, score, tokens
 from tests.test_scout import ALPHA, GAMMA, web
 from tests.test_scout_catalogue_first import Folder, search_in
 

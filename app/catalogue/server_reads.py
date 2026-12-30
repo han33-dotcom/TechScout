@@ -5,14 +5,14 @@ The demo server (#331: EC2 in Frankfurt, one fixed address) reads them without b
 there, and everything else stays on GitHub: schedules, logs, publishing, PRs, ``shop-review`` issues, CI and
 the admission check. What runs on the server:
 
-1. the reading queue (``catalog_catchup``, #575): first reads and unfinished passes of trial and live shops;
+1. the reading queue (``catalogue.catchup``, #575): first reads and unfinished passes of trial and live shops;
 2. the nightly read of the shops marked ``"github_blocked": true`` (one step of ``catalog.yml``);
 3. discovery's admission reads of candidate shops (``shop-discovery.yml``);
 4. any catalogue read of named registry shops (``catalogue-start`` / ``catalogue-collect``), for other
    workflows.
 
 Shopify shops read on the server use the cheap ``/products.json`` listing (250 products a request) and fall
-back to per-product reads if Shopify refuses its first page (``catalog_refresh``, ``shopify_listing``).
+back to per-product reads if Shopify refuses its first page (``catalogue.refresh``, ``shopify_listing``).
 
 GitHub reaches the server the way deploys do (``demo-deploy.yml``): a short-lived OIDC token for the role
 ``techscout-demo-github-deploy`` and AWS Systems Manager, no SSH. ``ServerRunner`` refreshes that token by
@@ -26,16 +26,16 @@ the repository variable ``SERVER_READS`` is ``off``, the server file ``/opt/tech
 evaluation lock is active.
 
 GitHub side:
-    python -m app.scout.server_reads guard                     exit 0: server reads may run now; 10: not now
-    python -m app.scout.server_reads admit SHOP_ID [--live]     collect a GitHub-blocked shop, put it on trial
-    python -m app.scout.server_reads nightly-start --run RUN
-    python -m app.scout.server_reads nightly-collect JOB --catalog DIR --report FILE [--wait-minutes N]
-    python -m app.scout.server_reads catalogue-start --run RUN --shops ID,ID [--mode daily|catch-up]
+    python -m app.catalogue.server_reads guard                     exit 0: server reads may run now; 10: not now
+    python -m app.catalogue.server_reads admit SHOP_ID [--live]     collect a GitHub-blocked shop, put it on trial
+    python -m app.catalogue.server_reads nightly-start --run RUN
+    python -m app.catalogue.server_reads nightly-collect JOB --catalog DIR --report FILE [--wait-minutes N]
+    python -m app.catalogue.server_reads catalogue-start --run RUN --shops ID,ID [--mode daily|catch-up]
                                      [--hours H] [--max-pages N] [--product-reads]
-    python -m app.scout.server_reads catalogue-collect JOB --shops ID,ID --catalog DIR --report FILE
+    python -m app.catalogue.server_reads catalogue-collect JOB --shops ID,ID --catalog DIR --report FILE
                                      [--wait-minutes N]
 Server side (inside the demo image, started by server-read.sh):
-    python -m app.scout.server_reads job <spec>
+    python -m app.catalogue.server_reads job <spec>
 """
 from __future__ import annotations
 
@@ -58,8 +58,8 @@ from typing import Callable
 import urllib.request
 import uuid
 
-from app.scout import admission as adm
-from app.scout import shops as shop_dir
+from app.shops import admission as adm
+from app.shops import directory as shop_dir
 
 ROOT = Path(__file__).resolve().parents[2]
 REGION = 'eu-central-1'
@@ -149,7 +149,7 @@ def guard(now: datetime, *, frozen: bool, switch: str | None, locked: bool | Non
 
 
 def eval_locked() -> bool | None:
-    from app.scout.catalog import active_eval_lock
+    from app.catalogue.search import active_eval_lock
     try:
         return bool(active_eval_lock())
     except Exception:  # noqa: BLE001 - never print connection details
@@ -187,7 +187,7 @@ def shop_step(sid: str, trial: dict) -> Step:
     """The next trial step of one shop, re-derived from its evidence record. A clean first full read takes the
     shop live (no PR since #556): there is no spot-check (#310, 1 Dec 2026), because every price, stock and
     condition claim is re-read from the live page during the buyer's search. A ``spot_check`` left in an older
-    record is ignored. ``first_read`` means the reading queue reads it (``catalog_catchup``, #575)."""
+    record is ignored. ``first_read`` means the reading queue reads it (``catalogue.catchup``, #575)."""
     first = trial.get('first_read') or {}
     tries = trial.get('tries') or {}
     if not first:
@@ -453,7 +453,7 @@ def _writer(writer):
     """The shop directory writer: the one a test passes, or the workflow's shop_writer login (#556)."""
     if writer is not None:
         return writer
-    from app.scout.shop_store import Writer
+    from app.shops.store import Writer
     return Writer.from_env()
 
 
@@ -463,7 +463,7 @@ def catalogue_spec(entries: list[dict], ids: list[str], *, run_id: str, mode: st
     """The spec of a ``catalogue`` server job for registry shops (enabled, a readable platform). Unknown,
     disabled or repeated ids are refused, so only directory shops are ever read. ``first_read`` (catch-up mode
     only, #538): a new pass reads only the pages never read."""
-    from app.scout.catalog_refresh import MODES
+    from app.catalogue.refresh import MODES
     if mode not in MODES or not _RUN.fullmatch(run_id or '') or not ids or len(set(ids)) != len(ids):
         raise ValueError('bad catalogue job')
     if max_pages is not None and not 1 <= max_pages <= 100_000:
@@ -489,7 +489,7 @@ def blocked_shops(entries: list[dict]) -> list[dict]:
 def merge_nightly(out_dir: Path, catalog_dir: Path, report_path: Path, allowed: set[str]) -> list[str]:
     """Put the server's shop files and report lines into the nightly run. Everything is checked first;
     a bad file changes nothing. Returns the merged shop ids."""
-    from app.scout.catalog_store import read_shop_file
+    from app.catalogue.store import read_shop_file
     lines = []
     report_file = out_dir / 'out' / 'report.jsonl'
     if report_file.is_file():
@@ -651,9 +651,9 @@ def _newest_rows(store, sid: str) -> tuple[str | None, bytes | None]:
 
 
 def job_main(encoded: str, *, out: Path | None = None) -> int:
-    from app.scout.catalog import active_eval_lock, open_ledger
-    from app.scout.catalog_refresh import LedgerBooking, catalogue_web, refresh_all
-    from app.scout.catalog_store import CatalogStore
+    from app.catalogue.search import active_eval_lock, open_ledger
+    from app.catalogue.refresh import LedgerBooking, catalogue_web, refresh_all
+    from app.catalogue.store import CatalogStore
     started = time.monotonic()
     spec = json.loads(base64.b64decode(encoded, validate=True))
     out = out or ROOT / 'var' / 'out'
@@ -713,7 +713,7 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
                                               encoding='utf-8')
         return 0
     if kind == 'collect':
-        from app.scout import discovery
+        from app.shops import discovery
         cand = spec['candidate']
         if not _ID.fullmatch(str(cand.get('shop_id'))) or not str(cand.get('origin', '')).startswith('https://'):
             raise ValueError('bad candidate')

@@ -14,9 +14,9 @@ from unittest import mock
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import OperationalError
 
-from app.scout import conversation_api as api
-from app.scout.conversation_store import ConversationStore, StoreError, key_hash
-from app.scout.server import create_app
+from app.web import chat as api
+from app.web.chat_store import ConversationStore, StoreError, key_hash
+from app.web.server import create_app
 
 SAME = {'origin': 'http://testserver'}
 T0 = datetime(2026, 12, 3, 9, 0, tzinfo=timezone.utc)
@@ -529,7 +529,7 @@ class QueueTests(ApiCase):
 
     def test_a_bug_in_one_turn_never_stops_the_worker(self):
         with mock.patch.object(api, '_check_output', side_effect=RuntimeError('a bug')):
-            with self.assertLogs('app.scout.conversation_api', level='ERROR'):
+            with self.assertLogs('app.web.chat', level='ERROR'):
                 cid, key = self.start()
                 self.assertEqual(self.wait(cid, key)['messages'][-1]['text'], api.SEARCH_FAILED)
         other, k = self.start('a phone', 'c2')
@@ -784,7 +784,7 @@ class HostedChatTests(ApiCase):
 
     def test_a_turn_that_failed_before_any_paid_call_counts_nothing(self):
         self.runner.add(Step(error=api.TurnFailed('the ledger could not be reached', spend_usd='0')))
-        with self.assertLogs('app.scout.conversation_api', level='WARNING') as logs:
+        with self.assertLogs('app.web.chat', level='WARNING') as logs:
             cid, key = self.start()
             s = self.wait(cid, key)
         c = self.stored(cid).counters
@@ -795,14 +795,14 @@ class HostedChatTests(ApiCase):
 
     def test_a_failure_of_unknown_cost_still_counts_its_whole_hold(self):
         self.runner.add(Step(error=RuntimeError('model down')))
-        with self.assertLogs('app.scout.conversation_api', level='WARNING'):
+        with self.assertLogs('app.web.chat', level='WARNING'):
             cid, key = self.start()
             self.wait(cid, key)
         self.assertEqual(self.stored(cid).counters['spend_uncertain_usd'], '1')
 
     def test_a_failed_search_is_logged_with_its_cause_and_can_be_sent_again(self):
         self.runner.add(Step(error=RuntimeError('shops down')))
-        with self.assertLogs('app.scout.conversation_api', level='WARNING') as logs:
+        with self.assertLogs('app.web.chat', level='WARNING') as logs:
             cid, key = self.start()
             s = self.wait(cid, key)
         self.assertEqual((s['messages'][-1]['text'], s['messages'][-1]['retry']), (api.SEARCH_FAILED, True))

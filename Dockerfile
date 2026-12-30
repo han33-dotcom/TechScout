@@ -19,5 +19,5 @@ ENV TECHSCOUT_SHOPS_SOURCE=database
 
 EXPOSE 8010
 # Outside a container's own loopback the page needs TECHSCOUT_DEMO_BIND, TECHSCOUT_DEMO_PASSCODE and
-# TECHSCOUT_DEMO_ORIGIN (app/scout/server.py settings).
-CMD ["python", "-m", "app.scout.server"]
+# TECHSCOUT_DEMO_ORIGIN (app/web/server.py settings).
+CMD ["python", "-m", "app.web.server"]

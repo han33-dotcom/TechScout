@@ -5,9 +5,9 @@ from decimal import Decimal
 
 from sqlalchemy import insert, inspect, select, text
 
-from app.accounting import BudgetDenied, Ledger, LIMITS, money
-from app.storage import accounting_entries as entries, accounting_state
-from app.ledger_storage import migrate_rows
+from app.spending.ledger import BudgetDenied, Ledger, LIMITS, money
+from app.spending.tables import accounting_entries as entries, accounting_state
+from app.spending.ledger_rows import migrate_rows
 
 
 def create_tables(db, expected_project=None):

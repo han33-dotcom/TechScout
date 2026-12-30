@@ -3,7 +3,7 @@
 ``ShopSearch.search(query)`` searches every enabled shop (catalogue-first, #305):
 
 * A shop with a fresh snapshot in the local catalogue (``var/scout-catalog/<shop_id>.json``, written
-  by ``catalog_store fetch``; at most ``CATALOG_MAX_AGE`` old) is searched in that file, with no request.
+  by ``catalogue.store fetch``; at most ``CATALOG_MAX_AGE`` old) is searched in that file, with no request.
 * A shop whose snapshot is missing or older than that is asked live, as before: the Shopify catalog
   interface or ``/search/suggest.json``, or the WooCommerce Store API. Shops without live search (a
   merchant feed, HTML shops, Shopify shops whose robots.txt forbids search) keep their older catalogue
@@ -33,17 +33,17 @@ import sys
 import threading
 import time
 
-from app.scout import shops as shop_dir
-from app.scout.catalog_refresh import LedgerBooking, catalogue_web, refresh_all
-from app.scout.storefronts import NOT_OFFERED, Hit, Shopify, ShopifyCatalog, WooCommerce, money
-from app.scout.web import FetchError, SafeWeb
+from app.shops import directory as shop_dir
+from app.catalogue.refresh import LedgerBooking, catalogue_web, refresh_all
+from app.reading.storefronts import NOT_OFFERED, Hit, Shopify, ShopifyCatalog, WooCommerce, money
+from app.reading.safe_web import FetchError, SafeWeb
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = ROOT / 'var' / 'scout-catalog'
 CATALOG_MAX_AGE = timedelta(hours=36)   # an older shop snapshot is not trusted for search: the shop is asked live
 MAX_AGE_ENV = 'TECHSCOUT_CATALOG_MAX_AGE_HOURS'   # overrides CATALOG_MAX_AGE (hours), e.g. for an evaluation window
 REFETCH_AFTER = timedelta(hours=20)     # a local copy of the latest catalogue older than this is fetched again
-MANIFEST = '_snapshot.json'             # catalog_store.MANIFEST, written by ``catalog_store fetch``
+MANIFEST = '_snapshot.json'             # catalogue.store.MANIFEST, written by ``catalogue.store fetch``
 
 
 def catalog_max_age() -> timedelta:
@@ -66,9 +66,9 @@ def _parse_time(value) -> datetime | None:
 
 
 class CatalogFolder:
-    """What a local catalogue folder holds: the manifest ``catalog_store fetch`` wrote (when there is one)
+    """What a local catalogue folder holds: the manifest ``catalogue.store fetch`` wrote (when there is one)
     and, for every shop file, the catalogue run it came from and when the shop was read (``fetched_at``,
-    UTC). A folder written by a local ``catalog refresh`` has no manifest; each file's own ``fetched_at``
+    UTC). A folder written by a local ``catalogue refresh`` has no manifest; each file's own ``fetched_at``
     is read then."""
 
     def __init__(self, folder: Path):
@@ -125,7 +125,7 @@ class CatalogFolder:
 
 def store_fetch(folder: Path, run_id: str | None) -> dict:
     """``catalog_store fetch``: the latest verified snapshot of every shop, or one run's, into ``folder``."""
-    from app.scout.catalog_store import ENV, CatalogStore, live_shop_ids
+    from app.catalogue.store import ENV, CatalogStore, live_shop_ids
     if not os.environ.get(ENV, '').strip():
         raise LookupError(f'{ENV} is not set')
     store = CatalogStore.from_env()
@@ -448,7 +448,7 @@ class ShopSearch:
         return 'live'
 
     def ensure_snapshot(self, run_id: str | None = None, *, fetch=store_fetch) -> dict:
-        """Bring the local catalogue up to date at the start of a run, with ``catalog_store fetch``.
+        """Bring the local catalogue up to date at the start of a run, with ``catalogue.store fetch``.
 
         With ``run_id`` (an evaluation lock's pinned run), that run is put in place unless it already is;
         a failure raises, because the run must not go ahead on another catalogue. Without it, the latest
@@ -480,7 +480,7 @@ class ShopSearch:
                 status = dict(action='fetched', reason=need, run_id=run_id or self.catalog().run_id(),
                               **{k: v for k, v in (result or {}).items() if k in ('shops', 'rows', 'priced', 'runs')})
             except Exception as exc:  # noqa: BLE001 - a database error can quote connection details
-                from app.scout.catalog_store import StoreError
+                from app.catalogue.store import StoreError
                 said = str(exc)[:200] if isinstance(exc, (LookupError, StoreError)) else type(exc).__name__
                 if run_id:
                     raise RuntimeError(f'catalogue run {run_id} could not be fetched: {said}') from None
@@ -591,15 +591,15 @@ class ShopSearch:
         return hits
 
 
-USAGE = ('usage: python -m app.scout.catalog refresh [--catch-up] [--max-pages N] [--run ID] [shop_id ...]'
+USAGE = ('usage: python -m app.catalogue refresh [--catch-up] [--max-pages N] [--run ID] [shop_id ...]'
          ' | search <words>')
-LOCKED_EXIT = 3   # an evaluation lock is active (the same code as catalog_store eval-lock status)
+LOCKED_EXIT = 3   # an evaluation lock is active (the same code as catalogue.store eval-lock status)
 RETRY_WINDOW_S = 140 * 60   # the nightly refresh step stops at 150 min: retries end before (#538)
 
 
 def active_eval_lock() -> dict | None:
     """The active evaluation lock in the catalogue database, or None. Raises when it cannot be checked."""
-    from app.scout.catalog_store import CatalogStore
+    from app.catalogue.store import CatalogStore
     store = CatalogStore.from_env()
     try:
         return store.active_lock()
@@ -608,7 +608,7 @@ def active_eval_lock() -> dict | None:
 
 
 def open_ledger():
-    from app.accounting import Ledger
+    from app.spending.ledger import Ledger
     return Ledger.configured()
 
 
@@ -620,7 +620,7 @@ NIGHTLY_OFF_REASON = 'nightly refresh is off for this shop in the directory (nig
 
 
 def refresh_selection(listed: list, wanted: set[str]) -> tuple[list, list]:
-    """The shops a ``catalog refresh`` reads, and the ones it skips without a request.
+    """The shops a ``catalogue refresh`` reads, and the ones it skips without a request.
 
     Disabled shops are never read. With no shop named, shops with ``nightly_refresh: false`` are skipped:
     nothing is requested or booked for them, and their last catalogue file is published again unchanged.
@@ -671,7 +671,7 @@ def main(argv: list[str]) -> int:
                   f"(catalogue run {lock['catalog_run']}); refused until `catalog_store eval-lock end`",
                   file=sys.stderr)
             return LOCKED_EXIT
-        from app.accounting import BudgetDenied
+        from app.spending.ledger import BudgetDenied
         try:
             ledger = open_ledger()
         except BudgetDenied as exc:

@@ -8,7 +8,7 @@ import threading
 import unittest
 from unittest import mock
 
-from app.scout.conversation_store import (MAX_BYTES, Conflict, Conversation, ConversationCorrupt,
+from app.web.chat_store import (MAX_BYTES, Conflict, Conversation, ConversationCorrupt,
                                           ConversationStore, StoreError, key_hash)
 
 T0 = datetime(2026, 12, 3, 9, 0, tzinfo=timezone.utc)
@@ -134,7 +134,7 @@ class FailureTests(StoreCase):
     def test_a_failed_write_leaves_the_last_saved_file_and_no_temporary_file(self):
         conv, _ = self.store.create()
         conv.turn = 1
-        with mock.patch('app.scout.conversation_store.os.replace', side_effect=OSError('disk full')):
+        with mock.patch('app.web.chat_store.os.replace', side_effect=OSError('disk full')):
             with self.assertRaises(StoreError):
                 self.store.save(conv, expects=1)
         self.assertEqual(self.store.get(conv.id).version, 1)
@@ -237,11 +237,11 @@ class WindowsReadTests(StoreCase):
                 raise PermissionError('in use')
             return real(path)
         with mock.patch.object(Path, 'read_bytes', flaky), \
-                mock.patch('app.scout.conversation_store.time.sleep') as slept:
+                mock.patch('app.web.chat_store.time.sleep') as slept:
             self.assertEqual(self.store.get(conv.id).id, conv.id)
         self.assertEqual((len(refusals), slept.call_count), (2, 2))
         with mock.patch.object(Path, 'read_bytes', side_effect=PermissionError('in use'), autospec=True), \
-                mock.patch('app.scout.conversation_store.time.sleep'):
+                mock.patch('app.web.chat_store.time.sleep'):
             with self.assertRaises(ConversationCorrupt):
                 self.store.get(conv.id)
 

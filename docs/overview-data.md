@@ -1,6 +1,6 @@
 # Overview data: catalogue, shop review and spend (#367)
 
-`app/scout/overview.py` is one read-only entry point for the team's overview screens. It returns three views
+`app/web/overview.py` is one read-only entry point for the team's overview screens. It returns three views
 as plain JSON: the catalogue, the shop-review queue and spend. This page is the hand-off for whoever builds the
 screens ([#315](https://github.com/han33-dotcom/TechScout/issues/315)): what each call returns, an example of each, and what is deliberately left out.
 
@@ -13,9 +13,9 @@ FastAPI app, the React UI or the scout (AGENTS.md).
 
 | Python function | Command | What it returns |
 | --- | --- | --- |
-| `catalogue_view(directory, store, github, days=7)` | `python -m app.scout.overview catalogue [--days 7] [--issue N]` | Every shop in the directory with its flags, its catalogue runs and snapshot counts of the last 7 days, its health alerts and repair comments |
-| `review_queue(github)` | `python -m app.scout.overview review` | The open `shop-review` issues: failed and unclear checks with their evidence first, then the recommendation |
-| `spend_view(reader, days=7)` | `python -m app.scout.overview spend [--days 7]` | Fetch and model spend per catalogue run and per scout run, every budget scope, the campaign budget, dashboard links |
+| `catalogue_view(directory, store, github, days=7)` | `python -m app.web.overview catalogue [--days 7] [--issue N]` | Every shop in the directory with its flags, its catalogue runs and snapshot counts of the last 7 days, its health alerts and repair comments |
+| `review_queue(github)` | `python -m app.web.overview review` | The open `shop-review` issues: failed and unclear checks with their evidence first, then the recommendation |
+| `spend_view(reader, days=7)` | `python -m app.web.overview spend [--days 7]` | Fetch and model spend per catalogue run and per scout run, every budget scope, the campaign budget, dashboard links |
 
 Each command prints one JSON document. It exits 0, or 1 when a source could not be read (the reason is in
 `errors`, and the JSON is still printed). That includes a source that cannot even be opened, such as a

@@ -10,8 +10,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from app.accounting import BudgetDenied, Charge, Ledger
-from app.storage import Storage
+from app.spending.ledger import BudgetDenied, Charge, Ledger
+from app.spending.tables import Storage
 from eval import control_611 as c
 from ledger_database import empty_ledger
 
@@ -119,7 +119,7 @@ class Isolation(Case):
         used = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)} | {
             a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
         self.assertEqual({m for m in used if m.split('.')[0] in ('app', 'eval')},
-                         {'app.accounting', 'app.provider_http', 'app.openrouter'})
+                         {'app.spending.ledger', 'app.spending.provider_http', 'app.spending.openrouter'})
 
     def test_output_never_goes_into_tracked_folders(self):
         for bad in (c.ROOT / 'acceptance' / 'x', c.ROOT):

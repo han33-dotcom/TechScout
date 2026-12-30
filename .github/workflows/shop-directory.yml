@@ -1,6 +1,6 @@
 name: Shop directory
 
-# The shop directory in the catalogue database (#556, app/scout/shop_store.py). Manual and main only:
+# The shop directory in the catalogue database (#556, app/shops/store.py). Manual and main only:
 #   setup   the migration: creates the tables, the append-only triggers on the history and, once the
 #           shop_writer login exists, its grants. Idempotent; runs with the catalogue writer login.
 #   status  shops per status.
@@ -41,4 +41,4 @@ jobs:
         run: |
           set -o pipefail   # a failed command must fail the step, not only tee
           if [ -z "$TECHSCOUT_CATALOG_URL" ]; then echo "::error::TECHSCOUT_CATALOG_URL is not set"; exit 1; fi
-          python -m app.scout.shop_store "$ACTION" | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m app.shops.store "$ACTION" | tee -a "$GITHUB_STEP_SUMMARY"

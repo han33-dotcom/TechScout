@@ -10,7 +10,7 @@ from datetime import datetime
 import json
 import threading
 
-from app.scout.storefronts import Product
+from app.reading.storefronts import Product
 
 
 @dataclass

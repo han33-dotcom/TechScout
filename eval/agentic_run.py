@@ -31,9 +31,9 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from eval import control_611 as c611  # noqa: E402
-from app.agentic import agent  # noqa: E402
-from app.agentic.agent import StopRun  # noqa: E402
-from app.agentic.lebtech import LebTech  # noqa: E402
+from app.engine import agent  # noqa: E402
+from app.engine.agent import StopRun  # noqa: E402
+from app.engine.lebtech import LebTech  # noqa: E402
 
 ARM = 'agentic'
 ENDPOINT = c611.ENDPOINT
@@ -114,7 +114,7 @@ class Meter:
 
     def paid(self, rec: dict, a: dict, kind: str, usd: Decimal, seconds: float, send, read_cost):
         """``send()`` makes the call; ``read_cost(reply)`` gives its USD or None. Returns (reply, booked)."""
-        from app.accounting import BudgetDenied
+        from app.spending.ledger import BudgetDenied
         with self.lock:
             spent = self.store.spent()        # the attempt's booked_usd already holds its calls in flight
             if spent + usd > self.stop_usd:
@@ -156,7 +156,7 @@ class Meter:
 
 
 def ledger_hold(job_id: str, usd: Decimal, seconds: float):
-    from app.accounting import Charge, Ledger
+    from app.spending.ledger import Charge, Ledger
     job = Ledger.configured().open_job(job_id, 'buyer')
     job.enter_final_phase()
     return job.reserve('model', Charge(usd), seconds)
@@ -170,9 +170,9 @@ def model_cost(reply) -> Decimal | None:
 
 
 def live_deps(store: Store, meter: Meter, key: str, web_reader, search, lebtech):
-    from app.provider_http import post_json
-    from app.scout.evidence import Evidence
-    from app.scout.tools import Tools
+    from app.spending.provider_http import post_json
+    from app.engine.evidence import Evidence
+    from app.engine.tools import Tools
 
     def factory(rec, a):
         def model(body, seconds):
@@ -320,7 +320,7 @@ def main(argv=None, *, deps_factory=None) -> int:
 
 def build(store: Store, args):
     """The real reader, catalogue, LebTech and OpenRouter. Contacts the catalogue database and the ledger."""
-    from app.inference import load_env_file
+    from app.spending.inference import load_env_file
     for parent in [ROOT, *ROOT.parents]:
         if (parent / '.env').exists():
             load_env_file(parent / '.env', names=('OPENROUTER_API_KEY',))
@@ -328,9 +328,9 @@ def build(store: Store, args):
     key = os.environ.get('OPENROUTER_API_KEY', '')
     if not key.strip():
         raise c611.Stop('OPENROUTER_API_KEY is not set')
-    from app.scout import shops
-    from app.scout.catalog import ShopSearch
-    from app.scout.web import SafeWeb
+    from app.shops import directory as shops
+    from app.catalogue.search import ShopSearch
+    from app.reading.safe_web import SafeWeb
     shops.ensure_current()
     web = SafeWeb()
     search = ShopSearch(web)

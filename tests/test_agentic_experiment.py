@@ -1,4 +1,4 @@
-"""The agentic experiment (app/agentic): its list, its output checks, its loop and its runner, offline.
+"""The agentic experiment (app/engine): its list, its output checks, its loop and its runner, offline.
 
 No model, shop, LebTech server, catalogue or ledger is contacted: every outside call is a fake.
 """
@@ -12,12 +12,12 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 
-from app.scout.evidence import Evidence, product_text
-from app.scout.storefronts import FetchError, Product, Variant
+from app.engine.evidence import Evidence, product_text
+from app.reading.storefronts import FetchError, Product, Variant
 from eval import grade_links as gl
-from app.agentic import agent, listing, verify
+from app.engine import agent, listing, verify
 from eval import agentic_run as runmod
-from app.agentic.lebtech import GAP_SECONDS, LebTech
+from app.engine.lebtech import GAP_SECONDS, LebTech
 
 T0 = datetime(2026, 12, 4, 15, 0, tzinfo=timezone.utc)
 
@@ -535,7 +535,7 @@ class ReaderFallbackTests(unittest.TestCase):
 
     def test_product_data_reads_a_shopify_product(self):
         from eval import grade_links as links
-        from app.scout import storefronts
+        from app.reading import storefronts
         seen = []
 
         class Reader:

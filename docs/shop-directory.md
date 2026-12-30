@@ -3,7 +3,7 @@
 The shops the scout may search and read are data, so they live in the catalogue database (Neon, schema
 `catalog`), not in the repository. Pull requests change TechScout's code, docs and evaluation records; no pull
 request adds a shop, takes it live or disables it. Decided by Hasan on 1 Dec 2026. Code:
-[`app/scout/shop_store.py`](../app/scout/shop_store.py); the admission rules:
+[`app/shops/store.py`](../app/shops/store.py); the admission rules:
 [shop admission contract](shop-admission.md).
 
 ## Tables
@@ -54,11 +54,11 @@ when catalogue reads are first booked.
 ## Commands
 
 ```text
-python -m app.scout.shop_store setup                      # the migration (catalogue writer login)
-python -m app.scout.shop_store export [--out FILE]        # the directory in the old file's format
-python -m app.scout.shop_store materialize --to DIR       # DIR/scout-shops.json and DIR/shop-admission/
-python -m app.scout.shop_store status                     # shops per status
-python -m app.scout.shop_store history [SHOP_ID] [--limit N]
+python -m app.shops.store setup                      # the migration (catalogue writer login)
+python -m app.shops.store export [--out FILE]        # the directory in the old file's format
+python -m app.shops.store materialize --to DIR       # DIR/scout-shops.json and DIR/shop-admission/
+python -m app.shops.store status                     # shops per status
+python -m app.shops.store history [SHOP_ID] [--limit N]
 ```
 
 The Shop directory workflow (`shop-directory.yml`, manual, main only) runs `setup` and
@@ -76,8 +76,8 @@ The Shop directory workflow (`shop-directory.yml`, manual, main only) runs `setu
   grader can rerun offline without database access:
 
   ```text
-  python -m app.scout.shop_store export --out release/shop-directory.json
-  python -m app.scout.shop_store history --limit 100000 > release/shop-events.jsonl
+  python -m app.shops.store export --out release/shop-directory.json
+  python -m app.shops.store history --limit 100000 > release/shop-events.jsonl
   ```
 
   An offline rerun reads `TECHSCOUT_SHOPS_FILE=release/shop-directory.json` (or a lock's own `shops.json`)

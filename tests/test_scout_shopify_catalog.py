@@ -11,11 +11,11 @@ import unittest
 
 import httpx2
 
-from app.scout.catalog import ShopSearch
-from app.scout.evidence import Evidence
-from app.scout.storefronts import ShopifyCatalog
-from app.scout.tools import Tools
-from app.scout.web import FetchError, SafeWeb
+from app.catalogue.search import ShopSearch
+from app.engine.evidence import Evidence
+from app.reading.storefronts import ShopifyCatalog
+from app.engine.tools import Tools
+from app.reading.safe_web import FetchError, SafeWeb
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # no real var/scout-catalog (#326)
 from tests.test_scout import ALPHA, NOW, PUBLIC, handler
 
@@ -123,7 +123,7 @@ class CatalogReaderTests(unittest.TestCase):
         self.assertEqual(report.products, ())
 
     def test_a_shop_that_says_slow_down_is_not_asked_another_way(self):
-        from app.scout import web as web_module
+        from app.reading import safe_web as web_module
         self.addCleanup(web_module._SLOWED.clear)
         shop = CatalogShop(status=429)
         report = ShopSearch(shop.web(), [ALPHA]).search('sony wh-ch520')

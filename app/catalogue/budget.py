@@ -20,10 +20,10 @@ retry. So one shop can never starve another, a new shop adds a known, bounded co
 means something is wrong: the health check posts a ``budget`` alert naming the shops it cut off.
 
 First reads and unfinished catch-up passes are not the nightly run's work: the catch-up job reads them one
-shop at a time (``app.scout.catalog_catchup``), booked in the weekly ``catalogue:catch-up:<ISO week>`` scope
+shop at a time (``app.catalogue.catchup``), booked in the weekly ``catalogue:catch-up:<ISO week>`` scope
 of ``CATCH_UP_WEEKLY`` requests, sized for a few new shops a week.
 
-Only the standard library is imported here: ``app.accounting`` reads the daily cap from this module.
+Only the standard library is imported here: ``app.spending.ledger`` reads the daily cap from this module.
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ import json
 import math
 from pathlib import Path
 
-from app.scout import shops as shop_dir
+from app.shops import directory as shop_dir
 
 ROOT = Path(__file__).resolve().parents[2]
 

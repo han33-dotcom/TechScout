@@ -13,8 +13,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from app.scout import admission as adm
-from app.scout import server_reads as sr
+from app.shops import admission as adm
+from app.catalogue import server_reads as sr
 
 UTC = timezone.utc
 
@@ -468,7 +468,7 @@ class ServerScriptTests(unittest.TestCase):
 
 class ServerCollectorTests(unittest.TestCase):
     def test_after_a_server_failure_the_rest_wait_for_the_next_round(self):
-        from app.scout import discovery
+        from app.shops import discovery
         runner = mock.Mock()
         runner.run_job.side_effect = sr.ServerError('the demo server is not running')
         tmp = Path(tempfile.mkdtemp())
@@ -505,7 +505,7 @@ class JobTests(unittest.TestCase):
         spec = base64.b64encode(json.dumps(dict(job='nightly')).encode()).decode()
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
-        with mock.patch('app.scout.catalog.active_eval_lock', return_value=dict(issue=289)), \
+        with mock.patch('app.catalogue.search.active_eval_lock', return_value=dict(issue=289)), \
                 mock.patch('sys.stderr', new=io.StringIO()):
             self.assertEqual(sr.job_main(spec, out=tmp), 3)
 
@@ -580,11 +580,11 @@ class CatalogueJobTests(unittest.TestCase):
         store = mock.MagicMock()
         store._newest.return_value = {}
         encoded = base64.b64encode(json.dumps(spec).encode()).decode()
-        with mock.patch('app.scout.catalog.active_eval_lock', return_value=None), \
-                mock.patch('app.scout.catalog.open_ledger'), \
-                mock.patch('app.scout.catalog_refresh.LedgerBooking', return_value=booking) as lb, \
-                mock.patch('app.scout.catalog_refresh.refresh_all', side_effect=refresh_all), \
-                mock.patch('app.scout.catalog_store.CatalogStore.from_env', return_value=store), \
+        with mock.patch('app.catalogue.search.active_eval_lock', return_value=None), \
+                mock.patch('app.catalogue.search.open_ledger'), \
+                mock.patch('app.catalogue.refresh.LedgerBooking', return_value=booking) as lb, \
+                mock.patch('app.catalogue.refresh.refresh_all', side_effect=refresh_all), \
+                mock.patch('app.catalogue.store.CatalogStore.from_env', return_value=store), \
                 mock.patch('sys.stderr', new=io.StringIO()):
             self.assertEqual(sr.job_main(encoded, out=tmp), 0)
         self.assertTrue((tmp / 'report.jsonl').is_file())

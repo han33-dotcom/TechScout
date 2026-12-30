@@ -52,10 +52,10 @@ Agentic engine does not check identity in code, and should expect prices to chan
 
 | Part | What it does | Where |
 | --- | --- | --- |
-| The TechScout page | The chat buyers use; passcode sign-in, spend limits per conversation and per day, saved conversations | [`app/scout/server.py`](../app/scout/server.py), [`conversation_api.py`](../app/scout/conversation_api.py), [hosted demo](deployment.md) |
-| Agentic engine | Runs each turn: the model calls tools, code checks the draft | [`app/agentic/`](../app/agentic/README.md), [`app/scout/agentic_turns.py`](../app/scout/agentic_turns.py) |
+| The TechScout page | The chat buyers use; passcode sign-in, spend limits per conversation and per day, saved conversations | [`app/web/server.py`](../app/web/server.py), [`web/chat.py`](../app/web/chat.py), [hosted demo](deployment.md) |
+| Agentic engine | Runs each turn: the model calls tools, code checks the draft | [`app/engine/`](../app/engine/README.md), [`app/engine/turns.py`](../app/engine/turns.py) |
 | Scout | The earlier, evaluated engine, one setting away | [`app/scout/agent.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/agent.py), [Scout design](scout-agent.md) |
-| Reader | Opens shop pages: HTTPS GET only, public addresses, robots rules, per-shop limits | [`app/scout/web.py`](../app/scout/web.py) |
+| Reader | Opens shop pages: HTTPS GET only, public addresses, robots rules, per-shop limits | [`app/reading/safe_web.py`](../app/reading/safe_web.py) |
 | Catalogue and shop directory | Nightly copy of the reviewed shops' listings; shops join only by passing an admission contract in code | [shop directory](shop-directory.md), [admission](shop-admission.md) |
 | Shared ledger | Every paid model call is reserved before it is sent; it fails closed | [shared accounting](shared-accounting.md) |
 
@@ -139,7 +139,7 @@ designs on the same cases.
   decides what is true: a quote must be on a page opened this turn, a price within 1% of one the page states, no pick
   over a hard maximum, "new" and "in stock" only with page support, used items only with the buyer's opt-in, no VAT
   claim. People decide which shops may be read (the admission contract and the Shop decision workflow) and the spend
-  limits ([agentic design](agentic-design.md), [Agentic engine](../app/agentic/README.md)).
+  limits ([agentic design](agentic-design.md), [Agentic engine](../app/engine/README.md)).
 - **Simpler designs on the same cases.** Rules only: 0 of 20 against Scout Loop 17. Scout Pipeline (code chooses which
   listings to open): 5 of 20 against Scout Loop 16 ([#272](../acceptance/scout/eval-20/results.md#totals)). The same
   model on its own: in the sealed comparison it could not be told apart from Scout; in stage 2, GPT-6.2 Sol alone was
@@ -338,7 +338,7 @@ catch a broken contract.
 | Only reviewed shops, admitted by a contract in code | The answer can only be as good as the shops behind it; no person's judgment admits a shop | [shop admission](shop-admission.md) |
 | A conversation, not one search (2 Dec) | Buyers refine; the comparison products are all conversational | [conversation design](conversation-design.md) |
 | Compare with the same model alone (2 Dec) | The fair test of whether TechScout adds anything beyond its model | [#610 protocol](../acceptance/scout/comparison-610/README.md) |
-| Let the model run the turn, check the output (4 Dec) | Scout's input guards caused its failures in #610 | [Agentic engine](../app/agentic/README.md) |
+| Let the model run the turn, check the output (4 Dec) | Scout's input guards caused its failures in #610 | [Agentic engine](../app/engine/README.md) |
 | Keep the Agentic engine on the page (5 Dec) | Stage 2, decided after the results; the claim test itself was fixed before the run | [decision log](decisions.md) |
 
 All decisions, with who made them and what they affected: [decision log](decisions.md).

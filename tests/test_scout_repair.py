@@ -24,13 +24,13 @@ from unittest import mock
 import httpx2
 from pydantic import ValidationError
 
-from app.accounting import BudgetDenied
-from app.model_provider import ModelResult
-from app.scout import catalog_store as cs
-from app.scout import repair
-from app.scout.catalog_health import Alert as HealthAlert
-from app.scout import web as web_mod
-from app.scout.web import SafeWeb
+from app.spending.ledger import BudgetDenied
+from app.spending.model_calls import ModelResult
+from app.catalogue import store as cs
+from app.catalogue import repair
+from app.catalogue.health import Alert as HealthAlert
+from app.reading import safe_web as web_mod
+from app.reading.safe_web import SafeWeb
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = '93.184.216.34'
@@ -348,7 +348,7 @@ class Validation(unittest.TestCase):
     ENTRY = dict(shop_id='alpha', name='Alpha', origin='https://alpha.example', platform='shopify', provenance='test')
 
     def evidence(self, platform='shopify', pages=()):
-        from app.scout import robots
+        from app.reading import robots
         ev = repair.Evidence('https://alpha.example', detected=dict(platform=platform))
         ev.robots_rules = robots.parse('User-agent: *\nDisallow: /search\nDisallow: /private\n')
         ev.pages = list(pages)
@@ -774,7 +774,7 @@ class Budgets(RepairCase):
         self.assertEqual((self.shops.seen, self.provider.seen), ([], []))
 
     def test_a_call_that_would_exceed_the_envelope_is_never_made(self):
-        from app.openrouter import Route
+        from app.spending.openrouter import Route
         provider = MeteredProvider([DISABLE])
         provider.settings = SimpleNamespace(timeout_seconds=30, max_input_tokens=32_000, max_output_tokens=2_000,
                                             routes=(Route(model='a/b', provider='p', supported_parameters=('x',),
@@ -913,8 +913,8 @@ class LedgerStops(RepairCase):
 class SharedLedger(RepairCase):
     def setUp(self):
         super().setUp()
-        from app.accounting import Ledger
-        from app.storage import Storage
+        from app.spending.ledger import Ledger
+        from app.spending.tables import Storage
         from ledger_database import drop_ledger, empty_ledger
         url = os.environ.get('TEST_DATABASE_URL') or f'sqlite:///{Path(self.tmp) / "ledger.db"}'
         empty_ledger(url)
@@ -974,7 +974,7 @@ class SharedLedger(RepairCase):
         return [a for a in self.real.snapshot()['attempts'].values() if a['job'] == jid]
 
     def test_a_retry_after_the_envelope_time_gets_its_own_job(self):
-        from app.accounting import SHOP_LIMITS, Charge
+        from app.spending.ledger import SHOP_LIMITS, Charge
         r = self.retrying(['timeout', DISABLE])
         first = r.handle(self.alert())
         self.assertEqual(first.status, 'model_failed')          # after its robots.txt read was booked
@@ -1032,7 +1032,7 @@ class Client(unittest.TestCase):
         self.assertEqual(gh.get_comment(9)['issue'], 318)
         self.assertEqual(gh.comment_records(318, NOW), [])
         self.assertFalse(any('pull' in name or 'merge' in name for name in dir(repair.RepairGitHub)))
-        source = (ROOT / 'app' / 'scout' / 'repair.py').read_text(encoding='utf-8')
+        source = (ROOT / 'app' / 'catalogue' / 'repair.py').read_text(encoding='utf-8')
         for text in ('/merge', '/pulls', 'subprocess', 'write_bytes', 'write_text'):
             self.assertNotIn(text, source)
 
@@ -1143,7 +1143,7 @@ class Workflow(unittest.TestCase):
                        "contains(github.event.issue.labels.*.name, 'catalogue-health')",
                        'python-version: "3.11"'):
             self.assertIn(needle, t)
-        self.assertLess(t.index('eval-lock status'), t.index('python -m app.scout.repair'))
+        self.assertLess(t.index('eval-lock status'), t.index('python -m app.catalogue.repair'))
         self.assertIn('"$code" -eq 3', t)
         self.assertIn('ledger', t.lower())
         for needle in ('contents: write', 'pull-requests:', 'git config'):

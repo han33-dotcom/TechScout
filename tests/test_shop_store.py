@@ -12,9 +12,9 @@ import unittest
 
 from sqlalchemy import text
 
-from app.scout import catalog_store as cs
-from app.scout import shop_store as ss
-from app.scout import shops as shop_dir
+from app.catalogue import store as cs
+from app.shops import store as ss
+from app.shops import directory as shop_dir
 
 T0 = datetime(2026, 12, 1, 20, 0, tzinfo=timezone.utc)
 BOT = 'workflow:Shop trial#123'
@@ -197,7 +197,7 @@ class Files(DirectoryCase):
 
     def test_materialized_files_hold_what_the_database_holds(self):
         """Shops, evidence, waivers, blocked hosts and phone numbers; a stale evidence file is removed."""
-        from app.scout import admission as adm
+        from app.shops import admission as adm
         records, waiver = self.fill()
         out = self.dir / 'written'
         (out / 'shop-admission').mkdir(parents=True)

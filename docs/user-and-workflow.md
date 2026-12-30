@@ -108,7 +108,7 @@ invent a price gap.
   - A phone, tablet or MacBook without storage in its title gets no key. Neither does a listing whose
     variant names give another storage size, because its price may belong to a different variant.
 - **Outliers.** Prices that are probably a different item, a deposit or a bundle are set aside with the
-  scout's own rule (`app.scout.verify`): under half or over twice the median of the other shops, or under
+  scout's own rule (`app/scout/verify.py` at the `v1.0-course` tag): under half or over twice the median of the other shops, or under
   30% of the only other shop. This set aside 15 prices.
 - **Precision check.** A random sample of 40 matched products (seed 380) was read by hand. 39 were the
   same product. One merged an MSI PRO MP245PG monitor with its E14 revision. The sample was drawn just
@@ -309,7 +309,7 @@ Limits:
 ```text
 python -m pip install -r requirements.txt
 python -m unittest tests.test_price_spread -v
-# with the pinned snapshot in var/scout-catalog (fetched read-only with python -m app.scout.catalog_store fetch):
+# with the pinned snapshot in var/scout-catalog (fetched read-only with python -m app.catalogue.store fetch):
 python eval/price_spread.py --catalog var/scout-catalog --run-id 20261130T105604Z-20de33
 ```
 

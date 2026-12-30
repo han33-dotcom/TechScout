@@ -2,7 +2,7 @@
 checked straight away and the shop goes live, or to a ``shop-review`` issue, with no second read.
 
 The rule is the admission contract's (``admission.first_read_check``). The shop moves only through the shop
-directory's transition function (``shop_store.ShopDirectory.apply``, #556), which writes ``catalog.shop_events``
+directory's transition function (``shops.store.ShopDirectory.apply``, #556), which writes ``catalog.shop_events``
 and refuses during an evaluation lock. The read that decides is either the one the queue just made
 (``after_read``) or a complete read published since the shop's admission evidence was collected
 (``settle``, e.g. a catch-up or nightly run): the trial record says which, or why the shop is read again.
@@ -15,11 +15,11 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Callable
 
-from app.scout import admission as adm
-from app.scout import server_reads as sr
-from app.scout.catalog_budget import UNREAD_FIRST_READ
-from app.scout.catalog_refresh import first_read_left
-from app.scout.catalog_store import is_fresh, redact
+from app.shops import admission as adm
+from app.catalogue import server_reads as sr
+from app.catalogue.budget import UNREAD_FIRST_READ
+from app.catalogue.refresh import first_read_left
+from app.catalogue.store import is_fresh, redact
 
 
 def workflow_run_url() -> str:
@@ -179,7 +179,7 @@ class Trials:
 
 
 def _writer_from_env():
-    from app.scout.shop_store import Writer
+    from app.shops.store import Writer
     return Writer.from_env()
 
 

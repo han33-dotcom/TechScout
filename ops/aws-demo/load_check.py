@@ -87,7 +87,7 @@ def main(argv=None) -> int:
                               '-e', 'TECHSCOUT_DEMO_BIND=0.0.0.0', '-e', 'PORT=8080',
                               '-e', f'TECHSCOUT_DEMO_ORIGIN=http://localhost:{args.port}', '-e',
                               f'TECHSCOUT_DEMO_PASSCODE={args.passcode}', *extra, args.image, 'python', '-m',
-                              'app.scout.server'], text=True, capture_output=True)
+                              'app.web.server'], text=True, capture_output=True)
     if started.returncode != 0:
         subprocess.run(['docker', 'rm', '-f', NAME], capture_output=True)
         raise SystemExit(f'docker run failed: {started.stderr.strip()}')

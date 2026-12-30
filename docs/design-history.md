@@ -168,7 +168,7 @@ Agentic engine moves code's checks to the end of the turn.
   draft: every quote must be on a page opened in this turn, every price within 1% of one the page states, no pick over
   a hard maximum, "in stock" and "new" only with the page's support, used items only if the buyer allowed them.
   Failed checks go back to the model; after three, failed picks are dropped
-  ([Agentic engine](../app/agentic/README.md)).
+  ([Agentic engine](../app/engine/README.md)).
 - **Why.** It tests the explanation from step 10: that the model does better when it runs the conversation itself and
   code checks only what it writes.
 - **What we measured.** Six arms answered the same sealed requests and were graded blind in one pool: the Agentic

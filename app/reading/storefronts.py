@@ -21,8 +21,8 @@ import re
 from urllib.parse import quote_plus, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
-from app.scout import pages
-from app.scout.web import FetchError, Page, SafeWeb
+from app.reading import pages
+from app.reading.safe_web import FetchError, Page, SafeWeb
 
 MAX_DESCRIPTION = 1500
 

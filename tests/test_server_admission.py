@@ -9,8 +9,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from app.scout import admission as adm
-from app.scout import server_reads as sr
+from app.shops import admission as adm
+from app.catalogue import server_reads as sr
 
 
 

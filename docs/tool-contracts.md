@@ -1,8 +1,8 @@
 # Tools, state and interface
 
-The contracts of the [Agentic engine](../app/agentic/README.md): the tools the model can call, the limits and checks
-code puts around them, the two shop tools behind them (`app/scout/tools.py`), the daily catalogue the search reads
-(`app/scout/catalog.py`, `app/scout/catalog_store.py`), what state lives for how long, and how it was tested at the
+The contracts of the [Agentic engine](../app/engine/README.md): the tools the model can call, the limits and checks
+code puts around them, the two shop tools behind them (`app/engine/tools.py`), the daily catalogue the search reads
+(`app/catalogue/search.py`, `app/catalogue/store.py`), what state lives for how long, and how it was tested at the
 interface. The page's own API is in [scout-demo-api.md](scout-demo-api.md).
 
 [`tests/test_tool_contracts.py`](../tests/test_tool_contracts.py) and
@@ -17,8 +17,8 @@ The first engine's tools and its hand-run interface tests (issue [#386](https://
 ## The Agentic engine's tools
 
 The model runs the whole turn with the tools below and answers with `final_answer`; code then checks what it wrote.
-Code: `app/agentic/agent.py` (`FUNCTIONS`, `Box`, `run_turn`), `verify.py`, `listing.py`, `lebtech.py`, and
-`app/scout/agentic_turns.py` for the page.
+Code: `app/engine/agent.py` (`FUNCTIONS`, `Box`, `run_turn`), `verify.py`, `listing.py`, `lebtech.py`, and
+`app/engine/turns.py` for the page.
 
 ### How a tool call works
 
@@ -150,7 +150,7 @@ Such a turn saves no state, so the next message starts from the last good turn.
 
 ## The shop tools behind them
 
-`app/scout/tools.py`. One `Tools` serves one turn. Everything it reads becomes an observation (`app/scout/evidence.py`)
+`app/engine/tools.py`. One `Tools` serves one turn. Everything it reads becomes an observation (`app/engine/evidence.py`)
 with the URL actually read, the UTC read time and the SHA-256 of the response: `P<n>` for a product, `T<n>` for a page
 without structured data.
 
@@ -228,8 +228,8 @@ A price with no value stays null. It is never shown as zero.
 
 ### Error codes
 
-`FetchError` codes come from `app/scout/web.py` (every retailer request), `app/scout/tools.py`,
-`app/scout/storefronts.py` and `app/scout/catalog.py`. Tool-level codes are written in lower case. The last column says what the
+`FetchError` codes come from `app/reading/safe_web.py` (every retailer request), `app/engine/tools.py`,
+`app/reading/storefronts.py` and `app/catalogue/search.py`. Tool-level codes are written in lower case. The last column says what the
 model reads in the tool result, or what the code does about it.
 
 <!-- error-codes -->
@@ -273,8 +273,8 @@ model reads in the tool result, or what the code does about it.
 
 ## The catalogue the search reads
 
-At run time the engine reads the daily catalogue through `ShopSearch` (`app/scout/catalog.py`). It never reads
-the catalogue database directly. `ensure_snapshot` calls `catalog_store fetch` to fill the local folder
+At run time the engine reads the daily catalogue through `ShopSearch` (`app/catalogue/search.py`). It never reads
+the catalogue database directly. `ensure_snapshot` calls `catalogue.store fetch` to fill the local folder
 `var/scout-catalog/`.
 
 **`ShopSearch.ensure_snapshot(run_id=None)`.** The page calls it at start-up and before each turn. It
@@ -285,7 +285,7 @@ is never replaced behind an evaluation's back. If a requested pinned run cannot 
 it raises. A failed fetch of the latest snapshot is reported, and the run goes on with what it
 has. Shops without a fresh snapshot are then asked live.
 
-**`CatalogStore.fetch(folder, run_id=None)`** (`app/scout/catalog_store.py`) writes the newest snapshot of
+**`CatalogStore.fetch(folder, run_id=None)`** (`app/catalogue/store.py`) writes the newest snapshot of
 every shop, or every snapshot of one run. It checks each snapshot's SHA-256 before writing, and a mismatch or an
 unknown run id raises `StoreError` with the connection string removed. Each file is written to `.json.part` and
 then replaced, so a failed write leaves the previous file whole. It returns `{"shops", "rows", "priced", "runs"}`

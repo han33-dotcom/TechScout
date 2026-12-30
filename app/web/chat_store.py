@@ -28,7 +28,7 @@ import threading
 import time
 from typing import Callable
 
-from app.scout.language import LANGUAGES
+from app.engine.language import LANGUAGES
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DIR = ROOT / 'var' / 'scout-conversations'

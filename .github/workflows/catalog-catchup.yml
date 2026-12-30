@@ -83,7 +83,7 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then args+=(--unless-recent); fi
           if [ "$WHERE" = github ]; then command=run; else command=server; fi
           set +e
-          python -m app.scout.catalog_catchup "$command" "${args[@]}" | tee var-catch-up.log
+          python -m app.catalogue.catchup "$command" "${args[@]}" | tee var-catch-up.log
           code=${PIPESTATUS[0]}
           set -e
           {

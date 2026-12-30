@@ -51,8 +51,8 @@ from sqlalchemy import (JSON, BigInteger, Boolean, Column, DateTime, Integer, Me
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.exc import IntegrityError
 
-from app.scout import catalog_store as cs
-from app.scout import shops as shop_dir
+from app.catalogue import store as cs
+from app.shops import directory as shop_dir
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = cs.SCHEMA
@@ -191,7 +191,7 @@ def record_sha(record) -> str:
 
 def blocked_by(host: str, blocked_hosts) -> str | None:
     """The blocked host that ``host`` is, or is a subdomain of (the admission contract's rule)."""
-    from app.scout.admission import bare_host
+    from app.shops.admission import bare_host
     host = bare_host(host)
     for b in blocked_hosts:
         b = bare_host(str(b))
@@ -396,7 +396,7 @@ class ShopDirectory:
 
     def block_host(self, host: str, reason: str, *, actor: str, evidence_ref: str | None = None,
                    source_commit: str | None = None, now: datetime | None = None) -> dict | None:
-        from app.scout.admission import bare_host
+        from app.shops.admission import bare_host
         self._check_who(reason, actor)
         self._not_locked()
         host, now = bare_host(host), cs.as_utc(now) or cs.utcnow()
@@ -415,7 +415,7 @@ class ShopDirectory:
     def unblock_host(self, host: str, reason: str, *, actor: str, evidence_ref: str,
                      source_commit: str | None = None, now: datetime | None = None) -> dict | None:
         """Only a team member, on a shop-review issue (``evidence_ref``), removes a host from the list."""
-        from app.scout.admission import bare_host
+        from app.shops.admission import bare_host
         self._check_who(reason, actor)
         if not actor.startswith('github:') or not evidence_ref:
             raise DirectoryError('only a team member on a shop-review issue may unblock a host')
@@ -526,7 +526,7 @@ def _jsonable(row: dict) -> dict:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(prog='python -m app.scout.shop_store')
+    ap = argparse.ArgumentParser(prog='python -m app.shops.store')
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('setup')
     p.add_argument('--url-env', default=READ_ENV)

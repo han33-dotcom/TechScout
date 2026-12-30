@@ -1,7 +1,7 @@
-"""The TechScout page and its API: python -m app.scout.server  (http://127.0.0.1:8010)
+"""The TechScout page and its API: python -m app.web.server  (http://127.0.0.1:8010)
 
-One page with a chat (``app/scout/page.py``). The conversation API (``app/scout/conversation_api.py``) takes the buyer's
-messages and the Agentic engine (``app/agentic``, through ``app/scout/agentic_turns.py``) answers them. The server binds
+One page with a chat (``app/web/page.py``). The conversation API (``app/web/chat.py``) takes the buyer's
+messages and the Agentic engine (``app/engine``, through ``app/engine/turns.py``) answers them. The server binds
 to 127.0.0.1, runs one search at a time, accepts only same-origin JSON, and the page renders all retailer text as plain
 text (never as HTML).
 
@@ -22,13 +22,13 @@ from urllib.parse import urlsplit
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 
-from app.scout.agentic_turns import AgenticTurns
-from app.scout.catalog import ShopSearch
-from app.scout import conversation_api
-from app.scout.login import Gate
-from app.scout.page import PAGE
-from app.scout import shops as shop_dir
-from app.scout.web import SafeWeb
+from app.engine.turns import AgenticTurns
+from app.catalogue.search import ShopSearch
+from app.web import chat as conversation_api
+from app.web.login import Gate
+from app.web.page import PAGE
+from app.shops import directory as shop_dir
+from app.reading.safe_web import SafeWeb
 
 HOST, PORT = '127.0.0.1', 8010
 BIND_ENV, PORT_ENV = 'TECHSCOUT_DEMO_BIND', 'PORT'
@@ -44,12 +44,12 @@ def create_app(*, web_factory=None, allowed_hosts=(f'{HOST}:{PORT}', f'localhost
                admin_sources: dict | None = None, conversations=None) -> FastAPI:
     """web_factory: a (web, search) pair for each turn (tests); by default the real reader and catalogue.
     public_origin: the https origin a hosted page is served from; its host joins allowed_hosts.
-    passcode: when set, every request needs the sign-in cookie or the passcode (app/scout/login.py).
+    passcode: when set, every request needs the sign-in cookie or the passcode (app/web/login.py).
     refresh_catalog: fetch the latest catalogue snapshot at start-up and check it before each search
     (catalog_factory makes the ShopSearch that fetches; tests pass a fake).
-    admin: an admin.AdminConfig adds the team console at /admin (app/scout/admin.py); None leaves it out.
+    admin: an admin.AdminConfig adds the team console at /admin (app/web/admin.py); None leaves it out.
     Tests pass admin_github (the GitHub calls), admin_sessions and admin_sources (the console's data).
-    conversations: a conversation_api.ConversationService (tests); by default one answered by the Agentic engine."""
+    conversations: a web.chat.ConversationService (tests); by default one answered by the Agentic engine."""
     app = FastAPI(title='TechScout', docs_url=None, redoc_url=None, openapi_url=None)
     state: dict = {}
     # The catalogue check and the index warm-up happen once at a time (#658, Hasan's go/no-go: the first conversation
@@ -148,7 +148,7 @@ def create_app(*, web_factory=None, allowed_hosts=(f'{HOST}:{PORT}', f'localhost
         return PAGE
 
     if admin is not None:
-        from app.scout import admin as console
+        from app.web import admin as console
         started_at = time.time()
 
         def server_status() -> dict:
@@ -206,7 +206,7 @@ def settings(environ=os.environ) -> dict:
         raise SystemExit(f'Refusing to listen on {host} without {PASSCODE_ENV}: every search spends money')
     if not is_loopback(host) and origin is None:
         raise SystemExit(f'Set {ORIGIN_ENV} to the public https origin when listening on {host}')
-    from app.scout.admin import admin_settings
+    from app.web.admin import admin_settings
     public_origin = public_origin_parts(origin) if origin else None
     return dict(host=host, port=port, passcode=passcode, public_origin=public_origin,
                 allowed_hosts=(f'{HOST}:{port}', f'localhost:{port}'),

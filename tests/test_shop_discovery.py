@@ -18,12 +18,12 @@ from unittest import mock
 
 import httpx2
 
-from app.accounting import BudgetDenied, Ledger, iso_week
-from app.scout import admission as adm
-from app.scout import discovery as disc
-from app.scout import shops as shop_dir
-from app.scout import web as web_mod
-from app.storage import Storage
+from app.spending.ledger import BudgetDenied, Ledger, iso_week
+from app.shops import admission as adm
+from app.shops import discovery as disc
+from app.shops import directory as shop_dir
+from app.reading import safe_web as web_mod
+from app.spending.tables import Storage
 from test_shop_admission import LEB_HOME, Site, make_web
 from ledger_database import drop_ledger, empty_ledger
 
@@ -445,8 +445,8 @@ class RoundTests(RoundBase):
         self.assertNotEqual(*[r['shop_id'] for r in rnd.results])
 
     def test_shop_reads_are_booked_in_the_weekly_discovery_reads_scope(self):
-        import app.scout.catalog as catalog_mod
-        import app.scout.catalog_refresh as cr
+        import app.catalogue.search as catalog_mod
+        import app.catalogue.refresh as cr
         with mock.patch.object(catalog_mod, 'open_ledger', return_value=object()),                 mock.patch.object(cr, 'LedgerBooking') as booking:
             disc.shop_web([disc.Candidate(host='shop.example', origin='https://shop.example')], 'r1')
         self.assertTrue(booking.call_args.kwargs['discovery'])
@@ -736,7 +736,7 @@ class CommandTests(unittest.TestCase):
         self.assertIn('--shop-reads server', text)
         monday = datetime(2026, 12, 7, 20, 15, tzinfo=timezone.utc)
         self.assertFalse(disc.in_catalogue_hours(monday))
-        from app.scout import server_reads
+        from app.catalogue import server_reads
         self.assertGreater(server_reads.night_left(monday), timedelta(hours=2))
         self.assertIn("MODE: ${{ inputs.mode || 'live' }}", text)   # a scheduled run has no inputs
         self.assertIn('eval-lock status', text)

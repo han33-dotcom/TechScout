@@ -1,7 +1,7 @@
 # Scout as a conversation: feasibility and design (#579)
 
 > **History.** This describes Scout, our first engine. Its code left `main` on 29 Dec 2026 and is at the
-> [`v1.0-course`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/app/scout) tag; the engine in use is the [Agentic engine](../app/agentic/README.md).
+> [`v1.0-course`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/app/scout) tag; the engine in use is the [Agentic engine](../app/engine/README.md).
 
 **Approved by Hasan on 2 Dec 2026, with all five recommendations.** **Built and merged by 3 Dec 2026**, behind
 `TECHSCOUT_CONVERSATION`, on on the hosted TechScout page since 3 Dec 2026 ([#593](https://github.com/han33-dotcom/TechScout/issues/593)).

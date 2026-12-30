@@ -1,4 +1,4 @@
-"""The page's one connection pool to the shared spending ledger (``app.accounting``), and how it opens a paid job."""
+"""The page's one connection pool to the shared spending ledger (``app.spending.ledger``), and how it opens a paid job."""
 from __future__ import annotations
 
 import os
@@ -18,7 +18,7 @@ def shared_ledger():
     after a burst of searches, before any model call (#665). Each new connection also gets a lock timeout: the same day
     a whole-ledger read from a laptop held the ledger's lock for five minutes and a search waited that long in silence;
     now such a wait ends as a failed turn the buyer can retry."""
-    from app.accounting import Ledger
+    from app.spending.ledger import Ledger
     key = (os.environ.get('TECHSCOUT_ACCOUNTING_URL', '').strip(),
            os.environ.get('TECHSCOUT_ACCOUNTING_PROJECT', '').strip())
     if not all(key):

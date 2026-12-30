@@ -69,7 +69,7 @@ jobs:
         id: lock
         run: |
           set +e
-          python -m app.scout.catalog_store eval-lock status
+          python -m app.catalogue.store eval-lock status
           code=$?
           set -e
           if [ "$code" -eq 3 ]; then
@@ -88,7 +88,7 @@ jobs:
         run: |
           if [ "$TRIGGER" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           set +e
-          python -m app.scout.catalog_health automatic-today
+          python -m app.catalogue.health automatic-today
           code=$?
           set -e
           if [ "$code" -eq 4 ]; then
@@ -112,10 +112,10 @@ jobs:
       - name: Start the run
         id: begin
         if: steps.once.outputs.go == 'true'
-        run: echo "run_id=$(python -m app.scout.catalog_store begin --mode "$MODE" --trigger "$TRIGGER")" >> "$GITHUB_OUTPUT"
+        run: echo "run_id=$(python -m app.catalogue.store begin --mode "$MODE" --trigger "$TRIGGER")" >> "$GITHUB_OUTPUT"
       - name: Download the latest snapshots
         if: steps.once.outputs.go == 'true'
-        run: python -m app.scout.catalog_store fetch var/scout-catalog
+        run: python -m app.catalogue.store fetch var/scout-catalog
       - name: Start the server read of GitHub-blocked shops
         # #532: runs on the AWS demo server (Beirut night only, never while frozen or locked), while GitHub
         # reads the other shops below. Optional: a failure here changes nothing else in the run.
@@ -127,7 +127,7 @@ jobs:
           AWS_ROLE: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/techscout-demo-github-deploy
         run: |
           set +e
-          job=$(python -m app.scout.server_reads nightly-start --run "${{ steps.begin.outputs.run_id }}")
+          job=$(python -m app.catalogue.server_reads nightly-start --run "${{ steps.begin.outputs.run_id }}")
           code=$?
           set -e
           if [ "$code" -eq 10 ]; then echo "::notice::No server read in this run (see the log)."; exit 0; fi
@@ -142,7 +142,7 @@ jobs:
           flag=""
           if [ "$MODE" = "catch-up" ]; then flag="--catch-up"; fi
           mkdir -p var
-          python -m app.scout.catalog refresh $flag --run "${{ steps.begin.outputs.run_id }}" > var/catalog-report.jsonl
+          python -m app.catalogue refresh $flag --run "${{ steps.begin.outputs.run_id }}" > var/catalog-report.jsonl
       - name: Add the server-read shops
         # The server's catalogue files and report lines join this run. Checked first: a bad file changes nothing.
         if: always() && steps.server.outputs.job != ''
@@ -151,14 +151,14 @@ jobs:
         env:
           AWS_ROLE: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/techscout-demo-github-deploy
         run: |
-          python -m app.scout.server_reads nightly-collect "${{ steps.server.outputs.job }}"             --catalog var/scout-catalog --report var/catalog-report.jsonl --wait-minutes 60
+          python -m app.catalogue.server_reads nightly-collect "${{ steps.server.outputs.job }}"             --catalog var/scout-catalog --report var/catalog-report.jsonl --wait-minutes 60
       - name: Publish the snapshots
         id: publish
         if: always() && steps.begin.outcome == 'success'
         # Exit 3: an evaluation lock started during the run. Nothing is published; that is not a failure.
         run: |
           set +e
-          python -m app.scout.catalog_store publish var/scout-catalog \
+          python -m app.catalogue.store publish var/scout-catalog \
             --run "${{ steps.begin.outputs.run_id }}" --report var/catalog-report.jsonl \
             --summary "$GITHUB_STEP_SUMMARY"
           code=$?
@@ -171,10 +171,10 @@ jobs:
           exit "$code"
       - name: Health checks
         if: always() && steps.begin.outcome == 'success' && steps.publish.outputs.locked != 'true'
-        run: python -m app.scout.catalog_health check --run "${{ steps.begin.outputs.run_id }}"
+        run: python -m app.catalogue.health check --run "${{ steps.begin.outputs.run_id }}"
       - name: Prune old runs
         if: always() && steps.begin.outcome == 'success' && steps.publish.outputs.locked != 'true'
-        run: python -m app.scout.catalog_store prune
+        run: python -m app.catalogue.store prune
 
   deadline:
     if: github.event.schedule == '15 4 * * *'
@@ -196,4 +196,4 @@ jobs:
       - name: Was the scheduled run finished by 06:00 Beirut?
         # Without the ledger settings no run could start; that is reported by the refresh job, not alerted.
         if: env.LEDGER_SET == 'true'
-        run: python -m app.scout.catalog_health deadline
+        run: python -m app.catalogue.health deadline

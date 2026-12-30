@@ -9,7 +9,7 @@ network connection, and it changes no scout code.
 
 ## Method
 
-1. **Snapshot.** Every `<shop_id>.json` in a `catalog_store fetch` folder, and its `_snapshot.json`
+1. **Snapshot.** Every `<shop_id>.json` in a `catalogue.store fetch` folder, and its `_snapshot.json`
    manifest for the run id. With `--lock`, the run refuses unless the folder is exactly the catalogue
    run that `run-lock.json` pinned (run id and each shop file's SHA-256).
 2. **Tokens.** Lower case, `256 GB` becomes `256gb`, then runs of ASCII letters and digits. Arabic
@@ -83,7 +83,7 @@ Fetch the pinned catalogue run into a new folder. Take `<run_id>` from `catalogu
 `acceptance/scout/eval-289/run-lock.json`, and keep it pinned until this run is done:
 
 ```powershell
-python -m app.scout.catalog_store fetch var/scout-catalog-383 --run <run_id>
+python -m app.catalogue.store fetch var/scout-catalog-383 --run <run_id>
 ```
 
 Run the baseline against the lock, then validate the captures:

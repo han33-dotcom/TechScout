@@ -14,11 +14,11 @@ from unittest import mock
 
 import httpx2
 
-from app.scout import catalog_refresh as cr
-from app.scout import web as web_mod
-from app.scout.catalog import ShopSearch, main as catalog_main
-from app.scout.shops import Shop
-from app.scout.web import SafeWeb
+from app.catalogue import refresh as cr
+from app.reading import safe_web as web_mod
+from app.catalogue.search import ShopSearch, main as catalog_main
+from app.shops.directory import Shop
+from app.reading.safe_web import SafeWeb
 
 PUBLIC = '93.184.216.34'
 ROW_KEYS = {'shop_id', 'shop_name', 'platform', 'title', 'url', 'vendor', 'product_type', 'tags', 'variant_titles',
@@ -608,12 +608,12 @@ class OutputTests(Harness):
         lines = []
         booker = mock.MagicMock()   # ledger bookings are covered in test_catalogue_ledger
         booker.finish.return_value = {}
-        with mock.patch('app.scout.catalog.shop_dir.load', return_value=shops), \
-                mock.patch('app.scout.catalog.CACHE_DIR', self.dir), \
-                mock.patch('app.scout.catalog.active_eval_lock', lambda: None), \
-                mock.patch('app.scout.catalog.open_ledger', lambda: None), \
-                mock.patch('app.scout.catalog.LedgerBooking', lambda *a, **k: booker), \
-                mock.patch('app.scout.catalog.catalogue_web', lambda booker: self.web(route, booker=booker)), \
+        with mock.patch('app.catalogue.search.shop_dir.load', return_value=shops), \
+                mock.patch('app.catalogue.search.CACHE_DIR', self.dir), \
+                mock.patch('app.catalogue.search.active_eval_lock', lambda: None), \
+                mock.patch('app.catalogue.search.open_ledger', lambda: None), \
+                mock.patch('app.catalogue.search.LedgerBooking', lambda *a, **k: booker), \
+                mock.patch('app.catalogue.search.catalogue_web', lambda booker: self.web(route, booker=booker)), \
                 mock.patch('builtins.print', lambda *a, **k: lines.append(a[0])):
             self.assertEqual(catalog_main(['refresh', '--catch-up']), 0)
         reports = {r['shop_id']: r for r in map(json.loads, lines)}
@@ -628,7 +628,7 @@ class OutputTests(Harness):
         self.assertEqual(self.file('pagey')['mode'], 'catch-up')
 
     def test_usage_errors(self):
-        with mock.patch('builtins.print'), mock.patch('app.scout.catalog.shop_dir.load', return_value=[]):
+        with mock.patch('builtins.print'), mock.patch('app.catalogue.search.shop_dir.load', return_value=[]):
             self.assertEqual(catalog_main(['refresh', '--bogus']), 2)
             self.assertEqual(catalog_main(['refresh', 'no_such_shop']), 2)
 

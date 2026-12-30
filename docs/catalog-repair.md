@@ -1,6 +1,6 @@
 # Catalogue repair agent (#311)
 
-When the daily catalogue run flags a shop, the repair agent (`app/scout/repair.py`) works out why. If
+When the daily catalogue run flags a shop, the repair agent (`app/catalogue/repair.py`) works out why. If
 the fix is a small change to that shop's entry in the [shop directory](shop-directory.md) and passes the
 code checks, it posts the fix on the alert issue as the Shop decision inputs (`set`, or `reject` to
 disable) that a team member runs. Otherwise it posts its diagnosis there. It never changes the directory
@@ -8,7 +8,7 @@ itself: a person applies every change.
 
 ## Trigger
 
-The health checks (`app/scout/catalog_health.py`, [#304](https://github.com/han33-dotcom/TechScout/issues/304)) post one comment per alert on the issue
+The health checks (`app/catalogue/health.py`, [#304](https://github.com/han33-dotcom/TechScout/issues/304)) post one comment per alert on the issue
 labelled `catalogue-health` ([#318](https://github.com/han33-dotcom/TechScout/issues/318)). Each comment carries one JSON line:
 `{"shop_id", "check", "value", "run_id"}`.
 
@@ -38,7 +38,7 @@ The agent skips:
   next run resumes the shop. It is skipped the same way, before any call, with a note saying so;
 - an alert that already has a repair comment on the issue.
 
-While an evaluation lock is active (`python -m app.scout.catalog_store eval-lock status` exits 3), the
+While an evaluation lock is active (`python -m app.catalogue.store eval-lock status` exits 3), the
 workflow skips cleanly. The agent also checks the lock itself, and does nothing when it cannot check it.
 
 ## What one repair does
@@ -130,7 +130,7 @@ included. To confirm a diagnosis, open the shop from a normal connection. If it 
 block is real; disabling it is then a normal team change.
 
 **Code problems** (`adapter_issue`) are reported the same way. A change in the catalogue reader
-(`app/scout/catalog_refresh.py`, `app/scout/storefronts.py`, owned by the catalogue track) comes back as
+(`app/catalogue/refresh.py`, `app/reading/storefronts.py`, owned by the catalogue track) comes back as
 a suggestion in a text block. It is never applied or committed.
 
 **When the model or ledger fails**, nothing is posted, and the workflow summary says why. Run it again
@@ -138,7 +138,7 @@ by hand with `workflow_dispatch` (at most 3 attempts per alert per UTC day, see 
 
 ## Budget
 
-Every model call and shop request is booked in the shared ledger (`app/accounting.py`). Each repair
+Every model call and shop request is booked in the shared ledger (`app/spending/ledger.py`). Each repair
 attempt has its own `maintenance` job, `repair:<shop>:<check>:<run>:<YYYYMMDD>:a<N>`, with this envelope:
 
 | Limit | Value |
@@ -185,7 +185,7 @@ a blocked shop.
 
 ```text
 python -m unittest tests.test_scout_repair -v     # offline
-python -m app.scout.repair alert --line '{"shop_id": "mojitech", "check": "read_status", "value": "blocked", "run_id": null}' --dry-run
+python -m app.catalogue.repair alert --line '{"shop_id": "mojitech", "check": "read_status", "value": "blocked", "run_id": null}' --dry-run
 gh workflow run catalog-repair.yml -f alert='{"shop_id": ...}' -f dry_run=true
 ```
 

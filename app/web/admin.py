@@ -1,4 +1,4 @@
-"""Team console for the scout demo: /admin on the same server (python -m app.scout.server).
+"""Team console for the scout demo: /admin on the same server (python -m app.web.server).
 
 Who: only the team's GitHub logins (TECHSCOUT_ADMIN_LOGINS), signed in with a GitHub App
 (TECHSCOUT_GITHUB_APP_CLIENT_ID, TECHSCOUT_GITHUB_APP_CLIENT_SECRET). Without those settings /admin does not
@@ -6,7 +6,7 @@ exist (404). Buyers never sign in: the search page stays as it is.
 
 What it shows, read-only: the shop-review queue (failed and unclear admission checks with their evidence first,
 then the recommendation), catalogue and server health, spend against
-the budget, and the shop history with the weekly discovery rounds. The data comes from app/scout/overview.py
+the budget, and the shop history with the weekly discovery rounds. The data comes from app/web/overview.py
 (#367) and the shop directory's history table (#556).
 
 What it can do: start the existing Shop decision workflow (.github/workflows/shop-decision.yml) for one open
@@ -53,8 +53,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.scout import admission as adm
-from app.scout import overview as ov
+from app.shops import admission as adm
+from app.web import overview as ov
 
 LOGINS_ENV = 'TECHSCOUT_ADMIN_LOGINS'
 CLIENT_ID_ENV = 'TECHSCOUT_GITHUB_APP_CLIENT_ID'
@@ -399,7 +399,7 @@ class AdminData:
 
 
 def default_refresh_directory() -> None:
-    from app.scout import shops as shop_dir
+    from app.shops import directory as shop_dir
     if shop_dir.source() == 'database':
         shop_dir.ensure_current(force=True)
 
@@ -412,7 +412,7 @@ def default_review(reader) -> dict:
 
 
 def default_catalogue(reader) -> dict:
-    from app.scout import shops as shop_dir
+    from app.shops import directory as shop_dir
     store, why = ov.opened('catalogue', ov.open_store)
     try:
         issue = os.environ.get('CATALOG_HEALTH_ISSUE', '')
@@ -437,7 +437,7 @@ def default_spend() -> dict:
 
 
 def default_history(limit: int = 200) -> dict:
-    from app.scout.shop_store import ShopDirectory
+    from app.shops.store import ShopDirectory
     try:
         directory = ShopDirectory.from_env()
     except Exception as exc:  # noqa: BLE001
@@ -727,7 +727,7 @@ def install(app: FastAPI, config: AdminConfig, data: AdminData, *, github: GitHu
 LOGO = ('<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" '
         'stroke="white" stroke-width="2" opacity=".5"/><path d="M32 8V16 M32 48V56 M8 32H16 M48 32H56" stroke="white" '
         'stroke-width="2.5" stroke-linecap="round"/><path d="M20 34L44 19L35 43L29 35Z" fill="white"/></svg>')
-# The colours, and the saved theme ('techscout-theme'), are the scout page's (app/scout/page.py).
+# The colours, and the saved theme ('techscout-theme'), are the scout page's (app/web/page.py).
 STYLE = r"""
 :root{color-scheme:light;--bg:#f9f9fb;--side:#f0f1f5;--surface:#fff;--text:#161923;--muted:#646b78;--border:#e4e6ec;
 --field:#d9dce4;--accent:#315ef5;--accent-hover:#254bd1;--blue:#315ef5;--active:#e8edff;--warn-bg:#fff1d6;--warn:#75500c;

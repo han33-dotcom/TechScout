@@ -44,9 +44,9 @@ import time
 from typing import Callable, Iterable
 from urllib.parse import quote, urlsplit
 
-from app.scout import admission as adm
-from app.scout import shops as shop_dir
-from app.scout.web import LEDGER_CODES, FetchError, SafeWeb
+from app.shops import admission as adm
+from app.shops import directory as shop_dir
+from app.reading.safe_web import LEDGER_CODES, FetchError, SafeWeb
 
 ROOT = adm.ROOT
 CONFIG_PATH = ROOT / 'config' / 'shop-discovery.json'
@@ -340,7 +340,7 @@ class BraveEngine:
         self._last = float('-inf')
 
     def search(self, query: Query) -> list[Found]:
-        from app.provider_http import request_json
+        from app.spending.provider_http import request_json
         wait = BRAVE_INTERVAL_S - (self.clock() - self._last)
         if wait > 0:
             self.sleep(wait)
@@ -372,7 +372,7 @@ class SerpEngine:
 
     def searches_left(self) -> int:
         """Plan searches left this month, from account.json (which uses no search)."""
-        from app.provider_http import request_json
+        from app.spending.provider_http import request_json
         try:
             raw, _ = request_json('GET', self.account, headers={}, params=dict(api_key=self._key),
                                   transport=self.transport)
@@ -385,7 +385,7 @@ class SerpEngine:
         raise SearchError('provider_error')
 
     def search(self, query: Query) -> list[Found]:
-        from app.provider_http import request_json
+        from app.spending.provider_http import request_json
         if query.engine == 'serpapi_maps':
             params = dict(engine='google_maps', type='search', q=query.text, ll=query.ll, hl='en', gl='lb')
         else:
@@ -431,7 +431,7 @@ class SearchBook:
     the project's budget is used up."""
 
     def __init__(self, ledger, round_id: str, rates: dict[str, Decimal]):
-        from app.accounting import Charge
+        from app.spending.ledger import Charge
         self.Charge = Charge
         self.job = ledger.open_job(f'discovery:{round_id}', 'discovery')
         self.rates = rates
@@ -656,7 +656,7 @@ def discover(config: dict, *, mode: str, today: str, sources: dict, engines: dic
     """One round. ``sources`` maps a name to an adapter with ``find(errors)``; ``engines`` maps ``brave`` and
     ``serpapi`` to engines (none in a dry run). ``make_collector`` builds the admission ``Collector`` for the
     chosen candidates (live only)."""
-    from app.accounting import iso_week
+    from app.spending.ledger import iso_week
     rnd = Round(mode=mode, today=today, week=iso_week(today))
     rows: list[Found] = []
     for adapter in sources.values():
@@ -723,7 +723,7 @@ def write_directory(rnd: Round, writer) -> dict:
         return out
     writer.add_provenance(f'discovery-{rnd.today}',
                           f'shop discovery agent round of {rnd.today} (#434): directories, team suggestions and '
-                          'searches; decided by the contract in app/scout/admission.py, evidence in '
+                          'searches; decided by the contract in app/shops/admission.py, evidence in '
                           'catalog.shop_admissions')
     for r in checked:
         status, reason = {
@@ -753,7 +753,7 @@ def review_issue(result: dict, today: str) -> tuple[str, str]:
     d = record['decision']
     title = f"[shop-review] {cand.host}: unclear on the admission contract ({', '.join(d['failed'] + d['unclear'])})"
     lines = [f"The shop discovery agent (#434) found {_safe(record['name'], 80)} ({record['origin']}) on {today} "
-             f"and ran it through the admission contract (`app/scout/admission.py`). It did not pass.", '',
+             f"and ran it through the admission contract (`app/shops/admission.py`). It did not pass.", '',
              '| Check | State | Reason |', '| --- | --- | --- |']
     for name, check in d['checks'].items():
         lines.append(f"| `{name}` | {check['state']} | {_safe(check['reason'])} |")
@@ -805,7 +805,7 @@ def publish(rnd: Round, github: GitHub, *, writer=None, max_issues: int = MAX_IS
     if any(r['outcome'] in ('passed', 'failed', 'review') for r in rnd.results):
         try:
             if writer is None:
-                from app.scout.shop_store import Writer
+                from app.shops.store import Writer
                 writer = Writer.from_env()
             out['directory'] = write_directory(rnd, writer)
         except Exception as exc:  # noqa: BLE001 - reported; the issues below still open
@@ -823,7 +823,7 @@ def publish(rnd: Round, github: GitHub, *, writer=None, max_issues: int = MAX_IS
 
 
 # ---- command line ------------------------------------------------------------------------------------
-USAGE = ('usage: python -m app.scout.discovery (--dry-run | --live) [--max-searches N] [--serp-max N] '
+USAGE = ('usage: python -m app.shops.discovery (--dry-run | --live) [--max-searches N] [--serp-max N] '
          '[--max-collect N] [--max-issues N] [--no-publish] [--report FILE] [--repo OWNER/NAME] '
          '[--shop-reads server]')
 
@@ -848,8 +848,8 @@ def shop_web(candidates: list[Candidate], round_id: str) -> SafeWeb:
     weekly ``discovery-reads`` scope (standard per-shop limits). The nightly catalogue can fill its daily
     scope, which refused every read of the 30 Nov round."""
     from types import SimpleNamespace
-    from app.scout.catalog import active_eval_lock, open_ledger
-    from app.scout.catalog_refresh import LedgerBooking
+    from app.catalogue.search import active_eval_lock, open_ledger
+    from app.catalogue.refresh import LedgerBooking
     shops = [SimpleNamespace(shop_id=c.host.replace('.', '_'), origin=c.origin) for c in candidates]
     booking = LedgerBooking(open_ledger(), f'discovery-{round_id}', shops, catch_up=False,
                             lock_check=active_eval_lock, discovery=True)
@@ -909,7 +909,7 @@ def main(argv: list[str]) -> int:
                             reviewed=reviewed, not_shops=config['not_shops'])
     engines, book = {}, DryBook()
     if live:
-        from app.scout.catalog import open_ledger
+        from app.catalogue.search import open_ledger
         rates = {}
         if os.environ.get('BRAVE_SEARCH_API_KEY', '').strip():
             engines['brave'] = BraveEngine(os.environ['BRAVE_SEARCH_API_KEY'])
@@ -926,7 +926,7 @@ def main(argv: list[str]) -> int:
         # #532: candidate pages are read on the AWS demo server (Shopify rate-limits GitHub's runners),
         # only in Beirut night hours and never while it is frozen or switched off. Otherwise no candidate
         # is read this round: every one waits for the next.
-        from app.scout import server_reads
+        from app.catalogue import server_reads
         server_note = server_reads.current_guard(now)
         if server_note:
             max_collect = 0

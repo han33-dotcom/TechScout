@@ -19,7 +19,7 @@ Decisions:
 * ``retry-trial``: clear a trial shop's trial record; the next reading queue run reads it again once the issue
   is closed.
 
-    python -m app.scout.shop_decision DECISION SHOP_ID --issue N --login LOGIN --reason TEXT
+    python -m app.shops.decision DECISION SHOP_ID --issue N --login LOGIN --reason TEXT
         [--checks a,b] [--fields JSON] [--host HOST] [--no-comment]
 """
 from __future__ import annotations
@@ -30,12 +30,12 @@ import os
 import subprocess
 import sys
 
-from app.scout import admission as adm
-from app.scout import catalog_store as cs
-from app.scout import shop_store as ss
-from app.scout import shops as shop_dir
-from app.scout.repair import shop_url_problem
-from app.scout.server_reads import first_read_passes
+from app.shops import admission as adm
+from app.catalogue import store as cs
+from app.shops import store as ss
+from app.shops import directory as shop_dir
+from app.catalogue.repair import shop_url_problem
+from app.catalogue.server_reads import first_read_passes
 
 DECISIONS = ('approve', 'reject', 'block', 'unblock', 'set', 'retry-trial')
 
@@ -212,7 +212,7 @@ def review_issue_ok(issue: int, repo: str, *, run=subprocess.run) -> str | None:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(prog='python -m app.scout.shop_decision')
+    ap = argparse.ArgumentParser(prog='python -m app.shops.decision')
     ap.add_argument('decision', choices=DECISIONS)
     ap.add_argument('shop_id', nargs='?')
     ap.add_argument('--issue', type=int, required=True)

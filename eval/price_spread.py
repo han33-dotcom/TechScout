@@ -1,6 +1,6 @@
 """Price spread across Lebanese shops for the same product, from a pinned catalogue snapshot (#380).
 
-Reads the per-shop files that ``catalog_store fetch`` writes (``<shop_id>.json`` plus ``_snapshot.json``),
+Reads the per-shop files that ``catalogue.store fetch`` writes (``<shop_id>.json`` plus ``_snapshot.json``),
 read-only, and reports per category (phone, laptop, tablet, monitor, audio), for products that two or more
 shops list:
 
@@ -40,7 +40,7 @@ Matching is deliberately strict: a missed pair only shrinks the sample, a wrong 
    belong to another variant.
 3. Per product, each shop counts once at its lowest kept price.
 4. Prices that are probably a different item, a deposit or a bundle are set aside with the scout's own
-   outlier rule (``app.scout.verify``): with three or more shops, under half or over twice the median of the
+   outlier rule (``app/scout/verify.py`` at the v1.0-course tag): with three or more shops, under half or over twice the median of the
    others; with two shops, a cheaper price under 30% of the other drops the pair.
 """
 from __future__ import annotations
@@ -59,8 +59,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.scout.admission import in_our_categories  # noqa: E402
-from app.scout.catalog_refresh import PART_WORDS  # noqa: E402
+from app.shops.admission import in_our_categories  # noqa: E402
+from app.catalogue.refresh import PART_WORDS  # noqa: E402
 
 CATEGORIES = ('phone', 'laptop', 'tablet', 'monitor', 'audio')
 USED = re.compile(r'\b(used|pre-?owned|refurb\w*|renewed|open[- ]?box|second[- ]?hand|like[- ]new|grade [abc]|'
@@ -614,7 +614,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument('--show', metavar='PRODUCT', help='only list the snapshot listings that match this product')
     args = ap.parse_args(argv)
     if args.registry is None:
-        from app.scout import shops as shop_dir
+        from app.shops import directory as shop_dir
         args.registry = shop_dir.directory_file()
     items, tally, shops = load_snapshot(args.catalog, args.run_id, enabled_shops(args.registry))
     if hasattr(sys.stdout, 'reconfigure'):
