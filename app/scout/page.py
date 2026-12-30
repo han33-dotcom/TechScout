@@ -82,9 +82,6 @@ textarea::placeholder{color:var(--muted);opacity:1;white-space:nowrap}
 .bubble{width:fit-content;max-width:85%;margin:0 0 10px auto;padding:12px 15px;border-radius:18px 18px 4px 18px;background:var(--accent);color:#fff;overflow-wrap:anywhere;white-space:pre-wrap}
 .answer-head{display:flex;align-items:center;gap:9px;margin-bottom:11px}
 .answer-head .logo{width:28px;height:28px;border-radius:9px}
-details.progress{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:10px 14px;margin-bottom:14px}
-details.progress summary{cursor:pointer;font-weight:600;font-size:13px}
-.ev{font-size:13px;color:var(--muted);margin:4px 0}.ev b{color:var(--text)}
 .msg{white-space:pre-wrap;overflow-wrap:anywhere}
 .cards{display:grid;gap:12px}
 .card{display:flex;align-items:center;gap:18px;min-width:0;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow-wrap:anywhere}
@@ -301,8 +298,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
 const WORDS={
 en:{you:'You: ',open:'Open at ',notMatch:'Checked, but not a match',basis:'listed price; VAT and delivery not checked',inStock:'In stock',
  noStock:'Stock not published',cond:{new:'New',not_stated:'Condition not stated',used:'Used',refurbished:'Refurbished',open_box:'Open box'},
- unreviewed:'Seller not reviewed by TechScout',asOf:'As read at ',reading:'Reading your message...',searching:'Searching the shops...',
- writing:'Writing the answer...',wait1:'Waiting for another search to finish...',waitA:'Waiting. You are number ',waitB:' in line...',stop:'Stop',
+ unreviewed:'Seller not reviewed by TechScout',asOf:'As read at ',searching:'Searching the shops...',
+ wait1:'Waiting for another search to finish...',waitA:'Waiting. You are number ',waitB:' in line...',stop:'Stop',
  send:'Send',again:'Try again',fresh:'New search',cut:'Scout was interrupted before it finished.',stopping:'Stopping...',stopped:'Stopped.',
  limit:'This conversation has reached its limit.',daily:'Scout has reached its limit for today. Please come back tomorrow.',
  readonly:'This conversation was started in another browser.',offline:'Could not reach TechScout.',failed:'Something went wrong.',
@@ -310,7 +307,7 @@ en:{you:'You: ',open:'Open at ',notMatch:'Checked, but not a match',basis:'liste
  gone404:'This conversation is no longer available.',slow:'This is taking longer than usual. You can wait, or stop and try again.'},
 ar:{you:'أنت: ',open:'افتح لدى ',notMatch:'تمّ التحقق منها بس مش مطابقة',basis:'السعر المعلن، من دون التحقق من الضريبة والتوصيل',inStock:'متوفر',
  noStock:'التوفر غير مذكور',cond:{new:'جديد',not_stated:'الحالة غير مذكورة',used:'مستعمل',refurbished:'مجدد',open_box:'علبة مفتوحة'},
- unreviewed:'بائع لم تراجعه TechScout',asOf:'كما قُرئ عند ',reading:'أقرأ رسالتك...',searching:'أبحث في المتاجر...',writing:'أكتب الجواب...',
+ unreviewed:'بائع لم تراجعه TechScout',asOf:'كما قُرئ عند ',searching:'أبحث في المتاجر...',
  wait1:'بانتظار انتهاء بحث آخر...',waitA:'بالانتظار. رقمك ',waitB:' في الدور...',stop:'إيقاف',send:'إرسال',again:'حاول مجدداً',fresh:'بحث جديد',
  cut:'انقطع Scout قبل أن ينتهي.',stopping:'جارٍ الإيقاف...',stopped:'تم الإيقاف.',limit:'وصلت هذه المحادثة إلى حدها الأقصى.',daily:'وصل Scout إلى حده اليومي. عد غداً من فضلك.',
  readonly:'بدأت هذه المحادثة في متصفح آخر.',offline:'تعذر الوصول إلى TechScout.',failed:'حدث خطأ ما.',changed:'تغيرت هذه المحادثة في نافذة أخرى.',
@@ -320,8 +317,8 @@ ar:{you:'أنت: ',open:'افتح لدى ',notMatch:'تمّ التحقق منه�
 arabizi:{you:'Enta: ',open:'Efta7 3and ',notMatch:'Checked, bas mesh matching',basis:'el se3er el ma3roud, bala ma net2akkad men el TVA wel delivery',
  inStock:'Mawjoud',noStock:'El stock mesh mazkour',
  cond:{new:'Jdid',not_stated:'El 7ale mesh mazkoura',used:'Mosta3mal',refurbished:'Mjadded',open_box:'3elbe maftou7a'},
- unreviewed:'Baye3 ma raja3o TechScout',asOf:'Metel ma n2ara 3al ',reading:'3am be2ra risaltak...',searching:'3am dawwer bel mahallet...',
- writing:'3am ektob el jaweb...',wait1:'Natir ba7s tene ta yekhlas...',waitA:'Natir. Ra2mak ',waitB:' bel dor...',stop:'Stop',send:'Send',
+ unreviewed:'Baye3 ma raja3o TechScout',asOf:'Metel ma n2ara 3al ',searching:'3am dawwer bel mahallet...',
+ wait1:'Natir ba7s tene ta yekhlas...',waitA:'Natir. Ra2mak ',waitB:' bel dor...',stop:'Stop',send:'Send',
  again:'Jarreb kamen marra',fresh:'Ba7s jdid',cut:'Scout t2ata3 abel ma yekhlas.',stopping:'3am wa22ef...',stopped:'Wa2af.',limit:'Hal conversation woslet lal 7ad taba3a.',
  daily:'Scout wosel lal 7ad taba3 el yom. Rja3 bukra iza betrid.',readonly:'Hal conversation ballashet b browser tene.',
  offline:'Ma 2derna nousal la TechScout.',failed:'Sar fi ghalat.',changed:'Hal conversation tghayyaret b tab tene.',message:'Ktob la Scout',
@@ -361,7 +358,7 @@ function cardGroups(m,w,current){const box=el('div'),recs=m.offers.map(id=>((cha
  return box}
 function head(){const h=el('div','answer-head'),l=el('span','logo');l.appendChild($('logo-icon').content.cloneNode(true));h.appendChild(l);h.appendChild(el('strong','','Scout'));return h}
 function lineBox(text,bad,action,key){const d=el('div',bad?'line bad':'line'),s=el('span','',text);s.dir='auto';d.appendChild(s);if(action)d.appendChild(button('act',action[0],action[1],key||'line'));return d}
-function progressText(w){const p=(chat&&chat.progress)||{};if(chat&&!waiting&&stopped===chat.id+'/'+lastTurn())return w.stopping;if(chat&&(p.queue>0||chat.status==='queued'))return p.queue>1?w.waitA+p.queue+w.waitB:w.wait1;return w[p.kind]||w.reading}
+function progressText(w){if(chat&&!waiting&&stopped===chat.id+'/'+lastTurn())return w.stopping;if(chat&&chat.status==='queued')return chat.queue>1?w.waitA+chat.queue+w.waitB:w.wait1;return w.searching}
 // Since when the newest turn has been waiting: the server's time of the buyer's message when this page's clock agrees
 // with it (a reload in the middle of a search), else when this page first saw the turn working.
 let began=0,beganFor='',waitNode=null,slowNode=null,slowText='';
@@ -397,7 +394,7 @@ function drawChat(){const box=$('conv'),turns=new Map(),langs=new Map();let lang
  for(const k of [...drawn.keys()])if(!turns.has(k)){drawn.get(k).node.remove();drawn.delete(k)}
  const c=$('content'),still=scrolledTo!==null&&Math.abs(c.scrollTop-scrolledTo)<4,f=document.activeElement,key=f&&f.dataset?f.dataset.k:null;let added=false;
  ids.forEach((id,i)=>{const list=turns.get(id),last=i===ids.length-1;
-  const sig=JSON.stringify([list,last,working(),writable(),list.map(m=>(m.offers||[]).map(o=>((chat&&chat.offers)||{})[o])),list.includes(latest),last?[chat&&chat.status,chat&&chat.progress,problem&&problem.text,stopped]:0]);
+  const sig=JSON.stringify([list,last,working(),writable(),list.map(m=>(m.offers||[]).map(o=>((chat&&chat.offers)||{})[o])),list.includes(latest),last?[chat&&chat.status,chat&&chat.queue,problem&&problem.text,stopped]:0]);
   const was=drawn.get(id);if(was&&was.sig===sig)return;
   const node=turnBox(list,WORDS[langs.get(id)],langs.get(id),last,latest);if(was)was.node.replaceWith(node);else{box.appendChild(node);added=true}drawn.set(id,{node,sig})});
  drawBottom();
@@ -444,7 +441,7 @@ async function send(w){const at=opened,id=chat&&chat.id,first=!id;problem=null;w
  waiting=null;
  if(r.ok){const turn=r.j.turn||lastTurn()+1;
   if(first){chat={id:r.j.conversation,version:0,status:'queued',can_write:true,messages:[],offers:{}};remember(chat.id)}
-  else chat={...chat,status:'queued',progress:null};
+  else chat={...chat,status:'queued',queue:0};
   chat.turn=turn;chat.messages=chat.messages.concat([{turn,role:'buyer',text:w.text}]);openRun=chat.id;mark(chat);drawChat();await refresh(chat.id,at);return}
  const said=detail(r.j)||(r.status===429?words().full:words().failed);
  if(first){wipe();show('home',false);$('text').value=w.text;grow($('text'));$('state').textContent=said;$('text').focus();return}

@@ -1,18 +1,16 @@
 """The Agentic engine (``app/agentic``) behind the page's conversation API: every message is one turn of the engine.
 
 What this module adds, and nothing more:
-- a turn runner for the conversation API (``conversation_api.TurnRunner``): its limits, lanes, day spend, Stop and
+- a turn runner for the conversation API (``conversation_api.TurnRunner``): its queue, limits, day spend, Stop and
   saving stay the API's;
 - every model call and web search is held in the shared ledger before it is sent and settled at its reported cost; an
   unknown cost keeps its hold (as the engine's own runner does). The turn also stays within the allowance the API
   reserved for it;
 - the checked picks and alternatives become the page's offer cards (shop, title, price, stock, condition, link), drawn
-  by the page's own card code. Only what the engine's checker passed is shown with facts; "Exact match" is never
-  claimed, because the engine does not check identity.
+  by the page's own card code. Only what the engine's checker passed is shown with facts.
 
 The engine's state between turns (the buyer's list, the offers shown) is saved with each reply in the
-conversation file (``agentic`` on the scout message), so a restart loses nothing. The
-buyer types; there is nothing to click. Money is Decimal; times are UTC.
+conversation file (``agentic`` on the scout message), so a restart loses nothing. Money is Decimal; times are UTC.
 """
 from __future__ import annotations
 
@@ -181,8 +179,26 @@ class AgenticTurns:
                 self._lebtech = LebTech()     # one per process: its spacing and cache are shared by every turn
             return self._lebtech
 
-    def prepare(self, conversation: dict, turn: dict):
-        return _Prepared(self, conversation, turn)
+    def run(self, conversation: dict, turn: dict, cancelled: Callable[[], bool], allowance_usd: Decimal | None) -> dict:
+        """One buyer message, answered by one turn of the engine."""
+        from app.agentic import agent
+        text = turn['text'].strip()
+        state, lang = saved_state(conversation), conversation_language(conversation, text)
+        state['language'] = lang
+        meter = Meter(self.hold, f'agentic:{conversation["id"][:12]}:t{turn["n"]}', allowance_usd)
+        try:
+            result = agent.run_turn(state, text, history_of(conversation), self.deps(meter), cancelled)
+        except agent.StopRun as exc:
+            raise TurnFailed(str(exc), spend_usd=_money(meter.spent()), shop_requests=shop_requests(meter)) from None
+        except Exception as exc:  # what it spent is known, also when that is nothing (no call was made yet)
+            raise TurnFailed(type(exc).__name__, spend_usd=_money(meter.spent()),
+                             shop_requests=shop_requests(meter)) from exc
+        spend = _money(meter.spent())
+        if result.status != 'ok' or result.final is None:
+            log.log(logging.INFO if result.status == 'stopped' else logging.WARNING,
+                    'agentic turn ended %s (last steps: %s)', result.status, result.steps[-3:])
+            raise TurnFailed(f'agentic turn {result.status}', spend_usd=spend, shop_requests=shop_requests(meter))
+        return answer(conversation, turn['n'], state, result, lang, spend, shop_requests(meter))
 
     def deps(self, meter: Meter):
         if self.deps_factory is not None:
@@ -230,41 +246,6 @@ class AgenticTurns:
             t.deadline = time.monotonic() + agent.TURN_SECONDS
             return t
         return agent.Deps(model=model, web=web, tools_factory=tools_factory, lebtech=self.lebtech())
-
-
-class _Prepared:
-    lane = 'search'          # every typed message may search and read shop pages
-    spend_usd = '0'          # prepare reads nothing and calls no model
-
-    def __init__(self, owner: AgenticTurns, conversation: dict, turn: dict):
-        self.owner, self.conversation, self.turn = owner, conversation, turn
-        self.text = turn['text'].strip()
-        self.lang = conversation_language(conversation, self.text)
-        self.search_allowance_usd: Decimal | None = None   # set by the conversation API before run
-
-    def run(self, emit, cancelled) -> dict:
-        conv = self.conversation
-        from app.agentic import agent
-        state, history = saved_state(conv), history_of(conv)
-        meter = Meter(self.owner.hold, f'agentic:{conv["id"][:12]}:t{self.turn["n"]}', self.search_allowance_usd)
-        try:
-            deps = self.owner.deps(meter)
-            state['language'] = self.lang
-            result = agent.run_turn(state, self.text, history, deps, cancelled)
-        except agent.StopRun as exc:
-            raise TurnFailed(str(exc), spend_usd=_money(meter.spent()), shop_requests=shop_requests(meter)) from None
-        except Exception as exc:
-            if meter.n:
-                raise TurnFailed(type(exc).__name__, spend_usd=_money(meter.spent()),
-                                 shop_requests=shop_requests(meter)) from None
-            raise
-        spend = _money(meter.spent())
-        if result.status != 'ok' or result.final is None:
-            log.log(logging.INFO if result.status == 'stopped' else logging.WARNING,
-                    'agentic turn ended %s (last steps: %s)', result.status, result.steps[-3:])
-            raise TurnFailed(f'agentic turn {result.status}', spend_usd=spend, shop_requests=shop_requests(meter))
-        emit(dict(type='progress', kind='writing'))
-        return answer(conv, self.turn['n'], state, result, self.lang, spend, shop_requests(meter))
 
 
 def shop_requests(meter: Meter) -> int:
@@ -341,4 +322,4 @@ def answer(conv: dict, n: int, state: dict, result, lang: str, spend: str, reque
     state = dict(state, shown=(state.get('shown') or [])[-MAX_STATE_SHOWN:])
     message = dict(kind='options' if shown else 'answer', text='\n\n'.join(x for x in lines if x), lines=lines,
                    offers=shown, lang=lang, agentic=state, agentic_reply=result.reply)
-    return dict(messages=[message], offers=offers, spend_usd=spend, shop_requests=requests, notice=None)
+    return dict(messages=[message], offers=offers, spend_usd=spend, shop_requests=requests)

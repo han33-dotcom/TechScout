@@ -8,13 +8,11 @@ text (never as HTML).
 Hosted (#331, #396): set TECHSCOUT_DEMO_BIND (for example 0.0.0.0), PORT, TECHSCOUT_DEMO_ORIGIN (the public
 https origin) and TECHSCOUT_DEMO_PASSCODE. Off loopback the server refuses to start without both, because
 every search spends money. With TECHSCOUT_CATALOG_URL set, the latest catalogue snapshot is fetched at
-start-up and checked again before each search. TECHSCOUT_INFERENCE_JSON, when set, is written to a runtime
-file and used as the inference configuration.
+start-up and checked again before each search.
 """
 from __future__ import annotations
 
 import ipaddress
-import json
 import os
 from pathlib import Path
 import threading
@@ -35,33 +33,9 @@ from app.scout.web import SafeWeb
 HOST, PORT = '127.0.0.1', 8010
 BIND_ENV, PORT_ENV = 'TECHSCOUT_DEMO_BIND', 'PORT'
 ORIGIN_ENV, PASSCODE_ENV = 'TECHSCOUT_DEMO_ORIGIN', 'TECHSCOUT_DEMO_PASSCODE'
-INFERENCE_JSON_ENV = 'TECHSCOUT_INFERENCE_JSON'
 CATALOG_URL_ENV = 'TECHSCOUT_CATALOG_URL'
 MIN_PASSCODE = 12
 VAR = Path(__file__).resolve().parents[2] / 'var'
-
-
-CGROUP = Path('/sys/fs/cgroup')
-# The container's own memory counters: (now, peak since it started, cap), cgroup v2 then v1.
-MEMORY_FILES = (('memory.current', 'memory.peak', 'memory.max'),
-                ('memory/memory.usage_in_bytes', 'memory/memory.max_usage_in_bytes', 'memory/memory.limit_in_bytes'))
-
-
-def memory_status(root: Path = CGROUP) -> dict | None:
-    """The page's memory in MB as its container counts it: now, the highest since the container started, and the
-    cap (#593 task 6.3: the hosted page runs under a 1.5 GB cap, and its memory during a search could only be read
-    on the server with AWS access). None where there are no such counters (a laptop); a value that cannot be read,
-    or a cap of "max", is None."""
-    def read(name: str) -> int | None:
-        try:
-            value = int((root / name).read_text(encoding='ascii').strip())
-        except (OSError, ValueError):
-            return None
-        return round(value / 2**20) if 0 <= value < 2**50 else None   # no cap is a huge number on cgroup v1
-    for now, peak, cap in MEMORY_FILES:
-        if (root / now).is_file():
-            return dict(now_mb=read(now), peak_mb=read(peak), limit_mb=read(cap))
-    return None
 
 
 def create_app(*, web_factory=None, allowed_hosts=(f'{HOST}:{PORT}', f'localhost:{PORT}'),
@@ -80,7 +54,8 @@ def create_app(*, web_factory=None, allowed_hosts=(f'{HOST}:{PORT}', f'localhost
     state: dict = {}
     # The catalogue check and the index warm-up happen once at a time (#658, Hasan's go/no-go: the first conversation
     # message after a restart took 142 s, its search 51 s). A search that arrives during the start-up warm-up waits for
-    # it and uses its result, instead of loading every shop index a second time beside it. ``state['warm_inline']`` counts warm-ups made for a search (tests).
+    # it and uses its result, instead of loading every shop index a second time beside it.
+    # ``state['warm_inline']`` counts warm-ups made for a search (tests).
     warming = threading.RLock()
     state['warm_inline'] = 0
 
@@ -172,12 +147,6 @@ def create_app(*, web_factory=None, allowed_hosts=(f'{HOST}:{PORT}', f'localhost
     def page():
         return PAGE
 
-    @app.get('/api/health')
-    def health():
-        """The page's memory as its container counts it (``memory_status``), behind the page's passcode like every
-        other route: the figure of task 6.3 (#593, #609) without AWS access. Nothing else, and no setting's value."""
-        return dict(memory=memory_status())
-
     if admin is not None:
         from app.scout import admin as console
         started_at = time.time()
@@ -190,7 +159,7 @@ def create_app(*, web_factory=None, allowed_hosts=(f'{HOST}:{PORT}', f'localhost
                         provider_configured=bool(os.environ.get('OPENROUTER_API_KEY', '').strip()),
                         ledger_configured=bool(os.environ.get('TECHSCOUT_ACCOUNTING_URL', '').strip()),
                         catalog_configured=bool(os.environ.get(CATALOG_URL_ENV, '').strip()),
-                        shops_source=shop_dir.source(), memory=memory_status(),
+                        shops_source=shop_dir.source(),
                         catalog={k: catalog[k] for k in ('action', 'run_id', 'pinned', 'reason', 'error',
                                                          'directory_error') if k in catalog})
 
@@ -225,20 +194,6 @@ def is_loopback(host: str) -> bool:
         return False
 
 
-def write_inference(environ=os.environ, folder: Path = VAR) -> Path | None:
-    """Write TECHSCOUT_INFERENCE_JSON to a runtime file and point TECHSCOUT_INFERENCE_CONFIG at it."""
-    from app.inference import PATH_VARIABLE
-    raw = environ.get(INFERENCE_JSON_ENV, '').strip()
-    if not raw:
-        return None
-    json.loads(raw)   # refuse a malformed secret at start-up, not at the first search
-    folder.mkdir(parents=True, exist_ok=True)
-    path = folder / 'inference.runtime.json'
-    path.write_text(raw, encoding='utf-8')
-    environ[PATH_VARIABLE] = str(path)
-    return path
-
-
 def settings(environ=os.environ) -> dict:
     """Server settings from the environment; loopback defaults keep the local demo unchanged."""
     host = environ.get(BIND_ENV, '').strip() or HOST
@@ -263,7 +218,6 @@ def settings(environ=os.environ) -> dict:
 def main():
     import uvicorn
     config = settings()
-    write_inference()
     host, port = config.pop('host'), config.pop('port')
     uvicorn.run(create_app(**config), host=host, port=port, log_level='warning')
 

@@ -1,7 +1,7 @@
 """Threats to the Agentic engine (app/agentic, on the TechScout page through app/scout/agentic_turns.py).
 
 One class per threat in docs/threat-model.md (T30-T39). Each test runs a whole buyer turn the way the TechScout page
-runs it: ``AgenticTurns.prepare(...).run(...)`` with the real loop (``agent.run_turn``), the real checker
+runs it: ``AgenticTurns.run(...)`` with the real loop (``agent.run_turn``), the real checker
 (``verify.check``), the real list (``listing``) and the real money meter (``agentic_turns.Meter``). Only the outside
 is fake: the model is scripted, the shop pages are synthetic (``Shops``), and the web search, LebTech and the ledger
 are recorders. No network, no paid call, no database.
@@ -182,8 +182,6 @@ def run_page_turn(script, shops, text, *, web=None, lebtech=None, conv=None, n=1
     turns = []
     conv = conv or dict(id='a' * 32, messages=[], offers={})
     engine, rec = page_engine(script, shops, web=web, lebtech=lebtech, **kw)
-    prepared = engine.prepare(conv, dict(n=n, text=text))
-    prepared.search_allowance_usd = allowance
     real = agent.run_turn
 
     def spy(*a, **k):
@@ -193,7 +191,7 @@ def run_page_turn(script, shops, text, *, web=None, lebtech=None, conv=None, n=1
     output = failed = None
     with mock.patch.object(agent, 'run_turn', spy):
         try:
-            output = prepared.run(lambda event: None, lambda: False)
+            output = engine.run(conv, dict(n=n, text=text), lambda: False, allowance)
         except at.TurnFailed as exc:
             failed = exc
     message = output['messages'][0] if output else {}

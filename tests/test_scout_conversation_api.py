@@ -33,50 +33,32 @@ class Clock:
 class Step:
     """What the fake runner does for one turn."""
 
-    def __init__(self, lane='quick', *, spend='0.01', prepare_spend=None, shop_requests=0, emits=(),
-                 gate=None, prepare_gate=None, run_error=None, prepare_error=None, output=None,
-                 offers=None, notice=None, text=None):
-        self.lane, self.spend, self.prepare_spend = lane, spend, prepare_spend
-        self.shop_requests, self.emits, self.gate, self.prepare_gate = shop_requests, emits, gate, prepare_gate
-        self.run_error, self.prepare_error, self.output = run_error, prepare_error, output
-        self.offers, self.notice, self.text = offers or {}, notice, text
-        self.saw_cancel = None
+    def __init__(self, *, spend='0.01', shop_requests=0, gate=None, error=None, output=None, offers=None, text=None):
+        self.spend, self.shop_requests, self.gate, self.error = spend, shop_requests, gate, error
+        self.output, self.offers, self.text = output, offers or {}, text
+        self.saw_cancel = self.allowance = None
         self.ran = threading.Event()
         self.started = threading.Event()
 
-
-class FakePrepared:
-    def __init__(self, step, conversation, turn):
-        self.step, self.conversation, self.turn = step, conversation, turn
-        self.lane = step.lane
-        if step.prepare_spend is not None:
-            self.spend_usd = step.prepare_spend
-
-    def run(self, emit, cancelled):
-        s = self.step
-        s.started.set()
-        for e in s.emits:
-            emit(e)
-        if s.gate is not None:
-            while not s.gate.is_set() and not cancelled():
-                time.sleep(0.005)
-        s.saw_cancel = cancelled()
-        s.ran.set()
-        if s.run_error is not None:
-            raise s.run_error
-        if s.output is not None:
-            return s.output
-        return dict(messages=[dict(kind='answer', text=s.text or f"reply to turn {self.turn['n']}")],
-                    offers=s.offers, spend_usd=s.spend, shop_requests=s.shop_requests,
-                    notice=s.notice)
+    def run(self, turn, cancelled):
+        self.started.set()
+        while self.gate is not None and not self.gate.is_set() and not cancelled():
+            time.sleep(0.005)
+        self.saw_cancel = cancelled()
+        self.ran.set()
+        if self.error is not None:
+            raise self.error
+        if self.output is not None:
+            return self.output
+        return dict(messages=[dict(kind='answer', text=self.text or f"reply to turn {turn['n']}")],
+                    offers=self.offers, spend_usd=self.spend, shop_requests=self.shop_requests)
 
 
 class FakeRunner:
-    """Takes the next Step for each turn (a default quick step when none is left) and records what it was given."""
+    """Takes the next Step for each turn (a default one when none is left) and records what it was given."""
 
     def __init__(self, steps=()):
-        self.steps = list(steps)
-        self.seen, self.prepared = [], []
+        self.steps, self.seen = list(steps), []
         self.lock = threading.Lock()
 
     def add(self, *steps):
@@ -84,17 +66,12 @@ class FakeRunner:
             self.steps.extend(steps)
         return steps[0] if len(steps) == 1 else steps
 
-    def prepare(self, conversation, turn):
+    def run(self, conversation, turn, cancelled, allowance_usd):
         with self.lock:
             self.seen.append((conversation, turn))
             step = self.steps.pop(0) if self.steps else Step()
-        if step.prepare_gate is not None:
-            step.prepare_gate.wait(10)
-        if step.prepare_error is not None:
-            raise step.prepare_error
-        prepared = FakePrepared(step, conversation, turn)
-        self.prepared.append(prepared)
-        return prepared
+        step.allowance = allowance_usd
+        return step.run(turn, cancelled)
 
 
 def idle_service(test: unittest.TestCase, folder: Path) -> api.ConversationService:
@@ -142,9 +119,9 @@ class ApiCase(unittest.TestCase):
         body = r.json()
         return body['conversation'], body['key']
 
-    def state(self, cid, key=None, after=0):
+    def state(self, cid, key=None):
         headers = {api.KEY_HEADER: key} if key else {}
-        r = self.client.get(f'/api/conversations/{cid}', params=dict(after=after), headers=headers)
+        r = self.client.get(f'/api/conversations/{cid}', headers=headers)
         self.assertEqual(r.status_code, 200, r.text)
         return r.json()
 
@@ -203,10 +180,10 @@ class CreateAndReadTests(ApiCase):
         cid, key = self.start()
         s = self.wait(cid, key)
         self.assertEqual(set(s), {'id', 'version', 'status', 'can_write', 'turn', 'messages', 'offers',
-                                  'progress', 'limits', 'error', 'language'})
+                                  'queue', 'limits', 'error', 'language'})
         self.assertEqual((s['id'], s['status'], s['can_write'], s['turn'], s['error'], s['language']),
                          (cid, 'idle', True, 1, None, 'en'))
-        self.assertEqual(set(s['progress']), {'kind', 'queue', 'events', 'last'})
+        self.assertEqual(s['queue'], 0)
         self.assertEqual(s['limits'], dict(messages_left=29, shop_requests_left=600,
                                            spend_left_usd='1.49', reached=None, start_new=True))
 
@@ -280,12 +257,6 @@ class CreateAndReadTests(ApiCase):
     def test_exactly_1500_characters_is_accepted(self):
         cid, key = self.start('x' * 1500)
         self.assertEqual(len(self.wait(cid, key)['messages'][0]['text']), 1500)
-
-    def test_after_must_be_a_whole_number(self):
-        cid, key = self.start()
-        self.wait(cid, key)
-        for after in ('-1', 'abc', '1.5'):
-            self.assertEqual(self.client.get(f'/api/conversations/{cid}?after={after}').status_code, 422)
 
     def test_a_lost_create_reply_is_answered_again_without_a_new_turn(self):
         cid, key = self.start(client_id='same')
@@ -370,13 +341,13 @@ class MessageTests(ApiCase):
             self.assertEqual(r.status_code, 422, body)
         self.assertEqual(len(self.runner.seen), 1)
 
-    def test_the_runners_offers_and_notice_are_saved(self):
+    def test_the_runners_offers_are_saved(self):
         offers = {'o1': dict(number=1, state='current', offer={'title': 'A'}, read_at='2026-12-03T09:00:00Z')}
-        self.runner.add(Step('search', offers=offers, notice='Prices are before VAT.', shop_requests=40))
+        self.runner.add(Step(offers=offers, shop_requests=40))
         cid, key = self.start()
         s = self.wait(cid, key)
         self.assertEqual(s['offers'], offers)
-        self.assertEqual(s['messages'][-1], dict(turn=1, role='scout', kind='notice', text='Prices are before VAT.',
+        self.assertEqual(s['messages'][-1], dict(turn=1, role='scout', kind='answer', text='reply to turn 1',
                                                  at='2026-12-03T09:00:00Z'))
         self.assertEqual(self.stored(cid).counters['shop_requests'], 40)
 
@@ -397,7 +368,7 @@ class LimitTests(ApiCase):
     def test_every_message_may_search_until_the_30_messages_are_used(self):
         """Every message is a search turn. A limit of 8 searches used to end the conversation there, while the page
         still offered to answer questions."""
-        self.runner.add(*(Step('search', spend='0.01') for _ in range(12)))
+        self.runner.add(*(Step(spend='0.01') for _ in range(12)))
         cid, key = self.start()
         for n in range(2, 13):
             self.wait(cid, key)
@@ -407,43 +378,37 @@ class LimitTests(ApiCase):
         self.assertEqual((s['status'], s['limits']['messages_left'], s['limits']['reached']), ('idle', 18, None))
 
     def test_600_shop_requests_end_the_conversation(self):
-        self.runner.add(Step('search', shop_requests=600))
+        self.runner.add(Step(shop_requests=600))
         cid, key = self.start()
         s = self.wait(cid, key)
         self.assertEqual((s['status'], s['limits']['reached'], s['limits']['shop_requests_left']),
                          ('limit', 'shop_requests', 0))
         self.assertEqual(self.send(cid, key, 'more', expects=s['version'], status=429)['limit'], 'shop_requests')
 
-    def test_conversation_money_counts_settled_and_uncertain(self):
-        self.runner.add(Step(spend='1.15'))
+    def test_a_conversation_ends_when_too_little_money_is_left_for_a_turn(self):
+        self.runner.add(Step(spend='1.00'), Step(spend='0.15'), Step(spend='0.10'))
         cid, key = self.start()
+        for text in ('show me others', 'and cheaper?'):
+            s = self.wait(cid, key)
+            self.assertEqual(s['status'], 'idle')
+            self.send(cid, key, text)
         s = self.wait(cid, key)
-        self.assertEqual((s['status'], s['limits']['spend_left_usd']), ('idle', '0.35'))
-        # A search needs the turn cap ($1.00) reserved: refused with a plain message.
-        search = self.runner.add(Step('search'))
-        self.send(cid, key, 'show me options')
-        s = self.wait(cid, key)
-        self.assertFalse(search.ran.is_set())
-        self.assertEqual(s['messages'][-1]['text'], api.MONEY_USED)
-        c = self.stored(cid).counters
-        self.assertEqual((c['spend_settled_usd'], c['spend_uncertain_usd']), ('1.15', '0.3'))   # prepare's cost unknown
-        # Below the quick reservation the conversation is at its limit.
-        self.assertEqual((s['status'], s['limits']['reached']), ('limit', 'spend'))
+        self.assertEqual((s['status'], s['limits']['reached'], s['limits']['spend_left_usd']), ('limit', 'spend', '0.25'))
         body = self.send(cid, key, 'and now?', expects=s['version'], status=429)
-        self.assertEqual((body['limit'], body['start_new']), ('spend', True))
+        self.assertEqual((body['detail'], body['limit'], body['start_new']), (api.MONEY_USED, 'spend', True))
 
     def test_unknown_spend_stays_uncertain_and_counts(self):
-        self.runner.add(Step(run_error=RuntimeError('model timed out')))
+        self.runner.add(Step(error=RuntimeError('model timed out')))
         cid, key = self.start()
         s = self.wait(cid, key)
-        self.assertEqual(s['messages'][-1]['text'], api.QUICK_FAILED)
+        self.assertEqual(s['messages'][-1]['text'], api.SEARCH_FAILED)
         c = self.stored(cid).counters
-        self.assertEqual((c['spend_settled_usd'], c['spend_uncertain_usd']), ('0', '0.3'))
-        self.assertEqual(s['limits']['spend_left_usd'], '1.20')
-        self.assertEqual(self.service.day.uncertain, Decimal('0.30'))
+        self.assertEqual((c['spend_settled_usd'], c['spend_uncertain_usd']), ('0', '1'))
+        self.assertEqual(s['limits']['spend_left_usd'], '0.50')
+        self.assertEqual(self.service.day.uncertain, Decimal('1.00'))
 
     def test_a_turn_failed_with_a_stated_spend_is_settled(self):
-        self.runner.add(Step('search', run_error=api.TurnFailed('shops down', spend_usd='0.07')))
+        self.runner.add(Step(error=api.TurnFailed('shops down', spend_usd='0.07')))
         cid, key = self.start()
         s = self.wait(cid, key)
         self.assertEqual(s['messages'][-1]['text'], api.SEARCH_FAILED)
@@ -451,29 +416,26 @@ class LimitTests(ApiCase):
         self.assertEqual((c['spend_settled_usd'], c['spend_uncertain_usd']), ('0.07', '0'))
         self.assertEqual((self.service.day.settled, self.service.day.uncertain), (Decimal('0.07'), Decimal('0')))
 
-    def test_reservations_are_held_while_turns_run(self):
-        quick_gate, search_gate = self.gate(), self.gate()
-        self.runner.add(Step(gate=quick_gate))
-        cid, key = self.start()
-        self.wait(cid, key, until=lambda s: s['status'] == 'running')
-        self.assertEqual(self.stored(cid).counters['spend_uncertain_usd'], '0.3')
-        self.assertEqual(self.state(cid)['limits']['spend_left_usd'], '1.20')
-        quick_gate.set()
-        self.wait(cid, key)
-        self.runner.add(Step('search', gate=search_gate, spend='0.09'))
-        self.send(cid, key, 'show me options')
-        self.wait(cid, key, until=lambda s: s['status'] == 'running' and s['progress']['kind'] == 'searching')
-        c = self.stored(cid)
-        self.assertEqual((c.counters['spend_uncertain_usd'], c.running['kind'], c.running['reserved_usd']),
-                         ('1', 'search', '1'))
-        self.assertEqual(self.service.day.uncertain, Decimal('1.00'))
+    def test_money_is_held_only_while_a_turn_runs(self):
+        first, second = self.gate(), self.gate()
+        self.runner.add(Step(gate=first, spend='0.02'), Step(gate=second, spend='0.09'))
+        a, ka = self.start('laptop one', 'a')
+        self.wait(a, ka, until=lambda s: s['status'] == 'running')
+        b, kb = self.start('laptop two', 'b')
+        self.assertEqual(self.stored(b).counters['spend_uncertain_usd'], '0')      # waiting: nothing is held for it
+        c = self.stored(a)
+        self.assertEqual((c.counters['spend_uncertain_usd'], c.running['held_usd']), ('1', '1'))
+        self.assertEqual(self.state(a)['limits']['spend_left_usd'], '0.50')
         day = json.loads((self.root / 'conversations' / 'day-spend.json').read_text(encoding='utf-8'))
-        self.assertEqual(day, dict(day='2026-12-03', settled_usd='0.01', uncertain_usd='1'))
-        search_gate.set()
-        self.wait(cid, key)
-        c = self.stored(cid).counters
-        self.assertEqual((c['spend_settled_usd'], c['spend_uncertain_usd']), ('0.1', '0'))
-        self.assertEqual((self.service.day.settled, self.service.day.uncertain), (Decimal('0.10'), Decimal('0')))
+        self.assertEqual(day, dict(day='2026-12-03', settled_usd='0', uncertain_usd='1'))
+        first.set()
+        self.wait(b, kb, until=lambda s: s['status'] == 'running')
+        self.assertEqual((self.service.day.settled, self.service.day.uncertain), (Decimal('0.02'), Decimal('1.00')))
+        second.set()
+        self.wait(b, kb)
+        c = self.stored(b).counters
+        self.assertEqual((c['spend_settled_usd'], c['spend_uncertain_usd']), ('0.09', '0'))
+        self.assertEqual((self.service.day.settled, self.service.day.uncertain), (Decimal('0.11'), Decimal('0')))
 
     def test_daily_cap_across_conversations_and_no_start_new(self):
         self.runner.add(*(Step(spend='1.40') for _ in range(3)))
@@ -482,7 +444,7 @@ class LimitTests(ApiCase):
             self.wait(cid, key)
         self.assertEqual(self.service.day.settled, Decimal('4.20'))
         self.runner.add(Step(spend='0.60'))
-        cid, key = self.start('a phone', 'c3')        # 4.20 + 0.30 reserved fits
+        cid, key = self.start('a phone', 'c3')        # 0.80 is left: held, and it fits
         self.wait(cid, key)                           # settles at 4.80
         r = self.client.post('/api/conversations', json=dict(text='a tablet', client_id='c4'), headers=SAME)
         self.assertEqual(r.status_code, 429)
@@ -499,25 +461,32 @@ class LimitTests(ApiCase):
         cid2, key2 = self.start('a tablet', 'c5')
         self.wait(cid2, key2)
 
-    def test_a_search_reserves_what_is_left_and_the_runner_is_told(self):
-        self.runner.add(Step(spend='0.60'))
+    def test_a_turn_may_spend_what_is_left_and_is_told_so(self):
+        first = self.runner.add(Step(spend='0.60'))
         cid, key = self.start()
+        self.wait(cid, key)
+        second = self.runner.add(Step(spend='0.20'))
+        self.send(cid, key, 'show me options')
         s = self.wait(cid, key)
-        search = self.runner.add(Step('search', prepare_spend='0.01', spend='0.20'))
-        self.send(cid, key, 'show me options', expects=s['version'])
-        s = self.wait(cid, key)
-        self.assertTrue(search.ran.is_set())
-        prepared = self.runner.prepared[-1]
-        self.assertEqual(prepared.search_allowance_usd, Decimal('0.89'))   # 1.50 - 0.60 left, less the reader's 0.01
+        self.assertEqual((first.allowance, second.allowance), (Decimal('1.00'), Decimal('0.90')))
         self.assertEqual(s['limits']['spend_left_usd'], '0.70')
 
-    def test_the_day_cap_blocks_a_search_reservation(self):
-        self.service.day.reserve(Decimal('4.50'))   # other turns hold most of today's money
-        search = self.runner.add(Step('search'))
-        cid, key = self.start()
-        s = self.wait(cid, key)
-        self.assertFalse(search.ran.is_set())
+    def test_the_days_money_can_run_out_while_a_turn_waits(self):
+        gate = self.gate()
+        self.runner.add(Step(gate=gate, spend='0.90'))
+        waiting = self.runner.add(Step())
+        self.service.day.settled = Decimal('4.00')
+        a, ka = self.start('laptop one', 'a')
+        self.wait(a, ka, until=lambda s: s['status'] == 'running')
+        self.service.day.settled = Decimal('3.50')       # room for the second message to be accepted
+        b, kb = self.start('laptop two', 'b')
+        self.service.day.settled = Decimal('4.00')
+        gate.set()
+        s = self.wait(b, kb)
+        self.assertFalse(waiting.started.is_set())
         self.assertEqual(s['messages'][-1]['text'], api.DAY_USED)
+        c = self.stored(b).counters
+        self.assertEqual((c['spend_settled_usd'], c['spend_uncertain_usd']), ('0', '0'))
 
     def test_an_unreadable_day_file_closes_the_page_for_the_day(self):
         path = self.root / 'conversations' / 'day-spend.json'
@@ -527,115 +496,52 @@ class LimitTests(ApiCase):
         self.assertEqual(service.day.left(), Decimal('0'))
 
 
-class LaneTests(ApiCase):
-    def test_a_quick_turn_completes_while_a_search_is_running(self):
-        search_gate = self.gate()
-        self.runner.add(Step('search', gate=search_gate))
-        a, ka = self.start('a laptop for video editing', 'a')
-        self.wait(a, ka, until=lambda s: s['progress']['kind'] == 'searching')
-        b, kb = self.start('thanks', 'b')
-        s = self.wait(b, kb, timeout=5)
-        self.assertEqual(s['messages'][-1]['text'], 'reply to turn 1')
-        self.assertEqual(self.state(a)['status'], 'running')
-        search_gate.set()
-        self.wait(a, ka)
-
-    def test_one_search_at_a_time_and_the_queue_position(self):
-        first_gate = self.gate()
-        first = self.runner.add(Step('search', gate=first_gate))
-        second = self.runner.add(Step('search'))
+class QueueTests(ApiCase):
+    def test_one_turn_at_a_time_and_the_queue_position(self):
+        gate = self.gate()
+        self.runner.add(Step(gate=gate))
+        second, third = self.runner.add(Step(), Step())
         a, ka = self.start('laptop one', 'a')
-        self.wait(a, ka, until=lambda s: s['progress']['kind'] == 'searching')
+        self.wait(a, ka, until=lambda s: s['status'] == 'running')
         b, kb = self.start('laptop two', 'b')
-        s = self.wait(b, kb, until=lambda s: s['status'] == 'queued' and s['progress']['kind'] == 'reading')
-        self.assertEqual(s['progress']['queue'], 1)
+        c, kc = self.start('laptop three', 'c')
+        self.assertEqual([(s['status'], s['queue']) for s in map(self.state, (a, b, c))],
+                         [('running', 0), ('queued', 1), ('queued', 2)])
         time.sleep(0.1)
-        self.assertFalse(second.started.is_set())
-        first_gate.set()
+        self.assertFalse(second.started.is_set() or third.started.is_set())
+        gate.set()
         self.wait(b, kb)
-        self.assertTrue(first.ran.is_set() and second.ran.is_set())
-
-    def test_two_quick_turns_at_once_and_a_third_waits(self):
-        g1, g2 = self.gate(), self.gate()
-        s1, s2, s3 = self.runner.add(Step(gate=g1), Step(gate=g2), Step())
-        ids = [self.start(f'phone {i}', f'c{i}') for i in range(3)]
-        for step in (s1, s2):
-            self.assertTrue(step.started.wait(5))
-        time.sleep(0.1)
-        self.assertEqual(len(self.runner.seen), 2)
-        third = self.state(ids[2][0])
-        self.assertEqual((third['status'], third['progress']['queue']), ('queued', 1))
-        g1.set()
-        self.wait(*ids[2])
-        g2.set()
+        self.wait(c, kc)
+        self.assertEqual([t['text'] for _, t in self.runner.seen], ['laptop one', 'laptop two', 'laptop three'])
 
     def test_queue_full_is_429(self):
-        gates = [self.gate() for _ in range(2)]
-        self.runner.add(*(Step(prepare_gate=g) for g in gates))      # both quick lanes busy reading
-        started = [self.start(f'phone {i}', f'c{i}') for i in range(2)]
-        self.until(lambda: len(self.runner.seen) == 2)
-        started += [self.start(f'phone {i}', f'c{i}') for i in range(2, 2 + api.MAX_QUEUED)]
+        gate = self.gate()
+        self.runner.add(Step(gate=gate))
+        started = [self.start('phone', 'c')]
+        self.until(lambda: len(self.runner.seen) == 1)
+        started += [self.start(f'phone {i}', f'c{i}') for i in range(api.MAX_QUEUED)]
         r = self.client.post('/api/conversations', json=dict(text='one more', client_id='late'), headers=SAME)
-        self.assertEqual(r.status_code, 429)
-        self.assertEqual(r.json()['limit'], 'queue')
-        for g in gates:
-            g.set()
+        self.assertEqual((r.status_code, r.json()['limit']), (429, 'queue'))
+        gate.set()
         for cid, key in started:
             self.wait(cid, key)
         self.start('one more', 'late')
 
-
-class EventTests(ApiCase):
-    def test_progress_and_card_events_arrive_in_order_while_the_turn_runs(self):
-        gate = self.gate()
-        card = dict(number=1, state='current', offer={'title': 'Laptop A', 'price': '990'},
-                    read_at='2026-12-03T09:00:10Z')
-        emits = (dict(type='progress', kind='rechecking', text='Reading Shop A'), dict(type='offer', id='o1', entry=card),
-                 dict(type='progress', kind='dance'), dict(type='offer', id='bad', entry={}), 'junk',
-                 dict(type='offer', id='o2', entry={'x': 'y' * 30_000}), dict(type='progress', kind='writing'))
-        self.runner.add(Step('search', emits=emits, gate=gate))
-        cid, key = self.start()
-        s = self.wait(cid, key, until=lambda s: s['progress']['kind'] == 'writing')
-        events = s['progress']['events']
-        self.assertEqual([(e['type'], e.get('kind') or e.get('id')) for e in events],
-                         [('progress', 'reading'), ('progress', 'searching'), ('progress', 'rechecking'),
-                          ('offer', 'o1'), ('progress', 'writing')])
-        self.assertEqual([e['seq'] for e in events], [1, 2, 3, 4, 5])
-        self.assertEqual(events[3], dict(type='offer', id='o1', entry=card, seq=4, turn=1))
-        self.assertEqual(self.state(cid, after=3)['progress']['events'], events[3:])
-        self.assertEqual(self.state(cid, after=5)['progress']['events'], [])
-        self.assertEqual(self.state(cid, after=99)['progress']['events'], events)   # a restart since the last poll
-        gate.set()
-        done = self.wait(cid, key)
-        self.assertIsNone(done['progress']['kind'])
-
-    def test_events_after_the_turn_ended_are_dropped(self):
-        holder = {}
-
-        class Late(FakePrepared):
-            def run(self, emit, cancelled):
-                holder['emit'] = emit
-                return super().run(emit, cancelled)
-        runner = FakeRunner()
-        runner.prepare = lambda conv, turn: Late(Step(), conv, turn)
-        service = self.make_service(runner)
-        client = self.make_client(service)
-        cid, key = self.start(client=client)
-        for _ in range(500):
-            if service.store.get(cid).status == 'idle':
-                break
-            time.sleep(0.01)
-        last = service._seq[cid]
-        holder['emit'](dict(type='progress', kind='writing'))
-        self.assertEqual(service._seq[cid], last)
+    def test_a_bug_in_one_turn_never_stops_the_worker(self):
+        with mock.patch.object(api, '_check_output', side_effect=RuntimeError('a bug')):
+            cid, key = self.start()
+            with self.assertLogs('app.scout.conversation_api', level='ERROR'):
+                self.assertEqual(self.wait(cid, key)['messages'][-1]['text'], api.SEARCH_FAILED)
+        other, k = self.start('a phone', 'c2')
+        self.assertEqual(self.wait(other, k)['messages'][-1]['text'], 'reply to turn 1')
 
 
 class StopTests(ApiCase):
     def test_stop_a_running_search_between_steps(self):
         gate = self.gate()
-        step = self.runner.add(Step('search', gate=gate, spend='0.03'))
+        step = self.runner.add(Step(gate=gate, spend='0.03'))
         cid, key = self.start()
-        self.wait(cid, key, until=lambda s: s['progress']['kind'] == 'searching')
+        self.wait(cid, key, until=lambda s: s['status'] == 'running')
         self.assertEqual(self.stop(cid, key, 1), dict(stopping=True, turn=1))
         s = self.wait(cid, key)
         self.assertTrue(step.saw_cancel)
@@ -643,55 +549,31 @@ class StopTests(ApiCase):
         self.assertEqual(self.stored(cid).counters['spend_settled_usd'], '0.03')
 
     def test_a_turn_that_ends_because_of_stop_is_not_a_failure(self):
-        class Stopped(FakePrepared):
-            def run(self, emit, cancelled):
-                super().run(emit, cancelled)
-                raise api.TurnFailed('stopped', spend_usd='0.03', shop_requests=4)
-        gate = self.gate()
-        runner = FakeRunner()
-        runner.prepare = lambda conv, turn: Stopped(Step('search', gate=gate), conv, turn)
-        self.service = self.make_service(runner)
-        self.client = self.make_client(self.service)
+        self.runner.add(Step(gate=self.gate(), error=api.TurnFailed('stopped', spend_usd='0.03', shop_requests=4)))
         cid, key = self.start()
-        self.wait(cid, key, until=lambda s: s['progress']['kind'] == 'searching')
+        self.wait(cid, key, until=lambda s: s['status'] == 'running')
         self.stop(cid, key, 1)
         last = self.wait(cid, key)['messages'][-1]
         self.assertEqual((last['text'], last.get('retry')), (api.STOPPED, None))
         c = self.stored(cid).counters
         self.assertEqual((c['spend_settled_usd'], c['spend_uncertain_usd'], c['shop_requests']), ('0.03', '0', 4))
 
-    def test_stop_a_search_still_queued_runs_nothing_more(self):
-        first_gate = self.gate()
-        self.runner.add(Step('search', gate=first_gate))
-        waiting = self.runner.add(Step('search', prepare_spend='0.004'))
+    def test_stop_a_waiting_turn_costs_nothing_and_never_runs(self):
+        gate = self.gate()
+        self.runner.add(Step(gate=gate))
+        waiting = self.runner.add(Step())
         a, ka = self.start('laptop one', 'a')
-        self.wait(a, ka, until=lambda s: s['progress']['kind'] == 'searching')
+        self.wait(a, ka, until=lambda s: s['status'] == 'running')
         b, kb = self.start('laptop two', 'b')
-        s = self.wait(b, kb, until=lambda s: s['status'] == 'queued' and s['progress']['kind'] == 'reading')
-        self.assertEqual(s['progress']['queue'], 1)
         self.stop(b, kb, 1)
         s = self.state(b, kb)
         self.assertEqual((s['status'], s['messages'][-1]['text']), ('idle', api.STOPPED))
-        first_gate.set()
+        gate.set()
         self.wait(a, ka)
         time.sleep(0.05)
         self.assertFalse(waiting.started.is_set())
         c = self.stored(b).counters
-        self.assertEqual((c['spend_settled_usd'], c['spend_uncertain_usd']), ('0.004', '0'))
-
-    def test_stop_a_turn_waiting_for_a_quick_lane_costs_nothing(self):
-        gates = [self.gate() for _ in range(2)]
-        self.runner.add(*(Step(prepare_gate=g) for g in gates))
-        for i in range(2):
-            self.start(f'phone {i}', f'c{i}')
-        self.until(lambda: len(self.runner.seen) == 2)
-        cid, key = self.start('a third phone', 'c2')
-        self.assertEqual(self.state(cid)['progress']['queue'], 1)
-        self.stop(cid, key, 1)
-        c = self.stored(cid).counters
         self.assertEqual((c['spend_settled_usd'], c['spend_uncertain_usd']), ('0', '0'))
-        for g in gates:
-            g.set()
 
     def test_stop_needs_the_key_and_the_running_turn(self):
         gate = self.gate()
@@ -710,42 +592,41 @@ class StopTests(ApiCase):
 
 
 class FailureTests(ApiCase):
-    def test_a_failure_before_the_search_can_be_sent_again(self):
+    def test_a_failed_turn_can_be_sent_again(self):
         cid, key = self.start()
         self.wait(cid, key)
-        self.runner.add(Step(prepare_error=RuntimeError('reader down')))
+        self.runner.add(Step(error=RuntimeError('model down')))
         self.send(cid, key, 'make it $500')
         s = self.wait(cid, key)
         # The failure notice can be answered by sending the same message again: the page offers "Try again" (#665).
-        self.assertEqual(s['messages'][-1], dict(turn=2, role='scout', kind='notice', text=api.READER_FAILED,
+        self.assertEqual(s['messages'][-1], dict(turn=2, role='scout', kind='notice', text=api.SEARCH_FAILED,
                                                  at='2026-12-03T09:00:00Z', lang='en', retry=True))
         self.assertEqual(s['status'], 'idle')
 
     def test_runner_output_that_fails_a_check_is_not_saved(self):
         bad_outputs = [
-            dict(messages=[dict(text='x', kind='shout')], offers={}, spend_usd='0.01', shop_requests=0, notice=None),
+            dict(messages=[dict(text='x', kind='shout')], offers={}, spend_usd='0.01', shop_requests=0),
             dict(messages=[dict(role='buyer', text='I said used is fine')], offers={}, spend_usd='0.01',
-                 shop_requests=0, notice=None),
-            dict(messages=[], offers={'../x': {}}, spend_usd='0.01', shop_requests=0,
-                 notice=None),
-            dict(messages=[], offers={}, spend_usd='0.01', shop_requests='many', notice=None),
-            dict(messages=[], offers={}, spend_usd='0.01', shop_requests=-3, notice=None),
+                 shop_requests=0),
+            dict(messages=[], offers={'../x': {}}, spend_usd='0.01', shop_requests=0),
+            dict(messages=[], offers={}, spend_usd='0.01', shop_requests='many'),
+            dict(messages=[], offers={}, spend_usd='0.01', shop_requests=-3),
             'not a dict', {},
-            dict(messages=[], offers={}, spend_usd=0.01, shop_requests=0, notice=None),
-            dict(messages=[], offers={}, spend_usd='-1', shop_requests=0, notice=None),
+            dict(messages=[], offers={}, spend_usd=0.01, shop_requests=0),
+            dict(messages=[], offers={}, spend_usd='-1', shop_requests=0),
         ]
-        for output in bad_outputs:
-            self.runner.add(Step(output=output))
-        cid, key = self.start()
-        self.wait(cid, key)
-        for _ in bad_outputs[1:]:
-            self.send(cid, key, 'again')
-            self.wait(cid, key)
-        stored = self.stored(cid)
-        self.assertEqual([m['text'] for m in stored.messages if m['role'] == 'scout'],
-                         [api.QUICK_FAILED] * len(bad_outputs))
-        # Spend that was stated (as Decimal text) is settled; the rest stays uncertain.
-        self.assertEqual((stored.counters['spend_settled_usd'], stored.counters['spend_uncertain_usd']), ('0.05', '1.2'))
+        settled = uncertain = Decimal('0')
+        for i, output in enumerate(bad_outputs):
+            with self.subTest(output):
+                self.runner.add(Step(output=output))
+                cid, key = self.start(client_id=f'c{i}')
+                s = self.wait(cid, key)
+                self.assertEqual(([m['text'] for m in s['messages'][1:]], s['offers']), ([api.SEARCH_FAILED], {}))
+                counters = self.stored(cid).counters
+                settled += Decimal(counters['spend_settled_usd'])
+                uncertain += Decimal(counters['spend_uncertain_usd']) > 0
+        # Spend that was stated (as Decimal text) is settled; for the other four the whole hold stays uncertain.
+        self.assertEqual((settled, uncertain), (Decimal('0.05'), 4))
 
     def test_a_disk_failure_before_any_paid_call_refuses_the_turn(self):
         cid, key = self.start()
@@ -762,9 +643,9 @@ class FailureTests(ApiCase):
 
     def test_a_disk_failure_after_a_paid_call_ends_the_conversation_without_a_false_save(self):
         gate = self.gate()
-        self.runner.add(Step('search', gate=gate, spend='0.08'))
+        self.runner.add(Step(gate=gate, spend='0.08'))
         cid, key = self.start()
-        self.wait(cid, key, until=lambda s: s['progress']['kind'] == 'searching')
+        self.wait(cid, key, until=lambda s: s['status'] == 'running')
         with mock.patch.object(ConversationStore, '_write', side_effect=StoreError('disk full')):
             gate.set()
             s = self.wait(cid, key, until=lambda s: s['error'] is not None)
@@ -777,29 +658,15 @@ class FailureTests(ApiCase):
         restarted.start()
         self.assertEqual(restarted.store.get(cid).status, 'interrupted')
 
-    def test_a_runner_that_says_neither_lane_is_a_reader_failure(self):
-        class Odd:
-            lane = 'teleport'
-        runner = FakeRunner()
-        runner.prepare = lambda conv, turn: Odd()
-        client = self.make_client(self.make_service(runner))
-        cid, key = self.start(client=client)
-        for _ in range(500):
-            s = client.get(f'/api/conversations/{cid}').json()
-            if s['status'] == 'idle':
-                break
-            time.sleep(0.01)
-        self.assertEqual(s['messages'][-1]['text'], api.READER_FAILED)
-
 
 class RecoveryTests(ApiCase):
     def test_restart_marks_running_turns_interrupted_and_a_new_turn_works(self):
         gate = self.gate()
         cid, key = self.start()
         self.wait(cid, key)
-        self.runner.add(Step('search', gate=gate))
+        self.runner.add(Step(gate=gate))
         self.send(cid, key, 'actually under $500')
-        self.wait(cid, key, until=lambda s: s['progress']['kind'] == 'searching')
+        self.wait(cid, key, until=lambda s: s['status'] == 'running')
         # The server dies here: a new process starts on the same folder.
         runner = FakeRunner()
         service = self.make_service(runner)
@@ -860,38 +727,37 @@ class ReviewFindingsTests(ApiCase):
     def test_a_reservation_running_at_midnight_counts_against_the_new_day(self):
         clock = Clock(datetime(2026, 12, 3, 23, 58, tzinfo=timezone.utc))
         day = api.DaySpend(self.root / 'day.json', clock)
-        old = day.reserve(Decimal('1.00'))
+        day.reserve(Decimal('1.00'))
         clock.t = datetime(2026, 12, 4, 0, 1, tzinfo=timezone.utc)
         self.assertEqual(day.left(), Decimal('4.00'))   # the search still running is counted today
         for _ in range(4):
             day.reserve(Decimal('1.00'))
         self.assertEqual(day.left(), Decimal('0'))
-        day.settle(old, Decimal('1.00'), Decimal('1.00'))
+        day.settle(Decimal('1.00'), Decimal('1.00'))
         self.assertLessEqual(day.settled + day.uncertain, api.DAY_USD)
 
     def test_stop_just_after_a_worker_took_the_turn_ends_it(self):
         with TemporaryDirectory() as d:
             svc = api.ConversationService(ConversationStore(Path(d) / 'c', clock=Clock()), FakeRunner())
             r = svc.create('I want a laptop under $1000', 'c1')
-            turn = svc._next(svc._quick)
+            turn = svc._queue.popleft()                     # as the worker does
             svc.stop(r['conversation'], r['key'], 1)
-            svc._prepare(turn)
+            svc._run(turn)
             self.assertNotIn(r['conversation'], svc._active)
-            self.assertEqual(svc.day.left(), api.DAY_USD)   # nothing was spent: the reservation is released
+            self.assertEqual(svc.day.left(), api.DAY_USD)   # nothing was held or spent
             conv = svc.store.get(r['conversation'])
             self.assertEqual(conv.status, 'idle')
             svc.message(r['conversation'], r['key'], api.MessageBody(text='hello', client_id='c2', expects=conv.version))
 
     def test_the_shop_pages_of_a_failed_search_still_count(self):
-        self.runner.add(Step('search', run_error=api.TurnFailed('timeout', spend_usd='0.05', shop_requests=40)))
+        self.runner.add(Step(error=api.TurnFailed('timeout', spend_usd='0.05', shop_requests=40)))
         cid, key = self.start()
         self.wait(cid, key)
         c = self.stored(cid).counters
         self.assertEqual(c['shop_requests'], 40)
 
     def test_values_that_are_not_json_numbers_are_refused_everywhere(self):
-        self.runner.add(Step(offers={'o1': {'number': 1, 'state': 'current', 'offer': {'price': float('nan')}}},
-                             emits=[dict(type='offer', id='o1', entry={'price': float('inf')})]))
+        self.runner.add(Step(offers={'o1': {'number': 1, 'state': 'current', 'offer': {'price': float('nan')}}}))
         cid, key = self.start()
         s = self.wait(cid, key)
         self.assertEqual(self.client.get(f'/api/conversations/{cid}', headers={api.KEY_HEADER: key}).status_code, 200)
@@ -917,30 +783,30 @@ class HostedChatTests(ApiCase):
     """Found on the hosted page on 3 Dec 2026 (#665): what a failure counts, logs and says."""
 
     def test_a_turn_that_failed_before_any_paid_call_counts_nothing(self):
-        self.runner.add(Step(prepare_error=api.TurnFailed('the ledger could not be reached', spend_usd='0')))
+        self.runner.add(Step(error=api.TurnFailed('the ledger could not be reached', spend_usd='0')))
         with self.assertLogs('app.scout.conversation_api', level='WARNING') as logs:
             cid, key = self.start()
             s = self.wait(cid, key)
         c = self.stored(cid).counters
         self.assertEqual((c['spend_settled_usd'], c['spend_uncertain_usd']), ('0', '0'))
         self.assertEqual(s['limits']['spend_left_usd'], '1.50')
-        self.assertIn('prepare failed: TurnFailed: the ledger could not be reached', ' | '.join(logs.output))
+        self.assertIn('turn 1 failed: TurnFailed: the ledger could not be reached', ' | '.join(logs.output))
         self.assertIn('Traceback', ' | '.join(logs.output))
 
-    def test_a_failure_of_unknown_cost_still_counts_its_whole_reservation(self):
-        self.runner.add(Step(prepare_error=RuntimeError('reader down')))
+    def test_a_failure_of_unknown_cost_still_counts_its_whole_hold(self):
+        self.runner.add(Step(error=RuntimeError('model down')))
         with self.assertLogs('app.scout.conversation_api', level='WARNING'):
             cid, key = self.start()
             self.wait(cid, key)
-        self.assertEqual(self.stored(cid).counters['spend_uncertain_usd'], '0.3')
+        self.assertEqual(self.stored(cid).counters['spend_uncertain_usd'], '1')
 
     def test_a_failed_search_is_logged_with_its_cause_and_can_be_sent_again(self):
-        self.runner.add(Step('search', run_error=RuntimeError('shops down')))
+        self.runner.add(Step(error=RuntimeError('shops down')))
         with self.assertLogs('app.scout.conversation_api', level='WARNING') as logs:
             cid, key = self.start()
             s = self.wait(cid, key)
         self.assertEqual((s['messages'][-1]['text'], s['messages'][-1]['retry']), (api.SEARCH_FAILED, True))
-        self.assertIn('run failed: RuntimeError: shops down', ' | '.join(logs.output))
+        self.assertIn('turn 1 failed: RuntimeError: shops down', ' | '.join(logs.output))
 
     def test_the_log_line_names_the_error_without_a_login(self):
         exc = OperationalError('SELECT 1', {}, Exception(
@@ -951,11 +817,6 @@ class HostedChatTests(ApiCase):
         self.assertNotIn('s3cret', line)
         self.assertLessEqual(len(line), 330)
         self.assertEqual(api.why(RuntimeError()), 'RuntimeError')
-
-    def test_only_a_failed_turn_can_be_sent_again(self):
-        self.assertEqual(api.RETRY_NOTICES, {api.READER_FAILED, api.QUICK_FAILED, api.SEARCH_FAILED})
-        for other in (api.STOPPED, api.MONEY_USED, api.DAY_USED, api.BUSY):
-            self.assertNotIn(other, api.RETRY_NOTICES)
 
     def test_recent_says_running_only_while_this_server_runs_the_turn(self):
         gate = self.gate()
@@ -969,10 +830,6 @@ class HostedChatTests(ApiCase):
         stale = [dict(id='f' * 32, updated_at='2026-12-03T09:00:00Z', status='running', first='a phone', turn=1)]
         with mock.patch.object(self.service.store, 'recent', return_value=stale):
             self.assertEqual(self.client.get('/api/conversations').json()[0]['status'], 'interrupted')
-
-    def test_the_page_tells_its_memory_and_nothing_else(self):
-        r = self.client.get('/api/health')
-        self.assertEqual((r.status_code, r.json()), (200, dict(memory=None)))   # a laptop has no container counters
 
 
 class NoticeLanguageTests(ApiCase):
@@ -996,7 +853,7 @@ class NoticeLanguageTests(ApiCase):
     def test_a_failed_search_is_said_in_the_buyers_language(self):
         for text, lang in ((self.AR, 0), (self.ARABIZI, 1), ('I want a laptop under $1000', None)):
             with self.subTest(text):
-                self.runner.add(Step('search', run_error=RuntimeError('shops down')))
+                self.runner.add(Step(error=RuntimeError('shops down')))
                 cid, key = self.start(text, f'c{time.time_ns()}')
                 s = self.wait(cid, key)
                 want = api.SEARCH_FAILED if lang is None else api.NOTICES[api.SEARCH_FAILED][lang]
@@ -1004,9 +861,9 @@ class NoticeLanguageTests(ApiCase):
 
     def test_stop_and_refusals_are_said_in_the_conversations_language(self):
         gate = self.gate()
-        self.runner.add(Step('search', prepare_gate=gate))
+        self.runner.add(Step(gate=gate, error=api.TurnFailed('stopped', spend_usd='0')))
         cid, key = self.start(self.AR)
-        self.wait(cid, key, until=lambda s: s['progress']['kind'] == 'reading')
+        self.wait(cid, key, until=lambda s: s['status'] == 'running')
         busy = self.send(cid, key, 'أرخص؟', status=409)
         self.assertEqual(busy['detail'], api.NOTICES[api.OTHER_TURN][0])
         self.stop(cid, key, 1)

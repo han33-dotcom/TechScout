@@ -126,6 +126,16 @@ class AgenticConversationTests(ApiCase):
         self.assertEqual(s['limits']['spend_left_usd'], '1.48')    # the one call's settled cost, never zero
         self.assertEqual(s['offers'], {})
 
+    def test_a_turn_that_fails_before_any_paid_call_costs_nothing(self):
+        def broken(meter):
+            raise ConnectionError('the catalogue could not be fetched')
+        self.use(at.AgenticTurns(shop_access=None, hold=Hold, deps_factory=broken))
+        cid, key = self.start('Phone X')
+        with self.assertLogs('app.scout.conversation_api', level='WARNING') as logs:
+            s = self.wait(cid, key)
+        self.assertEqual((s['messages'][-1].get('retry'), s['limits']['spend_left_usd']), (True, '1.50'))
+        self.assertIn('the catalogue could not be fetched', ' '.join(logs.output))     # the cause is in the log
+
     def test_the_turn_stays_within_its_allowance(self):
         meter = at.Meter(Hold, 'agentic:x:t1', Decimal('0.50'))
         meter.paid(Decimal('0.40'), 10, lambda: 'r', lambda r: None)       # unknown cost: its whole hold counts
