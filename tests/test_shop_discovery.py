@@ -166,6 +166,13 @@ class DedupeTests(Base):
 
 
 class PlanTests(unittest.TestCase):
+    def test_successive_weeks_pay_for_different_searches(self):   # Google's window moved by one query a week
+        config = disc.load_config()
+        weeks = [disc.plan_queries(config, f'2026-W{w}', brave=48, serp=12) for w in (49, 50, 51)]
+        for before, after in zip(weeks, weeks[1:]):
+            self.assertEqual(len(after), 60)
+            self.assertFalse(set(before) & set(after))
+
     def test_queries_mix_english_arabic_and_arabizi_and_rotate_weekly(self):
         week49 = disc.plan_queries(CONFIG, '2026-W49', brave=30, serp=10)
         week50 = disc.plan_queries(CONFIG, '2026-W50', brave=30, serp=10)

@@ -300,7 +300,7 @@ def plan_queries(config: dict, week: str, *, brave: int, serp: int) -> list[Quer
     google_all = [Query('serpapi_google', text, 'ar' if lang == 'ar' else 'en', variety=lang)
                   for lang, texts in q['google'].items() for text in texts]
     serp_all = interleave(maps_all, google_all)
-    return rotate(serp_all, offset, serp) + rotate(interleave_langs(brave_all), offset * brave, brave)
+    return rotate(serp_all, offset * serp, serp) + rotate(interleave_langs(brave_all), offset * brave, brave)
 
 
 def interleave(a: list, b: list) -> list:

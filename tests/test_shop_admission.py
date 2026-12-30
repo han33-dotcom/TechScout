@@ -331,6 +331,51 @@ class PagesAreDataTests(Base):
         self.assertFalse(verdict['passed'])
         self.assertEqual('unclear', verdict['checks']['lebanese']['state'])
 
+class RefusedDeliveryTests(Base):
+    """A shop abroad must not pass on words and digits that only look like Lebanese evidence (30 Dec 2026)."""
+
+    def test_a_sentence_that_refuses_delivery_is_no_evidence_of_it(self):
+        for text in ('We do not ship to Lebanon.', "We don’t currently offer delivery to Lebanon", 'Sorry, no delivery to Beirut.',
+                     'Shipping to Lebanon is currently unavailable.', 'Delivery is not available in Lebanon',
+                     'Orders cannot be shipped to Lebanon', 'We ship worldwide, but not to Lebanon',
+                     'Shipping to all countries except Lebanon', 'Do you deliver to Lebanon?', 'Pas de livraison au Liban',
+                     'لا يوجد توصيل في لبنان', 'التوصيل غير متوفر في لبنان'):
+            with self.subTest(text):
+                self.assertIsNone(adm.delivery_kind(text, []))
+
+    def test_a_limit_on_a_delivery_the_shop_makes_still_counts(self):
+        for text in ('No delivery fees in Beirut', 'Free delivery in Beirut, no minimum order',
+                     'We do not deliver outside Lebanon', 'No delivery on Sundays in Beirut',
+                     "We don't deliver to Tripoli, but we deliver to all of Beirut", 'We ship to Lebanon, not to Syria',
+                     'Lebanon 1 - 2 Days Delivery (Not Applicable During Weekends and Public Holidays)',
+                     'توصيل إلى جميع المناطق في لبنان'):
+            with self.subTest(text):
+                self.assertEqual('lebanon', adm.delivery_kind(text, []))
+
+    def test_digits_in_the_page_code_are_a_phone_only_in_a_phone_form(self):
+        def phones_in(code):
+            record = dict(evidence=dict(lebanese=[], currency=[], delivery=[], marketplace=[]))
+            adm.Collector.scan(record, 'https://shop.example/', f'<p>Phones</p>{code}')
+            return [e['quote'] for e in record['evidence']['lebanese']]
+        for code in ('<svg><path d="M78 123 456 L10 20Z"/></svg>', '<i data-ids="70 123 456"></i>',
+                     '<script>x="81-234-567"</script>', '<script>{"id":3100961234567}</script>'):
+            self.assertEqual([], phones_in(code), code)
+        for code in ('<a href="tel:70123456">', '<a href="tel:03-123456">', '<a href="https://wa.me/96170123456">',
+                     '<script>{"telephone":"+961 1 234 567"}</script>'):
+            self.assertEqual(1, len(phones_in(code)), code)
+
+    def test_a_shop_abroad_that_refuses_lebanon_does_not_pass(self):
+        home = ('<html><title>Gadget Barn</title><svg><path d="M78 123 456 L10 20Z"/></svg>'
+                '<p>{}</p></html>')
+        for words in ('We do not ship to Lebanon.', 'Phones in Ohio. We deliver nationwide.'):
+            verdict = self.decide(self.collect(Site(home=home.format(words), pages={'/pages/delivery': ''})))
+            self.assertEqual({'lebanese', 'delivery'}, set(verdict['unclear']), words)
+        # A record collected before the fix is judged by today's rule too.
+        record = self.collect(Site(home=home.format('We deliver nationwide.'), pages={'/pages/delivery': ''}))
+        record['evidence']['lebanese'] = [dict(kind='phone', url=self.ORIGIN + '/', quote='78 123 456', where='raw')]
+        self.assertFalse(self.decide(record)['passed'])
+
+
 class TrialRuleTests(Base):
     """What keeps a shop from leaving trial, re-derived from its record."""
 

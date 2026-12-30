@@ -188,12 +188,18 @@ TRIAL_MAX_DAYS = 14
 # 78, 79, 81 and six digits) written with a separator or after a phone word.
 LOCAL_PREFIX = r'(?:01|03|70|71|76|78|79|81)'
 PHONE = re.compile(
-    r'(?:\+|00)\s?961[\s\-./()]*\d(?:[\s\-./()]*\d){5,7}(?!\d)'
+    r'(?:\+|(?<!\d)00)\s?961[\s\-./()]*\d(?:[\s\-./()]*\d){5,7}(?!\d)'
     r'|(?:wa\.me/|api\.whatsapp\.com/send/?\?phone=(?:%2B|\+)?|tel:)961\d{7,8}(?!\d)'
     r'|(?<![\d+])961[\s\-.]\d{1,2}[\s\-.]?\d{3}[\s\-.]?\d{3}(?!\d)'
     r'|(?<![\d+.,$])' + LOCAL_PREFIX + r'[\s\-./]\d{3}[\s\-./]?\d{3}(?!\d|[.,/]\d)'
     r'|(?:tel|phone|call(?: us)?|mobile|whatsapp|hotline|هاتف|اتصل)\W{0,3}' + LOCAL_PREFIX + r'\d{6}(?!\d)',
     re.IGNORECASE)
+# In a page's code any run of digits can look like a local number (a drawing's coordinates, a product id): there a
+# number counts only with +961 or 00961, or inside a phone or WhatsApp link.
+PHONE_IN_CODE = re.compile(
+    r'(?:\+|(?<!\d)00)\s?961[\s\-./()]*\d(?:[\s\-./()]*\d){5,7}(?!\d)'
+    r'|(?:wa\.me/|api\.whatsapp\.com/send/?\?phone=(?:%2B|\+)?|tel:)961\d{7,8}(?!\d)'
+    r'|tel:' + LOCAL_PREFIX + r'[\s\-./]?\d{3}[\s\-./]?\d{3}(?!\d)', re.IGNORECASE)
 LEBANON = re.compile(r'\b(?:lebanon|liban|lebanese)\b|لبنان', re.IGNORECASE)
 PLACES = re.compile(r'\b(?:beirut|beyrouth|tripoli|saida|sidon|tyre|sour|jounieh|zahle|zahleh|byblos|jbeil|'
                     r'batroun|baabda|aley|chouf|metn|dbayeh|dbayé|antelias|jdeideh|jdeidet|zalka|zouk|kaslik|'
@@ -213,6 +219,21 @@ STREET = re.compile(r'\b(?:street|st\.|str\.|road|rd\.|highway|hwy|avenue|ave\.|
 DELIVERY = re.compile(r'\b(?:deliver(?:y|ies|ed|s|ing)?|shipping|ship(?:s|ped)?|pick[\s-]?up|in-store pickup|'
                       r'collect in store|usually ready in|livraisons?|livrons|livr[ée]e?s?|exp[ée]di[ée]e?s?)\b'
                       r'|توصيل|شحن|ديليفري|دليفري', re.IGNORECASE)
+# A part of a sentence that refuses delivery ("we do not ship to Lebanon", "except Lebanon") is no evidence of it.
+# "We do not deliver outside Lebanon" and "no delivery on Sundays" limit a delivery the shop does make.
+CLAUSE = re.compile(r'[,;:.!]\s+|\s+(?:but|however|although|mais|لكن)\s+', re.IGNORECASE)
+REFUSAL = re.compile(
+    r"(?:\bnot|n['’]t|\bcannot|\bnever|\bunable\s+to|\bno\s+longer)\s+(?:(?:currently|yet|now|presently|able\s+to|be\s+able\s+to|"
+    r"offer(?:ing)?|provide|providing|have|support|do|make|be|any|home)\s+){0,4}(?:deliver|ship|pick[\s-]?up)"
+    r"|\bno\s+(?:home\s+)?(?:deliver(?:y|ies)|shipping|pick[\s-]?up)\b(?!\s+(?:fees?|charges?|costs?|minimum|limits?))"
+    r"|\b(?:deliver(?:y|ies)|shipping|pick[\s-]?up)\b.{0,60}?(?:\b(?:not|n['’]t)\s+(?:\w+\s+)?(?:available|offered|possible|supported|provided)"
+    r"|\bunavailable|\bsuspended)"
+    r"|^\s*(?:but\s+)?not\s+(?:to|in)\b|\b(?:except|excluding|apart\s+from|other\s+than)\b"
+    r"|\bne\s+livr\w+\s+pas\b|\bpas\s+de\s+livraison|\blivraison\b.{0,40}?\b(?:indisponible|non\s+disponible)"
+    r"|(?:لا|ما|لم|غير)\s+(?:\S+\s+){0,2}(?:ال)?(?:توصيل|شحن|نوصل|نشحن|منوصل)|(?:توصيل|شحن|ديليفري|دليفري)\s+(?:\S+\s+){0,2}غير\s+(?:متوفر|متاح)",
+    re.IGNORECASE)
+LIMITED = re.compile(r'\b(?:outside|beyond|abroad|overseas|international(?:ly)?|(?:on|during)\s+(?:sun|mon|tues|wednes|thurs|fri|satur)days?|'
+                     r'(?:on|during|over)\s+(?:the\s+)?(?:weekends?|(?:public\s+)?holidays?))\b|خارج', re.IGNORECASE)
 # "Delivery to all areas": accepted when the shop is otherwise clearly Lebanese (.lb, +961 or an address).
 NATIONWIDE = re.compile(r'\b(?:nationwide|all (?:areas|regions|over the country|across the country)|'
                         r'across the country|everywhere in the country|all lebanese regions|partout)\b'
@@ -504,11 +525,18 @@ def strip_names(text: str, names: list[str]) -> str:
     return text
 
 
+def without_refusals(text: str) -> str:
+    """The sentence without the parts that refuse delivery, and nothing of one that only asks about it."""
+    if text.rstrip().endswith(('?', '؟')):
+        return ''
+    return ', '.join(part for part in CLAUSE.split(text) if not REFUSAL.search(part) or LIMITED.search(part))
+
+
 def delivery_kind(quote: str, names: list[str]) -> str | None:
     """``'lebanon'`` when the sentence states delivery or pickup and names Lebanon or a Lebanese place (the
     shop's own name and site title not counted), ``'nationwide'`` when it states delivery to all areas, or
-    None."""
-    text = strip_names(quote, names)
+    None, also when it refuses delivery there."""
+    text = without_refusals(strip_names(quote, names))
     if not DELIVERY.search(text):
         return None
     if LEBANON.search(text) or PLACES.search(text):
@@ -723,8 +751,8 @@ class Collector:
         """Quote the contract's evidence from one page. Only fixed patterns are matched."""
         text, ev = visible_text(body), record['evidence']
         if len(ev['lebanese']) < 6:
-            for where, source in (('text', text), ('raw', body)):
-                m = PHONE.search(source)
+            for where, source, pattern in (('text', text, PHONE), ('raw', body, PHONE_IN_CODE)):
+                m = pattern.search(source)
                 if m:
                     ev['lebanese'].append(dict(kind='phone', url=url, quote=m.group(0), where=where))
                     break
@@ -1095,7 +1123,7 @@ def decide(record: dict, *, registry: list[dict], blocked: list[dict], eval_text
     leb, phones = [], set()
     for item in _own(ev.get('lebanese'), origin):
         quote, kind = str(item.get('quote', '')), item.get('kind')
-        if kind == 'phone' and PHONE.fullmatch(quote):
+        if kind == 'phone' and (PHONE_IN_CODE if item.get('where') == 'raw' else PHONE).fullmatch(quote):
             leb.append('phone')
             phones.add(phone_key(quote))
         elif kind == 'address' and len(quote) <= QUOTE_CHARS + 40 and lebanese_address(quote):
