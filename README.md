@@ -104,8 +104,8 @@ gave no answer on 22 of the 30 requests, and TechScout uses LebTech's public pri
 - **The exact variant isn't checked by code** in the final engine, so buyers should still open the link.
 - **The samples are small**, and prices change daily.
 
-Read more: [final report](docs/report.md) · [all evaluations](acceptance/scout/README.md) ·
-[how the design changed](docs/design-history.md)
+Read more: [final report](docs/evaluation/report.md) · [all evaluations](acceptance/scout/README.md) ·
+[how the design changed](docs/design/history.md)
 
 ## What's inside
 
@@ -119,7 +119,7 @@ Read more: [final report](docs/report.md) · [all evaluations](acceptance/scout/
 | [`app/spending`](app/spending) | The spending ledger and the model calls it pays for |
 | [`tests`](tests) | About 1,480 offline tests on made-up shops, in the same folders as `app` |
 | [`acceptance`](acceptance/scout/README.md), [`eval`](eval/README.md) | Evaluation requests, records and grades, and the scripts behind them |
-| [`docs`](docs/README.md) | Design, security, failure handling and [how it was deployed](docs/deployment.md) |
+| [`docs`](docs/README.md) | Design, security, failure handling and [how it was deployed](docs/operations/deployment.md) |
 
 **Built with** Python, FastAPI, Pydantic, SQLAlchemy, Postgres, Docker, AWS, GitHub Actions and a Cloudflare Worker.
 The page is plain HTML and JavaScript.

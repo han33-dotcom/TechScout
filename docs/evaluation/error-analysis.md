@@ -24,8 +24,8 @@ engine's failures, which led to it.
 | **Not safe** | **2** | **2** |
 | With a wrong claim | 2 | 1 |
 
-Sources: the grades of the [first round](../acceptance/scout/agentic-experiment/stage-1/grades.json) and the
-[final evaluation](../acceptance/scout/agentic-experiment/stage-2/grades.json).
+Sources: the grades of the [first round](../../acceptance/scout/agentic-experiment/stage-1/grades.json) and the
+[final evaluation](../../acceptance/scout/agentic-experiment/stage-2/grades.json).
 
 ### The four answers that weren't safe
 
@@ -56,14 +56,14 @@ records can't settle which reader was right, because the page our engine read wa
 - **Reading condition.** It would help to save the exact words that "new" rests on, and to check "the page doesn't say" the
   way "new" is checked. Neither was built.
 - **Prices in a last reply** when the shop's page won't open again.
-- **The known gaps in the checks** are on the [design page](agentic-design.md#where-the-checks-fall-short).
+- **The known gaps in the checks** are on the [design page](../design/model-and-code.md#where-the-checks-fall-short).
 
 ## The first engine
 
 ### Why it lost to the same model on its own
 
 In a blind comparison with ChatGPT, Claude and the same model on its own, 23 of Scout's 33 answers weren't a full pass
-([grades](../acceptance/scout/comparison-610/grades/README.md)):
+([grades](../../acceptance/scout/comparison-610/grades/README.md)):
 
 | What went wrong | Answers | Cause |
 | --- | ---: | --- |
@@ -74,7 +74,7 @@ In a blind comparison with ChatGPT, Claude and the same model on its own, 23 of 
 | Other | 1 | The model |
 
 The first 14 came from Scout's own flow, not from the model or the shops. That is why the next engine was a redesign, with
-the checks at the end ([why](agentic-design.md#why-the-checks-moved-to-the-end)). On the 45 new requests, none of those
+the checks at the end ([why](../design/model-and-code.md#why-the-checks-moved-to-the-end)). On the 45 new requests, none of those
 three problems came back: no false "before VAT", no question instead of an answer, no typed change lost.
 
 ### A fix that made things worse

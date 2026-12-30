@@ -1,4 +1,4 @@
-"""docs/tool-contracts.md checked against the code, so the contract page cannot drift.
+"""docs/design/tools.md checked against the code, so the contract page cannot drift.
 
 The page marks its contract tables with HTML comments (``<!-- error-codes -->``, ``<!-- fields:NAME -->`` ...
 ``<!-- /... -->``). Each check reads the backticked names in a table's first column and compares them with what the code

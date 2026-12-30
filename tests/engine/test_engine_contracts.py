@@ -1,4 +1,4 @@
-"""The Agentic engine's section of docs/tool-contracts.md checked against the code, so it cannot drift.
+"""The Agentic engine's section of docs/design/tools.md checked against the code, so it cannot drift.
 
 The section marks its tables like the rest of the page (``<!-- agentic-tools -->``, ``<!-- agentic-fields:pick -->``,
 ``<!-- agentic-limits -->`` ... ``<!-- /... -->``). ``drift`` compares the tool table with the tool definitions the

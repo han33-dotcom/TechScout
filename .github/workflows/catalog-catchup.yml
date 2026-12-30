@@ -1,6 +1,6 @@
 name: Catalogue catch-up
 
-# The reading queue (#575, docs/deployment.md): one job for every shop with unfinished reading, trial or live,
+# The reading queue (#575, docs/operations/deployment.md): one job for every shop with unfinished reading, trial or live,
 # one shop at a time. The nightly catalogue run only refreshes. Each shop read is published as its own catalogue
 # run; a trial shop's complete read is checked straight away and the shop goes live, or to a shop-review issue,
 # through the shop directory's transition function. A shop that fails is recorded and skipped.
@@ -11,7 +11,7 @@ name: Catalogue catch-up
 # read on the server while ops/aws-demo/FROZEN exists on main or the variable SERVER_READS is "off".
 # Logs show shop ids and counts only.
 on:
-  # Off since 28 Dec 2026: the product is shut down (docs/deployment.md). Manual runs only.
+  # Off since 28 Dec 2026: the product is shut down (docs/operations/deployment.md). Manual runs only.
   # schedule:
   #   - cron: '35 20,21,22,23 * * *'
   #   - cron: '30 6,12,18 * * *'

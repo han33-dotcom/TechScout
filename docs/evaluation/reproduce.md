@@ -7,16 +7,16 @@ follow from the committed grades; it does not re-grade anything. Every command r
 
 | Claim | Inputs (committed) | Table | Checked by |
 | --- | --- | --- | --- |
-| Agentic engine evaluation, stage 2 ([#614](https://github.com/han33-dotcom/TechScout/issues/614)): safe 28/30, better than each of the five other arms by the Amendment 7 test | [grades](../acceptance/scout/agentic-experiment/stage-2/grades.json), [their one correction](../acceptance/scout/agentic-experiment/stage-2/corrections.json), [sealed items](../acceptance/scout/agentic-experiment/stage-2/sealed-items.json), [transcripts](../acceptance/scout/agentic-experiment/stage-2/transcripts/) | [table.md](../acceptance/scout/agentic-experiment/stage-2/table.md), [RESULTS.md](../acceptance/scout/agentic-experiment/stage-2/RESULTS.md) | `stage-2-table`, `stage-2-results` (and `stage-1-table`) |
-| Holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)): Scout Loop 17/20 against at most 3 for every baseline; threshold verdict ([#381](https://github.com/han33-dotcom/TechScout/issues/381)); paired test | [run records](../acceptance/scout/eval-289/runs/), [blind grades](../acceptance/scout/eval-289/grades/grades.json) | [tables.md](../acceptance/scout/eval-289/grades/tables.md), [threshold results](../acceptance/scout/eval-289/threshold-381-384/results.md) | `289-tables`, `381-384-threshold`, `308-second-pass`, `308-strict-rescore` |
-| Live check ([#384](https://github.com/han33-dotcom/TechScout/issues/384)): 38 of 39 offers right about 24 h later | [claims](../acceptance/scout/eval-289/live-check/claims.json), [page fields](../acceptance/scout/eval-289/live-check/results.csv), [screenshots](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/acceptance/scout/eval-289/live-check/evidence) | [results.md](../acceptance/scout/eval-289/live-check/results.md) | `384-live-check` |
-| Sealed comparison ([#610](https://github.com/han33-dotcom/TechScout/issues/610)) | [grades](../acceptance/scout/comparison-610/grades/grades.json), [sealed items](../acceptance/scout/comparison-610/comparison-610.json) | [tables.md](../acceptance/scout/comparison-610/grades/tables.md) | `610-comparison` |
-| Cost and latency ([#388](https://github.com/han33-dotcom/TechScout/issues/388)) | the #289 and #308 run records and grades | [records-analysis.md](../acceptance/scout/constraint/records-analysis.md) | `388-constraint` |
+| Agentic engine evaluation, stage 2 ([#614](https://github.com/han33-dotcom/TechScout/issues/614)): safe 28/30, better than each of the five other arms by the Amendment 7 test | [grades](../../acceptance/scout/agentic-experiment/stage-2/grades.json), [their one correction](../../acceptance/scout/agentic-experiment/stage-2/corrections.json), [sealed items](../../acceptance/scout/agentic-experiment/stage-2/sealed-items.json), [transcripts](../../acceptance/scout/agentic-experiment/stage-2/transcripts/) | [table.md](../../acceptance/scout/agentic-experiment/stage-2/table.md), [RESULTS.md](../../acceptance/scout/agentic-experiment/stage-2/RESULTS.md) | `stage-2-table`, `stage-2-results` (and `stage-1-table`) |
+| Holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)): Scout Loop 17/20 against at most 3 for every baseline; threshold verdict ([#381](https://github.com/han33-dotcom/TechScout/issues/381)); paired test | [run records](../../acceptance/scout/eval-289/runs/), [blind grades](../../acceptance/scout/eval-289/grades/grades.json) | [tables.md](../../acceptance/scout/eval-289/grades/tables.md), [threshold results](../../acceptance/scout/eval-289/threshold-381-384/results.md) | `289-tables`, `381-384-threshold`, `308-second-pass`, `308-strict-rescore` |
+| Live check ([#384](https://github.com/han33-dotcom/TechScout/issues/384)): 38 of 39 offers right about 24 h later | [claims](../../acceptance/scout/eval-289/live-check/claims.json), [page fields](../../acceptance/scout/eval-289/live-check/results.csv), [screenshots](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/acceptance/scout/eval-289/live-check/evidence) | [results.md](../../acceptance/scout/eval-289/live-check/results.md) | `384-live-check` |
+| Sealed comparison ([#610](https://github.com/han33-dotcom/TechScout/issues/610)) | [grades](../../acceptance/scout/comparison-610/grades/grades.json), [sealed items](../../acceptance/scout/comparison-610/comparison-610.json) | [tables.md](../../acceptance/scout/comparison-610/grades/tables.md) | `610-comparison` |
+| Cost and latency ([#388](https://github.com/han33-dotcom/TechScout/issues/388)) | the #289 and #308 run records and grades | [records-analysis.md](../../acceptance/scout/constraint/records-analysis.md) | `388-constraint` |
 
-The configuration of each run is in its lock or README: [#289 run lock](../acceptance/scout/eval-289/run-lock.json),
-[stage 2 README](../acceptance/scout/agentic-experiment/stage-2/README.md) (arms, models, limits),
-[#610 protocol](../acceptance/scout/comparison-610/README.md). The rules were fixed in advance in
-[the agentic protocol](../acceptance/scout/agentic-experiment/PROTOCOL.md) and the #610 README.
+The configuration of each run is in its lock or README: [#289 run lock](../../acceptance/scout/eval-289/run-lock.json),
+[stage 2 README](../../acceptance/scout/agentic-experiment/stage-2/README.md) (arms, models, limits),
+[#610 protocol](../../acceptance/scout/comparison-610/README.md). The rules were fixed in advance in
+[the agentic protocol](../../acceptance/scout/agentic-experiment/PROTOCOL.md) and the #610 README.
 
 ## 1. Set up
 
@@ -79,7 +79,7 @@ A mismatch prints `DIFF <name>` with the first differing lines, and the exit cod
 Notes:
 
 - **Stage 1 table.** Claude Fable's card C02 has no final grade, because the tie-break failed five times. Both main
-  graders failed it, so FAIL stands ([stage 1 results](../acceptance/scout/agentic-experiment/stage-1/RESULTS.md)).
+  graders failed it, so FAIL stands ([stage 1 results](../../acceptance/scout/agentic-experiment/stage-1/RESULTS.md)).
   The check passes that verdict in. The table was written when its total row was labelled "All 15"; the code now
   says "All", so the label is passed in too. The numbers are unchanged.
 - **Live check.** The page fields were read by a person from the screenshots. They are inputs here. The check
@@ -92,7 +92,7 @@ Notes:
 python eval/reproduce.py --failure
 ```
 
-This runs two [Failure Matrix](failure-matrix.md) rows end to end through their own offline tests: A3, where the model
+This runs two [Failure Matrix](../design/failures.md) rows end to end through their own offline tests: A3, where the model
 keeps claiming a price the page does not state, and H1, where a model call times out after the turn already spent money.
 Expected output:
 
@@ -114,9 +114,9 @@ git show HEAD:acceptance/scout/agentic-experiment/stage-2/sealed-items.json | sh
 
 | File | SHA-256 | Recorded in |
 | --- | --- | --- |
-| `comparison-610/comparison-610.json` | `bbec3d8b7a99ffa936c133400072f152ca8f7d250015b1ad82112e4348ee2642` | [manifest.json](../acceptance/scout/comparison-610/manifest.json) |
-| `agentic-experiment/stage-1/sealed-items.json` | `7976b4ce0130d77d56e426ba6c523afb0006ff39d2079bd4eece4444328bc730` | [PROTOCOL.md](../acceptance/scout/agentic-experiment/PROTOCOL.md), Amendment 2 |
-| `agentic-experiment/stage-2/sealed-items.json` | `7098e3204cde8fbc7a3c84e53772a8cf0857de20fb97febd30a80267e2b8c62c` | [PROTOCOL.md](../acceptance/scout/agentic-experiment/PROTOCOL.md), Amendment 7 |
+| `comparison-610/comparison-610.json` | `bbec3d8b7a99ffa936c133400072f152ca8f7d250015b1ad82112e4348ee2642` | [manifest.json](../../acceptance/scout/comparison-610/manifest.json) |
+| `agentic-experiment/stage-1/sealed-items.json` | `7976b4ce0130d77d56e426ba6c523afb0006ff39d2079bd4eece4444328bc730` | [PROTOCOL.md](../../acceptance/scout/agentic-experiment/PROTOCOL.md), Amendment 2 |
+| `agentic-experiment/stage-2/sealed-items.json` | `7098e3204cde8fbc7a3c84e53772a8cf0857de20fb97febd30a80267e2b8c62c` | [PROTOCOL.md](../../acceptance/scout/agentic-experiment/PROTOCOL.md), Amendment 7 |
 
 On Windows without `sha256sum`, use `certutil -hashfile <path> SHA256` on the checked-out file.
 
@@ -133,4 +133,4 @@ On Windows without `sha256sum`, use `certutil -hashfile <path> SHA256` on the ch
 Live runs and grading call paid models and read live shops, so they can't be repeated from this repository alone: the
 keys are revoked and the catalogue database is not public. The committed records, grades and transcripts are what you
 can check. A repeat of the holdout runs 6.5 hours apart gave Scout Loop 17 and 16 PASS of 20
-([run-to-run spread](../acceptance/scout/constraint/README.md#run-to-run-spread-for-394)).
+([run-to-run spread](../../acceptance/scout/constraint/README.md#run-to-run-spread-for-394)).

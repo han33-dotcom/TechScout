@@ -6,7 +6,7 @@ name: Shop trial
 #   plan    print the reading queue and each trial shop's next step; reads and writes nothing;
 #   admit   (Beirut night only) collect the admission evidence of a shop marked "github_blocked" on the AWS demo
 #           server and, if it passes, put it back on trial in the shop directory database (#532, #556).
-# Runbook: docs/deployment.md.
+# Runbook: docs/operations/deployment.md.
 on:
   workflow_dispatch:
     inputs:

@@ -1,4 +1,4 @@
-"""The accept-or-review rule of docs/acceptance-threshold.md (#381): ``classify`` in eval/apply_381_384.py, which reads a
+"""The accept-or-review rule of docs/evaluation/pass-threshold.md (#381): ``classify`` in eval/apply_381_384.py, which reads a
 published run result of the holdout evaluation. Offline: made-up results only."""
 import unittest
 

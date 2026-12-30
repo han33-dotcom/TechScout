@@ -1,7 +1,7 @@
 # Agentic experiment, stage 1: protocol fixed before any question is written
 
 Written on 4 Dec 2026 at Hasan's request, before the questions exist and before any run. The experiment is in
-[`experiments/agentic`](../../../app/agentic/README.md). Rules change only by a dated amendment made before
+[`experiments/agentic`](../../../app/engine/README.md). Rules change only by a dated amendment made before
 the runs.
 
 ## Question

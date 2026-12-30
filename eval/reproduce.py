@@ -13,7 +13,7 @@ money, sorted output). Two checks compare numbers instead of whole files, becaus
 hand around them: the stage 2 test lines in stage-2/RESULTS.md and the #384 live-check outcome table. For those,
 every rebuilt line must appear in the committed page verbatim.
 
-No model, shop, ledger or database is contacted. See docs/reproduce.md.
+No model, shop, ledger or database is contacted. See docs/evaluation/reproduce.md.
 """
 from __future__ import annotations
 
@@ -304,7 +304,7 @@ FAILURE_TESTS = (
 
 
 def failure_cases(stream=sys.stdout) -> int:
-    """Failure Matrix rows A3 and H1 (docs/failure-matrix.md), through their own offline tests."""
+    """Failure Matrix rows A3 and H1 (docs/design/failures.md), through their own offline tests."""
     import unittest
     from unittest import mock
     if str(ROOT) not in sys.path:

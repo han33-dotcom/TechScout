@@ -14,7 +14,7 @@ shops list:
 
 Money is Decimal throughout. No network, no model, no write outside ``--json``.
 
-How listings are matched (see docs/user-and-workflow.md for the discussion)
+How listings are matched (see docs/product/buyers.md for the discussion)
 ------------------------------------------------------------------------------------
 Matching is deliberately strict: a missed pair only shrinks the sample, a wrong pair invents a spread.
 

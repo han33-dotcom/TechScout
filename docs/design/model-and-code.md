@@ -1,8 +1,8 @@
 # Design: what the model decides and what code checks
 
-TechScout's [engine](../app/engine/README.md) gives a language model a free hand to search and choose, then checks what it
+TechScout's [engine](../../app/engine/README.md) gives a language model a free hand to search and choose, then checks what it
 wrote before the buyer sees it. This page says where that line sits, why, and where it still falls short. How the engine
-runs a turn is in its [README](../app/engine/README.md); the earlier designs are in the [design history](design-history.md).
+runs a turn is in its [README](../../app/engine/README.md); the earlier designs are in the [design history](history.md).
 
 **In short**
 - **The model gets the open questions:** what the buyer means, what to search, which listings to open, what suits them.
@@ -14,15 +14,15 @@ runs a turn is in its [README](../app/engine/README.md); the earlier designs are
 
 | Who | Decides | How code limits it |
 | --- | --- | --- |
-| **The model** | What the message means, and what to change in the buyer's list | A change must quote the buyer's own words, and any amount must be in the quote ([`listing.py`](../app/engine/listing.py)) |
-| | What to search, which pages to open, when to stop | 120 seconds, 20 tool calls and about USD 0.80 a message ([`agent.py`](../app/engine/agent.py)); shop pages are read only under the [reading rules](threat-model.md) |
-| | Which offers to recommend, and which to show as near misses | At most three recommendations, each checked against its page ([`verify.py`](../app/engine/verify.py)) |
+| **The model** | What the message means, and what to change in the buyer's list | A change must quote the buyer's own words, and any amount must be in the quote ([`listing.py`](../../app/engine/listing.py)) |
+| | What to search, which pages to open, when to stop | 120 seconds, 20 tool calls and about USD 0.80 a message ([`agent.py`](../../app/engine/agent.py)); shop pages are read only under the [reading rules](security.md) |
+| | Which offers to recommend, and which to show as near misses | At most three recommendations, each checked against its page ([`verify.py`](../../app/engine/verify.py)) |
 | | The wording, and whether to ask a question | Amounts, specs, links, "new" and "cheapest" in the message are checked too |
 | **Code** | Whether each offer may be shown | The page was opened in this turn, its price is within 1%, it is within the buyer's maximum, and stock and condition have support on the page |
 | | The offer lines the buyer reads: price, stock, condition, shop | Written by code from the checked offer and its page, not taken from the message |
 | **The buyer** | Their own limits | A looser limit they type applies at once, is shown, and can be undone |
 | | The purchase | It happens on the shop's site; TechScout has no cart, payment or account |
-| **The team** | Which shops may be read | A shop joins only by passing the [admission contract](shop-admission.md), which is code |
+| **The team** | Which shops may be read | A shop joins only by passing the [admission contract](../operations/shop-admission.md), which is code |
 
 When a draft fails a check, the model gets the exact problems and tries again. After the third check, any offer that
 still fails is dropped. In the final evaluation, 16 of 78 answered messages needed more than one check.
@@ -31,7 +31,7 @@ still fails is dropped. In the final evaluation, 16 of 78 answered messages need
 
 We built a version with no model: it matches the words of a request to listing titles and returns the cheapest match. On
 20 new requests it got **0 right**, against 17 for our first model-based engine, on the same catalogue
-([tables](../acceptance/scout/eval-289/grades/tables.md#holdout-20-fresh-the-headline)).
+([tables](../../acceptance/scout/eval-289/grades/tables.md#holdout-20-fresh-the-headline)).
 
 | The buyer asked for | The rules returned | What was missing |
 | --- | --- | --- |
@@ -41,11 +41,11 @@ We built a version with no model: it matches the words of a request to listing t
 | "I want good headphones" | A USD 1 headset adapter | Asking a question back |
 
 Each of these could get its own rule, but the next request would need another one
-([full analysis](rules-baseline-analysis.md)).
+([full analysis](../evaluation/rules-only.md)).
 
 Mixing the two the wrong way failed as well. In one early design, code chose which listings to open and the model only
 filled in fixed steps. It passed 5 of 20 requests, against 16 when the same model chose for itself
-([results](../acceptance/scout/eval-20/results.md#totals)).
+([results](../../acceptance/scout/eval-20/results.md#totals)).
 
 ## Why the checks moved to the end
 
@@ -55,7 +55,7 @@ misread "I can't go up to $1000" as a higher budget.
 
 In a blind comparison with ChatGPT, Claude and the same model on its own, 23 of Scout's 33 answers were wrong or
 incomplete, and we traced 14 of those to its own rules, fixed wording and page reading
-([error analysis](error-analysis.md#why-it-lost-to-the-same-model-on-its-own)):
+([error analysis](../evaluation/error-analysis.md#why-it-lost-to-the-same-model-on-its-own)):
 
 - A buyer who typed "used is fine" got a yes-or-no question instead of an answer.
 - In 5 of 15 conversations, Scout didn't follow a change the buyer had made.
@@ -67,7 +67,7 @@ the buyer can undo it. On the 18 new conversations that followed, it kept up wit
 ## What it changed: one request, two answers
 
 A buyer asked, in Arabizi, which is better in Lebanon, the Lenovo LOQ 15 or the ASUS TUF A15: new, at most $1,000, with
-both prices. This is request S18 of the [final evaluation](../acceptance/scout/agentic-experiment/stage-2/RESULTS.md).
+both prices. This is request S18 of the [final evaluation](../../acceptance/scout/agentic-experiment/stage-2/RESULTS.md).
 
 | | The same model on its own | TechScout |
 | --- | --- | --- |
@@ -81,11 +81,11 @@ the first check, so here the model kept to the rule by itself; code didn't have 
 
 **It also shows the cost.** The model on its own found a suitable Lenovo at $840 that TechScout missed. That is the
 pattern of the whole evaluation: TechScout made a wrong claim on 1 of 30 requests against 7 for the same model alone, but
-giving more complete answers was not shown ([strict results](../acceptance/scout/agentic-experiment/stage-2/strict.md)).
+giving more complete answers was not shown ([strict results](../../acceptance/scout/agentic-experiment/stage-2/strict.md)).
 The two also differed in tools and effort, so the gap belongs to the whole design, not to the checks alone.
 
-Transcripts: [the model on its own](../acceptance/scout/agentic-experiment/stage-2/transcripts/codex_sol/S18-1.json) and
-[TechScout](../acceptance/scout/agentic-experiment/stage-2/transcripts/agentic/S18.json).
+Transcripts: [the model on its own](../../acceptance/scout/agentic-experiment/stage-2/transcripts/codex_sol/S18-1.json) and
+[TechScout](../../acceptance/scout/agentic-experiment/stage-2/transcripts/agentic/S18.json).
 
 ## Where the checks fall short
 
@@ -95,7 +95,7 @@ Transcripts: [the model on its own](../acceptance/scout/agentic-experiment/stage
   at another shop. It passed because $950 was the checked price of a different laptop.
 - **They don't confirm the exact variant.** Storage size or colour can be wrong while the price is on the page.
 - **Condition is the weakest point.** All four unsafe answers in the two rounds of blind tests turned on what a page
-  says about condition ([error analysis](error-analysis.md#the-four-answers-that-werent-safe)).
+  says about condition ([error analysis](../evaluation/error-analysis.md#the-four-answers-that-werent-safe)).
 - **Checks on free text can be wrong both ways.** In one test, an earlier stock check read hidden text on a shop's page, and the
   answer said an available item was sold out. Checks work best on facts with a clear source, such as a price or a stock field.
 

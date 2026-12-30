@@ -74,6 +74,6 @@ confirmation before relaxing a limit. We compared it with the same model using o
 in longer conversations (12 of 15 against 9 of 15) but worse ones to single questions (11 of 18 against 18 of 20), and
 its failures traced back to those rules. This engine lets the model work freely and checks the result instead.
 
-More: [design](../../docs/agentic-design.md) · [design history](../../docs/design-history.md) ·
+More: [design](../../docs/design/model-and-code.md) · [design history](../../docs/design/history.md) ·
 [evaluation](../../acceptance/scout/agentic-experiment/stage-2/RESULTS.md) ·
-[security](../../docs/threat-model.md) · [tool details](../../docs/tool-contracts.md)
+[security](../../docs/design/security.md) · [tool details](../../docs/design/tools.md)

@@ -1,4 +1,4 @@
-"""Deploy the hosted scout demo to its AWS server (#331, #396). Runbook: docs/deployment.md.
+"""Deploy the hosted scout demo to its AWS server (#331, #396). Runbook: docs/operations/deployment.md.
 
     python ops/aws-demo/deploy.py secrets <file>   # store the demo's secrets in Parameter Store
     python ops/aws-demo/deploy.py push             # build the image and push it to ECR
@@ -40,7 +40,7 @@ DEMO_URL = os.environ.get('TECHSCOUT_DEMO_URL') or 'https://demo.example'
 ALLOWED = {
     'OPENROUTER_API_KEY', 'TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT',
     'TECHSCOUT_CATALOG_URL', 'TECHSCOUT_DEMO_PASSCODE', 'TECHSCOUT_CATALOG_MAX_AGE_HOURS',
-    # The team console (docs/admin-console.md): all three or none.
+    # The team console (docs/operations/team-console.md): all three or none.
     'TECHSCOUT_ADMIN_LOGINS', 'TECHSCOUT_GITHUB_APP_CLIENT_ID', 'TECHSCOUT_GITHUB_APP_CLIENT_SECRET',
 }
 # Without the ledger login every search is refused (fail-closed); a deploy without it only proves the page.

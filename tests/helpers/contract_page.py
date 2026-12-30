@@ -1,10 +1,10 @@
-"""The marked tables of docs/tool-contracts.md."""
+"""The marked tables of docs/design/tools.md."""
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
 
-DOC = ROOT / 'docs' / 'tool-contracts.md'
+DOC = ROOT / 'docs' / 'design' / 'tools.md'
 
 
 def section(name: str) -> str:

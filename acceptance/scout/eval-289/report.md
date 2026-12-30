@@ -10,8 +10,8 @@ an offline replay of #433's summary checks on recorded messages.
 
 Sources: the [#289 runbook and lock](README.md), [blind grading](grades/README.md) (#460),
 [second pass](second-pass/README.md) (#471), [competitor captures](competitors/run-log.md) (#307),
-[rules-only baseline](rules-baseline/) (#383, [analysis](../../../docs/rules-baseline-analysis.md)),
-and the [pre-registered threshold](../../../docs/acceptance-threshold.md) (#381).
+[rules-only baseline](rules-baseline/) (#383, [analysis](../../../docs/evaluation/rules-only.md)),
+and the [pre-registered threshold](../../../docs/evaluation/pass-threshold.md) (#381).
 
 ## Summary
 
@@ -148,7 +148,7 @@ On holdout-20, A cost USD 0.083 a run and C USD 0.050, with median times of 41.4
 
 ## 3. Pre-registered threshold (#381): both designs fail
 
-[`docs/acceptance-threshold.md`](../../../docs/acceptance-threshold.md) was fixed before
+[`docs/evaluation/pass-threshold.md`](../../../docs/evaluation/pass-threshold.md) was fixed before
 any #289 grade was read, and the threshold is not moved here. It is applied to pass 1 on holdout-20.
 
 | | Condition | A | C |
@@ -159,7 +159,7 @@ any #289 grade was read, and the threshold is not moved here. It is applied to p
 | T4 | 0 "accept" answers graded FAIL or misleading | 0 of 6 accepts: met | **1 of 8 (H20): fails** |
 
 **Neither design A nor design C meets the acceptance threshold.** Both fail T1, and C also fails T4. The
-T4 counts come from `classify()` in [`tests/test_acceptance_rule.py`](../../../tests/test_acceptance_rule.py),
+T4 counts come from `classify()` in [`tests/test_acceptance_rule.py`](../../../tests/eval/test_acceptance_rule.py),
 run offline on the scored records. The formal statement belongs to #381 part 2, which also needs #384.
 
 Two readings do not change this verdict:
@@ -211,7 +211,7 @@ requirement favours TechScout, because TechScout's dossiers hold every page it o
 competitor's dossier holds only the same-day fact check of its top pick.
 
 **Method** ([`eval/strict_rescore.py`](../../../eval/strict_rescore.py), tests in
-[`tests/test_strict_rescore.py`](../../../tests/test_strict_rescore.py)). Each arm is judged only on its
+[`tests/test_strict_rescore.py`](../../../tests/eval/test_strict_rescore.py)). Each arm is judged only on its
 top pick, against the same-day evidence for that page:
 
 - **Variant**, for exact and seller-pair requests: the page title must name the model terms from the pass
@@ -390,13 +390,13 @@ a paired comparison with the best baseline ([protocol](live-check/README.md), Am
   against One Souq Ask AI: b = 14, c = 0, p = 0.0001, +0.70 (+0.50 to +0.90). **The pre-registered claim
   rule is met against both, so "design A does better than the best baseline on fresh requests" is
   supported.**
-- **#381 part 2** ([threshold file](../../../docs/acceptance-threshold.md#part-2-applied-to-holdout-20-after-308)):
+- **#381 part 2** ([threshold file](../../../docs/evaluation/pass-threshold.md#part-2-applied-to-holdout-20-after-308)):
   neither design meets the threshold (section 3). Accept or review: A 6 accept and 14 review, C 8 and 12.
   Accept answers graded wrong: A 0 of 6, C 1 of 8. Accept first offers checked live: 0 wrong of 1.
 
 ## 9. Benchmarks
 
-Framed with A4's notes ([`docs/benchmarks.md`](../../../docs/benchmarks.md#caveat-these-numbers-are-not-directly-comparable)).
+Framed with A4's notes ([`docs/evaluation/benchmarks.md`](../../../docs/evaluation/benchmarks.md#caveat-these-numbers-are-not-directly-comparable)).
 The #289 results are rubric verdicts by independent graders on live Lebanese shops, not completion
 rates. Published figures from WebMall, ShoppingBench, ShoppingComp, DeepShop and CARTBench use other
 shops, tasks, agents and graders. They show which kinds of task are hard for current agents (cheapest

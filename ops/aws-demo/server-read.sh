@@ -1,6 +1,6 @@
 #!/bin/bash
 # Runs ON the demo server, sent by app/catalogue/server_reads.py through AWS Systems Manager (#532). Never run it
-# locally. Runbook: docs/deployment.md.
+# locally. Runbook: docs/operations/deployment.md.
 #   server-read.sh start <job-id> <seconds> <spec>   start one shop-read job in the background
 #   server-read.sh status <job-id>                   running | done <exit code> <archive bytes> | none
 #   server-read.sh chunk <job-id> <n>                piece n of the job's output archive, base64

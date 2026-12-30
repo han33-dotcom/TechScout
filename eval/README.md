@@ -18,9 +18,9 @@ the model "Sol 6.2"; it is GPT-6.2 Sol.
 captures) or made-up data. They make no model call and open no network connection. The others need one or more of:
 
 - **OpenRouter**: `OPENROUTER_API_KEY` and an inference file (`var/inference.json` or `TECHSCOUT_INFERENCE_CONFIG`)
-  for model calls ([spending](../docs/spending.md#calling-a-model));
+  for model calls ([spending](../docs/operations/spending.md#calling-a-model));
 - **ledger**: the shared spend ledger settings (`TECHSCOUT_ACCOUNTING_URL`), where every paid call is booked
-  ([spending](../docs/spending.md));
+  ([spending](../docs/operations/spending.md));
 - **catalogue database**: `TECHSCOUT_CATALOG_URL`, for the shop directory and the catalogue snapshots;
 - **live shops**: the script opens retailer pages on the internet.
 
@@ -46,7 +46,7 @@ The most useful scripts. The first six run offline from committed files.
 | [`apply_381_384.py`](apply_381_384.py): the pre-registered threshold ([#381](https://github.com/han33-dotcom/TechScout/issues/381)) and live-check comparison ([#384](https://github.com/han33-dotcom/TechScout/issues/384)) | `python eval/apply_381_384.py --check acceptance/scout/eval-289/threshold-381-384` (or no argument to print the tables) | no |
 | [`second_pass_tables_308.py`](second_pass_tables_308.py): holdout pass 1 against the repeat pass ([#308](https://github.com/han33-dotcom/TechScout/issues/308)) | `python eval/second_pass_tables_308.py --out <dir>` | no |
 | [`strict_rescore.py`](strict_rescore.py): post hoc strict re-score of the holdout pool ([#308](https://github.com/han33-dotcom/TechScout/issues/308)) | `python eval/strict_rescore.py --out <dir>` | no |
-| [`reproduce.py`](reproduce.py): rebuild every headline table and compare it with the committed file, tolerance 0; `--failure` runs Failure Matrix rows A3 and H1 ([#394](https://github.com/han33-dotcom/TechScout/issues/394), [REPRODUCE.md](../docs/reproduce.md)) | `python eval/reproduce.py` | no |
+| [`reproduce.py`](reproduce.py): rebuild every headline table and compare it with the committed file, tolerance 0; `--failure` runs Failure Matrix rows A3 and H1 ([#394](https://github.com/han33-dotcom/TechScout/issues/394), [REPRODUCE.md](../docs/evaluation/reproduce.md)) | `python eval/reproduce.py` | no |
 | [`constraint_388.py`](constraint_388.py): latency, usage and cost per PASS ([#388](https://github.com/han33-dotcom/TechScout/issues/388)) | `python eval/constraint_388.py --out <dir>` | no |
 | [`grade_blind.py`](grade_blind.py): blind grading by two model graders and a tie-break ([#309](https://github.com/han33-dotcom/TechScout/issues/309)) | cost estimate, offline: `python eval/grade_blind.py estimate --runs acceptance/scout/after-fixes-481/runs/sol62.jsonl.gz --requests acceptance/scout/after-fixes-481/new-set.json --expectations acceptance/scout/after-fixes-481/new-set-expectations.json`; grading: the same with `grade ... --out <dir> --max-usd 6` | `estimate`: no; `grade`: OpenRouter, ledger |
 
@@ -90,7 +90,7 @@ the repository or the script produced no result.
 | Script | What it does | Result it produced | Keys needed | Status |
 | --- | --- | --- | --- | --- |
 | [`rules_baseline.py`](rules_baseline.py) | Rules only: keyword match on the pinned catalogue snapshot, then the cheapest listing, written as captures for blind grading. | [eval-289/rules-baseline](../acceptance/scout/eval-289/rules-baseline/) | `run`: catalogue database (for the pinned snapshot); `validate`: no | one-off for [#383](https://github.com/han33-dotcom/TechScout/issues/383) |
-| [`rules_baseline_analysis.py`](rules_baseline_analysis.py) | Counts the rules-only verdicts per request type. | [docs/rules-baseline-analysis.md](../docs/rules-baseline-analysis.md) | no | one-off for [#383](https://github.com/han33-dotcom/TechScout/issues/383) |
+| [`rules_baseline_analysis.py`](rules_baseline_analysis.py) | Counts the rules-only verdicts per request type. | [docs/evaluation/rules-only.md](../docs/evaluation/rules-only.md) | no | one-off for [#383](https://github.com/han33-dotcom/TechScout/issues/383) |
 | [`control_611.py`](control_611.py) | Same model alone: GPT-6.2 Sol with web search, one fixed line and the buyer's words, nothing of TechScout. | Same model alone arm in [comparison-610/grades](../acceptance/scout/comparison-610/grades/README.md) | yes: OpenRouter, ledger (`plan`, `status`: no) | one-off for [#611](https://github.com/han33-dotcom/TechScout/issues/611) |
 | [`cli_runs_613.py`](cli_runs_613.py) | Runs the ChatGPT (strongest) and Claude (strongest) arms through the Codex and Claude Code command-line apps. | ChatGPT and Claude arms in [comparison-610/grades](../acceptance/scout/comparison-610/grades/README.md) | yes: Codex and Claude Code apps signed in to a team member's plans; no API key (`plan`, `rules-check`: no) | one-off for [#613](https://github.com/han33-dotcom/TechScout/issues/613) |
 | [`cli_arms_613.py`](cli_arms_613.py) | Library: sends one message to Codex or Claude Code in isolation and checks the reported setup. No command line. | used by `cli_runs_613.py` | as `cli_runs_613.py` | one-off for [#613](https://github.com/han33-dotcom/TechScout/issues/613) |
@@ -116,13 +116,13 @@ the repository or the script produced no result.
 | [`grade_corrections.py`](grade_corrections.py) | Reads saved grades with their published corrections applied (`corrections.json` beside `grades.json`); the grades file itself is never edited. | the stage 2 tables | no | current |
 | [`agentic_strict_table.py`](agentic_strict_table.py) | Strict PASS / PARTIAL / FAIL beside safe, per arm, both ways of counting, with Wilson ranges, and the Amendment 7 test run on strict PASS (not the pre-registered measure). No call is made. | [stage-1/strict.md](../acceptance/scout/agentic-experiment/stage-1/strict.md), [stage-2/strict.md](../acceptance/scout/agentic-experiment/stage-2/strict.md) | no | one-off for [#614](https://github.com/han33-dotcom/TechScout/issues/614) |
 | [`agentic_cost.py`](agentic_cost.py) | Seconds per reply for every arm, and the Agentic engine's USD per item and per safe answer, counting every attempt. No call is made. | [cost.md](../acceptance/scout/agentic-experiment/cost.md) | no | one-off for [#614](https://github.com/han33-dotcom/TechScout/issues/614) |
-| [`agentic_trace.py`](agentic_trace.py) | Prints one answer of the evaluation as a trace: turns with transcript line numbers, sends, code's check rounds, cost and grade. No call is made. | the Agentic engine traces in [traces.md](../docs/traces.md) | no | one-off for [#614](https://github.com/han33-dotcom/TechScout/issues/614) |
+| [`agentic_trace.py`](agentic_trace.py) | Prints one answer of the evaluation as a trace: turns with transcript line numbers, sends, code's check rounds, cost and grade. No call is made. | the Agentic engine traces in [traces.md](../docs/evaluation/traces.md) | no | one-off for [#614](https://github.com/han33-dotcom/TechScout/issues/614) |
 
 ### Catalogue and data checks
 
 | Script | What it does | Result it produced | Keys needed | Status |
 | --- | --- | --- | --- | --- |
-| [`price_spread.py`](price_spread.py) | Price spread across Lebanese shops for the same product, from a pinned catalogue snapshot. | [docs/price-spread](../docs/price-spread/20261130T105604Z-20de33.md) | yes: catalogue database (to fetch the pinned snapshot) | one-off for [#380](https://github.com/han33-dotcom/TechScout/issues/380) |
+| [`price_spread.py`](price_spread.py) | Price spread across Lebanese shops for the same product, from a pinned catalogue snapshot. | [docs/evaluation/price-study](../docs/evaluation/price-study/20261130T105604Z-20de33.md) | yes: catalogue database (to fetch the pinned snapshot) | one-off for [#380](https://github.com/han33-dotcom/TechScout/issues/380) |
 
 ### Other
 

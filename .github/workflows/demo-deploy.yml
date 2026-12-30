@@ -1,7 +1,7 @@
 name: Deploy demo
 
 # Deploys the hosted scout demo (#331, #396) from main.
-# Rules (docs/deployment.md):
+# Rules (docs/operations/deployment.md):
 # - Automatic only after CI passes on a push to main that changes what the demo runs.
 # - A file ops/aws-demo/FROZEN on main stops automatic deploys (presentation, grading, evaluation lock);
 #   manual runs still go, so a fix or rollback is always possible.
@@ -13,7 +13,7 @@ name: Deploy demo
 #   deploy script on the demo server, nothing else.
 
 on:
-  # Off since 28 Dec 2026: the product is shut down (docs/deployment.md). Manual runs only.
+  # Off since 28 Dec 2026: the product is shut down (docs/operations/deployment.md). Manual runs only.
   # workflow_run:
   #   workflows: [CI]
   #   types: [completed]
