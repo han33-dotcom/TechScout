@@ -156,6 +156,10 @@ def build_stage2_results(out: Path) -> None:
     (out / 'results-lines.md').write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
 
 
+def build_answers(out: Path) -> None:
+    _run('-m', 'eval.answer_pages', '--out', str(out))
+
+
 def build_live_check(out: Path) -> None:
     """#384: re-apply the pre-registered outcome rules (price_outcome, primary_outcome in eval/live_check_sample.py) to
     the transcribed page fields (results.csv) and the run's claims (claims.json), check them against outcomes.csv, and
@@ -237,6 +241,10 @@ CHECKS = [
           'eval.agentic_stage2_test.comparisons() and agentic_stage1_table.safe_table() on the stage 2 grades',
           build_stage2_results, [('results-lines.md', f'{AGX}/stage-2/RESULTS.md')],
           lines_only=[f'{AGX}/stage-2/RESULTS.md']),
+    Check('answer-pages', 'Final evaluation: the readable page of each of the 30 questions, and their index',
+          'python -m eval.answer_pages --out DIR', build_answers,
+          [(name, f'{AGX}/answers/{name}') for name in ('README.md', *(f'S{n:02}.md' for n in range(1, 19)),
+                                                        *(f'C{n:02}.md' for n in range(1, 13)))]),
 ]
 BY_NAME = {c.name: c for c in CHECKS}
 

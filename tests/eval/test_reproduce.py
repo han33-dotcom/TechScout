@@ -18,7 +18,7 @@ if str(ROOT) not in sys.path:
 
 from eval import reproduce as rp  # noqa: E402
 
-FAST = ['289-tables', '384-live-check', 'stage-1-table', 'stage-2-table', 'stage-2-results']
+FAST = ['289-tables', '384-live-check', 'stage-1-table', 'stage-2-table', 'stage-2-results', 'answer-pages']
 
 
 def copy_committed(check: rp.Check, root: Path) -> None:

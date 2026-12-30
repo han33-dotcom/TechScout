@@ -104,7 +104,8 @@ gave no answer on 22 of the 30 requests, and TechScout uses LebTech's public pri
 - **The exact variant isn't checked by code** in the final engine, so buyers should still open the link.
 - **The samples are small**, and prices change daily.
 
-Read more: [final report](docs/evaluation/report.md) · [all evaluations](results/README.md) ·
+**[See the 30 questions and every answer](results/5-final-evaluation/answers/README.md)** · [all five tests](results/README.md) ·
+[final report](docs/evaluation/report.md) ·
 [how the design changed](docs/design/history.md)
 
 ## What's inside
