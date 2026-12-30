@@ -226,12 +226,12 @@ state at the real interface ends in a correct result or a recoverable error.
   its URL, UTC time and SHA-256, and the final answer ([how to read them](../acceptance/scout/eval-20/runs/README.md));
   the Agentic engine's transcripts are in each stage folder.
 - **Success and failure traces** connecting request, model decisions, tool calls, code checks and final answer, for
-  Scout ([E09, designs A and B](traces.md)) and the Agentic engine (a success (stage 2 C02) and a failure (S06) in [traces](traces.md), read with [`eval/agentic_trace.py`](../eval/agentic_trace.py); the transcripts keep the conversation and how many times code checked each draft, and the run records next to them keep the order of tool calls and every model call with its time and cost).
+  Scout ([E09, designs A and B](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/traces.md)) and the Agentic engine (a success (stage 2 C02) and a failure (S06) in [traces](traces.md), read with [`eval/agentic_trace.py`](../eval/agentic_trace.py); the transcripts keep the conversation and how many times code checked each draft, and the run records next to them keep the order of tool calls and every model call with its time and cost).
 - **A fault located and retested.** In #272 a USD 5.19 placeholder price for a laptop was accepted as confirmed. The
   trace showed the line where the check let it through; the fix (#283) keeps such a listing visible with the doubt
   named and never confirmed. A replay of the same recorded run through the code before and after the fix shows the
-  change ([locating the fault](traces.md#locating-the-fault-from-the-trace),
-  [replay results](traces.md#results-committed-in-replay-387), `python eval/replay_387.py`).
+  change ([locating the fault](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/traces.md#locating-the-fault-from-the-trace),
+  [replay results](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/traces.md#results-committed-in-replay-387), `python eval/replay_387.py`).
 
 ## 8. Operating constraint and cost
 

@@ -127,7 +127,7 @@ the repository or the script produced no result.
 
 | Script | What it does | Result it produced | Keys needed | Status |
 | --- | --- | --- | --- | --- |
-| [`trace_view.py`](trace_view.py) | Shows one run record as a timeline: model calls, tool calls, pages read, claims and the checker's decisions. | walkthroughs in [docs/traces.md](../docs/traces.md) | no | current |
+| [`trace_view.py`](trace_view.py) | Shows one run record as a timeline: model calls, tool calls, pages read, claims and the checker's decisions. | walkthroughs of the first engine's runs, [at the `v1.0-course` tag](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/traces.md) | no | current |
 
 ## Other files in this folder
 
