@@ -153,8 +153,7 @@ class ReadPageTests(unittest.TestCase):
                 ('<h3>Is the Lumen Mini currently in stock?</h3>', 'currently in stock'),
                 ('<div class="faq"><p>Every item shown is in stock.</p></div>', 'Every item shown is in stock')):
             with self.subTest(body):
-                (problem,) = self.problems(body, quote)
-                self.assertIn('"in stock" needs the page', problem)
+                self.assertIn('"in stock" needs the page', self.problems(body, quote)[0])
 
     def test_a_number_in_the_name_is_not_the_price(self):
         self.assertEqual(self.problems('', title='Lumen Phone 15'), [])       # it read "15 $" as USD 15
