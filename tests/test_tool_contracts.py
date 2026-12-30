@@ -139,6 +139,13 @@ class ToolResultFieldTests(unittest.TestCase):
         empty = self.tools.search('x', None)
         self.assertEqual((empty['error'], set(empty)), ('empty_query', {'error', 'reason'}))
         self.assertIn('empty_query', documented_codes)
+        # The shops list devices in English: an Arabic search says so, instead of finding nothing or, from the "16", junk.
+        before = self.tools.web.requests
+        for query in ('آيفون ١٦', 'ايفون 16', 'سماعات sony'):
+            arabic = self.tools.search(query, None)
+            self.assertEqual((arabic['error'], set(arabic)), ('not_in_english', {'error', 'reason'}))
+        self.assertEqual(self.tools.web.requests, before)
+        self.assertIn('not_in_english', documented_codes)
         for url, code in (('https://elsewhere.example/p', 'OUT_OF_DIRECTORY'),
                           ('https://alpha.example/private/page', 'ROBOTS'),
                           ('https://alpha.example/cart', 'DENIED_PATH'),

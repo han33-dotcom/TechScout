@@ -18,6 +18,8 @@ from app.scout.storefronts import NOT_OFFERED, Shopify, ShopifyCatalog, WooComme
 from app.scout.web import FetchError, SafeWeb
 
 PAGE_CHARS = 3500
+# The shops list devices in English: Arabic words match nothing, and a number left over from them matches anything.
+ARABIC = re.compile(r'[\u0600-\u06ff]')
 # A listing title that says the item is not new: such leads are opened after the others.
 USED = re.compile(r'\b(used|pre-?owned|refurb\w*|renewed|open[- ]?box|second[- ]?hand|like[- ]new|grade [abc]|'
                   r'cpo|ex[- ]?demo|demo unit|activated|مستعمل)\b', re.IGNORECASE)
@@ -44,6 +46,9 @@ class Tools:
         query = ' '.join(query.split())[:120]
         if len(query) < 2:
             return dict(error='empty_query', reason='write a short product query, e.g. "galaxy s24 ultra 256"')
+        if ARABIC.search(query):
+            return dict(error='not_in_english', reason='nothing was searched: the shops list products in English, so '
+                        'write the brand, model or product type in English, e.g. "iphone 16" or "sony headphones"')
         report = self.search_engine.search(query, shop_ids=shop_ids, deadline=self.deadline)
         hits = report.hits[:15]
         self.remember(report.products)

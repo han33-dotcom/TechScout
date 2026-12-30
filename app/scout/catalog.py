@@ -148,10 +148,14 @@ STOP = {'the', 'a', 'an', 'and', 'or', 'for', 'with', 'new', 'of', 'in', 'to', '
 
 # "256 GB" and "256GB" are one word ("256gb"), however a shop or buyer spaces the unit.
 UNIT_GAP = re.compile(r'(\d)\s+(gb|tb|mb)\b')
+# "S25+" and "Pro+" are "S25 Plus" and "Pro Plus", but the plus in "8GB+256GB" or "8+ 256GB" only joins memory and storage.
+MEMORY_PLUS = re.compile(r'\b(\d+(?:gb|tb|mb)|(?:4|6|8|12|16|24|32)(?=\+\s*\d))\+')
+MODEL_PLUS = re.compile(r'(?<=[a-z0-9])\+(?![a-z0-9])')
 
 
 def tokens(text: str) -> list[str]:
-    return TOKEN.findall(UNIT_GAP.sub(r'\1\2', (text or '').lower()))
+    text = UNIT_GAP.sub(r'\1\2', (text or '').lower())
+    return TOKEN.findall(MODEL_PLUS.sub(' plus ', MEMORY_PLUS.sub(r'\1 ', text)))
 
 
 def is_code(part: str) -> bool:

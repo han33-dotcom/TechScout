@@ -15,7 +15,7 @@ import unittest
 import httpx2
 
 from app.scout import web as web_module
-from app.scout.catalog import PreparedIndex, ShopSearch, WordWeights, score
+from app.scout.catalog import PreparedIndex, ShopSearch, WordWeights, score, tokens
 from app.scout.shops import Shop
 from app.scout.web import FetchError, SafeWeb
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # no real var/scout-catalog (#326)
@@ -62,6 +62,22 @@ class RankingTests(unittest.TestCase):
     def test_a_product_no_shop_lists_has_no_strong_match(self):
         strong = [r['title'] for s, r in self.index.best('Dell P2422H', 5, self.weights) if s >= 0.5]
         self.assertEqual(strong, [])
+
+    def test_a_plus_model_is_found_however_the_shop_writes_it(self):
+        titles = ['Samsung Galaxy S25 Edge', 'Samsung Galaxy S25+', 'Samsung Galaxy S25', 'Samsung Galaxy S25 Plus 256GB']
+        index = PreparedIndex([dict(title=t, url=f'https://alpha.example/{n}') for n, t in enumerate(titles)])
+        for query in ('Galaxy S25+', 'galaxy s25 plus', 'S25Plus'):
+            with self.subTest(query):
+                self.assertEqual({r['title'] for _, r in index.best(query, 2)}, {titles[1], titles[3]})
+        self.assertEqual(index.best('Galaxy S25', 1)[0][1]['title'], titles[2])
+
+    def test_a_plus_between_memory_and_storage_is_not_a_model(self):
+        for text, words in (('Pro+ 5G', ['pro', 'plus', '5g']), ('S25+ 256GB', ['s25', 'plus', '256gb']),
+                            ('Note 14+ 256GB', ['note', '14', 'plus', '256gb']), ('iPhone 8+', ['iphone', '8', 'plus']),
+                            ('8GB+256GB', ['8gb', '256gb']), ('12 GB + 256 GB', ['12gb', '256gb']),
+                            ('8GB+ 256GB', ['8gb', '256gb']), ('8+128GB', ['8', '128gb']), ('8+ 256GB', ['8', '256gb'])):
+            with self.subTest(text):
+                self.assertEqual(tokens(text), words)
 
     def test_scores_stay_between_zero_and_one(self):
         empty = WordWeights([])

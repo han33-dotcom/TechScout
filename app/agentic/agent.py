@@ -95,7 +95,8 @@ FUNCTIONS = [
                  op=dict(type='string', enum=['set', 'add', 'remove', 'undo']),
                  value=dict(type=['string', 'number', 'null']),
                  quote=dict(type='string')), required=['field', 'value', 'quote']))), required=['changes'])),
-    dict(name='search_catalogue', description="Search the reviewed Lebanese shops' catalogue. Returns leads.",
+    dict(name='search_catalogue', description="Search the reviewed Lebanese shops' catalogue. Write the query in English, "
+         'as shops name products. Returns leads.',
          parameters=dict(type='object', properties=dict(query=dict(type='string')), required=['query'])),
     dict(name='search_lebtech', description='LebTech: products across 160+ Lebanese shops with their lowest price and '
          'shop count. Leads only.', parameters=dict(type='object', properties=dict(
