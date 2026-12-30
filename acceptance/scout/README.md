@@ -53,7 +53,6 @@ In the older files, Scout Loop is design A and Scout Orchestrator is design C.
 | Folder | What it is | Result in one line | Status |
 | --- | --- | --- | --- |
 | [requests/](requests/README.md) | The request files of every set. The expectations are kept in separate `*-expectations.json` files | — | development |
-| [reader-583/](reader-583/README.md) | Reader messages, development conversations and the pass rules for the conversation tests ([#583](https://github.com/han33-dotcom/TechScout/issues/583)), with the development runs in [development-mixed/](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/acceptance/scout/reader-583/development-mixed/README.md), [development-conversations-runs/](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/acceptance/scout/reader-583/development-conversations-runs) and [development-runs.md](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/acceptance/scout/reader-583/development-runs.md) | Reader development run 3 on the visible half: 60 / 60 | development |
 
 [rubric-v2.md](rubric-v2.md) is the graders' rubric from the holdout evaluation on;
 [rubric-comparison.md](rubric-comparison.md) is the rubric of the sealed comparison.

@@ -35,10 +35,12 @@ compared with the original grades in [../grades.json](../grades.json). Graded on
 
 ## Passes
 
+The files of the first two passes are at the `v1.0-course` tag; only the last one counts.
+
 | Pass | Rubric | Verdict kappa | Misleading kappa | Files |
 |---|---|---:|---:|---|
-| 1 | v2, first wording | 0.450 (62.9 %) | 0.294 (81.9 %) | [pass1/](pass1/) (114 of 120 final; 6 tie-breaks stopped by the run's USD ceiling) |
-| 2 | v2, revision 2 wording | 0.685 (79.8 %) | 0.647 (92.4 %) | [pass2-before-attribute-fix/](pass2-before-attribute-fix/) |
+| 1 | v2, first wording | 0.450 (62.9 %) | 0.294 (81.9 %) | [pass1/](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/acceptance/scout/eval-20/regrade-blind/pass1) (114 of 120 final; 6 tie-breaks stopped by the run's USD ceiling) |
+| 2 | v2, revision 2 wording | 0.685 (79.8 %) | 0.647 (92.4 %) | [pass2-before-attribute-fix/](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/acceptance/scout/eval-20/regrade-blind/pass2-before-attribute-fix) |
 | 2, attribute fix | same | **0.738 (83.3 %)** | **0.648 (92.5 %)** | this folder (final) |
 
 - **Pass 1 to pass 2.** Kappa was under 0.6, so the rubric wording was tightened once, with no pass rule
