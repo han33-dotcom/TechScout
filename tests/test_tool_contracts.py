@@ -15,7 +15,7 @@ import re
 import unittest
 
 from app.scout import catalog, web as web_mod
-from app.scout.catalog import CATALOG_MAX_AGE, LIVE_REASONS, SearchReport, ShopSearch
+from app.scout.catalog import CATALOG_MAX_AGE, SearchReport, ShopSearch
 from app.scout.evidence import Evidence
 from app.scout.tools import PAGE_CHARS, Tools
 from app.scout.web import FetchError, SafeWeb
@@ -88,7 +88,8 @@ class ContractNamesTests(unittest.TestCase):
         self.assertEqual(names('fields:SearchReport'), {f.name for f in dataclasses.fields(SearchReport)})
 
     def test_freshness_values_match(self):
-        self.assertEqual(names('freshness'), set(LIVE_REASONS))
+        said = set(re.findall(r"return '([a-z]+)'", inspect.getsource(ShopSearch.freshness)))
+        self.assertEqual(names('freshness'), said)
 
     def test_limits_quoted_on_the_page_match_the_code(self):
         text = DOC.read_text(encoding='utf-8')
@@ -139,6 +140,13 @@ class ToolResultFieldTests(unittest.TestCase):
         empty = self.tools.search('x', None)
         self.assertEqual((empty['error'], set(empty)), ('empty_query', {'error', 'reason'}))
         self.assertIn('empty_query', documented_codes)
+        # The shops list devices in English: an Arabic search says so, instead of finding nothing or, from the "16", junk.
+        before = self.tools.web.requests
+        for query in ('آيفون ١٦', 'ايفون 16', 'سماعات sony'):
+            arabic = self.tools.search(query, None)
+            self.assertEqual((arabic['error'], set(arabic)), ('not_in_english', {'error', 'reason'}))
+        self.assertEqual(self.tools.web.requests, before)
+        self.assertIn('not_in_english', documented_codes)
         for url, code in (('https://elsewhere.example/p', 'OUT_OF_DIRECTORY'),
                           ('https://alpha.example/private/page', 'ROBOTS'),
                           ('https://alpha.example/cart', 'DENIED_PATH'),

@@ -196,13 +196,13 @@ class PreparedIndexTests(unittest.TestCase):
 class SlowShopTests(unittest.TestCase):
     def test_a_slow_shop_is_dropped_not_waited_for(self):
         search = catalog.ShopSearch(web(), [ALPHA, BETA])
-        real = search._one
+        real = search._live
 
         def slow(shop, *args):
             if shop.shop_id == 'beta':
                 time.sleep(2)
             return real(shop, *args)
-        search._one = slow
+        search._live = slow
         started = time.monotonic()
         with mock.patch.object(catalog, 'SEARCH_SECONDS', 0.5):
             report = search.search('sony wh-ch520')

@@ -206,7 +206,6 @@ class ShopifyTests(Harness):
         web = self.web(self.handler(2))
         self.refresh(web, self.SHOP, mode='catch-up')
         search = ShopSearch(web, [self.SHOP], cache_dir=self.dir)
-        search.agent_interface = False
         hits = search._indexed(self.SHOP, 'galaxy s24 2-1', 3)
         self.assertEqual((hits[0].title, hits[0].price, hits[0].available), ('Galaxy S24 2-1', Decimal('650.00'), True))
 

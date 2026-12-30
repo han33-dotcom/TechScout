@@ -41,7 +41,7 @@ the calls of one reply together, six threads at most, and sends each result back
 | Tool | Required | Optional | Returns | Errors |
 | --- | --- | --- | --- | --- |
 | `update_list` | `changes` | | `results` (per change: `field`, `applied`, `reason`) and the new `list`. Each change has `field` (one of `listing.FIELDS`), `op` (`set`, `add`, `remove`, or `undo`, which restores the field's value from before its last change), `value` and `quote`. At most 10 changes a call. | A change is refused, with its reason, when its quote is not in the buyer's current message word for word, a number in the value is not in the quote, the amount is in Lebanese pounds (never converted), the field or condition is unknown, or the text is too long. The list is unchanged for that change. |
-| `search_catalogue` | `query` | | The catalogue search of the reviewed shops ([`Tools.search`](#toolssearch)): `hits` with shop, title, price, stock and URL, as leads. Every page is opened with `open_page`. | `empty_query` for a query under 2 characters. Shops that fail are listed in `failed_shops`. |
+| `search_catalogue` | `query` | | The catalogue search of the reviewed shops ([`Tools.search`](#toolssearch)): `hits` with shop, title, price, stock and URL, as leads. Every page is opened with `open_page`. | `empty_query` for a query under 2 characters, `not_in_english` for one with Arabic letters. Shops that fail are listed in `failed_shops`. |
 | `search_lebtech` | `query` | `category`, `max_price_usd` | LebTech's `search_products`, market `LB`: `source`, `result` (text, at most 7,000 characters), `cut`. Leads only. | `write a short product query`, `category must be one of ...`, `lebtech_unavailable` (with the exception type), `lebtech_error`, `lebtech_tool_error`. Over the turn's LebTech limit: `LebTech limit reached for this turn`. |
 | `get_product_prices` | `product` | | LebTech: every shop with this exact product in stock, cheapest first, with each shop's own link. Same shape as `search_lebtech`. | As `search_lebtech`. |
 | `cheapest_in_category` | `category` | `max_price_usd`, `brand` | LebTech: the cheapest products in stock in a category. Same shape. | As `search_lebtech`. |
@@ -160,16 +160,15 @@ without structured data.
 opening one of them next needs no wait.
 
 **Validation.** The query has its whitespace collapsed and is cut to 120 characters. A query shorter than two
-characters returns `empty_query` and no request is sent. Trial shops and disabled shops are never searched.
-Each shop is searched in one of four ways (`ShopSearch.source`):
+characters returns `empty_query`, and one with Arabic letters returns `not_in_english`, because the shops list devices
+in English; no request is sent for either. Trial shops and disabled shops are never searched.
+Each shop is searched in one of three ways (`ShopSearch.source`):
 
 - `catalog`: in a fresh daily-catalogue snapshot, with no request to the shop;
 - `live`: asked now;
-- `index`: in an older file, for a shop with no live search;
-- `local`: in a full local catalogue folder (development only).
+- `index`: in an older file, for a shop with no live search.
 
-Live shops that have not answered after 9 seconds (4 seconds when a local catalogue folder is in use), or by
-the run's deadline, are dropped as `SLOW`.
+Live shops that have not answered after 9 seconds, or by the run's deadline, are dropped as `SLOW`.
 Hits are ranked on one scale, and at most 15 are returned.
 
 <!-- fields:search -->
@@ -269,6 +268,7 @@ model reads in the tool result, or what the code does about it.
 | `BUDGET` | catalogue refresh, repair agent | The refresh's or the repair agent's request budget is used up. | Catalogue and repair only. |
 | `EVAL_LOCK` | catalogue refresh booking | An evaluation lock is active, so the catalogue is not refreshed. | Catalogue refresh only. |
 | `empty_query` | `Tools.search` | The query is shorter than two characters. | The code and an example query. |
+| `not_in_english` | `Tools.search` | The query has Arabic letters. | The code and an instruction to write it in English. |
 <!-- /error-codes -->
 
 ## The catalogue the search reads
@@ -316,10 +316,8 @@ snapshot is fresh for 36 hours (`CATALOG_MAX_AGE`; `TECHSCOUT_CATALOG_MAX_AGE_HO
 | `shops_answered` | Shops that answered, from their catalogue file or live. |
 | `failures` | shop_id to error code (a `FetchError` code, `SLOW`, or an exception type name). |
 | `seconds` | Wall time of the search. |
-| `local_s` | Time spent in local catalogue lookups. |
-| `slowest` | The three slowest live shops, with their seconds. |
 | `products` | Full products a live shop returned with its answer. `open` uses them without a second request. |
-| `sources` | shop_id to `catalog`, `live`, `index` or `local`. |
+| `sources` | shop_id to `catalog`, `live` or `index`. |
 | `no_fresh` | shop_id to `missing` or `stale`, for shops that had no fresh snapshot. |
 <!-- /fields -->
 
