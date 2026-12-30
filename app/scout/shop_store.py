@@ -61,8 +61,7 @@ WRITE_ENV = 'TECHSCOUT_SHOPS_WRITER_URL'   # the shop_writer login, only in work
 
 STATUSES = ('candidate', 'trial', 'live', 'disabled', 'rejected', 'blocked')
 DIRECTORY = ('trial', 'live', 'disabled')   # what the scout's directory lists, as the file did
-# Status moves. A move to the same status is a field or flag change. ``import`` may set any status: it
-# mirrors the repository file before the cut-over.
+# Status moves. A move to the same status is a field or flag change.
 ALLOWED: dict[str | None, frozenset[str]] = {
     None: frozenset({'candidate', 'trial', 'rejected', 'blocked'}),
     'candidate': frozenset({'trial', 'rejected', 'blocked'}),
