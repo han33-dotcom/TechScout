@@ -529,8 +529,8 @@ class QueueTests(ApiCase):
 
     def test_a_bug_in_one_turn_never_stops_the_worker(self):
         with mock.patch.object(api, '_check_output', side_effect=RuntimeError('a bug')):
-            cid, key = self.start()
             with self.assertLogs('app.scout.conversation_api', level='ERROR'):
+                cid, key = self.start()
                 self.assertEqual(self.wait(cid, key)['messages'][-1]['text'], api.SEARCH_FAILED)
         other, k = self.start('a phone', 'c2')
         self.assertEqual(self.wait(other, k)['messages'][-1]['text'], 'reply to turn 1')

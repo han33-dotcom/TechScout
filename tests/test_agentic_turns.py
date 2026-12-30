@@ -130,8 +130,8 @@ class AgenticConversationTests(ApiCase):
         def broken(meter):
             raise ConnectionError('the catalogue could not be fetched')
         self.use(at.AgenticTurns(shop_access=None, hold=Hold, deps_factory=broken))
-        cid, key = self.start('Phone X')
         with self.assertLogs('app.scout.conversation_api', level='WARNING') as logs:
+            cid, key = self.start('Phone X')
             s = self.wait(cid, key)
         self.assertEqual((s['messages'][-1].get('retry'), s['limits']['spend_left_usd']), (True, '1.50'))
         self.assertIn('the catalogue could not be fetched', ' '.join(logs.output))     # the cause is in the log
