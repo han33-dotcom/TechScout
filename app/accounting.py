@@ -184,7 +184,7 @@ class Ledger:
 
     @classmethod
     def configured(cls):
-        # Deliberately no DATABASE_URL/local fallback: every laptop uses this service.
+        # Deliberately no local fallback: every machine uses the one shared ledger.
         url = os.environ.get('TECHSCOUT_ACCOUNTING_URL', '').strip()
         project = os.environ.get('TECHSCOUT_ACCOUNTING_PROJECT', '').strip()
         if not url or not project:
@@ -210,7 +210,7 @@ class Ledger:
                 clock = func.clock_timestamp() if db.dialect.name == 'postgresql' else func.current_timestamp()
                 now = db.scalar(select(clock))
             if header is None:
-                raise BudgetDenied('Accounting database has not been migrated')
+                raise BudgetDenied('The ledger has no header row; an administrator runs accounting_admin initialize')
             state = read_state(db, header)
             if not initializing and state['project'] != self.project:
                 raise BudgetDenied('Central project has not been provisioned or identifier differs')
@@ -382,7 +382,7 @@ class Ledger:
         if type(international) is not bool or (kind in {'work', 'worker'} and cost):
             raise ValueError('Invalid attempt scope or local-work charge')
         if source is not None and limits is None:
-            raise ValueError('Source requests need the current registry limits')
+            raise ValueError("Source requests need the shop's workload limits")
         if kind == 'retrieval' and not source:
             raise ValueError('Retrieval needs an admitted source')
         values = [int(kind == 'retrieval' or source is not None), int(cost > 0),
@@ -584,9 +584,6 @@ class Job:
         with self.ledger._transaction(readonly=True) as (state, _):
             return state['jobs'].boolean_field(self.run_id, 'cancelled')
 
-    def source_budget(self, registry_path, *, international=False):
-        return SourceBudget(self, registry_path, international)
-
 
 class CatalogueJob:
     """One shop's reads in one catalogue run."""
@@ -598,50 +595,3 @@ class CatalogueJob:
 
     def release(self, tokens):
         return self.ledger.release_booked(self.run_id, tokens, scopes=(self.scope,))
-
-
-class SourceBudget:
-    """SourceGate protocol adapter; each retry/redirect gets its own shared lease."""
-    def __init__(self, job, registry_path, international):
-        self.job, self.registry_path, self.international = job, registry_path, international
-        self.run_id = job.run_id
-
-    def reserve_call(self, source_id, max_seconds):
-        return self.reserve_resource(source_id, None, max_seconds)
-
-    def reserve_resource(self, source_id, url, max_seconds):
-        from app.contracts import SourcePolicy
-        from app.source_registry import get_active_source
-        policy = SourcePolicy.model_validate(get_active_source(source_id, self.registry_path))
-        try:
-            return SourceAttempt(self.job.reserve('retrieval', Charge(Decimal(0)), max_seconds,
-                source=source_id, limits=policy.limits, international=self.international, resource=url))
-        except BudgetDenied:
-            return None
-
-
-class SourceAttempt:
-    def __init__(self, attempt):
-        self.attempt, self.sent = attempt, False
-
-    def still_wanted(self):
-        try:
-            self.attempt.dispatch()
-            self.sent = True
-            return True
-        except BudgetDenied:
-            return False
-
-    def commit(self, elapsed_seconds):
-        # Expired network requests retain the full bound; recovery frees only slots.
-        try:
-            self.attempt.complete(Decimal(0), elapsed_seconds)
-        except BudgetDenied:
-            self.attempt.ledger.recover()
-
-    def release(self):
-        if not self.sent:
-            try:
-                self.attempt.release()
-            except BudgetDenied:
-                self.attempt.ledger.recover()

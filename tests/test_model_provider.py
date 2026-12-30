@@ -10,7 +10,7 @@ import httpx2
 from app.accounting import Ledger
 from app.contracts import Model
 from app.model_provider import OpenAIProvider, JobBudget, load_provider_config
-from test_storage import temporary_storage
+from ledger_database import temporary_storage
 
 
 class Answer(Model):

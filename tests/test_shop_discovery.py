@@ -25,7 +25,7 @@ from app.scout import shops as shop_dir
 from app.scout import web as web_mod
 from app.storage import Storage
 from test_shop_admission import LEB_HOME, Site, make_web
-from test_storage import migrate
+from ledger_database import drop_ledger, empty_ledger
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = disc.load_config()
@@ -318,10 +318,9 @@ class LedgerTests(unittest.TestCase):
     def setUp(self):
         self.tmp = self.enterContext(TemporaryDirectory())
         self.url = os.environ.get('TEST_DATABASE_URL') or f'sqlite:///{Path(self.tmp) / "ledger.db"}'
-        migrate(self.url, 'base')
-        migrate(self.url)
-        self.storage = Storage(self.url, Path(self.tmp) / 'evidence')
-        self.addCleanup(migrate, self.url, 'base')
+        empty_ledger(self.url)
+        self.storage = Storage(self.url)
+        self.addCleanup(drop_ledger, self.url)
         self.addCleanup(self.storage.engine.dispose)
         self.now = datetime(2026, 11, 30, 12, tzinfo=timezone.utc)
         self.ledger = Ledger(self.storage, 'test-campaign', fixture=True, clock=lambda: self.now)

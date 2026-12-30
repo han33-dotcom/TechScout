@@ -28,7 +28,7 @@ from app.scout import overview as ov
 from app.scout import repair
 from app.scout.shops import Shop
 from app.storage import Storage
-from test_storage import migrate
+from ledger_database import drop_ledger, empty_ledger
 
 NOW = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)
 RUN1_AT = datetime(2026, 11, 29, 1, 17, tzinfo=timezone.utc)
@@ -536,10 +536,9 @@ class LedgerCase(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(self.enterContext(TemporaryDirectory()))
         self.url = os.environ.get('TEST_DATABASE_URL') or f'sqlite:///{self.tmp / "ledger.db"}'
-        migrate(self.url, 'base')
-        migrate(self.url)
-        self.storage = Storage(self.url, self.tmp / 'evidence')
-        self.addCleanup(migrate, self.url, 'base')
+        empty_ledger(self.url)
+        self.storage = Storage(self.url)
+        self.addCleanup(drop_ledger, self.url)
         self.addCleanup(self.storage.engine.dispose)
         self.now = RUN1_AT
         self.ledger = Ledger(self.storage, 'test-campaign', fixture=True, clock=lambda: self.now)

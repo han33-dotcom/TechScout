@@ -21,7 +21,6 @@ import httpx2
 
 from app.accounting import FIXTURE_CATALOGUE_CAP, LIMITS, SHOP_LIMITS, BudgetDenied, Charge, Ledger, ShopLimits
 from app.scout.catalog_budget import CATCH_UP_WEEKLY
-from app.contracts import SourceLimits
 from app.scout import catalog_refresh as cr
 from app.scout import web as web_mod
 from app.scout.catalog import main as catalog_main
@@ -29,7 +28,7 @@ from app.scout.shops import Shop
 from app.scout.web import SafeWeb
 from app.storage import Storage
 from test_scout_catalog_refresh import ALLOW, PUBLIC, Clock, jsonld_page
-from test_storage import migrate
+from ledger_database import drop_ledger, empty_ledger
 
 START = datetime(2026, 11, 29, 12, tzinfo=timezone.utc)
 SHOP = Shop('pagey', 'Pagey', 'https://pagey.example', platform='html', currency='USD', provenance='test')
@@ -39,10 +38,9 @@ class LedgerCase(unittest.TestCase):
     def setUp(self):
         self.tmp = self.enterContext(TemporaryDirectory())
         self.url = os.environ.get('TEST_DATABASE_URL') or f'sqlite:///{Path(self.tmp) / "ledger.db"}'
-        migrate(self.url, 'base')
-        migrate(self.url)
-        self.storage = Storage(self.url, Path(self.tmp) / 'evidence')
-        self.addCleanup(migrate, self.url, 'base')
+        empty_ledger(self.url)
+        self.storage = Storage(self.url)
+        self.addCleanup(drop_ledger, self.url)
         self.addCleanup(self.storage.engine.dispose)
         self.now = START
         self.ledger = Ledger(self.storage, 'test-campaign', fixture=True, clock=lambda: self.now)
@@ -149,7 +147,7 @@ class CatalogueLedgerTests(LedgerCase):
         cat.book('pagey', 5, 1, limits=tight)
         # Another client's read of the same shop (any category) sees the catalogue's last-minute reads.
         other = self.ledger.open_job('scout-like', 'bootstrap')
-        regular = SourceLimits(requests_per_minute=6, concurrency=1, max_requests_per_run=100)
+        regular = ShopLimits(requests_per_minute=6, concurrency=1, max_requests_per_run=100)
         attempt = other.reserve('retrieval', Charge(Decimal(0)), 30, source='pagey', limits=regular)
         with self.assertRaisesRegex(BudgetDenied, 'Shared source workload'):
             other.reserve('retrieval', Charge(Decimal(0)), 30, source='pagey', limits=regular)
@@ -175,7 +173,7 @@ class CatalogueLedgerTests(LedgerCase):
         self.assertEqual(self.ledger.snapshot()['attempts'][token]['status'], 'booked')
         with self.assertRaisesRegex(BudgetDenied, 'book'):
             self.ledger.reserve('catalogue:r:pagey', 'retrieval', Charge(Decimal(0)), 1, source='pagey',
-                                limits=SourceLimits(requests_per_minute=9, concurrency=9, max_requests_per_run=9))
+                                limits=ShopLimits(requests_per_minute=9, concurrency=9, max_requests_per_run=9))
         with self.assertRaises(BudgetDenied):
             self.ledger.open_catalogue('catalogue:r:pagey', catch_up=True)   # a job cannot change its scope
         with self.assertRaises(ValueError):

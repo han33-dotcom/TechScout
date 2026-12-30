@@ -910,27 +910,16 @@ class LedgerStops(RepairCase):
 
 
 # ---- the shared ledger ------------------------------------------------------------------------------------
-def migrate(url, revision='head'):
-    from alembic import command
-    from alembic.config import Config
-    config = Config(str(ROOT / 'alembic.ini'))
-    config.attributes['database_url'] = url
-    if revision == 'base':
-        command.downgrade(config, 'base')
-    else:
-        command.upgrade(config, revision)
-
-
 class SharedLedger(RepairCase):
     def setUp(self):
         super().setUp()
         from app.accounting import Ledger
         from app.storage import Storage
+        from ledger_database import drop_ledger, empty_ledger
         url = os.environ.get('TEST_DATABASE_URL') or f'sqlite:///{Path(self.tmp) / "ledger.db"}'
-        migrate(url, 'base')
-        migrate(url)
-        self.addCleanup(migrate, url, 'base')
-        storage = Storage(url, Path(self.tmp) / 'evidence')
+        empty_ledger(url)
+        self.addCleanup(drop_ledger, url)
+        storage = Storage(url)
         self.addCleanup(storage.engine.dispose)
         self.now = NOW
         self.real = Ledger(storage, 'test-campaign', fixture=True, clock=lambda: self.now)

@@ -13,7 +13,7 @@ import unittest
 from app.accounting import BudgetDenied, Charge, Ledger
 from app.storage import Storage
 from eval import control_611 as c
-from test_storage import migrate
+from ledger_database import empty_ledger
 
 CARD = dict(id='C01', language='en', facts={'budget': 'About $9.', 'color': 'Blue.', 'size': 'Small.', 'use': 'Work.'},
             pass_rule='HIDDEN', goal='HIDDEN',
@@ -328,8 +328,8 @@ class Money(Case):
     def test_real_ledger_books_the_reported_cost_or_the_hold(self):
         tmp = Path(self.enterContext(TemporaryDirectory()))
         url = f'sqlite:///{tmp / "ledger.db"}'
-        migrate(url)
-        storage = Storage(url, tmp / 'evidence')
+        empty_ledger(url)
+        storage = Storage(url)
         self.enterContext(Disposing(storage))
         ledger = Ledger(storage, 'test', fixture=True)
         ledger.provision()

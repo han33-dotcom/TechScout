@@ -37,7 +37,7 @@ from app.storage import Storage
 from tests.test_scout import ALPHA, NOW, PUBLIC, handler as alpha_handler
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # no real var/scout-catalog (#326)
 from tests.test_scout_catalog_refresh import ALLOW, Clock, jsonld_page
-from tests.test_storage import migrate
+from tests.ledger_database import drop_ledger, empty_ledger
 
 D = Decimal
 ALPHA_URL = 'https://alpha.example/products/sony-ch520'
@@ -116,10 +116,9 @@ class LedgerCase(unittest.TestCase):
         self.addCleanup(web_mod._SLOWED.clear)
         self.tmp = self.enterContext(TemporaryDirectory())
         self.url = os.environ.get('TEST_DATABASE_URL') or f'sqlite:///{Path(self.tmp) / "ledger.db"}'
-        migrate(self.url, 'base')
-        migrate(self.url)
-        self.storage = Storage(self.url, Path(self.tmp) / 'evidence')
-        self.addCleanup(migrate, self.url, 'base')
+        empty_ledger(self.url)
+        self.storage = Storage(self.url)
+        self.addCleanup(drop_ledger, self.url)
         self.addCleanup(self.storage.engine.dispose)
         self.ledger = Ledger(self.storage, 'failure-matrix', fixture=True)
         self.ledger.provision()

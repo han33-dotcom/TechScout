@@ -1,22 +1,17 @@
-# Shared accounting and bounded research
+# Shared spending ledger
 
-The v1 `RunBudget` remains the local cap/tracing contract. Production default run
-wiring wraps it in `AccountedRunBudget`; source attempts and model charges must
-also pass the durable campaign ledger. Live embeddings require a ledger job.
-Full-product role/provider clients use `Job.reserve` directly. Fake clients can
-use the same interface without credentials or network calls.
+Every paid model call, paid search and catalogue page read is reserved in one shared ledger
+([`app/accounting.py`](../app/accounting.py)) before it is sent, and settled after. Without the ledger nothing is sent.
 
 ## Configuration and ownership
 
-All participating API processes, collection workers and developer laptops must point
+Every process and developer laptop must point
 `TECHSCOUT_ACCOUNTING_URL` at **one authoritative PostgreSQL database**, with
-`TECHSCOUT_ACCOUNTING_PROJECT=techscout-december-2026`. This URL is distinct from
-the local corpus/database URL and has no local fallback. Apply repository migrations
-to that database, then an administrator explicitly runs:
+`TECHSCOUT_ACCOUNTING_PROJECT=techscout-december-2026`. It has
+no local fallback. An administrator creates the two tables and the project with:
 
-```python
-from app.accounting import Ledger
-Ledger.configured().provision()
+```text
+python -m app.accounting_admin initialize
 ```
 
 Provisioning the same identifier is idempotent; a different identifier is refused.
@@ -32,10 +27,6 @@ Hasan and Ahmad. [Deployment record #248](https://github.com/han33-dotcom/TechSc
 tracks which endpoint is active and the verified switch. Load the current
 endpoint from your own user settings.
 
-For a dedicated ledger, an administrator runs `python -m app.accounting_admin initialize`.
-This creates or migrates just the accounting tables. A full application database
-receives the same storage format through Alembic revision 0012.
-
 Storage version 2 keeps the campaign header in `accounting_state` and one row per
 job, attempt, budget scope, receipt or checkpoint entry in `accounting_entries`.
 A writer locks the campaign header for the duration of its database transaction.
@@ -47,8 +38,7 @@ historical snapshot for audit and export.
 ## Developing from two laptops
 
 Run the ordinary test suite on local fixtures. A PostgreSQL suite uses its own
-disposable `TEST_DATABASE_URL` and resets its schema. Each developer's app database
-and test database are separate from the live accounting URL. Live jobs on both
+disposable `TEST_DATABASE_URL` and resets its tables; it is separate from the live accounting URL. Live jobs on both
 laptops use the same project, each with its own runtime login.
 
 PostgreSQL clients pipeline the header lock, database clock and targeted record
@@ -65,8 +55,8 @@ shared ledger after it recovers. Offline fixture development can continue.
 ## Reservations and recovery
 
 Use a stable `job_id` across resumes and clarification. `open_job` retains its start,
-scope, cancellation and usage. Every provider attempt, explicit retry, fallback,
-source probe, extraction and embedding call reserves before dispatch. There are
+scope, cancellation and usage. Every provider attempt, explicit retry and
+fallback reserves before dispatch. There are
 no automatic retries. `Charge` requires known Decimal upper bounds for provider,
 gateway, payment and BYOK fees. An unknown quote is rejected. OpenRouter fallback
 attempts must be separately reserved with fees; do not enable opaque gateway
@@ -124,17 +114,14 @@ can use $0.75, 30 calls and the first 90 seconds. The remaining $0.25, 10 calls 
 30 seconds serve final verification/writing; `enter_final_phase()` unlocks them
 inside the same deadline. Background work has at most two in-flight slots and
 cannot consume the final $1 of campaign funds. Retailer concurrency, per-minute
-and per-job request caps apply across API and ingestion processes using the same
-registry limits; the SourceGate still revalidates endpoint admission and network
-safety. A busy source is refused rather than silently bypassed.
+and per-job request caps apply across every process. A busy shop is refused rather than silently bypassed.
 
 ## Catalogue page reads (policy 3, #324)
 
 Accounting policy 3 (`POLICY_VERSION` in `app/accounting.py`) books every seller catalogue request in
-this ledger. The storage format stays version 2: no table or header change. Revision 0013 adds an
-index on `accounting_entries.created`. Dedicated ledgers get the same index from
-`python -m app.accounting_admin initialize`. Rerun it once on an existing ledger; it creates only
-missing indexes. Without the index the ledger still works, but last-minute shop counts get slower
+this ledger. The storage format stays version 2: no table or header change. It adds an index on
+`accounting_entries.created`: rerun `python -m app.accounting_admin initialize` once on an older ledger; it creates
+only missing indexes. Without the index the ledger still works, but last-minute shop counts get slower
 as catalogue entries grow.
 
 - **Jobs.** `catalog refresh --run ID` and the catch-up job open one job per shop per run,
@@ -237,24 +224,3 @@ python -m app.scout.catalog_store eval-lock end --issue <n>   # the run stays pi
   - `catalog refresh` refuses to start when it cannot check the lock (exit 2).
 - **Errors.** `start` needs a finished, non-test catalogue run. Starting a second lock is refused,
   and repeating the same `start` is a no-op. Errors exit 1.
-
-## Role execution and integration
-
-`research(job, clients, request)` dispatches one to three independent role clients.
-Each receives the shared job and a cooperative stop event. Worker ownership is
-durable, so another process cannot start a fourth role for the same run. Recursive
-fan-out is refused. Timeout cancels future dispatch, returns completed partial
-results and does not wait indefinitely for an uncooperative client. Role code must
-honor cancellation; this does not forcibly kill arbitrary Python threads.
-
-`Ledger.snapshot()` is the audit/reporting interface: job scope, charges including
-fees, reservation owner/status and usage are durable. Existing v1 traces continue
-to report local usage. No API keys, buyer text or retailer page text enters this
-ledger. The legacy Anthropic planner preserves its existing conservative bundled
-fallback estimate; new provider integrations must expose individual attempts.
-
-Offline acceptance covers process races, expiry/stale ownership, every collection
-ceiling, shared source leases, UTC rollover, clarification/resume, three actual
-parallel fake roles, cancellation, fees and prepaid credit reconciliation. Live
-roles and central service provisioning remain deployment/integration work; no paid
-service or retailer is contacted by these tests.
