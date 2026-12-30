@@ -117,8 +117,9 @@ Read more: [final report](docs/evaluation/report.md) · [all evaluations](result
 | [`app/catalogue`](app/catalogue) | The daily catalogue: refresh, storage, search and repair |
 | [`app/shops`](app/shops) | The shop list, and how a shop joins it |
 | [`app/spending`](app/spending) | The spending ledger and the model calls it pays for |
-| [`tests`](tests) | About 1,480 offline tests on made-up shops, in the same folders as `app` |
-| [`acceptance`](results/README.md), [`eval`](eval/README.md) | Evaluation requests, records and grades, and the scripts behind them |
+| [`tests`](tests) | About 1,470 offline tests on made-up shops, in the same folders as `app` |
+| [`results`](results/README.md) | What was asked, answered and graded in every evaluation |
+| [`eval`](eval/README.md) | The scripts that ran and graded them |
 | [`docs`](docs/README.md) | Design, security, failure handling and [how it was deployed](docs/operations/deployment.md) |
 
 **Built with** Python, FastAPI, Pydantic, SQLAlchemy, Postgres, Docker, AWS, GitHub Actions and a Cloudflare Worker.
