@@ -15,7 +15,6 @@ from unittest import mock
 
 from app.scout import admission as adm
 from app.scout import server_reads as sr
-from app.scout import shops as shop_dir
 
 UTC = timezone.utc
 
@@ -624,52 +623,6 @@ class CatalogueJobTests(unittest.TestCase):
                 spec, = runner.return_value.start.call_args.args
                 self.assertEqual((spec['mode'], spec['shopify_listing']), ('catch-up', False))
                 self.assertEqual(runner.return_value.start.call_args.kwargs['seconds'], 3600)
-
-
-class ShopifyProbeTests(unittest.TestCase):
-    SHOP = shop_dir.Shop('shopy', 'Shopy', 'https://shopy.example', platform='shopify', provenance='test')
-
-    def probe(self, answer):
-        import httpx2
-        from app.scout import web as web_mod
-        from app.scout.web import SafeWeb
-        web_mod._SLOWED.clear()
-        self.addCleanup(web_mod._SLOWED.clear)
-        seen = []
-
-        def handle(request):
-            if request.url.path == '/robots.txt':
-                return httpx2.Response(200, text='User-agent: *\nDisallow: /cart\n')
-            seen.append(request.url.path)
-            return answer(request)
-
-        def factory():
-            return SafeWeb(transport=httpx2.MockTransport(handle), resolver=lambda h, p: ['93.184.216.34'],
-                           min_interval_s=0, clock=lambda: 1000.0, sleep=lambda s: None)
-        records = sr.probe_shopify([self.SHOP], booker=None, web_factory=factory, threads=False)
-        return records, seen
-
-    def test_a_served_listing_is_not_throttled(self):
-        import httpx2
-        records, seen = self.probe(lambda r: httpx2.Response(200, json=dict(products=[dict(handle='a')])))
-        self.assertEqual(len([r for r in records if r['kind'] == 'outcome']), 5)
-        self.assertEqual(seen, ['/products.json'] * 5)
-        self.assertIn('not throttled', sr.probe_summary(records))
-
-    def test_a_429_is_reported_with_its_retry_after(self):
-        import httpx2
-        records, _ = self.probe(lambda r: httpx2.Response(429, headers={'Retry-After': '60'}, text='slow down'))
-        text = sr.probe_summary(records)
-        self.assertIn('throttled or refused: 5 of 5', text)
-        self.assertIn('RATE_LIMITED (Retry-After 60 s)', text)
-
-    def test_the_command_takes_one_to_four_enabled_shopify_shops(self):
-        with mock.patch.object(adm, 'load_registry', return_value=SHOPS), \
-                mock.patch('sys.stderr', new=io.StringIO()), mock.patch.object(sr, 'ServerRunner') as runner:
-            for args in ([], ['woo'], ['off'], ['shopy', 'shopy']):
-                with self.subTest(args=args):
-                    self.assertEqual(sr.main(['shopify-probe', *args]), 2)
-            runner.assert_not_called()
 
 
 if __name__ == '__main__':

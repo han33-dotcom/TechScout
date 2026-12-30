@@ -13,9 +13,9 @@ A shop passes only if every check passes. An `unclear` check (no evidence found)
 
 | Check | Passes when |
 | --- | --- |
-| `lebanese` | on the shop's own pages: a Lebanese phone number (`+961`, `00961`, `961` with separators, `wa.me/961…`, `api.whatsapp.com/send?phone=961…`, `tel:961…`, or a local `01`, `03`, `70`, `71`, `76`, `78`, `79`, `81` number written with a separator or after a phone word), an address naming a Lebanese place (English or Arabic) with "Lebanon" or with a street or building ("Hamra Street, Beirut"), or a `.lb` domain |
+| `lebanese` | on the shop's own pages: a Lebanese phone number (`+961`, `00961`, `961` with separators, `wa.me/961…`, `api.whatsapp.com/send?phone=961…`, `tel:961…`, or a local `01`, `03`, `70`, `71`, `76`, `78`, `79`, `81` number written with a separator or after a phone word; in the page's code only with `+961` or `00961`, or in a phone or WhatsApp link), an address naming a Lebanese place (English or Arabic) with "Lebanon" or with a street or building ("Hamra Street, Beirut"), or a `.lb` domain |
 | `currency` | the shop's own structured data (Shopify `meta.json`, Store API, schema.org) prices in USD or LBP; lowercase codes and `LL` count |
-| `delivery` | one sentence or block on the shop's pages states delivery, shipping or pickup (also "usually ready in", livraison, توصيل, شحن, ديليفري) and names Lebanon or a Lebanese place; or states delivery to all areas ("nationwide", "all areas", جميع المناطق) when `lebanese` passes. "Lebanon" that is only the shop's name or site title ("Mobile X Lebanon") does not count |
+| `delivery` | one sentence or block on the shop's pages states delivery, shipping or pickup (also "usually ready in", livraison, توصيل, شحن, ديليفري) and names Lebanon or a Lebanese place; or states delivery to all areas ("nationwide", "all areas", جميع المناطق) when `lebanese` passes. "Lebanon" that is only the shop's name or site title ("Mobile X Lebanon") does not count, nor does a question or a part that refuses delivery ("we do not ship to Lebanon"); "we do not deliver outside Lebanon" does count |
 | `platform` | Shopify, WooCommerce Store API, or a sitemap shop whose sampled product pages publish schema.org prices |
 | `robots` | robots.txt allows the catalogue listing (and SafeWeb read every evidence page under robots.txt) |
 | `products` | a category counts only with at least **5 priced** products in it, and the shop has at least **15 priced** products across the categories that count (below) |
@@ -67,8 +67,7 @@ falling back to the slower full listing ([#466](https://github.com/han33-dotcom/
 in about 17 s). Once one listing page has been read, `platform` and `robots` are settled: a later timeout or
 "slow down" leaves only `products` unclear, and only while the rule is not yet met (the same holds for Shopify
 pages). Sitemap shops are judged from their product URLs, then up to 40 product pages are read in turn across the categories that could count until the rule holds. **`decide` recounts the
-rule from the recorded items**, never from a stored number, so a record edited to claim more products fails;
-with `--live`, CI also re-reads five recorded products. Records collected under contract 1 list no items, so
+rule from the recorded items**, never from a stored number, so a record edited to claim more products fails. Records collected under contract 1 list no items, so
 their `products` check is `unclear` until they are collected again (`recheck`).
 
 Shop pages are data, never instructions: the code only matches fixed patterns against them, and `decide`
@@ -86,7 +85,6 @@ Shopify the shipping policy and contact page are always tried.
 ```text
 python -m app.scout.admission collect <shop_id> <origin> --name NAME --provenance TEXT --provenance-key KEY
 python -m app.scout.admission decide <shop_id> ...
-python -m app.scout.admission guard --base origin/main           # the shop-admission CI check
 python -m app.scout.admission first-read <shop_id> --report <refresh output .jsonl>
 python -m app.scout.admission review-issue <shop_id> ... [--open]      # dry run unless --open
 python -m app.scout.admission recheck [<shop_id> ...] [--out var/shop-recheck]

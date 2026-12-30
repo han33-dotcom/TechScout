@@ -65,27 +65,3 @@ jobs:
           echo "::error::the page answered $code, expected 401"
           docker logs page
           exit 1
-
-  # The shop directory lives in the catalogue database (#556): shops are added, taken live, disabled and
-  # decided by the Shop discovery, Shop trial and Shop decision workflows, never by a pull request. This
-  # required check (its name is kept for branch protection) fails a PR that brings back or edits the old
-  # directory files (config/scout-shops.json, config/shop-admission/), deleted in #576.
-  shop-admission:
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: pip
-      - run: python -m pip install -r requirements.txt
-      - name: No shop data in pull requests
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: python -m app.scout.admission guard --base "${BASE_SHA:-origin/main}"

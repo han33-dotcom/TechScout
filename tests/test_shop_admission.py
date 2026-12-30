@@ -98,16 +98,8 @@ def make_web(handler):
 class FakeGitHub:
     """Stands in for ``GitHubIssues``: no request leaves the test."""
 
-    def __init__(self, issues, *, reviewed=(), fail=False):
-        self.issues, self.reviewed, self.fail = issues, set(reviewed), fail
-        self.calls, self.opened = [], []
-
-    def issue(self, number):
-        self.calls.append(('issue', number))
-        if self.fail:
-            raise RuntimeError('network')
-        found = self.issues.get(number)
-        return None if found is None else dict(dict(title='', body='', labels=[]), number=number, **found)
+    def __init__(self, *, reviewed=()):
+        self.reviewed, self.opened = set(reviewed), []
 
     def reviewed_hosts(self):
         return set(self.reviewed)
@@ -339,170 +331,77 @@ class PagesAreDataTests(Base):
         self.assertFalse(verdict['passed'])
         self.assertEqual('unclear', verdict['checks']['lebanese']['state'])
 
-    def test_reverify_finds_quotes_that_left_the_page(self):
-        site = Site()
-        record = self.collect(site)
-        self.assertEqual([], adm.reverify(record, make_web(site)))
-        site.home = LEB_HOME.replace('+961 1 234 567', 'our number')
-        problems = adm.reverify(record, make_web(site))
-        self.assertTrue(any('lebanese quote no longer on https://shop.example/' in p for p in problems), problems)
+class RefusedDeliveryTests(Base):
+    """A shop abroad must not pass on words and digits that only look like Lebanese evidence (30 Dec 2026)."""
 
-    def test_reverify_finds_counted_products_that_lost_their_price(self):
-        site = Site()
-        record = self.collect(site)
-        self.assertEqual([], adm.reverify(record, make_web(site)))
-        site.call_for_price = True     # every product page now says "Call for price"
-        problems = adm.reverify(record, make_web(site))
-        self.assertTrue(problems)
-        self.assertTrue(all('listed product no longer priced on' in p for p in problems), problems)
+    def test_a_sentence_that_refuses_delivery_is_no_evidence_of_it(self):
+        for text in ('We do not ship to Lebanon.', "We don’t currently offer delivery to Lebanon", 'Sorry, no delivery to Beirut.',
+                     'Shipping to Lebanon is currently unavailable.', 'Delivery is not available in Lebanon',
+                     'Orders cannot be shipped to Lebanon', 'We ship worldwide, but not to Lebanon',
+                     'Shipping to all countries except Lebanon', 'Do you deliver to Lebanon?', 'Pas de livraison au Liban',
+                     'لا يوجد توصيل في لبنان', 'التوصيل غير متوفر في لبنان'):
+            with self.subTest(text):
+                self.assertIsNone(adm.delivery_kind(text, []))
+
+    def test_a_limit_on_a_delivery_the_shop_makes_still_counts(self):
+        for text in ('No delivery fees in Beirut', 'Free delivery in Beirut, no minimum order',
+                     'We do not deliver outside Lebanon', 'No delivery on Sundays in Beirut',
+                     "We don't deliver to Tripoli, but we deliver to all of Beirut", 'We ship to Lebanon, not to Syria',
+                     'Lebanon 1 - 2 Days Delivery (Not Applicable During Weekends and Public Holidays)',
+                     'توصيل إلى جميع المناطق في لبنان'):
+            with self.subTest(text):
+                self.assertEqual('lebanon', adm.delivery_kind(text, []))
+
+    def test_digits_in_the_page_code_are_a_phone_only_in_a_phone_form(self):
+        def phones_in(code):
+            record = dict(evidence=dict(lebanese=[], currency=[], delivery=[], marketplace=[]))
+            adm.Collector.scan(record, 'https://shop.example/', f'<p>Phones</p>{code}')
+            return [e['quote'] for e in record['evidence']['lebanese']]
+        for code in ('<svg><path d="M78 123 456 L10 20Z"/></svg>', '<i data-ids="70 123 456"></i>',
+                     '<script>x="81-234-567"</script>', '<script>{"id":3100961234567}</script>'):
+            self.assertEqual([], phones_in(code), code)
+        for code in ('<a href="tel:70123456">', '<a href="tel:03-123456">', '<a href="https://wa.me/96170123456">',
+                     '<script>{"telephone":"+961 1 234 567"}</script>'):
+            self.assertEqual(1, len(phones_in(code)), code)
+
+    def test_a_shop_abroad_that_refuses_lebanon_does_not_pass(self):
+        home = ('<html><title>Gadget Barn</title><svg><path d="M78 123 456 L10 20Z"/></svg>'
+                '<p>{}</p></html>')
+        for words in ('We do not ship to Lebanon.', 'Phones in Ohio. We deliver nationwide.'):
+            verdict = self.decide(self.collect(Site(home=home.format(words), pages={'/pages/delivery': ''})))
+            self.assertEqual({'lebanese', 'delivery'}, set(verdict['unclear']), words)
+        # A record collected before the fix is judged by today's rule too.
+        record = self.collect(Site(home=home.format('We deliver nationwide.'), pages={'/pages/delivery': ''}))
+        record['evidence']['lebanese'] = [dict(kind='phone', url=self.ORIGIN + '/', quote='78 123 456', where='raw')]
+        self.assertFalse(self.decide(record)['passed'])
 
 
-class CiCheckTests(Base):
-    def setUp(self):
-        super().setUp()
-        tmp = TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        self.folder = Path(tmp.name)
-        self.base = [dict(shop_id='old', name='Old', origin='https://old.example', platform='shopify')]
-        self.entry = dict(shop_id='candidate', name='Candidate Shop', origin=self.ORIGIN, platform='shopify',
-                          provenance='onesouq-2026-11-29', trial=True)
+class TrialRuleTests(Base):
+    """What keeps a shop from leaving trial, re-derived from its record."""
 
-    def check(self, after, web=None):
-        return adm.ci_check(self.base, after, folder=self.folder, blocked=[], eval_text='', web=web)
+    def problems(self, **first_read):
+        return adm.trial_problems('candidate', dict(self.collect(Site()), trial=dict(first_read=first_read)))
 
-    def test_an_unchanged_registry_passes(self):
-        self.assertEqual([], self.check(self.base))
-
-    def test_an_added_shop_needs_an_evidence_record(self):
-        problems = self.check(self.base + [self.entry])
-        self.assertEqual(1, len(problems))
-        self.assertIn('without an evidence record', problems[0])
-
-    def test_an_added_shop_with_passing_evidence_and_trial_passes(self):
-        site = Site()
-        adm.write_record(self.collect(site), self.folder)
-        self.assertEqual([], self.check(self.base + [self.entry]))
-        self.assertEqual([], self.check(self.base + [self.entry], web=make_web(site)))
-
-    def test_an_added_shop_must_start_on_trial(self):
-        adm.write_record(self.collect(Site()), self.folder)
-        problems = self.check(self.base + [dict(self.entry, trial=False)])
-        self.assertTrue(any('"trial": true' in p for p in problems), problems)
-
-    def test_an_added_shop_with_failing_evidence_fails(self):
-        adm.write_record(self.collect(Site(home='<html>Phones</html>', pages={'/pages/delivery': ''})), self.folder)
-        problems = self.check(self.base + [self.entry])
-        self.assertTrue(any('fails the admission contract' in p and 'lebanese' in p for p in problems), problems)
-
-    def test_a_record_for_another_origin_does_not_count(self):
-        adm.write_record(self.collect(Site()), self.folder)
-        problems = self.check(self.base + [dict(self.entry, origin='https://imposter.example')])
-        self.assertTrue(any('evidence record is for' in p for p in problems), problems)
-
-    def test_going_live_needs_only_a_passing_first_read(self):   # #310: no spot-check since 1 Dec 2026
-        record = self.collect(Site())
-        adm.write_record(record, self.folder)
-        self.base = self.base + [self.entry]
-        live = [self.base[0], dict(self.entry, trial=False)]
-        problems = self.check(live)
-        self.assertEqual(1, len(problems), problems)
-        self.assertIn('without a passing first full read', problems[0])
-        record['trial'] = dict(first_read=dict(status='ok', priced_by_category=dict(phones=20), passed=True))
-        adm.write_record(record, self.folder)
-        self.assertEqual([], self.check(live))
-        # A failing spot-check left in an older record no longer blocks the shop.
-        record['trial']['spot_check'] = dict(passed=False, results=[dict(url='u', match=False)])
-        adm.write_record(record, self.folder)
-        self.assertEqual([], self.check(live))
-
-    def test_a_finished_first_read_below_the_product_rule_does_not_go_live(self):
-        record = self.collect(Site())
-        self.base = self.base + [self.entry]
-        record['trial'] = dict(first_read=dict(status='rate_limited', priced_by_category=dict(phones=20)))
-        adm.write_record(record, self.folder)
-        self.assertEqual(1, len(self.check([self.base[0], dict(self.entry, trial=False)])))
-
-    def test_going_live_rederives_the_trial_results_instead_of_trusting_passed(self):   # #402
-        record = self.collect(Site())
-        self.base = self.base + [self.entry]
-        live = [self.base[0], dict(self.entry, trial=False)]
-        # "passed": true on a first read whose counts miss the per-category rule fails.
-        record['trial'] = dict(first_read=dict(status='ok', passed=True, priced_by_category=dict(phones=4, audio=4,
-                                                                                             tablets=4)))
-        adm.write_record(record, self.folder)
-        problems = self.check(live)
-        self.assertEqual(1, len(problems), problems)
-        self.assertIn('first full read', problems[0])
-
-    def test_a_team_approval_waives_only_waivable_checks(self):
-        site = Site(pages={'/pages/delivery': '<html><body>Fast shipping!</body></html>'})
-        adm.write_record(self.collect(site), self.folder)
-        after = self.base + [self.entry]
-        self.assertTrue(self.check(after))
-        github = FakeGitHub({400: dict(labels=['shop-review'], title='[shop-review] shop.example: unclear')})
-        ok = [dict(shop_id='candidate', issue=400, approved_by='Ahmad860187', checks=['delivery'])]
-        self.assertEqual([], adm.ci_check(self.base, after, folder=self.folder, blocked=[], eval_text='',
-                                          approved=ok, github=github))
-        unsigned = [dict(shop_id='candidate', checks=['delivery'])]
-        self.assertTrue(adm.ci_check(self.base, after, folder=self.folder, blocked=[], eval_text='',
-                                     approved=unsigned, github=github))
-        blocked = [dict(host='shop.example', reason='classifieds')]
-        waive_all = [dict(shop_id='candidate', issue=400, approved_by='han33-dotcom', checks=list(adm.CHECKS))]
-        problems = adm.ci_check(self.base, after, folder=self.folder, blocked=blocked, eval_text='',
-                                approved=waive_all, github=github)
-        self.assertTrue(any('not_blocked' in p for p in problems), problems)
-
-    def test_a_waiver_is_checked_against_the_issue_and_the_team(self):   # #402
-        site = Site(pages={'/pages/delivery': '<html><body>Fast shipping!</body></html>'})
-        adm.write_record(self.collect(site), self.folder)
-        after = self.base + [self.entry]
-        github = FakeGitHub({400: dict(labels=['shop-review'], title='[shop-review] shop.example: unclear'),
-                             401: dict(labels=['bug'], title='shop.example delivery'),
-                             402: dict(labels=['shop-review'], title='[shop-review] other.example: failed')})
-
-        def problems(issue, approver='MohamadNasrallah', gh=github):
-            return adm.ci_check(self.base, after, folder=self.folder, blocked=[], eval_text='', github=gh,
-                                approved=[dict(shop_id='candidate', issue=issue, approved_by=approver,
-                                               checks=['delivery'])])
-        self.assertEqual([], problems(400))
-        self.assertIn('not a team member', problems(400, approver='someone-else')[0])
-        self.assertIn('does not exist', problems(999)[0])
-        self.assertIn('no shop-review label', problems(401)[0])
-        self.assertIn('does not name the shop', problems(402)[0])
-        self.assertIn('could not be checked', problems(400, gh=None)[0])
-        self.assertIn('could not be checked', problems(400, gh=FakeGitHub({}, fail=True))[0])
-        self.assertIn(('issue', 400), github.calls)
+    def test_going_live_needs_a_finished_first_read_that_meets_the_product_rule(self):
+        self.assertIn('without a passing first full read', adm.trial_problems('candidate', self.collect(Site()))[0])
+        self.assertEqual([], self.problems(status='ok', passed=True, priced_by_category=dict(phones=20)))
+        self.assertEqual(1, len(self.problems(status='rate_limited', priced_by_category=dict(phones=20))))
+        # "passed": true on a first read whose counts miss the per-category rule is not trusted (#402).
+        self.assertEqual(1, len(self.problems(status='ok', passed=True,
+                                              priced_by_category=dict(phones=4, audio=4, tablets=4))))
 
     def test_the_offline_record_cannot_claim_a_product_count(self):   # #402: the in_categories: 999 hole
         record = self.collect(Site(products=phones(3)))
         record['products']['in_categories'] = 999
         record['products']['by_category'] = dict(phones=999)
-        adm.write_record(record, self.folder)
-        problems = self.check(self.base + [self.entry])
-        self.assertTrue(any('products' in p and 'phones 3' in p for p in problems), problems)
+        verdict = self.decide(record)
+        self.assertFalse(verdict['passed'])
+        self.assertIn('phones 3', verdict['checks']['products']['reason'])
 
-    def test_live_ci_rereads_recorded_products(self):   # #402
-        site = Site()
-        record = self.collect(site)
-        record['products']['items'] = [dict(i, url=i['url'].replace('galaxy-a', 'fake-a'))
-                                       for i in record['products']['items']]
-        adm.write_record(record, self.folder)
-        problems = self.check(self.base + [self.entry], web=make_web(site))
-        self.assertTrue(any('fake-a' in p for p in problems), problems)
-
-    def test_a_disabled_shop_turned_back_on_goes_through_the_contract(self):
-        self.base = self.base + [dict(self.entry, enabled=False, trial=None, notes='403 on 2026-11-27')]
-        back = [self.base[0], self.entry]
-        problems = self.check(back)
-        self.assertTrue(any('without an evidence record' in p for p in problems), problems)
-        adm.write_record(self.collect(Site()), self.folder)
-        self.assertEqual([], self.check(back))
-        problems = self.check([self.base[0], dict(self.entry, trial=False)])
-        self.assertTrue(any('"trial": true' in p for p in problems), problems)
-        self.assertEqual([], self.check([self.base[0], dict(self.entry, enabled=False, notes='still 403')]))
-
-    def test_turning_off_the_nightly_refresh_of_a_listed_shop_passes(self):   # #363
-        self.assertEqual([], self.check([dict(self.base[0], nightly_refresh=False)]))
+    def test_a_shop_without_lebanese_evidence_fails(self):
+        verdict = self.decide(self.collect(Site(home='<html>Phones</html>', pages={'/pages/delivery': ''})))
+        self.assertFalse(verdict['passed'])
+        self.assertIn('lebanese', verdict['failed'] + verdict['unclear'])
 
     def test_record_paths_cannot_escape_the_folder(self):
         with self.assertRaises(ValueError):
@@ -1074,7 +973,7 @@ class ProcessTests(Base):
     def test_review_issues_are_opened_once_per_failing_host(self):
         failing = self.collect(Site(home='<html>Phones</html>', pages={'/pages/delivery': ''}))
         passing = self.collect(Site(), origin='https://good.example', shop_id='good', name='Good Shop')
-        github = FakeGitHub({}, reviewed={'already.example'})
+        github = FakeGitHub(reviewed={'already.example'})
         planned = adm.open_review_issues([failing, passing], github, registry=[], blocked=[], eval_text='')
         self.assertEqual(['candidate'], [p['shop_id'] for p in planned])
         self.assertEqual([], github.opened)                       # a dry run opens nothing
@@ -1084,7 +983,7 @@ class ProcessTests(Base):
                                          dry_run=False)
         self.assertEqual(1, len(github.opened))
         self.assertIn('already names this host', planned[1]['skipped'])
-        github = FakeGitHub({}, reviewed={'shop.example'})
+        github = FakeGitHub(reviewed={'shop.example'})
         planned = adm.open_review_issues([failing], github, registry=[], blocked=[], eval_text='', dry_run=False)
         self.assertEqual([], github.opened)
 

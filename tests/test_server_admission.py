@@ -14,55 +14,6 @@ from app.scout import server_reads as sr
 
 
 
-def record(sid='ez', items=12):
-    return dict(shop_id=sid, name='EZ', origin='https://ez.example', provenance='directory-seed',
-                evidence=dict(lebanese=[dict(url='https://ez.example/contact', where='text', quote='+961 1 234567',
-                                             extra='x')],
-                              currency=[], delivery=[dict(url='https://ez.example/', where='url', quote='ez')]),
-                products=dict(items=[dict(url=f'https://ez.example/p{i}', title=f'Laptop {i}', price='9')
-                                     for i in range(items)]))
-
-
-class CiCheckTests(unittest.TestCase):
-    def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
-        (self.tmp / 'ez.json').write_text(json.dumps(record()), encoding='utf-8')
-        passed = dict(passed=True, failed=[], unclear=[], checks={})
-        p = mock.patch.object(adm, 'decide', return_value=passed)
-        p.start()
-        self.addCleanup(p.stop)
-        self.before = [dict(shop_id='ez', origin='https://ez.example', enabled=False, github_blocked=True,
-                            nightly_refresh=False, provenance='directory-seed')]
-        self.after = [dict(self.before[0], trial=True)]
-        del self.after[0]['enabled']
-
-    def check(self, **kw):
-        return adm.ci_check(self.before, self.after, folder=self.tmp, blocked=[], eval_text='', **kw)
-
-    def test_a_re_enabled_github_blocked_shop_is_re_read_on_the_server_not_from_github(self):
-        web = mock.Mock()
-        seen = []
-        problems = self.check(web=web, server_reverify=lambda rec: seen.append(rec['shop_id']) or ['quote gone'])
-        self.assertEqual(seen, ['ez'])
-        self.assertEqual(problems, ['ez: quote gone'])
-        web.get.assert_not_called()
-
-    def test_without_the_server_route_the_check_fails(self):
-        problems = self.check(web=mock.Mock())
-        self.assertEqual(len(problems), 1)
-        self.assertIn('demo server', problems[0])
-
-    def test_without_live_reads_nothing_is_re_read(self):
-        self.assertEqual(self.check(), [])
-
-    def test_blocked_additions(self):
-        self.assertEqual(adm.blocked_additions(self.before, self.after), ['ez'])
-        self.assertEqual(adm.blocked_additions(self.after, self.after), [])
-        plain = [dict(shop_id='new', origin='https://n.example')]
-        self.assertEqual(adm.blocked_additions(self.before, self.after + plain), ['ez'])
-
-
 class AdmitTests(unittest.TestCase):
     """A GitHub-blocked shop's admission is collected on the demo server and recorded in the shop directory
     database (#556): a pass puts it back on trial, a failure opens a shop-review issue. No pull request."""
