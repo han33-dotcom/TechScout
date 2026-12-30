@@ -11,7 +11,8 @@ import unittest
 import httpx2
 
 from app.scout import robots
-from app.scout.catalog import ShopSearch, score, slug_title
+from app.scout.catalog import ShopSearch, score
+from app.scout.catalog_refresh import ShopRefresh, slug_title
 from app.scout.evidence import Evidence, product_text
 from app.scout.shops import Shop
 from app.scout.storefronts import Product, Shopify, Variant, WooCommerce, product_from_html
@@ -368,7 +369,8 @@ class IndexTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         search = ShopSearch(w, [shop], cache_dir=Path(tmp.name))
-        report = search.refresh(shop, mode='catch-up')   # a first read (#538: the nightly mode only refreshes)
+        report = ShopRefresh(w, shop, cache_dir=Path(tmp.name), mode='catch-up',   # a first read (#538)
+                             sleep=lambda s: None).run()
         self.assertEqual(report['rows'], 1)
         hits = search.search('ipad a16 128gb').hits
         self.assertEqual([h.url for h in hits], ['https://shop.example/product/apple-ipad-a16-128gb-md4a4'])

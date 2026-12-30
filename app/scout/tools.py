@@ -177,12 +177,11 @@ class Tools:
         if product is not None:
             pass   # already read from the shop in this run
         elif shop is not None and shop.platform == 'shopify' and '/products/' in url:
-            if self.search_engine.agent_interface:
-                try:
-                    product = ShopifyCatalog(self.web, shop).product(url, deadline=self.deadline)
-                except FetchError as exc:
-                    if exc.code not in NOT_OFFERED + ('NOT_PRODUCT',):
-                        raise
+            try:
+                product = ShopifyCatalog(self.web, shop).product(url, deadline=self.deadline)
+            except FetchError as exc:
+                if exc.code not in NOT_OFFERED + ('NOT_PRODUCT',):
+                    raise
             if product is None:
                 product = Shopify(self.web, shop).product(url, deadline=self.deadline)
         elif shop is not None and shop.platform == 'woocommerce':

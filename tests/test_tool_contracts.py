@@ -15,7 +15,7 @@ import re
 import unittest
 
 from app.scout import catalog, web as web_mod
-from app.scout.catalog import CATALOG_MAX_AGE, LIVE_REASONS, SearchReport, ShopSearch
+from app.scout.catalog import CATALOG_MAX_AGE, SearchReport, ShopSearch
 from app.scout.evidence import Evidence
 from app.scout.tools import PAGE_CHARS, Tools
 from app.scout.web import FetchError, SafeWeb
@@ -88,7 +88,8 @@ class ContractNamesTests(unittest.TestCase):
         self.assertEqual(names('fields:SearchReport'), {f.name for f in dataclasses.fields(SearchReport)})
 
     def test_freshness_values_match(self):
-        self.assertEqual(names('freshness'), set(LIVE_REASONS))
+        said = set(re.findall(r"return '([a-z]+)'", inspect.getsource(ShopSearch.freshness)))
+        self.assertEqual(names('freshness'), said)
 
     def test_limits_quoted_on_the_page_match_the_code(self):
         text = DOC.read_text(encoding='utf-8')

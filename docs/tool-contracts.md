@@ -162,15 +162,13 @@ opening one of them next needs no wait.
 **Validation.** The query has its whitespace collapsed and is cut to 120 characters. A query shorter than two
 characters returns `empty_query`, and one with Arabic letters returns `not_in_english`, because the shops list devices
 in English; no request is sent for either. Trial shops and disabled shops are never searched.
-Each shop is searched in one of four ways (`ShopSearch.source`):
+Each shop is searched in one of three ways (`ShopSearch.source`):
 
 - `catalog`: in a fresh daily-catalogue snapshot, with no request to the shop;
 - `live`: asked now;
-- `index`: in an older file, for a shop with no live search;
-- `local`: in a full local catalogue folder (development only).
+- `index`: in an older file, for a shop with no live search.
 
-Live shops that have not answered after 9 seconds (4 seconds when a local catalogue folder is in use), or by
-the run's deadline, are dropped as `SLOW`.
+Live shops that have not answered after 9 seconds, or by the run's deadline, are dropped as `SLOW`.
 Hits are ranked on one scale, and at most 15 are returned.
 
 <!-- fields:search -->
@@ -318,10 +316,8 @@ snapshot is fresh for 36 hours (`CATALOG_MAX_AGE`; `TECHSCOUT_CATALOG_MAX_AGE_HO
 | `shops_answered` | Shops that answered, from their catalogue file or live. |
 | `failures` | shop_id to error code (a `FetchError` code, `SLOW`, or an exception type name). |
 | `seconds` | Wall time of the search. |
-| `local_s` | Time spent in local catalogue lookups. |
-| `slowest` | The three slowest live shops, with their seconds. |
 | `products` | Full products a live shop returned with its answer. `open` uses them without a second request. |
-| `sources` | shop_id to `catalog`, `live`, `index` or `local`. |
+| `sources` | shop_id to `catalog`, `live` or `index`. |
 | `no_fresh` | shop_id to `missing` or `stale`, for shops that had no fresh snapshot. |
 <!-- /fields -->
 

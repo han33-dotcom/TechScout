@@ -91,14 +91,6 @@ class CatalogueFirstSearchTests(unittest.TestCase):
         self.assertEqual((report.sources['gamma'], report.no_fresh), ('index', dict(gamma='stale')))
         self.assertIn('gamma', {h.shop_id for h in report.hits})
 
-    def test_live_first_ignores_the_catalogue(self):
-        folder = Folder(self).add('alpha', [CH520], age_h=1)
-        w = web()
-        report = search_in(folder, [ALPHA], w, catalog_first=False).search('sony wh-ch520')
-        self.assertGreater(w.requests, 0)
-        self.assertEqual((report.sources, report.no_fresh), (dict(alpha='live'), {}))
-        self.assertEqual([h.price for h in report.hits], [Decimal('39.00')])
-
     def test_the_allowed_age_is_36_hours_unless_overridden(self):
         folder = Folder(self).add('alpha', [CH520], age_h=35.5)
         self.assertEqual(search_in(folder, [ALPHA]).source(ALPHA), 'catalog')
@@ -113,7 +105,7 @@ class CatalogueFirstSearchTests(unittest.TestCase):
         (folder.path / MANIFEST).unlink()
         search = search_in(folder, [ALPHA])
         self.assertEqual(search.source(ALPHA), 'catalog')
-        self.assertEqual(search.catalog_record()['shops']['alpha']['age_hours'], 3.0)
+        self.assertEqual(search.catalog().age('alpha', NOW), timedelta(hours=3))
 
 
 class TrialShopTests(unittest.TestCase):
@@ -126,7 +118,6 @@ class TrialShopTests(unittest.TestCase):
         report = search.search('sony wh-ch520')
         self.assertEqual([s.shop_id for s in search.shops], ['alpha'])
         self.assertEqual((report.shops_asked, set(report.sources)), (1, {'alpha'}))
-        self.assertEqual(search.catalog_record()['trial_skipped'], ['newshop'])
         self.assertNotIn('newshop', Tools(w, search, Evidence()).shops)
 
 
@@ -225,30 +216,6 @@ class SnapshotTests(unittest.TestCase):
             status = search_in(folder, [ALPHA]).ensure_snapshot()
         self.assertEqual(status['action'], 'failed')
         self.assertIn('TECHSCOUT_CATALOG_URL is not set', status['error'])
-
-
-class RunRecordTests(unittest.TestCase):
-    def test_the_record_names_the_catalogue_run_and_snapshot_ages(self):
-        folder = Folder(self).add('alpha', [CH520], age_h=5).add('gamma', [GAMMA_CH520], age_h=40)
-        w = web()
-        search = search_in(folder, [ALPHA, BETA, GAMMA], w)
-        search.snapshot_status = dict(action='kept', run_id=RUN, pinned=False)
-        search.search('sony wh-ch520')
-        record = search.catalog_record()
-        self.assertEqual(record['run_id'], RUN)
-        self.assertEqual(record['runs'], [RUN])
-        self.assertEqual(record['max_age_hours'], 36.0)
-        self.assertEqual(record['shops']['alpha'], dict(run_id=RUN, age_hours=5.0, sha256='0' * 64, search='catalog'))
-        self.assertEqual(record['shops']['beta']['search'], 'live')
-        self.assertEqual(record['shops']['gamma']['age_hours'], 40.0)
-        self.assertEqual(record['no_fresh'], ['beta', 'gamma'])
-        self.assertEqual(record['snapshot']['action'], 'kept')
-        json.dumps(record)   # JSON-safe
-
-    def test_the_record_of_a_pinned_run(self):
-        folder = Folder(self, pinned='eval-run').add('alpha', [CH520], age_h=5, run_id='eval-run')
-        record = search_in(folder, [ALPHA]).catalog_record()
-        self.assertEqual((record['run_id'], record['pinned_run']), ('eval-run', 'eval-run'))
 
 
 class CompareTests(unittest.TestCase):

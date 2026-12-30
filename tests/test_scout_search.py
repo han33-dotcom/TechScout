@@ -90,9 +90,10 @@ class RankingTests(unittest.TestCase):
 class LocalSearchTests(unittest.TestCase):
     def test_a_local_catalog_is_searched_without_asking_the_shop(self):
         with TemporaryDirectory() as folder:
-            (Path(folder) / 'alpha.json').write_text(json.dumps(dict(shop_id='alpha', rows=ROWS)), encoding='utf-8')
+            (Path(folder) / 'alpha.json').write_text(json.dumps(dict(
+                shop_id='alpha', fetched_at=NOW.isoformat(), rows=ROWS)), encoding='utf-8')
             w = web()
-            search = ShopSearch(w, [ALPHA], local_dir=Path(folder))
+            search = ShopSearch(w, [ALPHA], cache_dir=Path(folder), now=lambda: NOW)
             self.assertEqual(search.warm(), 1)
             report = search.search('LS27CG55')
             self.assertEqual([(h.title, h.price, h.via) for h in report.hits],
