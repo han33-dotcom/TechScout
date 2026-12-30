@@ -66,22 +66,13 @@ The Shop directory workflow (`shop-directory.yml`, manual, main only) runs `setu
 
 ## Evaluation locks and reproducibility
 
-- **Later locks.** The lock scripts of the first engine's evaluations (at the `v1.0-course` tag) export the exact
-  directory next to the lock (`acceptance/scout/eval-289/shops.json`) and record its SHA-256; `eval/run_289.py`
-  makes the runs read it (`TECHSCOUT_SHOPS_FILE`) and checks its hash before the first run. A lock can't be taken from a `folder` source.
-- **The locks of the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) in November 2026** name `config/scout-shops.json` at their `candidate_commit`. The file
-  is gone from the checkout, so its hash is re-read from that commit in git history (a full clone, not a shallow one).
-  `tests/test_shop_directory_eval.py` checks all three committed locks this way.
-- **Submission tag ([#394](https://github.com/han33-dotcom/TechScout/issues/394)).** Before the tag, export the directory and its history into the repository so a
-  grader can rerun offline without database access:
-
-  ```text
-  python -m app.shops.store export --out release/shop-directory.json
-  python -m app.shops.store history --limit 100000 > release/shop-events.jsonl
-  ```
-
-  An offline rerun reads `TECHSCOUT_SHOPS_FILE=release/shop-directory.json` (or a lock's own `shops.json`)
-  together with the pinned catalogue snapshots.
+- **An evaluation can keep its own shop list.** The first engine's lock scripts could export the exact directory next to a
+  lock and record its SHA-256, so that the runs read that file (`TECHSCOUT_SHOPS_FILE`) and checked its hash first. A
+  lock can't be taken from a `folder` source.
+- **The holdout evaluation's locks** ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) name `config/scout-shops.json` at their `candidate_commit`. The file has
+  left the checkout, so its hash can be re-read from that commit in git history.
+- The lock scripts and the test that checked them (`tests/test_shop_directory_eval.py`) are at the
+  [`v1.0-course`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course) tag.
 
 ## Setting up the database
 

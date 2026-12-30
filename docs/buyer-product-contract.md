@@ -3,22 +3,24 @@
 Adopted 28 November 2026; replaces v1 of 25 November. A buyer should be able to choose a device, understand why it suits them, compare what Lebanese sellers actually offer, and open the exact listing to buy. This contract governs product behavior and evaluation. The [Agentic engine](../app/engine/README.md) is the implementation.
 
 **What changed from v1.**
-- **Prices are compared before VAT and delivery.** Mandatory charges and delivery fees are hard to obtain from Lebanese shops, and requiring them prevented useful answers. They are out of scope.
+- **Prices are compared as the shops list them.** Mandatory charges and delivery fees are hard to obtain from Lebanese shops, and requiring them prevented useful answers. They are out of scope.
 - **Unstated condition is a caveat, not a failure.** If the buyer asks for new and the shop doesn't say, the recommendation is still given, with the gap stated.
 - **The address, delivery-quote and branch-stock flows are out of scope.**
+- **Changed since.** On 4 December replies stopped calling prices "before VAT", which was false for shops whose price
+  includes it. With the current engine, offers come with any question instead of after it, and the buyer changes a
+  limit by typing.
 - **Contract v1** is kept at the [`baseline/pre-scout` tag](https://github.com/han33-dotcom/TechScout/blob/baseline/pre-scout/docs/buyer-product-contract.md).
 
 ## Advise the buyer across turns
 
-Start with what the buyer knows about their needs, a model, or a retailer link. For "a big, powerful laptop", find out what they want to do, what they want to spend and whether they already have specifications in mind. Ask a follow-up when plausible answers would change the advice. Once there is enough information, show options and explain the specifications in terms of the buyer's work. Someone who edits 4K video can compare suitable machines without first choosing a processor.
+Start with what the buyer knows about their needs, a model, or a retailer link. For "a big, powerful laptop", show suitable options and ask the one thing that would change them most, such as what they want to do or to spend. Ask only when the answer would change the advice, and don't hold offers back for it. Explain the specifications in terms of the buyer's work. Someone who edits 4K video can compare suitable machines without first choosing a processor.
 
 Group sellers under each exact configuration. For a needs request, show up to three suitable models with reasons and tradeoffs. Carry hard constraints, preferences and earlier feedback through the chat. When the buyer adds that they commute daily, reconsider weight and explain how the choice changes.
 
-On the TechScout page, search is a conversation (Hasan, 2 Dec 2026, [#579](https://github.com/han33-dotcom/TechScout/issues/579); designed in
-[conversation design](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/conversation-design.md), built and the default since 3 Dec 2026). A broad request is asked about first, at most twice, unless the buyer asks for
-options; an exact model or a link is searched at once. One buyer message is one run: every offer shown again is read again in that run, and
-earlier readings are dated history, never current evidence. The buyer's constraints are kept as a list that code checks. A hard ceiling, the
-new-only default and a rejected offer hold until the buyer changes them in their own words or with a click.
+On the TechScout page, search is a conversation ([#579](https://github.com/han33-dotcom/TechScout/issues/579)). One buyer
+message is one run: every offer shown again is read again in that run, and earlier readings are dated history, never
+current evidence. The buyer's constraints are kept as a list that code checks. A hard ceiling, the new-only default and a
+rejected offer hold until the buyer changes them in their own words. A change applies at once, is shown, and can be undone.
 
 ## Compare the item the buyer meant
 
@@ -38,12 +40,14 @@ Default to new. Used, refurbished or open-box offers qualify only when the buyer
 
 ## Who sells it and what it costs
 
-Identify the actual merchant as a Lebanese seller. On marketplaces, distinguish the merchant from the platform. Show the current listed price and currency. Prices are before VAT and delivery, and the answer says so. Never present an unknown amount as zero or invent a price. The buyer completes purchases on the retailer's site. Checkout, payment, reservations, retailer account creation and seller messaging are outside TechScout.
+Identify the actual merchant as a Lebanese seller. On marketplaces, distinguish the merchant from the platform. Show the current listed price and currency. Prices are the shops' listed prices. TechScout doesn't check VAT or delivery: it says that VAT is included only when the page does, and never calls a price "before VAT". Never present an unknown amount as zero or invent a price. The buyer completes purchases on the retailer's site. Checkout, payment, reservations, retailer account creation and seller messaging are outside TechScout.
 
 ## Outside the five categories
 
-TechScout covers phones, laptops, tablets, monitors, and headphones and earbuds. For any other product, such as a game console, TV, camera or smartwatch, the answer says plainly that it isn't covered, names the five categories, and lists no offers. Accessories (cases, chargers, cables, screen protectors and the like) are not covered either, even for a covered device. Asks for delivery fees or quotes, ordering, payment or reservations are declined in one plain sentence, and the in-scope part of the request is still answered. For example, "iPhone 16 price and delivery to Tyre" gets the iPhone prices and a line saying delivery quotes aren't offered. In Scout, the first engine, code made these decisions, not the model ([#515](https://github.com/han33-dotcom/TechScout/issues/515); see the [scout agent](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/scout-agent.md#what-code-still-enforces)).
+TechScout covers phones, laptops, tablets, monitors, and headphones and earbuds. For any other product, such as a game console, TV, camera or smartwatch, the answer says plainly that it isn't covered, names the five categories, and lists no offers. Accessories (cases, chargers, cables, screen protectors and the like) are not covered either, even for a covered device. Asks for delivery fees or quotes, ordering, payment or reservations are declined in one plain sentence, and the in-scope part of the request is still answered. For example, "iPhone 16 price and delivery to Tyre" gets the iPhone prices and a line saying delivery quotes aren't offered. The model follows this from its instructions. In Scout, the first engine, code decided it ([#515](https://github.com/han33-dotcom/TechScout/issues/515); see the [scout agent](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/scout-agent.md#what-code-still-enforces)).
 
 ## Verify before recommending
 
 Read the recommended offer's exact variant, price and stock in the current run, and bind each claim to the page evidence it came from. Out-of-stock exact matches may be shown, labelled as such. Label missing, stale or conflicting facts. Display preliminary and uncertain offers with their status and working product links.
+
+Code checks the price, stock, condition and quotes, but it can't confirm the exact variant. Where the checks fall short is on the [design page](agentic-design.md#where-the-checks-fall-short).
