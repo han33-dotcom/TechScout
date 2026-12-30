@@ -18,10 +18,10 @@ TechScout is shut down. These guides describe how the running product was operat
 
 | Area | Guides |
 | --- | --- |
-| The TechScout page | [How it was deployed](deployment.md) · [Team console](admin-console.md) · [Overview data](overview-data.md) |
+| The TechScout page | [How it was deployed](deployment.md) · [Team console](admin-console.md) |
 | Shops | [Shop directory](shop-directory.md) · [Shop admission contract](shop-admission.md) · [Shop discovery](shop-discovery.md) |
 | Catalogue | [Catalogue repair agent](catalog-repair.md) |
-| Models and spend | [OpenRouter](openrouter.md) · [Shared ledger](shared-accounting.md) |
+| Models and spending | [The shared ledger and the model calls](spending.md) |
 
 ## Earlier designs
 

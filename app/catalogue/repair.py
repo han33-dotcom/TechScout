@@ -92,7 +92,7 @@ READ_SECONDS = 60         # time bound booked per shop request (as the catalogue
 EXCERPT = 1200            # characters of page text shown to the model per page
 DATA_LIMIT = 20_000       # bytes of JSON data per model call
 HISTORY_DAYS = 7
-# Shops that refuse only this runner (docs/catalog-repair.md, "Shops that refuse only GitHub"). A shop whose
+# Shops that refuse only this runner (docs/catalog-repair.md, "What the trial run taught us"). A shop whose
 # catalogue read succeeded this recently and that now refuses the repair's reads is never disabled.
 RECENT_OK_DAYS = 14
 REFUSED_SHARE = 0.8       # "all or nearly all" of the repair's own reads were refused

@@ -130,7 +130,7 @@ Some prefixes mean different things in different sets. Living documents always w
 | **catalogue / catalogue snapshot** | The nightly copy of the shops' listings that Scout searches first; buyer-facing claims are re-read live |
 | **reader** | The code that opens shop pages under robots rules and per-shop limits ([`app/reading/safe_web.py`](../app/reading/safe_web.py)) |
 | **checker / verifier** | The code that decides what an answer may claim ([`app/scout/verify.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/verify.py), [`app/scout/claims.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/app/scout/claims.py)) |
-| **shared ledger** | The spend ledger every paid model call reserves and settles in ([shared accounting](shared-accounting.md)) |
+| **shared ledger** | The spend ledger every paid model call reserves and settles in ([spending](spending.md)) |
 | **run lock / evaluation lock** | The record that pins the code, catalogue and inputs of an evaluation, and blocks catalogue changes while it runs |
 | **retired flow** | The buyer API, run worker and React interface of generations 1-3. Removed from `main` on 28 Dec 2026; kept at the `v1.0-course` tag |
 

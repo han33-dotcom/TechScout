@@ -71,7 +71,7 @@ obeyed, public addresses only, paced per host, and bot challenges are reported, 
 - **Paid searches are booked in the shared ledger before they are sent.** Each one is a `search`
   reservation in a `discovery` job, counted in the weekly `discovery:<ISO week>` scope: at most
   **100 searches a week** across both engines, and USD 1 (see
-  [shared accounting](shared-accounting.md#shop-discovery-searches-434)). A round stops searching when the
+  [spending](spending.md#the-limits)). A round stops searching when the
   week is used up. A failed search keeps its full cost, because the provider may have counted it.
 - **A round** runs at most `--max-searches` searches (60 by default). Up to `--serp-max` (12) of them are
   SerpAPI searches.

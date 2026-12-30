@@ -1,8 +1,8 @@
 """Read-only data for the team's overview screens (#367): the catalogue, the shop-review queue and spend.
 
 Three read functions return plain, JSON-safe data: money as Decimal strings, times as UTC ISO 8601, and an
-amount or count that is not known as null, never 0. The shapes, with an example of each, are in
-``docs/overview-data.md``.
+amount or count that is not known as null, never 0. The team console (``docs/admin-console.md``)
+shows them.
 
 * ``catalogue_view``: every shop in the shop directory with its flags, its catalogue runs and snapshot
   counts of the last 7 days (``catalogue.store``), and its health alerts and repair comments on the

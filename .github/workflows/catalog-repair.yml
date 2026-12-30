@@ -97,7 +97,7 @@ jobs:
           [ -n "$OPENROUTER_API_KEY" ] || missing="$missing OPENROUTER_API_KEY"
           [ -n "$TECHSCOUT_INFERENCE_JSON" ] || missing="$missing TECHSCOUT_INFERENCE_JSON"
           if [ -n "$missing" ]; then
-            echo "Stopped: ledger or model settings missing:$missing (see docs/catalog-repair.md)." >> "$GITHUB_STEP_SUMMARY"
+            echo "Stopped: ledger or model settings missing:$missing (see the manual linked in docs/catalog-repair.md)." >> "$GITHUB_STEP_SUMMARY"
             echo "::error::Ledger or model settings missing:$missing"
             exit 1
           fi
