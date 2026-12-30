@@ -124,7 +124,7 @@ Check the variant by opening the link, because the Agentic engine does not check
 as the shop's listed price, without VAT or delivery unless the card says "VAT included".
 
 **Limits.** 20 and 30 requests give wide ranges; the misleading count rests on model graders, checked against a
-person's blind hand grading on the sealed comparison (Hasan agreed with the graders). The error analysis later found that H03's claim is on the page, after the grading dossier's 400-character cut; the T1 verdict stands as graded under the rule fixed in advance ([error analysis](error-analysis.md#1-every-non-pass-techscout-answer-in-289)).
+person's blind hand grading on the sealed comparison (Hasan agreed with the graders). The error analysis later found that H03's claim is on the page, after the grading dossier's 400-character cut; the T1 verdict stands as graded under the rule fixed in advance ([error analysis](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/error-analysis.md#1-every-non-pass-techscout-answer-in-289)).
 
 ## 3. Agentic design
 
@@ -293,10 +293,10 @@ cause and its fix on new cases, and report what still fails.
 
 **Evidence.**
 - **Every non-PASS holdout answer** grouped by consequence and by fault (agent, tool or reader, shop data, request
-  ambiguity, grading dossier), with the record lines ([error analysis](error-analysis.md)).
+  ambiguity, grading dossier), with the record lines ([error analysis](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/error-analysis.md)).
 - **A cause tested on more cases.** Stock claims that the page contradicted: fixed, re-run on 72 development runs and a
   sealed set of 16, where the first fix's false positive appeared and was corrected
-  ([error analysis](error-analysis.md#3-top-group-1-cause-a-stock-claim-that-the-page-text-contradicts)); each fix
+  ([error analysis](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/grading/error-analysis.md#3-top-group-1-cause-a-stock-claim-that-the-page-text-contradicts)); each fix
   has a regression test that fails on the commit before it.
 - **From Scout's failures to the Agentic engine.** In the sealed comparison Scout's failures came from its own flow (a
   typed loosening never applied, one action per message, fixed wording such as "before VAT"). The Agentic engine was
