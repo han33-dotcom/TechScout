@@ -625,6 +625,68 @@ class RefusedOnlyFromRunner(RepairCase):
         self.assertIsNone(repair.last_good_read(None, alert, NOW))
 
 
+class ProtectionLastsTests(RepairCase):
+    """The database deletes runs after 7 days, and the reading queue adds a run for every shop it reads."""
+
+    def last_of(self, nights: int, others: int) -> str:
+        good = NOW - timedelta(days=nights)
+        rows = dict(refuses=(50, 50, 'ok', None))
+        publish(self.store, Path(self.tmp) / 'good', good, rows)
+        for n in range(nights - 1, -1, -1):
+            when = NOW - timedelta(days=n)
+            folder = Path(self.tmp) / f'night-{n}'
+            run_id = publish(self.store, folder, when, dict(refuses=(50, 50, 'blocked', '403')))
+            for i in range(others):
+                publish(self.store, Path(self.tmp) / 'queue', when - timedelta(minutes=i + 1), dict(other=(1, 1, 'ok', None)))
+            self.store.prune(now=when + timedelta(hours=1))
+        return run_id
+
+    def carried(self, good: datetime):
+        """The refresh keeps a refused shop's file with the time of its last complete read; ``publish`` here does not."""
+        with self.store.engine.begin() as db:
+            db.execute(cs.SNAPS.update().where(cs.SNAPS.c.shop_id == 'refuses').values(fetched_at=good))
+
+    def test_a_shop_stays_protected_after_its_last_good_run_is_deleted(self):
+        alert = repair.Alert('refuses', 'read_status', 'blocked', self.last_of(10, 0))
+        self.carried(NOW - timedelta(days=10))
+        good = repair.last_good_read(self.store, alert, NOW)
+        self.assertEqual((good['run_id'], good['rows'], good['started_at'][:10]),
+                         (None, 50, f'{NOW - timedelta(days=10):%Y-%m-%d}'))
+        self.assertIsNone(repair.last_good_read(self.store, alert, NOW + timedelta(days=5)))
+        refusal = repair.Refusal(3, 3, 0, ('HTTP 403',))
+        for text in (repair.runner_reason(refusal, good, {}), repair.runner_diagnosis(refusal, good, {})):
+            self.assertNotIn('None', text)
+            self.assertIn(good['started_at'][:10], text)
+
+    def test_other_shops_reads_do_not_push_the_good_run_or_the_history_out(self):
+        alert = repair.Alert('refuses', 'read_status', 'blocked', self.last_of(3, 25))
+        self.assertIsNotNone(repair.last_good_read(self.store, alert, NOW)['run_id'])
+        self.assertEqual(len(repair.catalogue_facts(self.store, alert, NOW)[0]['recent_runs']), 4)
+
+
+class CleanTextTests(unittest.TestCase):
+    ORIGIN = 'https://shop.example'
+
+    def test_no_address_off_the_shops_site_survives(self):
+        for text in ('https://evil.example/x', 'HTTPS://evil.example/x', 'www.evil.example/x', '[fix here](//evil.example/x)',
+                     '[a]: //evil.example', '![a](//evil.example/p.png)', '[x](/\\evil.example)', 'ftp://evil.example',
+                     'httpgenerated withs://evil.example', 'https://shop.example.evil.example', 'https://shop.example@evil.example'):
+            with self.subTest(text):
+                clean = repair.clean_text(f'See {text} now', 300, self.ORIGIN)
+                self.assertNotIn('evil', clean)
+                self.assertNotIn('](', clean)
+        kept = 'See https://www.shop.example/p/1 (page 2, 50% off), and/or call'
+        self.assertEqual(repair.clean_text(kept, 300, self.ORIGIN), kept)
+
+    def test_a_page_address_and_a_refused_platform_cannot_carry_a_link(self):
+        evidence = repair.Evidence(self.ORIGIN, detected=dict(platform='html'))
+        evidence.pages.append(dict(url=self.ORIGIN + '/p/`[Renew](https://evil.example)`', status=200, code=None))
+        self.assertNotIn('](', repair._evidence_lines(evidence, [], self.ORIGIN)[-1])
+        _, problems = repair.validate_changes(dict(origin=self.ORIGIN), [repair.Change(
+            name='platform', value='[Renew](https://evil.example)')], evidence, repair.Alert('shop', 'row_count', 1, None), 'today')
+        self.assertNotIn('evil', problems[0])
+
+
 class RunnerRefusalRules(unittest.TestCase):
     """The code rules behind "refused from this runner", on synthetic evidence."""
 

@@ -1117,7 +1117,12 @@ function shopRow(sh){const last=(sh.runs||[])[0]||{},read=last.read||{},snap=las
   absent(sh.runs)?'unknown':(last.run_id?when(last.started_at):'No run this week'),
   last.run_id?[words(read.status),read.reason?el('div',{cls:'sub',text:read.reason}):null]:dash(),
   last.run_id?num(snap.rows):dash(),
-  absent(sh.alerts)?'unknown':sh.alerts.map(a=>el('div',{},el('span',{cls:'pill failed',text:words(a.check)+': '+words(a.value)}),' ',a.url?link(a.url,'Open'):null))];}
+  alertCell(sh)];}
+// Each alert with the repair agent's diagnosis of it; a diagnosis whose alert is no longer listed comes last.
+function alertCell(sh){if(absent(sh.alerts))return 'unknown';const notes=[...(sh.repair_comments||[])];
+ const own=a=>{const i=notes.findIndex(n=>n.check===a.check&&n.run_id===a.run_id);return i<0?null:notes.splice(i,1)[0];};
+ const rows=sh.alerts.map(a=>{const n=own(a);return el('div',{},el('span',{cls:'pill failed',text:words(a.check)+': '+words(a.value)}),' ',a.url?link(a.url,'Open'):null,n&&n.url?[' · ',link(n.url,'Diagnosis')]:null);});
+ return [...rows,...notes.filter(n=>n.url).map(n=>el('div',{},words(n.check)+' ',link(n.url,'Diagnosis')))];}
 // Alerts first, then shops whose last read was not OK; the rest keep the directory's order.
 function rank(sh){const read=(((sh.runs||[])[0]||{}).read||{}).status;return (sh.alerts||[]).length?0:absent(sh.alerts)||(read&&read!=='ok')?1:2;}
 async function showHealth(put){

@@ -13,8 +13,7 @@ FastAPI app, the React UI or the scout (AGENTS.md).
 
 | Python function | Command | What it returns |
 | --- | --- | --- |
-| `catalogue_view(directory, store, github, days=7)` | `python -m app.scout.overview catalogue [--days 7] [--issue N]` | Every shop in the directory with its flags, its catalogue runs and snapshot counts of the last 7 days, its health alerts and its repair pull requests and comments |
-| `search_products(files, title=, shop=, min_price=, max_price=, currency=, stock=, limit=50)` | `python -m app.scout.overview products [--title WORDS] [--shop ID] [--min-price N] [--max-price N] [--currency USD] [--stock in\|out\|unknown] [--limit 50] [--folder DIR]` | Products of the latest snapshots that match every filter, cheapest first |
+| `catalogue_view(directory, store, github, days=7)` | `python -m app.scout.overview catalogue [--days 7] [--issue N]` | Every shop in the directory with its flags, its catalogue runs and snapshot counts of the last 7 days, its health alerts and repair comments |
 | `review_queue(github)` | `python -m app.scout.overview review` | The open `shop-review` issues: failed and unclear checks with their evidence first, then the recommendation |
 | `spend_view(reader, days=7)` | `python -m app.scout.overview spend [--days 7]` | Fetch and model spend per catalogue run and per scout run, every budget scope, the campaign budget, dashboard links |
 
@@ -32,21 +31,16 @@ The data sources are passed in, so the screens and the tests choose them:
 | GitHub | `GitHubReader()`: `gh api --method GET` with your own `gh` login | `GITHUB_REPOSITORY` (default `han33-dotcom/TechScout`); `CATALOG_HEALTH_ISSUE` or `--issue` for the alert issue (default: the open issue labelled `catalogue-health`, [#318](https://github.com/han33-dotcom/TechScout/issues/318)) |
 | Admission records | The admission helpers (`admission.read_record`, `load_approved`, `load_blocked`): evidence records, team waivers and blocked hosts from the same source as the directory (`catalog.shop_admissions`, `catalog.blocked_hosts`) | as for the shop directory |
 
-For products, `latest_files(store, directory)` loads the latest snapshot of every enabled shop from the database
-(the same choice as `catalog_store fetch`), and `folder_files(folder)` reads a local `var/scout-catalog/`
-instead (`--folder`). A missing folder or one with no shop files is an error (exit 1), not an empty catalogue.
-A shop file that is not a catalogue file is named in `errors` and the other shops are still searched.
-
 ## Read-only, by construction
 
-- **Catalogue store:** only `runs`, `snapshots`, `latest` and `active_lock` are called. No `create`, `publish`,
+- **Catalogue store:** only `runs`, `snapshots` and `active_lock` are called. No `create`, `publish`,
   `pin`, `prune` or lock change.
 - **Ledger:** plain SELECTs on `accounting_state` and `accounting_entries`. The `Ledger` class is not used: its
   read transaction locks the campaign header while it reads, which would hold up the catalogue's bookings.
 - **The databases themselves refuse a write:** on PostgreSQL both are opened with `postgresql_readonly`, and a
   SQLite URL is opened with `mode=ro`, so a missing SQLite file is reported, never created. A URL that is
   already a SQLite URI (`sqlite:///file:PATH?uri=true`) keeps its path and is only forced to `mode=ro`.
-- **GitHub:** only `gh api --method GET` on issues, issue comments and pull requests.
+- **GitHub:** only `gh api --method GET` on issues and issue comments.
 - **Files:** read only. The commands print to standard output and write no file of their own (with the
   database source, the shared reader writes the directory to `var/shop-directory/` on the first read).
 
@@ -76,8 +70,7 @@ any write method, and the GitHub reader test checks every `gh` call is a GET.
 | `shops[]` | One per directory shop, in directory order: `shop_id`, `name`, `origin`, `platform`, `enabled`, `trial`, `nightly_refresh`, `provenance`, `notes`, and `state` (`live`, `trial` or `disabled`) |
 | `shops[].runs[]` | Per run: `read` (the refresh report: `status`, `reason`, `rows`, `priced`, `partial`, `published` and so on; a missing key was not reported) and `snapshot` (`rows`, `priced`, `fresh`, `fetched_at`; `null` if no file was published) |
 | `shops[].alerts[]` | Health alerts posted by the Catalogue workflow in the window (`check`, `value`, `run_id`). Comments by other authors are not alerts. |
-| `shops[].repair_pull_requests[]` | Open pull requests on a `repair/` branch for this shop, with the alert they answer |
-| `shops[].repair_comments[]` | Repair diagnoses posted on the alert issue instead of a pull request |
+| `shops[].repair_comments[]` | Repair diagnoses posted on the alert issue by the workflow's own account |
 | `other_alerts` | Whole-run alerts (`shop_id` null: deadline, budget) and alerts for shops no longer in the directory |
 | `not_in_directory` | Shops the runs recorded that the directory no longer lists |
 
@@ -108,11 +101,6 @@ Example (from the offline fixtures in `tests/test_overview.py`; one shop shown):
     {"check": "read_status", "value": "rate_limited", "run_id": "RUN2", "posted_at": "2026-11-30T02:24:52+00:00",
      "url": "https://github.com/o/r/issues/318#issuecomment-1"}
    ],
-   "repair_pull_requests": [
-    {"check": "read_status", "run_id": "RUN2", "number": 400, "title": "PR 400",
-     "url": "https://github.com/o/r/pull/400", "head": "repair/beta-read_status-RUN2", "draft": false,
-     "opened_at": "2026-11-30T03:00:00+00:00"}
-   ],
    "repair_comments": [
     {"check": "read_status", "run_id": "RUN2", "posted_at": "2026-11-30T03:10:00+00:00",
      "url": "https://github.com/o/r/issues/318#issuecomment-5"}
@@ -131,39 +119,6 @@ Example (from the offline fixtures in `tests/test_overview.py`; one shop shown):
 Without the catalogue database, `runs`, `evaluation_lock`, `not_in_directory` and every shop's `runs` are
 `null`, and `errors` says `catalogue: the catalogue database is not configured (TECHSCOUT_CATALOG_URL)`. The
 directory and the GitHub parts are still filled in.
-
-### Product search: `search_products`
-
-`title` matches when every word occurs in the title (case ignored). Prices are compared in each row's own
-currency, so combine a price filter with `currency`; a row without a price never matches a price filter.
-`stock` is `in`, `out` or `unknown` (the shop did not say). `matches` counts every match; `products` holds at
-most `limit` of them, sorted by currency, then cheapest first.
-
-```json
-{
- "generated_at": "2026-12-01T12:00:00+00:00",
- "query": {"title": "iphone 15", "shop": null, "min_price": null, "max_price": "900", "currency": "USD",
-           "stock": null, "limit": 50},
- "snapshots": 3,
- "matches": 1,
- "products": [
-  {"shop_id": "alpha", "title": "Apple iPhone 15 128GB Black", "url": "https://alpha.example/p/iphone-15",
-   "price": "799.00", "currency": "USD", "in_stock": true, "condition": "new",
-   "read_at": "2026-11-30T01:20:00+00:00",
-   "snapshot": {"run_id": "20261130T011700Z-3361ae", "fetched_at": "2026-11-30T01:17:00+00:00"}}
- ],
- "errors": []
-}
-```
-
-A catalogue row is a lead, not an offer: a buyer's offer still needs a page read in that buyer's run.
-`price` is `null` for a URL-only row and for a zero price ("call for price"). A `read_at` or `fetched_at` that
-is not an ISO time with a zone is `null`.
-
-When the `products` command cannot read the catalogue at all (no database setting, a database that cannot be
-opened or read, a missing or empty `--folder`), `snapshots`, `matches` and `products` are `null`, not `0` and
-`[]`, and `errors` says why. A single unreadable shop file is only named in `errors`; the other shops are still
-searched.
 
 ## Review queue: `review_queue`
 
@@ -293,14 +248,11 @@ Without the ledger (no setting, no connection, another campaign in the database)
 - **History beyond 7 days.** The catalogue database prunes older runs (pinned runs aside), so `--days` goes up
   to 31 but older runs are mostly gone.
 - **Scout shop reads**, until the scout books them in the ledger (`shop_reads` stays `null`).
-- **Currency conversion.** Prices are filtered and sorted in each row's own currency.
 - **Closed shop-review issues** and issue discussion (only the comment count is given).
 
 ## Cost and limits
 
 - `catalogue` and `spend` each open a short connection to Neon, which wakes its compute if it was idle.
-- `products` without `--folder` downloads the latest snapshot of every enabled shop (tens of MB). Use
-  `--folder var/scout-catalog` after a `catalog_store fetch` to search locally.
 - `review` re-derives the admission checks offline. Like `admission decide`, the `not_evaluation` check
   searches the frozen evaluation files for the shop's host and name only; nothing else in them is read or shown.
 

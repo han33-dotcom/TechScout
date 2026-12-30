@@ -612,8 +612,21 @@ console.log(JSON.stringify([T('restart',0,'x'),T('error',502,'GitHub could not b
         self.assertIn('painters.set(key,paint);paint();', self.SCRIPT)
 
     def test_unread_alerts_are_unknown_not_none(self):
-        self.assertIn("absent(sh.alerts)?'unknown'", self.SCRIPT)
+        self.assertIn("if(absent(sh.alerts))return 'unknown'", self.SCRIPT)
         self.assertIn('Whole-run alerts: unknown', self.SCRIPT)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node is not installed')
+    def test_an_alert_links_the_repair_agents_diagnosis_of_it(self):
+        got = self.node('function alertCell', '// Alerts first', '''
+function words(v){return String(v)}function link(href,text){return text+'='+href}
+function el(tag,attrs,...kids){return (attrs.text||'')+kids.flat(4).filter(k=>k!==null&&k!==undefined).join('')}
+const A=(check,run_id)=>({check,value:'blocked',run_id,url:'a'}),N=(check,run_id,url)=>({check,run_id,url});
+console.log(JSON.stringify([alertCell({alerts:null}),alertCell({alerts:[],repair_comments:null}),
+ alertCell({alerts:[A('read_status','R1'),A('read_status','R2')],repair_comments:[N('read_status','R2','n2')]}),
+ alertCell({alerts:[],repair_comments:[N('row_count','R0','n0')]})]));''')
+        self.assertEqual(got, ['unknown', [], ['read_status: blocked Open=a',
+                                               'read_status: blocked Open=a · Diagnosis=n2'],
+                               ['row_count Diagnosis=n0']])
 
     @unittest.skipUnless(shutil.which('node'), 'Node is not installed')
     def test_amounts_are_exact_and_unknown_is_never_zero(self):
