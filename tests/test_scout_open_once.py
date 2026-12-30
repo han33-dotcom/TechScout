@@ -1,12 +1,13 @@
-"""Each URL is opened once per run (#409, failure matrix V1e).
+"""Each URL is opened once per run (#409).
 
 A second ``open`` of a URL already read in the run (by the search's pre-open or an earlier open) returns the
-same observation and sends the shop nothing. Two opens of one URL at the same time read it once. ``read`` still
-reads a page again. Synthetic shops from test_scout; no network, model or retailer.
+same observation and sends the shop nothing. Two opens of one URL at the same time read it once. Synthetic shops from
+test_scout; no network, model or retailer.
 """
 from __future__ import annotations
 
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import threading
 import time
 import unittest
@@ -50,9 +51,7 @@ class OpenOnceTests(unittest.TestCase):
         return Counter({k: v for k, v in self.seen.items() if k[1] != '/robots.txt'})
 
     def open(self, url: str) -> dict:
-        out = self.tools.run_one(dict(tool='open', url=url))['result']
-        self.assertNotIn('error', out, out)
-        return out
+        return self.tools.open(url)
 
     def test_a_second_open_of_a_product_sends_nothing_and_returns_the_same_observation(self):
         first = self.open(PRODUCT)
@@ -67,7 +66,7 @@ class OpenOnceTests(unittest.TestCase):
         self.assertEqual(len(self.evidence.products()), 1)   # no second observation of the same product
 
     def test_a_product_the_search_pre_opened_is_not_read_again(self):
-        found = self.tools.run_one(dict(tool='search', query='sony wh-ch520'))['result']
+        found = self.tools.search('sony wh-ch520', None)
         pre = next(d for d in found['details'] if d['url'].split('?')[0] == PRODUCT)
         before = self.requests()
         self.assertEqual(before[('alpha.example', PRODUCT_JS)], 1)
@@ -83,8 +82,8 @@ class OpenOnceTests(unittest.TestCase):
         self.assertEqual(second['obs'], first['obs'])
 
     def test_two_opens_of_one_url_at_the_same_time_read_it_once(self):
-        results = self.tools.run_many([dict(tool='open', url=PRODUCT), dict(tool='open', url=PRODUCT)])
-        obs = [r['result'].get('obs') for r in results]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            obs = [r['obs'] for r in pool.map(self.tools.open, [PRODUCT, PRODUCT])]
         self.assertEqual(obs[0], obs[1])
         self.assertTrue(obs[0].startswith('P'))
         self.assertEqual(self.requests()[('alpha.example', PRODUCT_JS)], 1)
@@ -106,12 +105,6 @@ class OpenOnceTests(unittest.TestCase):
         self.assertEqual(self.requests()[('gamma.example', '/p/ipad')], 1)
         self.assertEqual(len(self.evidence.products()), 2)
         self.assertNotEqual(ipad['obs'], 'P1')
-
-    def test_read_still_reads_a_page_again(self):
-        self.open('https://alpha.example/')
-        out = self.tools.run_one(dict(tool='read', url='https://alpha.example/'))['result']
-        self.assertNotIn('error', out, out)
-        self.assertEqual(self.requests()[('alpha.example', '/')], 2)
 
 
 if __name__ == '__main__':

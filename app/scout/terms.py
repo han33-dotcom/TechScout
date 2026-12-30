@@ -16,7 +16,6 @@ on the page, so the agent cites a current-run observation, not a cached one.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
 from datetime import datetime, timezone
 from decimal import Decimal
 import json
@@ -91,7 +90,7 @@ If something is not stated, leave it out. Never guess."""
 def _amount_in(quote: str, value: str | None) -> bool:
     """The stated amount appears in the quote next to a currency marker ("$5", "5$", "USD 5");
     0 also matches an explicit "free". Bare numbers (days, kilograms) never count."""
-    from app.scout.verify import currency_amounts
+    from app.scout.money import currency_amounts
     if value in (None, ''):
         return True
     try:
@@ -262,13 +261,24 @@ def live_terms(web: SafeWeb, evidence: Evidence, shop, *, deadline=None) -> dict
     return out
 
 
+def make_provider(max_input: int = 48_000, max_output: int = 3_000, timeout: int = 30):
+    from app.inference import load_env_file, load_inference_config
+    from app.openrouter import OpenRouterConfig, OpenRouterProvider
+    load_env_file(names=('OPENROUTER_API_KEY',))
+    cfg = load_inference_config()
+    return OpenRouterProvider(OpenRouterConfig(
+        enabled=True, purpose='buyer', endpoint=cfg.endpoint, routes=(cfg.route,),
+        data_collection=cfg.data_collection, zdr=cfg.zdr, effort=cfg.effort,
+        max_input_tokens=max_input, max_output_tokens=max_output, timeout_seconds=timeout,
+        prompt_version=PROMPT_VERSION, pricing_checked_on=cfg.pricing_checked_on))
+
+
 def refresh(shop_ids: list[str] | None = None) -> int:
     from app.scout import shops as shop_dir
-    from app.scout.__main__ import make_provider
     from app.accounting import Ledger
     from app.model_provider import JobBudget
     web = SafeWeb(min_interval_s=0.6, per_host_cap=15, run_cap=600)
-    provider = make_provider(max_input=48_000, max_output=3_000, timeout=30)
+    provider = make_provider()
     ledger = Ledger.configured()
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')
     # Batched four shops per call: the shared ledger allows the whole team 30 maintenance calls a day.

@@ -16,7 +16,7 @@
 ## Conditions
 
 - **Code:** main at `931e55e`, which is after #485 and #486, the version that gets deployed. The runner is
-  [`eval/constraint_388_runs.py`](../../../../eval/constraint_388_runs.py). No scout code, prompt or shop was
+  [`eval/constraint_388_runs.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/eval/constraint_388_runs.py). No scout code, prompt or shop was
   changed.
 - **Model:** Sol 6.2 (`openai/gpt-6.2-sol` via OpenAI) at effort medium, with fallback disabled. The
   inference config was `var/inference-sol62.json` (SHA-256 `e4cfd871…ba4e37`), the same rates and route as

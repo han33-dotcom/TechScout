@@ -27,17 +27,10 @@ for name in TECHSCOUT_DEMO_PASSCODE OPENROUTER_API_KEY; do
 done
 # TECHSCOUT_DAY_USD=10: the page's spending cap per UTC day, raised from USD 5 while the project is graded
 # (#609, Hasan's request). Delete the line after the session to go back to USD 5; the key's own limit still applies.
-# TECHSCOUT_SCOUT_MESSAGES=append: a search sends its run state as messages that only grow, so the model route
-# reuses the earlier ones from its prompt cache (#412, docs/deployment.md). Delete the line to switch it off.
-# TECHSCOUT_ENGINE picks who answers conversations: scout (Scout, as before) or agentic (the agentic experiment,
-# app/scout/agentic_turns.py). Change the word to switch; docs/deployment.md says how to switch back.
 cat >> "$STATE/demo.env.new" <<EOF
 TECHSCOUT_DEMO_BIND=0.0.0.0
 PORT=8080
 TECHSCOUT_DEMO_ORIGIN=https://$HOST
-TECHSCOUT_SCOUT_MESSAGES=append
-TECHSCOUT_CONVERSATION=on
-TECHSCOUT_ENGINE=agentic
 TECHSCOUT_DAY_USD=10
 EOF
 mv "$STATE/demo.env.new" "$STATE/demo.env"
@@ -61,14 +54,12 @@ docker pull -q "$IMAGE"
 docker pull -q "$CADDY_IMAGE"
 docker network inspect techscout >/dev/null 2>&1 || docker network create techscout >/dev/null
 
-# A deploy never interrupts a demo (#609). The page polls /api/runs/<id> every 1.5 s while a search runs or is on
-# screen, and the chat calls /api/conversations/<id> while a turn runs, so either in the last 90 s means someone is
-# using it. Wait up to DEMO_WAIT_MINUTES
-# (default 15) for a quiet minute and a half, then give up without touching the running page.
+# A deploy never interrupts a demo (#609). The page calls /api/conversations/<id> while a turn runs, so one in the last 90 s
+# means someone is using it. Wait up to DEMO_WAIT_MINUTES (default 15) for a quiet minute and a half, then give up without touching the running page.
 # DEMO_FORCE=1 restarts anyway (a broken page, or a rollback during the session).
 watched() {
   docker inspect caddy >/dev/null 2>&1 || return 1
-  docker logs --since 90s caddy 2>&1 | grep -q -E '"uri":"/api/(runs|conversations)/'
+  docker logs --since 90s caddy 2>&1 | grep -q -E '"uri":"/api/conversations/'
 }
 if [ "${DEMO_FORCE:-0}" != 1 ] && docker inspect demo >/dev/null 2>&1; then
   deadline=$(( $(date +%s) + ${DEMO_WAIT_MINUTES:-15} * 60 ))

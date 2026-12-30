@@ -15,10 +15,9 @@ from app.scout.catalog import ShopSearch
 from app.scout.evidence import Evidence
 from app.scout.storefronts import ShopifyCatalog
 from app.scout.tools import Tools
-from app.scout.verify import check_offers
 from app.scout.web import FetchError, SafeWeb
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # no real var/scout-catalog (#326)
-from tests.test_scout import ALPHA, NOW, PUBLIC, claim, final, handler
+from tests.test_scout import ALPHA, NOW, PUBLIC, handler
 
 PRODUCT = dict(
     id='gid://shopify/Product/1', title='Sony WH-CH520 Wireless Headphones', handle='sony-ch520',
@@ -94,32 +93,27 @@ class CatalogReaderTests(unittest.TestCase):
         hits, _ = ShopifyCatalog(shop.web(), ALPHA).search('sony wh-ch520')
         self.assertEqual([h.url for h in hits], ['https://www.alpha.example/products/sony-ch520'])
 
-    def test_search_then_open_costs_one_request_and_gives_a_verified_offer(self):
+    def test_search_then_open_costs_one_request(self):
         shop = CatalogShop()
         w = shop.web()
-        search = ShopSearch(w, [ALPHA])
         evidence = Evidence()
-        tools = Tools(w, search, evidence)
+        tools = Tools(w, ShopSearch(w, [ALPHA]), evidence)
         tools.attach_terms = False
-        found = tools.run_one(dict(tool='search', query='sony wh-ch520'))['result']
-        self.assertTrue(found['hits'])
+        self.assertTrue(tools.search('sony wh-ch520', None)['hits'])
         before = w.requests
-        opened = tools.run_one(dict(tool='open', url='https://alpha.example/products/sony-ch520'))['result']
+        opened = tools.open('https://alpha.example/products/sony-ch520')
         self.assertEqual(w.requests, before)                    # nothing more was asked of the shop
         self.assertEqual(shop.sent('/search/suggest.json'), [])  # the storefront's own endpoints were not used
         self.assertEqual(shop.sent('/products/sony-ch520.js'), [])
-        offer = check_offers(final([claim(opened['obs'])]), evidence, {'alpha': ALPHA},
-                             dict(text='New black Sony WH-CH520'))[0]
-        self.assertEqual((offer.price, offer.in_stock, offer.condition, offer.complete),
-                         (Decimal('42.00'), True, 'new', True))
-        self.assertIn('search_catalog', offer.evidence[0]['read'])
+        black = evidence.get(opened['obs']).product.variants[0]
+        self.assertEqual((black.price, black.available, black.condition), (Decimal('42.00'), True, 'Brand New'))
 
     def test_a_pasted_product_link_is_read_through_the_catalog(self):
         shop = CatalogShop()
         w = shop.web()
         tools = Tools(w, ShopSearch(w, [ALPHA]), Evidence())
         tools.attach_terms = False
-        opened = tools.run_one(dict(tool='open', url='https://alpha.example/products/sony-ch520?variant=11'))['result']
+        opened = tools.open('https://alpha.example/products/sony-ch520?variant=11')
         self.assertEqual(opened['kind'], 'product')
         self.assertEqual(shop.calls[0]['params']['arguments']['catalog']['query'], 'sony ch520')
         self.assertEqual(shop.sent('/products/sony-ch520.js'), [])

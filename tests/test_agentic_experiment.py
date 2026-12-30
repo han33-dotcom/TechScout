@@ -342,21 +342,6 @@ class SetShapeTests(unittest.TestCase):
         self.assertIn('file: format or issue', c610.validate(dict(self.doc(), issue='agentic-9')))
 
 
-class QuickCheckTests(unittest.TestCase):
-    def test_the_scout_runner_takes_a_subset_and_another_pinned_commit(self):
-        from eval import scout_runs_613 as sr
-        args = sr.parser().parse_args(['run', '--requests', 'r.json', '--inference', 'i.json', '--sha256', 'x',
-                                       '--catalog-run', 'c', '--stop-usd', '3', '--already-usd', '0',
-                                       '--graders-usd', '0.01', '--out', 'o', '--no-control', '--no-repeats',
-                                       '--ids', 'S01', 'C01', '--scout-commit', 'b1801f2'])
-        self.assertEqual((args.ids, args.scout_commit), (['S01', 'C01'], 'b1801f2'))
-        keys = sr.selection(repeats=False, control=False, have={'S01', 'C01'})
-        self.assertEqual(sorted(keys), [('scout', 'C01', 1), ('scout', 'S01', 1)])
-        self.assertEqual(sr.parser().parse_args(['run', '--requests', 'r', '--inference', 'i', '--sha256', 'x',
-                                                 '--catalog-run', 'c', '--stop-usd', '1', '--already-usd', '0',
-                                                 '--graders-usd', '1', '--out', 'o']).scout_commit, sr.SCOUT_COMMIT)
-
-
 class GeneralRuleTests(unittest.TestCase):
     """The checker's rules are about the output, never about particular items or shops (made-up pages only)."""
 

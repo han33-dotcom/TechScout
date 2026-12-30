@@ -108,9 +108,9 @@ Read more: [final report](docs/report.md) · [all evaluations](acceptance/scout/
 | Folder | What it holds |
 | --- | --- |
 | [`app/agentic`](app/agentic/README.md) | The final engine: the model's loop, its tools and the checker |
-| [`app/scout`](app/scout) | The web page, shop reader, catalogue, shop admission and the first engine |
+| [`app/scout`](app/scout) | The web page, shop reader, catalogue and shop admission |
 | `app` (other files), [`migrations`](migrations) | Spending ledger, model calls and storage |
-| [`tests`](tests) | About 2,600 offline tests on made-up shops |
+| [`tests`](tests) | About 1,570 offline tests on made-up shops |
 | [`acceptance`](acceptance/scout/README.md), [`eval`](eval/README.md) | Evaluation requests, records and grades, and the scripts behind them |
 | [`docs`](docs/README.md) | Design, security, failure handling and [how it was deployed](docs/deployment.md) |
 
@@ -123,7 +123,7 @@ You need Python 3.11, and no keys or accounts:
 
 ```sh
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests     # about 10 minutes
+python -m unittest discover -s tests     # a few minutes
 python eval/reproduce.py                 # rebuilds the result tables and compares them with the saved ones
 ```
 

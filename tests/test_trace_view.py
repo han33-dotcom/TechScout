@@ -1,4 +1,4 @@
-"""Trace viewer and checker replay for issue #387. Offline: synthetic records and shops, no keys, no model."""
+"""The trace viewer (``eval/trace_view.py``, #387). Offline: synthetic records, no keys, no model."""
 import gzip
 import json
 from io import StringIO
@@ -7,9 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest import mock
 
-from eval import replay_387, trace_view
-
-FIXTURES = Path(__file__).parent / 'fixtures'
+from eval import trace_view
 
 
 def usage(usd, tin, tout, billing='known'):
@@ -128,38 +126,10 @@ class TraceViewTests(unittest.TestCase):
             self.assertEqual(trace_view.main([str(self.runs), 'C', 'T01']), 1)
         self.assertIn('no record for design C', err.getvalue())
 
-
-class CheckerReplayTests(unittest.TestCase):
-    """The #272 placeholder prices, replayed through today's checker from fixtures built from the run records."""
-
-    def replay(self, name):
-        fixture = json.loads((FIXTURES / 'replay_387' / name).read_text(encoding='utf-8'))
-        return fixture, replay_387.replay(fixture, replay_387.ROOT)
-
-    def test_the_5_19_laptop_is_read_as_recorded_and_no_longer_verified(self):
-        fixture, result = self.replay('sol62-B-E09.json')
-        self.assertIn('IT Promax USD 5.19', result['recorded_verified'])
-        itpromax = next(p for p in result['pages_read'] if p['recorded_obs'] == 'P3')
-        self.assertEqual(itpromax['price'], ['5.19'])          # the synthetic shop serves the recorded data
-        self.assertTrue(itpromax['url'].startswith('https://itpromax.replay.test/'))
-        offer = next(o for o in result['offers'] if o['price'] == '5.19')
-        self.assertFalse(offer['complete'])
-        self.assertTrue(any('not a believable price' in g for g in offer['gaps']))
-        self.assertEqual(result['verified'], ['Martix Stores USD 1200.00'])
-
-    def test_the_20_dollar_buds3_pro_is_no_longer_verified(self):
-        _, result = self.replay('sol62-B-E18.json')
-        self.assertIn('Martix Stores USD 20.00', result['recorded_verified'])
-        offer = next(o for o in result['offers'] if o['price'] == '20.00')
-        self.assertFalse(offer['complete'])
-        self.assertEqual(sorted(result['verified']), ['ITWorks Lebanon USD 137.20', 'KAYSTORE USD 131.00'])
-        self.assertEqual(result['claims_not_checked'], ['P6: judged a different product'])
-
-    def test_fixture_is_rebuilt_identically_from_the_committed_run_record(self):
-        runs = replay_387.ROOT / 'acceptance' / 'scout' / 'eval-20' / 'runs' / 'sol62.jsonl.gz'
-        built = replay_387.build_fixture(runs, 'B', 'E09')
-        committed = json.loads((FIXTURES / 'replay_387' / 'sol62-B-E09.json').read_text(encoding='utf-8'))
-        self.assertEqual(built, committed)
+    def test_old_and_new_records_give_their_price_scope(self):
+        self.assertEqual(trace_view._price_scope(dict(scope='listed')), 'listed')
+        self.assertEqual(trace_view._price_scope(dict(scope=dict(excluded=[]), price_scope='listed')), 'listed')
+        self.assertIsNone(trace_view._price_scope(dict(scope=dict(excluded=[]))))
 
 
 if __name__ == '__main__':

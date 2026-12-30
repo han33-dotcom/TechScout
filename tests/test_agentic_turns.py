@@ -1,4 +1,4 @@
-"""The agentic experiment as the page's conversation engine (app/scout/agentic_turns.py), offline.
+"""The Agentic engine as the page's turn runner (app/scout/agentic_turns.py), offline.
 
 No model, shop, LebTech server, catalogue or ledger is contacted: the model, the shop pages and the ledger holds are
 fakes, and the conversation goes through the real conversation API.
@@ -6,13 +6,9 @@ fakes, and the conversation goes through the real conversation API.
 from __future__ import annotations
 
 from decimal import Decimal
-import os
 import unittest
-from unittest import mock
 
 from app.scout import agentic_turns as at
-from app.scout import conversation_api as api
-from app.scout.server import create_app
 from app.agentic import agent
 
 from test_agentic_experiment import GOOD, Clock as Steps, FakeTools, call, reply
@@ -64,27 +60,6 @@ def engine_with(script, cost=Decimal('0.02'), tools=None):
 OPEN = call('open_page', dict(url='https://shop.lb/p/phone-x'), 1)
 
 
-class EngineSwitchTests(unittest.TestCase):
-    def test_agentic_unless_scout_is_named(self):
-        self.assertEqual(at.engine({}), 'agentic')
-        for value in ('agentic', '', 'on', 'Scout-ish'):
-            self.assertEqual(at.engine({at.ENGINE_ENV: value}), 'agentic', value)
-        for value in ('scout', ' SCOUT '):
-            self.assertEqual(at.engine({at.ENGINE_ENV: value}), 'scout', value)
-
-    def test_the_page_builds_the_agentic_engine_by_default_and_scouts_turns_when_switched(self):
-        from app.scout.conversation_turn import ScoutTurns
-        for value, kind in ((None, at.AgenticTurns), ('scout', ScoutTurns), ('agentic', at.AgenticTurns)):
-            env = {k: v for k, v in os.environ.items() if k != at.ENGINE_ENV}
-            if value is not None:
-                env[at.ENGINE_ENV] = value
-            with mock.patch.dict(os.environ, env, clear=True), \
-                    mock.patch.object(api.ConversationService, 'start', lambda self: None):
-                app = create_app(budget_factory=None, team_budget_factory=None, conversations=True,
-                                 allowed_hosts=('testserver',))
-            self.assertIsInstance(app.state.conversations.runner, kind, value)
-
-
 class AgenticConversationTests(ApiCase):
     def setUp(self):
         super().setUp()
@@ -110,10 +85,9 @@ class AgenticConversationTests(ApiCase):
         cards = [s['offers'][oid] for oid in m['offers']]
         self.assertEqual([c['number'] for c in cards], [1, 2])
         best, other = (c['offer'] for c in cards)
-        self.assertEqual((best['tier'], best['engine'], best['shop'], best['price'], best['currency']),
-                         ('best', 'agentic', 'Shop LB', '395.00', 'USD'))
+        self.assertEqual((best['tier'], best['shop'], best['price'], best['currency']),
+                         ('best', 'Shop LB', '395.00', 'USD'))
         self.assertEqual((best['in_stock'], best['condition'], best['outside_directory']), (True, 'new', False))
-        self.assertNotIn('identity', best)              # "Exact match" is never claimed
         self.assertEqual((other['tier'], other['gaps']), ('alternative', ['over your budget']))
         self.assertTrue(all(c['state'] == 'current' and c['read_at'] for c in cards))
         # Spend: the settled cost of both model calls, each held in the ledger first.
@@ -160,13 +134,6 @@ class AgenticConversationTests(ApiCase):
         with self.assertRaises(agent.StopRun):                              # under 0.05 left: no more calls
             meter.paid(Decimal('0.40'), 10, lambda: 'r', lambda r: Decimal('0.01'))
         self.assertEqual(len(Hold.log), 3)                                  # refused before any hold
-
-    def test_a_click_asks_the_buyer_to_type(self):
-        prepared = at.AgenticTurns(shop_access=None).prepare(
-            dict(id='0' * 32, brief={}, messages=[], offers={}), dict(n=2, text=None, action=dict(type='like')))
-        self.assertEqual(prepared.lane, 'quick')
-        out = prepared.run(lambda e: None, lambda: False)
-        self.assertEqual((out['spend_usd'], out['searched'], out['messages'][0]['kind']), ('0', False, 'notice'))
 
 
 class CostTests(unittest.TestCase):

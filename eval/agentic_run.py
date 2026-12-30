@@ -321,10 +321,10 @@ def main(argv=None, *, deps_factory=None) -> int:
 
 def build(store: Store, args):
     """The real reader, catalogue, LebTech and OpenRouter. Contacts the catalogue database and the ledger."""
-    from eval import run_dev_conversations as dev
+    from app.inference import load_env_file
     for parent in [ROOT, *ROOT.parents]:
         if (parent / '.env').exists():
-            dev.load_env_key(parent / '.env', 'OPENROUTER_API_KEY')
+            load_env_file(parent / '.env', names=('OPENROUTER_API_KEY',))
             break
     key = os.environ.get('OPENROUTER_API_KEY', '')
     if not key.strip():

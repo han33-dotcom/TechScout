@@ -532,7 +532,8 @@ public benchmark, WebMall included. Reasons:
   - unachievable and out-of-scope requests ([#481](https://github.com/han33-dotcom/TechScout/issues/481) N16);
   - per-constraint checks in the rubric.
 
-`eval/webmall/` and the run plan below stay in the repository as a record. They are not maintained.
+The run plan below stays as a record. Its code (`eval/webmall/`) left `main` with the first engine and is at the
+[`v1.0-course`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/eval/webmall) tag.
 
 ### Checked again on 1 December
 

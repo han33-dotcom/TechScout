@@ -8,8 +8,7 @@ import threading
 import unittest
 from unittest import mock
 
-from app.scout.conversation import Brief
-from app.scout.conversation_store import (MAX_BYTES, RECOVERY_MAX_BYTES, Conflict, Conversation, ConversationCorrupt,
+from app.scout.conversation_store import (MAX_BYTES, Conflict, Conversation, ConversationCorrupt,
                                           ConversationStore, StoreError, key_hash)
 
 T0 = datetime(2026, 12, 3, 9, 0, tzinfo=timezone.utc)
@@ -37,12 +36,12 @@ class SaveAndReadTests(StoreCase):
     def test_a_conversation_survives_a_new_store_on_the_same_folder(self):
         conv, key = self.store.create()
         conv.messages.append(dict(turn=1, role='buyer', text='a laptop under $1000', at='2026-12-03T09:00:00Z'))
-        conv.brief = Brief(subject='laptop', max_usd='1000').to_dict()
+        conv.language = 'arabizi'
         conv.turn = 1
         saved = self.store.save(conv, expects=1)
         again = ConversationStore(Path(self.tmp.name)).get(conv.id)
         self.assertEqual(again.to_dict(), saved.to_dict())
-        self.assertEqual((again.version, again.brief_obj().max_usd), (2, '1000'))
+        self.assertEqual((again.version, again.language), (2, 'arabizi'))
 
     def test_ids_are_random_128_bit_and_the_key_is_stored_only_as_a_hash(self):
         a, key = self.store.create()
@@ -163,7 +162,7 @@ class FailureTests(StoreCase):
         path = Path(self.tmp.name) / f'{conv.id}.json'
         good = json.loads(path.read_text(encoding='utf-8'))
         for bad in ('{not json', json.dumps(dict(good, status='hacked')), json.dumps(dict(good, extra=1)),
-                    json.dumps(dict(good, id='0' * 32)), json.dumps(dict(good, brief=dict(good['brief'], max_usd=5.0))),
+                    json.dumps(dict(good, id='0' * 32)), json.dumps(dict(good, language='fr')),
                     json.dumps(dict(good, updated_at='2026-12-03T09:00:00+02:00'))):
             path.write_text(bad, encoding='utf-8')
             with self.assertRaises(ConversationCorrupt, msg=bad[:60]):
@@ -248,10 +247,8 @@ class WindowsReadTests(StoreCase):
 
 
 class RestartTests(StoreCase):
-    def test_a_turn_running_at_a_restart_is_interrupted_and_the_list_is_put_back(self):
+    def test_a_turn_running_at_a_restart_is_interrupted(self):
         conv, _ = self.store.create()
-        conv.brief_done = Brief(subject='laptop', max_usd='1000').to_dict()
-        conv.brief = Brief(subject='laptop', max_usd='600').to_dict()   # the turn in progress had changed it
         conv.status, conv.running, conv.turn = 'running', dict(turn=2, kind='search', started_at='2026-12-03T09:00:00Z'), 2
         self.store.save(conv, expects=1)
         idle, _ = self.store.create()
@@ -260,7 +257,7 @@ class RestartTests(StoreCase):
         result = restarted.recover()
         self.assertEqual((result.recovered, result.failed, result.corrupt), ([conv.id], {}, []))
         back = restarted.get(conv.id)
-        self.assertEqual((back.status, back.running, back.brief_obj().max_usd), ('interrupted', None, '1000'))
+        self.assertEqual((back.status, back.running), ('interrupted', None))
         self.assertEqual(restarted.get(idle.id).status, 'idle')
         self.assertEqual(list(Path(self.tmp.name).glob('.*.tmp')), [])
         self.assertEqual(restarted.recover().recovered, [])   # nothing is rerun or changed twice
@@ -293,22 +290,16 @@ class RestartTests(StoreCase):
         self.assertEqual(self.store.recover().recovered, [stuck])   # a later recovery picks it up
 
     def test_a_conversation_at_the_size_cap_is_still_recovered(self):
-        # the last completed list is longer than the one in progress, so recovery makes the file a little larger
-        done = Brief(subject='laptop', liked=[f'o{n}' for n in range(1, 2001)]).to_dict()
-        conv = self._running(brief_done=done)
+        conv = self._running()
         path = Path(self.tmp.name) / f'{conv.id}.json'
-        pad = MAX_BYTES - path.stat().st_size - 200
-        conv.messages = [dict(turn=1, role='buyer', text='x' * pad, at='2026-12-03T09:00:00Z')]
+        conv.messages = [dict(turn=1, role='buyer', text='', at='2026-12-03T09:00:00Z')]
         conv = self.store.save(conv, expects=2)
-        self.assertLessEqual(path.stat().st_size, MAX_BYTES)
+        conv.messages[0]['text'] = 'x' * (MAX_BYTES - path.stat().st_size)
+        self.store.save(conv, expects=3)
+        self.assertEqual(path.stat().st_size, MAX_BYTES)
         result = self.store.recover()
         self.assertEqual((result.recovered, result.failed), ([conv.id], {}))
-        self.assertTrue(MAX_BYTES < path.stat().st_size <= RECOVERY_MAX_BYTES)
-        back = self.store.get(conv.id)                 # still readable, and the list is back
-        self.assertEqual((back.status, len(back.brief_obj().liked)), ('interrupted', 2000))
-        back.turn = 2
-        with self.assertRaises(StoreError):            # the headroom is for recovery only
-            self.store.save(back, expects=back.version)
+        self.assertEqual(self.store.get(conv.id).status, 'interrupted')
 
 
 class PurgeAndRecentTests(StoreCase):

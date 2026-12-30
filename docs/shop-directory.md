@@ -70,7 +70,7 @@ files: never run it on the old files in git history, which are out of date.
 
 ## Evaluation locks and reproducibility
 
-- **New locks.** `eval/lock_289.py` (and `eval/scout_lock.py`) export the exact
+- **Later locks.** The lock scripts of the first engine's evaluations (at the `v1.0-course` tag) export the exact
   directory next to the lock (`acceptance/scout/eval-289/shops.json`) and record its SHA-256; `eval/run_289.py`
   makes the runs read it (`TECHSCOUT_SHOPS_FILE`) and checks its hash before the first run. A lock can't be taken from a `folder` source.
 - **The locks of the holdout evaluation ([#289](https://github.com/han33-dotcom/TechScout/issues/289)) in November 2026** name `config/scout-shops.json` at their `candidate_commit`. The file

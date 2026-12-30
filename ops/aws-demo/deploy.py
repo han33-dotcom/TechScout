@@ -229,10 +229,10 @@ def check(url: str = DEMO_URL, passcode: str | None = None, *, get=fetch, days=c
             print(f'page with passcode: {code}')
             if code != 200:
                 problems.append(f'page with passcode answered {code}, expected 200')
-            code = get(f'{url}/api/saved', passcode)
-            print(f'saved runs (replay fallback): {code}')
+            code = get(f'{url}/api/conversations', passcode)
+            print(f'conversation list: {code}')
             if code != 200:
-                problems.append(f'saved runs answered {code}, expected 200')
+                problems.append(f'conversation list answered {code}, expected 200')
     except OSError as exc:
         problems.append(f'page unreachable: {type(exc).__name__}')
     for problem in problems:

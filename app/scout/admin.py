@@ -5,7 +5,7 @@ Who: only the team's GitHub logins (TECHSCOUT_ADMIN_LOGINS), signed in with a Gi
 exist (404). Buyers never sign in: the search page stays as it is.
 
 What it shows, read-only: the shop-review queue (failed and unclear admission checks with their evidence first,
-then the recommendation), catalogue and server health, recent buyer searches with their traces, spend against
+then the recommendation), catalogue and server health, spend against
 the budget, and the shop history with the weekly discovery rounds. The data comes from app/scout/overview.py
 (#367) and the shop directory's history table (#556).
 
@@ -348,11 +348,11 @@ class AdminData:
     """The console's read-only data. Each source fails on its own: its panel shows the error, the rest still load.
     GitHub-backed views are cached for a minute so several open consoles do not spend the API allowance."""
 
-    def __init__(self, *, server_status: Callable[[], dict], recent_runs: Callable[[], list[dict]],
+    def __init__(self, *, server_status: Callable[[], dict],
                  review: Callable | None = None, catalogue: Callable | None = None, spend: Callable | None = None,
                  history: Callable | None = None, refresh_directory: Callable[[], object] | None = None,
                  clock: Callable[[], float] = time.monotonic):
-        self.server_status, self.recent_runs = server_status, recent_runs
+        self.server_status = server_status
         self._refresh_directory = refresh_directory or default_refresh_directory
         self._review = review or default_review
         self._catalogue = catalogue or default_catalogue
@@ -396,12 +396,6 @@ class AdminData:
 
     def history(self) -> dict:
         return self._cached('history', self._history)
-
-    def searches(self) -> dict:
-        try:
-            return dict(runs=[search_summary(r) for r in self.recent_runs()][:50], errors=[])
-        except Exception as exc:  # noqa: BLE001 - one panel's failure, named, never a crash
-            return dict(runs=None, errors=[ov.failure('searches', exc)])
 
 
 def default_refresh_directory() -> None:
@@ -484,21 +478,7 @@ def count(value) -> int | None:
     return value if isinstance(value, int) and not isinstance(value, bool) else None
 
 
-def search_summary(record: dict) -> dict:
-    """One buyer search for the console: what was asked, how it ended, and its trace in numbers. Unknown is None."""
-    result = record.get('result') or {}
-    calls = result.get('model_calls') if isinstance(result.get('model_calls'), list) else []
-    failed = [c for c in calls if isinstance(c, dict) and str(c.get('status') or 'ok') not in ('ok', 'completed')]
-    spend = result.get('spend')
-    return dict(run_id=record.get('run_id') or result.get('run_id'), source=record.get('source'),
-                when=record.get('when'), design=record.get('design'),
-                request=str(record.get('text') or (result.get('request') or {}).get('text') or '')[:300],
-                state=record.get('status'), outcome=result.get('status'), error=record.get('error'),
-                seconds=result.get('seconds'), spend=spend if isinstance(spend, (str, int, float, dict)) else None,
-                model_calls=count(result.get('model_calls')), failed_model_calls=len(failed) if calls else None,
-                tool_calls=count(result.get('tool_calls')), retailer_requests=count(result.get('retailer_requests')),
-                offers=count(result.get('offers')), fallback=result.get('fallback'),
-                warnings=[str(w)[:300] for w in (result.get('warnings') or [])][:10])
+
 
 
 # ---- decisions --------------------------------------------------------------------------------------------------
@@ -703,11 +683,6 @@ def install(app: FastAPI, config: AdminConfig, data: AdminData, *, github: GitHu
     def health(request: Request):
         session = required(request)
         return json_out(data.health(TokenGitHubReader(github, session.token)))
-
-    @app.get('/admin/api/searches')
-    def searches(request: Request):
-        required(request)
-        return json_out(data.searches())
 
     @app.get('/admin/api/spend')
     def spend(request: Request):
@@ -946,7 +921,6 @@ CONSOLE_PAGE = r"""<!doctype html>
 <div class="tabs" role="tablist" aria-label="Console sections">
 <button role="tab" id="tab-review" aria-controls="main" data-tab="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M9 20v-5h6v5"/></svg><span class="long">Shops to review</span><span class="short">Review</span></button>
 <button role="tab" id="tab-health" aria-controls="main" data-tab="health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Health</button>
-<button role="tab" id="tab-searches" aria-controls="main" data-tab="searches"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span class="long">Recent searches</span><span class="short">Searches</span></button>
 <button role="tab" id="tab-spend" aria-controls="main" data-tab="spend"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Spend</button>
 <button role="tab" id="tab-history" aria-controls="main" data-tab="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2"/></svg><span class="long">Shop history</span><span class="short">History</span></button>
 </div>
@@ -1162,18 +1136,6 @@ async function showHealth(put){
   el('ul',{},other.map(a=>el('li',{},(a.shop_id?a.shop_id+' · ':'')+words(a.check)+': '+words(a.value)+' ',link(a.url,'Open'))))));
  put(...cards);}
 
-// ---- recent searches ----
-function broke(x){return Boolean(x.error)||x.state==='error'||['error','failed'].includes(x.outcome);}
-function tone(x){return broke(x)?'failed':['offers','ok','done'].includes(x.outcome)?'ok':x.outcome==='clarify'?'unclear':'';}
-async function showSearches(put){const r=await api('/admin/api/searches');
- if(absent(r.runs)){put(errors(r.errors)||'',el('p',{cls:'empty',text:'The searches could not be read.'}));return;}
- put(el('section',{cls:'card'},errors(r.errors)||'',
-  table(['When','Request','Result','#Time','#Model calls','#Offers','Notes'],r.runs.map(x=>[when(x.when),el('div',{dir:'auto',text:x.request}),
-   el('span',{cls:'pill '+tone(x),text:broke(x)?'Error':words(x.outcome||x.state)}),
-   orDash(x.seconds,s=>Math.round(s)+' s'),orDash(x.model_calls,n=>num(n)+(x.failed_model_calls?' ('+x.failed_model_calls+' failed)':'')),orDash(x.offers,num),
-   [x.error?el('div',{cls:'error',text:x.error}):null,x.fallback?el('div',{cls:'sub',text:'Fallback answer used'}):null,
-    (x.warnings||[]).map(w=>el('div',{cls:'sub',text:w}))]]),'No searches yet.')));}
-
 // ---- spend ----
 function bar(used,limit){const u=Number(used),l=Number(limit);return absent(used)||absent(limit)||!(l>0)||isNaN(u)?null:el('progress',{max:l,value:Math.min(u,l),'aria-label':'Budget used'});}
 async function showSpend(put){const r=await api('/admin/api/spend');const c=r.campaign;
@@ -1209,7 +1171,7 @@ async function showHistory(put){const r=await api('/admin/api/history');const ca
  put(...cards);}
 
 // ---- tabs: each opening has a number, and an answer for an older opening is dropped ----
-const VIEWS={review:showReview,health:showHealth,searches:showSearches,spend:showSpend,history:showHistory};
+const VIEWS={review:showReview,health:showHealth,spend:showSpend,history:showHistory};
 const tabs=[...document.querySelectorAll('[data-tab]')];let opening=0;
 async function openTab(name,fresh){const mine=++opening,current=()=>mine===opening;
  for(const b of tabs){const on=b.dataset.tab===name;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;

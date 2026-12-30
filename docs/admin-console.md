@@ -4,7 +4,6 @@ The team console is a second view of the TechScout page, for the three of us onl
 
 - the shops the discovery agent flagged as unclear, with why they were flagged and the evidence;
 - whether the catalogue and the server are working;
-- recent buyer searches with their traces;
 - spend against the budget;
 - every change to the shop list.
 
@@ -29,7 +28,6 @@ are in the [threat model](threat-model.md).
 | --- | --- | --- |
 | Shops to review | Each open `shop-review` issue: per shop, the failed and unclear admission checks with the quoted page text and its URL, the checks that passed, earlier waivers and the pages read. The issue's own recommendation comes after the evidence, folded, so a reviewer reads the evidence first. A decision form follows (below). | `overview.review_queue`, read with the member's GitHub token |
 | Health | This server: when it started, whether a search is running, whether the model key, ledger and catalogue settings are present (never their values), the last catalogue check. Per shop: state, last read and its result, rows, open alerts from [#318](https://github.com/han33-dotcom/TechScout/issues/318). Whole-run alerts and the evaluation lock. The server part shows at once (`/admin/api/server`); shops with alerts come first. | `server.py` state, `overview.catalogue_view` |
-| Recent searches | Newest first, the searches on this server and the saved runs. Each row shows the request, result, time, model calls (and how many failed), offers, the fallback answer when it was used, and the errors and warnings. A dash means not recorded. | the server's runs and `var/scout-runs` |
 | Spend | The USD 500 campaign first: spent, left, paid calls, page reads; scout runs this week; the other budget scopes against their limits, folded. Links to the OpenRouter and Neon dashboards. | `overview.spend_view` |
 | Shop history | Decisions sent from this console since the server started; the weekly discovery rounds (what each one put on trial or recorded as a candidate); every shop change with who made it and why. | `catalog.shop_events` |
 

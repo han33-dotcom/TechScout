@@ -1,16 +1,27 @@
-"""Checker fixes for issue #306 (H4): "max" budgets versus the Max tier, and one product per page.
+"""Reading one product from a shop page (app/scout/storefronts.py), and two search rules found in review.
 
-Synthetic text and pages only (made-up "Scout" and "Lumen" models on gamma.example); offline.
+A page that also lists related products must give its main product or none, never another product's price (#306).
+Synthetic pages only (made-up "Scout" and "Lumen" models on gamma.example); offline.
 """
 from decimal import Decimal
 import json
+from pathlib import Path
+import time
 from types import SimpleNamespace
 import unittest
+from unittest import mock
 
-from app.scout.storefronts import product_from_html
-from app.scout.verify import hard_budget, identity_conflicts, tier_words
-from tests.test_scout import GAMMA, NOW
+import httpx2
 
+from app.scout import catalog
+from app.scout.evidence import contains_quote
+from app.scout.pages import snippets
+from app.scout.storefronts import _woo_variant, product_from_html
+from app.scout.web import FetchError, SafeWeb
+from tests.test_scout import ALPHA, BETA, GAMMA, NOW, PUBLIC, web
+from tests.test_scout import isolate_catalogue_cache as setUpModule  # noqa: F401 - no real var/scout-catalog (#326)
+
+FIXTURES = Path(__file__).resolve().parent / 'fixtures' / 'scout-probes'
 URL = 'https://gamma.example/p/scout-x-256gb'
 
 
@@ -45,59 +56,6 @@ def html_page(body: str, url: str = URL, title: str = 'Scout X 256GB - Gamma', h
 
 def parse(page):
     return product_from_html(page, GAMMA)[0]
-
-
-class MaxTierTests(unittest.TestCase):
-    def test_max_after_a_model_word_is_a_tier(self):
-        for text in ('Scout X Pro Max 256GB', 'scout x pro max 256gb', 'Scout Buds Max', 'Scout 16 Max',
-                     'Scout X Pro-Max', 'Scout Note 13 Pro Max 8/256GB'):
-            with self.subTest(text):
-                self.assertIn('max', tier_words(text))
-
-    def test_max_next_to_an_amount_or_budget_word_is_not_a_tier(self):
-        for text in ('Scout X 128GB, max $800', 'Scout X 128GB $750 max', 'Scout X 128GB 800$ max',
-                     'Scout X, 750 dollars max', 'my max is $800', 'Scout X, max budget 900$',
-                     'Scout X 256GB max', 'scout x pro max $1300', 'Scout X budget max $700'):
-            with self.subTest(text):
-                self.assertNotIn('max', tier_words(text))
-
-    def test_capitalised_max_in_a_title_with_a_price_keeps_the_tier(self):
-        self.assertIn('max', tier_words('Scout X Pro Max $1,199 | Gamma'))
-
-    def test_budget_max_is_no_identity_conflict(self):
-        self.assertEqual(identity_conflicts('Scout X 128GB, max $800', 'Scout X 128GB Black', 'exact'), [])
-        self.assertEqual(identity_conflicts('Scout X 128GB $750 max', 'Scout X 128GB Black', 'exact'), [])
-        self.assertTrue(identity_conflicts('Scout X 128GB, max $800', 'Scout X Pro Max 128GB', 'exact'))
-        self.assertTrue(identity_conflicts('Scout X Pro Max 128GB', 'Scout X Pro 128GB', 'exact'))
-        self.assertEqual(identity_conflicts('Scout X Pro Max 128GB', 'Scout X Pro Max 128GB', 'exact'), [])
-
-
-class HardBudgetTests(unittest.TestCase):
-    def test_trailing_markers(self):
-        for text, want in (('Scout X 128GB, $750 max', '750'), ('Scout X, 800$ max', '800'),
-                           ('laptop, 750 dollars maximum', '750'), ('tablet $600 at most', '600'),
-                           ('earbuds 90$ or less', '90'), ('max $800', '800'), ('USD 1,250 max', '1250')):
-            with self.subTest(text):
-                self.assertEqual(hard_budget(text), Decimal(want))
-
-    def test_arabic_and_arabizi(self):
-        for text, want in (('بدي تلفون تحت 100 دولار', '100'), ('لابتوب تحت ٥٠٠$', '500'),
-                           ('ما بدي إدفع أكتر من ٧٠٠ دولار', '700'), ('ميزانيتي 400 دولار', '400'),
-                           ('لابتوب ٨٠٠ دولار كحد أقصى', '800'), ('ma ykoun aktar men 700$', '700'),
-                           ('baddi tablet ta7t 300$', '300'), ('a2al men 250$', '250'),
-                           ("I don't want to pay more than $650", '650')):
-            with self.subTest(text):
-                self.assertEqual(hard_budget(text), Decimal(want))
-
-    def test_no_budget_without_a_currency_or_with_a_tier(self):
-        for text in ('Scout X Pro Max 256GB', 'up to 1TB', 'Scout X Pro Max $1,300', 'more than $700',
-                     'Scout Buds Max under 2 years warranty', 'بدي شي ما بيحتاج تحتاج 500$', 'max 16GB RAM',
-                     'around $900', 'ta7t 2 years warranty'):
-            with self.subTest(text):
-                self.assertIsNone(hard_budget(text))
-
-    def test_earliest_ceiling_wins(self):
-        self.assertEqual(hard_budget('under $900, ideally $800 max'), Decimal('900'))
 
 
 class MainProductTests(unittest.TestCase):
@@ -173,6 +131,91 @@ class MainProductTests(unittest.TestCase):
         p = parse(html_page(ld(product('Scout X 256GB', '640.00', sku='SX-256')), title='Gamma'))
         self.assertEqual([(v.sku, v.price) for v in p.variants], [('SX-256', Decimal('640.00'))])
         self.assertEqual(p.source, 'schema_org_jsonld')
+
+
+def fixture(name: str, url: str):
+    html = (FIXTURES / name).read_text(encoding='utf-8')
+    return SimpleNamespace(text=lambda: html, final_url=url, sha256='p' * 64, observed_at=NOW)
+
+
+class PageProbeTests(unittest.TestCase):
+    def test_related_product_linking_to_another_site_is_dropped(self):
+        product, _ = product_from_html(fixture('related-products.html', 'https://gamma.example/p/lumen-phone-x-256gb'), GAMMA)
+        self.assertIsNotNone(product)
+        self.assertEqual([(v.title, v.price) for v in product.variants], [('Lumen Phone X 256GB', Decimal('640.00'))])
+        self.assertTrue(all(not v.url or v.url.startswith('https://gamma.example/') for v in product.variants))
+
+    def test_item_list_page_is_not_one_product(self):
+        # A category page has no main product, so it must not yield a product that could be an
+        # exact match. #306 may express this another way (for example an "unclear page" flag that
+        # keeps every card out of "exact"), but no variant of a listed item may stand as the page's offer.
+        product, _ = product_from_html(fixture('item-list.html', 'https://gamma.example/c/phones'), GAMMA)
+        self.assertIsNone(product)
+
+
+class ReaderRegressionTests(unittest.TestCase):
+    def test_woocommerce_backorder_is_not_in_stock(self):
+        v = _woo_variant(dict(id=1, name='X', prices=dict(price='100', currency_code='USD', currency_minor_unit=0),
+                              is_in_stock=True, stock_availability={'text': 'Available on backorder',
+                                                                    'class': 'available-on-backorder'}), {})
+        self.assertIsNone(v.available)
+
+    def test_snippet_quotes_match_the_capture(self):
+        text = 'Delivery (less than 15kg):\nInside Beirut: 3$\nOutside Beirut: 5$'
+        quote = snippets(text, ['Outside'])[0]['text'][-35:]
+        self.assertTrue(contains_quote(text, quote))
+
+    def test_off_site_redirects_and_hidden_cart_paths_are_refused(self):
+        def handler(request):
+            if request.url.path == '/robots.txt':
+                return httpx2.Response(404)
+            if request.url.path == '/moved':
+                return httpx2.Response(302, headers={'location': 'https://other.example/products/x'})
+            return httpx2.Response(200, text='ok', headers={'content-type': 'text/html'})
+        w = SafeWeb(transport=httpx2.MockTransport(handler), resolver=lambda h, p: [PUBLIC], sleep=lambda s: None,
+                    min_interval_s=0)
+        with self.assertRaises(FetchError) as ctx:
+            w.get('https://alpha.example/moved')
+        self.assertEqual(ctx.exception.code, 'OFF_SITE')
+        for url in ('https://alpha.example/%2563art', 'https://alpha.example/a/../cart',
+                    'https://alpha.example/?add-to-cart=12', 'https://alpha.example/shop?wc-ajax=add_to_cart',
+                    'https://alpha.example/x%2fcart'):
+            with self.assertRaises(FetchError, msg=url):
+                w.get(url)
+
+
+class PreparedIndexTests(unittest.TestCase):
+    """Found by the held-out run: whole-index scoring in Python stalled parallel searches."""
+
+    def test_prepared_index_ranks_like_the_plain_score(self):
+        rows = [dict(title='Silicone Case for Samsung Galaxy S24 Ultra', url='u1'),
+                dict(title='Samsung Galaxy S24 Ultra 12GB 256GB', url='u2', skus=['SM-S928B']),
+                dict(title='Logitech H390 USB Computer Headset', url='u3'),
+                dict(title='Apple iPad A16 11 inch 128GB Blue', url='u4')] * 50
+        index = catalog.PreparedIndex(rows)
+        for query in ('galaxy s24 ultra', 'logitech h390 usb', 'sm s928b', 'ipad a16 128gb'):
+            fast = index.best(query, 3)
+            plain = sorted(rows, key=lambda r: -catalog.score(query, r['title'], ' '.join(r.get('skus') or [])))
+            self.assertEqual(fast[0][1]['url'], plain[0]['url'], query)
+        self.assertEqual(index.best('nothing matches this', 3), [])
+
+
+class SlowShopTests(unittest.TestCase):
+    def test_a_slow_shop_is_dropped_not_waited_for(self):
+        search = catalog.ShopSearch(web(), [ALPHA, BETA])
+        real = search._one
+
+        def slow(shop, *args):
+            if shop.shop_id == 'beta':
+                time.sleep(2)
+            return real(shop, *args)
+        search._one = slow
+        started = time.monotonic()
+        with mock.patch.object(catalog, 'SEARCH_SECONDS', 0.5):
+            report = search.search('sony wh-ch520')
+        self.assertLess(time.monotonic() - started, 1.5)
+        self.assertEqual(report.failures.get('beta'), 'SLOW')
+        self.assertTrue(any(h.shop_id == 'alpha' for h in report.hits))
 
 
 if __name__ == '__main__':

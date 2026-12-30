@@ -1,9 +1,12 @@
 # Scout as a conversation: feasibility and design (#579)
 
+> **History.** This describes Scout, our first engine. Its code left `main` on 29 Dec 2026 and is at the
+> [`v1.0-course`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course/app/scout) tag; the engine in use is the [Agentic engine](../app/agentic/README.md).
+
 **Approved by Hasan on 2 Dec 2026, with all five recommendations.** **Built and merged by 3 Dec 2026**, behind
 `TECHSCOUT_CONVERSATION`, on on the hosted TechScout page since 3 Dec 2026 ([#593](https://github.com/han33-dotcom/TechScout/issues/593)).
 How it was built, and where the code differs from this design, is in [scout-agent.md](scout-agent.md#what-code-still-enforces)
-and [scout-demo-api.md](scout-demo-api.md#conversation-api-behind-techscout_conversation). The study below was written
+and [scout-demo-api.md](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/scout-demo-api.md#conversation-api-behind-techscout_conversation). The study below was written
 against main `adb58f8`, before any product code, with no paid model or shop called. **Measured** means from recorded runs, or from running today's code offline. **Estimated** is calculated
 from measurements. **Unknown** has no data.
 

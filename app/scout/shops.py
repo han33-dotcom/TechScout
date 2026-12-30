@@ -14,7 +14,7 @@ the database's directory, evidence and blocked list as files under ``TECHSCOUT_S
 or unreachable database is an error, never a quiet fallback. ``folder`` reads ``TECHSCOUT_SHOPS_DIR`` as it
 is, without a database: a synthetic directory for tests and local runs; the folder must be named.
 ``TECHSCOUT_SHOPS_FILE`` pins ``load()`` (and the daily catalogue cap) to one exact directory file: an
-evaluation run reads the directory exported with its lock (``eval/lock_289.py``), never the live database.
+evaluation run reads the directory exported with its lock, never the live database.
 """
 from __future__ import annotations
 

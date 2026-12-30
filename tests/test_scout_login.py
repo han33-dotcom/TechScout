@@ -10,10 +10,9 @@ from urllib.parse import parse_qs, urlsplit
 from fastapi.testclient import TestClient
 
 from app.scout import login
-from app.scout.conversation_api import ConversationService
-from app.scout.conversation_store import ConversationStore
 from app.scout.login import Attempts, Gate, MAX_FAILED
 from app.scout.server import create_app, settings
+from tests.test_scout_conversation_api import idle_service
 from tests.test_admin_console import ConsoleCase
 
 PASSCODE = 'made-up-passcode-1'
@@ -33,7 +32,7 @@ class LoginCase(unittest.TestCase):
         self.root = Path(tmp.name)
 
     def client(self, passcode=PASSCODE, origin=ORIGIN, **kwargs):
-        app = create_app(budget_factory=None, team_budget_factory=None, runs_dir=self.root / 'runs',
+        app = create_app(conversations=idle_service(self, self.root),
                          allowed_hosts=('127.0.0.1:8010',), public_origin=origin, passcode=passcode, **kwargs)
         return TestClient(app, base_url=origin or 'http://127.0.0.1:8010', follow_redirects=False)
 
@@ -54,12 +53,12 @@ class PageTests(LoginCase):
 
     def test_page_fetches_get_json_without_the_header_and_scripts_get_the_challenge(self):
         client = self.client()
-        r = client.get('/api/saved', headers=FETCH)
+        r = client.get('/api/conversations', headers=FETCH)
         self.assertEqual((r.status_code, r.json()), (401, {'detail': 'passcode required'}))
         self.assertNotIn('www-authenticate', r.headers)
-        r = client.get('/api/saved', headers={'accept': 'text/html'})   # an API path is never the page
+        r = client.get('/api/conversations', headers={'accept': 'text/html'})   # an API path is never the page
         self.assertEqual(r.json(), {'detail': 'passcode required'})
-        for path in ('/', '/api/saved'):
+        for path in ('/', '/api/conversations'):
             r = client.get(path)   # curl and the checks
             self.assertEqual(r.status_code, 401)
             self.assertTrue(r.headers['www-authenticate'].startswith('Basic '))
@@ -105,7 +104,7 @@ class CookieTests(LoginCase):
         self.assertNotIn(PASSCODE, cookie)
         self.assertNotIn(base64.b64encode(PASSCODE.encode()).decode(), cookie)
         self.assertEqual(client.get('/', headers=BROWSER).status_code, 200)
-        self.assertEqual(client.get('/api/saved', headers=FETCH).status_code, 200)
+        self.assertEqual(client.get('/api/conversations', headers=FETCH).status_code, 200)
         self.assertEqual(client.get('/login', headers=BROWSER).headers['location'], '/')
 
     def test_the_redirect_is_always_home(self):
@@ -152,7 +151,7 @@ class LogOutTests(LoginCase):
         for part in ('__Host-ts_login=', 'Max-Age=0', 'HttpOnly', 'Secure', 'SameSite=strict', 'Path=/'):
             self.assertIn(part, r.headers['set-cookie'])
         self.assertIn('name="passcode"', client.get('/', headers=BROWSER).text)
-        self.assertEqual(client.get('/api/saved', headers=FETCH).status_code, 401)
+        self.assertEqual(client.get('/api/conversations', headers=FETCH).status_code, 401)
         self.assertEqual(self.sign_in(client).status_code, 303)   # and in again
 
     def test_another_site_cannot_log_a_visitor_out(self):
@@ -189,7 +188,7 @@ class RefusalTests(LoginCase):
     def test_signed_in_posts_still_need_the_same_origin(self):
         client = self.client()
         self.sign_in(client)
-        self.assertEqual(client.post('/api/runs', json={'text': 'phone'}, headers={'origin': 'https://evil.example'}).status_code, 403)
+        self.assertEqual(client.post('/api/conversations', json={'text': 'phone'}, headers={'origin': 'https://evil.example'}).status_code, 403)
 
     def test_odd_bodies_never_sign_in_or_break(self):
         for body in (b'x' * 5000, b'\xff\xfe', b'passcode=%FF', b'&'.join([b'a=1'] * 50), b'{}', b''):
@@ -199,9 +198,9 @@ class RefusalTests(LoginCase):
 
     def test_basic_still_works_for_scripts(self):
         client = self.client()
-        self.assertEqual(client.get('/api/saved', headers=basic(PASSCODE)).status_code, 200)
+        self.assertEqual(client.get('/api/conversations', headers=basic(PASSCODE)).status_code, 200)
         for bad in (basic('wrong'), {'authorization': 'Bearer ' + PASSCODE}, {'authorization': 'Basic not-base64!'}, {'authorization': 'Basic'}):
-            self.assertEqual(client.get('/api/saved', headers=bad).status_code, 401)
+            self.assertEqual(client.get('/api/conversations', headers=bad).status_code, 401)
 
     def test_the_server_still_refuses_to_start_in_the_open(self):
         public = {'TECHSCOUT_DEMO_BIND': '0.0.0.0', 'TECHSCOUT_DEMO_ORIGIN': ORIGIN}
@@ -220,7 +219,7 @@ class AttemptTests(LoginCase):
         self.assertEqual((r.status_code, r.headers['retry-after']), (429, '600'))
         self.assertIn('Too many tries', r.text)
         self.assertNotIn('set-cookie', r.headers)
-        self.assertEqual(client.get('/api/saved', headers={**basic(PASSCODE), 'x-forwarded-for': '203.0.113.5'}).status_code, 429)
+        self.assertEqual(client.get('/api/conversations', headers={**basic(PASSCODE), 'x-forwarded-for': '203.0.113.5'}).status_code, 429)
         self.assertEqual(client.get('/', headers={**BROWSER, 'x-forwarded-for': '203.0.113.5'}).status_code, 401)   # the page still loads
         ok = self.sign_in(client, **{'x-forwarded-for': '203.0.113.6'})
         self.assertEqual(ok.status_code, 303)
@@ -236,7 +235,7 @@ class AttemptTests(LoginCase):
     def test_basic_and_the_form_share_one_count(self):
         client = self.client()
         for _ in range(MAX_FAILED):
-            client.get('/api/saved', headers=basic('wrong'))
+            client.get('/api/conversations', headers=basic('wrong'))
         self.assertEqual(self.sign_in(client).status_code, 429)
 
     def test_an_ipv6_network_is_one_visitor(self):
@@ -280,15 +279,13 @@ class LinkTests(LoginCase):
             self.assertRegex(target, r'^/[^/\\]', path)
 
     def test_only_page_openings_do_this(self):
-        r = self.client().get('/api/saved', headers={**self.CROSS, 'accept': 'application/json'})
+        r = self.client().get('/api/conversations', headers={**self.CROSS, 'accept': 'application/json'})
         self.assertEqual(r.json(), {'detail': 'passcode required'})
 
 
 class ChatTests(LoginCase):
     def test_the_chat_works_with_the_cookie_and_not_without(self):
-        service = ConversationService(ConversationStore(self.root / 'conversations'))
-        self.addCleanup(service.close, 2)
-        client = self.client(conversations=service)
+        client = self.client()
         body, same = {'text': 'a laptop', 'client_id': 'c1'}, {**FETCH, 'origin': ORIGIN}
         self.assertEqual(client.post('/api/conversations', json=body, headers=same).status_code, 401)
         self.sign_in(client)
