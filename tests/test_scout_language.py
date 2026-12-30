@@ -1,7 +1,7 @@
-"""The buyer's language, read from their own words (app/scout/language.py). Offline."""
+"""The buyer's language, read from their own words (app/engine/language.py). Offline."""
 import unittest
 
-from app.scout.language import carry_language, detect
+from app.engine.language import carry_language, detect
 
 
 class DetectTests(unittest.TestCase):

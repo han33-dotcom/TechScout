@@ -18,12 +18,12 @@ from unittest.mock import patch
 import httpx2
 from pydantic import ValidationError
 
-from app.accounting import Charge, Ledger
-from app.contracts import Model
-from app.model_provider import JobBudget
-from app.openrouter import (ENDPOINTS, OpenRouterConfig, OpenRouterProvider, ProviderUnavailable,
+from app.spending.ledger import Charge, Ledger
+from app.spending.base_types import Model
+from app.spending.model_calls import JobBudget
+from app.spending.openrouter import (ENDPOINTS, OpenRouterConfig, OpenRouterProvider, ProviderUnavailable,
                             load_openrouter_config, route_fingerprint)
-from app.provider_http import post_json
+from app.spending.provider_http import post_json
 from ledger_database import temporary_storage
 
 ROOT = Path(__file__).resolve().parents[1]

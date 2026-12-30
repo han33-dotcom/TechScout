@@ -9,7 +9,7 @@ name: Catalogue repair
 # token. Both automatic triggers stay off until the CATALOG_REPAIR_ENABLED variable is "true".
 # workflow_dispatch handles one alert by hand (a dry run by default). Every model call and shop request is
 # booked in the shared ledger as maintenance work; without the ledger nothing runs (fail-closed). While an
-# evaluation lock is active (`catalog_store eval-lock`), the job skips cleanly.
+# evaluation lock is active (`catalogue.store eval-lock`), the job skips cleanly.
 on:
   # Off since 28 Dec 2026: the product is shut down (docs/deployment.md). Manual runs only.
   # workflow_run:
@@ -76,13 +76,13 @@ jobs:
             exit 1
           fi
           set +e
-          python -m app.scout.catalog_store eval-lock status
+          python -m app.catalogue.store eval-lock status
           code=$?
           set -e
           if [ "$code" -eq 3 ]; then
             echo "locked=true" >> "$GITHUB_OUTPUT"
             echo "::notice::An evaluation lock is active; no repairs run."
-            echo "Skipped: an evaluation lock is active (catalog_store eval-lock status)." >> "$GITHUB_STEP_SUMMARY"
+            echo "Skipped: an evaluation lock is active (catalogue.store eval-lock status)." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           if [ "$code" -ne 0 ]; then exit "$code"; fi
@@ -118,11 +118,11 @@ jobs:
         run: |
           case "$EVENT" in
             workflow_run)
-              python -m app.scout.repair scan --since "$SINCE" --summary "$GITHUB_STEP_SUMMARY" ;;
+              python -m app.catalogue.repair scan --since "$SINCE" --summary "$GITHUB_STEP_SUMMARY" ;;
             issue_comment)
-              python -m app.scout.repair comment --id "$COMMENT_ID" --summary "$GITHUB_STEP_SUMMARY" ;;
+              python -m app.catalogue.repair comment --id "$COMMENT_ID" --summary "$GITHUB_STEP_SUMMARY" ;;
             workflow_dispatch)
               flag=""
               if [ "$DRY_RUN" = "true" ]; then flag="--dry-run"; fi
-              python -m app.scout.repair alert --line "$ALERT_LINE" $flag --summary "$GITHUB_STEP_SUMMARY" ;;
+              python -m app.catalogue.repair alert --line "$ALERT_LINE" $flag --summary "$GITHUB_STEP_SUMMARY" ;;
           esac

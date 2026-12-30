@@ -12,9 +12,9 @@ from unittest import mock
 
 from sqlalchemy import text, update
 
-from app.scout import catalog_health as health
-from app.scout import catalog_store as cs
-from app.scout.shops import Shop
+from app.catalogue import health
+from app.catalogue import store as cs
+from app.shops.directory import Shop
 
 T0 = datetime(2026, 11, 20, 1, 0, tzinfo=timezone.utc)   # 03:00 Beirut
 
@@ -353,7 +353,7 @@ class HealthChecks(StoreCase):
         self.history(shops={'alpha': (100, 90), 'beta': (50, 50), 'walled': (3768, 2513), 'gamma': (80, 80)})
         run_id = self.daily(T0, {'alpha': (12, 3), 'beta': (5, 0), 'walled': (40, 1), 'gamma': (80, 80)},
                             status={'alpha': 'budget', 'beta': 'stopped', 'walled': 'skipped'})
-        with mock.patch('app.scout.catalog_budget.daily_cap', return_value=1000):
+        with mock.patch('app.catalogue.budget.daily_cap', return_value=1000):
             alerts = health.check_run(self.store, run_id)
         # stopped is a read_status alert; budget cuts are one named budget alert (#538); skipped (nightly_refresh
         # false, #364) is none
@@ -426,7 +426,7 @@ class HealthChecks(StoreCase):
     def test_budget_and_lock_stops_keep_their_own_status(self):
         # a budget or evaluation-lock stop writes its own report line: never "not in report"
         run_id = self.killed_run(['alpha', 'beta', 'gamma'], {'alpha': 'ok', 'beta': 'budget', 'gamma': 'stopped'})
-        with mock.patch('app.scout.catalog_budget.daily_cap', return_value=1000):
+        with mock.patch('app.catalogue.budget.daily_cap', return_value=1000):
             alerts = health.check_run(self.store, run_id, directory=self.directory('alpha', 'beta', 'gamma'))
         self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts],
                          [('gamma', 'read_status', 'stopped'), (None, 'budget', 1)])
@@ -715,13 +715,13 @@ class Workflow(unittest.TestCase):
 
     def test_eval_lock_skips_the_run_cleanly(self):
         text_ = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'catalog.yml').read_text(encoding='utf-8')
-        self.assertLess(text_.index('eval-lock status'), text_.index('catalog_store begin'))
+        self.assertLess(text_.index('eval-lock status'), text_.index('catalogue.store begin'))
         self.assertIn('"$code" -eq 3', text_)
         self.assertIn('--run "${{ steps.begin.outputs.run_id }}" > var/catalog-report.jsonl', text_)
         self.assertEqual(text_.count('${{ secrets.TECHSCOUT_ACCOUNTING_URL }}'), 1)
         self.assertIn('vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT', text_)
         self.assertIn('ledger secrets missing', text_)
-        self.assertLess(text_.index('ledger secrets missing'), text_.index('catalog_store begin'))
+        self.assertLess(text_.index('ledger secrets missing'), text_.index('catalogue.store begin'))
         self.assertIn("if: env.LEDGER_SET == 'true'", text_)
         for step in ('Start the run', 'Download the latest snapshots', 'Refresh the shops'):
             block = text_[text_.index(step):]
@@ -729,11 +729,11 @@ class Workflow(unittest.TestCase):
         guard = text_[text_.index("Has today's automatic run already succeeded?"):]
         guard = guard[:guard.index('- name:')]
         self.assertIn("if: steps.lock.outputs.locked == 'false'", guard)   # a locked run never reaches it
-        self.assertIn('catalog_health automatic-today', guard)
+        self.assertIn('catalogue.health automatic-today', guard)
         self.assertIn('"$code" -eq 4', guard)
         self.assertIn('if [ "$TRIGGER" != "schedule" ]; then echo "go=true"', guard)   # manual runs always go
-        self.assertLess(text_.index('eval-lock status'), text_.index('catalog_health automatic-today'))
-        self.assertLess(text_.index('catalog_health automatic-today'), text_.index('catalog_store begin'))
+        self.assertLess(text_.index('eval-lock status'), text_.index('catalogue.health automatic-today'))
+        self.assertLess(text_.index('catalogue.health automatic-today'), text_.index('catalogue.store begin'))
         self.assertIn('group: catalogue-refresh', text_)
         self.assertIn('cancel-in-progress: false', text_)
 
@@ -750,10 +750,10 @@ class Workflow(unittest.TestCase):
         self.assertIn('options: [daily, catch-up]', text_)
         self.assertIn('python-version: "3.11"', text_)
         self.assertEqual(text_.count('${{ secrets.TECHSCOUT_CATALOG_URL }}'), 2)   # only as env values
-        for step in ('catalog_store fetch', 'catalog refresh', 'catalog_store publish', 'catalog_health check',
-                     'catalog_store prune'):
+        for step in ('catalogue.store fetch', 'app.catalogue refresh', 'catalogue.store publish', 'catalogue.health check',
+                     'catalogue.store prune'):
             self.assertIn(step, text_)
-        self.assertLess(text_.index('catalog_store fetch'), text_.index('catalog refresh'))
+        self.assertLess(text_.index('catalogue.store fetch'), text_.index('app.catalogue refresh'))
         self.assertNotIn('echo "$TECHSCOUT_CATALOG_URL', text_)
 
 

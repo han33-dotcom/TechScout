@@ -13,15 +13,15 @@ import tempfile
 import unittest
 from unittest import mock
 
-from app.scout import admission as adm
-from app.scout import catalog_catchup as cu
-from app.scout import catalog_health as health
-from app.scout import catalog_refresh as cr
-from app.scout import catalog_store as cs
-from app.scout import server_reads as sr
-from app.scout import shop_store as ss
-from app.scout import shop_trials as st
-from app.scout.shops import Shop
+from app.shops import admission as adm
+from app.catalogue import catchup as cu
+from app.catalogue import health
+from app.catalogue import refresh as cr
+from app.catalogue import store as cs
+from app.catalogue import server_reads as sr
+from app.shops import store as ss
+from app.shops import trials as st
+from app.shops.directory import Shop
 
 NIGHT = datetime(2026, 12, 1, 21, 0, tzinfo=timezone.utc)     # 23:00 Beirut
 DAY = datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc)
@@ -193,7 +193,7 @@ class ServerQueue(QueueCase):
             self.assertEqual((code, runner.specs, len(queue)), (sr.NOT_NOW, [], 2))
 
     def test_the_command_waits_for_the_guards_and_a_backup_skips_after_the_timers_run(self):
-        self.enterContext(mock.patch('app.scout.shops.load', return_value=[]))
+        self.enterContext(mock.patch('app.shops.directory.load', return_value=[]))
         self.enterContext(mock.patch.object(adm, 'load_registry', return_value=[]))
         with mock.patch.object(cs.CatalogStore, 'from_env', return_value=self.store), \
                 mock.patch.object(sr, 'ServerRunner') as runner, mock.patch('sys.stdout', new=io.StringIO()) as out:
@@ -233,7 +233,7 @@ class FailuresDoNotBlock(QueueCase):
             self.assertEqual([a.check for a in alerts], ['catch_up_stuck'] if n == 2 else [])
         self.assertIn('`big`: the job ended with exit 137', alerts[0].detail)
         self.assertEqual(alerts[0].value, 1)
-        from app.scout.repair import parse_alert
+        from app.catalogue.repair import parse_alert
         self.assertEqual(parse_alert(alerts[0].line()).check, 'catch_up_stuck')
 
     def test_failing_shops_take_turns_and_progress_clears_the_count(self):
@@ -322,7 +322,7 @@ class FailuresDoNotBlock(QueueCase):
         def read_queue(web, shops, *, cache_dir, pages, deadline):
             seen.update(shops=[s.shop_id for s in shops], pages=pages, file=(cache_dir / 'big.json').exists())
             return [dict(shop_id='big', status='ok')]
-        with mock.patch('app.scout.catalog_refresh.LedgerBooking', return_value=booking) as booked, \
+        with mock.patch('app.catalogue.refresh.LedgerBooking', return_value=booking) as booked, \
                 mock.patch.object(cu, 'read_queue', read_queue):
             code, report, folder = cu.LocalReader(self.directory, latest, None).read(
                 'big', run_id='r1', pages=9, seconds=60, out=self.tmp / 'out')
@@ -467,7 +467,7 @@ class TrialShops(QueueCase):
 
     def test_plan_reads_the_queue_and_writes_nothing(self):
         self.add_trial('spex')
-        with mock.patch('app.scout.shops.load', return_value=self.directory), \
+        with mock.patch('app.shops.directory.load', return_value=self.directory), \
                 mock.patch.object(adm, 'load_registry', return_value=self.entries), \
                 mock.patch.object(adm, 'read_record', side_effect=self.records.get), \
                 mock.patch.object(cs.CatalogStore, 'from_env', return_value=self.store), \
@@ -519,11 +519,11 @@ class CatalogueJobFirstRead(unittest.TestCase):
             return []
         store = mock.MagicMock()
         store._newest.return_value = {}
-        with mock.patch('app.scout.catalog.active_eval_lock', return_value=None), \
-                mock.patch('app.scout.catalog.open_ledger'), \
-                mock.patch('app.scout.catalog_refresh.LedgerBooking'), \
-                mock.patch('app.scout.catalog_refresh.refresh_all', side_effect=refresh_all), \
-                mock.patch('app.scout.catalog_store.CatalogStore.from_env', return_value=store), \
+        with mock.patch('app.catalogue.search.active_eval_lock', return_value=None), \
+                mock.patch('app.catalogue.search.open_ledger'), \
+                mock.patch('app.catalogue.refresh.LedgerBooking'), \
+                mock.patch('app.catalogue.refresh.refresh_all', side_effect=refresh_all), \
+                mock.patch('app.catalogue.store.CatalogStore.from_env', return_value=store), \
                 mock.patch('sys.stderr', new=io.StringIO()):
             sr.job_main(base64.b64encode(json.dumps(spec).encode()).decode(), out=tmp)
         self.assertTrue(seen['first_read'])

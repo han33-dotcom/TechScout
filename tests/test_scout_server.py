@@ -1,4 +1,4 @@
-"""The page's server (app/scout/server.py): what it serves, who may ask, its settings and its start-up. Offline: the
+"""The page's server (app/web/server.py): what it serves, who may ask, its settings and its start-up. Offline: the
 conversation service is a fake or never used, and no shop, model, ledger or catalogue is contacted."""
 import os
 from pathlib import Path
@@ -10,10 +10,10 @@ from unittest import mock
 
 from fastapi.testclient import TestClient
 
-from app.scout import server
-from app.scout.agentic_turns import AgenticTurns
-from app.scout.conversation_store import DIR_ENV
-from app.scout.server import create_app
+from app.web import server
+from app.engine.turns import AgenticTurns
+from app.web.chat_store import DIR_ENV
+from app.web.server import create_app
 
 from tests.test_scout_conversation_api import idle_service
 
@@ -140,7 +140,7 @@ class WarmUpTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         WarmShops.warms, WarmShops.checks, WarmShops.hold = 0, 0, threading.Event()
         self.addCleanup(WarmShops.hold.set)
-        for target, value in (('app.scout.server.ShopSearch', WarmShops), ('app.scout.server.SafeWeb', object)):
+        for target, value in (('app.web.server.ShopSearch', WarmShops), ('app.web.server.SafeWeb', object)):
             self.enterContext(mock.patch(target, value))
         self.enterContext(mock.patch.dict(os.environ, {DIR_ENV: str(Path(tmp.name) / 'conversations')}))
 

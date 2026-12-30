@@ -1,7 +1,7 @@
 name: Shop decision
 
 # A team member's decision on a shop-review issue, applied to the shop directory in the catalogue database
-# (#556, app/scout/shop_decision.py): approve (waive named checks; the contract is re-run in code), reject,
+# (#556, app/shops/decision.py): approve (waive named checks; the contract is re-run in code), reject,
 # block, unblock, or set directory fields. The decider is the login that starts this run (github.actor),
 # which must be a team login; it is recorded in catalog.shop_events with the issue and the reason, and the
 # result is commented on the issue. Main only (the "demo" environment holds the shop_writer login).
@@ -74,4 +74,4 @@ jobs:
           if [ -n "$CHECKS" ]; then args+=(--checks "$CHECKS"); fi
           if [ -n "$FIELDS" ]; then args+=(--fields "$FIELDS"); fi
           if [ -n "$HOST" ]; then args+=(--host "$HOST"); fi
-          python -m app.scout.shop_decision "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m app.shops.decision "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

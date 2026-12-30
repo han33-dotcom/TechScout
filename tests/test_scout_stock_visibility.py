@@ -1,4 +1,4 @@
-"""What a shop page shows, as ``app.scout.pages.parse_html`` reads it (#511, #522).
+"""What a shop page shows, as ``app.reading.pages.parse_html`` reads it (#511, #522).
 
 ``visible_text`` leaves out hidden content: ``hidden``, ``display:none``, hiding classes, templates, theme badges that
 are not switched on, and "In stock" / "Out of stock" labels printed side by side. ``statement_text`` also leaves out
@@ -7,7 +7,7 @@ FAQ, accordion and help blocks. Synthetic pages in the style of two real themes;
 import json
 import unittest
 
-from app.scout.pages import parse_html
+from app.reading.pages import parse_html
 
 TITLE = 'Lumen Book 15 16GB 512GB'
 

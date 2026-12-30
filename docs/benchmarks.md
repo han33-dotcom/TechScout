@@ -826,7 +826,7 @@ The following decisions were fixed before any run:
 
 ### Feasibility: possible without changing Hasan's files
 
-**The problem.** `SafeWeb` (`app/scout/web.py`) reads only https, on port 443, at public addresses. That
+**The problem.** `SafeWeb` (`app/reading/safe_web.py`) reads only https, on port 443, at public addresses. That
 is the scout's guard against server-side request forgery, and it refuses `http://localhost:8081` on
 purpose. The [shop directory](shop-directory.md) lists only reviewed Lebanese shops.
 
@@ -961,7 +961,7 @@ affect the comparison:
 ### Runbook (after approval)
 
 Don't run this during the [#289](https://github.com/han33-dotcom/TechScout/issues/289) evaluation lock. First check that
-`python -m app.scout.catalog_store eval-lock status` exits 0. The run uses the same ledger and the same
+`python -m app.catalogue.store eval-lock status` exits 0. The run uses the same ledger and the same
 credits as [#289](https://github.com/han33-dotcom/TechScout/issues/289).
 
 1. **Get WebMall (in WSL Ubuntu), outside the TechScout repository:**

@@ -1,7 +1,7 @@
 # Shared spending ledger
 
 Every paid model call, paid search and catalogue page read is reserved in one shared ledger
-([`app/accounting.py`](../app/accounting.py)) before it is sent, and settled after. Without the ledger nothing is sent.
+([`app/spending/ledger.py`](../app/spending/ledger.py)) before it is sent, and settled after. Without the ledger nothing is sent.
 
 ## Configuration and ownership
 
@@ -11,7 +11,7 @@ Every process and developer laptop must point
 no local fallback. An administrator creates the two tables and the project with:
 
 ```text
-python -m app.accounting_admin initialize
+python -m app.spending.ledger_admin initialize
 ```
 
 Provisioning the same identifier is idempotent; a different identifier is refused.
@@ -73,7 +73,7 @@ stop reading/working at cancellation. Budget refusals preserve previously stored
 partial results. A reported overrun is recorded and blocks the entire campaign
 for explicit operator reconciliation; it is never silently discarded.
 
-`python -m app.accounting_admin reconcile --receipts FILE` records historical
+`python -m app.spending.ledger_admin reconcile --receipts FILE` records historical
 bootstrap usage or conservative holds with immutable receipt IDs and an evidence
 basis. It adds usage to the project, bootstrap and applicable international scopes;
 it does not fabricate dispatched attempts. Identical retries are idempotent;
@@ -118,13 +118,13 @@ and per-job request caps apply across every process. A busy shop is refused rath
 
 ## Catalogue page reads (policy 3, #324)
 
-Accounting policy 3 (`POLICY_VERSION` in `app/accounting.py`) books every seller catalogue request in
+Accounting policy 3 (`POLICY_VERSION` in `app/spending/ledger.py`) books every seller catalogue request in
 this ledger. The storage format stays version 2: no table or header change. It adds an index on
-`accounting_entries.created`: rerun `python -m app.accounting_admin initialize` once on an older ledger; it creates
+`accounting_entries.created`: rerun `python -m app.spending.ledger_admin initialize` once on an older ledger; it creates
 only missing indexes. Without the index the ledger still works, but last-minute shop counts get slower
 as catalogue entries grow.
 
-- **Jobs.** `catalog refresh --run ID` and the catch-up job open one job per shop per run,
+- **Jobs.** `catalogue refresh --run ID` and the catch-up job open one job per shop per run,
   `catalogue:<run>:<shop_id>`, through `Ledger.open_catalogue(job_id, catch_up=...)`. Catalogue jobs cannot
   `reserve()`.
 - **Entries.** Every request (robots.txt, sitemaps, listing and product pages, redirects) needs one
@@ -133,7 +133,7 @@ as catalogue entries grow.
   and returns unused bookings with `release_booked()`. A booked read has no owner and needs no
   settlement. Like an uncertain attempt, it keeps its whole fetch count and time bound.
 - **Budgets** ([#538](https://github.com/han33-dotcom/TechScout/issues/538)). The catalogue is never paid and has no active-time cap. Catalogue reads also count
-  in the project scope. The numbers live in `app/scout/catalog_budget.py`.
+  in the project scope. The numbers live in `app/catalogue/budget.py`.
 
   | Scope | Fetches (calls) | Sized for |
   | --- | ---: | --- |
@@ -211,16 +211,16 @@ evaluated catalogue snapshot stays fixed. The lock lives in the catalogue databa
 `catalog`, table `catalog_eval_locks`). Only one lock can be active at a time.
 
 ```text
-python -m app.scout.catalog_store eval-lock start --issue <n> --catalog-run <run_id>   # also pins the run
-python -m app.scout.catalog_store eval-lock status   # {"active", "issue", "catalog_run", "since"}; exit 0 none, 3 active
-python -m app.scout.catalog_store eval-lock end --issue <n>   # the run stays pinned
+python -m app.catalogue.store eval-lock start --issue <n> --catalog-run <run_id>   # also pins the run
+python -m app.catalogue.store eval-lock status   # {"active", "issue", "catalog_run", "since"}; exit 0 none, 3 active
+python -m app.catalogue.store eval-lock end --issue <n>   # the run stays pinned
 ```
 
 - **Who obeys it.** While a lock is active:
-  - `catalog refresh` and `catalog_store publish` exit 3 with a message.
+  - `catalogue refresh` and `catalogue.store publish` exit 3 with a message.
   - A refresh that is already running checks again every minute and stops its shops with status
     `stopped`, keeping what it read.
   - The Catalogue workflow checks first and skips cleanly; the deadline watchdog does not alert.
-  - `catalog refresh` refuses to start when it cannot check the lock (exit 2).
+  - `catalogue refresh` refuses to start when it cannot check the lock (exit 2).
 - **Errors.** `start` needs a finished, non-test catalogue run. Starting a second lock is refused,
   and repeating the same `start` is a no-op. Errors exit 1.

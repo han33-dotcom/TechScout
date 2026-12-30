@@ -22,17 +22,17 @@ from unittest import mock
 
 import httpx2
 
-from app.accounting import Ledger, ShopLimits
-from app.scout import catalog_health as health
-from app.scout import catalog_refresh as cr
-from app.scout import catalog_store as cs
-from app.scout import web as web_mod
-from app.scout.catalog import ShopSearch
-from app.scout.evidence import Evidence
-from app.scout.shops import Shop
-from app.scout.tools import Tools
-from app.scout.web import FetchError, SafeWeb
-from app.storage import Storage
+from app.spending.ledger import Ledger, ShopLimits
+from app.catalogue import health
+from app.catalogue import refresh as cr
+from app.catalogue import store as cs
+from app.reading import safe_web as web_mod
+from app.catalogue.search import ShopSearch
+from app.engine.evidence import Evidence
+from app.shops.directory import Shop
+from app.engine.tools import Tools
+from app.reading.safe_web import FetchError, SafeWeb
+from app.spending.tables import Storage
 
 from tests.test_scout import ALPHA, NOW, PUBLIC, handler as alpha_handler
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # no real var/scout-catalog (#326)
@@ -128,7 +128,7 @@ class LedgerCase(unittest.TestCase):
 # Rows of the matrix
 # =========================================================================================================
 class ShopFailureRows(unittest.TestCase):
-    """What the engine's two shop tools (app/scout/tools.py) return when a shop fails."""
+    """What the engine's two shop tools (app/engine/tools.py) return when a shop fails."""
 
     def setUp(self):
         web_mod._SLOWED.clear()

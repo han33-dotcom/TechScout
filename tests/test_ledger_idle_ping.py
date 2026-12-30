@@ -5,8 +5,8 @@ import unittest
 
 from sqlalchemy import create_engine, exc, text
 
-from app.accounting import IDLE_PING_S, Ledger, ping_after_idle
-from app.storage import Storage
+from app.spending.ledger import IDLE_PING_S, Ledger, ping_after_idle
+from app.spending.tables import Storage
 
 
 class Clock:

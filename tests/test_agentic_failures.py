@@ -11,10 +11,10 @@ from decimal import Decimal
 import unittest
 from unittest import mock
 
-from app.scout import agentic_turns as at
-from app.scout import conversation_api as api
-from app.agentic import agent
-from app.agentic.lebtech import LebTech
+from app.engine import turns as at
+from app.web import chat as api
+from app.engine import agent
+from app.engine.lebtech import LebTech
 
 from test_agentic_threats import (SHOP, SHOP2, WORDS, AgenticCase, Shops, call, final, honest_pick, honest_shops,
                                   opens, page_engine, product, quiet, reply, run_page_turn, tool_results, worst)
@@ -211,7 +211,7 @@ class PageFailureTests(ApiCase):
 
     def test_a_web_search_of_unknown_cost_on_the_page_leaves_the_turn_its_answer(self):
         """Found and fixed (A2): the same after a web search that worked when OpenRouter's reply does not state how
-        many searches it made (``agentic_turns.web_cost`` gives None)."""
+        many searches it made (``engine.turns.web_cost`` gives None)."""
         s, rec = self.web_turn(web_cost=lambda r: None)
         self.assertWebFailureLeavesTheTurnItsAnswer(s, rec)
         self.assertEqual(rec.ledger.holds[1].ends, [('uncertain', None)])

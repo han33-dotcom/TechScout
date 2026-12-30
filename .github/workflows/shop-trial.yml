@@ -61,13 +61,13 @@ jobs:
           if [ "$MODE" = admit ]; then
             [ -n "$SHOP" ] || { echo "::error::admit needs shop_id"; exit 2; }
             set +e
-            python -m app.scout.server_reads admit "$SHOP" --live 2>&1 | tee var-trial.log
+            python -m app.catalogue.server_reads admit "$SHOP" --live 2>&1 | tee var-trial.log
             code=${PIPESTATUS[0]}
             set -e
             if [ "$code" -eq 10 ]; then echo "::notice::The server may not read now."; exit 0; fi
             exit "$code"
           fi
-          python -m app.scout.catalog_catchup plan 2>&1 | tee var-trial.log
+          python -m app.catalogue.catchup plan 2>&1 | tee var-trial.log
       - name: Summary
         if: always() && hashFiles('var-trial.log') != ''
         run: |

@@ -4,9 +4,9 @@ from pathlib import Path
 import unittest
 from unittest import mock
 
-from app.scout import admission as adm
-from app.scout import catalog_store as cs
-from app.scout import shop_decision as sd
+from app.shops import admission as adm
+from app.catalogue import store as cs
+from app.shops import decision as sd
 
 from test_shop_store import BOT, T0, DirectoryCase, record, shop
 
@@ -213,7 +213,7 @@ class Workflows(unittest.TestCase):
 class RepairFix(unittest.TestCase):
     def test_a_repair_fix_names_the_decision_inputs_instead_of_a_pull_request(self):
         from types import SimpleNamespace
-        from app.scout import repair
+        from app.catalogue import repair
         text = repair.database_fix_text(SimpleNamespace(shop_id='tech_zone'),
                                         dict(platform='html', search_url=None, enabled=False))
         self.assertIn('decision `set`, shop `tech_zone`, this issue, fields `{"platform": "html", "search_url": null}`',

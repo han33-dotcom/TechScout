@@ -4,14 +4,14 @@ This page covers the TechScout page and the Agentic engine behind it: the compon
 configuration and who sets it, the external services and what happens when each is down, and the buyer's route through
 a message.
 
-The engine's design is in [its README](../app/agentic/README.md), its tools, limits and checks in
+The engine's design is in [its README](../app/engine/README.md), its tools, limits and checks in
 [tool-contracts.md](tool-contracts.md), the page's HTTP interface in [scout-demo-api.md](scout-demo-api.md), and the
 intended behaviour in the [buyer product contract](buyer-product-contract.md).
 
 Two earlier versions of the product are no longer on `main`: the first buyer flow (its API, accounts, workers and React
 interface) and the first engine, called Scout. Both are at the [`v1.0-course`](https://github.com/han33-dotcom/TechScout/tree/v1.0-course) tag, where
-[this page](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/architecture.md) describes them too. The folder `app/scout` kept its name: it holds the page
-and everything the engine reads shops with.
+[this page](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/architecture.md) describes them too. Their files are in the folders `app` had then;
+today's six folders are by job.
 
 ## Components
 
@@ -20,11 +20,11 @@ flowchart LR
     buyer([Buyer in a browser])
     retailer([Shop's own site])
 
-    subgraph local["The page's server (python -m app.scout.server)"]
-        server["Page and conversation API<br/>server.py, page.py, conversation_api.py"]
-        runner["Turn runner, ledger holds<br/>agentic_turns.py"]
-        loop["Agentic engine<br/>app/agentic/agent.py"]
-        check["Checker<br/>app/agentic/verify.py"]
+    subgraph local["The page's server (python -m app.web.server)"]
+        server["Page and conversation API<br/>server.py, page.py, web/chat.py"]
+        runner["Turn runner, ledger holds<br/>engine/turns.py"]
+        loop["Agentic engine<br/>app/engine/agent.py"]
+        check["Checker<br/>app/engine/verify.py"]
         tools["Shop tools<br/>tools.py: search, open"]
         search["Catalogue-first search<br/>catalog.py"]
         readers["Shop readers<br/>storefronts.py, web.py, robots.py"]
@@ -34,13 +34,13 @@ flowchart LR
 
     subgraph gh["GitHub Actions"]
         catwf["Catalogue workflow<br/>refresh, publish, health, prune"]
-        repair["Repair agent<br/>app/scout/repair.py"]
+        repair["Repair agent<br/>app/catalogue/repair.py"]
         issue[["catalogue-health issue"]]
     end
 
     openrouter[(OpenRouter<br/>model, web search)]
     lebtech[(LebTech<br/>MCP server)]
-    ledger[("Shared ledger<br/>app/accounting.py<br/>Neon Postgres")]
+    ledger[("Shared ledger<br/>app/spending/ledger.py<br/>Neon Postgres")]
     catdb[("Catalogue database<br/>snapshots, shop directory<br/>Neon Postgres")]
     shops[(Lebanese shops)]
 
@@ -66,24 +66,24 @@ flowchart LR
 
 | Component | Code | Owns | Does not own |
 | --- | --- | --- | --- |
-| Page and its API | `app/scout/server.py`, `page.py`, `conversation_api.py`, `conversation_store.py`, `login.py` | The chat page and its JSON API: Host and same-origin checks, the passcode sign-in, one turn at a time per conversation, one search at a time on the server, the limits and money reservations, Stop, and saving each conversation atomically with a version check and a hashed write key. | Any judgement about offers. It shows what the turn runner returns. |
-| Agentic engine | `app/agentic/agent.py` (`run_turn`, `Box`, `FUNCTIONS`), `verify.py`, `listing.py`, `lebtech.py`; `app/scout/agentic_turns.py` (`AgenticTurns`, `Meter`) for the page | Every message: one model works freely with eleven tools (the buyer's list, the catalogue search, LebTech, web search, opening shop pages, compare, `final_answer`), within 120 s, 20 tool calls, 2 web searches, 6 LebTech calls and the turn's money. Code checks the draft (`verify.check`): quotes on pages opened in this turn, prices within 1%, the hard maximum, stock, condition, the message's amounts and links. Failures go back to the model; after three checks failed picks are dropped. The page's cards from the checked picks; the list and the offers shown, saved with each reply. Every model call and web search held and settled in the shared ledger ([tool contracts](tool-contracts.md#the-agentic-engines-tools)). | Reading shops (`Tools` and `SafeWeb`), the conversation API's limits, lanes and saving, identity: it never claims an exact match. |
-| Shop tools | `app/scout/tools.py` | `search` and `open`. Each read becomes an observation. A host outside the directory is refused (`OUT_OF_DIRECTORY`), except the one page `allow_link` admits. | Ranking decisions about which offer is best. |
-| Evidence store | `app/scout/evidence.py` | Observations `P1..` (products) and `T1..` (pages), each with the URL read, UTC time, SHA-256 of the response and the text the model saw. | Anything from an earlier turn: it lives for one turn. |
-| Catalogue-first search | `app/scout/catalog.py` (`ShopSearch`) | Searching each shop's daily snapshot when it is at most 36 h old, asking the others live, one ranking across both, `ensure_snapshot` at start-up and before each turn. Shops on trial are skipped. | Offers: a catalogue hit is a lead, and an offer comes from a page opened in the turn. |
-| Shop readers | `app/scout/storefronts.py`, `app/scout/web.py` (`SafeWeb`), `app/scout/robots.py` | Reading Shopify (UCP catalog interface, storefront JSON), WooCommerce Store API, merchant feeds and schema.org pages. HTTPS GET only (plus the read-only UCP catalog call), public addresses only, robots.txt, per-shop pacing and caps, 429 back-off, bot challenges stop the read, cart, checkout and account paths refused. | Bypassing a challenge or a block. |
-| Shop directory and admission | `app/scout/shop_store.py` (tables `catalog.shops`, `shop_events`, `shop_admissions`, `blocked_hosts`), `app/scout/shops.py`, `app/scout/admission.py` ([shop directory](shop-directory.md)) | Which shops are read, their status (candidate, trial, live, disabled, rejected, blocked), platform and `nightly_refresh` flag, with append-only history. A new shop joins only by passing the [admission contract](shop-admission.md) in code (Shop discovery, Shop trial mode `admit`); a trial shop goes live from the reading queue's first full read (`app/scout/shop_trials.py`); team decisions go through the Shop decision workflow. No pull request changes the directory. | |
-| Model provider | `app/openrouter.py`, `app/model_provider.py`, `app/inference.py` | The pinned OpenRouter route from `var/inference.json` for the repair agent: structured output, input-size limits, and the ledger reservation around each call (`JobBudget`). | The engine's calls: `app/scout/agentic_turns.py` sends those. |
-| Shared ledger | `app/accounting.py` (`Ledger`) | Every model call and every catalogue page read is reserved before it is sent and settled after. Per-job limits: a `buyer` job is 40 model calls and USD 1; the `catalogue` scope's daily cap is calculated from the shop directory ([shared accounting](shared-accounting.md)); `maintenance` is 30 paid calls and USD 3 a day. Fail-closed: without the ledger nothing is sent. | |
-| Catalogue store | `app/scout/catalog_store.py` | The `catalog` schema on Neon: runs, gzip snapshots with SHA-256, evaluation locks, pinning and 7-day pruning. `fetch` checks each snapshot's hash before writing it. | The ledger (a separate database login and schema). |
-| Catalogue refresh | `app/scout/catalog_refresh.py` | One priced file per shop in `var/scout-catalog/<shop_id>.json`, Decimal-string prices, null for unknown, daily or catch-up mode, per-shop status (`ok`, `failed`, `rate_limited`, `blocked`, `budget`, `skipped`). | |
+| Page and its API | `app/web/server.py`, `page.py`, `web/chat.py`, `web/chat_store.py`, `login.py` | The chat page and its JSON API: Host and same-origin checks, the passcode sign-in, one turn at a time per conversation, one search at a time on the server, the limits and money reservations, Stop, and saving each conversation atomically with a version check and a hashed write key. | Any judgement about offers. It shows what the turn runner returns. |
+| Agentic engine | `app/engine/agent.py` (`run_turn`, `Box`, `FUNCTIONS`), `verify.py`, `listing.py`, `lebtech.py`; `app/engine/turns.py` (`AgenticTurns`, `Meter`) for the page | Every message: one model works freely with eleven tools (the buyer's list, the catalogue search, LebTech, web search, opening shop pages, compare, `final_answer`), within 120 s, 20 tool calls, 2 web searches, 6 LebTech calls and the turn's money. Code checks the draft (`verify.check`): quotes on pages opened in this turn, prices within 1%, the hard maximum, stock, condition, the message's amounts and links. Failures go back to the model; after three checks failed picks are dropped. The page's cards from the checked picks; the list and the offers shown, saved with each reply. Every model call and web search held and settled in the shared ledger ([tool contracts](tool-contracts.md#the-agentic-engines-tools)). | Reading shops (`Tools` and `SafeWeb`), the conversation API's limits, lanes and saving, identity: it never claims an exact match. |
+| Shop tools | `app/engine/tools.py` | `search` and `open`. Each read becomes an observation. A host outside the directory is refused (`OUT_OF_DIRECTORY`), except the one page `allow_link` admits. | Ranking decisions about which offer is best. |
+| Evidence store | `app/engine/evidence.py` | Observations `P1..` (products) and `T1..` (pages), each with the URL read, UTC time, SHA-256 of the response and the text the model saw. | Anything from an earlier turn: it lives for one turn. |
+| Catalogue-first search | `app/catalogue/search.py` (`ShopSearch`) | Searching each shop's daily snapshot when it is at most 36 h old, asking the others live, one ranking across both, `ensure_snapshot` at start-up and before each turn. Shops on trial are skipped. | Offers: a catalogue hit is a lead, and an offer comes from a page opened in the turn. |
+| Shop readers | `app/reading/storefronts.py`, `app/reading/safe_web.py` (`SafeWeb`), `app/reading/robots.py` | Reading Shopify (UCP catalog interface, storefront JSON), WooCommerce Store API, merchant feeds and schema.org pages. HTTPS GET only (plus the read-only UCP catalog call), public addresses only, robots.txt, per-shop pacing and caps, 429 back-off, bot challenges stop the read, cart, checkout and account paths refused. | Bypassing a challenge or a block. |
+| Shop directory and admission | `app/shops/store.py` (tables `catalog.shops`, `shop_events`, `shop_admissions`, `blocked_hosts`), `app/shops/directory.py`, `app/shops/admission.py` ([shop directory](shop-directory.md)) | Which shops are read, their status (candidate, trial, live, disabled, rejected, blocked), platform and `nightly_refresh` flag, with append-only history. A new shop joins only by passing the [admission contract](shop-admission.md) in code (Shop discovery, Shop trial mode `admit`); a trial shop goes live from the reading queue's first full read (`app/shops/trials.py`); team decisions go through the Shop decision workflow. No pull request changes the directory. | |
+| Model provider | `app/spending/openrouter.py`, `app/spending/model_calls.py`, `app/spending/inference.py` | The pinned OpenRouter route from `var/inference.json` for the repair agent: structured output, input-size limits, and the ledger reservation around each call (`JobBudget`). | The engine's calls: `app/engine/turns.py` sends those. |
+| Shared ledger | `app/spending/ledger.py` (`Ledger`) | Every model call and every catalogue page read is reserved before it is sent and settled after. Per-job limits: a `buyer` job is 40 model calls and USD 1; the `catalogue` scope's daily cap is calculated from the shop directory ([shared accounting](shared-accounting.md)); `maintenance` is 30 paid calls and USD 3 a day. Fail-closed: without the ledger nothing is sent. | |
+| Catalogue store | `app/catalogue/store.py` | The `catalog` schema on Neon: runs, gzip snapshots with SHA-256, evaluation locks, pinning and 7-day pruning. `fetch` checks each snapshot's hash before writing it. | The ledger (a separate database login and schema). |
+| Catalogue refresh | `app/catalogue/refresh.py` | One priced file per shop in `var/scout-catalog/<shop_id>.json`, Decimal-string prices, null for unknown, daily or catch-up mode, per-shop status (`ok`, `failed`, `rate_limited`, `blocked`, `budget`, `skipped`). | |
 | Catalogue workflow | `.github/workflows/catalog.yml` | The nightly run: lock check, once-a-day guard, ledger check, refresh, publish, health checks, prune; the 04:15 UTC watchdog. | |
-| Reading queue | `app/scout/catalog_catchup.py`, `app/scout/shop_trials.py`, `.github/workflows/catalog-catchup.yml` ([server reads](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/server-reads.md#the-reading-queue-575)) | One job for every shop with unfinished reading, trial or live, one shop at a time: on the hosted TechScout page's server at night, on a GitHub runner by day. A failed shop is recorded and skipped. A trial shop's complete read is checked straight away: live, or a `shop-review` issue. | Refreshing finished shops (the nightly run). |
+| Reading queue | `app/catalogue/catchup.py`, `app/shops/trials.py`, `.github/workflows/catalog-catchup.yml` ([server reads](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/server-reads.md#the-reading-queue-575)) | One job for every shop with unfinished reading, trial or live, one shop at a time: on the hosted TechScout page's server at night, on a GitHub runner by day. A failed shop is recorded and skipped. A trial shop's complete read is checked straight away: live, or a `shop-review` issue. | Refreshing finished shops (the nightly run). |
 | Cloudflare timer | `ops/catalog-timer` | Starting the three automatic jobs (nightly run, reading queue, weekly discovery) and confirming each run appeared, because GitHub's own cron is delayed or dropped under load. GitHub's crons are the backup and skip when the timer's run did the work. | |
-| Health alerts | `app/scout/catalog_health.py` | `read_status`, `row_count`, `priced_share`, `run_deadline`, `budget`, `catch_up_budget`, `catch_up_stuck` and `not_fresh` alerts as one JSON line each on the `catalogue-health` issue, without duplicates. | |
-| Repair agent | `app/scout/repair.py`, `.github/workflows/catalog-repair.yml` | Diagnosing a flagged shop and commenting either a registry fix that passes the code checks (as Shop decision inputs) or its diagnosis. Off until `CATALOG_REPAIR_ENABLED` is `true`. | Applying a fix: a person runs the Shop decision workflow. |
-| Overview data | `app/scout/overview.py` ([data shapes](overview-data.md)) | Read-only JSON for the team's screens: the catalogue with alerts and repairs, the shop-review queue with re-derived admission checks, and spend from the ledger. | Any decision or write: those stay in GitHub. |
-| Team console | `app/scout/admin.py` ([console](admin-console.md)) | `/admin` on the TechScout page's server for the three team logins: GitHub App sign-in, the overview data and shop history as tabs, and approve, reject or block on an open `shop-review` issue by starting the Shop decision workflow as the signed-in member. | Writing the directory itself, holding a write login of its own, or any decision GitHub does not re-check. |
+| Health alerts | `app/catalogue/health.py` | `read_status`, `row_count`, `priced_share`, `run_deadline`, `budget`, `catch_up_budget`, `catch_up_stuck` and `not_fresh` alerts as one JSON line each on the `catalogue-health` issue, without duplicates. | |
+| Repair agent | `app/catalogue/repair.py`, `.github/workflows/catalog-repair.yml` | Diagnosing a flagged shop and commenting either a registry fix that passes the code checks (as Shop decision inputs) or its diagnosis. Off until `CATALOG_REPAIR_ENABLED` is `true`. | Applying a fix: a person runs the Shop decision workflow. |
+| Overview data | `app/web/overview.py` ([data shapes](overview-data.md)) | Read-only JSON for the team's screens: the catalogue with alerts and repairs, the shop-review queue with re-derived admission checks, and spend from the ledger. | Any decision or write: those stay in GitHub. |
+| Team console | `app/web/admin.py` ([console](admin-console.md)) | `/admin` on the TechScout page's server for the three team logins: GitHub App sign-in, the overview data and shop history as tabs, and approve, reject or block on an open `shop-review` issue by starting the Shop decision workflow as the signed-in member. | Writing the directory itself, holding a write login of its own, or any decision GitHub does not re-check. |
 | Evaluation | [`eval/`](../eval/README.md) | Running and grading the evaluations, and rebuilding every committed result table. | |
 
 ## Configuration
@@ -97,7 +97,7 @@ flowchart LR
 | `config/inference.example.json` | The shape of the inference settings | The team | Yes |
 | `var/inference.json` | The pinned OpenRouter model, serving provider, rates, data-collection setting | Each developer copies it from the team; CI writes it from the `TECHSCOUT_INFERENCE_JSON` secret for the repair agent | No |
 | `.env` | `OPENROUTER_API_KEY` | Each developer | No |
-| `var/scout-catalog/` | Shop snapshots and `_snapshot.json` (which run each came from) | `catalog refresh` or `catalog_store fetch` | No |
+| `var/scout-catalog/` | Shop snapshots and `_snapshot.json` (which run each came from) | `catalogue refresh` or `catalogue.store fetch` | No |
 | `var/scout-conversations/` | One JSON file per conversation (deleted after 30 untouched days) and `day-spend.json`, the page's spend for the UTC day | The conversation API | No |
 | `ops/catalog-timer/wrangler.toml` | The timer's name, crons and repository | The team; deployed with `wrangler deploy` | Yes |
 
@@ -105,19 +105,19 @@ flowchart LR
 
 | Variable | Read by | Who sets it | When it is missing |
 | --- | --- | --- | --- |
-| `OPENROUTER_API_KEY` | `app/scout/agentic_turns.py` (`AgenticTurns.deps`), the repair agent | Each developer in `.env`; repository secret for the repair workflow; Parameter Store secret for the hosted page | No model call can be made: a turn fails before any paid call and the buyer gets the retry notice. |
-| `TECHSCOUT_INFERENCE_CONFIG` | `app/inference.py` | Optional path override for `var/inference.json`; the repair workflow points it at a runner temp file | The default `var/inference.json` is used. |
+| `OPENROUTER_API_KEY` | `app/engine/turns.py` (`AgenticTurns.deps`), the repair agent | Each developer in `.env`; repository secret for the repair workflow; Parameter Store secret for the hosted page | No model call can be made: a turn fails before any paid call and the buyer gets the retry notice. |
+| `TECHSCOUT_INFERENCE_CONFIG` | `app/spending/inference.py` | Optional path override for `var/inference.json`; the repair workflow points it at a runner temp file | The default `var/inference.json` is used. |
 | `TECHSCOUT_INFERENCE_JSON` | `catalog-repair.yml` | Repository secret | The repair job stops before any call. |
-| `TECHSCOUT_ACCOUNTING_URL`, `TECHSCOUT_ACCOUNTING_PROJECT` | `app/accounting.py` (`Ledger.configured`) | Each developer's own restricted login, exported in the shell; a repository secret and variable in the workflows | `BudgetDenied`: nothing is sent (fail-closed). The Catalogue workflow stops at "Are the ledger settings present?". |
-| `TECHSCOUT_CATALOG_URL` | `app/scout/catalog_store.py`, `ShopSearch.ensure_snapshot` | Read-only login for developers; writer login as a repository secret for the Catalogue workflow | Runs use the local `var/scout-catalog/` as it is, and shops without a fresh file are asked live. |
+| `TECHSCOUT_ACCOUNTING_URL`, `TECHSCOUT_ACCOUNTING_PROJECT` | `app/spending/ledger.py` (`Ledger.configured`) | Each developer's own restricted login, exported in the shell; a repository secret and variable in the workflows | `BudgetDenied`: nothing is sent (fail-closed). The Catalogue workflow stops at "Are the ledger settings present?". |
+| `TECHSCOUT_CATALOG_URL` | `app/catalogue/store.py`, `ShopSearch.ensure_snapshot` | Read-only login for developers; writer login as a repository secret for the Catalogue workflow | Runs use the local `var/scout-catalog/` as it is, and shops without a fresh file are asked live. |
 | `TECHSCOUT_SHOPS_SOURCE`, `TECHSCOUT_SHOPS_FILE` | `shops.load()`, the admission helpers | `database` (the default); `folder` with `TECHSCOUT_SHOPS_DIR` for local runs without a database; a lock's exported `shops.json` for evaluation runs | `database`: a missing database login is an error, never a fallback. |
-| `TECHSCOUT_CATALOG_MAX_AGE_HOURS` | `app/scout/catalog.py` | Optional, for an evaluation window | 36 hours. |
-| `TECHSCOUT_UCP_PROFILE_URL` | `app/scout/storefronts.py` | Optional | The jsDelivr address of `config/ucp-agent-profile.json`. |
-| `TECHSCOUT_DEMO_BIND`, `PORT`, `TECHSCOUT_DEMO_ORIGIN`, `TECHSCOUT_DEMO_PASSCODE` | `app/scout/server.py` (`settings`) | `ops/aws-demo/server-deploy.sh` and Parameter Store for the [hosted demo](deployment.md) | `127.0.0.1:8010`, no passcode. Off loopback the server refuses to start without an origin and a passcode of 12+ characters. |
-| `TECHSCOUT_CONVERSATIONS_DIR` | `app/scout/conversation_store.py` | Optional | `var/scout-conversations/`. |
-| `TECHSCOUT_DAY_USD` | `app/scout/conversation_api.py` | Optional: the page's spending cap per UTC day | USD 5. |
-| `TECHSCOUT_ADMIN_LOGINS`, `TECHSCOUT_GITHUB_APP_CLIENT_ID`, `TECHSCOUT_GITHUB_APP_CLIENT_SECRET` | `app/scout/admin.py` (`admin_settings`) | Parameter Store secrets for the hosted TechScout page; your environment locally | No `/admin` (404). Only some of them: the server refuses to start. |
-| `GITHUB_TOKEN`, `GITHUB_REPOSITORY`, `CATALOG_HEALTH_ISSUE` | `app/scout/catalog_health.py`, repair agent | GitHub Actions; `CATALOG_HEALTH_ISSUE` is a repository variable | Alerts are printed, not posted. |
+| `TECHSCOUT_CATALOG_MAX_AGE_HOURS` | `app/catalogue/search.py` | Optional, for an evaluation window | 36 hours. |
+| `TECHSCOUT_UCP_PROFILE_URL` | `app/reading/storefronts.py` | Optional | The jsDelivr address of `config/ucp-agent-profile.json`. |
+| `TECHSCOUT_DEMO_BIND`, `PORT`, `TECHSCOUT_DEMO_ORIGIN`, `TECHSCOUT_DEMO_PASSCODE` | `app/web/server.py` (`settings`) | `ops/aws-demo/server-deploy.sh` and Parameter Store for the [hosted demo](deployment.md) | `127.0.0.1:8010`, no passcode. Off loopback the server refuses to start without an origin and a passcode of 12+ characters. |
+| `TECHSCOUT_CONVERSATIONS_DIR` | `app/web/chat_store.py` | Optional | `var/scout-conversations/`. |
+| `TECHSCOUT_DAY_USD` | `app/web/chat.py` | Optional: the page's spending cap per UTC day | USD 5. |
+| `TECHSCOUT_ADMIN_LOGINS`, `TECHSCOUT_GITHUB_APP_CLIENT_ID`, `TECHSCOUT_GITHUB_APP_CLIENT_SECRET` | `app/web/admin.py` (`admin_settings`) | Parameter Store secrets for the hosted TechScout page; your environment locally | No `/admin` (404). Only some of them: the server refuses to start. |
+| `GITHUB_TOKEN`, `GITHUB_REPOSITORY`, `CATALOG_HEALTH_ISSUE` | `app/catalogue/health.py`, repair agent | GitHub Actions; `CATALOG_HEALTH_ISSUE` is a repository variable | Alerts are printed, not posted. |
 | `CATALOG_REPAIR_ENABLED` | `catalog-repair.yml` | Repository variable | The repair agent runs only when dispatched by hand. |
 | `GITHUB_TOKEN` (Worker secret) | `ops/catalog-timer` | Set with `ops/catalog-timer/set-token.ps1`: fine-grained, this repository, Actions read and write, expiring | The timer cannot dispatch; GitHub's own crons are the backup. |
 
@@ -149,10 +149,10 @@ and the state are in [tool-contracts.md](tool-contracts.md#the-agentic-engines-t
 ```mermaid
 flowchart LR
     page([Chat page])
-    api["Conversation API<br/>conversation_api.py"]
-    runner["AgenticTurns, Meter<br/>app/scout/agentic_turns.py"]
-    loop["run_turn, Box<br/>app/agentic/agent.py"]
-    check["verify.check, strip_failed<br/>app/agentic/verify.py"]
+    api["Conversation API<br/>web/chat.py"]
+    runner["AgenticTurns, Meter<br/>app/engine/turns.py"]
+    loop["run_turn, Box<br/>app/engine/agent.py"]
+    check["verify.check, strip_failed<br/>app/engine/verify.py"]
     tools["Tools, SafeWeb<br/>directory, robots, caps"]
     lebtech[(LebTech MCP)]
     openrouter[(OpenRouter<br/>model, web search)]

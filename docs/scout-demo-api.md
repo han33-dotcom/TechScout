@@ -1,8 +1,8 @@
 # The page's API
 
-`python -m app.scout.server` serves the TechScout page and its JSON API at `http://127.0.0.1:8010`
-(`app/scout/server.py`). The page in the browser is the only intended client: it is a chat, and every message is one
-turn of the [Agentic engine](../app/agentic/README.md).
+`python -m app.web.server` serves the TechScout page and its JSON API at `http://127.0.0.1:8010`
+(`app/web/server.py`). The page in the browser is the only intended client: it is a chat, and every message is one
+turn of the [Agentic engine](../app/engine/README.md).
 
 The first engine's single-search API (`/api/runs`, `/api/saved`) left `main` on 29 Dec 2026. It is described in this
 page's version at [`v1.0-course`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/scout-demo-api.md).
@@ -30,7 +30,7 @@ There are no buyer accounts: locally the server is a single-user TechScout page,
 
 ## Conversation API
 
-The API of a conversation, as built in `app/scout/conversation_api.py` ([#584](https://github.com/han33-dotcom/TechScout/issues/584)). The rules for every
+The API of a conversation, as built in `app/web/chat.py` ([#584](https://github.com/han33-dotcom/TechScout/issues/584)). The rules for every
 request above (Host list, passcode, same-origin POST, response headers) apply to these routes too. A body that fails
 validation answers `422 {"detail": [{"loc", "msg"}]}`, without echoing the input. Conversations are saved in the folder
 `TECHSCOUT_CONVERSATIONS_DIR` names, by default `var/scout-conversations/`.

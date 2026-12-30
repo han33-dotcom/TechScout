@@ -50,7 +50,7 @@ capture_format = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(capture_format)
 
 SYSTEM = 'rules-baseline'
-MANIFEST = '_snapshot.json'   # written by ``catalog_store fetch`` next to the shop files
+MANIFEST = '_snapshot.json'   # written by ``catalogue.store fetch`` next to the shop files
 CENT = Decimal('0.01')
 
 # ---- tokens ------------------------------------------------------------------------------------
@@ -264,7 +264,7 @@ def sha256_file(path: Path) -> str:
 
 
 def load_snapshot(folder) -> Snapshot:
-    """Every shop file in a ``catalog_store fetch`` folder (``<shop_id>.json`` with ``rows``)."""
+    """Every shop file in a ``catalogue.store fetch`` folder (``<shop_id>.json`` with ``rows``)."""
     folder = Path(folder)
     if not folder.is_dir():
         raise SystemExit(f'snapshot folder not found: {folder}')
@@ -468,7 +468,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest='cmd', required=True)
     r = sub.add_parser('run', help='answer every request from the snapshot and write captures')
     r.add_argument('--requests', nargs='+', required=True, help='request files ({"requests": [{id, text}]})')
-    r.add_argument('--snapshot', required=True, help='catalogue folder written by catalog_store fetch')
+    r.add_argument('--snapshot', required=True, help='catalogue folder written by catalogue.store fetch')
     r.add_argument('--out', required=True, help='folder for the captures, run log and manifest')
     r.add_argument('--ids', nargs='*', help='only these request ids')
     r.add_argument('--lock', help='run-lock.json: refuse unless the snapshot is the catalogue run it pinned')

@@ -14,15 +14,15 @@ from unittest import mock
 
 import httpx2
 
-from app.accounting import ShopLimits
-from app.scout import catalog_budget as cb
-from app.scout import catalog_catchup as cu
-from app.scout import catalog_health as health
-from app.scout import catalog_refresh as cr
-from app.scout import catalog_store as cs
-from app.scout.catalog import CatalogFolder
-from app.scout.shops import Shop
-from app.scout.web import SafeWeb
+from app.spending.ledger import ShopLimits
+from app.catalogue import budget as cb
+from app.catalogue import catchup as cu
+from app.catalogue import health
+from app.catalogue import refresh as cr
+from app.catalogue import store as cs
+from app.catalogue.search import CatalogFolder
+from app.shops.directory import Shop
+from app.reading.safe_web import SafeWeb
 from test_catalogue_ledger import START, LedgerCase
 from test_scout_catalog_refresh import ALLOW, PUBLIC, Clock, jsonld_page
 
@@ -103,7 +103,7 @@ class AllowanceTests(Case):
         bigger = cb.daily_cap_for(entries + [dict(shop_id='d', platform='html')])
         self.assertLessEqual(bigger - base, cb.ceiling('html') * 1.1 + 1)
         # from a directory file: the cap covers every enabled shop's ceiling, and a pinned file is honoured
-        from app.scout import shops as shop_dir
+        from app.shops import directory as shop_dir
         path = Path(self.tmp) / 'directory.json'
         path.write_text(json.dumps(dict(shops=entries)), encoding='utf-8')
         cb.daily_cap.cache_clear()
@@ -284,7 +284,7 @@ class CatchUpJob(Case):
     def test_the_weekly_allowance_running_out_stops_the_job_and_alerts_with_the_shops_queued(self):
         one, two = shop('one'), shop('two')
         site = Site({'one': 30, 'two': 5})
-        with mock.patch.dict('app.accounting.LIMITS', {'catalogue:catch-up': (12, 0, None, '0', 12)}):
+        with mock.patch.dict('app.spending.ledger.LIMITS', {'catalogue:catch-up': (12, 0, None, '0', 12)}):
             booking = self.booking([one, two], catch_up=True, block=1)
             reports = cu.read_queue(self.web(site, booking), [one, two], cache_dir=self.dir, pages=500,
                                     now=self.advance, sleep=self.clock.sleep)
@@ -297,7 +297,7 @@ class CatchUpJob(Case):
         self.assertIn('2026-W48', alert.detail)
         self.assertIn('`two`', alert.detail)
         self.assertEqual(cu.budget_alerts(queue, [dict(shop_id='one', status='ok')], run_id='r1', now=START), [])
-        from app.scout.repair import parse_alert
+        from app.catalogue.repair import parse_alert
         self.assertEqual(parse_alert(alert.line()).check, 'catch_up_budget')   # the repair agent accepts it
 
     def test_a_catch_up_run_publishes_complete_shops_fresh_and_open_passes_not_fresh(self):
@@ -469,7 +469,7 @@ class BudgetAlert(unittest.TestCase):
         self.assertIn('`c`', alert.detail)
         self.assertNotIn('`b`', alert.detail)
         self.assertIn('123,456', alert.detail)
-        from app.scout.repair import parse_alert
+        from app.catalogue.repair import parse_alert
         self.assertEqual(parse_alert(alert.line()).check, 'budget')
 
 
@@ -598,7 +598,7 @@ class DisabledShops(unittest.TestCase):
         report.write_text(json.dumps(dict(shop_id='live', status='ok')) + '\n', encoding='utf-8')
         import contextlib
         import io
-        with mock.patch('app.scout.shops.load', return_value=directory), \
+        with mock.patch('app.shops.directory.load', return_value=directory), \
                 contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(cs.main(['publish', str(self.files('live', 'lebtech')), '--report', str(report)],
                                      store=self.store), 0)

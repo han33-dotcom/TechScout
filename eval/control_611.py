@@ -144,7 +144,7 @@ def payload(messages: list[dict]) -> dict:
 
 
 def openrouter_client(key: str, transport=None):
-    from app.provider_http import post_json
+    from app.spending.provider_http import post_json
 
     def send(body: dict) -> dict:
         return post_json(ENDPOINT, key, body, transport=transport, seconds=CALL_SECONDS, parse_float=Decimal,
@@ -154,7 +154,7 @@ def openrouter_client(key: str, transport=None):
 
 def ledger_hold(job_id: str):
     """One buyer job per attempt: the ledger's own USD 1 and 120 s for a buyer job, and its project limit."""
-    from app.accounting import Charge, Ledger
+    from app.spending.ledger import Charge, Ledger
     job = Ledger.configured().open_job(job_id, 'buyer')
     job.enter_final_phase()
     return job.reserve('model', Charge(HOLD_USD), HOLD_SECONDS)
@@ -173,7 +173,7 @@ def booked_cost(reply: dict, has_sources: bool) -> tuple[Decimal | None, dict, l
     lowest possible token cost plus the search fee is booked at that floor, and a search whose count and fee are
     both unconfirmed books nothing known, which keeps the whole hold.
     """
-    from app.openrouter import _accounting
+    from app.spending.openrouter import _accounting
     try:
         tokens, cost = _accounting(reply)
     except (ValueError, TypeError, KeyError, AttributeError, ArithmeticError):
@@ -381,7 +381,7 @@ class Runner:
 
     def attempt(self, rec: dict) -> str:
         """One paid send of the record's last turn. Sets the turn's reply when there is an answer."""
-        from app.accounting import BudgetDenied
+        from app.spending.ledger import BudgetDenied
         turn = rec['turns'][-1]
         spent = self.store.spent()
         if spent + HOLD_USD > self.stop_usd:

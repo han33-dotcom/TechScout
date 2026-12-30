@@ -21,13 +21,13 @@ from unittest import mock
 
 from sqlalchemy import create_engine, event
 
-from app.accounting import Charge, Ledger
-from app.scout import catalog_health as health
-from app.scout import catalog_store as cs
-from app.scout import overview as ov
-from app.scout import repair
-from app.scout.shops import Shop
-from app.storage import Storage
+from app.spending.ledger import Charge, Ledger
+from app.catalogue import health
+from app.catalogue import store as cs
+from app.web import overview as ov
+from app.catalogue import repair
+from app.shops.directory import Shop
+from app.spending.tables import Storage
 from ledger_database import drop_ledger, empty_ledger
 
 NOW = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)
@@ -663,7 +663,7 @@ class SpendViewTests(LedgerCase):
 
 class TrialCheckTests(unittest.TestCase):
     """A trial shop whose first full read finished below the product rule needs a products waiver to go live
-    (shop_decision.approve); the review queue must offer it even when the admission contract passed (#616)."""
+    (shops.decision.approve); the review queue must offer it even when the admission contract passed (#616)."""
 
     VERDICT = {'failed': [], 'unclear': [], 'passed': True, 'checks': {}}
 

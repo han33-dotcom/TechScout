@@ -2,7 +2,7 @@
 
 The section marks its tables like the rest of the page (``<!-- agentic-tools -->``, ``<!-- agentic-fields:pick -->``,
 ``<!-- agentic-limits -->`` ... ``<!-- /... -->``). ``drift`` compares the tool table with the tool definitions the
-model is given (``app.agentic.agent.FUNCTIONS``): every tool, its required parameters and its optional ones.
+model is given (``app.engine.agent.FUNCTIONS``): every tool, its required parameters and its optional ones.
 It is also run on deliberately broken copies of the table, to show that it reports a broken contract. Offline: no
 model, shop, LebTech server, ledger or catalogue is used.
 """
@@ -13,8 +13,8 @@ import inspect
 import re
 import unittest
 
-from app.agentic import agent, verify
-from app.scout import agentic_turns
+from app.engine import agent, verify
+from app.engine import turns as agentic_turns
 
 from tests.test_tool_contracts import DOC, section
 

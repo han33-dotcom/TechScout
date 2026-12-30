@@ -17,7 +17,7 @@ Harness: [control_611.py](control_611.py). Protocol: #610.
 **Ledger.** No ledger change. Each attempt is one `buyer` job that holds USD 1 and settles at `usage.cost` after the
 same check as Scout's adapter (`_accounting`). So the search fee is inside the one model charge. A reported cost below
 tokens plus the counted searches is booked at that higher sum. An unknown cost keeps the whole hold.
-`app/openrouter.py` always sends a JSON schema and offers no tools, so the harness sends its own plain request.
+`app/spending/openrouter.py` always sends a JSON schema and offers no tools, so the harness sends its own plain request.
 
 ## Not confirmed until one paid call
 

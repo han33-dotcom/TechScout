@@ -1,4 +1,4 @@
-"""The Agentic engine as the page's turn runner (app/scout/agentic_turns.py), offline.
+"""The Agentic engine as the page's turn runner (app/engine/turns.py), offline.
 
 No model, shop, LebTech server, catalogue or ledger is contacted: the model, the shop pages and the ledger holds are
 fakes, and the conversation goes through the real conversation API.
@@ -10,9 +10,9 @@ from decimal import Decimal
 import threading
 import unittest
 
-from app.scout import agentic_turns as at
-from app.agentic import agent, listing
-from app.scout import conversation_api as api
+from app.engine import turns as at
+from app.engine import agent, listing
+from app.web import chat as api
 
 from test_agentic_experiment import GOOD, Clock as Steps, FakeTools, call, reply
 from test_scout_conversation_api import ApiCase
@@ -130,7 +130,7 @@ class AgenticConversationTests(ApiCase):
         def broken(meter):
             raise ConnectionError('the catalogue could not be fetched')
         self.use(at.AgenticTurns(shop_access=None, hold=Hold, deps_factory=broken))
-        with self.assertLogs('app.scout.conversation_api', level='WARNING') as logs:
+        with self.assertLogs('app.web.chat', level='WARNING') as logs:
             cid, key = self.start('Phone X')
             s = self.wait(cid, key)
         self.assertEqual((s['messages'][-1].get('retry'), s['limits']['spend_left_usd']), (True, '1.50'))

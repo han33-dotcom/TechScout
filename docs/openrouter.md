@@ -1,8 +1,8 @@
 # OpenRouter adapter
 
-The repair agent and the evaluation's graders call models through [`app/openrouter.py`](../app/openrouter.py). The engine
-sends its own requests ([`agentic_turns.py`](../app/scout/agentic_turns.py)). The repair agent's route is pinned in
-`var/inference.json` ([`app/inference.py`](../app/inference.py)).
+The repair agent and the evaluation's graders call models through [`app/spending/openrouter.py`](../app/spending/openrouter.py). The engine
+sends its own requests ([`engine/turns.py`](../app/engine/turns.py)). The repair agent's route is pinned in
+`var/inference.json` ([`app/spending/inference.py`](../app/spending/inference.py)).
 
 ## Off by default
 
@@ -23,7 +23,7 @@ To use it, put a configuration file outside git (for example `var/openrouter.jso
 `var/` is ignored), then build the provider explicitly:
 
 ```python
-from app.openrouter import OpenRouterProvider, load_openrouter_config
+from app.spending.openrouter import OpenRouterProvider, load_openrouter_config
 provider = OpenRouterProvider(load_openrouter_config('var/openrouter.json'))
 ```
 
@@ -60,7 +60,7 @@ provider's endpoint on OpenRouter during setup. Unknown keys are rejected.
 | `routes[].provider` | The single approved serving provider for that route. |
 | `routes[].supported_parameters` | Must include `response_format`, `structured_outputs` and `max_tokens` (and `reasoning` when `effort` is set). Otherwise the call returns `unsupported_parameters` without sending or reserving. |
 | `routes[].rates` | Decimal strings. An enabled route needs positive input and output rates: an unknown cost is never zero. |
-| `purpose` | `evaluation` (default) pins exactly one route with no fallback. `buyer` applies the same pinning to live buyer runs (built by `app.inference`). `experiment` requires an `experiment` label starting with `exp-`. |
+| `purpose` | `evaluation` (default) pins exactly one route with no fallback. `buyer` applies the same pinning to live buyer runs (built by `app.spending.inference`). `experiment` requires an `experiment` label starting with `exp-`. |
 | `allow_fallback`, `fallback_on` | Off by default. Only an experiment may list up to three routes and turn this on (see below). |
 | `data_collection`, `zdr` | Data-policy filters sent to OpenRouter. `deny` is the default. |
 | `effort` | Optional `reasoning.effort`; omitted by default. |

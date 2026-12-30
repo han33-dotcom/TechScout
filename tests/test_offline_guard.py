@@ -12,8 +12,8 @@ for _name in ('TECHSCOUT_CATALOG_URL', 'TECHSCOUT_SHOPS_WRITER_URL', 'TECHSCOUT_
               'TECHSCOUT_SHOPS_DIR', 'TECHSCOUT_SHOPS_FILE'):
     os.environ.pop(_name, None)
 
-from app.scout import catalog_store as cs  # noqa: E402
-from app.scout import shops  # noqa: E402
+from app.catalogue import store as cs  # noqa: E402
+from app.shops import directory as shops  # noqa: E402
 
 
 class OfflineSuite(unittest.TestCase):

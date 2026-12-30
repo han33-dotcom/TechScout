@@ -14,10 +14,10 @@ import unittest
 
 import httpx2
 
-from app.scout import web as web_module
-from app.scout.catalog import PreparedIndex, ShopSearch, WordWeights, score, tokens
-from app.scout.shops import Shop
-from app.scout.web import FetchError, SafeWeb
+from app.reading import safe_web as web_module
+from app.catalogue.search import PreparedIndex, ShopSearch, WordWeights, score, tokens
+from app.shops.directory import Shop
+from app.reading.safe_web import FetchError, SafeWeb
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # no real var/scout-catalog (#326)
 from tests.test_scout import ALPHA, NOW, PUBLIC, web
 

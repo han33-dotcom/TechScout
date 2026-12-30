@@ -12,11 +12,11 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest import mock
 
-from app.scout import catalog
-from app.scout.catalog import MANIFEST, ShopSearch
-from app.scout.evidence import Evidence
-from app.scout.shops import Shop
-from app.scout.tools import Tools
+from app.catalogue import search as catalog
+from app.catalogue.search import MANIFEST, ShopSearch
+from app.engine.evidence import Evidence
+from app.shops.directory import Shop
+from app.engine.tools import Tools
 
 from tests.test_scout import ALPHA, BETA, GAMMA, NOW, web
 
@@ -30,7 +30,7 @@ GAMMA_CH520 = dict(title='Sony WH-CH520 Wireless Headphones', url='https://gamma
 
 
 class Folder:
-    """A local catalogue folder as ``catalog_store fetch`` writes it: shop files plus ``_snapshot.json``."""
+    """A local catalogue folder as ``catalogue.store fetch`` writes it: shop files plus ``_snapshot.json``."""
 
     def __init__(self, test: unittest.TestCase, *, pinned: str | None = None, written_ago_h: float = 1.0):
         tmp = TemporaryDirectory()

@@ -84,7 +84,7 @@ docker rm -f demo >/dev/null 2>&1 || true
 docker run -d --name demo --network techscout --restart unless-stopped \
   --env-file "$STATE/demo.env" -v "$DATA:/srv/techscout/var" \
   --memory "${demo_mb}m" --log-opt max-size=20m --log-opt max-file=3 \
-  "$IMAGE" python -m app.scout.server >/dev/null
+  "$IMAGE" python -m app.web.server >/dev/null
 
 docker rm -f caddy >/dev/null 2>&1 || true
 docker run -d --name caddy --network techscout --restart unless-stopped \

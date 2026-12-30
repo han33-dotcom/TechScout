@@ -20,10 +20,10 @@ from unittest import mock
 from sqlalchemy import create_engine, event
 from sqlalchemy.exc import TimeoutError as PoolTimeout
 
-from app.accounting import Ledger, iso_week, ShopLimits
-from app.scout import catalog_refresh as cr
-from app.scout.shops import Shop
-from app.storage import Storage
+from app.spending.ledger import Ledger, iso_week, ShopLimits
+from app.catalogue import refresh as cr
+from app.shops.directory import Shop
+from app.spending.tables import Storage
 from test_scout_catalog_refresh import Clock
 from ledger_database import drop_ledger, empty_ledger
 

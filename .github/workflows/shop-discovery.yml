@@ -2,7 +2,7 @@ name: Shop discovery
 
 # The weekly shop discovery agent (#434, docs/shop-discovery.md). It finds candidate Lebanese shops from
 # directories, team suggestions and searches, and runs each one through the admission contract
-# (app/scout/admission.py). Shops that pass go on trial; clear failures are recorded as rejected; unclear ones
+# (app/shops/admission.py). Shops that pass go on trial; clear failures are recorded as rejected; unclear ones
 # get shop-review issues (#575). Paid searches are booked in the shared ledger (weekly cap of 100).
 # Weekly on Mondays: the Cloudflare timer (ops/catalog-timer, #575) starts it at 20:15 UTC (22:15 Beirut in
 # winter); GitHub's own schedule at 21:45 is the backup, and skips when a live round succeeded that day. Well clear of the catalogue's run hours
@@ -10,7 +10,7 @@ name: Shop discovery
 # AWS demo server (#532, docs/deployment.md), which reads only in Beirut night hours (22:00-06:00) and never
 # while ops/aws-demo/FROZEN exists or the variable SERVER_READS is "off": then the round still searches, but
 # every candidate waits for the next round. Searches and directory pages are still read from GitHub.
-# While an evaluation lock is active (`catalog_store eval-lock`), the run skips cleanly.
+# While an evaluation lock is active (`catalogue.store eval-lock`), the run skips cleanly.
 # Logs and the summary show counts only: never keys or connection strings.
 on:
   # Off since 28 Dec 2026: the product is shut down (docs/deployment.md). Manual runs only.
@@ -78,13 +78,13 @@ jobs:
         id: lock
         run: |
           set +e
-          python -m app.scout.catalog_store eval-lock status
+          python -m app.catalogue.store eval-lock status
           code=$?
           set -e
           if [ "$code" -eq 3 ]; then
             echo "locked=true" >> "$GITHUB_OUTPUT"
             echo "::notice::An evaluation lock is active; this discovery round is skipped."
-            echo "Skipped: an evaluation lock is active (catalog_store eval-lock status)." >> "$GITHUB_STEP_SUMMARY"
+            echo "Skipped: an evaluation lock is active (catalogue.store eval-lock status)." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           if [ "$code" -ne 0 ]; then exit "$code"; fi
@@ -121,7 +121,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p var
-          python -m app.scout.discovery --"$MODE" --max-searches "$MAX_SEARCHES" --max-collect "$MAX_COLLECT" \
+          python -m app.shops.discovery --"$MODE" --max-searches "$MAX_SEARCHES" --max-collect "$MAX_COLLECT" \
             --repo "$GITHUB_REPOSITORY" --report var/discovery-report.json --shop-reads server
       - name: Summary
         if: always() && steps.lock.outputs.locked == 'false'

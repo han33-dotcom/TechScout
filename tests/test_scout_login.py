@@ -1,4 +1,4 @@
-"""Offline tests for the passcode sign-in (app/scout/login.py, #628 item 1). Made-up passcodes; no network."""
+"""Offline tests for the passcode sign-in (app/web/login.py, #628 item 1). Made-up passcodes; no network."""
 import base64
 import html
 from pathlib import Path
@@ -9,9 +9,9 @@ from urllib.parse import parse_qs, urlsplit
 
 from fastapi.testclient import TestClient
 
-from app.scout import login
-from app.scout.login import Attempts, Gate, MAX_FAILED
-from app.scout.server import create_app, settings
+from app.web import login
+from app.web.login import Attempts, Gate, MAX_FAILED
+from app.web.server import create_app, settings
 from tests.test_scout_conversation_api import idle_service
 from tests.test_admin_console import ConsoleCase
 
@@ -171,7 +171,7 @@ class LogOutTests(LoginCase):
         self.assertEqual(self.client(passcode=None).get('/login', headers=FETCH).status_code, 404)
 
     def test_the_button_is_hidden_until_then_and_has_a_name(self):
-        from app.scout.page import PAGE
+        from app.web.page import PAGE
         self.assertIn('<form method="post" action="/logout" id="log-out" hidden><button class="icon-btn" aria-label="Log out"', PAGE)
 
 

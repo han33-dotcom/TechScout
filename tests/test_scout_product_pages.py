@@ -1,4 +1,4 @@
-"""Reading one product from a shop page (app/scout/storefronts.py), and two search rules found in review.
+"""Reading one product from a shop page (app/reading/storefronts.py), and two search rules found in review.
 
 A page that also lists related products must give its main product or none, never another product's price (#306).
 Synthetic pages only (made-up "Scout" and "Lumen" models on gamma.example); offline.
@@ -13,9 +13,9 @@ from unittest import mock
 
 import httpx2
 
-from app.scout import catalog
-from app.scout.storefronts import _woo_variant, product_from_html
-from app.scout.web import FetchError, SafeWeb
+from app.catalogue import search as catalog
+from app.reading.storefronts import _woo_variant, product_from_html
+from app.reading.safe_web import FetchError, SafeWeb
 from tests.test_scout import ALPHA, BETA, GAMMA, NOW, PUBLIC, web
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # noqa: F401 - no real var/scout-catalog (#326)
 

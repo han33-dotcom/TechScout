@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 import unittest
 
-from app.scout import admission as adm
-from app.scout import catalog_refresh as cr
+from app.shops import admission as adm
+from app.catalogue import refresh as cr
 
 FIXTURE = json.loads((Path(__file__).parent / 'fixtures' / 'admission' / 'category-vetoes-509.json')
                      .read_text(encoding='utf-8'))

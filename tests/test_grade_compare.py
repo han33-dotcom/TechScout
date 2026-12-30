@@ -12,7 +12,7 @@ from unittest import mock
 
 import httpx2
 
-from app.scout.web import SafeWeb
+from app.reading.safe_web import SafeWeb
 from eval import comparison_610 as c610
 from eval import grade_blind as gb
 from eval import grade_compare as gc
@@ -173,7 +173,7 @@ class Reader(Folder):
             answer = answer() if callable(answer) else answer
             return (httpx2.Response(answer) if isinstance(answer, int) else
                     httpx2.Response(200, headers={'content-type': 'text/html'}, text=answer))
-        from app.scout import web as scout_web
+        from app.reading import safe_web as scout_web
         scout_web._SLOWED.clear()
         self.addCleanup(scout_web._SLOWED.clear)
         w = gl.GentleWeb(transport=httpx2.MockTransport(handle), resolver=lambda h, p: ['93.184.216.34'], sleep=sleep,
@@ -628,7 +628,7 @@ class Money(Folder):
     def test_prices_bound_the_hold(self):
         self.assertEqual(gc.GRADERS['g1']['rates']['input'], '4.00')
         self.assertEqual(gb.GRADERS['g1']['rates']['input'], '2.00')     # the record of #309 is unchanged
-        from app.openrouter import _bound
+        from app.spending.openrouter import _bound
         for spec in gc.GRADERS.values():
             s = gc.route_settings(spec)
             most = (Decimal(gc.MAX_INPUT_BYTES) * Decimal(spec['rates']['input'])
@@ -636,7 +636,7 @@ class Money(Folder):
             self.assertGreaterEqual(_bound(s.routes[0].rates, s), most)
 
     def test_schema_fits_the_gateway(self):
-        from app.model_provider import _schema
+        from app.spending.model_calls import _schema
         self.assertNotIn('anyOf', json.dumps(_schema(gm.Marks)))
 
     def test_command_pays_nothing_without_live(self):

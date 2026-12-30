@@ -8,9 +8,9 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from app.accounting import Ledger, Charge, BudgetDenied, LIMITS, ShopLimits
-from app.ledger_storage import Records
-from app.storage import Storage
+from app.spending.ledger import Ledger, Charge, BudgetDenied, LIMITS, ShopLimits
+from app.spending.ledger_rows import Records
+from app.spending.tables import Storage
 from ledger_database import drop_ledger, empty_ledger
 
 D = Decimal

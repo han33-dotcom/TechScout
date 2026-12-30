@@ -1,4 +1,4 @@
-"""Offline tests of what the engine reads with (app/scout): robots.txt, the safe web reader, the storefront readers,
+"""Offline tests of what the engine reads with (app/reading, app/catalogue): robots.txt, the safe web reader, the storefront readers,
 shop search and the page index. It also holds the synthetic shops other test files share.
 
 The shops are served by httpx2.MockTransport: no network, no paid model calls.
@@ -10,14 +10,14 @@ import unittest
 
 import httpx2
 
-from app.scout import robots
-from app.scout.catalog import ShopSearch, score
-from app.scout.catalog_refresh import ShopRefresh, slug_title
-from app.scout.evidence import Evidence, product_text
-from app.scout.shops import Shop
-from app.scout.storefronts import Product, Shopify, Variant, WooCommerce, product_from_html
-from app.scout.tools import Tools
-from app.scout.web import FetchError, SafeWeb
+from app.reading import robots
+from app.catalogue.search import ShopSearch, score
+from app.catalogue.refresh import ShopRefresh, slug_title
+from app.engine.evidence import Evidence, product_text
+from app.shops.directory import Shop
+from app.reading.storefronts import Product, Shopify, Variant, WooCommerce, product_from_html
+from app.engine.tools import Tools
+from app.reading.safe_web import FetchError, SafeWeb
 
 
 def isolate_catalogue_cache():

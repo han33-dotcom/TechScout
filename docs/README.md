@@ -5,7 +5,7 @@ Names follow the [glossary](glossary.md).
 | To find | Start here |
 | --- | --- |
 | Who it is for | [Users and today's workflow](user-and-workflow.md) · [Buyer product contract v2](buyer-product-contract.md) |
-| How it works | [Architecture](architecture.md) · [Agentic engine](../app/agentic/README.md) · [TechScout page API](scout-demo-api.md) · [Tools and state](tool-contracts.md) · [Traces](traces.md) |
+| How it works | [Architecture](architecture.md) · [Agentic engine](../app/engine/README.md) · [TechScout page API](scout-demo-api.md) · [Tools and state](tool-contracts.md) · [Traces](traces.md) |
 | How the design changed, and why | [Design history](design-history.md) · [Decision log](decisions.md) |
 | What we measured | [Final report](report.md) · [Evidence index](../acceptance/scout/README.md) · [Rebuild the tables](reproduce.md) · [Error analysis](error-analysis.md) · [Pass threshold](acceptance-threshold.md) · [Rules-only baseline](rules-baseline-analysis.md) · [Benchmarks we borrowed methods from](benchmarks.md) |
 | Failures and security | [Failure Matrix](failure-matrix.md) · [Threat model](threat-model.md) |

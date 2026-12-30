@@ -15,10 +15,10 @@ from unittest import mock
 
 import httpx2
 
-from app.scout import admission as adm
-from app.scout import shops as shop_dir
-from app.scout import web as web_mod
-from app.scout.web import FetchError, SafeWeb
+from app.shops import admission as adm
+from app.shops import directory as shop_dir
+from app.reading import safe_web as web_mod
+from app.reading.safe_web import FetchError, SafeWeb
 
 PUBLIC = '93.184.216.34'
 ALLOW = 'User-agent: *\nDisallow: /cart\n'
