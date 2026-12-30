@@ -7,8 +7,8 @@ earbuds from a Lebanese seller, and pays in US dollars.
 
 **Task.** Find the **exact variant** they want (model, storage and RAM, size, chip, cellular or Wi-Fi,
 SIM and region version), **new** unless they accept used, at the **lowest listed price** from a seller
-that serves Lebanon. The buyer then buys on that seller's own site. Prices are compared as listed,
-before VAT and delivery ([buyer product contract v2](buyer-product-contract.md)).
+that serves Lebanon. The buyer then buys on that seller's own site. Prices are compared as listed;
+VAT and delivery aren't checked ([buyer product contract v2](buyer-product-contract.md)).
 
 The buyer can name a model ("iPhone 16 128GB black"), paste a product link, or describe a need ("a
 laptop for programming, 16 GB RAM, under $800"). Development request
@@ -207,8 +207,8 @@ a price higher than they needed to pay.
 - **Only shops in the directory.** The 47 enabled shops passed the admission contract (Lebanese
   merchant evidence, USD or LBP prices, delivery or pickup in Lebanon, robots rules allow reading). A
   buyer's own product link from another seller is read but never presented as the recommendation.
-- **Listed price only.** Prices are compared before VAT and delivery. There is no checkout, payment or
-  reservation.
+- **Listed price only.** Prices are compared as the shops list them; VAT and delivery aren't checked. There is no
+  checkout, payment or reservation.
 - **The catalogue measurement** has the limits [listed above](#how-listings-are-matched-and-the-limits).
 
 ## One documented case: today's workflow

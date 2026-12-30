@@ -216,7 +216,7 @@ state at the real interface ends in a correct result or a recoverable error.
 - **At the interface.** Offline tests drive the TechScout page's API: a malformed model reply is retried and then
   answered honestly with no offer card; a stale catalogue price is replaced by the page's price with its read time, or
   the offer is left unconfirmed ([tested at the interface](tool-contracts.md#tested-at-the-interface),
-  `tests/test_scout_interface.py`, [`tests/engine/test_interface.py`](../tests/engine/test_interface.py) for the Agentic engine: a malformed final answer, a stale catalogue price, a quote not on any page and a pick over the maximum, each checked on what the buyer sees, the saved conversation and the ledger. These tests found a real bug: a final answer with no message let its picks through unchecked (a stale USD 99.00 shown although the page said USD 42.00); it is fixed and the test now guards it). The Scout cases were also shown by hand on the running page.
+  [`tests/test_scout_interface.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/tests/test_scout_interface.py), [`tests/engine/test_interface.py`](../tests/engine/test_interface.py) for the Agentic engine: a malformed final answer, a stale catalogue price, a quote not on any page and a pick over the maximum, each checked on what the buyer sees, the saved conversation and the ledger. These tests found a real bug: a final answer with no message let its picks through unchecked (a stale USD 99.00 shown although the page said USD 42.00); it is fixed and the test now guards it). The Scout cases were also shown by hand on the running page.
 
 ## 7. Traces and diagnosis
 

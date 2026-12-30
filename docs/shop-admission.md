@@ -124,7 +124,7 @@ A shop still on trial 14 days after its evidence was collected, without a passin
 `trials` (exit 1). Finish its trial or reject it.
 
 Trial shops are read by the catalogue but skipped by buyer search ([#305](https://github.com/han33-dotcom/TechScout/issues/305)) and not counted as live by the
-evaluation lock (`eval/lock_289.py`). New shops get the standard per-shop request limits in the shared
+evaluation lock ([`eval/lock_289.py`](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/eval/lock_289.py), at the `v1.0-course` tag). New shops get the standard per-shop request limits in the shared
 ledger (`SHOP_LIMITS`), which apply to every catalogue shop.
 
 ## Re-checking listed shops
