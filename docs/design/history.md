@@ -110,13 +110,14 @@ Agentic engine moves code's checks to the end of the turn.
 
 - **What we measured.** 120 runs: 20 requests × Scout Loop, Scout Pipeline and Scout Orchestrator × GPT-6.2 Sol and
   Sonnet 5.5, graded after all runs finished. On GPT-6.2 Sol: Scout Loop 16 PASS / 3 PARTIAL / 1 FAIL, Scout
-  Orchestrator 11 / 8 / 1, Scout Pipeline 5 / 11 / 4 with 2 misleading. Sonnet 5.5 was weaker on every design.
+  Orchestrator 11 / 8 / 1, Scout Pipeline 5 / 11 / 4 with 2 misleading. Sonnet 5.5 gave 7 PASS on each
+  design: weaker than Sol on two of them, not on Scout Pipeline.
 - **What we learned.** Scout Pipeline's code ranking opened the wrong listings: its answers were safe-looking but
   mostly incomplete, and on the larger set it was no longer the most honest. The model choosing which listing to open
   was worth more than code choosing.
 - **What we did.** Dropped Scout Pipeline and kept GPT-6.2 Sol. The requests of this set were then used in
   development, so `eval-20` is **contaminated** and only context from here on.
-- **Where.** [`results/1-choosing-a-design/`](../../results/1-choosing-a-design/results.md#totals) (supporting).
+- **Where.** [`results/1-choosing-a-design/`](../../results/1-choosing-a-design/data/notes/report.md#totals) (supporting).
 
 ## 8. Scout Loop against Scout Orchestrator on fresh requests ([#289](https://github.com/han33-dotcom/TechScout/issues/289), [#308](https://github.com/han33-dotcom/TechScout/issues/308), 29 Nov-1 Dec)
 
@@ -150,7 +151,7 @@ Agentic engine moves code's checks to the end of the turn.
 
 - **What we measured.** 20 single requests and 15 five-turn buyer cards, sealed before any run, answered by Scout,
   ChatGPT (strongest), Claude (strongest) and Same model alone (GPT-6.2 Sol with web search and a one-line prompt),
-  graded blind by three model graders ([results](../../results/4-against-chatgpt-and-claude/grades/README.md)).
+  graded blind by three model graders ([results](../../results/4-against-chatgpt-and-claude/data/grades/README.md)).
 - **What we found.** **No paired test supports "better than" in either direction**, so "Scout adds value beyond its
   model" is not supported. Scout made the most wrong claims on single requests (6 of 18).
 - **Why it happened.** Reading the failures: Scout's flow got in its own way. A typed "used is fine" or "up to $350"
@@ -173,16 +174,16 @@ Agentic engine moves code's checks to the end of the turn.
   code checks only what it writes.
 - **What we measured.** Six arms answered the same sealed requests and were graded blind in one pool: the Agentic
   engine, Claude Fable 5.2, three models in Codex (GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, all at high effort) and
-  LebTech Volt ([protocol](../../results/5-final-evaluation/PROTOCOL.md)). Stage 1, 15 requests: safe (PASS or
+  LebTech Volt ([protocol](../../results/5-final-evaluation/data/notes/PROTOCOL.md)). Stage 1, 15 requests: safe (PASS or
   PARTIAL) 13 of 15 against 2 to 10 for the others, a direction only
-  ([stage 1](../../results/5-final-evaluation/stage-1/RESULTS.md)). Stage 2, 30 new requests: safe 28 of 30
+  ([stage 1](../../results/5-final-evaluation/data/stage-1/RESULTS.md)). Stage 2, 30 new requests: safe 28 of 30
   (79-98%), **better than each of the five other arms by the test fixed before the run**, including GPT-6.2 Sol on its
   own (21 of 30; Holm p 0.04, difference +7% to +40%); one item with a wrong claim against 1 to 20 for the others
-  ([stage 2](../../results/5-final-evaluation/stage-2/RESULTS.md)).
+  ([stage 2](../../results/5-final-evaluation/data/stage-2/RESULTS.md)).
 - **What to keep in mind.** "Safe" was made the claim measure after stage 1's results were seen, though before any
   stage 2 request existed (Amendment 7). On strict PASS it had 15 of 30 against 1 to 9 for the others, and the same
   test does not show it better than GPT-6.2 Sol alone there; its clear gain is fewer wrong claims
-  ([strict](../../results/5-final-evaluation/stage-2/strict.md)). The Agentic engine on the page runs the evaluated code plus the fields the page needs.
+  ([strict](../../results/5-final-evaluation/data/stage-2/strict.md)). The Agentic engine on the page runs the evaluated code plus the fields the page needs.
 - **Status.** On the TechScout page since 5 Dec, behind the `TECHSCOUT_ENGINE` switch, with Scout one setting away
   ([hosted demo](https://github.com/han33-dotcom/TechScout/blob/v1.0-course/docs/hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
 

@@ -11,7 +11,7 @@ import unittest
 from eval import comparison_610 as c
 
 ROOT = Path(__file__).resolve().parents[2]
-FOLDER = ROOT / 'results' / '4-against-chatgpt-and-claude'
+FOLDER = ROOT / 'results' / '4-against-chatgpt-and-claude' / 'data'
 CATS = ['phone', 'laptop', 'tablet', 'monitor', 'headphones']
 WORDS = {'en': 'made up request {} in Lebanon', 'ar': 'طلب تجريبي {} بلبنان', 'arabizi': 'talab tajribe {} b lebnen'}
 REPLY = {'en': 'a reply', 'ar': 'جواب', 'arabizi': 'jaweb'}

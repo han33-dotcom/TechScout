@@ -2,7 +2,7 @@
 
 Everything asked, answered and graded while building TechScout, a shopping assistant for electronics in Lebanon.
 
-**The quickest way in: [the 30 final questions](5-final-evaluation/answers/README.md).** Open any question to see what the
+**The quickest way in: [the 30 final questions](5-final-evaluation/questions/README.md).** Open any question to see what the
 buyer asked, what six assistants answered, and why each got its grade.
 
 ## In five answers
@@ -20,7 +20,8 @@ everything they asked for.
 
 ## The five tests, in order
 
-Each one led to the next.
+Each one led to the next. They all have the same pages: a one-page summary, the results, the questions with every grade, the
+method, and `data` for everything raw.
 
 | | Question it answered | Result | What we did next |
 | --- | --- | --- | --- |

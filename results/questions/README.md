@@ -14,8 +14,8 @@ Real-sounding questions about phones, laptops, tablets, monitors and headphones,
 The files ending in `-expectations.json` say what a right answer needed. The engine never saw them. `holdout-20` was written
 in two halves, `holdout-10` and `holdout-10b`.
 
-The questions of [test 4](../4-against-chatgpt-and-claude/comparison-610.json) and
-[test 5](../5-final-evaluation/answers/README.md) are in their own folders.
+The questions of [test 4](../4-against-chatgpt-and-claude/questions.md) and
+[test 5](../5-final-evaluation/questions/README.md) are in their own folders.
 
 ---
 

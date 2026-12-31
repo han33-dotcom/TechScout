@@ -5,10 +5,10 @@ from pathlib import Path
 import unittest
 
 RESULTS = Path(__file__).resolve().parents[2] / 'results'
-USED = {'rubric-v2.md': ('1-choosing-a-design/regrade-blind', '2-first-engine-test/data/grades',
-                         '2-first-engine-test/data/extra-checks/second-run/grades', '3-cost-and-speed/varied/grades'),
-        'rubric-comparison.md': ('4-against-chatgpt-and-claude/grades', '5-final-evaluation/stage-1',
-                                 '5-final-evaluation/stage-2')}
+USED = {'rubric-v2.md': ('1-choosing-a-design/data/second-grading', '2-first-engine-test/data/grades',
+                         '2-first-engine-test/data/extra-checks/second-run/grades', '3-cost-and-speed/data/time-limits/grades'),
+        'rubric-comparison.md': ('4-against-chatgpt-and-claude/data/grades', '5-final-evaluation/data/stage-1',
+                                 '5-final-evaluation/data/stage-2')}
 
 
 class GradingGuideTests(unittest.TestCase):

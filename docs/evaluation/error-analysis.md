@@ -24,8 +24,8 @@ engine's failures, which led to it.
 | **Not safe** | **2** | **2** |
 | With a wrong claim | 2 | 1 |
 
-Sources: the grades of the [first round](../../results/5-final-evaluation/stage-1/grades.json) and the
-[final evaluation](../../results/5-final-evaluation/stage-2/grades.json).
+Sources: the grades of the [first round](../../results/5-final-evaluation/data/stage-1/grades.json) and the
+[final evaluation](../../results/5-final-evaluation/data/stage-2/grades.json).
 
 ### The four answers that weren't safe
 
@@ -63,7 +63,7 @@ records can't settle which reader was right, because the page our engine read wa
 ### Why it lost to the same model on its own
 
 In a blind comparison with ChatGPT, Claude and the same model on its own, 23 of Scout's 33 answers weren't a full pass
-([grades](../../results/4-against-chatgpt-and-claude/grades/README.md)):
+([grades](../../results/4-against-chatgpt-and-claude/data/grades/README.md)):
 
 | What went wrong | Answers | Cause |
 | --- | ---: | --- |

@@ -123,7 +123,7 @@ model graded, because both families are under test.
 
 - **The #272 blind re-grade difference.** On the 120 #272 answers, the blind graders' verdicts agreed
   with the original human grades on 71.7 % of answers (κ 0.546). Most changes were PARTIAL to PASS
-  ([comparison](../../../1-choosing-a-design/regrade-blind/comparison.md)). Blind grades are therefore a measurement with
+  ([comparison](../../../1-choosing-a-design/data/second-grading/comparison.md)). Blind grades are therefore a measurement with
   real noise, not ground truth.
 - **No person re-graded #289.** For this report the author (an agent) checked each of the seven holdout
   misleading flags against the full run records. In four of them the run's page supports the claim, but

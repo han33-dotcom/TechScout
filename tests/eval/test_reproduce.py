@@ -19,7 +19,7 @@ if str(ROOT) not in sys.path:
 from eval import reproduce as rp  # noqa: E402
 
 FAST = ['289-tables', '384-live-check', 'stage-1-table', 'stage-2-table', 'stage-2-results', 'answer-pages',
-        'test-2-pages']
+        'test-1-pages', 'test-2-pages', 'test-3-pages', 'test-4-pages', 'test-5-pages']
 
 
 def copy_committed(check: rp.Check, root: Path) -> None:
@@ -73,7 +73,7 @@ class Reproduce(unittest.TestCase):
     def test_a_changed_number_in_a_results_page_is_a_diff(self):
         check = rp.BY_NAME['stage-2-results']
         copy_committed(check, self.tmp)
-        alter(self.tmp / 'results/5-final-evaluation/stage-2/RESULTS.md', '| 8 | 1 | 0.0391 |',
+        alter(self.tmp / 'results/5-final-evaluation/data/stage-2/RESULTS.md', '| 8 | 1 | 0.0391 |',
               '| 8 | 1 | 0.0931 |')
         code, log = self.run_checks(['stage-2-results'], committed_root=self.tmp)
         self.assertEqual(code, 1, log)

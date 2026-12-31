@@ -38,7 +38,7 @@ The engine's own page is in [`app/engine`](../app/engine/README.md).
 | [Price study](evaluation/price-study/20261130T105604Z-20de33.md) | The full table behind the price differences |
 
 The questions, answers and grades are in [`results`](../results/README.md), with a readable page for each of the
-[30 final questions](../results/5-final-evaluation/answers/README.md).
+[30 final questions](../results/5-final-evaluation/questions/README.md).
 
 ## [`operations/`](operations): how it was run
 
