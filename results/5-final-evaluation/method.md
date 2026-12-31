@@ -38,13 +38,13 @@
   **A third** (Qwen4 Max) decided when they disagreed. None is made by OpenAI or Anthropic, because their models were being
   tested.
 - Their [instructions](../grading-guides/rubric-comparison.md) are the same as in test 4.
-- Code failed the 22 questions that Volt left unanswered.
+- Code failed the 22 questions that Volt didn't fully answer: a conversation with even one unanswered message counts as failed.
 
 ## What didn't go to plan
 
 - **Four questions took longer than the 60 minutes we allowed** (C03, C04, S07 and S08), because of a plan's usage limit and a
   restart. Without them the conclusion is the same against all five.
-- **Volt answered with its own errors 108 times,** and left 22 of the 30 questions unanswered.
+- **Volt answered with its own errors 108 times,** and didn't fully answer 22 of the 30 questions.
 - **One TechScout conversation (C11) stopped** when it reached its share of the budget. It was given more and finished about 40
   minutes later.
 - **The graders needed more time** than planned, so most answers were graded with a longer limit.

@@ -92,7 +92,7 @@ One grade was corrected on 31 December 2026: a price from GPT-6.2 Sol had been m
 as right ([what changed](results/5-final-evaluation/data/stage-2/RESULTS.md#correction-31-december-2026)).
 
 **About LebTech:** TechScout did better than Volt here, but read that result with care. Volt returned its own errors and
-gave no answer on 22 of the 30 requests, and TechScout uses LebTech's public price data as one of its sources.
+didn't fully answer 22 of the 30 requests, and TechScout uses LebTech's public price data as one of its sources.
 
 **What didn't work, and what we can't claim:**
 

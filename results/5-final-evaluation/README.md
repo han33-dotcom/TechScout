@@ -23,7 +23,7 @@
 **Safe** means nothing wrong that decides the purchase, or an honest "I found nothing". **Complete** means the buyer also got
 everything they asked for.
 
-Volt gave no answer on 22 of the 30 questions, because of its own errors that day. One grade was corrected afterwards, in
+Volt didn't fully answer 22 of the 30 questions, because of its own errors that day. One grade was corrected afterwards, in
 GPT-6.2 Sol's favour ([why](data/stage-2/RESULTS.md#correction-31-december-2026)).
 
 ## Read more

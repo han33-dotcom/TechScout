@@ -18,7 +18,8 @@ Each section below links to the full numbers. For the answers themselves, see [t
 
 - **Safe** means nothing wrong that decides the purchase, or an honest "I found nothing".
 - **The likely range** shows how much 30 questions can tell: the true rate is probably (95%) inside it.
-- **Volt** gave no answer on 22 questions, because of its own errors that day. Those count as failed.
+- **Volt** didn't fully answer 22 questions, because of its own errors that day. On 13 it gave no answer at all. The other 9
+  are conversations in which it answered some messages; by the rules, one unanswered message fails the conversation.
 
 *Full tables: [original results](data/stage-2/RESULTS.md).*
 
@@ -69,7 +70,7 @@ Volt's numbers here mostly measure a fault in our own browser tool, which was fi
 
 | Assistant | Middle time to the first reply |
 | --- | ---: |
-| Volt, LebTech's assistant | 21 s, on the 8 questions it answered |
+| Volt, LebTech's assistant | 21 s, on the 8 questions it answered fully |
 | GPT-6.1 Terra | 33 s |
 | GPT-6 Luna | 47 s |
 | **TechScout** | 63 s |
