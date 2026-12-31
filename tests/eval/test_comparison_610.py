@@ -11,7 +11,7 @@ import unittest
 from eval import comparison_610 as c
 
 ROOT = Path(__file__).resolve().parents[2]
-FOLDER = ROOT / 'results' / '4-against-chatgpt-and-claude'
+FOLDER = ROOT / 'results' / '4-against-chatgpt-and-claude' / 'data'
 CATS = ['phone', 'laptop', 'tablet', 'monitor', 'headphones']
 WORDS = {'en': 'made up request {} in Lebanon', 'ar': 'طلب تجريبي {} بلبنان', 'arabizi': 'talab tajribe {} b lebnen'}
 REPLY = {'en': 'a reply', 'ar': 'جواب', 'arabizi': 'jaweb'}
@@ -122,7 +122,7 @@ class Plan(unittest.TestCase):
 
 class Committed(unittest.TestCase):
     def test_protocol_states_the_counts(self):
-        text = (FOLDER / 'README.md').read_text('utf-8')
+        text = (FOLDER / 'notes' / 'PROTOCOL.md').read_text('utf-8')
         for part in ('260', '**176**', 'Wilson', 'McNemar', '$35', 'Recall@k is not used', 'seed 610'):
             self.assertIn(part, text)
 

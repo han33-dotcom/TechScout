@@ -36,8 +36,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 E289 = 'results/2-first-engine-test/data'
-C610 = 'results/4-against-chatgpt-and-claude'
-AGX = 'results/5-final-evaluation'
+C610 = 'results/4-against-chatgpt-and-claude/data'
+AGX = 'results/5-final-evaluation/data'
 OFFLINE_ENV_DROP = ('TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT', 'TECHSCOUT_CATALOG_URL',
                     'OPENROUTER_API_KEY', 'TEST_DATABASE_URL')
 
@@ -160,10 +160,22 @@ def build_answers(out: Path) -> None:
     _run('-m', 'eval.answer_pages', '--out', str(out))
 
 
-def build_test2_pages(out: Path) -> None:
-    from eval.question_pages import numbers2, test2
-    test2(out)
-    (out / 'result-lines.md').write_text('\n'.join(numbers2()) + '\n', encoding='utf-8', newline='\n')
+def pages_check(test: str, folder: str, what: str) -> Check:
+    """A test's readable pages: its question list, word for word, and every number in the tables of its results.md."""
+    home = f'results/{folder}'
+
+    def build(out: Path) -> None:
+        from eval.question_pages import NUMBERS, TESTS
+        if test in TESTS:
+            TESTS[test][0](out)
+        (out / 'result-lines.md').write_text('\n'.join(NUMBERS[test]()) + '\n', encoding='utf-8', newline='\n')
+    files = [('result-lines.md', f'{home}/results.md')]
+    if test != '5':     # the final evaluation has a page for each question: the answer-pages check
+        files.insert(0, ('questions.md', f'{home}/questions.md'))
+    command = f'eval.question_pages.numbers{test}()'
+    return Check(f'test-{test}-pages', f'Test {test}: {what}',
+                 command if test == '5' else f'python -m eval.question_pages {test} --out DIR, and {command}',
+                 build, files, lines_only=[f'{home}/results.md'])
 
 
 def build_live_check(out: Path) -> None:
@@ -231,9 +243,9 @@ CHECKS = [
            ('strict-rescore.json', f'{E289}/extra-checks/strict-grading/strict-rescore.json')]),
     Check('388-constraint', '#388 latency, usage and USD per PASS from the run records',
           'python eval/constraint_388.py --out DIR', build_constraint,
-          [('records-analysis.md', 'results/3-cost-and-speed/records-analysis.md'),
-           ('records-analysis.json', 'results/3-cost-and-speed/records-analysis.json'),
-           ('records-runs.jsonl', 'results/3-cost-and-speed/records-runs.jsonl')]),
+          [('records-analysis.md', 'results/3-cost-and-speed/data/cost/records-analysis.md'),
+           ('records-analysis.json', 'results/3-cost-and-speed/data/cost/records-analysis.json'),
+           ('records-runs.jsonl', 'results/3-cost-and-speed/data/cost/records-runs.jsonl')]),
     Check('610-comparison', 'Sealed comparison #610: every table, from the grades and the sealed items',
           f'python -m eval.grade_tables DIR --items {C610}/comparison-610.json  (DIR holds a copy of grades.json)',
           build_610, [('tables.md', f'{C610}/grades/tables.md'), ('results.json', f'{C610}/grades/results.json')]),
@@ -247,15 +259,15 @@ CHECKS = [
           'eval.agentic_stage2_test.comparisons() and agentic_stage1_table.safe_table() on the stage 2 grades',
           build_stage2_results, [('results-lines.md', f'{AGX}/stage-2/RESULTS.md')],
           lines_only=[f'{AGX}/stage-2/RESULTS.md']),
-    Check('test-2-pages', 'Test 2: the page of its 40 questions with every grade, and the tables in results.md',
-          'python -m eval.question_pages 2 --out DIR, and eval.question_pages.numbers2()', build_test2_pages,
-          [('questions.md', 'results/2-first-engine-test/questions.md'),
-           ('result-lines.md', 'results/2-first-engine-test/results.md')],
-          lines_only=['results/2-first-engine-test/results.md']),
+    pages_check('1', '1-choosing-a-design', 'its 20 questions with every grade, and the main table in results.md'),
+    pages_check('2', '2-first-engine-test', 'its 40 questions with every grade, and the tables in results.md'),
+    pages_check('3', '3-cost-and-speed', 'its 8 time-limit questions with every grade, and the tables in results.md'),
+    pages_check('4', '4-against-chatgpt-and-claude', 'its 35 questions with every grade, and the tables in results.md'),
+    pages_check('5', '5-final-evaluation', 'the tables of both rounds and the test in results.md'),
     Check('answer-pages', 'Final evaluation: the readable page of each of the 30 questions, and their index',
           'python -m eval.answer_pages --out DIR', build_answers,
-          [(name, f'{AGX}/answers/{name}') for name in ('README.md', *(f'S{n:02}.md' for n in range(1, 19)),
-                                                        *(f'C{n:02}.md' for n in range(1, 13)))]),
+          [(name, f'results/5-final-evaluation/questions/{name}')
+           for name in ('README.md', *(f'S{n:02}.md' for n in range(1, 19)), *(f'C{n:02}.md' for n in range(1, 13)))]),
 ]
 BY_NAME = {c.name: c for c in CHECKS}
 

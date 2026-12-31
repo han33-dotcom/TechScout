@@ -1,6 +1,6 @@
 """A readable page for each question of the final evaluation, from saved files. No call is made.
 
-    python -m eval.answer_pages [--out results/5-final-evaluation/answers]
+    python -m eval.answer_pages [--out results/5-final-evaluation/questions]
 
 Each page shows what the buyer asked, what a right answer needed, how the six assistants did and why, and every answer
 in full. Everything comes from the committed transcripts, grades and corrections of stage 2; only the titles and the
@@ -25,7 +25,7 @@ from eval.agentic_strict_table import verdicts  # noqa: E402
 from eval.grade_corrections import read_rows  # noqa: E402
 
 BASE = ROOT / 'results' / '5-final-evaluation'
-STAGE = BASE / 'stage-2'
+STAGE = BASE / 'data' / 'stage-2'
 ARMS = {'agentic': 'TechScout', 'codex_sol': 'GPT-6.2 Sol, the same model on its own', 'codex_terra': 'GPT-6.1 Terra',
         'codex_luna': 'GPT-6 Luna', 'claude_strongest': 'Claude Fable 5.2', 'lebtech': "Volt, LebTech's assistant"}
 SHORT = {'agentic': 'TechScout', 'codex_sol': 'GPT-6.2 Sol', 'codex_terra': 'GPT-6.1 Terra', 'codex_luna': 'GPT-6 Luna',
@@ -69,7 +69,7 @@ def reason(row: dict, fixes: dict, grade_now: str) -> str:
     """Why the answer has its grade, in the words of a grader who gave it."""
     if (row['arm'], row['item']) in fixes:
         return ('Both graders failed it for a price 0.94% off the page\'s, which the rules count as right. '
-                '[Corrected](../stage-2/RESULTS.md#correction-31-december-2026) on 31 December 2026.')
+                '[Corrected](../data/stage-2/RESULTS.md#correction-31-december-2026) on 31 December 2026.')
     final = row['final']
     if final['outcome'] == 'no_answer':
         return 'Gave no answer.'
@@ -119,7 +119,7 @@ def load():
     for arm in ARMS:
         for path in (STAGE / 'transcripts' / arm).glob('*.json'):
             t = json.loads(path.read_text(encoding='utf-8'))
-            said[arm, t['item']] = (t['turns'], f'../stage-2/transcripts/{arm}/{path.name}')
+            said[arm, t['item']] = (t['turns'], f'../data/stage-2/transcripts/{arm}/{path.name}')
     return items, by, ways['no'], wrong, fixes, said
 
 
@@ -191,7 +191,7 @@ def index(data: tuple, labels: dict, order: list[str]) -> str:
             '| Questions with a wrong claim | '
             + ' | '.join(str(sum(bool(wrong.get((a, i))) for i in order)) for a in ARMS) + ' |', '',
             '*Safe* in the README is the first two rows together. What the differences prove, and what they don\'t, is in the '
-            '[results](../stage-2/RESULTS.md).', '',
+            '[results](../results.md).', '',
             'These pages are built from the saved answers and grades by [`eval/answer_pages.py`](../../../eval/answer_pages.py). '
             'Only the titles and the English translations are written by hand ([`labels.json`](labels.json)); nobody who answered '
             'or graded saw them.']
@@ -199,7 +199,7 @@ def index(data: tuple, labels: dict, order: list[str]) -> str:
 
 
 def build(out: Path) -> list[str]:
-    labels = json.loads((BASE / 'answers' / 'labels.json').read_text(encoding='utf-8'))
+    labels = json.loads((BASE / 'questions' / 'labels.json').read_text(encoding='utf-8'))
     data = load()
     order = sorted(data[0], key=lambda i: (i[0] != 'S', i))
     pages = {'README.md': index(data, labels, order), **{f'{i}.md': page(data[0][i], data, labels, order) for i in order}}
@@ -211,7 +211,7 @@ def build(out: Path) -> list[str]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    ap.add_argument('--out', type=Path, default=BASE / 'answers')
+    ap.add_argument('--out', type=Path, default=BASE / 'questions')
     print(f'{len(build(ap.parse_args(argv).out))} pages written')
     return 0
 

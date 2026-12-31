@@ -1,6 +1,6 @@
 """The quick direction check (PROTOCOL.md, Amendment 3): one table, item by item, from saved grades. No call is made.
 
-    python -m eval.agentic_quick_table --new GRADES.json --old results/4-against-chatgpt-and-claude/grades/grades.json \
+    python -m eval.agentic_quick_table --new GRADES.json --old results/4-against-chatgpt-and-claude/data/grades/grades.json \
         --items SEALED.json [--out FILE.md]
 
 New arms (this check) and old arms (#614, run 1) are resolved together, so a "nothing found" counts as PASS only

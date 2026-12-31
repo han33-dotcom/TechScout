@@ -89,10 +89,10 @@ An honest "I found nothing suitable" also counts as safe.
 *Complete* also means that nothing the buyer asked for was missing.
 
 One grade was corrected on 31 December 2026: a price from GPT-6.2 Sol had been marked wrong although our own rules count it
-as right ([what changed](results/5-final-evaluation/stage-2/RESULTS.md#correction-31-december-2026)).
+as right ([what changed](results/5-final-evaluation/data/stage-2/RESULTS.md#correction-31-december-2026)).
 
 **About LebTech:** TechScout did better than Volt here, but read that result with care. Volt returned its own errors and
-gave no answer on 22 of the 30 requests, and TechScout uses LebTech's public price data as one of its sources.
+didn't fully answer 22 of the 30 requests, and TechScout uses LebTech's public price data as one of its sources.
 
 **What didn't work, and what we can't claim:**
 
@@ -104,7 +104,7 @@ gave no answer on 22 of the 30 requests, and TechScout uses LebTech's public pri
 - **The exact variant isn't checked by code** in the final engine, so buyers should still open the link.
 - **The samples are small**, and prices change daily.
 
-**[See the 30 questions and every answer](results/5-final-evaluation/answers/README.md)** · [all five tests](results/README.md) ·
+**[See the 30 questions and every answer](results/5-final-evaluation/questions/README.md)** · [all five tests](results/README.md) ·
 [final report](docs/evaluation/report.md) ·
 [how the design changed](docs/design/history.md)
 

@@ -143,7 +143,7 @@ models and SQLite fixtures; CI adds a disposable Postgres (`TEST_DATABASE_URL`).
 
 `AgenticTurns` is the conversation API's turn runner, so the queue, limits, Stop, saving and the day's spend stay the
 API's. Its evaluation is stage 2 of [#614](https://github.com/han33-dotcom/TechScout/issues/614)
-([results](../../results/5-final-evaluation/stage-2/RESULTS.md)). Every tool, its errors, the limits, the checks
+([results](../../results/5-final-evaluation/data/stage-2/RESULTS.md)). Every tool, its errors, the limits, the checks
 and the state are in [tools](tools.md#the-agentic-engines-tools).
 
 ```mermaid

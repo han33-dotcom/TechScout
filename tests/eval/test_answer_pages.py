@@ -9,7 +9,7 @@ from eval import answer_pages as ap
 class AnswerPageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.labels = json.loads((ap.BASE / 'answers' / 'labels.json').read_text(encoding='utf-8'))
+        cls.labels = json.loads((ap.BASE / 'questions' / 'labels.json').read_text(encoding='utf-8'))
         cls.data = ap.load()
         cls.order = sorted(cls.data[0], key=lambda i: (i[0] != 'S', i))
         cls.pages = {i: ap.page(cls.data[0][i], cls.data, cls.labels, cls.order) for i in cls.order}

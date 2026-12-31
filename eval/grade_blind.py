@@ -1,7 +1,7 @@
 """Blind grading of buyer answers with two graders from different model families (#309).
 
 One pool, one dossier per answer: TechScout run records (the format eval/run_scout.py writes, or the
-#272 `{"model", "arm", "id", "record"}` lines in results/1-choosing-a-design/runs/) and competitor
+#272 `{"model", "arm", "id", "record"}` lines in results/1-choosing-a-design/data/runs/) and competitor
 captures (the A1 format, validated by eval/competitors/capture.py). Each dossier holds the buyer's
 request, the reply, the offers shown and the evidence a grader needs, including the page passages a claim
 rests on and the variant's SKU (#478; see the passages() budget below). System, model, design, prompt
@@ -17,7 +17,7 @@ measures time and cost. Every model call is reserved and settled in the shared l
     python eval/grade_blind.py estimate --runs RUNS... [--captures FILES...] --requests FILE... --expectations FILE...
     python eval/grade_blind.py grade    --runs RUNS... [--captures FILES...] --requests FILE... --expectations FILE... \
         --out DIR --max-usd 6
-    python eval/grade_blind.py compare  --grades DIR/grades.json --original results/1-choosing-a-design/grades.json --out DIR
+    python eval/grade_blind.py compare  --grades DIR/grades.json --original results/1-choosing-a-design/data/first-grading/grades.json --out DIR
 
 Never pass an expectations file that is still locked (the holdout files before their runs finish).
 """
