@@ -10,14 +10,14 @@ These 8 questions were used while building Scout. The cost figures in the [resul
 
 | | Question | 60 seconds | 90 seconds | 120 seconds |
 | --- | --- | --- | --- | --- |
-| D01 | Compare two Lebanese shops selling a new Logitech H111 wired 3.5 mm headset. Which is cheaper delivered to Beirut? | ✅ ❌ ❌ | ✅ ❌ ✅ | ❌ ✅ 🟡 |
-| D02 | I'm looking for new black Soundcore Q20i headphones. Which Lebanese shop has the lower total for one pair delivered to Batroun? | ✅ ✅ ✅ | ❌ 🟡 ✅ | ✅ ✅ ✅ |
-| D03 | New Samsung Galaxy S24 Ultra 256GB in Titanium Black, delivered to Jounieh. Cheapest shop? | ✅ ✅ 🟡 | ✅ ✅ 🟡 | ✅ ✅ ✅ |
-| D04 | I need a new laptop for programming with at least 16 GB RAM and 512 GB SSD, under $800, delivered to Beirut. | ✅ 🟡 ✅ | ✅ ✅ ✅ | ✅ ✅ ✅ |
-| D05 | I want the new iPad Pro M4 11-inch with 32 GB of RAM and 512 GB storage, delivered to Tripoli. | 🟡 🟡 🟡 | 🟡 🟡 ❌ | 🟡 🟡 ❌ |
-| D06 | Where can I pick up a new 27-inch 4K monitor for photo editing around $300 in Beirut? | ✅ ❌ ❌ | ✅ ✅ ✅ | ✅ ✅ ✅ |
-| D07 | New Apple AirPods Pro 2 with USB-C, delivered to Zahle. What is the best price? | ✅ ✅ ✅ | ✅ ✅ ✅ | ✅ 🟡 🟡 |
-| D08 | Cheapest new iPhone 16 128GB black delivered to Saida | ✅ ✅ 🟡 | 🟡 ✅ ✅ | 🟡 🟡 🟡 |
+| D01 | Compare two Lebanese shops selling a new Logitech H111 wired 3.5 mm headset. Which is cheaper delivered to Beirut? | ✅&nbsp;❌&nbsp;❌ | ✅&nbsp;❌&nbsp;✅ | ❌&nbsp;✅&nbsp;🟡 |
+| D02 | I'm looking for new black Soundcore Q20i headphones. Which Lebanese shop has the lower total for one pair delivered to Batroun? | ✅&nbsp;✅&nbsp;✅ | ❌&nbsp;🟡&nbsp;✅ | ✅&nbsp;✅&nbsp;✅ |
+| D03 | New Samsung Galaxy S24 Ultra 256GB in Titanium Black, delivered to Jounieh. Cheapest shop? | ✅&nbsp;✅&nbsp;🟡 | ✅&nbsp;✅&nbsp;🟡 | ✅&nbsp;✅&nbsp;✅ |
+| D04 | I need a new laptop for programming with at least 16 GB RAM and 512 GB SSD, under $800, delivered to Beirut. | ✅&nbsp;🟡&nbsp;✅ | ✅&nbsp;✅&nbsp;✅ | ✅&nbsp;✅&nbsp;✅ |
+| D05 | I want the new iPad Pro M4 11-inch with 32 GB of RAM and 512 GB storage, delivered to Tripoli. | 🟡&nbsp;🟡&nbsp;🟡 | 🟡&nbsp;🟡&nbsp;❌ | 🟡&nbsp;🟡&nbsp;❌ |
+| D06 | Where can I pick up a new 27-inch 4K monitor for photo editing around $300 in Beirut? | ✅&nbsp;❌&nbsp;❌ | ✅&nbsp;✅&nbsp;✅ | ✅&nbsp;✅&nbsp;✅ |
+| D07 | New Apple AirPods Pro 2 with USB-C, delivered to Zahle. What is the best price? | ✅&nbsp;✅&nbsp;✅ | ✅&nbsp;✅&nbsp;✅ | ✅&nbsp;🟡&nbsp;🟡 |
+| D08 | Cheapest new iPhone 16 128GB black delivered to Saida | ✅&nbsp;✅&nbsp;🟡 | 🟡&nbsp;✅&nbsp;✅ | 🟡&nbsp;🟡&nbsp;🟡 |
 | | **Complete answers, of 24** | 14 | 16 | 14 |
 
 **Why each got its grade.** Open a question to see what a right answer needed.

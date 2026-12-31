@@ -227,7 +227,7 @@ def test3(out: Path) -> None:
     def mark(k, q):
         v = [got[k, q['id'], n]['final']['verdict'] for n in (1, 2, 3)]
         limits[k] += v.count('PASS')
-        return ' '.join(MARK[x] for x in v), 0
+        return '&nbsp;'.join(MARK[x] for x in v), 0     # kept on one line
 
     def rows(q):
         return [(f'{k} seconds, time {n}', grade_words(got[k, q['id'], n]['final']), why(got[k, q['id'], n]))
