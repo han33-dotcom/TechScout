@@ -15,8 +15,9 @@ buyer asked, what six assistants answered, and why each got its grade.
 | **How was it graded?** | From the second test on, two AI graders checked each answer against the shops' pages without knowing who wrote it, and a third decided when they disagreed. Their [instructions](grading-guides/README.md) are here |
 | **What came out?** | On the final 30 questions, TechScout was safe on 28, more often than each of the other five. It wasn't shown to give *more complete* answers than the same model on its own |
 
-**Safe** means nothing wrong that decides the purchase, or an honest "I found nothing". **Complete** means the buyer also got
-everything they asked for.
+**Safe** means no wrong claim and none of the buyer's limits broken, or an honest "I found nothing". A safe answer
+can still leave something out, or say something that no page proves. **Complete** means the buyer also got everything they
+asked for.
 
 ## The five tests, in order
 

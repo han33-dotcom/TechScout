@@ -32,7 +32,7 @@ So we don't claim that Scout added anything to its own model.
 
 ## Who avoided harm?
 
-An answer is **safe** when nothing in it is wrong and no limit is broken, even if it is incomplete.
+An answer is **safe** when it makes no wrong claim and breaks none of the buyer's limits, even if it is incomplete.
 
 | Assistant | Single questions, safe | Conversations, safe |
 | --- | ---: | ---: |

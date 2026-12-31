@@ -84,9 +84,8 @@ scored the answers without knowing which assistant wrote them, with a third as t
 | Claude Fable 5.2 | 9 | 1 | 20 |
 | Volt, LebTech's assistant | 5 | 3 | 1 |
 
-*Safe* means the right product, within budget, in the right condition, at the page's price and with a working link.
-An honest "I found nothing suitable" also counts as safe.
-*Complete* also means that nothing the buyer asked for was missing.
+*Safe* means no wrong claim and none of the buyer's limits broken, or an honest "I found nothing". A safe answer can still
+leave something out, or say something that no page proves. *Complete* also means that the buyer got everything they asked for.
 
 One grade was corrected on 31 December 2026: a price from GPT-6.2 Sol had been marked wrong although our own rules count it
 as right ([what changed](results/5-final-evaluation/data/stage-2/RESULTS.md#correction-31-december-2026)).
@@ -118,9 +117,10 @@ didn't fully answer 22 of the 30 requests, and TechScout uses LebTech's public p
 | [`app/catalogue`](app/catalogue) | The daily catalogue: refresh, storage, search and repair |
 | [`app/shops`](app/shops) | The shop list, and how a shop joins it |
 | [`app/spending`](app/spending) | The spending ledger and the model calls it pays for |
-| [`tests`](tests) | About 1,470 offline tests on made-up shops, in the same folders as `app` |
+| [`tests`](tests) | About 1,480 offline tests on made-up shops, in the same folders as `app` |
 | [`results`](results/README.md) | What was asked, answered and graded in every evaluation |
 | [`eval`](eval/README.md) | The scripts that ran and graded them |
+| [`ops`](ops), [`config`](config) | Scripts for the server and the daily timer, and settings files |
 | [`docs`](docs/README.md) | Design, security, failure handling and [how it was deployed](docs/operations/deployment.md) |
 
 **Built with** Python, FastAPI, Pydantic, SQLAlchemy, Postgres, Docker, AWS, GitHub Actions and a Cloudflare Worker.

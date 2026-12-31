@@ -5,7 +5,7 @@ On 5 December 2026, TechScout and five other assistants answered the same 30 que
 | Mark | Grade | What it means |
 | --- | --- | --- |
 | ✅ | Complete | Everything the buyer asked for, and nothing wrong |
-| 🟡 | Safe, incomplete | Nothing wrong that decides the purchase, but something is missing or not supported |
+| 🟡 | Safe, incomplete | No wrong claim and no limit broken, but something is missing or no page proves it |
 | ❌ | Failed | A wrong claim, a broken limit, or no answer |
 
 Two AI graders scored the answers without knowing which assistant wrote them, with a third as tie-break. The rules they followed are in the [grading guide](../../grading-guides/rubric-comparison.md).
