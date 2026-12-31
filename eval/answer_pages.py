@@ -173,7 +173,7 @@ def index(data: tuple, labels: dict, order: list[str]) -> str:
            'Lebanon. Open a question to see what the buyer asked, every answer in full, and why it got its grade.', '',
            '| Mark | Grade | What it means |', '| --- | --- | --- |',
            f'| {MARK["PASS"]} | {WORD["PASS"]} | Everything the buyer asked for, and nothing wrong |',
-           f'| {MARK["PARTIAL"]} | {WORD["PARTIAL"]} | Nothing wrong that decides the purchase, but something is missing or not supported |',
+           f'| {MARK["PARTIAL"]} | {WORD["PARTIAL"]} | No wrong claim and no limit broken, but something is missing or no page proves it |',
            f'| {MARK["FAIL"]} | {WORD["FAIL"]} | A wrong claim, a broken limit, or no answer |', '',
            'Two AI graders scored the answers without knowing which assistant wrote them, with a third as tie-break. '
            'The rules they followed are in the [grading guide](../../grading-guides/rubric-comparison.md).', '']

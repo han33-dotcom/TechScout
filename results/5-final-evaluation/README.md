@@ -20,8 +20,9 @@
 | Claude Fable 5.2 | 9 | 1 | 20 |
 | Volt, LebTech's assistant | 5 | 3 | 1 |
 
-**Safe** means nothing wrong that decides the purchase, or an honest "I found nothing". **Complete** means the buyer also got
-everything they asked for.
+**Safe** means no wrong claim and none of the buyer's limits broken, or an honest "I found nothing". A safe answer
+can still leave something out, or say something that no page proves. **Complete** means the buyer also got everything they
+asked for.
 
 Volt didn't fully answer 22 of the 30 questions, because of its own errors that day. One grade was corrected afterwards, in
 GPT-6.2 Sol's favour ([why](data/stage-2/RESULTS.md#correction-31-december-2026)).

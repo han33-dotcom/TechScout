@@ -16,7 +16,8 @@ Each section below links to the full numbers. For the answers themselves, see [t
 | Claude Fable 5.2 | 9 of 30 | 17% to 48% | 1 | 20 |
 | Volt, LebTech's assistant | 5 of 30 | 7% to 34% | 3 | 1 |
 
-- **Safe** means nothing wrong that decides the purchase, or an honest "I found nothing".
+- **Safe** means no wrong claim and none of the buyer's limits broken, or an honest "I found nothing".
+  It can still leave something out, or say something that no page proves.
 - **The likely range** shows how much 30 questions can tell: the true rate is probably (95%) inside it.
 - **Volt** didn't fully answer 22 questions, because of its own errors that day. On 13 it gave no answer at all. The other 9
   are conversations in which it answered some messages; by the rules, one unanswered message fails the conversation.

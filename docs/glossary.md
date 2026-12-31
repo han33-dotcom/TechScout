@@ -114,7 +114,7 @@ Some prefixes mean different things in different sets. Living documents always w
 | **unverified pick** | In the sealed comparison and the LebTech checks, a pick whose link our reader could not open. Every result there is shown both ways: counted as good and counted as not good |
 | **accept / review** | The rule in [pass threshold](evaluation/pass-threshold.md) on the fields the buyer sees: "accept" answers can be used as they are; "review" answers need the buyer to check |
 | **threshold rules T1-T4** | The pass bar fixed before the holdout grades were read: T1 no misleading answer, T2 beat the best baseline with margin, T3 PASS rate lower bound at least 0.40, T4 no wrong "accept" answer |
-| **safe** | Only in the post-hoc recount of the sealed comparison (Amendment 9): PASS or PARTIAL. Never a headline |
+| **safe** | PASS or PARTIAL: no wrong claim and none of the buyer's limits broken, or an honest "nothing found". It can still be incomplete, or hold a claim no page proves. The main measure of the final evaluation, fixed before its 30 requests existed. In the sealed comparison it was chosen after the results (Amendment 9), so it supports no claim there |
 | **blind grading** | Graders scored answers without knowing which system wrote them, in one shuffled pool |
 | **Wilson interval** | The 95% range for a rate measured on few cases |
 | **McNemar test, paired bootstrap** | Tests on the same requests answered by two systems; a "better than" claim needs both to pass the rule fixed in advance |
